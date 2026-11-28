@@ -17359,7 +17359,7 @@
 <td><code>ShowQuickCharge</code></td>
 <td><code>bool</code></td>
 <td><code>false</code></td>
-<td>Whether the Quick Charge switch applies. Deliberately wider than <code>ShowIdleDisconnect</code>: the USB cable rebinds a Sony record to the USB path (identity keys on the shared MAC serial, so no twin record exists), a path the disconnect predicate rejects, which made the switch vanish exactly while the pad was plugged in. Seeded by <code>ComputeShowQuickCharge</code>. Notifies <code>ShowPowerSection</code>.</td>
+<td>Whether the Quick Charge switch applies. Deliberately wider than <code>ShowIdleDisconnect</code> for a Sony pad on a cable: the USB cable rebinds a Sony record to the USB path (identity keys on the shared MAC serial, so no twin record exists), a path the disconnect predicate rejects, which made the switch vanish exactly while the pad was plugged in. An XInput slot that is not on Bluetooth (a wired pad, an Xbox 360 wireless pad on its receiver, a pad on the Xbox Wireless Adapter) never shows it, since neither of <code>CheckQuickCharge</code>'s drop lanes can reach such a pad: it is not on Bluetooth, and XInput reports no serial. Seeded by <code>ComputeShowQuickCharge</code>. Notifies <code>ShowPowerSection</code>.</td>
 </tr>
 <tr>
 <td><code>ShowPowerSection</code></td>
