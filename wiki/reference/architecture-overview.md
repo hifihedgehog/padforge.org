@@ -409,7 +409,7 @@ PadForge.App/
     Corsair/x64/iCUESDK.x64_2019.dll  # Corsair's iCUE SDK 4.0.84 redist library, loaded while iCUE runs (#557)
     MysticLight/x64/MysticLight_SDK_x64.dll  # MSI's Mystic Light SDK 1.0.0.8, loaded while Mystic Light runs (#557)
     WinMD/Windows.Devices.Midi2.winmd # Metadata of the in-box Windows MIDI Services API, projected at build time
-    HIDMaestro/HIDMaestro.Core.dll    # HIDMaestro SDK v2.3.0, x64 and ARM64 payloads of its driver and of usbip-win2's host controller in one assembly (HMContext, HMProfile, HMController, SubmitState, SubmitRawReport)
+    HIDMaestro/HIDMaestro.Core.dll    # HIDMaestro SDK v2.4.1, x64 and ARM64 payloads of its driver and of usbip-win2's host controller in one assembly (HMContext, HMProfile, HMController, SubmitState, SubmitRawReport)
     HidHide_1.5.230_x64.exe           # Embedded HidHide installer (x64 build only)
     HidHideArm64/                     # HidHide_ARM64.zip (the Microsoft-signed ARM64 driver) + nefconc.exe, embedded in both builds for ARM64 machines
 

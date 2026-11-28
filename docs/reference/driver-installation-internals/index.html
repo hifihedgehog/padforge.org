@@ -6193,7 +6193,7 @@
 <tr>
 <td><code>Resources\OpenXInput\&lt;arch&gt;\xinput1_4.dll</code></td>
 <td>DLL (Content)</td>
-<td>~172 KB (arm64), ~180 KB (x64)</td>
+<td>~173 KB (arm64), ~181 KB (x64)</td>
 <td>OpenXInput shim. <strong>Not</strong> an installer. Bundled into the single-file EXE via <code>IncludeNativeLibrariesForSelfExtract</code> and loaded via <code>SetDllDirectory</code> on the extract directory at runtime.</td>
 </tr>
 <tr>
@@ -6218,7 +6218,7 @@
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="nt">&lt;LogicalName&gt;</span>BthPS3.%(RecursiveDir)%(Filename)%(Extension)<span class="nt">&lt;/LogicalName&gt;</span>
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="nt">&lt;/EmbeddedResource&gt;</span>
 </code></pre></div>
-<p><code>HIDMaestro.Core.dll</code> is a <code>&lt;Reference&gt;</code>, not a <code>&lt;ProjectReference&gt;</code>. Using a project reference would build from source and pull in unstable in-progress work from the HIDMaestro repo. Updates happen by copying the Release build of <code>HIDMaestro.Core.dll</code> from the HIDMaestro repo into <code>Resources\HIDMaestro\</code> after a tag is cut there. The current build ships HIDMaestro 2.3.0, 5.2.0 through 5.3.1 shipped 2.1.0, and 5.1.0 shipped 2.0.3. 1.12.0, 2.0.0 and 2.1.0 each changed the driver, so the first slot that needs it after the update reinstalls the driver once. 2.3.0 carries the 2.1.0 driver unchanged, so nothing reinstalls on x64. The 1.6 line introduced the native OpenVR driver behind the VR slot type.</p>
+<p><code>HIDMaestro.Core.dll</code> is a <code>&lt;Reference&gt;</code>, not a <code>&lt;ProjectReference&gt;</code>. Using a project reference would build from source and pull in unstable in-progress work from the HIDMaestro repo. Updates happen by copying the Release build of <code>HIDMaestro.Core.dll</code> from the HIDMaestro repo into <code>Resources\HIDMaestro\</code> after a tag is cut there. The next release carries HIDMaestro 2.4.1, 6.0.0 and 6.0.1 shipped 2.3.0, 5.2.0 through 5.3.1 shipped 2.1.0, and 5.1.0 shipped 2.0.3. 1.12.0, 2.0.0, 2.1.0 and 2.4.0 each changed the driver, and 2.4.1 carries the 2.4.0 driver code under the version 2.4.1, so after each of these updates the first slot that needs the driver reinstalls it once. 2.3.0 carries the 2.1.0 driver unchanged, so nothing reinstalls on x64. The 1.6 line introduced the native OpenVR driver behind the VR slot type.</p>
 <hr />
 <h2 id="shared-helpers">Shared Helpers<a class="headerlink" href="#shared-helpers" title="Permanent link">&para;</a></h2>
 <p>Helpers reused across the install flows. <code>ExtractEmbeddedResource</code> and <code>CleanupTempDir</code> are internal, because <code>HidHideArm64Installer</code> uses them too. The rest are private.</p>

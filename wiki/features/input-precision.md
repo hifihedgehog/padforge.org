@@ -92,7 +92,7 @@ These are the depths the descriptors declare, which Windows.Gaming.Input, Direct
 
 ### PlayStation slots
 
-A PlayStation slot emits the DualShock 3, DualShock 4, or DualSense format, depending on the profile you pick. All three formats set sticks at 8-bit (256 steps), and DualShock 4, DualSense, and the DualShock 3 (SIXAXIS): Full preset set triggers at 8-bit as well. The plain DualShock 3 (SIXAXIS) preset declares no analog trigger axes, so L2 and R2 ride its report as buttons.
+A PlayStation slot emits the DualShock 3, DualShock 4, or DualSense format, depending on the profile you pick. All three formats set sticks and triggers at 8-bit (256 steps). The plain DualShock 3 (SIXAXIS) preset's descriptor declares L2 and R2 only as buttons, as the real pad's does, and from HIDMaestro 2.4.1 its report 0x01 carries them at 8 bits in bytes 18 and 19, where the pad's own readers find them.
 
 | Property | Sticks | Triggers |
 |----------|--------|----------|

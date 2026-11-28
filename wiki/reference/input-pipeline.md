@@ -1005,7 +1005,7 @@ Once per tick, before the device loop: when `AudioBassDetector` is set, it is de
           newState = ud.Device.GetCurrentState(ud.ForceRawJoystickMode);
       }
       ```
-      For SDL devices, `ForceRawJoystickMode` uses `SDL_GetJoystickAxis`/`SDL_GetJoystickButton` instead of `SDL_GetGamepadAxis`/`SDL_GetGamepadButton`, bypassing SDL's gamecontrollerdb remapping. Used for devices like DS3 via DsHidMini SDF where the gamepad API drops buttons.
+      For SDL devices, `ForceRawJoystickMode` uses `SDL_GetJoystickAxis`/`SDL_GetJoystickButton` instead of `SDL_GetGamepadSnapshot`, bypassing SDL's gamecontrollerdb remapping. Used for devices like DS3 via DsHidMini SDF where the gamepad API drops buttons.
       For PTP devices, `_ptpReader.ReadInto` allocates `state.Touchpads[0]` if absent and copies the last committed frame. See [Engine Library](engine-library.md#precisiontouchpadreader) for the reader's tip-switch, multi-report frame assembly, and HID-contact-id-stable slot assignment.
    b2. **On-Screen Keyboard mask** (#566): `var rawState = newState`, then `newState = OnScreenKeyboardFilter(ud, newState)` while any device is masked (`_oskMasks.Count > 0`). A controller that drives an open keyboard menu reads at rest for everything downstream of this line. See [On-Screen Keyboard mask](#on-screen-keyboard-mask-566)
    c. **Atomic reference swap**: `ud.InputState = newState` (thread-safe for UI readers)

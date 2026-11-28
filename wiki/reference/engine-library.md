@@ -3001,7 +3001,7 @@ Minimal SDL3 P/Invoke declarations for joystick, gamepad, keyboard, mouse, and h
 
 **Gamepad Instance**: `SDL_OpenGamepad`, `SDL_CloseGamepad`, `SDL_GetGamepadJoystick`
 
-**Gamepad State**: `SDL_GetGamepadAxis`, `SDL_GetGamepadButton`, `SDL_GamepadHasAxis`, `SDL_GamepadHasButton`, `SDL_GetGamepadButtonLabel`
+**Gamepad State**: `SDL_GetGamepadSnapshot`, `SDL_GamepadHasAxis`, `SDL_GamepadHasButton`, `SDL_GetGamepadButtonLabel`
 
 **Touchpad**: `SDL_GetNumGamepadTouchpads`, `SDL_GetNumGamepadTouchpadFingers`, `SDL_GetGamepadTouchpadFinger`
 
