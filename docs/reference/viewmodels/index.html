@@ -17427,7 +17427,7 @@
 <tbody>
 <tr>
 <td><code>ComputeShowQuickCharge(string devicePath, ushort vendorId, ushort productId, string serial)</code></td>
-<td>Internal static, so tests need no view model. True for a <code>BluetoothLinkHelper.IsDisconnectTarget</code> shape, or for a record whose serial parses as a non-zero Bluetooth address. The second leg is exactly the gate the engine's wired path fires on, with no vendor gate: the feature fires for any pad that reports its radio's MAC as the serial on both transports.</td>
+<td>False for an XInput slot that is not on Bluetooth, before the other two tests. Internal static, so tests need no view model. True for a <code>BluetoothLinkHelper.IsDisconnectTarget</code> shape, or for a record whose serial parses as a non-zero Bluetooth address. The second leg is exactly the gate the engine's wired path fires on, with no vendor gate: the feature fires for any pad that reports its radio's MAC as the serial on both transports.</td>
 </tr>
 </tbody>
 </table>

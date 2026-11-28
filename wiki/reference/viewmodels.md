@@ -1612,7 +1612,7 @@ Battery indicator on the device row. Sourced from SDL by InputService's slow lan
 
 | Method | Description |
 |--------|-------------|
-| `ComputeShowQuickCharge(string devicePath, ushort vendorId, ushort productId, string serial)` | Internal static, so tests need no view model. True for a `BluetoothLinkHelper.IsDisconnectTarget` shape, or for a record whose serial parses as a non-zero Bluetooth address. The second leg is exactly the gate the engine's wired path fires on, with no vendor gate: the feature fires for any pad that reports its radio's MAC as the serial on both transports. |
+| `ComputeShowQuickCharge(string devicePath, ushort vendorId, ushort productId, string serial)` | False for an XInput slot that is not on Bluetooth, before the other two tests. Internal static, so tests need no view model. True for a `BluetoothLinkHelper.IsDisconnectTarget` shape, or for a record whose serial parses as a non-zero Bluetooth address. The second leg is exactly the gate the engine's wired path fires on, with no vendor gate: the feature fires for any pad that reports its radio's MAC as the serial on both transports. |
 
 ### Vendor Source Lines
 
