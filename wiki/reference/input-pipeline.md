@@ -1181,13 +1181,15 @@ bool idle = ud.CapType == InputDeviceType.Gamepad
 
 The trigger is the pad's own charging report, not a scan for a USB twin. The wrapper reads `SDL_GetGamepadPowerInfo` every 5 s (CHARGING or CHARGED counts as charging) on the same record the switch lives on, so a wall charger fires exactly like a PC port.
 
+`CheckQuickCharge` skips a read with no battery level and no charge (`BatteryPercent` below 0, `BatteryCharging` false), which says nothing about the cable. SDL opens every joystick at unknown with no level until its driver posts a reading, so a read taken before a pad's first battery report is skipped. A charging read with no level still counts.
+
 `QuickChargeStep(ud, charging, now)` is the pure decision, three gates in order:
 
 1. **First observation seeds, never fires.** With `ud.LastQuickChargeCheckTick` still zero, the read is written into `QuickChargePrevCharging` and the tick stamped, and the method returns false. Both fields are `[XmlIgnore]`, so after an app restart the memory is the default `false`, and comparing a plugged-in pad's first read against that default fired a drop on a link the user had deliberately re-made with the cable in. The same rule means turning the switch on while already plugged does not drop the link. The trigger is the charging edge, never the charging state.
 2. **~1 Hz cadence**, the idle countdown's own discipline: reads closer together than 1000 ms return false.
-3. **`QuickChargeEdge`**: true exactly when the charging read goes false to true. A `false` read re-arms. The edge memory lives on the record and deliberately survives a reconnect, so a user who re-links Bluetooth while the cable stays in reads charging with no edge and is left alone until the next unplug re-arms it.
+3. **`QuickChargeEdge`**: true exactly when the charging read goes false to true. A `false` read re-arms. A skipped read never gets this far, so an unplug that reads with no level and no charge does not re-arm. The edge memory lives on the record and deliberately survives a reconnect, so a user who re-links Bluetooth while the cable stays in reads charging with no edge and is left alone until the next unplug re-arms it.
 
-Turning the switch off zeroes `LastQuickChargeCheckTick`, so the next enable seeds afresh from the live read rather than firing on a stale unplugged memory.
+Turning the switch off zeroes `LastQuickChargeCheckTick`, so the next enable seeds afresh from the first read the check does not skip, rather than firing on a stale unplugged memory.
 
 Past the edge, two shapes reach the drop. `BuildInstanceGuid` keys identity on `serial:{vid}:{pid}:{serial}` and Sony pads report the same MAC serial on both transports, so the cable does not create a twin record. The USB arrival rebinds this record and overwrites `DevicePath` with the USB path:
 
