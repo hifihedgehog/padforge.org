@@ -28,7 +28,7 @@ Yes. **Settings**, **General**, **Appearance** lists ten starter themes with pic
 
 ### How do I make a DualSense look like an Xbox controller?
 
-With the DualSense connected and no controller made yet, [Home](features/dashboard.md) asks what games should see: click **Xbox**, and the new controller takes the DualSense. Later, click **Add Controller** in the sidebar, pick the DualSense under **Driven By** and click **Xbox**, or drag the DualSense from the [Devices](features/devices.md) page onto an Xbox controller in the sidebar. PadForge knows the DualSense and maps it for you: Cross drives A, Circle B, Square X and Triangle Y, and the sticks, triggers and D-pad sit where an Xbox pad has them. Games see an Xbox controller, and a game's rumble still shakes the DualSense. More: [Your First Controller](start/first-controller.md).
+With the DualSense connected and no controller made yet, [Home](features/dashboard.md) asks what games should see: click **Xbox**, and the new controller takes the DualSense. Later, click **Add Controller** in the sidebar, pick the DualSense under **Driven By** and click **Xbox**, or drag the DualSense from the [Devices](features/devices.md) page onto an Xbox controller in the sidebar. PadForge knows the DualSense and maps it for you: Cross drives A, Circle B, Square X and Triangle Y, and the sticks, triggers and D-pad sit where an Xbox pad has them. The mapping list names each source by its place on a gamepad, so Cross shows as **A**. Games see an Xbox controller, and a game's rumble still shakes the DualSense. More: [Your First Controller](start/first-controller.md).
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
