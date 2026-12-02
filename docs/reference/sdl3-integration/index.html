@@ -8962,6 +8962,16 @@
 <td>The 2015 Steam Controller's D-pad reports diagonals. The pad's firmware sets one of four direction bits when the left trackpad is clicked, so hat 0 was four-way. The driver keeps the firmware's direction and adds the neighboring one while the thumb sits in that diagonal band: a direction counts when its axis passes half the other axis's magnitude, the rule of the 2018 Linux driver patch, measured from the trackpad's center with a 256-unit margin before a diagonal lets go. The firmware's own click and dead zone still decide when the D-pad is active. Wired, receiver and Bluetooth pads behave alike, and the thumb's position counts only while the trackpad reports a finger. No 2015 pad has run this build</td>
 <td>The pad's D-pad rows (<code>POV 0 Up</code>, <code>Down</code>, <code>Left</code> and <code>Right</code>), which read a diagonal as two directions (<code>SourceCoercion.PovMatches</code>)</td>
 </tr>
+<tr>
+<td><code>SDL#67</code> (fork commit <code>a322fcfced</code>, OpenXInput <code>359dfbc</code>)</td>
+<td>OpenXInput keeps each XUSB interface's HIDMaestro answer by its path and forgets every answer when the XUSB interface list changes. A HIDMaestro 2.4.2 Bluetooth Xbox persona's path carries no <code>HIDMAESTRO</code> text, so before this every battery read walked the device tree for it. On one virtual a battery read's median fell from 70 to 85 microseconds to 50 to 58. SDL's HIDAPI filter cache (<code>hm_cache</code>, <code>src/hidapi/windows/hid.c</code>) forgets a path when its device leaves, asks again about a USB/IP persona it read before HIDMaestro's <code>ROOT\HIDMAESTRO_UDE</code> stamp landed, and no longer stops taking paths at 256</td>
+<td>None. The OpenXInput walk still reads five nodes, as <code>HidMaestroAncestry</code> does</td>
+</tr>
+<tr>
+<td><code>SDL#68</code> (fork commit <code>6215358524</code>)</td>
+<td>The community mappings pin moves from <code>01af257a60</code> to SDL_GameControllerDB <code>e0e7f132d3</code>. One Windows row changed, the InterAct AxisPad (<code>05FD:3002</code>), whose right stick Y moved from <code>a5</code> to <code>a3</code>. 873 Windows rows, 311 carried in the build</td>
+<td><code>gamecontrollerdb_baseline.txt</code> written at <code>a322fcfced</code> with <code>--drop-own</code>, which dropped none of PadForge's own rows</td>
+</tr>
 </tbody>
 </table>
 <p>The SDL#49 and SDL#50 driver logs these lines in SDL's input category, which reach PadForge's diagnostics ring as <code>SDL [category/priority]</code> lines (<code>SdlDiagLog</code>): <code>BLE GATT session: MaintainConnection hr=0x...</code>, <code>BLE Switch2 Windows pairing: paired</code> or <code>not paired</code>, <code>BLE Switch2 link lost N ms after it came up (console path): waiting up to 12 s for it</code> (or the unified path), <code>BLE Switch2 link restored after N ms</code>, <code>BLE Switch2 link not restored after 12 s (unified path): removing the joystick</code>, <code>BLE Switch2 link lost N ms after a shutdown the app sent: removing the joystick</code>, and <code>BLE Switch2 no reply to the calibration reads on 649d4ac9: starting the console session</code>.</p>
