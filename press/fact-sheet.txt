@@ -1,43 +1,56 @@
 PadForge
-Product information | November 21, 2026
+Product information | December 2, 2026
 
-PadForge is a free controller remapper for Windows. It maps gamepads, wheels, flight sticks, keyboards and mice onto as many as 16 virtual controllers, knows 2,687 devices by their USB identity and lights 1,572 RGB devices by itself. Players can tune stick response and gyro aiming, build macros and save profiles for individual games. PadForge also imports supported Steam community layouts, reWASD configs and DS4Windows profiles, and connects browser-based controllers. Its source code is available under CC BY-NC-SA 4.0.
+PadForge is a free controller remapper for Windows. It maps gamepads, wheels, flight sticks, keyboards and mice onto as many as 16 virtual controllers, knows 2,721 devices by their USB identity and lights 1,575 RGB devices by itself. Players can tune stick response and gyro aiming, build macros, draw a controller on a touch screen and save profiles for individual games. PadForge also imports supported Steam community layouts, reWASD configs and DS4Windows profiles, and connects browser-based controllers. Scripts, plugins and AI assistants can work with it at a level the player sets. Its source code is available under CC BY-NC-SA 4.0.
 
 Website: https://padforge.org/
 Press resources: https://padforge.org/press/
-Version: 6.0.0
+Version: 6.1.0
 Downloads and release notes: https://github.com/hifihedgehog/PadForge/releases/latest
 Platforms: Windows 10 and 11 on x64, and Windows 11 on ARM64.
 Price: Free. No subscriptions or paid feature packs.
 Virtual controllers: Up to 16 at once.
-Device profiles: HIDMaestro 2.3.0 has 344. PadForge offers 246 of them: 143 controllers, 51 keyboards and 52 mice.
-Polling rate: 60 to 10,000 Hz. 1,000 Hz by default.
-Languages: 109, 42 of them complete. Arabic, Persian, Urdu and Central Kurdish are laid out right to left.
+Device profiles: HIDMaestro 2.4.2 has 344. PadForge offers 246 of them: 143 controllers, 51 keyboards and 52 mice.
+Polling rate: 60 to 10,000 Hz, in eight levels from 125 Hz or as a custom rate. A new install times its own passes at first launch and picks the fastest level up to 1,000 Hz that costs at most 0.5% of the whole processor.
+Languages: 112, 46 of them complete. Arabic, Persian, Urdu and Central Kurdish are laid out right to left.
 Source license: CC BY-NC-SA 4.0.
 Source and attributions: https://github.com/hifihedgehog/PadForge/blob/main/LICENSE
 Recognition: Softpedia Editor's Pick, rated 5 out of 5. https://www.softpedia.com/get/Gaming-Related/PadForge.shtml
 
-New in 6.0.0
-PadForge 6: The interface is rebuilt around what most people do first, and no setting is removed. Home replaces the Dashboard: one switch starts the engine, and each virtual controller has a card with a picture of its controller that lights as you press. On a first run, one click makes the first controller for the connected device, mapped 1:1. The services that stood on the Dashboard are tiles on a new Extras page, and each opens a page of its own. A controller's tabs become six sections: Mappings, Sticks & Triggers, Rumble & Haptics, Motion & Touch, Lights & Sound, and Macros & Menus. Ctrl+K finds pages, controllers, devices, profiles, settings and actions.
-Windows on ARM works: The ARM64 build has been native since 4.5.1, but its virtual controllers did not work with HIDMaestro, so anyone who downloaded it for an ARM64 PC got no working controller. HIDMaestro 2.3.0 runs every one of its profiles on Windows 11 on ARM64, so in 6.0 every Xbox, PlayStation, Nintendo and Extended virtual controller works there, and HidHide keeps the real controller out of the game. PadForge 6.0 was tested on a Surface Pro with a Snapdragon X2 Plus. Razer Sensa HD haptics, Logitech G-keys and SteamVR input wait on their vendors' ARM64 libraries.
-Wheel centering from a car's steering: A force feedback wheel can center the way a car's steering does. The new Centering card keeps the plain spring as Spring mode and adds Vehicle mode, which puts on the rim the torque a car's steering gives at its speed and grip. It offers a Sedan, a Compact, a Van, a Race Car and the Stanford X1, and reads the speed from your game's telemetry. Release Test measures the wheel with your hands off it and sets the damping that brings it back without swinging past center.
-Crosshair and Magnifier: Two new extras. Crosshair shows up to ten crosshairs over your game, each a cross, a circle, a dot or a picture of your own. Magnifier is a lens like a sniper scope, the whole display zoomed in, or a spotlight that darkens the rest, at 1.25 to 16 times. Macros show and hide either one, and one shows the magnifier only while a button is held.
-Flydigi Apex 4, Apex 5 and Apex 6 Pro: These pads get what a DualSense or an Xbox pad gets on a virtual controller: adaptive trigger effects, impulse triggers and their own lights on the Lighting card. Controller Screen, on the Devices page, sends a picture or a GIF to the pad's screen by cable. The Apex 4, in DInput mode, and the Apex 5 have triggers that resist. The Apex 6 Pro's trigger coils vibrate, and its grip coils play the DualSense haptic track.
-SInput pads: SInput is Hand Held Legend's HID gamepad protocol. A pad that speaks it arrives with its buttons, sticks, triggers, motion, touchpads, battery and rumble, and plays PadForge's sounds on its haptics. An Extended virtual controller can be an SInput Gamepad too.
-Polling up to 10,000 Hz: The polling rate is set in hertz, from 60 to 10,000, in Settings and in each profile. The default stays 1,000 Hz. It was a whole number of milliseconds, and a saved interval becomes its rate as it loads. On a PC whose timer wakes the engine 2,000 times a second, a higher rate runs several passes at each wake.
-HIDMaestro 2.3.0: 344 device profiles, of which PadForge offers 246. Six are new: the Xbox One S Controller (Model 1708): Full, the USB forms of the Nintendo Switch Online Genesis, N64 and SNES pads, and the Joy-Con Charging Grip with the left or the right Joy-Con.
-More RGB devices: PadForge lights 1,572 RGB devices by itself, among them the ROG Falchion Ace 75 HE key by key, Cooler Master's MK721 and CK721 LINE, the Roccat Kone XTD and the light bars of the Corsair K70 PRO MINI WIRELESS.
+New in 6.1.0
+Touch Controller: A new extra draws a pad you build over the game on a touch screen. A touch on one of its controls goes to PadForge, and a touch anywhere else goes to the window below. The pad is one more device on the Devices page, mapped like any gamepad. New Pad starts one from Full Gamepad, Racing Pad, Handheld Pad or Touch Area, and Arrange edits it on the screen it plays on, with a finger or a mouse. Each profile keeps its own pad, and macros show and hide it.
+Automation, scripts and plugins: Other programs can work with PadForge at one of four levels you set: Commands, Read, Send Inputs or Change Settings. Automation stays off until you turn on Allow Outside Programs, and a program that asks for Read or more waits for your answer the first time. An assistant that speaks the Model Context Protocol (MCP) reads PadForge's state, changes settings at its level and rings a setting on the screen to show you where it is. You do the clicking. Scripts in AutoHotkey v2, Python and PowerShell read and drive devices as objects, and plugins add devices of their own. Activity lists every call and undoes a program's changes as one step.
+Record a Problem: Record a Problem, on the Diagnostics card in Settings, keeps settings, devices, input, output, timing, errors and PadForge's diagnostics lines in one recording. Every key pressed on every device while it records is in it. User names, serial numbers, addresses and typed names are replaced before anything is written. Stop opens the recording in PadForge, part by part, as it will be shared, and Save and Post saves it and opens the page where reports go.
+Overlays through RivaTuner: An overlay names a device as it connects, with the virtual controllers it drives, and says when one drops. Unmapped Device Overlay names a device no virtual controller uses, for the device kinds you check. Output sends the overlays to RivaTuner Statistics Server, which draws them inside a game, exclusive full screen included, while it runs. PadForge does not start RivaTuner.
+Menus open with any input: A Radial Ring or Touch Grid opens with any input, or with two held together, set under Opens With and Opens On. Steer With then moves the highlight. A Hotbar's Show or Hide takes two inputs held together too. With (Any Device), either pad opens or closes the menu.
+Several devices at once: On the Devices page, Ctrl+click and Shift+click pick several devices. They drag onto a controller together and share one panel, with Used By, Hide from List, Copy Details and Remove Devices. Hide from List moves a device you never use into a Hidden fold at the end of the list. It changes only the Devices page: games, controllers, macros, scripts and recordings still see the device.
+Click Haptics: A new line on the Touchpad card plays a click when a touchpad is pressed in and again when it is let go. It plays on the Steam Controller 2026 with that pad's own click, and on the Steam Deck, the 2015 Steam Controller, the DualSense, the DualShock 4 and SInput pads. On a Steam Controller 2026, Swipe Haptics now plays the pad's own tick on the touchpad you touch.
+A polling rate picked for your PC: Polling Rate picks from eight levels, from Power saver at 125 Hz to Maximum at 10,000 Hz, or takes a custom rate from 60 to 10,000 Hz. On a new install, PadForge times its own passes at its first launch and picks the fastest level up to Responsive, 1,000 Hz, that costs at most 0.5% of the whole processor. A settings file from 6.0.1 keeps its rate. While the window is hidden, a keyboard, microphone or touchpad that nothing uses is no longer read.
+A DualShock 3 on a Surface Pro: On a Surface Pro running Windows 11 on ARM64 with Memory integrity on, a DualShock 3 now pairs by USB and connects over Bluetooth, with no restart of Windows. Where Windows refuses the driver package PadForge signs for a DualShock 3 or a vendor USB controller, PadForge binds the device to Windows' own WinUSB driver instead.
+HIDMaestro 2.4.2: HIDMaestro still has 344 device profiles, and PadForge offers 246 of them. Its driver is new, so it reinstalls once on the first virtual controller PadForge creates after the update.
 
 Setup
-PadForge runs as administrator. Its runtime is included in the executable.
+PadForge runs with administrator rights and asks for them through Windows' prompt as it starts. Its runtime is included in the executable.
 HIDMaestro provides virtual controller output and is installed when needed.
-Virtual controllers that are USB devices install usbip-win2's host controller the first time one is created: every virtual controller on Windows on ARM, and on x64 the composite controllers, the Steam Controller (2026), the Xbox One S: Full profile and the Joy-Con Charging Grip forms.
+Virtual controllers that are USB devices install usbip-win2's host controller the first time one is created: every virtual controller on Windows on ARM, and on x64 the composite controllers, the Steam Controller (2026), the Xbox One S: Full profile and the Joy-Con Charging Grip forms. HIDMaestro 2.4.2 also installs usbip-win2's root hub filter driver, on its own host controller's hub alone.
 PadForge 4.5.3 and later update themselves from the Updates card in Settings.
 Installation and removal: https://padforge.org/docs/start/installation/
 
 Product references
 Specifications: https://padforge.org/specs.html
 Supported devices: https://padforge.org/docs/devices/supported/
+Touch Controller: https://padforge.org/docs/features/touch-controller/
+Automation: https://padforge.org/docs/features/automation/
+Assistants: https://padforge.org/docs/features/assistants/
+Scripts: https://padforge.org/docs/features/scripts/
+Plugins: https://padforge.org/docs/features/plugins/
+Record a Problem: https://padforge.org/docs/features/problem-recorder/
+Connection overlays and RivaTuner: https://padforge.org/docs/features/connection-overlays/
+Menus and what opens them: https://padforge.org/docs/guides/menus/
+Hide from List: https://padforge.org/docs/features/devices/#hiding-devices-from-the-list
+Click Haptics: https://padforge.org/docs/features/touchpad/#click-haptics
+Controller database: https://padforge.org/docs/features/controller-database/
+Mouse steering: https://padforge.org/docs/features/mouse-steering/
 Home and Extras: https://padforge.org/docs/features/dashboard/
 Search and the keyboard: https://padforge.org/docs/guides/accessibility/
 Wheel centering: https://padforge.org/docs/features/wheel-centering/
@@ -71,37 +84,58 @@ Reviewer brief for 6.0 (4 pages): https://padforge.org/press/PadForge-6.0-review
 Reviewer field guide for 6.0 (41 pages): https://padforge.org/press/PadForge-6.0-reviewer-field-guide.pdf
 
 Untested hardware and other limits
+The Touch Controller has not run on a real touch screen. Its tests drive it
+with synthetic pointer messages, so a real finger, a touch on a clear pixel
+passing to the game and Press Rumble reaching a motor are untested. A game
+in exclusive full screen covers the pad.
+One assistant program has been run against PadForge. The others' documented
+setups were not tried on a PC. No web assistant has signed in through Reach
+PadForge From the Web. Calls from another PC under Reach PadForge From This
+Network cross the network unencrypted.
+Overlays through RivaTuner need RivaTuner Statistics Server running with its
+On-Screen Display on for the game. PadForge does not start it. The check ran
+RivaTuner 7.3.7 in its desktop overlay host only, with no game in exclusive
+full screen.
+No Steam Controller 2026 had played its own ticks or clicks from PadForge
+when this release was built. No 2015 Steam Controller has run its full gain
+or its D-pad diagonals.
+No Flydigi pad has run this release, and no game has run on the virtual
+Bluetooth DualSense rumble fix.
+The polling rate pick at first launch has not run on a fresh install
+outside the test suite. Above 1,000 Hz, what a game reads from a virtual
+controller whose frames carry a clock has not been measured.
+No vendor USB controller has run the fallback to Windows' own WinUSB
+driver, and no DualShock 3 has run it on x64. Clone Xbox 360 receivers, the
+Guitar Hero Live dongle, and keyboards and mice taken with Use Only in
+PadForge have no such route.
+While a PlayStation 3 family pad is paired, a DualShock 4 or a DualSense is
+refused once each time it connects and connects on its own retry a few
+seconds later. A DualShock 3 cannot connect for 15 seconds after such a
+refusal.
+None of this release's lighting changes has run on a device. Most of the
+1,575 RGB devices PadForge lights have not run against PadForge. Their
+frames follow the references' own code, checked by running those
+references against PadForge's tables.
 No wheel has run wheel centering. Every stability and Release Test result
 comes from a simulated wheel. A wheel whose maker publishes no torque
 figure, Thrustmaster's among them, starts from a high figure, so its forces
 are weak until its own Wheel Torque is entered. Over Remote Link, centering
 reaches a Logitech, Fanatec or Thrustmaster wheel only. A game with no
-telemetry uses the Fixed speed.
+telemetry uses the Fixed speed. Mouse steering's defaults and its
+car-shaped centering have not been driven in a racing game.
 No Logitech wheel has run the switch to native mode, and no Logitech RS50
 has run as a wheel.
-No Flydigi pad has run against PadForge. The screen takes a picture by
-cable only. An Apex 4 send needs every other Xbox 360 pad unplugged. The
-plain Apex 6 is refused.
+The Flydigi screen takes a picture by cable only. An Apex 4 send needs
+every other Xbox 360 pad unplugged. The plain Apex 6 is refused.
 No SInput pad has run against PadForge, and no game has run on the SInput
 Gamepad.
-No PadForge build has driven any of the six new HIDMaestro profiles.
-PadForge 6.0 was tested on Windows on ARM on a Surface Pro with a
-Snapdragon X2 Plus, with a virtual Xbox controller and a hidden DualSense.
-The DualShock 3 Bluetooth driver, Vosk voice macros and Xbox Elite paddles
-have not run on an ARM64 PC.
+Vosk voice macros and Xbox Elite paddles have not run on an ARM64 PC.
 A game in exclusive full screen hides the crosshairs, the lens and the
 spotlight. Windows' full-screen magnifier serves one program at a time.
-Above 1,000 Hz, what a game reads from a virtual controller whose frames
-carry a clock has not been measured.
-The interface was checked in page renders, UI Automation and the NVDA
-screen reader. No controller was put through every page by hand.
-None of this release's lighting changes has run on a device. Most of the
-1,572 RGB devices PadForge lights have not run against PadForge. Their
-frames follow the references' own code, checked by running those
-references against PadForge's tables.
+No native speaker has reviewed the translations. A partial translation
+shows English wherever it has no string.
 A Joy-Con 2 clone such as the Mobapad M12-S is expected to pause for a
-moment about every 30 seconds. Before, it was lost for good. No clone has
-run this build.
+moment about every 30 seconds. No clone has run it.
 The direct rumble paths for mice and keyboards follow the public
 implementations that drive each device, and tests check every frame
 against them. They have not run on the devices themselves.
@@ -114,39 +148,43 @@ from becoming Wii Remotes.
 Use Only in PadForge has switched one keyboard and one mouse and given them
 back, and a precision touchpad taken this way clicked and scrolled. No key
 or button read through it has been confirmed yet.
-A reWASD or DS4Windows import marks a binding Clean when the translation
-keeps its behavior. Clean is not a play test.
-No native speaker has reviewed the translations. A partial translation
-shows English wherever it has no string.
 No NYXI Hyperion 3 has run against PadForge.
 No Novint Falcon and none of the supported keyboard screens has run
 against PadForge. No Fanatec base has run the report 0x01 fix.
+A reWASD or DS4Windows import marks a binding Clean when the translation
+keeps its behavior. Clean is not a play test.
 DualSense audio over Bluetooth uses a virtual USB DualSense for compatible
 games. The game supplies its native speaker audio and haptic effects.
 Steam imports include a translation report. Some bindings are approximated
 or skipped. Game-specific Steam Input API actions do not translate.
+The known limitations of 6.0.0 and 6.0.1 in their release notes still
+apply: https://github.com/hifihedgehog/PadForge/releases
 
 Images
-dualsense-cobalt.jpg: PadForge 6 showing a DualSense on its controller page in the Deep Earth Cobalt Blue finish. 2560 x 1528 JPG.
-home.jpg: Home in PadForge 6: the engine card forging at 1000 Hz, a card with a picture of its controller for each of seven virtual controllers, and the extras in use as tiles under them. 2560 x 1528 JPG. New in 6.0.0.
-controller-page.jpg: An Xbox virtual controller's page: the header with its Preset and state, the devices that drive it, the row of six sections, and Mappings on Picture with every control of the 3D controller tagged. 2560 x 1528 JPG. New in 6.0.0.
-extras.jpg: The Extras page: twelve extras as tiles in three groups, More Ways to Play, Send It Elsewhere and On Screen, each with its switch and its state. 2560 x 1528 JPG. New in 6.0.0.
-search.jpg: Search open on "trigger": matching settings with the controller and section each is in, a page, two actions, a documentation search, and the keys that move through the results, open one and bring Search up from anywhere. 2560 x 1528 JPG. New in 6.0.0.
-wheel-centering.jpg: The Centering card in Vehicle mode on a racing wheel: a Sedan, speed from the game at 60 mph, Steering Weight, the steering torque chart at 60 and 25 mph with its four measures, and the More rows open. 2560 x 1528 JPG. New in 6.0.0.
-crosshair.jpg: The Crosshair page: Crosshair 1 with a live preview of a green cross, its style, display and offset, arm length, thickness, gap, color, opacity, outline, rotation and Smooth Edges. 2560 x 1528 JPG. New in 6.0.0.
-magnifier.jpg: The Magnifier page: Lens mode centered on the display at 200 percent zoom, and a round lens 400 pixels across with a white border. 2560 x 1528 JPG. New in 6.0.0.
-devices.jpg: The Devices page: connected devices listed by kind with their links, and a DualSense's panel with its picture, its Bluetooth link, the virtual controllers that use it and Test Inputs. 2560 x 1528 JPG. New in 6.0.0.
-profile-import.jpg: The Import Profile preview of a reWASD file over the Profiles page: ten bindings Clean, none Partial and one Skipped, with its reason. 2560 x 1528 JPG.
+dualsense-cobalt.jpg: PadForge showing a DualSense on its controller page in the Deep Earth Cobalt Blue finish. 2560 x 1528 JPG.
+touch-controller-arrange.jpg: Arrange editing the Full Gamepad pad over the Touch Controller page: the triggers, bumpers, Back, Start, Guide, two sticks, a D-pad and the face buttons, each in a frame with a round handle for its size, and the panel with Add, Remove, Grid, the pad's name, Auto-Fit, Done and Cancel. 2560 x 1528 JPG. New in 6.1.0.
+touch-controller.jpg: The Touch Controller page: its switch, the Pads card with Full Gamepad shown and its Arrange, Duplicate and Remove buttons, and the Look card with Opacity, Fade When Idle, Fade While Another Device Plays, Size and Labels. 2560 x 1528 JPG. New in 6.1.0.
+automation.jpg: The Automation page: the Assistants card with five assistant programs on this PC, each with an Add button, and the Scripts card with Install for AutoHotkey v2, Python and PowerShell. 2560 x 1528 JPG. New in 6.1.0.
+overlays.jpg: The Overlays page: the What Shows card with Device Disconnected, Device Connected and Unmapped Device Overlay and its Device Kinds, and the Duration and Output card with Output set to PadForge's Window. 2560 x 1528 JPG. New in 6.1.0.
+devices-picked.jpg: The Devices page with three devices picked: one panel names the DualSense, the Logitech G29 wheel and the Xbox controller, with Used By, Hide from List, Copy Details and Remove Devices. 2560 x 1528 JPG. New in 6.1.0.
+record-a-problem.jpg: The Diagnostics card in Settings: Record a Problem with its Start Recording button, Save a Snapshot and Keep a Diagnostics Log. 2560 x 1528 JPG. New in 6.1.0.
+plugins.jpg: The Plugins page with the built-in Test Controller open: What Moves, Pattern, Move Time, Rest Time, the button switches and By Hand, with Replay and Add a Plugin below. 2560 x 1528 JPG. New in 6.1.0.
+menu-opens-with.jpg: A Radial Ring menu in an Xbox virtual controller's Macros & Menus section: Opens With set to Right Shoulder + Y from any device, Opens On, Steer With and its four cells. 2560 x 1528 JPG. New in 6.1.0.
+polling-rate.jpg: The Input Engine card in Settings: Polling Rate on Responsive, 1,000 Hz, tagged Picked for this PC, with How it was picked and Pick again. 2560 x 1528 JPG. New in 6.1.0.
+home.jpg: Home: the engine card forging at 1000 Hz, a card with a picture of its controller for each of seven virtual controllers, and the extras in use as tiles under them. 2560 x 1528 JPG.
+controller-page.jpg: An Xbox virtual controller's page: the header with its Preset and state, the four devices that drive it, the six sections, and Mappings on Picture with every control of the 3D controller tagged. 2560 x 1528 JPG.
+extras.jpg: The Extras page: the extras as tiles in four groups, More Ways to Play, Send It Elsewhere, On Screen and With Other Programs, each with its switch and its state. 2560 x 1528 JPG.
+search.jpg: Search open on "trigger": matching settings with the controller and section each is in, a page, actions, a documentation search, and the keys that move through the results, open one and bring Search up from anywhere. 2560 x 1528 JPG.
+wheel-centering.jpg: The Centering card in Vehicle mode on an Xbox virtual controller a racing wheel drives: a Sedan, speed from the game at 60 mph, Steering Weight, the steering torque chart at 60 and 25 mph with its four measures, and the More rows open. 2560 x 1528 JPG.
 mappings-list.jpg: Mappings in the List view on an Xbox virtual controller: a column for each of its three devices and a row for each output games see, with the Base and Aim layers above. 2560 x 1528 JPG.
-macros.jpg: Macros & Menus on an Xbox virtual controller: the Quick Combo macro with its When inputs and four numbered steps, beside the lists of macros and menus. 2560 x 1528 JPG.
 lights-and-sound.jpg: Lights & Sound on a DualSense: the Lighting card with the pad's picture and its indicator LEDs, and the Audio card with crossfeed and a parametric EQ curve. 2560 x 1528 JPG.
-map-key-lights.jpg: The Map Key Lights window over the Devices page, with 100 of a keyboard's 105 key lights named. 2560 x 1528 JPG.
-languages.jpg: The Language list open in Settings, each language under its own name, with its English name beside it where the two differ. 2560 x 1528 JPG.
+profile-import.jpg: The Import Profile preview of a reWASD file over the Profiles page: ten bindings Clean, none Partial and one Skipped, with its reason. 2560 x 1528 JPG.
+languages.jpg: The Language list open in Settings over the theme picker, each language under its own name, with its English name beside it where the two differ. 2560 x 1528 JPG.
 padforge-logo.png: Logo with wordmark. 800 x 800 transparent PNG.
 padforge-icon.png: App icon. 571 x 533 transparent PNG.
 
 Film
-PadForge 6.0, 152 seconds, with music and on-screen text and no narration. Landscape 1920 x 1080, portrait 1080 x 1920 and square 1080 x 1080 MP4s at 60 fps: https://padforge.org/press/#film. New in 6.0.0.
+PadForge 6.0, 152 seconds, with music and on-screen text and no narration. Landscape 1920 x 1080, portrait 1080 x 1920 and square 1080 x 1080 MP4s at 60 fps: https://padforge.org/press/#film.
 A narrated version, 2 minutes, with a generated voice, English captions, a transcript and a recording of NVDA reading PadForge, is on the same page.
 
 Images are supplied in their original proportions. Product names and artwork
