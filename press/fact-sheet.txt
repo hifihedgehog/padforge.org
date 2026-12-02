@@ -19,7 +19,7 @@ Recognition: Softpedia Editor's Pick, rated 5 out of 5. https://www.softpedia.co
 
 New in 6.1.0
 Touch Controller: A new extra draws a pad you build over the game on a touch screen. A touch on one of its controls goes to PadForge, and a touch anywhere else goes to the window below. The pad is one more device on the Devices page, mapped like any gamepad. New Pad starts one from Full Gamepad, Racing Pad, Handheld Pad or Touch Area, and Arrange edits it on the screen it plays on, with a finger or a mouse. Each profile keeps its own pad, and macros show and hide it.
-Automation, scripts and plugins: Other programs can work with PadForge at one of four levels you set: Commands, Read, Send Inputs or Change Settings. Automation stays off until you turn on Allow Outside Programs, and a program that asks for Read or more waits for your answer the first time. An assistant that speaks the Model Context Protocol (MCP) reads PadForge's state, changes settings at its level and rings a setting on the screen to show you where it is. You do the clicking. Scripts in AutoHotkey v2, Python and PowerShell read and drive devices as objects, and plugins add devices of their own. Activity lists every call and undoes a program's changes as one step.
+Automation, scripts and plugins: Other programs can work with PadForge at one of four levels you set: Commands, Read, Send Inputs or Change Settings. Automation stays off until you turn on Allow Outside Programs, and a program that asks for Read or more waits for your answer the first time. An assistant that speaks the Model Context Protocol (MCP) reads PadForge's state, changes settings at its level and rings a setting on the screen to show you where it is. You do the clicking. Scripts in AutoHotkey v2, Python and PowerShell read and drive devices as objects, and plugins add devices of their own. Activity lists every call, and Undo puts a program's latest changes back in one step.
 Record a Problem: Record a Problem, on the Diagnostics card in Settings, keeps settings, devices, input, output, timing, errors and PadForge's diagnostics lines in one recording. Every key pressed on every device while it records is in it. User names, serial numbers, addresses and typed names are replaced before anything is written. Stop opens the recording in PadForge, part by part, as it will be shared, and Save and Post saves it and opens the page where reports go.
 Overlays through RivaTuner: An overlay names a device as it connects, with the virtual controllers it drives, and says when one drops. Unmapped Device Overlay names a device no virtual controller uses, for the device kinds you check. Output sends the overlays to RivaTuner Statistics Server, which draws them inside a game, exclusive full screen included, while it runs. PadForge does not start RivaTuner.
 Menus open with any input: A Radial Ring or Touch Grid opens with any input, or with two held together, set under Opens With and Opens On. Steer With then moves the highlight. A Hotbar's Show or Hide takes two inputs held together too. With (Any Device), either pad opens or closes the menu.
@@ -80,8 +80,8 @@ Driver management: https://padforge.org/docs/features/driver-management/
 Gyro controls: https://padforge.org/docs/guides/gyro/
 Steam community imports: https://padforge.org/docs/guides/steam-workshop-import/
 Phone and browser controllers: https://padforge.org/docs/guides/web-controller/
-Reviewer brief for 6.0 (4 pages): https://padforge.org/press/PadForge-6.0-reviewer-brief.pdf
-Reviewer field guide for 6.0 (41 pages): https://padforge.org/press/PadForge-6.0-reviewer-field-guide.pdf
+Reviewer brief for 6.1 (4 pages): https://padforge.org/press/PadForge-6.1-reviewer-brief.pdf
+Reviewer field guide for 6.1 (48 pages): https://padforge.org/press/PadForge-6.1-reviewer-field-guide.pdf
 
 Untested hardware and other limits
 The Touch Controller has not run on a real touch screen. Its tests drive it
