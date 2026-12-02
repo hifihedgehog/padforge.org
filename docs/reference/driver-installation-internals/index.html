@@ -3922,6 +3922,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#windows-bluetooth-enumerator-after-a-radio-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows' Bluetooth enumerator after a radio restart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#winusb-package-signing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3959,6 +3970,17 @@
     <span class="md-ellipsis">
       
         PSM patching
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-driver-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The driver database
       
     </span>
   </a>
@@ -5907,6 +5929,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#windows-bluetooth-enumerator-after-a-radio-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows' Bluetooth enumerator after a radio restart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#winusb-package-signing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5944,6 +5977,17 @@
     <span class="md-ellipsis">
       
         PSM patching
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-driver-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The driver database
       
     </span>
   </a>
@@ -7020,9 +7064,52 @@
 <h3 id="radio-re-enumeration">Radio re-enumeration<a class="headerlink" href="#radio-re-enumeration" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">CycleBluetoothRadio</span><span class="p">(</span><span class="n">Action</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">log</span><span class="p">)</span>
 </code></pre></div>
-<p><code>UsbPnPDevice.CyclePort()</code> (IOCTL_USB_HUB_CYCLE_PORT) first. When the hub refuses it, the radio devnode is disabled and re-enabled instead. The fallback is not theoretical: on a MediaTek MT7925 the port cycle failed, the filter never attached, and the install stayed broken until the adapter was toggled by hand.</p>
-<p>The <code>finally</code> block does two things that callers depend on. It waits up to 20 s for a radio handle to be obtainable again, because a cycle returns before the radio is back and the very next step needs one. It then sleeps 3 s past that, because on a fast radio (Intel AX211) <code>CyclePort</code> returns while the old radio and filter instances still answer, so a probe in that window passes against a dying instance and anything armed on it evaporates.</p>
+<p><code>RestartRadioStack</code> restarts the radio the way its transport takes, so a newly registered class lower filter attaches and an advertised service's node enumerates with no restart of Windows. <code>ClassifyRadioTransport</code> sorts the radio as BthPS3's setup does (<code>BthPS3Installer/RadioTransport.cs</code>, which mirrors <code>BthPS3PSM_QueryTransportType</code>): <code>Usb</code> when its enumerator is <code>USB</code>, <code>Bthx</code> when its compatible IDs hold <code>MS_BTHX_BTHMINI</code> or its service is <code>BthMini</code> (a PCIe or UART radio on the Bluetooth Extensibility Transport), and <code>Other</code> for anything else. <code>ChooseRadioRestart</code> maps <code>Usb</code> to <code>PortCycle</code> and every other transport to <code>RebuildStack</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Restart</th>
+<th>Radio</th>
+<th>Steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PortCycle</code></td>
+<td>On USB</td>
+<td><code>UsbPnPDevice.CyclePort()</code> (IOCTL_USB_HUB_CYCLE_PORT). When the hub refuses it, the radio devnode is disabled, and enabled again 500 ms later. The fallback is not theoretical: on a MediaTek MT7925 the port cycle failed, the filter never attached, and the install stayed broken until the adapter was toggled by hand.</td>
+</tr>
+<tr>
+<td><code>RebuildStack</code></td>
+<td>On BthMini, or on neither USB nor BthMini</td>
+<td><code>PnPDevice.RemoveAndSetup</code>: the radio's node is removed and enumerated again, as BthPS3's setup restarts a BthMini radio (<code>RestartRadioAndAwait</code>, nefarius/BthPS3#137). BthPS3's setup leaves a radio on neither transport for a restart of Windows, which PadForge never asks for, so it takes the same step.</td>
+</tr>
+</tbody>
+</table>
+<p>Before 6.1 a radio off USB was disabled and enabled. On a Surface Pro whose Qualcomm radio is on BthMini, with Memory integrity on, that left Windows' Bluetooth enumerator unable to load (see <a href="#windows-bluetooth-enumerator-after-a-radio-restart">the next section</a>).</p>
+<p>Windows can refuse the removal: CONFIGRET <code>CR_REMOVE_VETOED</code> (0x17), which Nefarius.Utilities.DeviceManagement throws as a <code>ConfigManagerException</code> with that value (<code>IsRemovalVetoed</code>). On the Surface the Bluetooth Support Service (<code>bthserv</code>) refused it three times running, each after about 36 seconds (Kernel-PnP event 225), and the build of the time carried on as though the radio had restarted. <code>RebuildWithRetry</code> now tries once more after 3 s (<code>VetoRetryMs</code>). A second refusal is logged ("Windows refused the Bluetooth radio restart again … The radio keeps running as it was, without the restart.") and <code>RestartRadioStack</code> returns false. Any other failure is thrown. BthPS3's setup answers the same refusal by asking for a restart of Windows. A refused restart does not stop a pairing: the ceremony goes on to the radio wait and the enumerator check.</p>
+<p><code>CycleBluetoothRadio</code> runs <code>RestartRadioStack</code> under <code>_cycleLock</code>.</p>
+<p>The <code>finally</code> block does three things that callers depend on. It waits up to 20 s for a radio handle to be obtainable again, because a cycle returns before the radio is back and the very next step needs one. It then sleeps 3 s past that, because on a fast radio (Intel AX211) <code>CyclePort</code> returns while the old radio and filter instances still answer, so a probe in that window passes against a dying instance and anything armed on it evaporates. Last, it checks Windows' Bluetooth enumerator (<code>ReloadEnumeratorAfterRestart</code>, below).</p>
 <p><code>_cycleLock</code> serializes the cycle primitive itself, including the calls driver installation makes outside the pairing service's radio gate. It is part of the mitigation for the July 9 bugcheck (#204) and does not control BthPS3's callback lifetimes. A transient PDO's removal is left to BthPS3's disconnect path, because forced removal adds teardown churn to the operation investigated after that crash. The one exception is <code>RemoveStaleBthPs3Children</code>: with DsHidMini absent, it removes a BthPS3 child that cannot start (CM problem 19 or 28, a devnode that kept an uninstalled driver's configuration), and BthPS3 re-creates it raw on the pad's next page. A healthy or driver-bound child is never removed.</p>
+<h3 id="windows-bluetooth-enumerator-after-a-radio-restart">Windows' Bluetooth enumerator after a radio restart<a class="headerlink" href="#windows-bluetooth-enumerator-after-a-radio-restart" title="Permanent link">&para;</a></h3>
+<p><strong>File:</strong> <code>PadForge.App/Services/Ds3DriverInstaller.Enumerator.cs</code></p>
+<p>A radio restart removes every node under the radio, Windows' Bluetooth enumerator among them: <code>BthEnum</code> is the function driver of <code>BTH\MS_BTHBRB</code> and RFCOMM's upper filter on <code>BTH\MS_RFCOMM</code>. A program that keeps one of the removed nodes open keeps <code>BthEnum.sys</code> in memory. Every later load of it then fails with <code>STATUS_DRIVER_FAILED_PRIOR_UNLOAD</code> (0xC000038E, Kernel-PnP event 219, problem 38), and no classic Bluetooth device can appear until the handles close.</p>
+<p>What was observed on the Surface Pro: turning the radio off and on left <code>BthEnum</code> unable to load, with problem 38 on <code>BTH\MS_BTHBRB</code> and <code>BTH\MS_RFCOMM</code>, because Windows' audio services still held a removed Bluetooth audio device open. A handle scan found Windows' Audio Endpoint Builder, Windows Audio and Dolby's DAX API service holding handles to <code>\Device\000085a3</code>, a device object no present node had. Restarting those three services by hand took <code>BthEnum.sys</code> out of memory, and removing the two nodes and scanning for hardware changes (<code>pnputil /remove-device</code> and <code>/scan-devices</code>) loaded it again, with no restart of Windows. <code>pnputil /restart-device</code> on a problem-38 node turned it into problem 14. The recovery below follows those steps in code. It has not yet met a stuck enumerator on hardware, and whether Windows' two audio services free the driver without Dolby's is not known.</p>
+<p><code>IsStuck</code> is true for problem 38 (<code>CM_PROB_DRIVER_FAILED_PRIOR_UNLOAD</code>) and problem 14 (<code>CM_PROB_NEED_RESTART</code>) on a node <code>IsEnumeratorNode</code> accepts. <code>ReadEnumeratorNodes</code> lists the present nodes of the <code>BTH</code> enumerator with their problem code and <code>DN_STARTED</code>.</p>
+<p><code>ReloadEnumerator(steps, state, log, now, out heldBy)</code> takes its steps through <code>IEnumeratorSteps</code>, so <code>Ds3EnumeratorRecoveryTests</code> runs their order with none of them touching the PC:</p>
+<ol>
+<li>No stuck node: the state is cleared and it returns true.</li>
+<li><code>RestartWindowsAudioServices</code> restarts Windows' Audio Endpoint Builder (<code>AudioEndpointBuilder</code>) and every running service that depends on it, Windows Audio among them, through the Service Control Manager. The dependents stop in the order <code>EnumDependentServices</code> gives. The builder stops and starts again only when all of them stopped, and each stopped dependent then starts again in reverse order. Nothing is ended by force, and a service that does not stop is left as it is. A stop gets 15 s and a start 30 s. The audio services are not restarted again within 60 s of a failed reload (<code>FailedReloadMemoryMs</code>), since a ceremony can restart the radio several times in a row.</li>
+<li>Up to three rounds (<code>ReloadAttempts</code>): a 1.5 s wait (<code>ReloadSettleMs</code>) for the old copy to leave memory, each stuck node removed (<code>PnPDevice.Uninstall</code>, as <code>pnputil /remove-device</code>), a scan for hardware changes (<code>Devcon.Refresh</code>, as <code>pnputil /scan-devices</code>), then up to 5 s (<code>ReloadStartWaitMs</code>, polled every 250 ms) for every node to report problem 0 and started. A round ends early when a node is stuck again, since the old copy is still in memory and waiting changes nothing.</li>
+<li>Still stuck: <code>RemovedDeviceHolders</code> names the programs that hold a removed device, the state records the failure and the names, and it returns false.</li>
+</ol>
+<p>The holder scan changes nothing and runs only after the audio restart and the three rounds failed. <code>PresentDeviceObjectNames</code> reads every present node's physical device object name. <code>ProcessesHoldingRemovedDevices</code> reads the system handle table (<code>NtQuerySystemInformation</code>, <code>SystemExtendedHandleInformation</code>), learns the file object type from a handle of its own on <code>NUL</code>, and copies each file handle of every process but the System and Idle processes into PadForge to read its name with <code>NtQueryObject</code> on a reader thread, since a name read can wait forever on a handle with a synchronous call pending. A reader that does not answer within 200 ms is abandoned for a new one, and the fourth abandoned reader ends the scan with what it has. The whole scan stops at 8 s (<code>HolderScanBudgetMs</code>). <code>IsRemovedDeviceName</code> matches <code>\Device\</code> and eight hexadecimal digits that no present node has. <code>DescribeProcesses</code> names each holder: a service by its display name, any other program by its file name.</p>
+<p>Two callers run it under <code>_cycleLock</code>. <code>EnsureEnumeratorLoaded</code> runs before a pairing ceremony touches the radio, since a stack left stuck earlier makes every later step fail. <code>ReloadEnumeratorAfterRestart</code> runs at the end of <code>CycleBluetoothRadio</code> and <code>RestartOffRadio</code>, and logs a failure of its own instead of throwing. Both are skipped in the test host (<code>OffLimitsForTest</code>).</p>
+<p>In <code>Ds3PairingService</code>, <code>RunPairing</code> and <code>RunMovePairing</code> call <code>EnumeratorLoaded</code> first, and <code>EnumeratorHeldAfterRestart</code> after the driver install fails and after the radio restart that follows the remembered-device record. Either sets <code>Error</code> to <code>"bluetooth-held"</code> and <code>HeldBy</code> to the names. <code>PairDeviceDialog</code> shows <code>Ds3Pair_BluetoothHeld</code> with the names, or <code>Ds3Pair_BluetoothHeldUnnamed</code> when the scan found none:</p>
+<blockquote>
+<p>Windows could not reload its Bluetooth driver, because a removed Bluetooth device is still held open by: {0}. Quit or restart each one, then try again.</p>
+<p>Windows could not reload its Bluetooth driver, because a program still holds a removed Bluetooth device open. Quit programs that play sound or use Bluetooth, then try again.</p>
+</blockquote>
 <h3 id="winusb-package-signing">WinUSB package signing<a class="headerlink" href="#winusb-package-signing" title="Permanent link">&para;</a></h3>
 <p>PadForge signs the DS3 WinUSB package on the machine that installs it. Shipping a pre-signed catalog is what broke: the one previously in the repo was signed by a prototype certificate that existed on one developer machine.</p>
 <table>
@@ -7069,7 +7156,7 @@
 </ol>
 <p><code>BindInboxWinUsb</code> binds every live node of the pad that way, then waits with the same test as the package path (<code>WaitForWinUsbBind</code>). Nodes on <code>WINUSB</code> without the active interface get the value again and a port cycle (<code>UsbPnPDevice.CyclePort</code>, the "reconnect to the same port" step of Microsoft's procedure), then one more wait. A bind that still has no active interface uninstalls each node left on <code>WINUSB</code> and re-enumerates, so the pad returns to <code>HidUsb</code>, and <code>NoteInboxBind</code> holds those instance IDs for the run: <code>IsUsbPadNeedingWinUsb</code>, which only the auto-bind calls, skips a held node (<code>InboxBindHeld</code>), while a Pair click still tries. A bind that lands releases them. <code>LastWinUsbFailure</code> reads <code>"driver-untrusted"</code> after a refused package whose inbox bind did not land, which the pairing dialog shows as <code>Ds3Pair_DriverUntrusted</code>.</p>
 <p><code>ListInboxBindings</code> names, for the driver removal, each DualShock 3 and Navigation node on <code>WINUSB</code> whose driver INF is winusb.inf itself and whose <code>DeviceInterfaceGUIDs</code> holds the DS3 GUID (<code>IsPadForgeInboxBinding</code>). A node on PadForge's package has an <code>oem*.inf</code> and goes with the package. <code>RestoreInboxBinding</code> deletes the value, uninstalls the node and re-enumerates it, and refuses in the test host (<code>OffLimitsForTest</code>).</p>
-<p>No DualShock 3 has been run through this route on ARM64. <code>Ds3InboxWinUsbTests</code> holds the classifier, the remembered refusal, the pick by hardware ID, the hold and the removal's filter.</p>
+<p>On a Surface Pro with Memory integrity on, PadForge 6.1 pairs a DualShock 3 by USB through this route and connects it over Bluetooth through BthPS3. <code>Ds3InboxWinUsbTests</code> holds the classifier, the remembered refusal, the pick by hardware ID, the hold and the removal's filter.</p>
 <h3 id="psm-patching">PSM patching<a class="headerlink" href="#psm-patching" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -7097,13 +7184,16 @@
 <p><code>EnsureConsumerParams()</code> writes <code>AutoEnableFilter=0</code>, which turns off BthPS3's own arming from its next load (the driver's default is on), so PadForge's policy decides when patching is armed. The running driver keeps its cached setting, and another consumer can still request patching. Patching rewrites new L2CAP connection requests, not existing channels or callbacks, so keeping it off while no PS3-family pad is in play reduces exposure to new connections without draining existing ones (issue #199, #204).</p>
 <p>Both the raw-PDO pair and <code>AutoEnableFilter</code> are skipped entirely when <code>IsDsHidMiniInstalled()</code> is true. <code>RawPDO=1</code> makes BthPS3 enumerate its DS3 children with no function driver, which is what PadForge needs and what DsHidMini cannot live with, since its INF binds a UMDF stack to that same child. <code>App.xaml.cs</code> also calls <code>Ds3PairingService.ReconcilePsmPatchForCrashSafety("startup")</code> on a background task at every launch. Without DsHidMini, PadForge takes ownership and arms patching only when a PS3-family pad is paired or the machine carries a DualShock 3, PS Move or Navigation controller device node, present or not. With DsHidMini installed, PadForge removes its <code>AutoEnableFilter</code> override and keeps patching armed, because DsHidMini's pads connect only while it is.</p>
 <p>BthPS3 turns patching off on filter instance 0 when it refuses a connection from a pad outside the PlayStation 3 family, such as a DualShock 4 or a DualSense, so the pad's retry reaches the inbox HID stack (<code>L2CAP.Connect.c:215-279</code> in v3.2.1). Only its <code>AutoEnableFilter</code> timer turns patching back on, so with PadForge as the owner a paired DualShock 3 was refused until PadForge started again (#602). PadForge runs that grace itself. The filter saves each radio's state as <code>BthPS3PSMPatchEnabled</code> in the radio's <code>Device Parameters</code> key on every change, and <code>PsmAutoDisableWatch</code> watches that value with <code>RegNotifyChangeKeyValue</code>, which costs nothing while it does not change. When the value drops to 0 while PadForge owns the patch, the policy wants it on, and no Wii scan holds it off, <code>PsmPatchCoordinator.BeginRefusalGrace</code> turns patching off on every filter instance. <code>ReconcilePsmPatchForCrashSafety("auto-disabled")</code> turns it back on under the radio gate after <code>AutoEnableFilterDelay</code>, never under 15 s, and any enable ends the grace sooner. Every instance matters because radio restarts can leave the filter listing a stale instance ahead of the live one, and BthPS3's own disable then misses the instance that rewrites the retry. While a PlayStation 3 family pad is paired, a pad outside the family is refused once per connection and connects on its retry, as under BthPS3's own timer.</p>
+<h3 id="the-driver-database">The driver database<a class="headerlink" href="#the-driver-database" title="Permanent link">&para;</a></h3>
+<p>Windows keeps its driver database in two keys, <code>HKLM\SYSTEM\DriverDatabase\DriverPackages</code> and <code>HKLM\DRIVERS\DriverDatabase\DriverPackages</code> (the DRIVERS hive), each package a subkey named for its <code>FileRepository</code> folder. On a desktop <code>pnputil /enum-drivers</code> listed 115 third-party packages: 74 under the first key, 69 under the second, and the two together were exactly those 115. BthPS3's packages were under the second key alone there and on an ARM64 Surface. PadForge read the first key alone before 6.1, so it took an installed BthPS3 for none, and every DualShock 3 pairing installed it again with two extra radio restarts.</p>
+<p><code>DriverPackagesKeys</code> names both keys. <code>DriverPackageFolders</code> returns the union of the folders under them, each once, and a key that cannot be read adds none. <code>HasDriverPackage(folders, inf)</code> is true when a folder starts with <code>&lt;inf&gt;_</code>. <code>ReadDriverPackages</code> reads each package once under either key, with its published INF, INF name, provider and signer. The readers that take both keys: <code>IsProfileDriverInstalled</code> (the install check), <code>IsAnyBthPs3DriverInstalled</code> (the Settings row, through <code>BthPs3Reads.PackageFolders</code>), <code>IsDsHidMiniInstalled</code> (<code>dshidmini.inf</code>), and the removal's <code>MachineState</code> through <code>ReadDriverPackages</code> (<code>BthPS3Removal.cs</code>).</p>
 <h3 id="extraction">Extraction<a class="headerlink" href="#extraction" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">ExtractDrivers</span><span class="p">()</span>
 </code></pre></div>
 <p>Copies every manifest resource whose name starts with <code>BthPS3.</code> to <code>%TEMP%\PadForge\BthPS3Drivers\</code>, turning the <code>LogicalName</code> back into a relative path. Cached in a static after the first call, re-extracting only if the directory has since vanished. Nothing deletes it: the packages are re-read on every repair and every WinUSB bind.</p>
 <h3 id="removal_1">Removal<a class="headerlink" href="#removal_1" title="Permanent link">&para;</a></h3>
 <p>Settings, Drivers, BthPS3 Bluetooth's <strong>Uninstall</strong> removes the stack. PadForge installs it without BthPS3's setup, so Windows lists no program to uninstall, and nothing else removes it. <code>BthPS3Removal</code> (<code>PadForge.App/Services/BthPS3Removal.cs</code>) reads the PC into a <code>MachineState</code> and plans from it with <code>Plan</code>, a pure function: BthPS3's own setup's product (found by its display name, <code>Nefarius BthPS3 Bluetooth Drivers</code>, in the machine's uninstall list), the <code>BthPS3PSM</code> class filter, the <code>BthPS3</code> and <code>BthPS3PSM</code> services, the <code>bthps3.inf</code>, <code>bthps3_pdo_null_device.inf</code> and <code>bthps3psm.inf</code> packages in the driver database, the two binaries under <code>System32\drivers</code>, PadForge's <code>ds3_winusb.inf</code> packages and its signing certificate. <code>UninstallBthPS3Dialog</code> shows the plan from <code>Preview</code>, and <code>Run(stopEngine)</code> stops the engine, reads the PC again and removes what it finds. On a PC that refused the package, <code>MachineState.InboxBindings</code> (from <code>ListInboxBindings</code>) adds a <code>WinUsbBinding</code> item for each DualShock 3 or Navigation node PadForge put on Windows' own WinUSB, shown as “Controller on Windows’ WinUSB driver” (<code>BthPS3Uninstall_KindWinUsbBinding</code>). It is outside the stack, so DsHidMini keeping the stack does not keep it. A controller connected over Bluetooth, or a probe that fails, still holds the whole removal while the stack would go (<code>Blocker.ControllerConnected</code>, <code>Blocker.NotChecked</code>): <code>Run</code> then removes nothing, this item included. Its step is <code>RestoreInboxBinding</code>. It has not been run on ARM64.</p>
-<p>The steps follow BthPS3's own removal, <code>UninstallDrivers</code> in <code>BthPS3Installer/CustomActions.cs</code>, in its order: the filter's class registration, the profile service's advertisement withdrawn through a radio that is on (an off radio is switched on for it, as <code>HostRadio</code>'s constructor does, and switched off again at the end), the radio off with IOCTL <code>0x411184</code> and state 4, the radio device restarted with the port cycle <code>CycleBluetoothRadio</code> uses and a wait for its interface to leave and return, each package deleted from the store (<code>DriverStore.RemoveDriver</code>), and the radio on with state 2. When BthPS3's own setup installed the stack, its uninstaller runs first (<code>msiexec /x {product} /qn /norestart</code> through <code>RunTool</code>), and the steps then act on what it left. That setup leaves the two services and their binaries, which its INFs copy to <code>System32\drivers</code> (<code>DefaultDestDir = 12</code>). PadForge deletes the services through the Service Control Manager and the binaries, and Windows finishes either at its next start while the driver is still loaded. The WinUSB packages go through <code>Devcon.DeleteDriver</code> (<code>DiUninstallDriver</code>, then <code>SetupUninstallOEMInf</code>), so a docked controller gets back the driver Windows gives it, as <code>VendorUsbDriverInstaller.Restore</code> gives a node back. The certificate leaves <code>My</code>, <code>Root</code> and <code>TrustedPublisher</code> with its private key, and stays while another package in the driver database names it as signer.</p>
+<p>The steps follow BthPS3's own removal, <code>UninstallDrivers</code> in <code>BthPS3Installer/CustomActions.cs</code>, in its order: the filter's class registration, the profile service's advertisement withdrawn through a radio that is on (an off radio is switched on for it, as <code>HostRadio</code>'s constructor does, and switched off again at the end), the radio off with IOCTL <code>0x411184</code> and state 4, the radio device restarted by <code>RestartOffRadio</code> with the restart its transport takes (<code>RestartRadioStack</code>), a wait of up to 5 s for its interface to leave and 30 s for it to return, 3 s more and the enumerator check, each package deleted from the store (<code>DriverStore.RemoveDriver</code>), and the radio on with state 2. When BthPS3's own setup installed the stack, its uninstaller runs first (<code>msiexec /x {product} /qn /norestart</code> through <code>RunTool</code>), and the steps then act on what it left. That setup leaves the two services and their binaries, which its INFs copy to <code>System32\drivers</code> (<code>DefaultDestDir = 12</code>). PadForge deletes the services through the Service Control Manager and the binaries, and Windows finishes either at its next start while the driver is still loaded. The WinUSB packages go through <code>Devcon.DeleteDriver</code> (<code>DiUninstallDriver</code>, then <code>SetupUninstallOEMInf</code>), so a docked controller gets back the driver Windows gives it, as <code>VendorUsbDriverInstaller.Restore</code> gives a node back. The certificate leaves <code>My</code>, <code>Root</code> and <code>TrustedPublisher</code> with its private key, and stays while another package in the driver database names it as signer.</p>
 <p>The stack stays while <code>IsDsHidMiniInstalled</code> is true, since DsHidMini needs it, and the preview lists it as kept. A removal that would take the stack is held as a whole, every item included, while <code>TryProbeBthPs3Children</code> finds a controller on <code>BTHPS3BUS</code> or fails, the gate <code>MayReplaceDriversNow</code> keeps for the driver update: the radio restart tears a connected controller down, which is the 0x10D bugcheck under BthPS3 2.12.0 to 3.2.0 (nefarius/BthPS3#182). What the PC holds after the steps decides each item's outcome. Each step that changes the PC asks <code>OffLimitsForTest</code> first (<code>TestHostFenceTests</code>), and <code>BthPS3RemovalTests</code> runs the plan and the run against fakes. The Settings row reads <code>IsAnyBthPs3DriverInstalled</code> on the driver status timer: either driver's service with an <code>ImagePath</code> and its package in the driver database. The service reads come first, so a PC without BthPS3 reads no driver database, and the database is read again only after a change.</p>
 <hr />
 <h2 id="controllers-windows-leaves-without-a-driver-vendorusbdriverinstaller">Controllers Windows leaves without a driver (VendorUsbDriverInstaller)<a class="headerlink" href="#controllers-windows-leaves-without-a-driver-vendorusbdriverinstaller" title="Permanent link">&para;</a></h2>
@@ -7682,7 +7772,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>HidHideController.DescribeSnapshotState</code> adds <code>STATE</code> lines after the event history when <strong>Save Snapshot</strong> on the Settings page writes it, and <code>DiagnosticsLogControl.SnapshotStateLines</code> writes the same lines to <code>diagnostics.log</code> first, never throwing:</p>
+<p><code>HidHideController.DescribeSnapshotState</code> adds <code>STATE</code> lines after the event history when <strong>Save a Snapshot…</strong> on the Settings page writes it, and <code>DiagnosticsLogControl.SnapshotStateLines</code> writes the same lines to <code>diagnostics.log</code> first, never throwing:</p>
 <table>
 <thead>
 <tr>

@@ -1512,10 +1512,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#open-when-a-text-box-is-selected" class="md-nav__link">
+  <a href="#open-for-text-boxes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Open When a Text Box Is Selected
+        Open for Text Boxes
       
     </span>
   </a>
@@ -4928,10 +4928,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#open-when-a-text-box-is-selected" class="md-nav__link">
+  <a href="#open-for-text-boxes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Open When a Text Box Is Selected
+        Open for Text Boxes
       
     </span>
   </a>
@@ -5149,7 +5149,7 @@
 <li>Open a controller from the sidebar and click <strong>Macros &amp; Menus</strong>.</li>
 <li>Click the plus button beside <strong>Menus</strong> (<strong>New Menu</strong>), then in the <strong>Opens</strong> block set <strong>Style</strong> to <strong>Keyboard</strong>.</li>
 <li>Pick a <strong>Layout</strong>.</li>
-<li>Set <strong>Opens With</strong> to the input that opens it, or turn on <strong>Open When a Text Box Is Selected</strong>.</li>
+<li>Set <strong>Opens With</strong> to the input that opens it, or turn on <strong>Open for Text Boxes</strong>.</li>
 </ol>
 <p>A new keyboard has no <strong>Opens With</strong> input, so nothing opens it until you set one. Switching a menu to <strong>Keyboard</strong> moves its <strong>Screen Position</strong> to the bottom of the screen (Y 100) and its <strong>Engage Deadzone</strong> to 50, when those still hold a ring's defaults (Y 50, deadzone 25). Switching back restores the ring's defaults the same way. Values you set yourself stay.</p>
 <hr />
@@ -5227,8 +5227,8 @@
 </tbody>
 </table>
 <p>The time takes 50 to 10,000 ms. An input already held when PadForge first sees the menu waits for its release before it can act.</p>
-<h3 id="open-when-a-text-box-is-selected">Open When a Text Box Is Selected<a class="headerlink" href="#open-when-a-text-box-is-selected" title="Permanent link">&para;</a></h3>
-<p>With <strong>Open When a Text Box Is Selected</strong> on, the keyboard opens when focus moves into a text box in a Windows app or a browser, and closes when focus leaves text boxes. Moving from one text box to another opens it again if you closed it in the first. It leaves alone a keyboard that opened another way. A text box is an edit control or a document that is not read-only.</p>
+<h3 id="open-for-text-boxes">Open for Text Boxes<a class="headerlink" href="#open-for-text-boxes" title="Permanent link">&para;</a></h3>
+<p>With <strong>Open for Text Boxes</strong> on, the keyboard opens when focus moves into a text box in a Windows app or a browser, and closes when focus leaves text boxes. Moving from one text box to another opens it again if you closed it in the first. It leaves alone a keyboard that opened another way. A text box is an edit control or a document that is not read-only.</p>
 <p>It is off by default. PadForge learns where focus is through UI Automation, and a focus watcher makes every program that answers UI Automation report each focus change. That costs the browser CPU on every focus change, and Firefox answers through a slow proxy (Mozilla bug 1777875). PadForge listens only while at least one enabled keyboard menu has this on.</p>
 <p>Games draw their own text boxes, which UI Automation cannot see. In a game, open the keyboard with <strong>Opens With</strong>, or with its layer when <strong>Layer Holds the Menu Open</strong> is on.</p>
 <p>When several menus ask for text boxes, the first enabled one in slot order, and in each slot's menu order, whose layer is open takes it.</p>
@@ -5481,7 +5481,7 @@
 <p>The <strong>Menu Overlay</strong> rows under the menu's <strong>More</strong> fold are the ones every menu has: <strong>Screen Position X</strong> and <strong>Screen Position Y</strong> (in percent of the main display's work area), <strong>Size</strong> (10% to 400%) and <strong>Opacity</strong> (5% to 100%). The <strong>Layer</strong> rows sit in the same fold. Dragging the keyboard's top bar or corner grip, or holding <strong>Move the Keyboard (Hold)</strong>, sets them too. A keyboard larger than the work area shrinks to fit, so its close button stays on screen.</p>
 <hr />
 <h2 id="the-desktop-starter-and-steam-imports">The Desktop starter and Steam imports<a class="headerlink" href="#the-desktop-starter-and-steam-imports" title="Permanent link">&para;</a></h2>
-<p>The <strong>Desktop</strong> <a href="../../guides/starter-profiles/">starter profile</a> carries a keyboard menu named Keyboard, in the Grid layout with its default controls, opened by X on press. That is where Valve's desktop scheme puts Show Keyboard. <strong>Open When a Text Box Is Selected</strong> is off.</p>
+<p>The <strong>Desktop</strong> <a href="../../guides/starter-profiles/">starter profile</a> carries a keyboard menu named Keyboard, in the Grid layout with its default controls, opened by X on press. That is where Valve's desktop scheme puts Show Keyboard. <strong>Open for Text Boxes</strong> is off.</p>
 <p>A <a href="../../guides/steam-workshop-import/">Steam Workshop</a> config's Show Keyboard binding imports as a keyboard menu. Its input becomes <strong>Opens With</strong>, with a second input held with it when the binding had one, and the trigger threshold of a half-axis input as the press point. Steam's Long Press, Double Press and Release activators become <strong>On Long Press</strong>, <strong>On Double Press</strong> and <strong>On Release</strong> with their times, so a short press of the same input keeps its own binding. The binding's layer becomes the menu's <strong>Layer</strong>. The menu goes on one slot, the Xbox slot when the import made one, so a split config does not answer one press twice.</p>
 <hr />
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">&para;</a></h2>

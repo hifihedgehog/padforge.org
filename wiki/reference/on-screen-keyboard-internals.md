@@ -10,7 +10,7 @@ For the user-facing side see [On-Screen Keyboard](../features/on-screen-keyboard
 | `PadForge.Engine/Menus/MenuDefinitionEntry.cs` | `MenuKind.Keyboard` (2) and the keyboard attributes of a `<Menu>`. |
 | `PadForge.App/Common/Input/InputManager.OnScreenKeyboard.cs` | The runtime: Step 2's filter, the menu records, the tick, Opens With and the layer, opening, closing and holding controllers at rest. |
 | `InputManager.OnScreenKeyboard.Output.cs` | Types Through: Windows Input, a Keyboard + Mouse slot's keyboard, or the menu's own HIDMaestro keyboard. |
-| `InputManager.OnScreenKeyboard.TextFocus.cs` | Open When a Text Box Is Selected: the watcher's reports, read by the tick. |
+| `InputManager.OnScreenKeyboard.TextFocus.cs` | Open for Text Boxes: the watcher's reports, read by the tick. |
 | `PadForge.App/Common/Input/OnScreenKeyboard/OskModel.cs` | `OskStyle`, `OskSettings`, `IOskLayout`, `IOskOutput`, `OskKey`, and `OskLayoutFrame`: the physical key frame, the symbols page and the wheel's sets. |
 | `OskEngine.cs` | `OskControlState`, `OskBoard` and `OskEngine`: selection, typing, modifiers, pages, the wheel and suggestions. No Windows state. |
 | `OskWindows.cs` | `OskWindowsLayout` (the layout read with `ToUnicodeEx`), `OskWindowsKeyboard` (foreground layout and repeat timing), `OskWindowsOutput` (key events for `SendInput`). |
@@ -19,7 +19,7 @@ For the user-facing side see [On-Screen Keyboard](../features/on-screen-keyboard
 | `OskView.cs` | The immutable snapshot the window draws. |
 | `PadForge.App/Views/OnScreenKeyboardWindow.xaml(.cs)` | The window: keys, hint bar, close button, top-bar drag and corner grip. |
 | `PadForge.App/Services/InputService.OnScreenKeyboard.cs` | The UI-timer leg: hands the poll thread the layout and repeat timing, draws the snapshot, saves what the window and the keyboard's own keys changed. |
-| `PadForge.App/ViewModels/MenuEditorItem.Keyboard.cs` | The keyboard rows of the menu editor in the controller page's Macros & Menus section: Layout, Opens With, Opens On and Open When a Text Box Is Selected in the Opens block, the Keyboard block's rows, and Keyboard Controls under them. The same Opens With and Opens On rows serve a Radial Ring and a Touch Grid (#603). |
+| `PadForge.App/ViewModels/MenuEditorItem.Keyboard.cs` | The keyboard rows of the menu editor in the controller page's Macros & Menus section: Layout, Opens With, Opens On and Open for Text Boxes in the Opens block, the Keyboard block's rows, and Keyboard Controls under them. The same Opens With and Opens On rows serve a Radial Ring and a Touch Grid (#603). |
 
 ---
 

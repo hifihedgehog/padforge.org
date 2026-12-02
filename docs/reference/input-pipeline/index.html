@@ -8067,7 +8067,7 @@
 <tr>
 <td><code>InputManager.OnScreenKeyboard.TextFocus.cs</code></td>
 <td>Step 4b</td>
-<td>The text-focus watcher (UI Automation) that opens a keyboard menu with <strong>Open When a Text Box Is Selected</strong>. It listens only while a menu asks</td>
+<td>The text-focus watcher (UI Automation) that opens a keyboard menu with <strong>Open for Text Boxes</strong>. It listens only while a menu asks</td>
 </tr>
 <tr>
 <td><code>InputManager.TwitchChat.cs</code></td>
@@ -11568,7 +11568,7 @@ Clamps <code>short.MinValue</code> to <code>short.MaxValue</code> to avoid overf
 <ol>
 <li><code>RefreshKeyboardMenus</code> lists the enabled keyboard menus of every created slot four times a second, and <code>ReconcileMenuKeyboards</code> makes or retires the HIDMaestro keyboards they ask for (see <a href="#on-screen-keyboard-output-566">Step 5</a>).</li>
 <li>The window's clicks (<code>OskCommand</code>: a key, a wheel position or Close) are dequeued and applied to the engine (<code>OskEngine</code>). A click carries the shape of the keys it landed on, and one whose keys have since moved types nothing.</li>
-<li>If the keyboard is open, the owner menu's controls are read (<code>ReadControls</code>). <code>ReadMenuInputs</code> then reads every keyboard menu's <strong>Opens With</strong> input, a press, a long press or a double press by the macro trigger rules, and its layer, and <code>ReadTextFocus</code> takes the UI Automation focus state that <strong>Open When a Text Box Is Selected</strong> asks for. A press of Opens With that a control reading the same input takes on the same poll belongs to the control. Requests go through <code>HandleKeyboardRequest</code>: <code>OpenKeyboard</code> (which masks the controllers, see <a href="#on-screen-keyboard-mask-566">Step 2</a>) or <code>CloseKeyboard</code>.</li>
+<li>If the keyboard is open, the owner menu's controls are read (<code>ReadControls</code>). <code>ReadMenuInputs</code> then reads every keyboard menu's <strong>Opens With</strong> input, a press, a long press or a double press by the macro trigger rules, and its layer, and <code>ReadTextFocus</code> takes the UI Automation focus state that <strong>Open for Text Boxes</strong> asks for. A press of Opens With that a control reading the same input takes on the same poll belongs to the control. Requests go through <code>HandleKeyboardRequest</code>: <code>OpenKeyboard</code> (which masks the controllers, see <a href="#on-screen-keyboard-mask-566">Step 2</a>) or <code>CloseKeyboard</code>.</li>
 <li>An open keyboard closes when a restricted Remote Link peer starts feeding its slot (<code>IsSlotRestricted</code>), since the keyboard types on this PC.</li>
 <li><code>e.Tick(_oskState, now)</code> runs the engine, the word suggestions go to <code>OskPredictor</code> on a worker and come back by version, and <code>OskView.Build</code> publishes what the window draws whenever the engine's version changes and at least every 100 ms.</li>
 <li><code>ApplyOutput()</code> sends what the keyboard typed.</li>

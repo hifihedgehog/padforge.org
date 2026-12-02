@@ -6976,7 +6976,7 @@
 <ul>
 <li><code>OskModel.cs</code>, <code>OskEngine.cs</code>, <code>OskView.cs</code>. How the keyboard is laid out and driven, what its controls and pointers read each tick, and each key as the window draws it. <code>InputManager.OnScreenKeyboard.cs</code> runs it on the poll thread</li>
 <li><code>OskPredictor.cs</code>. Word suggestions from Windows' own text prediction (<code>Windows.Data.Text.TextPredictionGenerator</code>), asked off the poll thread</li>
-<li><code>OskTextFocusWatcher.cs</code>. UI Automation focus events for <strong>Open When a Text Box Is Selected</strong>, subscribed only while a menu asks</li>
+<li><code>OskTextFocusWatcher.cs</code>. UI Automation focus events for <strong>Open for Text Boxes</strong>, subscribed only while a menu asks</li>
 <li><code>OskWindows.cs</code>. The keyboard layout of the window being typed into, read once per layout with <code>ToUnicodeEx</code></li>
 <li>Engine <code>Menus/KeyboardMenu.cs</code> holds the layouts and the control defaults (<code>KeyboardMenuDefaults</code>), and <code>Menus/MenuHotbar.cs</code> runs Steam Input's hotbar mode on four inputs. App <code>Views/OnScreenKeyboardWindow.xaml(.cs)</code> is the window, and <code>Views/OverlayPlacement.cs</code> places it, the Screen Overlay and the Touchpad Overlay on a monitor in DPI units</li>
 </ul>
@@ -7411,7 +7411,7 @@
 <tr>
 <td><code>InputManager.OnScreenKeyboard.cs</code>, <code>.Output.cs</code>, <code>.TextFocus.cs</code></td>
 <td>Steps 2–5</td>
-<td>The On-Screen Keyboard (#566): its runtime on the poll thread, where its keys go (Types Through), and Open When a Text Box Is Selected</td>
+<td>The On-Screen Keyboard (#566): its runtime on the poll thread, where its keys go (Types Through), and Open for Text Boxes</td>
 </tr>
 <tr>
 <td><code>InputManager.Crosshairs.cs</code></td>
@@ -7579,7 +7579,7 @@
 <h3 id="16-twitch-chat-connection-twitchchatclient-on-demand">16. Twitch Chat Connection (TwitchChatClient, on demand)<a class="headerlink" href="#16-twitch-chat-connection-twitchchatclient-on-demand" title="Permanent link">&para;</a></h3>
 <p><code>TwitchChatClient</code> (#555) is not a dedicated <code>Thread</code>. While the Twitch Chat row is on, <code>RunAsync</code> loops as a task on the thread pool, reconnecting after a failed session. See <a href="../twitch-chat-internals/">Twitch Chat Internals</a>.</p>
 <h3 id="17-text-focus-watcher-osktextfocuswatcher-on-demand">17. Text Focus Watcher (OskTextFocusWatcher, on demand)<a class="headerlink" href="#17-text-focus-watcher-osktextfocuswatcher-on-demand" title="Permanent link">&para;</a></h3>
-<p><code>OskTextFocusWatcher</code> (#566) subscribes to UI Automation's focus event on a background thread named <code>PadForge text focus</code>, and only while a keyboard menu has <strong>Open When a Text Box Is Selected</strong> on, because a focus watcher costs every program that answers UI Automation a query per focus change.</p>
+<p><code>OskTextFocusWatcher</code> (#566) subscribes to UI Automation's focus event on a background thread named <code>PadForge text focus</code>, and only while a keyboard menu has <strong>Open for Text Boxes</strong> on, because a focus watcher costs every program that answers UI Automation a query per focus change.</p>
 <h3 id="thread-safety-summary">Thread Safety Summary<a class="headerlink" href="#thread-safety-summary" title="Permanent link">&para;</a></h3>
 <table>
 <thead>

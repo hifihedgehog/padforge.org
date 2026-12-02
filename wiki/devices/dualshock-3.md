@@ -15,7 +15,7 @@ Connect the controller with a USB cable and it works right away. PadForge binds 
 
 One exception: if another PlayStation controller driver is already installed, PadForge leaves the controller to it and stays out of the way. Uninstall the other driver to let PadForge read the pad.
 
-PadForge signs its WinUSB driver package on your PC with a certificate it makes there. A PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, can refuse that package even with the certificate trusted. PadForge then binds the pad to Windows' own WinUSB driver instead, where Device Manager lists it as **WinUsb Device**, and offers its own package again only after it restarts. No DualShock 3 has been run on ARM64 with this build.
+PadForge signs its WinUSB driver package on your PC with a certificate it makes there. A PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, can refuse that package even with the certificate trusted. PadForge then binds the pad to Windows' own WinUSB driver instead, where Device Manager lists it as **WinUsb Device**, and offers its own package again only after it restarts. On a Surface Pro with Memory integrity on, PadForge 6.1 pairs a DualShock 3 by USB and connects it over Bluetooth through BthPS3.
 
 ---
 
@@ -32,6 +32,30 @@ Bluetooth needs a one-time pairing. The controller has to be on a USB cable for 
 7. Click **Done** to close.
 
 After this, press **PS** any time to reconnect. You pair once.
+
+### A Bluetooth radio that is not on USB
+
+Pairing restarts the PC's Bluetooth radio so its drivers pick up the new pairing record. Your other Bluetooth devices drop for a few seconds and reconnect. How PadForge restarts the radio depends on how it is attached. A radio on USB has its USB port cycled. Any other radio, such as a Surface Pro's, which sits on Windows' BthMini driver, is removed and found again by Windows, the way BthPS3's own installer restarts it. No restart of Windows is needed either way.
+
+Windows can refuse to remove the radio while a program or a driver is using it. PadForge then waits 3 seconds and tries once more. If Windows refuses again, the radio keeps running without the restart, and the diagnostics log says so.
+
+### When Windows' Bluetooth enumerator is stuck
+
+A radio restart removes every Bluetooth device under the radio. If a program keeps one of those removed devices open, as Windows' audio services can do with a Bluetooth audio device, Windows can't load its Bluetooth enumerator again, and no Bluetooth controller can appear until the program lets go.
+
+PadForge checks for this before a pairing touches the radio and after every radio restart. When the enumerator is stuck, PadForge restarts Windows' Audio Endpoint Builder and the running services that depend on it, Windows Audio among them, then removes the stuck Bluetooth devices and has Windows scan for them again, up to three times. It ends no program by force. A PlayStation Move or Navigation pairing takes the same steps.
+
+If the enumerator still does not load, pairing stops with one of two messages. When PadForge finds what holds the removed device, it names each one, a service by its display name and any other program by its file name:
+
+> Windows could not reload its Bluetooth driver, because a removed Bluetooth device is still held open by: *names*. Quit or restart each one, then try again.
+
+Quit or restart each program or service it names, then click **Pair** again.
+
+When it finds none:
+
+> Windows could not reload its Bluetooth driver, because a program still holds a removed Bluetooth device open. Quit programs that play sound or use Bluetooth, then try again.
+
+Quit programs that play sound or use Bluetooth, then click **Pair** again. If pairing keeps stopping, start a [Q&A discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) with the file from **Save a Snapshot…** in [Settings](../features/settings.md).
 
 <!-- SCREENSHOT: devices-ds3 -->
 ![A paired DualShock 3 on the Devices page, with its Bluetooth link and its Used By chips](../images/devices-ds3.png)
@@ -139,6 +163,7 @@ When PadForge starts and finds a PlayStation Bluetooth driver older than the one
 
 - **The pad doesn't show up over USB.** Another PlayStation controller driver may own it. Uninstall that driver, then reconnect the cable.
 - **Bluetooth won't connect after pairing.** Finish the USB pairing first, then unplug and press **PS**. The controller connects on a button press, not on its own. Right after a DualShock 4 or a DualSense connects, wait 15 seconds and press **PS** again.
+- **Pairing stops with "Windows could not reload its Bluetooth driver".** A program holds a Bluetooth device the radio restart removed. See [When Windows' Bluetooth enumerator is stuck](#when-windows-bluetooth-enumerator-is-stuck).
 - **The controller keeps reconnecting after you're done with it.** Remove it from the [Devices](../features/devices.md) list to clear the pairing.
 
 ---

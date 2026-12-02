@@ -63,7 +63,7 @@ PadForge reads the screen through Windows' Desktop Duplication. Where that canno
 
 While Windows holds the desktop, for a UAC prompt or the lock screen, the light keeps its last color and the card says *Windows is holding the screen for now, so the light keeps its last color.* PadForge tries again at least once a second.
 
-When neither way runs, the card says *PadForge can’t read the screen on this PC right now and keeps trying. Save Snapshot in Settings records the reason.* The waits between tries grow to 8 seconds. **Save a Snapshot…** on the [Settings](settings.md) page writes the reason Windows gave. A capture that ends three times in a row with no picture also brings that line up.
+When neither way runs, the card says *PadForge can’t read the screen on this PC right now and keeps trying. Save a Snapshot in Settings records the reason.* The waits between tries grow to 8 seconds. **Save a Snapshot…** on the [Settings](settings.md) page writes the reason Windows gave. A capture that ends three times in a row with no picture also brings that line up.
 
 A display change, such as a new resolution, an HDR switch or a display unplugged, rebuilds the capture. The light keeps its last color meanwhile, and the card shows no line unless the rebuild fails.
 

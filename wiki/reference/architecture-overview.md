@@ -770,7 +770,7 @@ Driving games send their telemetry over UDP, and Assetto Corsa publishes it in s
 
 - `OskModel.cs`, `OskEngine.cs`, `OskView.cs`. How the keyboard is laid out and driven, what its controls and pointers read each tick, and each key as the window draws it. `InputManager.OnScreenKeyboard.cs` runs it on the poll thread
 - `OskPredictor.cs`. Word suggestions from Windows' own text prediction (`Windows.Data.Text.TextPredictionGenerator`), asked off the poll thread
-- `OskTextFocusWatcher.cs`. UI Automation focus events for **Open When a Text Box Is Selected**, subscribed only while a menu asks
+- `OskTextFocusWatcher.cs`. UI Automation focus events for **Open for Text Boxes**, subscribed only while a menu asks
 - `OskWindows.cs`. The keyboard layout of the window being typed into, read once per layout with `ToUnicodeEx`
 - Engine `Menus/KeyboardMenu.cs` holds the layouts and the control defaults (`KeyboardMenuDefaults`), and `Menus/MenuHotbar.cs` runs Steam Input's hotbar mode on four inputs. App `Views/OnScreenKeyboardWindow.xaml(.cs)` is the window, and `Views/OverlayPlacement.cs` places it, the Screen Overlay and the Touchpad Overlay on a monitor in DPI units
 
@@ -1052,7 +1052,7 @@ The engine thread reads `SettingsManager` without referencing the WPF-dependent 
 | `InputManager.TwitchChat.cs` | Step 1 | Twitch chat (#555), Phase 1i3: the Twitch Chat row's lifecycle, the Game Telemetry row's shape |
 | `InputManager.WinUsbKeyboards.cs` | Step 1 | Keyboards and mice bound to WinUSB (#549): a worker finds and opens them on the sweep's cadence, and the poll thread registers and retires their rows |
 | `InputManager.Touchpads.cs` | Step 1 helper | Precision touchpads PadForge reads alone: the captured touchpad's motion and buttons fed to its mouse row |
-| `InputManager.OnScreenKeyboard.cs`, `.Output.cs`, `.TextFocus.cs` | Steps 2–5 | The On-Screen Keyboard (#566): its runtime on the poll thread, where its keys go (Types Through), and Open When a Text Box Is Selected |
+| `InputManager.OnScreenKeyboard.cs`, `.Output.cs`, `.TextFocus.cs` | Steps 2–5 | The On-Screen Keyboard (#566): its runtime on the poll thread, where its keys go (Types Through), and Open for Text Boxes |
 | `InputManager.Crosshairs.cs` | Step 4b helper | The Toggle Crosshair, Toggle Magnifier and Magnifier (While Held) macros (#585), carried out on the UI thread |
 | `InputManager.PressureRows.cs` | Steps 3–5 | The button pressure rows (discussion #476): Step 3 reads them per device, Step 4 keeps the harder press per button, and Step 5 hands them to the DualShock 3 (SIXAXIS): Full virtual controller |
 | `InputManager.TouchController.cs`, `.TouchControllerPress.cs` | Device rows | The Touch Controller's device (#599): the service registers its row as a program's device is registered, and Press Rumble's pulses per slot |
@@ -1223,7 +1223,7 @@ Each display a Screen Color lighting mode reads (#559) gets a background thread 
 
 ### 17. Text Focus Watcher (OskTextFocusWatcher, on demand)
 
-`OskTextFocusWatcher` (#566) subscribes to UI Automation's focus event on a background thread named `PadForge text focus`, and only while a keyboard menu has **Open When a Text Box Is Selected** on, because a focus watcher costs every program that answers UI Automation a query per focus change.
+`OskTextFocusWatcher` (#566) subscribes to UI Automation's focus event on a background thread named `PadForge text focus`, and only while a keyboard menu has **Open for Text Boxes** on, because a focus watcher costs every program that answers UI Automation a query per focus change.
 
 ### Thread Safety Summary
 

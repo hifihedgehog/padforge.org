@@ -16,7 +16,7 @@ The keyboard window never takes focus, so the program you type into keeps it. It
 1. Open a controller from the sidebar and click **Macros & Menus**.
 2. Click the plus button beside **Menus** (**New Menu**), then in the **Opens** block set **Style** to **Keyboard**.
 3. Pick a **Layout**.
-4. Set **Opens With** to the input that opens it, or turn on **Open When a Text Box Is Selected**.
+4. Set **Opens With** to the input that opens it, or turn on **Open for Text Boxes**.
 
 A new keyboard has no **Opens With** input, so nothing opens it until you set one. Switching a menu to **Keyboard** moves its **Screen Position** to the bottom of the screen (Y 100) and its **Engage Deadzone** to 50, when those still hold a ring's defaults (Y 50, deadzone 25). Switching back restores the ring's defaults the same way. Values you set yourself stay.
 
@@ -59,9 +59,9 @@ An analog input gets a press point, 50% of its travel unless you change it.
 
 The time takes 50 to 10,000 ms. An input already held when PadForge first sees the menu waits for its release before it can act.
 
-### Open When a Text Box Is Selected
+### Open for Text Boxes
 
-With **Open When a Text Box Is Selected** on, the keyboard opens when focus moves into a text box in a Windows app or a browser, and closes when focus leaves text boxes. Moving from one text box to another opens it again if you closed it in the first. It leaves alone a keyboard that opened another way. A text box is an edit control or a document that is not read-only.
+With **Open for Text Boxes** on, the keyboard opens when focus moves into a text box in a Windows app or a browser, and closes when focus leaves text boxes. Moving from one text box to another opens it again if you closed it in the first. It leaves alone a keyboard that opened another way. A text box is an edit control or a document that is not read-only.
 
 It is off by default. PadForge learns where focus is through UI Automation, and a focus watcher makes every program that answers UI Automation report each focus change. That costs the browser CPU on every focus change, and Firefox answers through a slow proxy (Mozilla bug 1777875). PadForge listens only while at least one enabled keyboard menu has this on.
 
@@ -211,7 +211,7 @@ The **Menu Overlay** rows under the menu's **More** fold are the ones every menu
 
 ## The Desktop starter and Steam imports
 
-The **Desktop** [starter profile](../guides/starter-profiles.md) carries a keyboard menu named Keyboard, in the Grid layout with its default controls, opened by X on press. That is where Valve's desktop scheme puts Show Keyboard. **Open When a Text Box Is Selected** is off.
+The **Desktop** [starter profile](../guides/starter-profiles.md) carries a keyboard menu named Keyboard, in the Grid layout with its default controls, opened by X on press. That is where Valve's desktop scheme puts Show Keyboard. **Open for Text Boxes** is off.
 
 A [Steam Workshop](../guides/steam-workshop-import.md) config's Show Keyboard binding imports as a keyboard menu. Its input becomes **Opens With**, with a second input held with it when the binding had one, and the trigger threshold of a half-axis input as the press point. Steam's Long Press, Double Press and Release activators become **On Long Press**, **On Double Press** and **On Release** with their times, so a short press of the same input keeps its own binding. The binding's layer becomes the menu's **Layer**. The menu goes on one slot, the Xbox slot when the import made one, so a split config does not answer one press twice.
 

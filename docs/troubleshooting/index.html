@@ -3114,6 +3114,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dualshock-3-pairing-stops-on-a-held-bluetooth-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DualShock 3 Pairing Stops on a Held Bluetooth Device
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#controller-detected-but-not-mapping" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5355,6 +5366,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dualshock-3-pairing-stops-on-a-held-bluetooth-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DualShock 3 Pairing Stops on a Held Bluetooth Device
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#controller-detected-but-not-mapping" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6076,8 +6098,17 @@
 <li>A DualShock 3 pairs over WinUSB. PadForge signs its own WinUSB driver package for the pad with a certificate it makes on the PC, and every x64 PC pairs through that package. An ARM64 Surface Pro with Memory integrity on refused it for its signature, with the certificate trusted.</li>
 <li>When Windows refuses the package for its signature, PadForge binds the pad to Windows' own WinUSB driver instead and carries on from there. It does not offer its package again until PadForge restarts. A Navigation controller takes the same path.</li>
 <li>If Windows' own WinUSB driver does not take the pad either, the pairing dialog reads "Windows will not install PadForge’s USB driver for the DualShock 3, because its signing certificate is not trusted on this PC." Start a <a href="https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a">Q&amp;A discussion</a> with the file from <strong>Save a Snapshot…</strong> (<a href="#logs-and-diagnostics">Logs and diagnostics</a>).</li>
-<li>No DualShock 3 has been run on ARM64 with this build. The fallback is built from Microsoft's procedure for binding WinUSB to a device with no driver package of its own, and it is untested on that hardware.</li>
+<li>On a Surface Pro with Memory integrity on, PadForge 6.1 pairs a DualShock 3 by USB and connects it over Bluetooth through BthPS3. The fallback follows Microsoft's procedure for binding WinUSB to a device with no driver package of its own.</li>
 <li><strong>Uninstall</strong> on the <strong>BthPS3 Bluetooth</strong> row in <a href="../features/settings/">Settings</a>, under <strong>Drivers</strong>, lists each pad left on Windows' driver as "Controller on Windows’ WinUSB driver" and puts it back on its own driver.</li>
+</ol>
+<hr />
+<h2 id="dualshock-3-pairing-stops-on-a-held-bluetooth-device">DualShock 3 Pairing Stops on a Held Bluetooth Device<a class="headerlink" href="#dualshock-3-pairing-stops-on-a-held-bluetooth-device" title="Permanent link">&para;</a></h2>
+<p><strong>Pairing a DualShock 3, a PlayStation Move or a Navigation controller stops with a message that Windows could not reload its Bluetooth driver.</strong></p>
+<ol>
+<li>Pairing restarts the Bluetooth radio, which removes every Bluetooth device under it. A program that keeps one of those devices open stops Windows from loading its Bluetooth enumerator again, and no Bluetooth controller can appear. PadForge restarts Windows' audio services and has Windows find the devices again before it gives up (<a href="../devices/dualshock-3/#when-windows-bluetooth-enumerator-is-stuck">DualShock 3</a>).</li>
+<li>"Windows could not reload its Bluetooth driver, because a removed Bluetooth device is still held open by: <em>names</em>. Quit or restart each one, then try again." Quit or restart each program or service the message names, then click <strong>Pair</strong> again.</li>
+<li>"Windows could not reload its Bluetooth driver, because a program still holds a removed Bluetooth device open. Quit programs that play sound or use Bluetooth, then try again." Quit programs that play sound or use Bluetooth, then click <strong>Pair</strong> again.</li>
+<li>If pairing keeps stopping, start a <a href="https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a">Q&amp;A discussion</a> with the file from <strong>Save a Snapshot…</strong> (<a href="#logs-and-diagnostics">Logs and diagnostics</a>).</li>
 </ol>
 <hr />
 <h2 id="controller-detected-but-not-mapping">Controller Detected but Not Mapping<a class="headerlink" href="#controller-detected-but-not-mapping" title="Permanent link">&para;</a></h2>
@@ -6949,7 +6980,11 @@
 </tr>
 <tr>
 <td>DualShock 3 package refused on a Code Integrity PC</td>
-<td>PadForge falls back to Windows' own WinUSB driver. Untested on ARM64 with this build</td>
+<td>PadForge falls back to Windows' own WinUSB driver</td>
+</tr>
+<tr>
+<td>DualShock 3 pairing: "Windows could not reload its Bluetooth driver"</td>
+<td>Quit or restart the programs it names, or programs that play sound or use Bluetooth, then Pair again</td>
 </tr>
 <tr>
 <td>Shift layer stuck or won't engage</td>
