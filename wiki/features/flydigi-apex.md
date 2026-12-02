@@ -20,7 +20,9 @@ The Apex 4 shares its IDs with the Vader 3 and Vader 4, and the Apex 6 Pro share
 
 An Apex 4 in Xbox mode is an Xbox 360 controller to Windows, and PadForge drives none of this in that mode. Switch it to DInput mode with its own switch.
 
-A pad that does not answer is asked again after 5 seconds, then every 30 seconds. Until it answers, SDL reads and rumbles it. PadForge keeps the model a pad answered with on its device record, so its cards stay on the controller page while the pad sleeps.
+SDL asks a first-generation pad, any pad on the 04B4:2412 IDs the Apex 4 shares with the Vader pads, for its device type at the start, and names the Apex 4 and its editions (device types 84, 86, 87, 92, 93, 102, 103 and 104) as an Apex 4 with its gyro and accelerometer. When that question goes unanswered, SDL asks again while the pad sends input, at once and then after waits that double from 1 second to 30, and reconnects the pad once as the model it names. The pad keeps its row on the Devices page through that reconnect. SDL gives a Vader 3 in DInput mode its gyro and accelerometer too, with the Vader 3 Pro's scales, since no source measures the Vader 3's own. An Apex 4 whose Space Station profile maps no gyro sends zero in every motion byte, so SDL reports a still gyro and no gravity.
+
+A pad that does not answer PadForge is asked again after 5 seconds, then every 30 seconds. Until it answers, SDL reads and rumbles it. PadForge keeps the model a pad answered with on its device record, so its cards stay on the controller page while the pad sleeps.
 
 ---
 
@@ -92,6 +94,8 @@ The Apex 4 and Apex 5 have a 160 by 80 color screen, and so does an Apex 6 Pro w
 | **Profile Name** | The active profile's name as it is when you send. |
 | **Profile Number** | The active profile's place in the profile list. The Default profile is 0. |
 
+Text goes to the screen in bold Segoe UI, as large as fits, on as many lines as its words need. Text too long for the screen keeps the lines that fit and ends in an ellipsis. With Galactic Basic as PadForge's language, it goes in Aurebesh.
+
 **Fit** sets how a picture meets the screen: **Fill the Screen** cuts off what does not fit, **Show the Whole Picture** leaves black bars, and **Stretch to the Screen** takes the screen's shape. The preview shows the frames that go out, decoded back. A line under it gives the frame count and about how long the send takes. Nothing reaches the pad until you click **Send**. The pad keeps the picture until the next send, through profile switches too.
 
 | Model | Frames at most | Time per frame |
@@ -106,7 +110,7 @@ The screen takes a picture by cable only. A pad on its receiver or dongle gets *
 
 **Apex 5 and Apex 6 Pro.** PadForge switches the pad's screen chip to its update mode. A USB serial port appears beside the pad, PadForge writes the picture through it, and the pad restarts on its own about 15 seconds after the picture is in. The status line then reads *Sent. The controller shows the picture once it has restarted.*
 
-**Apex 4.** The screen takes a picture in Xbox mode only. Before the send PadForge asks you to confirm, and to unplug every other Xbox 360 controller, since the driver change moves every device with those IDs. PadForge then switches the pad to Xbox mode, checks that it came back as the one new Xbox 360 device and that its USB product string names Flydigi, moves it from Windows' Xbox driver to WinUSB, and checks that it answers as an Apex 4 before anything else is sent. After the send, whether it finished, was stopped or got no answer, PadForge switches the pad back to DInput mode and gives it back to Windows' Xbox driver. A send that a crash cut off is given back the next time PadForge starts.
+**Apex 4.** The screen takes a picture in Xbox mode only. Before the send PadForge asks you to confirm, and to unplug every other Xbox 360 controller, since the driver change moves every device with those IDs. PadForge then switches the pad to Xbox mode, checks that it came back as the one new Xbox 360 device and that its USB product string names Flydigi, moves it from Windows' Xbox driver to WinUSB, and checks that it answers as an Apex 4 before anything else is sent. After the send, whether it finished, was stopped or got no answer, PadForge switches the pad back to DInput mode and gives it back to Windows' Xbox driver. A send that a crash cut off is given back the next time PadForge starts. On a PC that refuses PadForge's own WinUSB driver package, such as an ARM64 Surface with Memory integrity on, the pad goes to Windows' own WinUSB driver for the send instead. No Apex 4 has been sent a picture that way.
 
 Each Send uses PadForge's connection to the pad as it is at that moment. A send makes the pad leave and come back, so a second send from the same dialog uses the new connection.
 
@@ -118,7 +122,7 @@ Each failure has its own line in the dialog:
 
 | The dialog says | What happened |
 |---|---|
-| The screen's port did not appear. | The serial port never showed up within 30 seconds. |
+| The screen’s port did not appear. | The serial port never showed up within 30 seconds. |
 | More than one controller screen is waiting for a picture. | Two update ports are present, so PadForge does not know which is this pad's. |
 | The screen’s port did not open. Close Flydigi Space Station and send again. | The port refused to open while Flydigi Space Station runs. Without Space Station running, the line asks you to switch the pad off and on instead. |
 | The screen stopped answering. | The pad's screen chip gave no reply. |
@@ -145,6 +149,7 @@ Space Station's service talks to the pad over the same vendor interface. While i
 ## Limits
 
 - No Flydigi pad was run with this build. The byte layouts and timings come from tools whose authors ran them on the pads.
+- An Apex 4 whose Space Station profile maps no gyro sends no motion. The Vader 3 reads with the Vader 3 Pro's motion scales, since its own are unmeasured.
 - The screen takes a picture by cable only.
 - An Apex 4 send switches the pad to Xbox mode and moves it to WinUSB for the send, and needs every other Xbox 360 controller unplugged. The check that the pad in Xbox mode names Flydigi in its product string rests on no reference: none records that string.
 - No reference ran the Apex 5 or Apex 6 Pro screen upload on Windows. It relies on Windows' own serial driver taking the update port.
@@ -167,4 +172,4 @@ Space Station's service talks to the pad over the same vendor interface. While i
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

@@ -1,8 +1,8 @@
-# Import from reWASD and DS4Windows
+# Import from reWASD, DS4Windows and DSX
 
-*Turn a reWASD `.rewasd` config or a DS4Windows profile `.xml` into an ordinary PadForge profile, after a preview of what came across.*
+*Turn a reWASD `.rewasd` config, a DS4Windows profile `.xml` or a DSX profile `.dsx` into an ordinary PadForge profile, after a preview of what came across.*
 
-PadForge reads both tools' files directly. You pick or drop the file, a preview lists every binding with its status, and **Import** adds the result to your profile list as a new profile. Nothing runs and nothing changes until you click **Import**, and the profile you have loaded stays loaded.
+PadForge reads all three tools' files directly. You pick or drop the file, a preview lists every binding with its status, and **Import** adds the result to your profile list as a new profile. Nothing runs and nothing changes until you click **Import**, and the profile you have loaded stays loaded.
 
 ---
 
@@ -12,26 +12,27 @@ PadForge reads both tools' files directly. You pick or drop the file, a preview 
 
 Three ways in, all from the **Profiles** page:
 
-- Click **Get Profiles** and open **Import a File**. **Import…** in its foot, or a click on its drop zone, opens a file dialog. The dialog's first filter, **Profiles**, shows `.pfprofile`, `.rewasd` and `.xml` files together. The other filters narrow it to PadForge profiles, reWASD, DS4Windows, or all files. A file dropped on that zone imports too.
+- Click **Get Profiles** and open **Import a File**. **Import…** in its foot, or a click on its drop zone, opens a file dialog. The dialog's first filter, **Profiles**, shows `.pfprofile`, `.rewasd`, `.xml` and `.dsx` files together. The other filters narrow it to PadForge profiles, reWASD, DS4Windows, DSX, or all files. A file dropped on that zone imports too.
 - Click the dashed drop tile after the last profile card (**Drop a profile file here**). It opens **Get Profiles** on **Import a File**.
-- Drag the file from Explorer onto the profile cards. The dashed **Drop to Import Profile** overlay appears while a `.pfprofile`, `.rewasd` or `.xml` file is over them. Dropping several files imports each one in turn.
+- Drag the file from Explorer onto the profile cards. The dashed **Drop to Import Profile** overlay appears while a `.pfprofile`, `.rewasd`, `.xml` or `.dsx` file is over them. Dropping several files imports each one in turn.
 
-The dialog adds the two tools' profile folders to its places pane when they exist on this PC:
+The dialog adds the three tools' profile folders to its places pane when they exist on this PC:
 
 | Tool | Folder |
 |---|---|
 | reWASD | `C:\Users\Public\Documents\reWASD\Profiles` (the shared Documents folder) |
 | DS4Windows | `%APPDATA%\DS4Windows\Profiles` (the per-user install) |
+| DSX | `DSX_Savefile\Configuration Files\Controller Profiles` in DSX's folder, `steamapps\common\DSX`, in each Steam library, and in a beta build's folder inside it |
 
-A DS4Windows build that keeps its profiles beside its own executable is not added. Browse to its `Profiles` folder yourself.
+A DS4Windows build that keeps its profiles beside its own executable is not added. Browse to its `Profiles` folder yourself. DSX rewrites its profile files when it exits, so exit it from its tray icon first to bring over the settings it holds now. DSX 3.1 and later save `.dsx` files. Profiles from DSX 3.0 and earlier did not carry over to 3.1, and PadForge does not read them either.
 
-PadForge decides what a file is from its contents, never from the extension. A file that opens with `{` is read as reWASD JSON. An XML file has to have a `DS4Windows` root element. Anything else is refused. On the **Import a File** tab the reason shows under the drop zone and the window stays open. A file dropped on the profile cards gives the reason on the message line at the foot of the window:
+PadForge decides what a file is from its contents, never from the extension. A file that opens with `{` is read as JSON: a DSX profile when it holds DSX's `profile_type` and `controller_general` sections, a reWASD config otherwise. An XML file has to have a `DS4Windows` root element. Anything else is refused. On the **Import a File** tab the reason shows under the drop zone and the window stays open. A file dropped on the profile cards gives the reason on the message line at the foot of the window:
 
 | Message | When |
 |---|---|
 | "PadForge could not read that file." | The file is missing or locked. |
 | "That file is too large to be a profile." | It is over 16 MB, or a reWASD file holds more than 64 shifts, more than 5000 entries in one table, or an input set of more than four inputs. |
-| "That file is not a PadForge, reWASD or DS4Windows profile." | It is neither tool's format, or its contents are malformed. |
+| "That file is not a PadForge, reWASD, DS4Windows or DSX profile." | It is none of these formats, or its contents are malformed. |
 | "That file declares a document type, which a profile never needs, so PadForge did not read it." | The XML carries a DTD. |
 | "That file is not in the reWASD format PadForge reads, schema 3." | A reWASD file whose `schemaVersion` is not 3. |
 
@@ -78,11 +79,11 @@ Import adds a new profile and does not load it. Your active profile stays as it 
 
 ### What the profile holds
 
-- **Slots.** One controller slot per virtual controller the file uses, then one **Keyboard + Mouse** slot when anything sends keys or mouse. A reWASD Xbox 360 pad becomes an Xbox 360 slot, Xbox One over Bluetooth an Xbox One S slot, DualShock 4 and DualShock 3 the PlayStation presets of the same name, and Switch Pro a Nintendo slot. A DS4Windows profile whose output is DS4 gets a DualShock 4 slot, any other an Xbox 360 slot, and a `DinputOnly` profile gets no controller slot.
+- **Slots.** One controller slot per virtual controller the file uses, then one **Keyboard + Mouse** slot when anything sends keys or mouse. A reWASD Xbox 360 pad becomes an Xbox 360 slot, Xbox One over Bluetooth an Xbox One S slot, DualShock 4 and DualShock 3 the PlayStation presets of the same name, and Switch Pro a Nintendo slot. A DS4Windows profile whose output is DS4 gets a DualShock 4 slot, any other an Xbox 360 slot, and a `DinputOnly` profile gets no controller slot. A DSX profile gets the controller DSX emulated, Xbox 360, DualShock 4, DualSense or DualSense Edge, and Native Mode gets no controller slot.
 - **Devices.** Keyboard and mouse inputs read **All Keyboards (Merged)** and **All Mice (Merged)**, so they work the moment the profile loads, on any PC. Assign your controller to the controller slots on the [Devices](../features/devices.md) page.
 - **Games.** reWASD's process names become the profile's executables. For DS4Windows, every program in `Auto Profiles.xml` (one folder above `Profiles`) that names this profile for a controller becomes one.
-- **The name.** reWASD's app name, else its comment, else "Game - Config" when the file sits in reWASD's own `Profiles\Game\Controller` folder, else the file name. DS4Windows profiles keep their file name.
-- **Tuning.** Stick and trigger curves, motor strength, the gyro dead zone, the touchpad's glide and the battery light's colors apply to the controller you assign, unless that controller already has its own setting.
+- **The name.** reWASD's app name, else its comment, else "Game - Config" when the file sits in reWASD's own `Profiles\Game\Controller` folder, else the file name. DS4Windows profiles keep their file name. DSX profiles keep the name DSX gave them. The names the import writes itself, for a layer, a macro or a profile with no name, are in PadForge's interface language.
+- **Tuning.** Stick and trigger curves, motor strength, the gyro dead zone, the touchpad's glide, the battery light's colors, the player LEDs and their brightness, the mic LED and the headphone volume apply to the controller you assign, unless that controller already has its own setting. A mic LED that follows the PC's mute follows the PC's default microphone.
 
 ---
 
@@ -124,6 +125,24 @@ Import adds a new profile and does not load it. Your active profile stays as it 
 | Steering wheel emulation | The controller's lean on the named axis. |
 | Rumble boost below 100 and the idle disconnect | The motor strength and idle disconnect time. |
 
+## From DSX
+
+| DSX | In PadForge |
+|---|---|
+| Virtual controller | Xbox 360, DualShock 4, DualSense or DualSense Edge. A DualSense or Edge whose subtype has audio becomes the preset with audio, **DualSense (PS5): Full** for the DualSense. Native Mode makes no controller slot. |
+| A control with no binding | Sends its own output, as DSX does, unless its stick, motion or touchpad mode is Disabled. |
+| Stick inversion and swapped sticks | The stick rows invert, and swapped sticks drive each other's outputs. |
+| Dead zones | A trigger's start and end become its dead zone and range. A simple stick dead zone becomes the stick's radial or axial dead zone. An advanced zone's dead zone, anti-dead zone and saturation become the stick's dead zone, anti-dead zone and range, and its Range scales the output. |
+| Adaptive triggers | Each mode a DSX profile saves, played as an [adaptive trigger effect](../features/adaptive-triggers.md) by an **Always** macro: Feedback, Weapon, Vibration, Slope Feedback, both Multiple Position modes, Bow, Galloping, Machine, Custom Trigger Value and DSX's named presets. Each saved trigger preset other than the one in force becomes a macro to bind. |
+| Stick modes | Stick to Mouse, Stick to Scroll, Flick Stick, WASD, the arrow keys, custom keys, and the D-pad scheme of Stick to Controller Buttons. MMO mode holds a mouse button while the stick is pushed. Disabled sends nothing. |
+| Motion | Motion to Mouse, Motion to Left or Right Stick at DSX's full speed in degrees per second, Motion to Keyboard and Motion to Controller Buttons, with DSX's axis switches and MMO mode. An axis the profile turns off binds nothing. Disabled sends nothing. A PlayStation slot keeps the controller's motion while DSX passes it through, which Disabled never does. |
+| Touchpad | Passthrough feeds a PlayStation slot's touchpad. Touchpad to Mouse moves the pointer, and Press to Left Click clicks. Disabled sends nothing. |
+| Lightbar | Static, breathing, strobe, the color cycle and the battery light at DSX's brightness, played by an **Always** macro. |
+| Player LEDs and mic LED | The controller's player LEDs and their brightness, and the mic LED solid, pulsing, off, or following the PC's mute. |
+| Rumble and headset volume | Rumble off, and the controller's headphone volume. |
+| Passthrough switches | While DSX lets the game set the lights or the adaptive triggers, PadForge leaves them to the game too. |
+| Button Mapping | Bindings on the D-pad: keys, mouse buttons, held shortcuts, turbo and profile switches. A binding that mutes its input stops the input's own output. A binding on any other button shows on its line with what it sends, so you can map it by hand. |
+
 ---
 
 ## What reads Partial or Skipped
@@ -140,7 +159,7 @@ The reasons below are condensed from the preview's text, which names the control
 | Partial | reWASD sent this controller to another device through an adapter. | PadForge plays it on this PC. Remote Link sends it to another PC running PadForge. |
 | Partial | Nothing in this file opens this layer. Under Mappings, right-click the layer and pick Configure Activator. | Give the layer a button with **Configure Activator…** in the layer's right-click menu, in the controller page's **Mappings** section. |
 | Partial | Its sub-menus became more slots on one ring. | None. Every action is still on the ring. |
-| Partial | The radial menu commits when the stick re-centers or the layer ends. reWASD's Apply button is not used. | None. |
+| Partial | Commits when the stick re-centers or the layer ends. reWASD’s Apply button is not used. | None. The line sits under the radial menu. |
 | Partial | reWASD keeps its crosshairs in its own settings, not in the config. Set yours up on the Crosshair page. | The button toggles a PadForge crosshair. Set its look on the **Crosshair** page under Extras. |
 | Partial | The movement speed or flick did not come across. | Set the speed on the slot. |
 | Partial | PadForge reads Gyro Left and Right from roll and Lean from yaw, reWASD's default. The file does not record whether reWASD's Preferences swapped them. | Swap the rows if your reWASD did. |
@@ -151,7 +170,17 @@ The reasons below are condensed from the preview's text, which names the control
 | Partial | A stick direction reads the stick before its rotation, or before its zones and curve. DS4Windows read it after. | None. |
 | Partial | DS4Windows shapes a radial stick, or the gyro dead zone, by the angle of the push. | A straight push plays the same. A diagonal one differs. |
 | Partial | Scroll, tap or an absolute region on the touchpad did not come across. Set them under Motion & Touch. | Set them in the controller page's **Motion & Touch** section. |
-| Partial or Skipped | This setting did not come across, followed by its name. | Covers settings with no published unit or counterpart: reWASD's report rate, virtual USB hub, extended inputs, macro time unit and some stick and mouse settings, and DS4Windows' extra gyro buttons beyond the first, the touchpad's Release button mode, rotation and threshold, the gyro mouse threshold, the gyro stick's maximum output and other entries. |
+| Partial | DSX does not publish its input numbers. Published DSX profiles use 41 to 44 as the D-pad, so PadForge reads them that way. | None. |
+| Partial | DSX gives no unit for this, so PadForge uses its own. | DSX's mouse, scroll, flick, touchpad and motion speeds, MMO mode, rumble intensity, its press thresholds and its light timings. Tune them on the slot. |
+| Partial | DSX does not publish what its setting does, so PadForge uses its own, with the setting named. | An advanced zone, a flick curve, direction zones and a roll axis. |
+| Partial | DSX lets the game set this while its passthrough switch is on, so PadForge leaves it to the game too. | Set a light or a trigger effect in PadForge if the game sends none. |
+| Partial | In Native Mode with Send Data to Device off, DSX sends nothing of its own to the controller. | None. |
+| Partial | DSX does not publish how its turbo times each press, followed by the wait PadForge uses. | Change the macro's repeat delay. |
+| Partial | No published DSX profile shows a custom key, so PadForge reads it the way Windows names keys. | Check the key. |
+| Partial | DSX does not publish which way its motion axes turn. PadForge reads X as pitch, Y as yaw and Z as roll. | Invert a row if a direction is the wrong way. |
+| Partial | PadForge plays a game’s DualSense haptics on the controller’s own actuators when it can, and as rumble when it cannot. | None. |
+| Partial | DSX switches to this preset from a shortcut. Its macro is in the controller’s Macros & Menus section, ready to bind. | Give the macro a button. |
+| Partial or Skipped | This setting did not come across, followed by its name. | Covers settings with no published unit or counterpart: reWASD's report rate, virtual USB hub, extended inputs, macro time unit and some stick and mouse settings, and DS4Windows' extra gyro buttons beyond the first, the touchpad's Release button mode, rotation and threshold, the gyro mouse threshold, the gyro stick's maximum output and other entries, and DSX's saved lightbar and haptics presets, a trigger end at or below its start, a lightbar section with no color mode and its game feedback passthrough switch turned off. |
 | Skipped | PadForge reads the gyro’s direction past one threshold, and reWASD gives no unit for a gyro zone’s edge. | Map the gyro in the controller page's **Mappings** section. |
 | Skipped | In Tilt mode, reWASD’s Lean is a turn around the vertical axis, and a motion sensor gives no angle for that turn. | None. |
 | Skipped | An Xbox virtual controller has no motion. | Pick a PlayStation or Nintendo controller type to send motion. |
@@ -160,7 +189,11 @@ The reasons below are condensed from the preview's text, which names the control
 | Skipped | Stick jitter and shaking, or analog key actuation points, did not come across. | None. |
 | Skipped | A macro cannot press this input, followed by its name. A row under Mappings can. | Map it as a row. |
 | Skipped | Steering wheel emulation did not come across. Map the wheel under Mappings. | DS4Windows named an axis PadForge does not know. Map the wheel in the controller page's **Mappings** section. |
-| Skipped | PadForge has no such setting, followed by its name. | DS4Windows' rumble auto-stop, mouse acceleration, button-to-mouse speed, stick fuzz, square stick, anti-snapback, delta acceleration, low-battery flash and charging light. |
+| Skipped | PadForge has no such setting, followed by its name. | DS4Windows' rumble auto-stop, mouse acceleration, button-to-mouse speed, stick fuzz, square stick, anti-snapback, delta acceleration, low-battery flash and charging light, and DSX's low-battery flash, enhanced rumble, game feedback level, audio to haptics, the modes that play an input or the rumble as haptics, Dynamic Rumble Sync, random light colors, middle battery colors and its mic button's PC microphone mute. |
+| Skipped | DSX stores this as numbers it does not publish, followed by the numbers. | A DSX button binding off the D-pad, a speed button or a haptics button list. The line says what the binding sent, so map it on the right button. |
+| Skipped | No published DSX profile uses this mode, followed by its name. | Set the mode up in PadForge. |
+| Skipped | DSX does not write a binding like this one, so the file was changed outside DSX. | None. |
+| Skipped | PadForge keeps Master Volume in its app settings, outside any profile. | DSX's speaker volume. Set **Master Volume** in the controller page's **Audio** section. |
 | Skipped | This profile names a special action missing from `Actions.xml` beside its Profiles folder, followed by its name. | Copy `Actions.xml` along with the profile and import again. |
 | Skipped | An unknown input, output, command or controller button. | The row names it. |
 
@@ -176,4 +209,4 @@ The reasons below are condensed from the preview's text, which names the control
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

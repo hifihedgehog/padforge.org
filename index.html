@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PadForge: Make any input look like any controller</title>
     <meta name="description" content="Free Windows app. Plug a steering wheel into a game that only takes Xbox pads. Use a DualSense in a game that ignores it. Map a phone over Wi-Fi. PadForge maps any input to any virtual controller games can use.">
-    <meta name="keywords" content="PadForge, controller mapper, gamepad mapper, virtual controller, Xbox emulator, DualSense PC, HIDMaestro, x360ce alternative, reWASD alternative, free controller remapper, racing wheel emulation, flight stick, MIDI controller, Remote Link, share controller between PCs, controller speaker audio, wheel force feedback, MIDI input, Steam Deck virtual controller, Steam Controller, head tracking, OpenTrack, OpenXR, VR controller input, Logitech G-keys, Razer Chroma, Logitech LIGHTSYNC, handheld PC buttons, Legion Go, ROG Ally, wheel centering, crosshair overlay, screen magnifier, Flydigi Apex, SInput">
+    <meta name="keywords" content="PadForge, controller mapper, gamepad mapper, virtual controller, Xbox emulator, DualSense PC, HIDMaestro, x360ce alternative, reWASD alternative, free controller remapper, racing wheel emulation, flight stick, MIDI controller, Remote Link, share controller between PCs, controller speaker audio, wheel force feedback, MIDI input, Steam Deck virtual controller, Steam Controller, head tracking, OpenTrack, OpenXR, VR controller input, Logitech G-keys, Razer Chroma, Logitech LIGHTSYNC, handheld PC buttons, Legion Go, ROG Ally, wheel centering, crosshair overlay, screen magnifier, Flydigi Apex, SInput, touch screen controller, RivaTuner overlay, custom themes, AutoHotkey, controller automation">
     <meta property="og:title" content="PadForge: Make any input look like any controller">
     <meta property="og:description" content="Free Windows app. Plug a steering wheel into a game that only takes Xbox pads. Use a DualSense in a game that ignores it. Map a phone over Wi-Fi. PadForge maps any input to any virtual controller games can use.">
     <meta property="og:image" content="https://padforge.org/assets/logo.png">
@@ -80,10 +80,11 @@
 <section class="section-tight" id="arm">
     <div class="container">
         <div class="section-head section-head-c" style="margin-bottom:0">
-            <p class="kicker reveal">New in 6.0</p>
+            <p class="kicker reveal">Since 6.0</p>
             <h2 class="display-m reveal" data-d="1">Windows on ARM<br>works now.</h2>
-            <p class="lede lede-center reveal" data-d="2">PadForge has shipped an ARM64 build since 4.5.1, but its virtual controllers did not work there. In 6.0 every Xbox, PlayStation, Nintendo and Extended virtual controller works on Windows 11 on ARM64 through HIDMaestro 2.3.0, and HidHide keeps your real controller out of the game. Tested on a Surface Pro with a Snapdragon X2 Plus.</p>
-            <p class="dc-foot reveal" data-d="3" style="margin-top:1.6rem">Something not working, on ARM or anywhere else? Tell us right away: start a <a href="https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a">Q&amp;A discussion</a> or ask on <a href="https://discord.gg/qawTZHVhNH">Discord</a>.</p>
+            <p class="lede lede-center reveal" data-d="2">PadForge has shipped an ARM64 build since 4.5.1, but its virtual controllers did not work there. Since 6.0 every Xbox, PlayStation, Nintendo and Extended virtual controller works on Windows 11 on ARM64 through HIDMaestro, and HidHide keeps your real controller out of the game. Tested on a Surface Pro with a Snapdragon X2 Plus.</p>
+            <p class="dc-foot reveal" data-d="3" style="margin-top:1.6rem">A PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, refuses PadForge’s own USB driver package. PadForge then puts a DualShock 3, and the controllers it reads through WinUSB such as the Wii U GameCube adapter, on Windows’ own WinUSB driver. No DualShock 3 or other such controller has run that way on ARM64 yet.</p>
+            <p class="dc-foot reveal" data-d="3">Something not working, on ARM or anywhere else? Tell us right away: start a <a href="https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a">Q&amp;A discussion</a> or ask on <a href="https://discord.gg/qawTZHVhNH">Discord</a>.</p>
             <p class="dc-foot reveal" data-d="3">Razer Sensa HD haptics, Logitech G-keys and SteamVR input wait on ARM64 libraries from their vendors. <a href="/docs/start/installation/#windows-on-arm">Windows on ARM in the docs</a>.</p>
         </div>
     </div>
@@ -110,7 +111,7 @@
 
             <div class="manifest reveal" data-d="1">
                 <div class="mf"><b>Sixteen virtual controllers</b><span>Xbox, PlayStation, Nintendo, Steam, VR, MIDI, keyboard and mouse</span></div>
-                <div class="mf"><b>Polling up to 10,000 Hz</b><span>Set in hertz, from 60 up, 1,000 by default, and per profile</span></div>
+                <div class="mf"><b>Polling up to 10,000 Hz</b><span>Levels from 125 Hz or a rate of your own from 60, picked for your PC the first time the engine runs, and per profile</span></div>
                 <div class="mf"><b>Native wheel force feedback</b><span>Logitech, Fanatec and Thrustmaster, in the wheel’s own protocol, centered the way a car’s steering is</span></div>
                 <div class="mf"><b>Gyro at Steam Input parity</b><span>Flick stick, dual threshold smoothing, real-world calibration</span></div>
                 <div class="mf"><b>Macros with action sequences</b><span>Record a trigger, fire on a condition, fine-tune the timing on screen</span></div>
@@ -128,9 +129,13 @@
                 <div class="mf"><b>Buttons your handheld hides</b><span>Press a rear paddle once and PadForge learns it</span></div>
                 <div class="mf"><b>Lights that follow the pad</b><span>Mice, keyboards, headsets and mousepads take their virtual controller’s lighting</span></div>
                 <div class="mf"><b>Crosshairs and a magnifier</b><span>Up to ten crosshairs over your game, and a lens like a sniper scope</span></div>
+                <div class="mf"><b>A pad on your touch screen</b><span>Buttons, sticks and a D-pad you place over the game, mapped like any controller</span></div>
+                <div class="mf"><b>Overlays while you play</b><span>Layers, profile switches and device connections, inside the game through RivaTuner when it runs</span></div>
+                <div class="mf"><b>Launchers, scripts and assistants</b><span>AutoHotkey, Python, PowerShell, plugins and assistant programs, each at a level you allow</span></div>
+                <div class="mf"><b>Your game’s colors</b><span>Starter themes, your own from a picture, or a Steam game’s look while its profile is active</span></div>
                 <div class="mf"><b>Flydigi Apex and SInput pads</b><span>Apex triggers, lights and screens, and Hand Held Legend’s SInput protocol in and out</span></div>
                 <div class="mf"><b>Rumble in your mouse</b><span>The MX Master 4 and the Rival 500, 700 and 710 take their virtual controller’s rumble</span></div>
-                <div class="mf"><b>109 languages</b><span>Arabic, Persian, Urdu and Central Kurdish laid out right to left</span></div>
+                <div class="mf"><b>112 languages</b><span>Arabic, Persian, Urdu and Central Kurdish laid out right to left</span></div>
                 <div class="mf"><b>Works with screen readers</b><span>Tested with NVDA. Every control the Tab key reaches has a name, and tiles, curves and dialogs work from the keyboard</span></div>
             </div>
         </div>
@@ -193,6 +198,12 @@
             <div class="morph-fam" id="morphFam">Xbox Series</div>
         </div>
         <div class="swatches" id="swatches" role="tablist" aria-label="Controller finishes"></div>
+        <div class="details reveal" data-d="2" style="max-width:760px; margin:3.2rem auto 0">
+            <details class="detail">
+                <summary>The whole app in your game’s colors</summary>
+                <div class="detail-body">The Appearance card in Settings picks the look: Dark, Light, System Default, a starter theme, or one of your own. <b>New Theme…</b> builds one from your own colors and a picture, from a Steam game or a file, and PadForge keeps every line of text readable on it. A theme is a .pftheme file. <b>Add Theme…</b> lists one where it is and copies nothing, and <b>Save a Copy…</b> writes the picked theme to a file you can change or share. Turn on <b>Wear the Game’s Look</b> on a game’s profile and PadForge shows that game’s picture and colors while the profile is active, with your theme back when another profile is. The game’s picture comes from Steam with Community Configs on. Windows high contrast overrides every theme.</div>
+            </details>
+        </div>
     </div>
 </section>
 
@@ -284,7 +295,7 @@
     <div class="container">
         <div class="stat-grid">
             <div class="stat reveal"><div class="stat-n">16</div><div class="stat-l">Virtual controllers at once</div></div>
-            <div class="stat reveal" data-d="1"><div class="stat-n">2,687</div><div class="stat-l">Devices known by USB identity</div></div>
+            <div class="stat reveal" data-d="1"><div class="stat-n">2,721</div><div class="stat-l">Devices known by USB identity</div></div>
             <div class="stat reveal" data-d="2"><div class="stat-n">344</div><div class="stat-l">Device profiles</div></div>
             <div class="stat reveal" data-d="3"><div class="stat-n">10,000<em>Hz</em></div><div class="stat-l">Top polling rate</div></div>
             <div class="stat reveal" data-d="4"><div class="stat-n">$0</div><div class="stat-l">Forever, no paywall</div></div>
@@ -313,6 +324,10 @@
             <details class="detail">
                 <summary>Buttons your handheld hides</summary>
                 <div class="detail-body">Handheld gaming PCs and gaming laptops carry rear paddles, menu keys, and wheels that Windows never presents as part of a controller. Turn on <b>Enable Handheld PC Buttons</b> in Settings, then press one when the Learn dialog asks for it. PadForge samples the idle state first, so a sensor byte that moves on its own can never be mistaken for a button. Then it watches the keyboard, every vendor HID report, and every system event for whatever your press changed. Name it and it binds like any other button. There is no table of models inside the app, so a handheld that ships tomorrow is learned the same way. One owner’s learned set exports to a file that seeds every machine of that model. The same toggle adds the machine’s own gyroscope as a motion device, for handhelds that keep the sensor in the tablet.</div>
+            </details>
+            <details class="detail">
+                <summary>Several devices at once, and a tidier list</summary>
+                <div class="detail-body">Ctrl+click or Shift+click picks several devices on the Devices page. Drag them onto a controller together, or use the one panel they share: <b>Used By</b> for all of them, <b>Hide from List</b>, <b>Copy Details</b> and <b>Remove Devices</b>. <b>Hide from List</b> moves a device to the <b>Hidden</b> fold at the end of the list and changes nothing else: a hidden device keeps working for its controllers, macros, scripts and recordings, and games still see it.</div>
             </details>
             <details class="detail">
                 <summary>G-keys that stay out of every other program</summary>
@@ -344,7 +359,7 @@
             </details>
             <details class="detail">
                 <summary>Controllers Windows cannot read on its own</summary>
-                <div class="detail-body">Bluetooth LE pads, the iCade, serial I-Force wheels with their force feedback, DJI RC remotes, clone Xbox 360 receivers, the Ring-Con, light guns, train controllers and arcade I/O boards: PadForge’s SDL3 build reads them, and binds the driver most of them need on its own. 286 more pads get a named layout from the community SDL_GameControllerDB.</div>
+                <div class="detail-body">Bluetooth LE pads, the iCade, serial I-Force wheels with their force feedback, DJI RC remotes, clone Xbox 360 receivers, the Ring-Con, light guns, train controllers and arcade I/O boards: PadForge’s SDL3 build reads them, and binds the driver most of them need on its own. 310 more pads get a named layout from the community SDL_GameControllerDB, and <b>Update Now</b> on the Controller Database card in Settings downloads the mappings that file gained since this version of PadForge. A new one is used at first only for a controller nothing else reads as a gamepad and no virtual controller uses yet.</div>
             </details>
         </div>
     </div>
@@ -356,9 +371,9 @@
         <div class="moment moment-split flip">
             <div class="moment-copy">
                 <p class="kicker reveal">Switch</p>
-                <h2 class="display-m reveal" data-d="1">Your reWASD and DS4Windows profiles come with you.</h2>
+                <h2 class="display-m reveal" data-d="1">Your reWASD, DS4Windows and DSX profiles come with you.</h2>
                 <p class="lede reveal" data-d="2">
-                    Open a reWASD config or a DS4Windows profile. PadForge lists every binding
+                    Open a reWASD config, a DS4Windows profile or a DSX profile. PadForge lists every binding
                     before it changes anything, each one Clean, Partial or Skipped with its
                     reason, and one click makes it an ordinary PadForge profile.
                 </p>
@@ -370,7 +385,7 @@
                     </details>
                     <details class="detail">
                         <summary>Layers, presses, macros and the lightbar</summary>
-                        <div class="detail-body">reWASD’s shifts become shift layers under their own names. Single, double, triple and long presses become macros that keep the file’s wait times, turbo and toggles stay turbo and toggles, radial menus stay radial menus, and the lightbar plays its color or its pattern on each layer. A DS4Windows profile brings its shift modifiers, the special actions in its Actions.xml, its gyro and touchpad output modes, its lightbar, its adaptive trigger effects and its two-stage triggers.</div>
+                        <div class="detail-body">reWASD’s shifts become shift layers under their own names. Single, double, triple and long presses become macros that keep the file’s wait times, turbo and toggles stay turbo and toggles, radial menus stay radial menus, and the lightbar plays its color or its pattern on each layer. A DS4Windows profile brings its shift modifiers, the special actions in its Actions.xml, its gyro and touchpad output modes, its lightbar, its adaptive trigger effects and its two-stage triggers. A DSX profile brings the controller DSX emulated, its dead zones, its adaptive trigger modes, its stick, motion and touchpad modes, its lightbar, player LEDs and mic LED, and its D-pad bindings.</div>
                     </details>
                     <details class="detail">
                         <summary>Keyboard and mouse work on any PC</summary>
@@ -382,7 +397,7 @@
                     </details>
                     <details class="detail">
                         <summary>Where your files already are</summary>
-                        <div class="detail-body"><b>Import a File</b>, under <b>Get Profiles</b>, lists reWASD’s shared profile folder and DS4Windows’ own when this PC has them. A file dragged onto the Profiles page imports the same way, and several dropped files import in turn. <a href="/docs/guides/profile-import/">How the import reads each tool, row by row</a>.</div>
+                        <div class="detail-body"><b>Import a File</b>, under <b>Get Profiles</b>, lists reWASD’s shared profile folder, DS4Windows’ own and DSX’s in each Steam library when this PC has them. A file dragged onto the Profiles page imports the same way, and several dropped files import in turn. <a href="/docs/guides/profile-import/">How the import reads each tool, row by row</a>.</div>
                     </details>
                 </div>
             </div>
@@ -445,7 +460,7 @@
                     </details>
                     <details class="detail">
                         <summary>Radial menus and hotbars, with your own icons</summary>
-                        <div class="detail-body">A radial or grid menu hangs off a button, and its cells fire a key, a controller button, or one of the slot’s macros by name. A hotbar is Steam Input’s: one row of cells that one input shows and hides, two step through and a fourth fires. A macro cell is an extra trigger rather than a copy, so a While Held macro runs for as long as the cell is held and the macro’s own layer scope still applies. Every cell is also a mapping source in its own right, which means a cell with no binding of its own can still drive a row elsewhere. Icons come from a .pficons package, a zip of images PadForge reads without ever unpacking it. Add one someone made, or build one from loose files. An exported profile carries the packages its menus use.</div>
+                        <div class="detail-body">A radial or grid menu opens with <b>Opens With</b>: any input on a device assigned to the slot, a touchpad gesture or a menu cell included, or two inputs held together. <b>Opens On</b> decides how that press opens and closes the menu, and <b>Steer With</b> moves the highlight. While the menu is open, the Steer With input keeps its own mappings, so a stick that turns the camera still turns it. The cells fire a key, a controller button, or one of the slot’s macros by name. A hotbar is Steam Input’s: one row of cells that <b>Show or Hide</b> brings up, <b>Previous</b> and <b>Next</b> step through and <b>Fire</b> fires, and Show or Hide can be two inputs held together too. A macro cell is an extra trigger rather than a copy, so a While Held macro runs for as long as the cell is held and the macro’s own layer scope still applies. Every cell is also a mapping source in its own right, which means a cell with no binding of its own can still drive a row elsewhere. Icons come from a .pficons package, a zip of images PadForge reads without ever unpacking it. Add one someone made, or build one from loose files. An exported profile carries the packages its menus use.</div>
                     </details>
                     <details class="detail">
                         <summary>A keyboard you type on with the controller</summary>
@@ -534,7 +549,7 @@
             </details>
             <details class="detail">
                 <summary>Game mods made for DSX, with no DSX</summary>
-                <div class="detail-body">Fan mods give the Grand Theft Auto games, Red Dead Redemption 2, Skyrim, Fallout 4 and others adaptive triggers, and they send their effects to a program named DSX. Turn on <b>Accept DSX Game Mods</b> on the Game Mods page in Extras and PadForge takes its place: a mod’s trigger effects, lightbar, player lights and mute light play on the PlayStation controllers on your virtual controllers, with no DSX installed. Mods written for DualSenseY, DSZ or the DS4Windows fork that speaks the same protocol work too.</div>
+                <div class="detail-body">Fan mods give the Grand Theft Auto games, Red Dead Redemption 2, Skyrim, Fallout 4 and others adaptive triggers, and they send their effects to a program named DSX. Turn on <b>Accept DSX Game Mods</b> on the Game Mods page in Extras and PadForge takes its place: a mod’s trigger effects, lightbar, player lights and mute light play on the DualSense and DualShock 4 controllers on your virtual controllers, with no DSX installed. Mods written for DualSenseY, DSZ or the DS4Windows fork that speaks the same protocol work too.</div>
             </details>
             <details class="detail">
                 <summary>Sound through the controller speaker</summary>
@@ -550,7 +565,7 @@
             </details>
             <details class="detail">
                 <summary>The rest of the desk follows the pad</summary>
-                <div class="detail-body">Assign a mouse or keyboard to a virtual controller, turn on <b>Control This Device’s Lighting</b> in its Lights &amp; Sound section, and it takes the controller’s lighting with the same modes a DualSense lightbar has. PadForge lights 1,572 RGB keyboards, mice, headsets and other devices over USB itself, in the protocols OpenRGB, OpenRazer, SignalRGB’s plugins and QMK document, and Windows Dynamic Lighting devices over HID LampArray. Where a device’s lights are known one by one, the <b>Key Colors</b> card paints them key by key on each shift layer, a <b>Set Key Colors</b> macro colors chosen keys for as long as you set, and <b>Map Key Lights</b> names a light by the key you press under it. While Razer Synapse, SteelSeries GG, Logitech G HUB or Logitech Gaming Software runs, that brand’s devices light through it, and the ASUS Aura, MSI Mystic Light and Corsair iCUE rows light through those makers’ SDKs. On a virtual DualSense, DualSense Edge or DualShock 4, a game that paints the lightbar paints every device the controller lights. This release adds the ROG Falchion Ace 75 HE key by key, Cooler Master’s MK721 and CK721 LINE, the Roccat Kone XTD and the light bars of the Corsair K70 PRO MINI WIRELESS, and none of these has run against PadForge yet. <a href="/docs/devices/supported/#rgb-keyboards-mice-and-other-lit-devices">Every lit device, by name</a>.</div>
+                <div class="detail-body">Assign a mouse or keyboard to a virtual controller, turn on <b>Control This Device’s Lighting</b> in its Lights &amp; Sound section, and it takes the controller’s lighting with the same modes a DualSense lightbar has. PadForge lights 1,575 RGB keyboards, mice, headsets and other devices over USB itself, in the protocols OpenRGB, OpenRazer, SignalRGB’s plugins and QMK document, and Windows Dynamic Lighting devices over HID LampArray. Where a device’s lights are known one by one, the <b>Key Colors</b> card paints them key by key on each shift layer, a <b>Set Key Colors</b> macro colors chosen keys for as long as you set, and <b>Map Key Lights</b> names a light by the key you press under it. While Razer Synapse, SteelSeries GG, Logitech G HUB or Logitech Gaming Software runs, that brand’s devices light through it, and the ASUS Aura, MSI Mystic Light and Corsair iCUE rows light through those makers’ SDKs. On a virtual DualSense, DualSense Edge or DualShock 4, a game that paints the lightbar paints every device the controller lights. This release adds the Gigabyte Aorus 16X’s keyboard and backlight and the Razer Mouse Dock V2 Pro, and neither has run against PadForge yet. <a href="/docs/devices/supported/#rgb-keyboards-mice-and-other-lit-devices">Every lit device, by name</a>.</div>
             </details>
             <details class="detail">
                 <summary>Lights that follow your screen</summary>
@@ -562,7 +577,7 @@
             </details>
             <details class="detail">
                 <summary>The 2026 Steam Controller’s own haptics</summary>
-                <div class="detail-body">A pad with haptic coils and no speaker normally gets a reduction. PadForge measures the loudest frequency in the sound each tick and plays that single tone, which lands beeps and cues and loses everything else. The 2026 Steam Controller does not need the reduction. Its four coils, two in the grips and two under the trackpads, take 8 kHz stereo audio over the pad’s own reports, and PadForge streams the mix into them. A low-pass cutoff, 250 Hz by default, keeps the coils vibrating instead of audibly playing the sound, and you can raise it for sharper detail. Wired and over the dongle. A Bluetooth link falls back to the tone.</div>
+                <div class="detail-body">A pad with haptic coils and no speaker normally gets a reduction. PadForge measures the loudest frequency in the sound each tick and plays that single tone, which lands beeps and cues and loses everything else. The 2026 Steam Controller does not need the reduction. Its four coils, two in the grips and two under the trackpads, take 8 kHz stereo audio over the pad’s own reports, and PadForge streams the mix into them. A low-pass cutoff, 250 Hz by default, keeps the coils vibrating instead of audibly playing the sound, and you can raise it for sharper detail. Wired and over the dongle. A Bluetooth link falls back to the tone. <b>Swipe Haptics</b> play the pad’s own tick on the trackpad you touch, and <b>Click Haptics</b> its own click when a trackpad is pressed in and let go, and at 100% each is as strong as the pad’s own. No 2026 Steam Controller has played those ticks or clicks from PadForge yet.</div>
             </details>
             <details class="detail">
                 <summary>Flydigi Apex triggers, lights and screens</summary>
@@ -639,12 +654,16 @@
                         <div class="detail-body">Motion Pitch, Yaw and Roll rows give a PlayStation, Nintendo or Valve virtual controller motion from any input. Speed turns it for as long as the stick is held. Angle, on pitch and roll, leans it as far as the stick is pushed and levels it when you let go.</div>
                     </details>
                     <details class="detail">
+                        <summary>Steer with the mouse</summary>
+                        <div class="detail-body"><b>Mouse Travel X</b> and <b>Mouse Travel Y</b> turn mouse movement into a position, the way a wheel holds one: the axis moves with the mouse and stays where you leave it, reaching full lock after <b>Travel to Full Lock</b>. <b>Steer</b> lets the mouse steer all the time, or only while a <b>Steer Input</b> is held, then either brings the wheel back to center or leaves it where it is. A <b>Center Mouse Steering</b> macro puts every Mouse Travel wheel on the virtual controller back at center, and with the mouse’s DPI set on the Devices page the travel also shows in centimeters.</div>
+                    </details>
+                    <details class="detail">
                         <summary>A Wii Remote as a light gun</summary>
                         <div class="detail-body">Calibrate a Wii Remote to your screen from its Light Gun section on the Devices page: four targets, a press of B on each. The crosshair lands where the remote points, corrected for twist, and holds through a moment out of the sensor bar’s sight. A Namco GunCon 2 calibrates the same way.</div>
                     </details>
                     <details class="detail">
                         <summary>A touchpad that is more than a touchpad</summary>
-                        <div class="detail-body">Map a finger to mouse X/Y with per-axis sensitivity, invert, and a Trackpad pointer response that moves the cursor the way a laptop touchpad does. Anchor a virtual analog stick where your finger lands. Drop a wedge-thresholded D-pad on top. Pressure-sensitive pads expose per-finger pressure as sources, and swipe haptics tick the pad as a finger travels.</div>
+                        <div class="detail-body">Map a finger to mouse X/Y with per-axis sensitivity, invert, and a Trackpad pointer response that moves the cursor the way a laptop touchpad does. Anchor a virtual analog stick where your finger lands. Drop a wedge-thresholded D-pad on top. Pressure-sensitive pads expose per-finger pressure as sources, and <b>Swipe Haptics</b> tick the pad as a finger travels. <b>Click Haptics</b> plays a click when a touchpad is pressed in and again when it is let go, on the Steam Controllers, the Steam Deck, the DualSense, the DualShock 4 and SInput pads, so a Steam Deck’s pad gets the click it does not give while PadForge reads it. On a 2026 Steam Controller it plays only on presses the pad counts as clicks.</div>
                     </details>
                 </div>
             </div>
@@ -724,6 +743,10 @@
                 <div class="detail-body">Web Menus shows a slot’s Touch Grid menus on a phone as pages of tiles, with emoji and picture icons. A tap fires the cell the way the overlay would, and the overlay stays out of the way on the PC.</div>
             </details>
             <details class="detail">
+                <summary>A controller on your touch screen</summary>
+                <div class="detail-body"><b>Touch Controller</b>, on the Extras page, draws a pad you build over the game on a touch screen: buttons, sticks, a D-pad, triggers and touch areas, each where you put it. <b>New Pad</b> starts one from the Full Gamepad, Racing Pad or Handheld Pad starter and opens <b>Arrange</b> on the screen it plays on. A touch on the pad goes to PadForge, a touch anywhere else goes to the window below, and the game keeps the focus. The pad is the Touch Controller row on the Devices page, mapped like any controller, and each profile picks the pad it shows. It shows over windowed and borderless games. A game in exclusive full screen hides it.</div>
+            </details>
+            <details class="detail">
                 <summary>Your stream’s chat, at the controls</summary>
                 <div class="detail-body">Turn on Read Twitch Chat on the Twitch Chat page in Extras and a viewer’s !a presses whatever !a is mapped to on the Twitch Chat row of the Devices page. Assign that row to a slot like any controller, and add your own words beside the sixteen preset ones. Viewers take turns with !claim and skip a command with !skip, only the newest 20 commands wait in line, and the plain HTTP address gives OBS a picture of the controller for the broadcast. PadForge reads chat without signing in and never posts in it.</div>
             </details>
@@ -740,12 +763,20 @@
                 <div class="detail-body">Map sticks to Control Change messages. Map buttons to Note On / Note Off. Set velocity per slot. Through Windows MIDI Services, PadForge creates a real Windows MIDI endpoint that DAWs (Ableton Live, FL Studio, Reaper), VJ tools, and stage lighting apps can subscribe to. No loopMIDI bridge. Where Windows MIDI Services does not run, PadForge uses the legacy MIDI API, which cannot create a port, so each slot sends to an existing port you pick on its page.</div>
             </details>
             <details class="detail">
-                <summary>Profiles your launcher can switch</summary>
-                <div class="detail-body">Turn on <b>Allow External Control by Launchers and Scripts</b> on the Profiles page and PadForge serves a named pipe on the local machine while the engine runs. Playnite, LaunchBox, a batch file, or anything that can write one line sends <b>activate</b> with a profile name, <b>deactivate</b> to fall back to Default, or <b>query</b> to ask what is loaded. A profile activated that way is held until the script releases it or you switch by hand, so a game-launch rule cannot pull it back out from under the script. PadForge’s own executable takes the same instructions as arguments and forwards them down the pipe, so running it a second time is the command. The pipe is open to authenticated users on that machine and nowhere else, and the whole thing stays off until you turn it on.</div>
+                <summary>Launchers, scripts and assistants</summary>
+                <div class="detail-body">Turn on <b>Allow Outside Programs</b> on the Automation page in Extras and other programs can work with PadForge, each up to the <b>Level</b> you set. <b>Commands</b> switches profiles, starts and stops the engine and turns virtual controllers on and off. <b>Read</b> adds devices, mappings, profiles and settings, and the inputs of every device as they happen, keys included. <b>Send Inputs</b> adds devices a program drives itself, and <b>Change Settings</b> adds what you can change on the pages. A program that wants more than Commands asks you once. Playnite, LaunchBox or a batch file switches a profile by running PadForge.exe with --profile and its name, and the profile holds until the program releases it or you switch yourself. The Scripts card installs PadForge’s library for AutoHotkey v2, Python or PowerShell, and the Assistants card adds PadForge, with its skill, to an assistant program on this PC. The Plugins page runs programs that add devices of their own, each shown with its signer and its SHA-256 before it runs with PadForge’s administrator rights, and its built-in Test Controller moves by itself so a mapping can be tried with no hardware. <b>Record a Problem</b>, on the Diagnostics card in Settings, records what PadForge sees while a problem happens, and you read the recording before you save it.</div>
             </details>
             <details class="detail">
-                <summary>A polling rate per game</summary>
-                <div class="detail-body">The engine’s polling rate is set in hertz, from 60 to 10,000, with 1,000 as the default, and a profile can override it. Pick 10000, 8000, 4000, 2000, 1000, 500, 250, 125 or 60 Hz in the profile’s dialog and that rate applies while the profile is active, with every other profile falling back to the global value. Settings names the profile in charge under the rate. Windows wakes the engine about every half millisecond, so above 2,000 Hz several passes run at each wake, and the setting’s tooltip gives your PC’s own wake rate. Nothing restarts on a switch, because the loop recomputes its target every cycle.</div>
+                <summary>A polling rate picked for your PC, and per game</summary>
+                <div class="detail-body">The polling rate is one of eight levels, from <b>Power saver</b> at 125 Hz to <b>Maximum</b> at 10,000 Hz, or a custom rate from 60 Hz up. The first time the engine runs, PadForge times its own passes on your PC and picks the fastest level up to <b>Responsive</b>, 1,000 Hz, whose passes take at most half a percent of the whole processor, and <b>Pick again</b> times it again. A profile can set a level or a rate of its own in its dialog, which applies while the profile is active, with every other profile falling back to the global value. Settings names the profile in charge under the rate. Windows wakes the engine about every half millisecond, so above 2,000 Hz several passes run at each wake, and the setting’s tooltip gives your PC’s own wake rate. Nothing restarts on a switch, because the loop recomputes its target every cycle.</div>
+            </details>
+            <details class="detail">
+                <summary>Less work while nothing moves</summary>
+                <div class="detail-body">While PadForge’s window is hidden, an Xbox virtual controller whose mappings read plain buttons and axes keeps its last result when none of them moved, instead of mapping the same input again, and Windows stops sending mouse input to PadForge while no mapping, macro, menu or program reads a mouse. The first input that changes runs the mappings again, and a mapping that starts to read a mouse brings mouse input back on that pass.</div>
+            </details>
+            <details class="detail">
+                <summary>Overlays while you play, through RivaTuner too</summary>
+                <div class="detail-body">The <b>Overlays</b> page in Extras shows a menu while it is open, a shift layer’s name, a profile change, the virtual controllers turning on or off, and a device’s name when it connects or disconnects. A connect names the virtual controllers the device drives, and the <b>Unmapped Device Overlay</b> names a device no virtual controller uses, for the <b>Device Kinds</b> you pick. <b>Duration and Output</b> sets how long they stay and where they draw: in <b>PadForge’s Window</b>, inside the game through <b>RivaTuner</b> Statistics Server, or <b>Both</b>. RivaTuner has to be running with its on-screen display on for the game, since PadForge does not start it, and the Menu Overlay always shows in PadForge’s window. The RivaTuner output has run in RivaTuner’s desktop overlay, and not yet in a game in exclusive full screen. Every setting on the page is saved in the profile.</div>
             </details>
             <details class="detail">
                 <summary>A crosshair and a scope over any game</summary>
@@ -870,7 +901,7 @@
         <div class="details reveal" data-d="3" style="max-width:720px; margin:2.6rem auto 0; text-align:left">
             <details class="detail">
                 <summary>What gets installed</summary>
-                <div class="detail-body">PadForge installs <strong>HIDMaestro</strong> the first time it starts an Xbox, PlayStation, Nintendo, or Extended virtual controller. HIDMaestro is the driver that creates virtual controllers: when a slot gets a device it spins up a real HID device matching the shape you picked, and the device disappears when you delete the slot. HIDMaestro also carries usbip-win2’s host controller and installs it with the first controller that runs on it: every virtual controller on Windows on ARM, and on x64 the composite USB controllers, the Steam Controller (2026), the Xbox One S: Full profile and the Joy-Con Charging Grip forms. Three more drivers are optional, offered only when you need the feature. <strong>BthPS3</strong> installs when you pair a DualShock 3, PlayStation Move, or Navigation controller over Bluetooth. <strong>HidHide</strong> hides your physical controller so games only see the virtual one. Most games need it, because otherwise they read the physical pad and the virtual one at the same time. The <strong>Windows MIDI Services</strong> runtime gives each MIDI slot a port of its own on Windows 11 24H2 or later without the built-in MIDI API.</div>
+                <div class="detail-body">PadForge installs <strong>HIDMaestro</strong> the first time it starts an Xbox, PlayStation, Nintendo, or Extended virtual controller. HIDMaestro is the driver that creates virtual controllers: when a slot gets a device it spins up a real HID device matching the shape you picked, and the device disappears when you delete the slot. HIDMaestro also carries usbip-win2’s host controller and installs it with the first controller that runs on it: every virtual controller on Windows on ARM, and on x64 the composite USB controllers, the Steam Controller (2026), the Xbox One S: Full profile and the Joy-Con Charging Grip forms. Three more drivers are optional, offered only when you need the feature. <strong>BthPS3</strong> installs when you pair a DualShock 3, PlayStation Move, or Navigation controller over Bluetooth. <strong>HidHide</strong> hides your physical controller so games only see the virtual one. Most games need it, because otherwise they read the physical pad and the virtual one at the same time. The <strong>Windows MIDI Services</strong> runtime gives each MIDI slot a port of its own on Windows 11 24H2 or later without the built-in MIDI API. A DualShock 3 and the controllers PadForge reads through WinUSB get a WinUSB driver package PadForge signs on your PC. A PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, refuses that package, and PadForge binds those controllers to Windows’ own WinUSB driver instead. No DualShock 3 or other such controller has run that fallback on ARM64 yet. A keyboard or mouse taken for PadForge alone has no fallback there.</div>
             </details>
             <details class="detail">
                 <summary>Updating</summary>
@@ -896,11 +927,11 @@
             <details class="detail"><summary>Is it really free?</summary><div class="detail-body">Yes. No paywall, no freemium tier, no Patreon early access. It is licensed CC BY-NC-SA 4.0 and the source is on GitHub.</div></details>
             <details class="detail"><summary>Will this get me banned?</summary><div class="detail-body">PadForge presents a normal HID device through a signed driver, the same way a physical controller does. It does not inject into games or read their memory. Kernel anti-cheat vendors still make their own rules about virtual input devices, and competitive titles change those rules without notice. Use your judgment in games with aggressive anti-cheat.</div></details>
             <details class="detail"><summary>Do I need HidHide?</summary><div class="detail-body">Most games do. Without it a game sees your physical controller and the virtual one at the same time and takes both, which usually shows up as doubled or fighting input. HidHide cloaks the physical device so only the virtual one reaches the game. PadForge installs it from Settings, under Drivers, and <b>Hide from Games (HidHide)</b> on the Devices page cloaks one device at a time.</div></details>
-            <details class="detail"><summary>Does it run on Windows on ARM?</summary><div class="detail-body">Yes. Since 6.0 every Xbox, PlayStation, Nintendo and Extended virtual controller works on Windows 11 on ARM64, and HidHide hides devices there. Earlier ARM64 builds installed, but their virtual controllers did not work. Take the ARM64 zip from the latest release. Razer Sensa HD haptics, Logitech G-keys and SteamVR input wait on their vendors’ ARM64 libraries.</div></details>
+            <details class="detail"><summary>Does it run on Windows on ARM?</summary><div class="detail-body">Yes. Since 6.0 every Xbox, PlayStation, Nintendo and Extended virtual controller works on Windows 11 on ARM64, and HidHide hides devices there. Earlier ARM64 builds installed, but their virtual controllers did not work. Take the ARM64 zip from the latest release. Razer Sensa HD haptics, Logitech G-keys and SteamVR input wait on their vendors’ ARM64 libraries. On a PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, a DualShock 3 and the controllers PadForge reads through WinUSB go to Windows’ own WinUSB driver. No DualShock 3 or other such controller has run that way on ARM64 yet.</div></details>
             <details class="detail"><summary>Something not working?</summary><div class="detail-body">Tell us right away, on Windows on ARM or anywhere else. Start a <a href="https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a">Q&amp;A discussion</a> on GitHub with the file from <b>Save Snapshot</b> on the Diagnostics card in Settings, or ask on <a href="https://discord.gg/qawTZHVhNH">Discord</a>.</div></details>
             <details class="detail"><summary>Does it work outside Steam?</summary><div class="detail-body">Yes. PadForge creates a real device at the driver level, so any game sees it, launcher or not. That is the difference from Steam Input, which only applies inside Steam.</div></details>
-            <details class="detail"><summary>What controllers are supported?</summary><div class="detail-body">PadForge recognizes 2,687 devices by their USB identity: Xbox, PlayStation, Nintendo, Steam, 8BitDo, Flydigi, GameSir and other pads, plus racing wheels and pedals, flight sticks, throttles, arcade sticks, GameCube adapters and controllers Windows cannot read on its own, from light guns to arcade I/O boards, and 1,572 RGB keyboards, mice, headsets and other devices it lights itself. Analog keyboards report how far each key is pressed, and a Bliss-Box adapter names the retro controller in each port. Anything else Windows enumerates as an input device can usually be read, including keyboards, mice, MIDI devices, touchpads, drawing tablets and 3D mice. The <a href="/docs/devices/supported/">supported devices list</a> names every one.</div></details>
-            <details class="detail"><summary>Can I bring my reWASD or DS4Windows setup?</summary><div class="detail-body">Yes. On the Profiles page, open <b>Get Profiles</b> and pick <b>Import a File</b>, or drag a reWASD config or a DS4Windows profile onto the page. A preview lists every binding as Clean, Partial or Skipped, with the reason, before anything changes, and Import makes it an ordinary PadForge profile. <a href="/docs/guides/profile-import/">How the import works</a>.</div></details>
+            <details class="detail"><summary>What controllers are supported?</summary><div class="detail-body">PadForge recognizes 2,721 devices by their USB identity: Xbox, PlayStation, Nintendo, Steam, 8BitDo, Flydigi, GameSir and other pads, plus racing wheels and pedals, flight sticks, throttles, arcade sticks, GameCube adapters and controllers Windows cannot read on its own, from light guns to arcade I/O boards, and 1,575 RGB keyboards, mice, headsets and other devices it lights itself. Analog keyboards report how far each key is pressed, and a Bliss-Box adapter names the retro controller in each port. Anything else Windows enumerates as an input device can usually be read, including keyboards, mice, MIDI devices, touchpads, drawing tablets and 3D mice. The <a href="/docs/devices/supported/">supported devices list</a> names every one.</div></details>
+            <details class="detail"><summary>Can I bring my reWASD, DS4Windows or DSX setup?</summary><div class="detail-body">Yes. On the Profiles page, open <b>Get Profiles</b> and pick <b>Import a File</b>, or drag a reWASD config, a DS4Windows profile or a DSX profile onto the page. A preview lists every binding as Clean, Partial or Skipped, with the reason, before anything changes, and Import makes it an ordinary PadForge profile. <a href="/docs/guides/profile-import/">How the import works</a>.</div></details>
             <details class="detail"><summary>Can I use my phone?</summary><div class="detail-body">Yes. PadForge serves a web controller on your local network. Open the address in any phone browser, pick a layout, and it becomes a virtual pad with real rumble through the Vibration API. Up to sixteen at once, no app install.</div></details>
         </div>
         <p class="faq-more reveal" data-d="2">More answers, from setup to Remote Link, in the <a href="/docs/faq/">documentation’s FAQ</a>.</p>

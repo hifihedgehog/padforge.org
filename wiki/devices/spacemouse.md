@@ -4,7 +4,7 @@
 
 A SpaceMouse announces itself to Windows as a multi-axis controller, a device class that game input APIs ignore. Games never see it, and neither do most mappers. PadForge reads the puck directly and presents it as a joystick with six axes and 32 buttons, so every part of the app that works on a joystick axis works on it: mapping rows, curves, deadzones, macros, per-app profiles, and virtual controller output.
 
-No setup. Plug it in (or connect its receiver) and it appears on the [Devices](../features/devices.md) page under the product name the device reports, or as **SpaceMouse** when it reports none. PadForge looks for new pucks every two seconds.
+No setup. Plug it in (or connect its receiver) and it appears on the [Devices](../features/devices.md) page under the product name the device reports, or as **SpaceMouse** when it reports none. PadForge looks for pucks when it starts and each time Windows reports a device change, and every two seconds while a puck it found won't open yet.
 
 ---
 
@@ -44,4 +44,4 @@ The CadMouse and Keyboard Pro families share 3Dconnexion's vendor ID but are poi
 
 3Dconnexion's own driver can stay installed. PadForge opens the puck shared, and Windows delivers every report to each program that has it open, so PadForge and 3DxWare read the same motion side by side. CAD keeps working while a game takes the mapped output.
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

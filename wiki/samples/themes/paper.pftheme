@@ -1,0 +1,11 @@
+{
+  "name": "Paper",
+  "author": "PadForge",
+  "base": "light",
+  "colors": {
+    "background": "#F2ECDF",
+    "accent": "#B5481F",
+    "secondary": "#2C6389",
+    "attention": "#8F5E00"
+  }
+}

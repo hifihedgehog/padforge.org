@@ -82,7 +82,7 @@ nav:
   - Guides:
       - guides/index.md
       - Import a Steam config: guides/steam-workshop-import.md
-      - Import from reWASD and DS4Windows: guides/profile-import.md
+      - Import from reWASD, DS4Windows and DSX: guides/profile-import.md
       - Start from a starter profile: guides/starter-profiles.md
       - Phone as a controller: guides/web-controller.md
       - Motion aiming (Gyro): guides/gyro.md
@@ -115,6 +115,7 @@ nav:
       - Bass Shakers: features/bass-shakers.md
       - Wheels: features/wheel.md
       - Wheel Centering: features/wheel-centering.md
+      - Mouse Steering: features/mouse-steering.md
       - NFC Tags: features/nfc-tags.md
       - Voice Macros: features/voice-macros.md
       - Handheld PC Buttons: features/handheld-buttons.md
@@ -125,6 +126,8 @@ nav:
       - Flydigi Apex Controllers: features/flydigi-apex.md
       - Keyboard Screens: features/keyboard-screens.md
       - Screen Overlay: features/screen-overlay.md
+      - Touch Controller: features/touch-controller.md
+      - Connection Overlays: features/connection-overlays.md
       - Crosshair: features/crosshair.md
       - Magnifier: features/magnifier.md
       - Twitch Chat: features/twitch-chat.md
@@ -137,8 +140,15 @@ nav:
       - VR Controller Input: features/vr-controller-input.md
       - 2D and 3D Visualization: features/visualization.md
       - Input Precision: features/input-precision.md
+      - Automation: features/automation.md
+      - Assistants: features/assistants.md
+      - Plugins: features/plugins.md
+      - Scripts: features/scripts.md
+      - Problem Recorder: features/problem-recorder.md
+      - Controller Database: features/controller-database.md
       - Driver Management: features/driver-management.md
       - Settings: features/settings.md
+      - Themes: features/themes.md
       - Updates: features/updates.md
   - Devices:
       - devices/index.md
@@ -157,6 +167,7 @@ nav:
       - Services Layer: reference/services-layer.md
       - ViewModels: reference/viewmodels.md
       - XAML Views: reference/xaml-views.md
+      - Themes Internals: reference/themes-internals.md
       - Settings and Serialization: reference/settings-and-serialization.md
       - SDL3 Integration: reference/sdl3-integration.md
       - HIDMaestro Deep Dive: reference/hidmaestro-deep-dive.md
@@ -166,11 +177,13 @@ nav:
       - DSU Protocol: reference/dsu-protocol.md
       - Remote Link Internals: reference/remote-link-internals.md
       - External Control Internals: reference/external-control-internals.md
+      - Command Line: reference/command-line.md
       - Steam Workshop Import Internals: reference/steam-workshop-import-internals.md
       - Profile Import Internals: reference/profile-import-internals.md
       - On-Screen Keyboard Internals: reference/on-screen-keyboard-internals.md
       - Screen Color Internals: reference/screen-color-internals.md
       - Crosshair and Magnifier Internals: reference/crosshair-magnifier-internals.md
+      - Touch Controller Internals: reference/touch-controller-internals.md
       - Twitch Chat Internals: reference/twitch-chat-internals.md
       - Controller Audio Internals: reference/controller-audio-internals.md
       - Steam Controller Haptics Internals: reference/steam-controller-haptics-internals.md

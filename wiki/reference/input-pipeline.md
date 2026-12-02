@@ -1,26 +1,27 @@
 # Input Pipeline
 
-*The six-step polling loop that runs 60 to 10000 times a second (1000 Hz by default) and turns raw device input into virtual controller output.*
+*The six-step polling loop that runs 60 to 10000 times a second and turns raw device input into virtual controller output.*
 
 ---
 
-The input pipeline runs on a dedicated background thread at the polling rate, set in Hz from 60 to 10000 and 1000 by default. It processes physical device input through six steps to produce virtual controller output.
+The input pipeline runs on a dedicated background thread at the polling rate, set in Hz from 60 to 10000. A settings file with no rate runs at 1000 Hz until the engine's first start times its own pass and picks a level for the PC, 1000 Hz at most (see [Polling rate levels and the pick](#polling-rate-levels-and-the-pick)). It processes physical device input through six steps to produce virtual controller output.
 
 ```mermaid
 graph TD
     subgraph "Engine Thread (60 to 10000 Hz)"
+        SF[StepSensorFilters<br/>the parked UI timer's low-pass]
         SDL[SDL_UpdateJoysticks]
         BPF[SourceCoercion.BeginPollFrame]
-        FLY[RetryPendingBlissBoxRows #469<br/>FlydigiReprobeTick #395]
+        FLY[RetryPendingBlissBoxRows #469<br/>FlydigiReprobeTick #395<br/>RunControllerDatabaseWork #600]
         S1[Step 1: UpdateDevices<br/>SDL enumerate + Raw Input + tablets + PTP<br/>MIDI / NFC / mic / headset phases<br/>handheld buttons + head tracker + G-keys<br/>Twitch chat #555<br/>vendor rows #494<br/>keyboards and mice bound to WinUSB #549<br/>HM self-readback guard]
-        S2[Step 2: UpdateInputStates<br/>SDL read axes/buttons/POV<br/>On-Screen Keyboard mask #566<br/>Gesture + menu ticks, two-stage pulls<br/>Force feedback + audio bass]
-        RL[RemoteLinkPollTick<br/>#138 per-device delta accumulate]
+        S2[Step 2: UpdateInputStates<br/>Read pause for devices nothing reads<br/>SDL read axes/buttons/POV<br/>On-Screen Keyboard mask #566<br/>Program holds and marks #600<br/>Gesture + menu ticks, two-stage pulls<br/>Force feedback + audio bass]
+        RL[TickRemoteLink<br/>#138 per-device delta accumulate]
         ENG[Engage settles<br/>gyro / trigger-route / haptic-mirror #185]
         MS[UpdateMotionSnapshots<br/>Gyro/Accel, SDL frame rotated by grip]
         DSU[BroadcastDsuMotion<br/>UDP, default port 26760]
-        S3[Step 3: UpdateOutputStates<br/>MappingSet rows, PadSetting fallback<br/>Deadzones + curves]
-        S4[Step 4: CombineOutputStates<br/>Multi-device merge<br/>OR/MAX/magnitude rules]
-        S4b[Step 4b: EvaluateMacros<br/>Trigger state machine<br/>Button/axis/volume/mouse]
+        S3[Step 3: UpdateOutputStates<br/>MappingSet rows, PadSetting fallback<br/>Deadzones + curves<br/>Quiet slots reuse their rows]
+        S4[Step 4: CombineOutputStates<br/>Multi-device merge<br/>OR/MAX/magnitude rules<br/>WorkOutOutputCauses #600]
+        S4b[Step 4b: EvaluateMacros<br/>Trigger state machine<br/>Button/axis/volume/mouse<br/>FireTouchControllerPulses #599]
         OSK[TickOnScreenKeyboard #566<br/>PublishLayerGatedHookKeys]
         MR[ApplyMotionRows<br/>Motion Pitch / Yaw / Roll #475]
         S5[Step 5: UpdateVirtualDevices<br/>HIDMaestro lifecycle on thread pool<br/>Per-slot create/destroy/reorder<br/>Inactivity timeout + bubble-down cascade]
@@ -30,6 +31,7 @@ graph TD
         RA[UpdateRumbleAudioLane<br/>#236 rumble-to-audio publish]
         WAIT[PollSchedule.Next<br/>sleep on the high-resolution timer]
 
+        SF --> SDL
         SDL --> BPF
         BPF -->|every 2s or first cycle| S1
         BPF -->|skip if not due| FLY
@@ -50,7 +52,7 @@ graph TD
         DS3 --> MOVE
         MOVE --> RA
         RA --> WAIT
-        WAIT -->|next cycle| SDL
+        WAIT -->|next cycle| SF
     end
 
     subgraph "UI Thread (30Hz)"
@@ -76,12 +78,12 @@ graph TD
     style S6 fill:#e8f5e9
 ```
 
-The pipeline is a `partial class InputManager` split across thirty-three files:
+The pipeline is a `partial class InputManager` split across forty-six files:
 
 | File | Step | Purpose |
 |---|---|---|
 | `InputManager.cs` | Main | Fields, Start/Stop, PollingLoop, trigger-route settle, motion snapshots, DSU broadcast |
-| `InputManager.MenuRuntime.cs` | Steps 2–4b | Menu runtime (#9): `MenuContexts` keyed (slot, device, menu), ticked in Step 2. A Hotbar menu reads four inputs (show, previous, next, fire) and keeps its bar up between presses (`MenuHotbar.Step`), and a Keyboard menu (#566) builds no cells: `NoteKeyboardMenu` hands it to the On-Screen Keyboard. Fired items are read by Step 3 rows and activators, and direct bindings are delivered in Step 4b. Web Menus phone presses (#471) are marked in Step 2 beside the contexts |
+| `InputManager.MenuRuntime.cs` | Steps 2–4b | Menu runtime (#9): `MenuContexts` keyed (slot, device, menu), ticked in Step 2. A Hotbar menu reads four inputs (show, previous, next, fire) and keeps its bar up between presses (`MenuHotbar.Step`), a Radial Ring or Touch Grid opens with its **Opens With** input, one input or two held together (#603), by the slot's press of them, kept once per slot (`MenuOpenerShared`), while a hotbar's Show or Hide reads each device's own press, and a Keyboard menu (#566) builds no cells: `NoteKeyboardMenu` hands it to the On-Screen Keyboard. Fired items are read by Step 3 rows and activators, and direct bindings are delivered in Step 4b. Web Menus phone presses (#471) are marked in Step 2 beside the contexts |
 | `InputManager.Step1.UpdateDevices.cs` | Step 1 | Device enumeration and lifecycle |
 | `InputManager.OnScreenKeyboard.cs` | Steps 2, 4b | The On-Screen Keyboard's runtime (#566): the per-controller mask Step 2 applies (`OnScreenKeyboardFilter`), the keyboard menus' Opens With and layer reads, the window's clicks, and `TickOnScreenKeyboard` after the macro pass. See [On-Screen Keyboard Internals](on-screen-keyboard-internals.md) and [Step 2](#on-screen-keyboard-mask-566) |
 | `InputManager.OnScreenKeyboard.Output.cs` | Steps 4b, 5 | Where the keyboard's keys go (a keyboard menu's **Types Through**): Windows Input, a Keyboard + Mouse slot's keyboard, or a HIDMaestro keyboard the menu makes itself, and that keyboard's create and dispose lifecycle. See [Step 5](#on-screen-keyboard-output-566) |
@@ -113,6 +115,20 @@ The pipeline is a `partial class InputManager` split across thirty-three files:
 | `InputManager.Tablets.cs` | Step 1 | Pen tablets: `Start()` starts the reader and `Stop()` stops it, Step 1 adds and removes tablet devices, and `TabletCaptureChanged` reports capture changes |
 | `InputManager.Crosshairs.cs` | Step 4b | The crosshair and magnifier requests of the macros (#585): `ToggleCrosshairMask` (a bit per crosshair, bit 0 for all) and `ToggleMagnifierRequested`, which InputService takes and clears on the UI thread, and the Magnifier (While Held) beat (`NoteMagnifierHeld`, `MagnifierHoldMs` = 100) that `MagnifierHeld` reads |
 | `InputManager.PollLoad.cs` | Main | What the passes cost between two heartbeats (`PollLoad`, poll thread only): passes and sleeps a second, the mean and longest pass, how late passes started after their due time, the collections and their pause, the thread's share of a core, and the time and bytes of each part of a pass (`PollStep`: Sdl, Sweep, Read, Engage, Map, Macros, Motion, Virtual, Output). It is written on the `HEARTBEAT` line |
+
+| `InputManager.ReadGate.cs` | Step 2 | The read pause: a keyboard, consumer control, precision touchpad, microphone or mouse that nothing reads is not read, and the Raw Input listener stops taking the mice's input while no mouse is read. See [Reads that pause](#reads-that-pause-while-nothing-reads-the-device) |
+| `InputManager.SlotQuiet.cs` | Step 3 | Quiet slots: a slot whose rows are pure keeps what they last wrote while nothing they read moved. See [Quiet slots](#quiet-slots-step-3-reused-while-nothing-moved) |
+| `InputManager.QuietCount.cs` | Steps 2–5 | The bench count of quiet passes and the timing of a pass's parts, armed by `PADFORGE_DIAG` (`QuietPassCount`). Unarmed, a pass pays one null check |
+| `InputManager.RatePick.cs` | Main | The measurement behind the polling rate's pick: the loop holds 1000 Hz (`RatePickHz`) and times 2000 passes after a 250-pass warm-up. See [Polling rate levels and the pick](#polling-rate-levels-and-the-pick) |
+| `InputManager.PollPin.cs` | Main | The `PADFORGE_POLL_PIN` bench switch: the poll thread left free (the default), held to one core, or both by turns |
+| `InputManager.PollQos.cs` | Main | The process's power throttling under the `PADFORGE_POLL_QOS` switch: opted out (unset, the shipping behavior), so Windows neither slows its threads (EcoQoS) nor ignores its timer resolution requests while the window is hidden or minimized, left to Windows (`off`), or both by turns (`flip`) |
+| `InputManager.Automation.cs` | Step 2 | Automation (#600): devices programs add, and `AutomationPass`, which Step 2 calls at its end with the devices read on the pass. See [Automation](../features/automation.md) |
+| `InputManager.OutputCauses.cs` | Steps 2, 4 | What a program fed (#600): Step 2 marks it per device (`NoteProgramMarks`), and after Step 4 each slot works out which of its keys, buttons and pointer a marked control can reach (`WorkOutOutputCauses`) |
+| `InputManager.Recording.cs` | Steps 2, 4b | The problem recorder's taps (#600) and the Problem Recording macro actions, whose start, stop and save the UI thread runs. See [Problem Recorder](../features/problem-recorder.md) |
+| `InputManager.ControllerDatabase.cs` | Step 1 | Controller database rows (#600): a new row goes to SDL when Step 1 meets a joystick it is for, before the open, and `RunControllerDatabaseWork` runs the work the interface thread posted, once a poll cycle beside the Bliss-Box retries. See [Controller Database](../features/controller-database.md) |
+| `InputManager.MouseTravel.cs` | Step 3 | What the Mouse Travel input (#600) asks the app for: the road a game reports and the force a game sends the slot's virtual wheel. See [Mouse Steering](../features/mouse-steering.md) |
+| `InputManager.TouchController.cs` | Step 1 | The Touch Controller's device (#599), registered with each start's manager and reloaded in place when its surface changes. See [Touch Controller](../features/touch-controller.md) |
+| `InputManager.TouchControllerPress.cs` | Step 4b | The Touch Controller's Press Rumble (#599): a press asks for a 60 percent pulse, 30 ms then a 20 ms fade, which the poll thread fires through the slot's rumble override after the macro pass (`FireTouchControllerPulses`) |
 
 All files are in `PadForge.App/Common/Input/`.
 
@@ -149,7 +165,7 @@ public partial class InputManager : IDisposable
 
 | Member | Type | Default | Description |
 |---|---|---|---|
-| `PollingRateHz` | `int` (property) | `1000` (`DefaultPollingRateHz`) | Passes a second, clamped to `MinPollingRateHz` 60 and `MaxPollingRateHz` 10000, read and written with `Volatile`. InputService sets it from Settings, or from the active profile's polling-rate override when one is set (#365). The loop reads it before every pass, so a change takes effect at once |
+| `PollingRateHz` | `int` (property) | `1000` (`DefaultPollingRateHz`) | Passes a second, clamped to `MinPollingRateHz` 60 and `MaxPollingRateHz` 10000, read and written with `Volatile`. InputService sets it from Settings, or from the active profile's polling-rate override when one is set (#365). The loop reads it before every pass (`PassRateHz`), so a change takes effect at once. While a measurement for the polling rate's pick runs, the loop holds `RatePickHz` (1000) instead |
 | `FineClockAboveHz` | `internal const int` | `1000` | The rate above which the loop holds Windows' finest timer clock (`HoldFineClock`) |
 | `EnumerationIntervalMs` | `const int` | `2000` | Device re-enumeration interval (ms). Idle mode enumerates every 5000 ms instead |
 | `MaxPads` | `const int` | `16` | Maximum virtual controller slots |
@@ -184,6 +200,7 @@ public partial class InputManager : IDisposable
 | `CombinedRawHidStates` | `RawHidState[MaxPads]` | Step 4 (engine) | Step 5, UI | Combined raw HID state for Extended / Nintendo raw-surface slots |
 | `CombinedMidiRawStates` | `MidiRawState[MaxPads]` | Step 4 (engine) | Step 5, UI | Combined MIDI raw state |
 | `CombinedKbmRawStates` | `KbmRawState[MaxPads]` | Step 4 (engine) | Step 5, UI | Combined KBM raw state |
+| `CombinedKbmCauses` | `KbmCause[MaxPads]` (internal) | After Step 4 (`WorkOutOutputCauses`) and the On-Screen Keyboard | Step 5 | What a program fed of each Keyboard + Mouse slot's keys, buttons and pointer on this pass (#600), which Step 5 submits with the slot's state |
 | `CombinedVrRawStates` | `VrRawState[MaxPads]` | Step 4 (engine) | Step 5, UI | Combined VR hand-pair raw state for VR slots (#49) |
 | `CombinedTouchpadStates` | `TouchpadState[MaxPads]` | Step 4 (engine) | Step 5, UI | Combined touchpad state for PlayStation slots and for Extended raw-surface slots on a Valve or SInput profile (`SlotCarriesTouchpad`) |
 | `SlotRawTouchpadClick` | `bool[MaxPads]` | Step 3 (engine) | InputReactive lightbar | Raw physical touchpad click OR'd across the slot's devices, independent of VC type and click mapping |
@@ -274,7 +291,7 @@ Key hints (not exhaustive):
 - `SDL_HINT_VIDEO_ALLOW_SCREENSAVER = "1"`. Do not block screensaver
 
 Post-init:
-1. Calls `LoadEmbeddedGamepadMappings()`. Reads the `gamecontrollerdb_padforge.txt` resource embedded in the single-file exe and applies each non-comment line via `SDL_AddGamepadMapping`. The file-path overload (`SDL_AddGamepadMappingsFromFile`) is unusable when the file ships inside the exe rather than as a loose file next to it. `EmbeddedMappingsLoaded` records the applied count, and the same count goes to the diagnostics log as `MAPPINGS embedded applied=N`
+1. Calls `LoadEmbeddedGamepadMappings()`. Reads the `gamecontrollerdb_padforge.txt` resource embedded in the single-file exe and applies each non-comment line via `SDL_AddGamepadMapping`. The file-path overload (`SDL_AddGamepadMappingsFromFile`) is unusable when the file ships inside the exe rather than as a loose file next to it. The controller database's changed rows go in ahead of PadForge's own rows (`ControllerDatabaseUse.StartupRows`), and the user's own rows go in last, so each stands for its device over every row PadForge gives SDL (#600). The counts go to the diagnostics log as `MAPPINGS embedded applied=N database changed applied=N yours applied=N`
 2. Calls `SDL_EnableScreenSaver()`. SDL_INIT_VIDEO disables the screensaver by default
 3. Calls `SetThreadExecutionState(ES_CONTINUOUS)`. Clears execution-state flags so the PC can sleep
 4. Starts the side-band device services. Each one but the vendor USB binder surfaces its hardware as a virtual joystick to the normal pipeline. Start failures are caught and logged and never fail SDL init. The two `Ds3DirectService` instances, `PsMoveDirectService`, and the provider wiring share one try/catch, so a DS3 start failure also skips the Navigation and Move services. `SpaceMouseService`, `VendorUsbBindingService` and `OpenVrConsumerService` each have their own:
@@ -282,7 +299,7 @@ Post-init:
    - A second `Ds3DirectService` with `navigation: true`. The PlayStation Navigation controller is a half sixaxis on the same BthPS3 stack (#277)
    - `PsMoveDirectService`. The Move motion controller's own protocol lane, ZCM1 (49-byte report) and ZCM2 (44-byte) (#277). It also supplies `SdlDeviceWrapper.ExternalPowerInfoProvider` and `ExternalDevicePathProvider` alongside `Ds3DirectService`, because SDL has no power or path channel for virtual joysticks
    - `SpaceMouseService`. 3Dconnexion 6DoF pucks, HID usage 0x08 Multi-axis Controller, invisible to SDL's raw-input backend (#288)
-   - `VendorUsbBindingService`. Binds WinUSB, or xusb22, to the controllers Windows leaves with no driver or with its generic HID driver, as each one appears, with a 3 s sweep of the present USB nodes (hifihedgehog/SDL#33). See [Driver Installation Internals](driver-installation-internals.md#controllers-windows-leaves-without-a-driver-vendorusbdriverinstaller)
+   - `VendorUsbBindingService`. Binds WinUSB, or xusb22, to the controllers Windows leaves with no driver or with its generic HID driver, as each one appears, with a 3 s sweep of the present USB nodes (hifihedgehog/SDL#33). A node whose bind to Windows' own WinUSB failed this run, or a plan with no route on a PC that refused PadForge's driver package, is left alone with no retry owed (`VendorUsbDriverInstaller.AutoBindLeaves`), since each attempt drops the device. A click on the Devices page still tries. See [Driver Installation Internals](driver-installation-internals.md#controllers-windows-leaves-without-a-driver-vendorusbdriverinstaller)
    - `OpenVrConsumerService`. Headset pose and tracked controllers through a background OpenVR client, a 5 s registry-file poll until SteamVR exists and runs, and it never launches SteamVR itself (#287)
 
 **Error handling:** Catches `DllNotFoundException` (SDL3.dll missing) and generic exceptions. Raises `ErrorOccurred` but does not throw. `Start()` checks the return value and aborts on failure.
@@ -302,9 +319,9 @@ public void Start()
 1. Returns at once if `_running` is set or the manager is disposed
 2. Calls `InitializeSdl()`. Returns on failure
 3. Replaces the composite-persona audio owner if the last `Stop()` closed it
-4. Calls `RawInputListener.Start()`. Starts the `PadForge.RawInputListener` thread, whose hidden message-only window receives keyboard, mouse, and consumer-control input with `RIDEV_INPUTSINK`, so input arrives without focus
+4. Gives `RawInputListener` its own-device test once (`IsOwnVirtualDevicePath`, a HIDMaestro device instance by `HidHideController.IsHidMaestroDeviceInstance`), then calls `RawInputListener.Start()`. Starts the `PadForge.RawInputListener` thread, whose hidden message-only window receives keyboard, mouse, and consumer-control input with `RIDEV_INPUTSINK`, so input arrives without focus
 5. Calls `MidiEndpointJanitor.ScheduleSweep(0)`. A background sweep removes MIDI endpoint devnodes a previous run left behind
-6. Creates `_ptpReader`, subscribes to its capture changes (`AttachTouchpadCaptures`) and starts it. Precision-touchpad reader, always on so the Devices page can preview touchpad input and so a touchpad PadForge reads alone has a reader to capture through
+6. Creates `_ptpReader` with the same own-device test, subscribes to its capture changes (`AttachTouchpadCaptures`) and starts it. Precision-touchpad reader, always on so the Devices page can preview touchpad input and so a touchpad PadForge reads alone has a reader to capture through
 7. Calls `StartTabletReader()`, then `UserEffectsDispatcher.ResumeAudioRoutes()` (the last stop handed the Sony pads' audio routes back, #546), `ResetOnScreenKeyboardRuntime()` (the On-Screen Keyboard starts closed with nothing held at rest) and `StartTextFocusWatcher()` (it listens only while a keyboard menu asks), then `BlissBoxRuntime.Open()` (the last stop closed the Bliss-Box runtime, #469)
 8. Clears the steering-angle rumble frames, sets `_running = true`, restarts the enumeration stopwatch, and resets the rate meter (`_rateMeter.Reset()`)
 9. Takes a new run stamp (`StampRun`, which increments `_runGeneration` under `_runHandoffLock`), registers the poll run (`SourceCoercion.BeginPollRun`), then creates and starts the polling thread (`PollingLoop(generation, pollRun)`, named `PadForge.InputManager`, AboveNormal, background)
@@ -316,7 +333,7 @@ public void Start()
 public void Stop()
 ```
 
-1. Returns at once unless `_running` is set
+1. Lets go any program read waiting on a paused device or a focus-suspension read (`ReleasePausedReads`, `ReleaseSuspendedRead`) and forgets the read pause's plan (`ForgetPlanNames`), then returns at once unless `_running` is set
 2. Sets `_running = false` and clears the steering-angle rumble frames
 3. Calls `AudioPassthroughService.ClosePersonaOwner`, which retires the composite-persona audio feeds this run owns
 4. Calls `SoundMacroService.StopAll()`, which releases the macro-sound WASAPI clients, then `AudioPassthroughService.Shutdown()`
@@ -328,10 +345,10 @@ public void Stop()
 10. Stops `RawInputListener` and the On-Screen Keyboard's text-focus watcher (`StopTextFocusWatcher`)
 11. Detaches the touchpad capture handler (`DetachTouchpadCaptures`), stops and disposes `_ptpReader`, then calls `StopTabletReader()`
 12. Calls `StopAllForceFeedback()`. Best-effort stop on all devices. It zeroes every haptic peripheral level first, then stops each row's level again under that row's output gate, so a level a writer decided before the sweep cannot land after it (#494). `BlissBoxRuntime.Close()` then closes the Bliss-Box ports, each stopping its motors, before the SDL rows close (#469)
-13. Calls `AwaitPendingLifecycleTasks()`. Waits (bounded, 30 s) for in-flight HM connect/dispose tasks so a late connect can't orphan a controller in the kernel device tree
+13. Calls `AwaitPendingLifecycleTasks(LifecycleWaitBound)`. Waits (bounded, 60 s) for in-flight HM connect/dispose tasks so a late connect can't orphan a controller in the kernel device tree, and keeps the tasks still running when the wait ends
 14. Calls `DestroyAllVirtualControllers()`. Disconnects and disposes all VCs, and the keyboard menus' own HIDMaestro keyboards (`DestroyMenuKeyboardsLocked`). `FlushPendingInput(lockWaitMs: 1000)` then sends the key and button ups a Keyboard + Mouse controller's teardown queued after the injector ended, since the keys would otherwise stay down in Windows until the next start. `UserEffectsDispatcher.ReleaseAudioRoutes()` hands every Sony pad PadForge left off its headset the headset back (#546)
 15. Clears every `_slotInitializing` flag so post-stop reads return false
-16. Calls `DisposeHMaestroContextOnShutdown()`. Tears down the shared `HMContext`
+16. Calls `DisposeHMaestroContextOnShutdown(unfinished)`. Tears down the shared `HMContext`. The context leaves its field at once, so the next start sets up its own, and the dispose waits for any lifecycle task still running inside it
 17. Calls `CloseAllDevices()`. Disposes every open device wrapper and clears its runtime state
 18. Stops the enumeration stopwatch, resets the rate meter and zeroes `CurrentFrequency`
 
@@ -343,12 +360,13 @@ public void Stop()
 private void PollingLoop(int generation, int pollRun)
 ```
 
-Background thread entry point, compiled optimized at its first call (`MethodImplOptions.AggressiveOptimization`), so the runtime never swaps in optimized code mid-loop on the poll thread. Sets `timeBeginPeriod(1)` for the loop's life (restored via `timeEndPeriod(1)` in `finally`) and creates the timer it sleeps on: `CreateWaitableTimerExW` with `CREATE_WAITABLE_TIMER_HIGH_RESOLUTION`, or an ordinary waitable timer where that kind is refused. The loop never spins. Its first acts are `ReleaseInheritedLatches(generation)` and the USIO owner token, then it builds the schedule (`new PollSchedule(Stopwatch.Frequency, TimerGrid(), PollingRateHz, now)`) and starts the load meter (`_pollLoad.Begin`).
+Background thread entry point, compiled optimized at its first call (`MethodImplOptions.AggressiveOptimization`), so the runtime never swaps in optimized code mid-loop on the poll thread. Marks its thread as the poll thread (`MarkPollThread`), sets `timeBeginPeriod(1)` for the loop's life (restored via `timeEndPeriod(1)` in `finally`) and creates the timer it sleeps on: `CreateWaitableTimerExW` with `CREATE_WAITABLE_TIMER_HIGH_RESOLUTION`, or an ordinary waitable timer where that kind is refused. The loop never spins. It then applies the `PADFORGE_POLL_PIN` and `PADFORGE_POLL_QOS` switches (`BeginPollPin`, `BeginPollQos`, which opts the process out of Windows' power throttling unless the switch says otherwise). Its first acts inside the loop's `try` are the run stamp Step 1 notes enumerations by, `ReleaseInheritedLatches(generation)` and the USIO owner token, then it builds the schedule (`new PollSchedule(Stopwatch.Frequency, TimerGrid(), PollingRateHz, now)`) and starts the load meter (`_pollLoad.Begin`).
 
 **Per-pass execution order (active branch):**
 
 ```
-PollingRateHz read            -- schedule.SetRate(rate), HoldFineClock(rate > 1000),
+PassRateHz()                  -- the set rate, or 1000 while the pick measures: schedule.SetRate(rate),
+  |                              HoldFineClock(rate > 1000),
   |                              EveryPassFrameGate.Engaged = rate > 1000
   v
 AdvanceUsioReopen()           -- a pending Namco USIO layout change: the driver hint off before
@@ -366,13 +384,15 @@ Step 1: UpdateDevices()       -- enumerate, open/close devices
   v
 RetryPendingBlissBoxRows()    -- motor hand-offs a busy gate or a refused SDL stop deferred (#469)
 FlydigiReprobeTick()          -- ask SDL to re-probe an unclaimed Flydigi vendor interface while
-  |                              Flydigi Enhanced Protocol is on (#395)            [PollStep.Sweep]
+  |                              Flydigi Enhanced Protocol is on (#395)
+RunControllerDatabaseWork()   -- controller database work the interface thread posted (#600)
+  |                                                                                [PollStep.Sweep]
   v
-Step 2: UpdateInputStates()   -- read axes/buttons/POV from SDL, apply FFB
+Step 2: UpdateInputStates()   -- the read pause, read axes/buttons/POV from SDL, apply FFB
   |
   v
-RemoteLinkPollTick?.Invoke()  -- fold this poll's fresh snapshots into the #138 per-device
-  |                              delta accumulators                                [PollStep.Read]
+TickRemoteLink(timed: true)   -- CheckReadGateLate(), then RemoteLinkPollTick: fold this poll's fresh
+  |                              snapshots into the #138 per-device delta accumulators [PollStep.Read]
   v
 UpdateGyroEngageStates()      -- settle per-slot gyro engage bits
 UpdateTriggerRouteEngageStates() -- settle per-slot trigger-route engage bits
@@ -385,10 +405,13 @@ UpdateMotionSnapshots()       -- capture gyro/accel for Step 5 and DSU, plus the
 Step 3: UpdateOutputStates()  -- map CustomInputState to Gamepad via the slot's MappingSet rows
   |                              (PadSetting fields when the set is empty)
   v
-Step 4: CombineOutputStates() -- merge multiple devices per slot                   [PollStep.Map]
+Step 4: CombineOutputStates() -- merge multiple devices per slot
+WorkOutOutputCauses()         -- which outputs a program's input reaches (#600)    [PollStep.Map]
   |
   v
+CheckReadGateLate()           -- a configuration change since Step 2 reads the paused devices now
 Step 4b: EvaluateMacros()     -- trigger/action state machine, inject into Gamepad
+FireTouchControllerPulses()   -- the Touch Controller's Press Rumble (#599)
   |
   v
 TickOnScreenKeyboard(true)    -- the On-Screen Keyboard (#566): after the macro pass, which may switch
@@ -412,14 +435,16 @@ UpdateMovePlayerNumber()      -- same 500 ms cadence for the bridged PS Move sph
 UpdateRumbleAudioLane()       -- publish per-slot rumble-to-audio packs (#236), after Step 5 so a
   |                              slot destroyed this tick publishes zeros the same tick [PollStep.Output]
   v
-Stall watchdog, heartbeat, rate meter (PollRateMeter.TryPass), sleep guard
+RatePickPass(passGap)         -- counts the pass into a running pick measurement
+Stall watchdog, problem recording (RecordPass), heartbeat, rate meter (PollRateMeter.TryPass),
+sleep guard
   |
   v
 schedule.Next(now)            -- 0: the next pass runs at once. Otherwise sleep on the timer
                                  until it is due, then schedule.Woke(now)
 ```
 
-Each iteration first checks the idle gate (`BeginIdlePoll()`) and then focus suspend (`ApplyFocusSuspension()`), both described below. Step 2 through Step 5 run inside `EnterMenuPublication()`, the `MenuPublicationSync` gate, so a radial or touch menu never observes a half-written frame. The bracketed names are the `_pollLoad.Mark` calls that close each part of the pass for the load meter (`InputManager.PollLoad.cs`). After the pass a stall watchdog writes a `STALL` line to the diagnostics ring when the SDL pump or enumeration takes 25 ms or more, or the pass 50 ms or more, and a `HEARTBEAT` line every 10 s, which the idle and focus-suspended branches write too (`WritePollHeartbeat`), so an idle engine's log still shows a live loop. The heartbeat line carries the measured rate, the idle flag, and what the passes since the last line cost (`PollLoad.Report`). The idle branch times its SDL pump and its five-second enumeration at the same 25 ms bar (`STALL idle sdl=`, `STALL idle enum=`).
+Each iteration first steps the interface's sensor low-pass (`StepSensorFilters`, which InputService wires so the gravity filter keeps its cadence while the UI timer is parked, see [The parked UI timer](#the-parked-ui-timer)), then checks the idle gate (`BeginIdlePoll()`) and then focus suspend (`BeginSuspendedPass()`), both described below. Step 2 through Step 5 run inside `EnterMenuPublication()`, the `MenuPublicationSync` gate, so a radial or touch menu never observes a half-written frame. The bracketed names are the `_pollLoad.Mark` calls that close each part of the pass for the load meter (`InputManager.PollLoad.cs`). After the pass a stall watchdog writes a `STALL` line to the diagnostics ring when the SDL pump or enumeration takes 25 ms or more, or the pass 50 ms or more, and a `HEARTBEAT` line every 10 s, which the idle and focus-suspended branches write too (`WritePollHeartbeat`), so an idle engine's log still shows a live loop. The heartbeat line carries the measured rate, the idle flag, and what the passes since the last line cost (`PollLoad.Report`). The idle branch times its SDL pump and its five-second enumeration at the same 25 ms bar (`STALL idle sdl=`, `STALL idle enum=`).
 
 The poll-wide `UpdateSensaLane` is gone (#494). The Razer Sensa row is a device now, and Step 2 gives it the rumble of the virtual controllers it is assigned to, through its own Force Feedback settings, like a haptic mouse (see [Peripheral Outputs](#peripheral-outputs-494)).
 
@@ -440,7 +465,7 @@ Two bounds keep a slow moment from turning into a busy one:
 - **The stall branch.** A schedule further behind than `StallBound` (2 ms, or four passes where that is longer), after a stall or a resume from sleep, drops the passes it missed and makes the next one due now.
 - **The burst budget.** Owed passes run back to back for no longer than `BurstBudget`, one tick of the timer grid, after a wake. Once that time has gone, in owed passes or in one long pass, the schedule starts again and the loop sleeps a whole interval. Before this bound the loop ran on with no gap and starved the interface thread (#331).
 
-`TimerGrid()` is Windows' finest timer period from `NtQueryTimerResolution`, half a millisecond on the PCs measured, or 1 ms where Windows does not say. `WakesPerSecond(grid)` turns it into wakes a second (2000 on a 0.5 ms grid), which the Settings page's polling tooltip states for the PC. A rate above that has several passes due at each wake, and they run back to back within the burst budget: above 2000 passes a second the passes run in groups at each timer wake, and the rate holds.
+`TimerGrid()` is Windows' finest timer period from `NtQueryTimerResolution`, or 1 ms where Windows does not say. `WakesPerSecond(grid)` turns it into wakes a second (2000 on a 0.5 ms grid), which the Settings page's polling tooltip states for the PC. A rate above that has several passes due at each wake, and they run back to back within the burst budget: above 2000 passes a second the passes run in groups at each timer wake, and the rate holds.
 
 **The fine clock:** above `FineClockAboveHz` (1000) passes a second the loop asks Windows for its finest clock (`SetFineClock`, through `NtSetTimerResolution`), so the wakes come as often as Windows gives them. The clock is one for the whole PC and a finer one costs every program a little power, so `HoldFineClock` asks for it only when the wanted state differs from what the loop holds, and gives it back at or under 1000 Hz, on every idle and focus-suspended iteration, and in the loop's `finally`. At 1000 passes a second and under, a pass is due no more often than the 1 ms clock from `timeBeginPeriod(1)` ticks.
 
@@ -452,24 +477,64 @@ When `IsIdle` is true, the loop enters low-power mode. `InputService.UpdateIdleS
 - Calls `RumbleAudioService.SilenceAll()` every iteration. The #236 feedback lane does not run in idle, so idle entry is an explicit silence edge and every iteration republishes it. Haptic peripherals (#494) take no such edge: Step 2 runs in idle and writes their level as it writes SDL rumble
 - On the entry edge, zeroes the combined outputs and submits them once (`NeutralizeCombinedOutputs`, then `UpdateVirtualDevices()`), keeping the DSU motion cache. Every iteration then broadcasts a neutral motion frame to DSU clients (`BeginIdlePoll`)
 - Advances a pending USIO reopen (`AdvanceUsioReopen`), then pumps `SDL_UpdateJoysticks()`
-- Runs `UpdateDevices()` every 5 seconds (instead of 2), or at once on a Bliss-Box switch change, so new controllers still appear on the Devices page. Then `RetryPendingBlissBoxRows()` and `FlydigiReprobeTick()`
-- Runs `UpdateInputStates()` for Devices page raw input preview
-- Fires `RemoteLinkPollTick?.Invoke()` so shared devices keep streaming their #138 delta accumulation while no slot is active on this end
+- Runs `UpdateDevices()` every 5 seconds (instead of 2), or at once on a Bliss-Box switch change, so new controllers still appear on the Devices page. Then `RetryPendingBlissBoxRows()`, `FlydigiReprobeTick()` and `RunControllerDatabaseWork()`
+- Runs `UpdateInputStates()` for Devices page raw input preview. A device nothing reads pauses here as in the active branch (see [Reads that pause](#reads-that-pause-while-nothing-reads-the-device))
+- Runs `TickRemoteLink(timed: false)` so shared devices keep streaming their #138 delta accumulation while no slot is active on this end
 - Runs `EvaluateGlobalMacros()` so profile shortcuts still work from an empty profile
+- Runs `WorkOutOutputCauses()` and `EvaluateConnectionMacros()`: the slot macros that read a device's connection (#600) run in idle, since the engine idles once the last device drops
 - Runs `TickOnScreenKeyboard(step5Runs: false)`, so an open On-Screen Keyboard keeps working, and closing, with no slot active. No slot's Keyboard + Mouse controller is fed on this path
-- Calls `PublishLayerGatedHookKeys(evaluating: false)`: no slot macro or row runs, so the hooks eat no consume set at all (see [the layer-gated hook inputs](#layer-gated-hook-inputs))
+- Drops any Touch Controller press pulse (`DropTouchControllerPulses`, #599): no slot is active, so no motor would take it
 - Calls `ReleaseAllLatchedMacroKeys()`. The slot macro evaluator's latched-key reconcile does not run in idle, so any `ToggleKey` latch is released rather than left stuck down. Latch bits stay set on the actions and re-assert when the pipeline wakes
+- Calls `PublishLayerGatedHookKeys(evaluating: false)`: no slot macro or row runs, so the hooks eat no consume set at all (see [the layer-gated hook inputs](#layer-gated-hook-inputs))
 - Skips Steps 3–6, apart from one neutral Step 5 submit on the idle entry edge
 - Gives the fine clock back (`HoldFineClock(ref fineClock, false)`)
 - Sleeps at ~20 Hz (`Thread.Sleep(50)`)
-- Reports `CurrentFrequency = 0` and resets the rate meter
+- Reports `CurrentFrequency = 0`, resets the rate meter and fires `FrequencyUpdated`, notes the resting pass for a problem recording (`RecordRestingPass(1)`) and writes the heartbeat
 - Sets `firstCycle = true` and restarts the schedule (`schedule.Restart`) on every idle iteration, so the first active pass enumerates at once and no burst follows it
 
 **Focus suspend:**
 
-The engine half of the "Continue Polling When Window Loses Focus" setting. When `SuspendWhenBackground` is set (the user turned the switch off) and the host window is not foreground, the loop suspends instead of polling: on the entry edge it zeros every combined surface (`NeutralizeCombinedOutputs`, which also clears `CombinedMotionRows` and `CombinedPressureStates` and asks each motion model to restart its clock), submits once, and releases latched macro keys, so the game left behind is not stuck holding whatever was pressed when focus moved. It also releases the hooks' layer-gated inputs (`PublishLayerGatedHookKeys(evaluating: false)`). Each suspended iteration republishes the #236 silence edge and calls `PeripheralOutputs.SilenceHaptics(keepRelayed: true)`, which zeroes every haptic peripheral level except one a Remote Link peer drives, as a peer-driven SDL rumble keeps playing (#494), and silences each Novint Falcon with its feel kept (`SilenceFalcons`, #521). It still runs `UpdateVirtualDevices()` and `BroadcastDsuMotion()` at the loop's ~10 Hz (`Thread.Sleep(100)`), so create/dispose gates and both watchdogs keep advancing on neutral state and DSU clients keep getting neutral packets. Each suspended iteration gives the fine clock back, reports `CurrentFrequency = 0`, and restarts the schedule. Suspension stops the engine driving inputs. It does not stop the lifecycle machinery. Distinct from `_idle`, which engages when nothing is active. Focus suspend engages because things are active and the user wants them off while away.
+The engine half of the "Continue Polling When Window Loses Focus" setting. When `SuspendWhenBackground` is set (the user turned the switch off) and the host window is not foreground, the loop suspends instead of polling: on the entry edge it zeros every combined surface (`NeutralizeCombinedOutputs`, which also clears `CombinedMotionRows` and `CombinedPressureStates` and asks each motion model to restart its clock), submits once, and releases latched macro keys, so the game left behind is not stuck holding whatever was pressed when focus moved. It also releases the hooks' layer-gated inputs (`PublishLayerGatedHookKeys(evaluating: false)`). Each suspended iteration republishes the #236 silence edge and calls `PeripheralOutputs.SilenceHaptics(keepRelayed: true)`, which zeroes every haptic peripheral level except one a Remote Link peer drives, as a peer-driven SDL rumble keeps playing (#494), and silences each Novint Falcon with its feel kept (`SilenceFalcons`, #521). It still runs `UpdateVirtualDevices()` and `BroadcastDsuMotion()` at the loop's ~10 Hz, so create/dispose gates and both watchdogs keep advancing on neutral state and DSU clients keep getting neutral packets. Each pass then rests 100 ms in `RestSuspended(100, generation, usioOwner)`. No Step 2 runs in the suspension, so the rest reads every online device for the programs (`ReadForProgramsWhileSuspended`: the USIO step, `SDL_UpdateJoysticks()`, each device's read, the problem recording and the automation watcher): at the polling rate while a program follows devices or a problem recording runs, and otherwise once for each read a program session asks for (`AskSuspendedRead`), so a session that reads nothing costs nothing. When a reader of every device (a program session, the window shown) arrives while devices are paused, `BeginSuspendedPass` reads the paused devices once (`ResumeReadsWhileSuspended`). Each suspended iteration gives the fine clock back, reports `CurrentFrequency = 0`, notes the resting pass (`RecordRestingPass(2)`), writes the heartbeat, and restarts the schedule. Suspension stops the engine driving inputs. It does not stop the lifecycle machinery. Distinct from `_idle`, which engages when nothing is active. Focus suspend engages because things are active and the user wants them off while away.
 
 **Sleep guard:** Every 5 seconds of active polling, calls `SetThreadExecutionState(ES_CONTINUOUS)` to clear execution-state flags SDL may re-assert, so the PC can still sleep.
+
+### Reads that pause while nothing reads the device
+
+`InputManager.ReadGate.cs`. A keyboard, a consumer control, a precision touchpad, a microphone, a mouse or a touchpad read as a mouse (`ReadPauseFamily`) that no slot, row, activator, macro, menu, setting or haptic mirror engage button names, and that Remote Link does not share, is not read: Step 2 skips its read and all of its per-device work. Every other kind is always read.
+
+**When every device is read.** `EveryDeviceRead()` turns the pause off for the pass while any of these holds: a reader has not reported yet (the window, Remote Link and the automation host each report themselves, through `ReportWindowShown`, `ReportRemoteLinkShared` and `ReportProgramReaders`), the window is shown, a program or plugin session is live, a problem recording runs, a plugin's input setting is being picked, a recorder of the window listens (a macro trigger, a macro variable, a macro axis source or a mapping row being recorded), a touchpad gesture is recorded, a program follows or holds devices, the On-Screen Keyboard holds a device, or a global macro exists, since its triggers match devices by kind. The `PADFORGE_READ_GATE` bench switch set to `0` reads every device on every pass, and `bench` takes the window, Remote Link and the automation host as reported (hidden, nothing shared, no session).
+
+**The decision.** `UpdateReadGate`, at the top of Step 2, builds a key (`ReadGateKey`) from every reference and number of the configuration and the readers' reports, and compares it whole on each pass without allocating. When the key moves, every device is read again and a scan on the thread pool decides the plan (`Decide`), which the poll thread takes on a later pass only while the key it was decided for still holds. A device pauses when its kind may pause and nothing the configuration holds names it. A merged row that is named keeps every device of its family read, and the mice on one Raw Input handle, which drain one count between them, pause and resume together (`ReadGroup`). A device that comes to take haptics or rumble after the scan is read (`ReadPaused`). The decision is never made from input.
+
+**A paused device** publishes no state: its `InputState`, `ReadInputState` and `OldInputState` are null, as before its first read. A paused mouse's counts are dropped on each pass (`DrainPausedMouse`), so its first read after a resume hands out only what came since the last pass. A touchpad mouse whose capture stopped is read, which takes it offline as before.
+
+**A change after Step 2.** A configuration change or a reader's report that lands after Step 2 took its key is caught by `CheckReadGateLate()`, which runs before Remote Link's tick, at the top of Step 3 and before the macros. It reads every paused device at once (`ReadLate`), so a device the change names reaches that step on the same pass, and the next pass decides again from a fresh scan. Writers on the window's thread that rewrite rows or pad settings in place call `NamesWritten`, and a re-key that renames a device calls `NoteNamesMoved`, so an in-place edit moves the key too.
+
+**Readers off the poll thread.** A program's read of a paused device waits for the pass that resumes it (`PausedReadDone`). A live session reads every device, so every read resumes on the next pass.
+
+**Listening follows the pause.** While the plan pauses a device and no precision touchpad is read, the touchpad reader stops listening in the background (`ListenForTouchpads`). While the plan pauses a device and no Raw Input mouse is read, the engine calls `RawInputListener.SetMouseListening(false)` (`ListenForMice`). The listener then takes the mouse usage alone away from Windows (`RIDEV_REMOVE`), so a moving mouse no longer wakes its message pump. The keyboard usage and the HID usages stay registered with their `RIDEV_DEVNOTIFY` notices. The mouse usage never carried `RIDEV_DEVNOTIFY`, and the mice are listed from `GetRawInputDeviceList`, which needs no registration, so a mouse that comes or goes is still seen, and the new device list moves the key, which reads every device until the next plan. Any reader outside the mappings reads every device, which listens again.
+
+The change of registration runs on the listener's pump thread (`ApplyMouseListening`, posted as `WM_APP_MOUSE_LISTEN`). Either way every mouse's buttons are let go, since a button released while the mice were not listened to sent no release. A refused change is logged (`Raw Input mouse registration with flags 0x... refused`), and the next ask posts again while the registration differs from the state asked for.
+
+**Held buttons at a resume.** After the mouse usage is registered again, `SeedHeldButtons` reads the buttons held at that moment once, through `GetAsyncKeyState`, and sets them on the merged mouse until a record presses or releases them. The buttons PadForge's own `SendInput` output holds (`NoteOwnButton`) and the ones its virtual HID mice hold (`OwnHidOutput.HoldsButton`) are left out, since they are no input. Windows answers for every mouse together, so the held buttons go to a single mouse's row only when Raw Input lists exactly one mouse. With two or more mice, a button held on one of them reads up on that mouse's own row until it is pressed again. The merged mouse row reads it held either way.
+
+### Quiet slots: Step 3 reused while nothing moved
+
+`InputManager.SlotQuiet.cs`. A pure slot maps the same device states to the same outputs on every pass. When every device such a slot reads gives the state it gave on the pass its rows last ran, Step 3 leaves the slot's settings as that pass left them (`PrepareSlotSkips`, then the skip at the top of the settings loop), which is what running the rows again would write. Step 4 and everything after it run as always.
+
+A slot is pure (`DecideSlotPurity`) when it is an Xbox slot with no raw surface or motion rows, no activators and only Base rows, no enabled macro holds its raw or descriptor trigger back (**Consume Trigger Buttons (Hide from Game)**), no steering at-lock feedback is on, and every source of an online device reads a plain axis, button, slider or hat directly, with no gate, no steering and no state of its own, through a stateless combine. A source of an offline device reads nothing. A row on a target the gamepad pass does not write (a motion stream, a touchpad, a raw button) is evaluated and its value dropped, so its sources may read the motion streams or the touchpad, whose states are not compared. A pass on which only a device's motion sensors moved reuses the rows.
+
+The reuse acts only while the window is hidden and no program session is live (`SlotQuietActs`), since an edit in the window or by a program changes a row in place. A slot's rows are reused only from a pass that ran more than 250 ms (`SlotSettleMs`) after its configuration was decided on, because the providers that hand the rows their configuration keep each answer for 250 ms. Another writer of the slot's outputs, such as a device's teardown, makes the next pass run the rows. The `PADFORGE_POLL_QUIET` bench switch turns the reuse off (`0`) or on and off by turns each heartbeat window (`flip`). `PADFORGE_POLL_SHADOW=1` runs every slot's rows and compares what they wrote with what the reuse would have kept, and the heartbeat counts both.
+
+### The parked UI timer
+
+`InputService.UiPark.cs`. The UI timer runs every 33 ms (`UiTimerIntervalMs`). While the window cannot render (minimized or not visible, `AmbientMotionProbe.ComputeCannotRender`) and no duty needs a pass at that rate (`UiDutyLive`), the timer is parked at 1000 ms (`ParkedIntervalMs`). The duties that keep it at full rate are the touchpad overlay, crosshairs and the magnifier, a Touch Controller While Held hold, Bliss-Box and keyboard screens, the web controller server while it runs, a magnetometer calibration, device overlays with a decision still counting, a layer flyout set to stay, the radial menu's HUD and the On-Screen Keyboard while up, macro and source recording, a problem recording, and the engine's idle rule (a Nintendo pad online, a virtual controller waiting for its teardown, a running Remote Link server). Other work comes to a parked timer by request: `RequestUiPass` posts one pass, and requests made before that pass runs post nothing more. The sensor low-pass that Player and World Space gyro, shake, lean, tilt and the compass read is stepped by the poll thread while the timer is parked (`StepSensorFilters` at the top of every loop iteration).
+
+### Polling rate levels and the pick
+
+`PollingRateLevels.cs`. The rate is a number of passes a second, and the Polling Rate list names eight levels, slowest first: Power saver (125 Hz), Light (250), Balanced (500), Responsive (1000), Fast (2000), Faster (4000), Fastest (8000) and Maximum (10000). A rate no level holds is a custom rate: choosing **Custom rate** shows a box for it. A profile's list starts with an entry for the global rate (`Choices(withGlobal: true)`). `PollingRates.Resolve` takes the profile's override when it has one and the global rate otherwise, held to 60 to 10000. A rate stored by an older PadForge as an interval of 1 to 16 ms becomes its rate in Hz (`PollingRates.FromIntervalMs`).
+
+**The pick.** A settings file with no saved rate owes a pick: the engine's next start measures the pass, and **Pick again** on the Settings page (**Pick for this PC** while this PC has no pick) asks for a new one. While a measurement runs, the loop holds 1000 passes a second (`RatePickHz`) whatever the rate is set to, and the engine is held awake. `RatePickPass`, at the end of every active pass, lets a 250-pass warm-up go by (started again after any rest), then times 2000 passes in eight windows of 250 by the poll thread's cycle count. A pass costs the median window's cost, so a few windows another program slowed do not decide it. InputService measures again after a wait when the processor was busy, and saves the measurement taken on the quietest processor unless that one too was over its busy limit, when it saves nothing. `PollingRateLevels.Pick` takes the fastest level at or under Responsive (1000 Hz, `PickCapHz`) whose cost stays at or under 0.5 percent of all logical processors together (`PickBudgetPercent`), and Power saver when none does. The pick is saved with what one pass cost, the processor count, the day and the processor's name, so a settings file copied to another PC shows no pick there, and while its rate is still that pick's and nobody chose one, the new PC owes its own. A rate chosen in the list or the box while it measures stays.
 
 ### Slot Reorder
 
@@ -496,7 +561,7 @@ Same-profile cycles collapse to a pure pointer rotation across `_virtualControll
 private void UpdateMotionSnapshots()
 ```
 
-Called after Step 2 (`InputManager.cs`). Iterates all 16 pad slots. A slot with `!SlotCreated` clears any stale snapshot and skips. The same walk also runs the per-slot battery scan (first-online-with-data reading into `BatteryPercents` / `BatteryCharging`, plus an all-device change signature that kicks the Battery lightbar repaint), independent of motion, and reads the first assigned DualSense's trigger-feedback bytes into `Ds5StatusBytes` (#433).
+Called after Step 2 (`InputManager.cs`). Iterates all 16 pad slots. A slot with `!SlotCreated` clears any stale snapshot and skips. The same walk also runs the per-slot battery scan (first-online-with-data reading into `BatteryPercents` / `BatteryCharging`, plus an all-device change signature that kicks the Battery lightbar repaint), independent of motion, and, on a PlayStation slot only (`SlotWantsDualSenseStatusBytes`), whose DualSense frame Step 5 stamps them into, reads the first assigned DualSense's trigger-feedback bytes into `Ds5StatusBytes` (#433).
 
 **Source resolution.** The gyro channel and the accel channel resolve **separately** from the slot's `MappingSet` rows. The row that applies is the engaged layer's own row for the target, or the Base row when the layer has none, so a layer with no motion row of its own leaves Base driving. When that row has no motion input, because it was emptied or is a Do Not Inherit row with no source, `BuildMotionRowCandidates` (`InputManager.cs`) returns no rows and the channel sends nothing. Otherwise `ReconcileMappedMotion` (`InputManager.cs`) tries the row that applies, then the Base row, then any other row naming the target, and keeps the first whose combined sample has motion, so a row whose devices are all offline hands off to a row with a live device. Inside a row, `ReconcileMotionRow` reads every motion source. A source pinned to a device reads it while it is online, and a source with no device reads every enabled, online device assigned to the slot. The values combine per axis by the row's `CombineMode`: largest magnitude by default, or Sum, Average, or a Custom expression:
 
@@ -656,7 +721,7 @@ Enumerates connected devices at 2-second intervals (5-second in idle mode). Open
 
 | Phase | Source |
 |---|---|
-| 1 | SDL joysticks and gamepads |
+| 1 | SDL joysticks and gamepads. A controller database row for a joystick goes to SDL before the open (`OfferControllerDatabaseRow`, #600) and is marked in use once Step 1 keeps the device (`MarkControllerDatabaseRowInUse`). After the loop, `ReadRelativeAxesAgain` reads again the objects of a joystick opened before Raw Input's pump had read it (#600) |
 | 1b | Raw Input keyboards |
 | 1c | Raw Input mice |
 | (unnumbered) | Drawing tablets from `WindowsTabletReader`, via `UpdateTabletDevices` (`InputManager.Tablets.cs`) |
@@ -686,7 +751,7 @@ Phases 1e through 1j share one shape: an `_opened*` dictionary keyed by the sour
 
 Phases 1g and 1h split their work by cost. Blocking I/O (feature-report qualification, vendor HID enumeration, the sensor-stack probe) runs on a worker. The poll thread only registers what the worker finished and retires what vanished. Phase 1i needs no worker: a UDP bind and a file mapping do not block, and the OpenXR source starts its own thread, so the poll thread runs the whole lifecycle itself. Retiring the row does wait, up to 50 ms for the UDP receive thread and up to 2 s for the OpenXR thread. Phases 1i2, 1i3 and 1j follow the 1i shape.
 
-The Flydigi Space Station check (#395) splits like 1g and 1h. `FlydigiWatchTick` starts its process scan on a worker every 10 s (`FlydigiWatchIntervalMs`), one scan at a time, and a later sweep marks the rows changed when the set of running Flydigi processes changed. `RecordFlydigiArrival` writes a Flydigi pad's arrival record from a worker after a scan of its own. The scan once walked every process, 230 to 290 ms on a PC with about 480 processes, and on the poll thread it stopped the loop that long every 10 s. It now names the running processes from the list of process IDs (`RunningProcessList`: one `K32EnumProcesses` call, then `ProcessImage.PathOf` for each ID), about 7 ms where the walk cost 240 to 360 ms of CPU. Every check for a running program reads it: the peripheral link, the Flydigi and handheld watches, the Razer Synapse and Logitech checks, and the SteamVR check behind **Uninstall**. `ProcessPresenceTests.NoProductionCode_WalksTheKernelsProcessRecords` fails on any production call that walks every process.
+The Flydigi Space Station check (#395) splits like 1g and 1h. `FlydigiWatchTick` starts its process scan on a worker every 10 s (`FlydigiWatchIntervalMs`), one scan at a time, and a later sweep marks the rows changed when the set of running Flydigi processes changed. `RecordFlydigiArrival` writes a Flydigi pad's arrival record from a worker after a scan of its own. The scan names the running processes from the list of process IDs (`RunningProcessList`: one `K32EnumProcesses` call, then `ProcessImage.PathOf` for each ID) and never walks every process's records. Every check for a running program reads it: the peripheral link, the Flydigi and handheld watches, the Razer Synapse and Logitech checks, and the SteamVR check behind **Uninstall**. `ProcessPresenceTests.NoProductionCode_WalksTheKernelsProcessRecords` fails on any production call that walks every process.
 
 ### Method Signature
 
@@ -698,7 +763,7 @@ private void UpdateDevices()
 
 **Thread safety:** Runs on the engine thread only. Collection modifications use `UserDevices.SyncRoot` locking. `UpdateDevices` raises `DevicesUpdated` on the engine thread. The registration methods below and the tablet capture callback raise it on their callers' threads. UI consumers must marshal to the dispatcher.
 
-**Error handling:** Each device open is try/catch-guarded. A single failure does not abort enumeration. The error is reported via `RaiseError` and the next device is processed. The touchpad and tablet lanes have no per-device guard.
+**Error handling:** Each device open is try/catch-guarded. A single failure does not abort enumeration. The error is reported via `RaiseDeviceError` and the next device is processed. The touchpad and tablet lanes have no per-device guard.
 
 ### Tracking Fields
 
@@ -741,7 +806,7 @@ var currentInstanceIds = new HashSet<uint>(joystickIds);
 For each SDL instance ID:
 1. Skip if in `_openedSdlInstanceIds` (already open) or `_suppressedSelfVirtualIds` (a rejected self-virtual)
 2. Create `SdlDeviceWrapper` and call `wrapper.Open(instanceId)`. Opens as gamepad if recognized, joystick otherwise. A failed open disposes the wrapper and skips the ID
-3. Self-readback guard: `_suppressedSelfVirtualIds.PassOver(instanceId, serial, path, vendor id, product id)` rejects the device as a PadForge HIDMaestro virtual on a marker or on its ancestry. The markers are a serial that starts with `HM-CTL-` and a device path that contains `HIDMAESTRO` (case-insensitive). For the ancestry, `HidMaestroAncestry.Classify` reads the device's own PnP node and up to eight above it. The walk starts at the device's HID interface. A joystick of SDL's XInput backend has only `XInput#N` for a path, so its walk starts at the XUSB interface OpenXInput says serves that number (`AncestryPathOf`, through `XInputSlotIdentity`), and a number OpenXInput names no interface for is let through. A persona can be such a pad since HIDMaestro 2.3.0, whose Xbox One and Series controllers on its USB/IP driver are served by xboxgip. The number is asked once and never waited for on the poll thread: when OpenXInput answers that it is busy in another thread's device I/O, `PassOver` logs `DEV identity busy`, Step 1 closes the joystick without recording it, and the next sweep opens it and asks again. A Hardware ID equal to `ROOT\HIDMAESTRO_UDE`, the id HIDMaestro 1.4.3 and later adds to `ROOT\USB\0000`, or the service `usbip2_ude` marks the usbip-win2 emulated host controller. Any other Hardware ID that contains `HIDMaestro` (`root\HIDMaestro` on the node HIDMaestro makes for a controller on its own driver, `HID\HIDMaestro` on a non-Xbox HID child) rejects the device as PadForge's own, whatever its ids and the scope, for the life of the process. Under that controller a device is rejected when a USB device on the way up has an instance id that ends in HIDMaestro's own serial, `HM` and twelve hex digits (`IsPersonaUsbInstanceId`). It is also rejected when its vendor and product id are those of a composite persona PadForge has live, is creating or disposed within 10 seconds, or of any composite profile while the launch sweep runs (`ChecksUsbipAncestry`). `PassOver` logs a rejected ID and adds it to the set, and Step 1 disposes the wrapper. An ID rejected on its vendor and product id alone leaves the set once no persona of those ids is in scope and its device is still in the device tree (`ReleaseLapsed`, which runs before this loop), and the same pass opens it again
+3. Self-readback guard: `_suppressedSelfVirtualIds.PassOver(instanceId, serial, path, vendor id, product id)` rejects the device as a PadForge HIDMaestro virtual on a marker or on its ancestry. The markers are a serial that starts with `HM-CTL-` and a device path that contains `HIDMAESTRO` (case-insensitive). For the ancestry, `HidMaestroAncestry.Classify` reads the device's own PnP node and up to eight above it. The walk starts at the device's HID interface. A joystick of SDL's XInput backend has only `XInput#N` for a path, so its walk starts at the XUSB interface OpenXInput says serves that number (`AncestryPathOf`, through `XInputSlotIdentity`), and a number OpenXInput names no interface for is let through. A persona can be such a pad since HIDMaestro 2.3.0, whose Xbox One and Series controllers on its USB/IP driver are served by xboxgip. The number is asked once and never waited for on the poll thread: when OpenXInput answers that it is busy in another thread's device I/O, `PassOver` logs `DEV identity busy`, Step 1 closes the joystick without recording it, and the next sweep opens it and asks again. A Hardware ID equal to `ROOT\HIDMAESTRO_UDE`, the id HIDMaestro 1.4.3 and later adds to `ROOT\USB\0000`, or the service `usbip2_ude` marks the usbip-win2 emulated host controller. Any other Hardware ID that contains `HIDMaestro` (`root\HIDMaestro` on the node HIDMaestro makes for a controller on its own driver, `HID\HIDMaestro` on a non-Xbox HID child) rejects the device as PadForge's own, whatever its ids and the scope, for the life of the process. Under that controller a device is rejected when a USB device on the way up has an instance id that ends in HIDMaestro's own serial, `HM` and twelve hex digits (`IsPersonaUsbInstanceId`). It is also rejected when its vendor id and product id are those of a composite persona PadForge has live (the product id matching either the persona's own or its HID device's, `HidProductId`), is creating or disposed within 10 seconds, or of any composite profile while the launch sweep runs (`ChecksUsbipAncestry`). `PassOver` logs a rejected ID and adds it to the set, and Step 1 disposes the wrapper. An ID rejected on its vendor and product id alone leaves the set once no persona of those ids is in scope and its device is still in the device tree (`ReleaseLapsed`, which runs before this loop), and the same pass opens it again
 4. `FindOrCreateUserDevice(wrapper.InstanceGuid, wrapper.ProductGuid, currentInstanceIds, wrapper.SerialNumber, wrapper.PathInstanceGuid)`. Find existing or create new
 5. If the row's InstanceGuid differs from the wrapper's (a same-serial twin), call `wrapper.OverrideInstanceGuid(ud.InstanceGuid)`
 6. `ud.LoadFromSdlDevice(wrapper)`. Populate capabilities, name, VID/PID, and store the wrapper as `ud.Device`
@@ -758,7 +823,7 @@ Consumes the cached `RawInputListener.EnumerateKeyboards()` result. It first pru
 1. Create `SdlKeyboardWrapper`, call `Open(kb)`
 2. `FindOrCreateUserDevice(wrapper.InstanceGuid)`, load and mark online
 
-> **Async enumeration:** Raw Input enumeration (`CreateFile` + `HidD_GetAttributes` + registry reads per device) is expensive, and on the polling thread it cost a spike of roughly 2-5 ms every 2 seconds. The first cycle runs synchronously to ensure devices are ready for Step 2. Every cycle, the first included, dispatches the next enumeration to a background `Task.Run` unless one is still running (`_rawInputEnumRunning`), and consumes the cache only when a finished one waits (`_rawInputEnumPending`). The polling thread consumes cached results from `_cachedKeyboards`, `_cachedMice`, and `_cachedConsumerControls`, protected by `_rawInputCacheLock`. This keeps that enumeration cost off the polling thread.
+> **Async enumeration:** Raw Input enumeration (`CreateFile` + `HidD_GetAttributes` + registry reads per device) is expensive, and on the polling thread it cost a spike of roughly 2-5 ms every 2 seconds. The first cycle runs synchronously to ensure devices are ready for Step 2. A later look runs on a background `Task.Run` (`LookAtRawInput`) only when one is due (`RawInputLookDue`) and none is still running (`_rawInputEnumRunning`). The full lists are read on the first pass, on every pass for the settle window after a device change the main window counts (`_rawInputScan`), and on the next pass after a list that failed. With nothing changed, only Raw Input's handles are read, every 15 s (`_rawInputTimed`), and the lists in full only when the handles moved or a listed device's path or name did not read (`RawInputListMoved`). A pass with no look reconciles the last lists again, so a row removed from the Devices page comes back on the next pass. The cache is consumed when a finished look waits (`_rawInputEnumPending`). The polling thread consumes cached results from `_cachedKeyboards`, `_cachedMice`, and `_cachedConsumerControls`, protected by `_rawInputCacheLock`. This keeps that enumeration cost off the polling thread.
 
 **Phase 1c: Enumerate mice** via `EnumerateMice(mice)`
 
@@ -820,7 +885,7 @@ One row while `LogitechGKeysRuntime.Enabled` is on. It opens even when the G-key
 
 **Phase 1m: Vendor rows** via `UpdatePeripheralRows()` (#494, `InputManager.PeripheralRows.cs`)
 
-One row per vendor whose software stands behind it (`PeripheralRowWanted`): Razer Chroma while Razer Synapse is installed, Logitech LIGHTSYNC while G HUB or Logitech Gaming Software registers its LED engine, SteelSeries GG while GG is installed, and Razer Sensa while Synapse is installed and this build can load the Interhaptics engine. The phase reads `PeripheralOutputs.Presence`, which the peripheral host fills from the registry, files and process names every 5 s, so the poll thread does no I/O here. Each row is a `PeripheralOutputRow` (`PeripheralOutputRow.cs`), a synthetic `ISdlInputDevice` with no inputs, a fixed path such as `razerchroma://local`, an id hashed from a fixed string, and the device type `PeripheralLighting` (40) or, for the Sensa row, `PeripheralHaptics` (41). A row opens through `FindOrCreateUserDevice`, `LoadFromExternalDevice` and `IsOnline = true`, retires when its software goes, and comes back on the next pass after the user removes it, the G-keys row's recreate pattern. `RetirePeripheralRow` stops the row's haptic level and releases its lighting claims, both keyed on the id because the record may already be gone, then marks the record offline and neutralizes its mapped outputs. `ShutdownPeripheralRows` suppresses the phase and retires every row.
+One row per vendor whose software stands behind it (`PeripheralRowWanted`): Razer Chroma while Razer Synapse is installed, Logitech LIGHTSYNC while G HUB or Logitech Gaming Software registers its LED engine, SteelSeries GG while GG is installed, and Razer Sensa while Razer's Sensa HD Haptics runtime (`RzInterHaptics.dll`) is found and this build can load the Interhaptics engine. The phase reads `PeripheralOutputs.Presence`, which the peripheral host fills from the registry, files and process names every 5 s, so the poll thread does no I/O here. Each row is a `PeripheralOutputRow` (`PeripheralOutputRow.cs`), a synthetic `ISdlInputDevice` with no inputs, a fixed path such as `razerchroma://local`, an id hashed from a fixed string, and the device type `PeripheralLighting` (40) or, for the Sensa row, `PeripheralHaptics` (41). A row opens through `FindOrCreateUserDevice`, `LoadFromExternalDevice` and `IsOnline = true`, retires when its software goes, and comes back on the next pass after the user removes it, the G-keys row's recreate pattern. `RetirePeripheralRow` stops the row's haptic level and releases its lighting claims, both keyed on the id because the record may already be gone, then marks the record offline and neutralizes its mapped outputs. `ShutdownPeripheralRows` suppresses the phase and retires every row.
 
 The same phase opens the unit rows (`UpdatePeripheralUnitRows`). A unit row is a `PeripheralUnitRow`, the row of one lit device that no mouse or keyboard row reaches: a headset, a mousepad or a light strip that Windows lists as a HID LampArray. The peripheral host's link pass says which units those are (`PeripheralOutputs.UnitRows`), after a unit has gone unreached for 5 s, and the phase opens a row for each listed unit and retires a row whose unit left the list. The row's ids are hashed from the unit's family and its interface path, so the same device on the same port keeps its assignment across sessions.
 
@@ -853,9 +918,9 @@ The sweep runs inside the same Phase 1b/1c consume block, fed the cached backgro
 ### UserDevice Lookup Helpers
 
 ```csharp
-private UserDevice FindOnlineDeviceByInstanceGuid(Guid instanceGuid)
+private UserDevice FindFirstDeviceByInstanceGuid(Guid instanceGuid)
 ```
-Manual loop under `SyncRoot` lock. Despite the name it matches on `InstanceGuid` alone and returns offline rows too, so the phases' `== null` checks detect a deleted row, not an offline one. Used in Steps 1, 2, 3, 4b, and 5.
+Manual loop under `SyncRoot` lock. It matches on `InstanceGuid` alone and returns the first row with that GUID, online or not, so the phases' `== null` checks detect a deleted row, not an offline one. Callers that need an online row test `IsOnline` themselves.
 
 ```csharp
 private UserDevice FindOnlineDeviceBySdlInstanceId(uint sdlInstanceId)
@@ -896,9 +961,13 @@ public void RegisterExternalDevice(WebControllerDevice device)
 public void RegisterPeerDevice(RemotePeerDevice device)
 public void RegisterOverlayDevice(TouchpadOverlayDevice device)
 public void UnregisterExternalDevice(Guid instanceGuid)
+public void RegisterProgramDevice(ProgramDevice device)
+public void UnregisterProgramDevice(ProgramDevice device)
+public void RegisterTouchControllerDevice(TouchControllerDevice device)
+public void UnregisterTouchControllerDevice(TouchControllerDevice device)
 ```
 
-`InputService` calls `RegisterExternalDevice` from `WebControllerServer.DeviceConnected`, and the method subscribes to the web pad's `CapabilitiesChanged`. `RegisterPeerDevice` registers a Remote Link peer's shared controller (#138), and `RegisterOverlayDevice` the touchpad overlay. `UnregisterExternalDevice` handles `WebControllerServer.DeviceDisconnected`, a Remote Link peer's disconnect, and removal of the touchpad overlay device. Row lookups run under `UserDevices.SyncRoot`, except the capability-unsubscribe lookup, and `MarkDeviceOffline` runs outside the lock.
+`InputService` calls `RegisterExternalDevice` from `WebControllerServer.DeviceConnected`, and the method subscribes to the web pad's `CapabilitiesChanged`. `RegisterPeerDevice` registers a Remote Link peer's shared controller (#138), and `RegisterOverlayDevice` the touchpad overlay. `UnregisterExternalDevice` handles `WebControllerServer.DeviceDisconnected`, a Remote Link peer's disconnect, and removal of the touchpad overlay device. Row lookups run under `UserDevices.SyncRoot`, except the capability-unsubscribe lookup, and `MarkDeviceOffline` runs outside the lock. `RegisterProgramDevice` (`InputManager.Automation.cs`) registers a device a program added (#600), and `RegisterTouchControllerDevice` (`InputManager.TouchController.cs`) the Touch Controller's device (#599). Both find and load the row under the device list's lock, so a settings reload on the window thread sees it either before the find or loaded and online, and both reload a row already online in place when the device's shape changes.
 
 ### Supporting Collection Classes
 
@@ -911,17 +980,16 @@ public class DeviceCollection
 
 public class SettingsCollection
 {
-    public List<UserSetting> Items { get; }
+    public SettingList Items { get; }      // List<UserSetting> that raises UserSetting.AssignmentNotice on each change
     public object SyncRoot { get; }
     public int Count { get; }                                          // Locking
-    public UserSetting FindByInstanceGuid(Guid instanceGuid)          // Locking, first match, no allocation
     public List<UserSetting> FindByPadIndex(int padIndex)              // Locking, allocates
     public int FindByInstanceGuid(Guid instanceGuid, UserSetting[] buffer)  // Locking, non-allocating, skips MapTo < 0
     public int FindByPadIndex(int padIndex, UserSetting[] buffer)           // Locking, non-allocating
 }
 ```
 
-`DeviceList` counts each change to which records it holds (`Version`), so a reader that keeps a record it found asks the list again only once the count moved, with no lock taken to learn that. A change made through a `List` or `IList` reference to it is not counted.
+`DeviceList` counts each change to which records it holds (`Version`), so a reader that keeps a record it found asks the list again only once the count moved, with no lock taken to learn that. A change made through a `List` or `IList` reference to it is not counted. `SettingList` raises `UserSetting.AssignmentNotice` on each change to which records it holds, under the same rule, and assigning a new `SettingsManager.UserSettings` raises it too.
 
 **Hot-path optimization:** Non-allocating overloads fill pre-allocated buffers, stop at `buffer.Length`, and return a count. The poll thread uses them every cycle in Steps 2, 4, and 5 and the motion-snapshot pass, one call per online device or created slot, to avoid GC pressure. `Count` sizes the buffers. The allocating overload exists for UI-thread use where convenience matters more.
 
@@ -943,7 +1011,7 @@ public static partial class SettingsManager
 
 **File:** `InputManager.Step2.UpdateInputStates.cs`
 
-Reads current input state from all online devices and applies force feedback (rumble). Runs even in idle mode so the Devices page raw input preview works.
+Reads current input state from the online devices whose reads are not paused and applies force feedback (rumble). Runs even in idle mode so the Devices page raw input preview works.
 
 ### Method Signature
 
@@ -955,30 +1023,42 @@ private void UpdateInputStates()
 
 **Thread safety:** Snapshots online devices under `SyncRoot`, then iterates without the lock. `ud.InputState` is swapped via atomic reference assignment.
 
-**Error handling:** Per-device try/catch. An exception raises an error (`RaiseError`) and the loop moves to the next device. A null state from the reader, or a device with no handle, marks the device offline. SDL returning null is treated as disconnection.
+**Error handling:** Per-device try/catch. An exception raises an error (`RaiseDeviceError`) and the loop moves to the next device. A null state from the reader, or a device with no handle, marks the device offline. SDL returning null is treated as disconnection.
 
 ### Algorithm
 
-Once per tick, before the device loop: when `AudioBassDetector` is set, it is decayed and handed its settings (see the audio bass rumble notes under [Force Feedback](#force-feedback)). Then `ComputeFinalVibrationStates()` fills `FinalVibrationStates` and `SelectedDeviceVibrationStates` for every created slot, the post-mix, post-gain feeds that the combined Joy-Con pair's tone sink and the Rumble & Haptics section's Motor Activity meter read.
+Once per tick, before the device loop: `BeginTravelReadPass` opens the pass's frame for the Mouse Travel inputs (#600), and when `AudioBassDetector` is set, it is decayed and handed its settings (see the audio bass rumble notes under [Force Feedback](#force-feedback)). Then `ComputeFinalVibrationStates()` fills `FinalVibrationStates` and `SelectedDeviceVibrationStates` for every created slot, the post-mix, post-gain feeds that the combined Joy-Con pair's tone sink and the Rumble & Haptics section's Motor Activity meter read. `UpdateReadGate(devices)` then keeps the read pause in step with the configuration (see [Reads that pause](#reads-that-pause-while-nothing-reads-the-device)).
 
 1. **Snapshot online devices** into `_deviceSnapshotBuffer` under `SyncRoot` lock:
    ```csharp
    lock (SettingsManager.UserDevices.SyncRoot)
    {
        PruneGyroTiltGravity(devices);
-       // Grow buffer if needed
+       PruneGyroSimulation(devices);
        if (_deviceSnapshotBuffer.Length < devices.Count)
            _deviceSnapshotBuffer = new UserDevice[devices.Count];
-       // Online devices, plus an attached Remote Link peer that can recover
        snapshotCount = 0;
+       int online = 0;
+       _pausedMice.Clear();
        for (int i = 0; i < devices.Count; i++)
+       {
+           // Online devices, plus an attached Remote Link peer that can recover
            if (devices[i].IsOnline
                || devices[i].Device is RemotePeerDevice { IsAttached: true })
-               _deviceSnapshotBuffer[snapshotCount++] = devices[i];
+           {
+               online++;
+               if (!ReadPaused(devices[i]))
+                   _deviceSnapshotBuffer[snapshotCount++] = devices[i];
+               else if (devices[i].Device is SdlMouseWrapper or TouchpadMouseDevice)
+                   _pausedMice.Add(devices[i]);
+           }
+       }
+       _readGateOnline = online;
    }
    ```
+   Outside the lock, each paused mouse's counts are dropped (`DrainPausedMouse`), and a touchpad mouse whose capture stopped is read instead. Then the programs' holds and claims step for the pass (`ControlHolds.BeginPass`, #600) and the program marks start (`BeginProgramMarks`).
 
-2. **For each online device** (outside lock):
+2. **For each device in the snapshot** (outside lock):
    a. Save previous state for change detection:
       ```csharp
       ud.OldInputState = ud.InputState;
@@ -1003,19 +1083,26 @@ Once per tick, before the device loop: when `AudioBassDetector` is set, it is de
       {
           // SDL gamepad / joystick / keyboard / mouse / overlay / web client.
           newState = ud.Device.GetCurrentState(ud.ForceRawJoystickMode);
+          // A Bliss-Box port's pressure and native arrows ride its own state (#469).
+          if (newState != null && BlissBoxProtocol.IsPort(ud.VendorId, ud.ProdId))
+              BlissBoxRuntime.Merge(ud, newState);
       }
       ```
+      While a problem recording runs, the wrapper read is timed and named in it, and one that throws or hangs is recorded (#600).
       For SDL devices, `ForceRawJoystickMode` uses `SDL_GetJoystickAxis`/`SDL_GetJoystickButton` instead of `SDL_GetGamepadSnapshot`, bypassing SDL's gamecontrollerdb remapping. Used for devices like DS3 via DsHidMini SDF where the gamepad API drops buttons.
       For PTP devices, `_ptpReader.ReadInto` allocates `state.Touchpads[0]` if absent and copies the last committed frame. See [Engine Library](engine-library.md#precisiontouchpadreader) for the reader's tip-switch, multi-report frame assembly, and HID-contact-id-stable slot assignment.
    b2. **On-Screen Keyboard mask** (#566): `var rawState = newState`, then `newState = OnScreenKeyboardFilter(ud, newState)` while any device is masked (`_oskMasks.Count > 0`). A controller that drives an open keyboard menu reads at rest for everything downstream of this line. See [On-Screen Keyboard mask](#on-screen-keyboard-mask-566)
-   c. **Atomic reference swap**: `ud.InputState = newState` (thread-safe for UI readers)
-   d. Increment `ud.InputStateSeq`, hand a Flydigi Apex pad's session the device's real state (`FlydigiApexService.OnPolled(ud, rawState)`, #586: its triggers' real positions, which a bow, a zone curve and the Apex 6 Pro's renderer follow), then run `UpdateGyroTiltGravity(ud, inputDevice, newState, timestamp)`, which updates the device's per-slot gyro-tilt gravity estimate, and `UpdateGyroSimulation`, the DualShock 3's Pitch and Roll Simulation estimate (#474)
+   b3. **Program holds and marks** (#600): `newState = ControlHolds.Apply(ud.InstanceGuid, newState)` lays a program's holds over what the mappings read, and `NoteProgramMarks(ud, rawState)` notes what of the state a program fed
+   c. **Atomic reference swap**: `ud.ReadInputState = rawState` (the device's own state, for whoever follows it) and `ud.InputState = newState` (thread-safe for UI readers)
+   d. Increment `ud.InputStateSeq`, hand a problem recording the device's own state (`RecordInput(ud, rawState)`), hand a Flydigi Apex pad's session the device's real state (`FlydigiApexService.OnPolled(ud, rawState)`, #586: its triggers' real positions, which a bow, a zone curve and the Apex 6 Pro's renderer follow), then run `UpdateGyroTiltGravity(ud, inputDevice, newState, timestamp)`, which updates the device's per-slot gyro-tilt gravity estimate, and `UpdateGyroSimulation`, the DualShock 3's Pitch and Roll Simulation estimate (#474)
    e. **Tick the disconnect lanes**: `UpdateIdleDisconnect(ud, rawState)` runs the #162 idle countdown and, inside it, the #372 Quick Charge edge (both below)
-   f. **Drive the gesture engines**: `UpdateGestureContexts(ud, newState)` ticks the per-(slot, device, padIdx) touchpad recognizer for every slot the device is assigned to (see [Touchpad](../features/touchpad.md) for the per-slot fan-out semantics), then `UpdateMouseGestureContexts(ud, newState)` runs the mouse-gesture recognizer (#200), the sibling lane for mouse-class devices.
+   f. **Drive the gesture engines**: `UpdateGestureContexts(ud, newState)` ticks the per-(slot, device, padIdx) touchpad recognizer for every slot the device is assigned to (see [Touchpad](../features/touchpad.md) for the per-slot fan-out semantics), and, whatever the gesture switch says, the swipe-haptic ticks (`UpdateSwipeHaptics`, #219) and Click Haptics (`UpdateClickHaptics`, #622: one click to the device's haptic lane when the pad goes down and again when it comes up, after `ClickHapticsEvaluator`'s debounce). A device that goes offline drops its click and swipe haptic state (`ForgetTouchpadHaptics`), so they seed again on its return, then `UpdateMouseGestureContexts(ud, newState)` runs the mouse-gesture recognizer (#200), the sibling lane for mouse-class devices.
    g. **Tick the menu runtime**: `UpdateMenuContexts(ud, newState, rawState)` advances the per-(slot, device, menu) hover-commit state for every slot the device is assigned to. Unlike the touchpad walk it is not gated on the device having touchpads, because sticks host menus too. Fired items are read back through `SourceCoercion.MenuItemFiredProvider` by mapping rows, shift activators, and macro descriptor triggers. A commit a menu makes with its own named layer gate closed, the layer having just ended, is recorded with that layer for the length of its pulse, so the departed layer's rows and macros, and the activators it hosts, still read it (see [Shift Layer Activators](#shift-layer-activators-and-the-cycle-cursor)).
+   g2. **Step the two-stage pulls** (#561): `BoundedReads.StepPulls(ud.InstanceGuid, ud.InstanceGuidString, newState, now)` advances the hip fire and hair trigger state each trigger keeps, once per device per poll and before any row or macro reads, so a pull sees every release whether or not anything reads it this tick. It also advances the device's poll count, which the Steam hold-back latches compare against. See [Bounded reads](#bounded-reads-561)
    h. **Mark Web Menus presses** (#471): for a Web Menus phone (`WebControllerDevice.IsMenuSurface`), `UpdateMenuDirectPresses(ud, web)` reads the phone's held tiles through `ReadMenuPresses`, which keeps a released tile until `MenuEvaluator.CommitPulseMs` (100 ms) after its press so a quick tap still fires. The press stamp and the time it is weighed against both come from `MenuClock`, the menu runtime's one clock. It marks each tile whose press passes every gate: the phone is assigned to the slot, the menu passes `IsWebMenuFireable` (enabled, Touch Grid, **Show on Web Controller**, scoped to any device or to this phone), the cell is inside `min(CellCount, 64)`, `IsMenuLayerOpen` holds (Any Layer and Base always, a named layer only while it is the engaged one), and no runtime clear voided the press. The marks live in `MenuDirectPresses`, one 64-bit mask per (slot, device, menu) with the tick it was set and the newest press number. Each mask is rebuilt off to the side and written once, so a reader on another thread never sees one halfway. `IsMenuItemFired` and `IsMenuItemFiredByUnrestricted` read them beside the hover contexts, so direct bindings, mapping rows, shift activators and macro descriptor triggers all answer a tap, and the overlay's first-engaged ownership never sees one. A menu scoped to a phone answers every pass on the slot, since only that phone can press it. Every runtime clear that drops menu state drops the marks too, and voids the presses they held (`_voidedDirectPressSeq`): the phone keeps reporting a held tile, and a hover needs a fresh gesture after a clear, so a tile held through a profile switch stays unfired until it is pressed again. A phone hosts no menu: `UpdateMenuContexts` returns at once for a menu surface, whose axes rest at zero.
-   h2. **Step the two-stage pulls** (#561): `BoundedReads.StepPulls(ud.InstanceGuid, ud.InstanceGuidString, newState, now)` advances the hip fire and hair trigger state each trigger keeps, once per device per poll and before any row or macro reads, so a pull sees every release whether or not anything reads it this tick, as DS4Windows steps its triggers on every report. It also advances the device's poll count, which the Steam hold-back latches compare against. See [Bounded reads](#bounded-reads-561)
-   i. Call `ApplyForceFeedback(ud)`. Apply rumble to the physical device.
+   i. Call `WriteFeedback(ud)`, which runs `ApplyForceFeedback(ud)` and, while a problem recording runs, times the call in it. Apply rumble to the physical device.
+
+After the device loop, a reader off the poll thread that waited for a device this pass resumed is let go (`ReleasePausedReads`, `ReleaseSuspendedRead`), the bench count of quiet passes takes the pass (`PADFORGE_DIAG`), and the automation watcher (`AutomationPass`, #600) hears the devices read on the pass. It only queues events and is null while no program follows anything.
 
 ### On-Screen Keyboard mask (#566)
 
@@ -1116,7 +1203,7 @@ Then per device inside `ScaleRumbleForDevice`, gated on that device's own `ps.Au
 
 `ScaleRumbleForDevice` only consumes `MotorValue`. Calling `DecayIfSilent` or the setters there would multiply the decay rate across devices and race the WASAPI callback.
 
-**Output:** `ApplyForceFeedback(ud)` early-routes by source-pad VID/PID before any SDL call. Sony pads (DualShock 4 / DualSense) get skipped here entirely. `UserEffectsDispatcher` writes the Sony effect packet (rumble, lightbar, adaptive triggers, mic LED) on its own 33 ms per-slot timer, and `ApplyForceFeedback` never sends these pads SDL rumble. On a slot running a virtual DualSense, `DualSensePassthroughDispatcher` also forwards the game's own effect reports (USB 0x02, Bluetooth 0x31) to the physical DualSense, and the dispatcher zeroes its rumble bytes for that pad while the game drives rumble. Xbox One+ pads (Xbox One / Elite / Series, and a pad that presents as one, such as a DualShock 3 on DsHidMini's XInput mode at 045E:02FF) are diverted to `XboxImpulseHidWriter.Write`, which scales each motor to 0..100 (value / 655) and writes one 9-byte report (`03 0F LT RT LM RM FF 00 EB`) with `WriteFile` to the XUSB interface OpenXInput serves the pad's XInput slot from (`XInputSlotIdentity`, #583). Two pads of one vendor and product id each get their own rumble: the writer writes nothing to an interface of another id, and checks a kept handle against the slot's interface and generation on every write. An OpenXInput busy answer refuses the write without the cooldown, and the next frame asks again. The position walk over Windows' XUSB list stays only for a process running Microsoft's xinput1_4.dll, which has no identity call. A pad whose interface lookup, open or write fails waits 1 s (`FailedRetryCooldownMs`) before the next try, because Step 2 re-arms a refused write every frame (`MarkDirectWriteFailed`) and each try ran the XUSB interface sweep. The engine's stop, the final zero after an unassignment and Identify pass `force` and try at once. SDL rumble is also skipped on this family, so SDL's stop never reaches these pads: the engine's stop and the crash quiesce send a pad left at a level a zero through the same writer (`StopAllForceFeedback`). The Padix PSX/USB converter (#440) gets the same sole-writer treatment through `PadixConverterRawHidWriter`: a 9-byte report whose byte 1 switches the small motor and byte 2 sets the big motor's level (0, or `0x7F` plus half the level). Logitech, Fanatec, and Thrustmaster wheels and pedals (gated by `IsLogitechWheel` / `IsFanatecWheel` / `IsThrustmasterWheel` / `IsFanatecPedal`) are diverted to their native vendor writers, which re-encode the decoded force into each vendor's own HID protocol and drive rotation range, auto-center, and RPM LEDs. See [Wheel Force Feedback Internals](wheel-ffb-internals.md). A Flydigi Apex pad whose session plays rumble takes the combined motors through `FlydigiApexService.TakeRumble` and skips SDL rumble (#586). A haptic mouse, keyboard or the Razer Sensa row is a sole writer too, the Bliss-Box shape: Step 2 records its level and a peripheral backend plays it (see [Peripheral Outputs](#peripheral-outputs-494)).
+**Output:** `ApplyForceFeedback(ud)` early-routes by source-pad VID/PID before any SDL call. Sony pads (DualShock 4 / DualSense) get skipped here entirely. `UserEffectsDispatcher` writes the Sony effect packet (rumble, lightbar, adaptive triggers, mic LED) on its own 33 ms per-slot timer, and `ApplyForceFeedback` never sends these pads SDL rumble. On a slot running a virtual DualSense, `DualSensePassthroughDispatcher` also forwards the effects in the game's own reports (USB 0x02, Bluetooth 0x31 in either of its framings, and the state packet in Bluetooth 0x32 to 0x39) to the physical DualSense, and the dispatcher zeroes its rumble bytes for that pad while the game drives rumble. Xbox One+ pads (Xbox One / Elite / Series, and a pad that presents as one, such as a DualShock 3 on DsHidMini's XInput mode at 045E:02FF) are diverted to `XboxImpulseHidWriter.Write`, which scales each motor to 0..100 (value / 655) and writes one 9-byte report (`03 0F LT RT LM RM FF 00 EB`) with `WriteFile` to the XUSB interface OpenXInput serves the pad's XInput slot from (`XInputSlotIdentity`, #583). Two pads of one vendor and product id each get their own rumble: the writer writes nothing to an interface of another id, and checks a kept handle against the slot's interface and generation on every write. An OpenXInput busy answer refuses the write without the cooldown, and the next frame asks again. The position walk over Windows' XUSB list stays only for a process running Microsoft's xinput1_4.dll, which has no identity call. A pad whose interface lookup, open or write fails waits 1 s (`FailedRetryCooldownMs`) before the next try, because Step 2 re-arms a refused write every frame (`MarkDirectWriteFailed`) and each try ran the XUSB interface sweep. The engine's stop, the final zero after an unassignment and Identify pass `force` and try at once. SDL rumble is also skipped on this family, so SDL's stop never reaches these pads: the engine's stop and the crash quiesce send a pad left at a level a zero through the same writer (`StopAllForceFeedback`). The Padix PSX/USB converter (#440) gets the same sole-writer treatment through `PadixConverterRawHidWriter`: a 9-byte report whose byte 1 switches the small motor and byte 2 sets the big motor's level (0, or `0x7F` plus half the level). Logitech, Fanatec, and Thrustmaster wheels and pedals (gated by `IsLogitechWheel` / `IsFanatecWheel` / `IsThrustmasterWheel` / `IsFanatecPedal`) are diverted to their native vendor writers, which re-encode the decoded force into each vendor's own HID protocol and drive rotation range, auto-center, and RPM LEDs. See [Wheel Force Feedback Internals](wheel-ffb-internals.md). A Flydigi Apex pad whose session plays rumble takes the combined motors through `FlydigiApexService.TakeRumble` and skips SDL rumble (#586). A haptic mouse, keyboard or the Razer Sensa row is a sole writer too, the Bliss-Box shape: Step 2 records its level and a peripheral backend plays it (see [Peripheral Outputs](#peripheral-outputs-494)).
 
 A Remote Link `peer://` device (#138) ships its combined vibration, or the semantic wheel frame for a vendor wheel, to the PC that owns it instead of writing locally. A local write is skipped when the device's `OutputSync` gate is contended or a remote peer holds the device's output lease.
 
@@ -1127,7 +1214,7 @@ ud.ForceFeedbackState.SetDeviceForces(ud, ud.Device, firstPadSetting, _combinedV
 
 `ForceFeedbackState.SetDeviceForces` then picks `SDL_RumbleJoystick` (with `uint.MaxValue` duration + change-detection) for the scalar-rumble path, or SDL haptic effects (LeftRight > Sine > Constant) when the device has an open haptic handle. PadForge opens one for every SDL haptic device except a rumble-capable pad whose haptic interface offers LeftRight. A device with trigger motors also gets `SDL_RumbleGamepadTriggers`, and a device without them can fold the trigger channels into its body motors (`TriggerRumbleFold`). The directional-haptic branch handles HID PID joysticks / wheels.
 
-**Sony dispatcher keepalive:** Step 2 also walks the created slots to keep each Sony `UserEffectsDispatcher`'s 33 ms timer running while anything needs its per-tick write: game or test rumble (main or impulse-trigger motors), an active macro rumble override, a steering at-lock trigger pulse (#94), a live touchpad swipe-haptic burst (`TouchpadPulseService.IsSlotActive(padIndex)`, #219), steering-angle rumble with a nonzero steering frame, audio rumble on the motors or the triggers, an enabled constant force or constant trigger force with a nonzero value, or [persona haptics](#force-feedback) that a pad the dispatcher writes takes as rumble (`SonyPadTakesPersonaHaptics`: a DualShock 4, or a DualSense whose haptic route is down). A DualSense playing the haptics itself wakes nothing. The pass also writes `_sonyPersonaHapticSlots`, the bit per slot that `SlotRawRumbleProvider`'s change detection reads the level through. Config facts come from a snapshot refreshed every 250 ms (`RefreshSonyPokeCfg`). A second pass pokes each slot with the OR across its Sony share group, so the owner slot of a pad on several slots keeps writing while any of them needs it. The swipe-haptic poke matters on an otherwise idle slot: the burst rides the dispatcher's rumble bytes, so a parked timer would silently drop it.
+**Sony dispatcher keepalive:** Step 2 also walks the created slots to keep each Sony `UserEffectsDispatcher`'s 33 ms timer running while anything needs its per-tick write: game or test rumble (main or impulse-trigger motors), an active macro rumble override, a steering at-lock trigger pulse (#94), a live touchpad swipe-haptic burst (`TouchpadPulseService.IsSlotActive(padIndex)`, #219), steering-angle rumble with a nonzero steering frame, a steering at-lock trigger resistance whose force changed within the last 100 ms (`SteeringResistanceHoldMs`) on a slot whose DualSense or Flydigi pad shows it, audio rumble on the motors or the triggers, an enabled constant force or constant trigger force with a nonzero value, or [persona haptics](#force-feedback) that a pad the dispatcher writes takes as rumble (`SonyPadTakesPersonaHaptics`: a DualShock 4, or a DualSense whose haptic route is down). A DualSense playing the haptics itself wakes nothing. The pass also writes `_sonyPersonaHapticSlots`, the bit per slot that `SlotRawRumbleProvider`'s change detection reads the level through. Config facts come from a snapshot refreshed every 250 ms (`RefreshSonyPokeCfg`). A second pass pokes each slot with the OR across its Sony share group, so the owner slot of a pad on several slots keeps writing while any of them needs it. The swipe-haptic poke matters on an otherwise idle slot: the burst rides the dispatcher's rumble bytes, so a parked timer would silently drop it.
 
 ### Wheel Centering (#588)
 
@@ -1173,7 +1260,7 @@ bool idle = ud.CapType == InputDeviceType.Gamepad
     : IdleInputDetector.IsUnchanged(state, ud.OldInputState);
 ```
 
-`IsGamepadIdle` (`IdleInputDetector.cs`) is an absolute test on the auto-map axis layout: no button pressed, no POV deflected, sticks (axes 0/1/3/4) inside a slop band around 32767 (`StickSlop` 16384), triggers (axes 2/5) at or below `TriggerSlop` 1024, no touchpad finger, and no NFC tag held on the reader. Extra axes past 5 (#193 pressure) and sliders fall back to change-detection against `OldInputState`. `IsUnchanged` is a change-detection test for devices whose layout and rest positions are unknown (raw joysticks, wheels, remotes): idle means nothing moved since the previous poll within `DeltaSlop` 1024, and a MIDI note, CC, or pitch-bend change counts as movement (#128). Both ignore gyro/accel (idle hand tremor never settles) but count the post-3.5.0 pointer families as activity through `PointerOrMouseActive`, so aiming the Wii IR pointer (#146), moving a Joy-Con 2 as a mouse (#154), or raw mouse motion (#200) does not read as idle. The countdown itself runs at ~1 Hz. A non-idle poll resets `ud.LastActiveTick`. The shape follows DS4Windows `isDS4Idle()`. See [Services Layer](services-layer.md) for the disconnect action the countdown drives.
+`IsGamepadIdle` (`IdleInputDetector.cs`) is an absolute test on the auto-map axis layout: no button pressed, no POV deflected, sticks (axes 0/1/3/4) inside a slop band around 32767 (`StickSlop` 16384), triggers (axes 2/5) at or below `TriggerSlop` 1024, no touchpad finger, and no NFC tag held on the reader. Extra axes past 5 (#193 pressure) and sliders fall back to change-detection against `OldInputState`. `IsUnchanged` is a change-detection test for devices whose layout and rest positions are unknown (raw joysticks, wheels, remotes): idle means nothing moved since the previous poll within `DeltaSlop` 1024, and a MIDI note, CC, or pitch-bend change counts as movement (#128). Both ignore gyro/accel (idle hand tremor never settles) but count the post-3.5.0 pointer families as activity through `PointerOrMouseActive`, so aiming the Wii IR pointer (#146), moving a Joy-Con 2 as a mouse (#154), or raw mouse motion (#200) does not read as idle. The countdown itself runs at ~1 Hz. A non-idle poll resets `ud.LastActiveTick`. See [Services Layer](services-layer.md) for the disconnect action the countdown drives.
 
 ### Quick Charge
 
@@ -1428,16 +1515,17 @@ private void UpdateOutputStates()
 
 ### Algorithm
 
-Before the snapshot the pass arms the per-pass device-state memo (`BeginDeviceStateMemo`), rebuilds the consumed macro-trigger sources (`RebuildConsumedTriggerSources`), resets the per-slot multi-source tracking (`BeginFrameMultiSourceTracking`, which bumps `FrameSeq` and stamps the frame's dt), and clears `SlotRawTouchpadClick`. `EndDeviceStateMemo()` disarms the memo after the loop.
+Before the snapshot the pass reads the paused devices when the configuration moved since Step 2 (`CheckReadGateLate`), arms the per-pass device-state memo (`BeginDeviceStateMemo`), rebuilds the consumed macro-trigger sources (`RebuildConsumedTriggerSources`), resets the per-slot multi-source tracking (`BeginFrameMultiSourceTracking`, which bumps `FrameSeq` and stamps the frame's dt), clears `SlotRawTouchpadClick` and starts the pass's steering resistance (`BeginSteeringResistancePass`). After the snapshot, `PrepareSlotSkips` marks the quiet slots whose rows this pass reuses (see [Quiet slots](#quiet-slots-step-3-reused-while-nothing-moved)). `EndDeviceStateMemo()` disarms the memo after the loop.
 
 1. **Snapshot all UserSettings** into `_settingSnapshotBuffer` under `SyncRoot` lock
 2. **For each UserSetting:**
-   a. Find online device by `us.InstanceGuid` via `FindOnlineDeviceByInstanceGuid`
+   a0. A setting on a quiet slot keeps what its rows last wrote and is skipped (under `PADFORGE_POLL_SHADOW` its rows run and are compared)
+   a. Find the device by `us.InstanceGuid` via `FindFirstDeviceByInstanceGuid`
    b. If device not found: `NeutralizeOutputStates(us)` puts every output state at rest, the same reset `MarkDeviceOffline` runs, continue
    c. If device found but offline or `InputState == null`: **keep last valid OutputState** (no zero), continue
    d. Get `PadSetting` via `us.GetPadSetting()`: tuning, plus the legacy descriptors used when the `MappingSet` has no rows. A null `PadSetting` skips the device
    e. Map to gamepad. A slot whose `MappingSet` has rows takes `us.OutputState = MapInputToGamepadFromMappingSet(ud.InputState, ms, us.InstanceGuidString, ps, slotIndex, out rawMapped)`. Otherwise `us.OutputState = MapInputToGamepad(ud.InputState, ps, us.InstanceGuidString, slotIndex, out rawMapped)`
-   f. Save `us.RawMappedState = rawMapped` (pre-deadzone snapshot for UI preview). The device's raw touchpad click (`Buttons[16]`) is OR'd into `SlotRawTouchpadClick[slot]`, and a slot with `MappingSet` rows runs `ApplySteeringLockFeedback`
+   f. Save `us.RawMappedState = rawMapped` (pre-deadzone snapshot for UI preview). The device's raw touchpad click (`FirstPadClicked`: `Buttons[16]`, or the first touchpad's own click on a program's device whose button 16 is its own) is OR'd into `SlotRawTouchpadClick[slot]`, and a slot with `MappingSet` rows runs `ApplySteeringLockFeedback`
    g. **Type-specific raw mapping** based on `SlotControllerTypes[slot]`:
       - Extended / Nintendo raw surface (`SlotControllerTypes[slot] is Extended or Nintendo && SlotRawHidSurface[slot]`): `EnsureRawShape(ref us.RawHidScratch, cfg)` then `MapInputToExtendedRaw(ref us.RawHidScratch, ud.InputState, ps, cfg, ms, deviceGuid, slot)`. The map builds into the poll-owned scratch, and a fresh copy is published to `us.RawHidOutputState` only on content change (`RawContentEquals` / `RawCopyOf`), because published arrays are read cross-thread by the UI and must stay immutable after publish
       - MIDI: same scratch/publish-on-change contract via `EnsureMidiShape` + `MapInputToMidiRaw(ref us.MidiRawScratch, ud.InputState, ps, ccCount, noteCount, ms, deviceGuid, slot)`
@@ -1669,8 +1757,9 @@ Two gates run before the `Kind` switch. A blank `Direct` source reads nothing (`
 | `WindingStick`, `AngleToAxisX`, `AngleToAxisY`, `MotionLeanX`, `MotionLeanAuxX` | Steering kinds: read a whole 2D stick (or gravity) and project to one channel. `MotionLeanAuxX` is the same lean math over the aux (Nunchuk / left Joy-Con) gravity (#199). See [Steering Source Kinds](#steering-source-kinds) below and [Steering](../guides/steering.md). |
 | `MotionShake`, `MotionShakeAux` | Bipolar targets only. `SourceCoercion.ReadShakeEnvelope`, unsigned `[0, 1]`, `Invert` not applied (#364). |
 | `Ramped` | `SourceKindRuntime.TickRamped` time-based bipolar envelope (#111). Detailed below. |
+| `MouseTravel` | Never stored (#600). A Mouse Travel input is read through `SourceKindRuntime.TickMouseTravel` on every lane, where the Toggle, Rapid Trigger and Incremental kinds take their Direct read. On the bipolar lane a `Direct` (or empty) source is read as `MouseTravel` when it is a Mouse Travel input (`IsMouseTravel`) or a Mouse Speed or Mouse Position source that steers by its own settings (`MouseSteerOf`). The wheel is the slot runtime's (`SourceKindRuntime.TickMouseTravel`), and the force a game sends the slot's virtual wheel can move it (`MouseTravelForceProvider`). See [Mouse Steering](../features/mouse-steering.md). |
 
-`EvaluateForBipolarAxisTarget` promotes a `Direct` source by descriptor: `"Motion Lean"` to `MotionLeanX`, `"Motion Lean L"` to `MotionLeanAuxX`, `"Motion Shake"` to `MotionShake`, and `"Motion Shake L"` to `MotionShakeAux`. Those inputs reach the lean or shake math with no Kind stamped on the source. A source stamped with another Kind is not promoted, and the button and trigger entry points do not promote.
+`EvaluateForBipolarAxisTarget` promotes a `Direct` source by descriptor: `"Motion Lean"` to `MotionLeanX`, `"Motion Lean L"` to `MotionLeanAuxX`, `"Motion Shake"` to `MotionShake`, and `"Motion Shake L"` to `MotionShakeAux`. A Mouse Travel input, or a mouse source that steers, goes to `MouseTravel` the same way. Those inputs reach the lean or shake math with no Kind stamped on the source. A source stamped with another Kind is not promoted, and the button and trigger entry points do not promote.
 
 #### TickRamped: the ramped axis envelope (#111)
 
@@ -1901,7 +1990,7 @@ The gyro and touchpad rate lanes read the row's Invert on Hold modifier the way 
 
 **File:** `PadForge.App/Services/CursorControlService.cs`
 
-A single `System.Threading.Timer` ticks every `SampleIntervalMs = 5` (200 Hz) while there is demand, and idles at `IdleIntervalMs = 250` (4 Hz) otherwise. The demand gate at the top of `Tick()`: with no pin or clamp engaged and no `MouseCursorProvider` read for `ProviderIdleMs = 2000`, the timer period switches to 250 ms and the tick returns before any monitor or cursor syscall. A provider read (`WakeSampler`) or a pin/clamp engage restores the 5 ms period at once, so the first read after an idle stretch sees at most one stale sample. While awake, each `Tick()`:
+A single `System.Threading.Timer` ticks every `SampleIntervalMs = 5` (200 Hz) while there is demand, and stops otherwise. The demand gate at the top of `Tick()`: with no pin or clamp engaged and no `MouseCursorProvider` read for `ProviderIdleMs = 2000`, the timer stops (`_samplerIdle`) and the tick returns before any monitor or cursor syscall. A provider read (`WakeSampler`) or a pin/clamp engage restores the 5 ms period at once, so the first read after an idle stretch sees at most one stale sample. While awake, each `Tick()`:
 
 1. Resolves the primary monitor via `TryGetPrimaryRect`: `MonitorFromPoint((0,0), MONITOR_DEFAULTTOPRIMARY)` then `GetMonitorInfo`, returning `rcMonitor`. Re-queried every tick, so a resolution change is picked up on the next sample with no `WM_DISPLAYCHANGE` hook. Returns early if the monitor can't be resolved (the previously published sample stays).
 2. Enforces the cursor-write contracts (`EnforcePin`, `EnforceClamp`) **before** sampling, so the published value reflects the post-write position.
@@ -2143,22 +2232,22 @@ private void CombineOutputStates()
 
 **Thread safety:** Uses non-allocating `FindByPadIndex` for zero-allocation lookups. `CombinedOutputStates[]` is written by this step and then modified in place by the menu direct outputs and Step 4b, all on the engine thread. Steps 4b, 5, and 6, the UI timer, and the effects dispatcher's `SlotButtonsProvider` read it. No tearing on aligned word-sized fields.
 
-**Error handling:** Per-slot try/catch. On exception, calls `RaiseError` and clears only the slot's combined Gamepad (`CombinedOutputStates[padIndex].Clear()`). The raw, MIDI, KBM, VR, and touchpad states are not reset.
+**Error handling:** Per-slot try/catch. On exception, calls `RaiseSlotError` and clears only the slot's combined Gamepad (`CombinedOutputStates[padIndex].Clear()`). The raw, MIDI, KBM, VR, and touchpad states are not reset.
 
 ### Algorithm
 
 For each of the 16 slots (a slot with no created VC is skipped before the lookup, and its combined state is left untouched):
 
-1. Find all UserSettings mapped to this slot via `FindByPadIndex(padIndex, _padIndexBuffer)`. While the slot's motion stage is active, `CombineMotionRows(padIndex, slotCount)` combines the Motion Pitch, Yaw and Roll values (#475), and `CombinedMotionRows[padIndex]` clears otherwise
+1. Find all UserSettings mapped to this slot via `FindByPadIndex(padIndex, _padIndexBuffer)`. While the slot's motion stage is active, `CombineMotionRows(padIndex, slotCount)` combines the Motion Pitch, Yaw and Roll values (#475), and `CombinedMotionRows[padIndex]` clears otherwise. While the slot's button pressure rows are active, `CombinePressureRows(padIndex, slotCount)` combines the pressures (discussion #476), and `CombinedPressureStates[padIndex]` clears otherwise
 2. Determine slot type flags: `isExtended` (an Extended or Nintendo slot on the raw-HID surface), `isMidi`, `isKbm`, `isVr`, `isDs4` (PlayStation), and `isTouch` (`isDs4 || SlotCarriesTouchpad(padIndex)`)
-3. **0 devices**: clear all applicable state arrays for this slot
+3. **0 devices**: clear all applicable state arrays for this slot (the Extended raw state to its rest values, `ClearToRest`)
 4. **1 device**: direct copy, no merge (optimization for the common case). Gamepad, KBM, VR, and touchpad states are struct-assigned. The Extended raw state and the MIDI state go through `CopyRawInto` / `CopyMidiInto`, so the slot owns its arrays and never aliases the device's published state
 5. **N devices**: iterate and call `MergeGamepad()` for each. Also merge type-specific raw states:
    - Extended Custom HID: `MergeRawHid()` (first populated device seeds the combine, subsequent are merged). Takes the slot's `CustomControllerLayout` so trigger axes use pressed-wins and stick axes use magnitude-wins.
    - MIDI: `MidiRawState.CombineInto(combinedMidi, us.MidiRawOutputState, _midiCombineScratch[padIndex])` (static method) writes into the per-slot scratch buffer, which is safe to pass as the destination while it is also the left operand because index `i` of both inputs is read before index `i` of the result is written. The result is copied into the slot array through `CopyMidiInto`, never assigned. The loop runs `CombineInto` for every device after the first, so on a multi-device slot the local already holds the per-slot scratch, and the copy keeps that scratch unpublished
    - KBM: `KbmRawState.Combine()` (static method)
    - VR: first contributor seeds `combinedVr`, each later one folds in through the instance method `combinedVr.Merge(us.VrRawOutputState)`
-6. **Touchpad (PlayStation slots, and Extended slots on a Valve or SInput profile)**: write `CombinedTouchpadStates[slot]`. The first assigned device with an active finger or click wins (single-source, so if one device drops out the next takes over). When that state carries `Click`, OR `Gamepad.TOUCHPAD` into the combined `Buttons` bitmap so every downstream consumer (Step 5 submit, Step 6 copy, dispatcher click detection) sees the press. The single-device branch sets `Gamepad.TOUCHPAD` on PlayStation slots only. The multi-device branch sets it on any touch slot.
+6. **Touchpad (PlayStation slots, and Extended slots on a Valve or SInput profile)**: write `CombinedTouchpadStates[slot]`. The first assigned device with an active finger or click wins (single-source, so if one device drops out the next takes over). When that state carries `Click`, OR `Gamepad.TOUCHPAD` into the combined `Buttons` bitmap so every downstream consumer (Step 5 submit, the dispatcher's click detection) sees the press. The single-device branch sets `Gamepad.TOUCHPAD` on PlayStation slots only. The multi-device branch sets it on any touch slot.
 
 ### Merge Rules
 
@@ -2212,7 +2301,7 @@ private void EvaluateMacros()
 ### Algorithm
 
 For each slot (0–15):
-1. Read `MacroSnapshots[i]`. If null or empty, skip
+1. Release the trigger effects and key colors still held by macros that left the slot's list (`ReleaseEffectsOfMacrosGone`, `ReleaseKeyColorsOfMacrosGone`), then read `MacroSnapshots[i]`. If null or empty, skip
 2. Set `_currentMacroSlotRestricted = IsSlotRestricted(i) || AnyMacroTriggerRestricted(macros)` (#138). It suppresses keyboard, mouse, cursor, and text output for that slot
 3. Delegate to type-specific evaluator:
    - `EvaluateSlotMacros(ref Gamepad, MacroItem[], ref ButtonPressureState)` for every slot without the raw-HID surface (Xbox / PlayStation / KBM / MIDI / VR), with the slot's `CombinedPressureStates` entry for the button pressure targets (#530, see [Button pressure](#button-pressure))
@@ -2222,7 +2311,7 @@ Before the per-slot pass, `CollectMenuDirectOutputs()` delivers menu direct bind
 
 ### Menu Direct Outputs and the Latched-Key Reconcile
 
-`EvaluateMacros()` bumps `MacroPassTick`, runs `EvaluateGlobalMacros()`, then clears `_desiredLatchedKeys` and `_desiredLatchedMouseButtons`, the sets of virtual keys and mouse buttons the frame wants held down. `CollectMenuDirectOutputs()` then runs **before** the per-slot evaluators, so a macro triggering on a virtual button can see and consume a button a menu cell pressed this frame, exactly as it would a physically-mapped button (#9 B-17). It adds fired menu items: a hand-authored menu cell carries one binding, a virtual key that joins the desired set (held while the item is fired, released the frame the fire ends), a VC button, or a macro name (#390). A VC button ORs into `CombinedOutputStates[slot].Buttons` like a macro ButtonPress on slots without the raw surface, and sets its 1-based `ExtendedButton` bit in `CombinedRawHidStates[slot].Buttons` on Extended and Nintendo slots. A lone Xbox mask converts to its numbered equivalent there, and a lone button number converts back on mask slots. A macro cell stamps the named macro's `MenuTriggerTick` with the pass's `MacroPassTick`, and the slot evaluators OR a current stamp into that macro's trigger. A cell fired by a commit made by leaving a layer also writes that layer to `MenuTriggerExitLayer`, which the macro's layer gate reads. Imported Workshop menus carry no direct bindings. Their items deliver through mapping rows and macro descriptor triggers keyed on the item's fired descriptor.
+`EvaluateMacros()` bumps `MacroPassTick`, runs `EvaluateGlobalMacros()`, then clears `_desiredLatchedKeys` and `_desiredLatchedMouseButtons`, the sets of virtual keys and mouse buttons the frame wants held down, with the output causes kept beside them (`BeginLatchWants`, #600). `CollectMenuDirectOutputs()` then runs **before** the per-slot evaluators, so a macro triggering on a virtual button can see and consume a button a menu cell pressed this frame, exactly as it would a physically-mapped button (#9 B-17). It adds fired menu items: a hand-authored menu cell carries one binding, a virtual key that joins the desired set (held while the item is fired, released the frame the fire ends), a VC button, or a macro name (#390). A VC button ORs into `CombinedOutputStates[slot].Buttons` like a macro ButtonPress on slots without the raw surface, and sets its 1-based `ExtendedButton` bit in `CombinedRawHidStates[slot].Buttons` on Extended and Nintendo slots. A lone Xbox mask converts to its numbered equivalent there, and a lone button number converts back on mask slots. A macro cell stamps the named macro's `MenuTriggerTick` with the pass's `MacroPassTick`, and the slot evaluators OR a current stamp into that macro's trigger. A cell fired by a commit made by leaving a layer also writes that layer to `MenuTriggerExitLayer`, which the macro's layer gate reads. Imported Workshop menus carry no direct bindings. Their items deliver through mapping rows and macro descriptor triggers keyed on the item's fired descriptor.
 
 The per-slot evaluators then add every enabled macro's latched `ToggleKey` action (#9 wave 1b). `ReconcileLatchedKeys()` runs once after every slot has contributed, and `ReconcileLatchedMouseButtons()` does the same for the mouse-button set. It diffs the desired set against `_latchedKeysDown` and sends only the boundary transitions: one KeyUp per key that left the set, one KeyDown per key that entered. Steady-state frames send nothing. Rebuild-and-diff is what releases a latched key when its macro is disabled, deleted, or replaced by a profile switch, since the key simply stops appearing in the desired set. Restriction is enforced at collection time (a restricted slot's latches never enter the set), so a KeyUp is always deliverable.
 
@@ -2406,14 +2495,25 @@ public enum MacroActionType
     ToggleCrosshair = 68,      // Show or hide a crosshair, or every crosshair when it names
                                // none, as ToggleScreenOverlay does a Screen Overlay (#585). One-shot
     ToggleMagnifier = 69,      // Show or hide the magnifier (#585). One-shot
-    MagnifierWhileHeld = 70    // Show the magnifier while the macro's input is held, a beat each
+    MagnifierWhileHeld = 70,   // Show the magnifier while the macro's input is held, a beat each
                                // frame that lapses after the last, as VoiceListenWhileHeld does (#585)
+    // Appended in 6.1.0 (ordinals pinned)
+    CenterMouseSteering = 71,  // Put the wheels of the slot's Mouse Travel inputs back at center (#600). One-shot
+    ProblemRecording = 72,     // Start or stop a problem recording, mark it, or save the last minute
+                               // kept (#600). The UI thread does the file work. One-shot
+    ToggleTouchController = 73, // Turn the Touch Controller on or off in the profile in use (#599). One-shot
+    ShowTouchControllerPad = 74, // Show a Touch Controller pad by name, or the next or previous one,
+                               // and turn the Touch Controller on (#599). One-shot
+    TouchControllerWhileHeld = 75 // Show the Touch Controller's pad while the input is held, a beat
+                               // each frame, as MagnifierWhileHeld does (#599). Continuous
 }
 ```
 
 The 5.3.0 members run as follows. `SetKeyColors` and `ClearKeyColors` are single-frame fires like Adaptive Trigger Effect: the action holds its colors in the slot's `MacroKeyColors` store (`MacroKeyColorState`) and advances, and `UserEffectsDispatcher` paints them over the key colors set in the Lights & Sound section. Their time, the macro's trigger release (`ReleaseKeyColorsOfMacrosGone` sweeps a macro that left the slot) or a Clear Key Colors ends them. `ToggleScreenOverlay` sets a bit of `ToggleScreenOverlayMask` (bit 0 for every overlay, otherwise a bit per overlay's number), which `InputService` takes and clears on the UI thread. `ProfileShortcut` (`RunProfileShortcutAction`, shared by both dispatch switches) does what a global Profile Shortcut does: it queues `PendingProfileSwitchId` (manual), `PendingToggleWindow` or `PendingToggleVCsDisabled` for the UI thread. A shortcut that names a profile switches only when a profile has that name, looked up case-insensitively at the moment of the fire, because the profile can arrive after the macro. A Single Press macro yields to a Hold For macro on the same trigger and layer (#561, `EvaluateSinglePressTrigger` and `FindHoldForBeside`): a press still down is not a single yet, and a press the hold has fired on never was.
 
 The 6.0.0 members (#585, `InputManager.Crosshairs.cs`) leave the windows to the UI thread. `ToggleCrosshair` sets a bit of `ToggleCrosshairMask` (bit 0 for every crosshair, otherwise a bit per crosshair's number, `RequestCrosshairToggle`) and `ToggleMagnifier` sets `ToggleMagnifierRequested` (`RequestMagnifierToggle`). Both advance at once, and `InputService` takes and clears each on the UI thread. `MagnifierWhileHeld` calls `NoteMagnifierHeld` every frame its macro is held, which keeps `MagnifierHeld` true for `MagnifierHoldMs` (100 ms) after the last beat, so a release needs no call.
+
+Most of the 6.1.0 members leave their work to the UI thread too. `ToggleTouchController` sets `ToggleTouchControllerRequested` and `ShowTouchControllerPad` sets `PendingTouchControllerPad` (a later request stands over an earlier one), which InputService takes on the UI thread, and `TouchControllerWhileHeld` writes a beat each frame (`NoteTouchControllerHeld`) that `TouchControllerHeld` reads until 100 ms after the last (`TouchControllerHoldMs`, Magnifier While Held's). `ProblemRecording` sets a bit of `PendingProblemRecording` for a start or stop or for a save of the last 60 seconds, since those make a file and are left to the UI thread. Its Mark marks the running recording on the poll thread, at the time the macro fired (`RunProblemRecordingAction`, `InputManager.Recording.cs`). `CenterMouseSteering` runs on the poll thread: `ApplyCenterMouseSteeringAction` puts every position the slot's Mouse Travel inputs hold back at 0 with its smoothed output, as `GyroRecenter` re-references the gyro.
 
 The cursor actions, the rumble/trigger overrides, the sound actions, and the lightbar / pointer / gyro-engage actions each have their own execution path documented in the sections above and in [Button and Axis Mappings](../features/mappings.md).
 
@@ -2505,7 +2605,7 @@ Three `MacroActionType` members (#108/#109/#110) drive the desktop cursor throug
 
 All three `*Mode` enums (`CursorRecenterMode`, `CursorPinMode`, `CursorClampMode`, defined in `MacroItem.cs`) use the same `XOnly = 0` / `YOnly = 1` / `XAndY = 2` shape, which is why the recenter call maps X+Y as "not Y-only" and "not X-only".
 
-**Shared 200 Hz timeline.** `CursorControlService` (`PadForge.App/Services/CursorControlService.cs`) owns one `Timer` ticking every `SampleIntervalMs = 5` (200 Hz) while a Mouse Position source has been read within the last 2000 ms (`ProviderIdleMs`) or a pin/clamp is engaged, and every 250 ms (`IdleIntervalMs`) otherwise (see the demand gate above). The same `Tick` that samples the cursor for the Mouse Position sources also enforces the cursor writes, in this order:
+**Shared 200 Hz timeline.** `CursorControlService` (`PadForge.App/Services/CursorControlService.cs`) owns one `Timer` ticking every `SampleIntervalMs = 5` (200 Hz) while a Mouse Position source has been read within the last 2000 ms (`ProviderIdleMs`) or a pin/clamp is engaged, and is stopped otherwise (see the demand gate above). The same `Tick` that samples the cursor for the Mouse Position sources also enforces the cursor writes, in this order:
 
 1. `EnforcePin(r)`. If pinned, write the cursor back to the pin target on the pinned axes (`SetCursorPos` only when a coordinate differs).
 2. `EnforceClamp(r)`. If clamped, push the cursor inside the inset rectangle on the clamped axes (write-only-when-different).
@@ -2518,7 +2618,7 @@ Because the pin/clamp writes and the source sample run on this one thread in tha
 A macro must fire only from a device assigned to its own slot. `FindSlotDeviceByInstanceGuid(Guid instanceGuid, int slotIndex)` (`InputManager.Step4b.EvaluateMacros.cs`) enforces this with two checks before returning a device:
 
 1. `SettingsManager.FindSettingByInstanceGuidAndSlot(instanceGuid, slotIndex)` must be non-null, confirming the device is assigned to this macro's slot.
-2. `FindOnlineDeviceByInstanceGuid(instanceGuid)` must find the device in `UserDevices`. It matches on GUID alone, so the trigger checks then require `IsOnline` and a live `InputState` with a `Buttons` / `Povs` array.
+2. `FindFirstDeviceByInstanceGuid(instanceGuid)` must find the device in `UserDevices`. It matches on GUID alone, so the trigger checks then require `IsOnline` and a live `InputState` with a `Buttons` / `Povs` array.
 
 `Guid.Empty` short-circuits to `null`. Both raw-trigger checks route every device lookup through this guard: `CheckRawButtonTrigger` uses it on each `MacroItem.GetTriggerInputEntries()` entry (the multi-device path) and on the legacy `TriggerDeviceGuid` single-device fallback, and `CheckRawPovTrigger` does the same for POV entries. Without it, a macro copied (via the codec above) into a slot that does not hold its trigger device would still fire from that foreign device on another slot's controller (#112).
 
@@ -2606,7 +2706,7 @@ private static void SendMouseButtonInput(MacroMouseButton button, bool down)
 private static void SendMouseScrollInput(int amount)
 ```
 
-`SendKeyInput` and `SendMouseButtonInput` build `INPUT_KEYBOARD` and `INPUT_MOUSE` events and put them in the ordered output queue. They do not call `SendInput` on the poll thread: `SendInput` waits on every program's low-level hook for each event it injects, measured at 31 ms a key against a 30 ms hook, so a key sent on the poll thread held the 1000 Hz loop as long as the slowest hook ran. Every key and button event PadForge injects (the macros, the Keyboard + Mouse virtual controller, the On-Screen Keyboard through `QueueKeyboardOutput`, `QueueKeyboardOutputs` and `QueueMouseButtonOutput`) enters one ring of `INPUT` structs under `_injectQueueLock`, each producer's batch as one entry. The injector thread drains it in order (`FlushPendingInput`), one `SendInput` call per entry, and a queued key or button ends the injector's 2 ms wait at once (`MouseWorkSignal`). `SendMouseMoveInput` and `SendMouseScrollInput` still only add to pending deltas with `Interlocked.Add`, and the same drain sends one `SendInput` per lane (move, wheel, horizontal wheel). Every event carries `InputHookManager.OutputTag` in `dwExtraInfo`, so PadForge's own hooks and Raw Input reader pass it by. All four return without sending while `_currentMacroSlotRestricted` is set (#138). VK mapped to scan code via `MapVirtualKey(MAPVK_VK_TO_VSC)`, with `KEYEVENTF_EXTENDEDKEY` added for the E0 keys (`InputHookManager.IsExtendedKey`). Multi-key sequences press forward, release in reverse.
+`SendKeyInput` and `SendMouseButtonInput` build `INPUT_KEYBOARD` and `INPUT_MOUSE` events and put them in the ordered output queue. They do not call `SendInput` on the poll thread: `SendInput` waits on every program's low-level hook for each event it injects, so a key sent on the poll thread would hold the loop as long as the slowest hook ran. Every key and button event PadForge injects (the macros, the Keyboard + Mouse virtual controller, the On-Screen Keyboard through `QueueKeyboardOutput`, `QueueKeyboardOutputs` and `QueueMouseButtonOutput`) enters one ring of `INPUT` structs under `_injectQueueLock`, each producer's batch as one entry. The injector thread drains it in order (`FlushPendingInput`), one `SendInput` call per entry, and a queued key or button ends the injector's 2 ms wait at once (`MouseWorkSignal`). `SendMouseMoveInput` and `SendMouseScrollInput` still only add to pending deltas with `Interlocked.Add`, and the same drain sends one `SendInput` per lane (move, wheel, horizontal wheel). Every event carries `InputHookManager.OutputTag` in `dwExtraInfo`, so PadForge's own hooks and Raw Input reader pass it by. All four return without sending while `_currentMacroSlotRestricted` is set (#138). VK mapped to scan code via `MapVirtualKey(MAPVK_VK_TO_VSC)`, with `KEYEVENTF_EXTENDEDKEY` added for the E0 keys (`InputHookManager.IsExtendedKey`). Multi-key sequences press forward, release in reverse.
 
 ### Global Macro Evaluation (Profile Shortcuts)
 
@@ -2686,7 +2786,7 @@ private void UpdateVirtualDevices()
 | `_slotInactiveSinceMs` | `long[MaxPads]` | Wall-clock start of the slot's current offline window, the base the inactivity timeout measures from |
 | `HmInactivityTimeoutSeconds` | `int` (property, on `InputManager`) | Consecutive-inactivity destroy timeout in seconds. Default `60`, `0` = never. Measured in wall-clock milliseconds against `_slotInactiveSinceMs`, not in polling cycles, so changing the polling rate mid-grace cannot rescale a pending timeout. One contract for every VC type. The former non-HM `SlotDestroyGraceCycles` (10 s) is retired. |
 | `_slotInitializing` | `bool[MaxPads]` | True while a VC is being created/reconfigured. UI reads for the flashing indicator. |
-| `_createFailed` | `bool[MaxPads]` | Latch set when a slot's create fails for its current type and profile (for example, driver missing). Pass 2 skips the slot while it is set. Cleared when the slot's type, profile, or Extended configuration changes, when a MIDI slot's output port or the MIDI API changes, when MIDI starts in a new generation for a MIDI slot (a service restart, a runtime install or uninstall), when the other MIDI slot set to a legacy port the create found in use lets go of it, when a legacy MIDI slot's missing output port comes back, when the slot is disabled or deleted, or when its devices come back online after going offline. |
+| `_createFailed` | `bool[MaxPads]` | Latch set when a slot's create fails for its current type and profile (for example, driver missing). Pass 2 skips the slot while it is set. Cleared when the slot's type, profile, or Extended configuration changes, when a MIDI slot's output port or the MIDI API changes, when MIDI starts in a new generation for a MIDI slot (a service restart, a runtime install or uninstall), when the other MIDI slot set to a legacy port the create found in use lets go of it, when a legacy MIDI slot's missing output port comes back, when the slot is disabled or deleted, or when its devices come back online after going offline. A create that HIDMaestro's attach gate turned away (`IsAttachGateTimeout`: a root hub restart or another program's attach held the gate past 30 s) is the one failure that clears itself: the latch lets one retry through after the setup's hold (`CreateGateRetryHoldMs`, 5 s), and a second refusal latches with no retry of its own. |
 | `_createFailedMidiGen` | `int[MaxPads]` | The MIDI generation (`MidiVirtualController.Generation`) at a MIDI slot's failed create, read after the create's own service restart. A later generation clears the latch, since the service the create failed against is gone |
 | `_createFailedListingGen`, `_createFailedPortMissing`, `_createPortMissing` | `long[MaxPads]`, `bool[MaxPads]`, `bool[MaxPads]` | For a failed legacy MIDI slot: the port-listing generation at the failure, whether its port was missing then or in a listing since, and the create's own missing-port result, which `LatchCreateFailed` takes on the same worker |
 | `_createFailedPortShared`, `_createPortShared` | `bool[MaxPads]`, `bool[MaxPads]` | For a failed legacy MIDI slot: whether the create found its port in use while another MIDI slot was set to the same port, and the create's own result, which `LatchCreateFailed` takes on the same worker |
@@ -2731,7 +2831,7 @@ _pendingConnectTask[padIndex] = Task.Run(() =>
     try
     {
         var vcAsync = CreateVirtualController(capturedIndex, capturedType,
-            capturedProfile, capturedBuild);
+            capturedProfile, capturedBuild, capturedKbm);
         if (vcAsync != null && vcAsync.IsConnected)
         {
             bool closed = !TryPublishCreatedController(capturedIndex, vcAsync,
@@ -2777,8 +2877,8 @@ else if (vc is KeyboardMouseVirtualController kbmVc)
 {
     kbmVc.ApplySocdConfig(kbmCfg.SocdMode, kbmCfg.SocdPairs);
     // A gamepad-only-restricted peer must not reach the OS: submit neutral.
-    kbmVc.SubmitKbmState(IsSlotRestricted(padIndex)
-        ? default : CombinedKbmRawStates[padIndex]);
+    var kbmOut = IsSlotRestricted(padIndex) ? default : CombinedKbmRawStates[padIndex];
+    kbmVc.SubmitKbmState(kbmOut, CombinedKbmCauses[padIndex]);   // with what a program fed (#600)
 }
 else if (vc is HMaestroVRController vrVc)
 {
@@ -2886,10 +2986,10 @@ So `HMaestroVirtualController` sends a controller's frames through an `IHMaestro
 
 ```csharp
 private IVirtualController CreateVirtualController(int padIndex, VirtualControllerType controllerType,
-    string capturedProfileId, in ExtendedBuild build)
+    string capturedProfileId, in ExtendedBuild build, in KbmBuild kbm)
 ```
 
-Runs on the Pass 2 worker. The type, profile slug, and Extended build are captured on the polling thread when the create is kicked.
+Runs on the Pass 2 worker. The type, profile slug, Extended build and Keyboard + Mouse build are captured on the polling thread when the create is kicked.
 
 1. For Xbox, PlayStation, Nintendo, and Extended, `EnsureHMaestroContext()` initializes the shared `HMContext` (stale-device sweep, profile load, driver install). The create returns null if that failed. MIDI, KBM, and VR skip it
 2. Create the concrete controller for the captured `controllerType`. The profile slug is the captured one, or the category default when empty (`xbox-series-xs-bt`, `dualsense-composite`, `padforge-custom`, `switch-pro`):
@@ -2900,7 +3000,7 @@ Runs on the Pass 2 worker. The type, profile slug, and Extended build are captur
    - `CreateMidiController(padIndex)`. Creates virtual MIDI endpoint with computed instance number
    - `CreateKeyboardMouseController(padIndex, in kbm)` for Keyboard + Mouse slots. A slot whose two halves are on Windows input gets `KeyboardMouseVirtualController(padIndex)`. A half on a keyboard or mouse model sets up the HIDMaestro context first, resolves the profile (`_hmaestroContext.GetProfile`, then `HMaestroProfileCatalog.GetProfileById`), and passes context and profiles to the controller, whose `Connect()` makes the virtual devices. See [Virtual keyboards and mice](../features/virtual-controllers.md#virtual-keyboards-and-mice)
    - `HMaestroVRController()` for VR slots. Takes no pad index at construction. `RegisterFeedbackCallback` supplies it afterward, the same as every other type
-3. An Extended slot with the OEM-name override on claims the DirectInput OEM-name entry, then the create calls `vc.Connect()`. HIDMaestro's `CreateController` runs `SetupController`, which waits in `WaitForHidChild` and `WaitForDeviceStarted` and, on profiles that use xinputhid or the XUSB companion, polls up to 500 ms for the new XInput slot, so there is no consumer-side mask snapshot or spin-wait. A VR slot's `Connect()` throws when `HMVR.IsSteamVRInstalled` is false or `HMVR.EnsureDriverRegistered()` fails, since the OpenVR driver has no host to register with. The create catches it, raises an error, and returns null
+3. An Extended slot with the OEM-name override on claims the DirectInput OEM-name entry under the profile's vendor ID and HID product ID (`ProfileHidProductId`), then the create calls `vc.Connect()`. While a controller that brings up a HID device connects (`BringsUpHidDevice`: a HIDMaestro controller, or a Keyboard + Mouse controller on a virtual keyboard or mouse), every row counts as dropped by PadForge's own work (`OwnDrops.Begin` and `End`), since the new device's arrival can drop a physical Xbox pad for a moment (#600). HIDMaestro's `CreateController` runs `SetupController`, which waits in `WaitForHidChild` and `WaitForDeviceStarted` and, on profiles that use xinputhid or the XUSB companion, polls up to 500 ms for the new XInput slot, so there is no consumer-side mask snapshot or spin-wait. A VR slot's `Connect()` throws when `HMVR.IsSteamVRInstalled` is false or `HMVR.EnsureDriverRegistered()` fails, since the OpenVR driver has no host to register with. The create catches it, raises an error, and returns null
 4. Register feedback callback: `vc.RegisterFeedbackCallback(padIndex, VibrationStates)`. An HM VC subscribes `HMController.OutputDecoded` (Sony and Switch Pro decoded motors) and `HMController.OutputReceived` (XUSB, Xbox HID rumble and impulse triggers, Steam Deck haptics, PID FFB) and writes `VibrationStates[padIndex]`. A DualSense virtual also starts its pass-through dispatcher. A VR VC routes `HMVRController.HapticReceived` pulses into the same entry
 5. Publication, in the worker: `TryPublishCreatedController` takes `_vcLifecycleLock` and installs the VC only if the slot is still empty. It registers effects (`PrepareDeviceEffectsForPublication` on an HM VC, or a new `UserEffectsDispatcher` in `_nonHmDispatchers` for a KBM, MIDI, or VR VC when the slot has a `DeviceSlotConfig`, so a Sony pad mapped to it still receives effect packets) and, when the controller exposes USB audio, the composite-persona feed (`AudioPassthroughService.RegisterPersonaFeed`). After publication the worker runs `RequestPersonaReconcile`, `StartDeferredEffects`, and, for HM, `FinalizeNames`. No counters are incremented
 
@@ -2926,7 +3026,7 @@ private bool IsSlotActive(int padIndex)
 
 Returns true if:
 1. `SettingsManager.SlotCreated[padIndex] && SettingsManager.SlotEnabled[padIndex]`
-2. At least one online device is mapped to this slot (found via `FindByPadIndex` + `FindOnlineDeviceByInstanceGuid`)
+2. At least one online device is mapped to this slot (found via `FindByPadIndex` + `FindFirstDeviceByInstanceGuid`)
 
 ```csharp
 private bool HasAnyDeviceMapped(int padIndex)
@@ -2968,8 +3068,9 @@ Main threads that share pipeline state:
 
 | Thread | Role | Writes | Reads |
 |---|---|---|---|
-| **Engine** (`PadForge.InputManager`, AboveNormal) | 6-step pipeline at the polling rate (60 to 10000 Hz, 1000 by default) | All `Combined*States`, `CombinedMotionRows`, `MotionSnapshots`, device InputState, VCs, and `VibrationStates` zeroing on VC teardown plus PID re-evaluation (`TickFfb`) | `MacroSnapshots`, `SlotControllerTypes`, `VibrationStates`, `IsIdle`, `PollingRateHz` |
-| **UI** (WPF Dispatcher, 30 Hz timer) | Read output for display, write config | `MacroSnapshots`, `SlotControllerTypes`, `SlotCustomLayouts`, `SlotExtended*`, `TestRumbleTargetGuid`, `IsIdle`, and `_virtualControllers` under `_vcLifecycleLock` (reorder, bubble-down cascade, inactivity teardown) | `Combined*States`, `CurrentFrequency`, device InputState |
+| **Engine** (`PadForge.InputManager`, AboveNormal) | 6-step pipeline at the polling rate (60 to 10000 Hz) | All `Combined*States`, `CombinedMotionRows`, `MotionSnapshots`, device InputState, VCs, and `VibrationStates` zeroing on VC teardown plus PID re-evaluation (`TickFfb`) | `MacroSnapshots`, `SlotControllerTypes`, `VibrationStates`, `IsIdle`, `PollingRateHz` |
+| **UI** (WPF Dispatcher, 33 ms timer, parked at 1 s while the window cannot render) | Read output for display, write config | `MacroSnapshots`, `SlotControllerTypes`, `SlotCustomLayouts`, `SlotExtended*`, `TestRumbleTargetGuid`, `IsIdle`, and `_virtualControllers` under `_vcLifecycleLock` (reorder, bubble-down cascade, inactivity teardown) | `Combined*States`, `CurrentFrequency`, device InputState |
+| **Read-pause scan** (thread pool) | Decide which devices' reads pause | The plan, through one volatile field the poll thread takes only while its key still holds | Copies of the configuration taken on the poll thread |
 | **VC lifecycle workers** (thread pool) | Pass 2 creates, async disposes | `_virtualControllers` (publication under `_vcLifecycleLock`), `_slotInitializing`, `_createFailed` | `SettingsManager` slot flags, `SlotControllerTypes` |
 | **HIDMaestro callbacks** (SDK threads: `HMOutputReader_{index}` per controller, `HMVRController.HapticLoop` for VR) | Game rumble and FFB feedback | `VibrationStates[padIndex]`: body motors, impulse-trigger motors, PID FFB fields. A Sony virtual's reader also records the game's lightbar (`GameLightbar`, #494) | (none) |
 | **HIDMaestro submit lanes** (`PadForge HIDMaestro submit {profile}`, AboveNormal, one per controller whose profile has a protocol host) | Send the frames Step 5 hands over | Nothing in the pipeline. The lane keeps the newest frame waiting and sends it to the `HMController` | The frame Step 5 handed over, under the lane's lock |
@@ -3203,4 +3304,4 @@ The concrete device identity (Xbox 360 Wired, DualSense, Logitech G920, ...) is 
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

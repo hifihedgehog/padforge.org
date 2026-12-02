@@ -1,0 +1,26 @@
+// A PadForge theme file. Change any value and save. Add the file with
+// Add Theme… under Settings, General, Appearance. PadForge reads the
+// picked file again each time it is saved, so an edit shows at once.
+{
+  // The name on the theme's tile, up to 80 characters.
+  "name": "My Theme",
+  // A second line under the name, up to 60 characters. Optional.
+  "look": "Night",
+  // Who made it. Optional.
+  "author": "You",
+  // dark or light: the ground the theme stands on. A dark theme has light
+  // text, and a light theme has dark text.
+  "base": "dark",
+  // Each color is #RRGGBB. A color left out is PadForge's own for the base.
+  // These four are PadForge's own dark look.
+  "colors": {
+    // The page. The window, the sidebar, cards and lines are steps from it.
+    "background": "#0B1018",
+    // Everything live: the engine, the main button, the picked item.
+    "accent": "#FF6B2C",
+    // Measured values and device marks: rates, battery levels, raw inputs.
+    "secondary": "#7CC7EA",
+    // Waiting states: awaiting devices, a low battery, unsaved changes.
+    "attention": "#F2B84B"
+  }
+}

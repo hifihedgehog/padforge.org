@@ -11,7 +11,7 @@
 
 The **Impulse Triggers** card appears in the **Rumble & Haptics** section when the device picked in the **Driven by** row of the controller's header has trigger motors. That covers Xbox One (original wired, 2015 firmware, S wired, S Bluetooth, Wireless Adapter), Xbox Elite (original wired), Xbox Elite Series 2 (wired and Bluetooth), and Xbox Series X|S (wired, Wireless Adapter, and Bluetooth). Any other pad that reports trigger-rumble capability shows the card too.
 
-A [Flydigi Apex](flydigi-apex.md) 4, 5 or 6 Pro gets the card as well. Its triggers play the levels: by force on an Apex 4 and 5, and by vibration on an Apex 6 Pro. The card's title explains it in its tooltip, and **Translate Adaptive Trigger Vibrations** is hidden, since the pad plays adaptive trigger effects itself.
+A [Flydigi Apex](flydigi-apex.md) 4, 5 or 6 Pro gets the card as well. Its triggers play the levels: by force on an Apex 4 and 5, and by vibration on an Apex 6 Pro. The card's title explains it in its tooltip, and **Translate Adaptive Trigger Vibrations** is hidden, since the pad plays adaptive trigger effects itself. No Flydigi pad was run with this build.
 
 DualSense and DualSense Edge do not show this card. Their trigger motors are written through DualSense's own effects channel, the **Vibration** mode on the [Adaptive Triggers](adaptive-triggers.md) card, not Microsoft's impulse-trigger protocol. The same Xbox impulse data that a game sends gets routed there automatically, so a DualSense playing Forza still buzzes both triggers.
 
@@ -140,4 +140,4 @@ Every slider has its own reset button.
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

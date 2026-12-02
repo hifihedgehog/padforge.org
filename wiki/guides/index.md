@@ -17,9 +17,9 @@ device, except Remote Link, which needs PadForge on both PCs.
 | [Remote Link](remote-link.md) | A controller on one PC driving games on another, on your network or across the internet |
 | [Steering with any stick](steering.md) | Winding-wheel steering on a stick, d-pad, or motion |
 | [Screen readers and the keyboard](accessibility.md) | PadForge spoken by NVDA, and the keys for the custom controls |
-| [Import from reWASD and DS4Windows](profile-import.md) | A reWASD or DS4Windows profile file turned into a PadForge profile in one step |
+| [Import from reWASD, DS4Windows and DSX](profile-import.md) | A reWASD, DS4Windows or DSX profile file turned into a PadForge profile in one step |
 | [Switching from another tool](switching.md) | A setup from Steam Input, DS4Windows, reWASD or SimHub rebuilt in PadForge, with a way back |
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

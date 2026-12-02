@@ -84,6 +84,10 @@ The picture of lights on the **Key Colors** card, in the controller's **Lights &
 | Space, Enter | Add the focused light to the selection, or take it out |
 | Ctrl+Tab, Ctrl+Shift+Tab | With **Select by Pressing Keys** on, leave the picture. Until then every key pressed in it selects that key's lights |
 
+## Arranging a Touch Controller
+
+While a Touch Controller is being arranged, keys move, resize, select and remove its controls. [Touch Controller](../features/touch-controller.md) lists those keys.
+
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

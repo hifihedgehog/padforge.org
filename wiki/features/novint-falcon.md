@@ -41,8 +41,12 @@ Force Dimension's installer puts its USB driver, which runs on Windows' WinUSB, 
 |---|---|
 | *A Falcon is plugged in with no driver* | Click **Install Falcon Driver**. It installs Force Dimension's package from the SDK folder onto the Falcon. Windows may first ask whether to trust Force Dimension. |
 | *The Falcon is on another driver (…)* | PadForge leaves a device on another driver alone, such as Novint's old driver. In Device Manager, open the Falcon, choose **Update driver**, then **Browse my computer for drivers**, and pick the `drivers\usb` folder in the SDK folder. |
-| *The Falcon is on Force Dimension's driver, and Force Dimension's library could not open it: (…)* | The driver is right. The line gives the library's own reason, then says to check the Falcon's power and its USB cable. |
+| *A Falcon is plugged in with no driver, and the SDK folder has no driver package to give it.* | Reinstall Force Dimension’s SDK. |
+| *The Falcon is on Force Dimension’s driver, and Force Dimension’s library could not open it: (…)* | The driver is right. The line gives the library's own reason, then says to check the Falcon's power and its USB cable. |
+| *A Falcon is open in another program, such as FalconJoyForce or Force Dimension’s own tools.* | Close it there. |
 | *No Falcon found* | Plug in its power and its USB cable. |
+
+When the library itself does not load, the row says that in place of the library line: *No Force Dimension SDK on this PC.*, *Found dhd64.dll and could not load it.*, *That dhd64.dll is not the Force Dimension library PadForge expects.*, or, in the ARM64 build, *Force Dimension’s library runs only in the x64 build of PadForge.*
 
 **Install Falcon Driver** shows only when the SDK folder holds the driver package with its signed catalog. When a copy you chose does not load, the row says *The dhd64.dll you chose did not load, so PadForge uses the copy above.*, and the copy in use keeps its Falcons.
 
@@ -113,4 +117,4 @@ See the technical page, [Novint Falcon Internals](../reference/novint-falcon-int
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

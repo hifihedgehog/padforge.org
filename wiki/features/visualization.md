@@ -138,7 +138,7 @@ Turn it on and PadForge draws:
 | Chips | One chip per mapped output, in a column along each side of the view, each beside its control where there is room. Each chip names the output. When several inputs drive one output, they share that chip. |
 | Leader lines | A thin line from each chip to the control it labels on the model. |
 
-A chip lights by its control's output, so you can see which mapping fires as you press. A button's chip is dark or lit. A trigger's or a stick axis's chip takes ember by how far its output is from rest, so the chip says how hard the control is driven. Click a chip to pick its control: the rows under the picture show that mapping's row with its editor open. Hover a chip to read its wiring in a strip along the bottom of the view: each input's device and name, marked Inverted, Half, Toggle or Rapid Trigger when the source is inverted, reads half its axis, or has **Primary Mode** set to Toggle or Rapid Trigger.
+A chip lights by its control's output, so you can see which mapping fires as you press. A button's chip is dark or lit. A trigger's or a stick axis's chip takes ember by how far its output is from rest, so the chip says how hard the control is driven. Click a chip to pick its control: the rows under the picture show that mapping's row with its editor open. Hover a chip to read its wiring in a strip along the bottom of the view: each input's device and name, marked Inverted, Half, Toggle or Rapid Trigger when the source is inverted, reads half its axis, or has its row's **Mode** set to Toggle or Rapid Trigger.
 
 The overlay hides itself while you rotate or pan the 3D model, then reappears when you let go. Mouse-wheel zoom keeps it visible and moves the chips with the model. Chips whose control projects off the edge of the view (or behind the camera) drop out until you bring it back into frame.
 
@@ -177,9 +177,9 @@ A Nintendo controller's mappings live in the same raw button / axis / POV rows a
 
 An Extended controller on a Valve profile gets both views, like the console families. The three pads differ enough that each has its own body and its own 2D set.
 
-![Extended slot on the Steam Controller profile, the 2015 pad's body in the preview](../images/pad-extended-steam-controller.png)
+![Extended slot on the Steam Controller (2026) profile, the 2026 pad's body in the preview](../images/pad-extended-steam-controller.png)
 
-![Extended slot on the Steam Deck profile, the Deck's body with both trackpads and the four rear buttons](../images/pad-extended-steam-deck.png)
+![Extended slot on the Steam Deck profile, the Deck's body with both trackpads](../images/pad-extended-steam-deck.png)
 
 | Pad | What the 3D model carries |
 |---|---|
@@ -281,4 +281,4 @@ The layout rebuilds when MIDI configuration changes (note count, start note, CC 
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

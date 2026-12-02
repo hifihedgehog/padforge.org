@@ -10,7 +10,7 @@ PadForge 5.2.0.
 
 ## Quick start (2 minutes)
 
-1. Download the `win-x64` zip from the [latest release](https://github.com/hifihedgehog/PadForge/releases/latest), for example `PadForge-v6.0.0-win-x64.zip`. It holds `PadForge.exe` and nothing else. On Windows on ARM, take the `win-arm64` zip ([Windows on ARM](#windows-on-arm)).
+1. Download the `win-x64` zip from the [latest release](https://github.com/hifihedgehog/PadForge/releases/latest), for example `PadForge-v6.1.0-win-x64.zip`. It holds `PadForge.exe` and nothing else. On Windows on ARM, take the `win-arm64` zip ([Windows on ARM](#windows-on-arm)).
 2. Extract the zip to any folder (e.g. `C:\PadForge\`).
 3. Run `PadForge.exe`.
 4. Approve the one UAC prompt at startup. PadForge needs administrator rights to run.
@@ -49,7 +49,7 @@ The ARM64 build never adds the Razer Sensa row to the Devices page.
 
 On Windows on ARM every virtual controller runs as a USB device on usbip-win2's virtual USB host controller, which HIDMaestro installs in place of its own driver.
 
-Until 6.0 the ARM64 build's virtual controllers did not work with HIDMaestro. HIDMaestro 2.3.0 runs every one of its profiles on Windows 11 on ARM64, and PadForge 6.0 was tested on a Surface Pro with a Snapdragon X2 Plus: a DualSense over Bluetooth drove an Xbox virtual controller, and HidHide hid the DualSense from games. The DualShock 3 Bluetooth driver, Vosk voice recognition and Xbox Elite paddles have not run on an ARM64 PC. If anything does not work on your ARM64 PC, tell us right away ([how](../troubleshooting.md)).
+Until 6.0 the ARM64 build's virtual controllers did not work with HIDMaestro. HIDMaestro 2.3.0 runs every one of its profiles on Windows 11 on ARM64, and PadForge 6.0 was tested on a Surface Pro with a Snapdragon X2 Plus: a DualSense over Bluetooth drove an Xbox virtual controller, and HidHide hid the DualSense from games. The DualShock 3 Bluetooth driver, Vosk voice recognition and Xbox Elite paddles have not run on an ARM64 PC. When a PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, refuses PadForge's own USB driver package for the DualShock 3, PadForge binds the pad to Windows' own WinUSB driver instead ([DualShock 3 on a PC That Enforces Code Integrity](../troubleshooting.md#dualshock-3-on-a-pc-that-enforces-code-integrity)). No DualShock 3 has been run on ARM64 with this build. If anything does not work on your ARM64 PC, tell us right away ([how](../troubleshooting.md)).
 
 ---
 
@@ -150,11 +150,11 @@ Version 4.5.2 and older have no updater. Download the new zip, exit PadForge, an
 
 There is no installer, so removal is short.
 
-1. Open **[Settings](../features/settings.md) > Drivers** and click **Uninstall** on the HidHide and SteamVR rows if you installed them. The Windows MIDI Services row offers **Uninstall** while a runtime is installed. Other MIDI apps can use the runtime too, so remove it only if nothing else needs it. Click **Uninstall** on the HIDMaestro row last: it stops the engine and removes HIDMaestro's virtual controllers, driver, certificate, registry keys and files ([what it removes](../features/driver-management.md#uninstall)). Turn off **Start at Login** too if it is on, so Windows drops its logon task.
+1. Open **[Settings](../features/settings.md) > Drivers** and click **Uninstall** on the HidHide and SteamVR rows if you installed them, and on the **BthPS3 Bluetooth** row if a PlayStation 3, Move or Navigation controller was paired. It also puts a DualShock 3 that PadForge left on Windows' own WinUSB driver back on its own driver. The Windows MIDI Services row offers **Uninstall** while a runtime is installed. Other MIDI apps can use the runtime too, so remove it only if nothing else needs it. Click **Uninstall** on the HIDMaestro row last: it stops the engine and removes HIDMaestro's virtual controllers, driver, certificate, registry keys and files ([what it removes](../features/driver-management.md#uninstall)). Turn off **Start at Login** too if it is on, so Windows drops its logon task.
 2. Exit PadForge. If **Close to System Tray** is on, pick **Exit** from its tray icon's menu, since closing the window leaves it running.
 3. Delete the PadForge folder.
 
-Already deleted PadForge? Download `HIDMaestro-v2.4.1.zip` (`HIDMaestro-v2.4.1-arm64.zip` on Windows on ARM) from the [HIDMaestro releases](https://github.com/hifihedgehog/HIDMaestro/releases/latest) and extract it. In a terminal opened as administrator, change to its `HIDMaestroUninstall` folder and run `.\HIDMaestroUninstall.exe`. It removes HIDMaestro the way the Uninstall button does, and asks first. [Troubleshooting](../troubleshooting.md#removing-padforge-and-hidmaestro) covers the rest of what PadForge installs.
+Already deleted PadForge? Download `HIDMaestro-v2.4.2.zip` (`HIDMaestro-v2.4.2-arm64.zip` on Windows on ARM) from the [HIDMaestro releases](https://github.com/hifihedgehog/HIDMaestro/releases/latest) and extract it. In a terminal opened as administrator, change to its `HIDMaestroUninstall` folder and run `.\HIDMaestroUninstall.exe`. It removes HIDMaestro the way the Uninstall button does, and asks first. [Troubleshooting](../troubleshooting.md#removing-padforge-and-hidmaestro) covers the rest of what PadForge installs.
 
 If you previously had ViGEmBus or vJoy installed from PadForge v2, the legacy driver cleanup dialog on first launch removes them for you.
 
@@ -172,4 +172,4 @@ If you previously had ViGEmBus or vJoy installed from PadForge v2, the legacy dr
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

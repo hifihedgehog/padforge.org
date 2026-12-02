@@ -1,0 +1,11 @@
+{
+  "name": "Deep Sea",
+  "author": "PadForge",
+  "base": "dark",
+  "colors": {
+    "background": "#03161E",
+    "accent": "#1FD1B2",
+    "secondary": "#93B6FF",
+    "attention": "#FFB547"
+  }
+}

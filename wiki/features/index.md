@@ -18,8 +18,10 @@ virtual controller and **Add Controller**, with Settings and About at its foot.
 | [Controller Slots](controller-slots.md) | The 16 controllers, Add a Controller, the type chip and assignment |
 | [Virtual Controllers](virtual-controllers.md) | What games see: Xbox, PlayStation, Nintendo, Extended, Keyboard + Mouse, MIDI, VR |
 | [Settings](settings.md) | Application-wide options |
+| [Themes](themes.md) | The theme gallery on the **Settings** page: ten starter themes, theme files, the theme builder and a Steam profile's game look |
 | [Updates](updates.md) | The Updates card on the **Settings** page: automatic checks, one-click installs, and pre-releases |
 | [Driver Management](driver-management.md) | The driver cards on the **Settings** page: HIDMaestro status and version, **Install** and **Uninstall** for HidHide, SteamVR and the Windows MIDI Services runtime, and the MIDI API in use. Also **Use Only in PadForge**, which takes a USB keyboard, a USB mouse or a precision touchpad away from Windows |
+| [Controller Database](controller-database.md) | The SDL Mapping card on the **Devices** page and the Controller Database row on **Settings**: how SDL reads a controller, copying, pasting, finding and guessing a mapping, and your own rows |
 
 Profiles have their own guide, [Per-game Profiles](../guides/profiles.md). The
 Extras page is a catalog of the optional features, and each one has its page
@@ -103,6 +105,8 @@ and **List**.
 | [Bliss-Box Adapters](bliss-box.md) | Retro controllers in Bliss-Box ports: their button names, DualShock 2 pressure, rumble, the Dreamcast screen and N64 Controller Pak saves |
 | [Keyboard Screens](keyboard-screens.md) | The screens on Logitech GamePanel keyboards, the Mad Catz S.T.R.I.K.E. 7 and Logitech Arx Control, and the keys beside them as buttons |
 | [Screen Overlay](screen-overlay.md) | A picture, a timer, the time or a lightbar's color shown above other windows on any PC, set on its page in Extras |
+| [Connection Overlays](connection-overlays.md) | A line over the game when a device disconnects or connects, the controllers it drives, devices no virtual controller uses, RivaTuner Statistics Server for exclusive fullscreen, and a device's connection for macros and screens |
+| [Touch Controller](touch-controller.md) | A pad you build, shown over the game on a touch screen: buttons, sticks, a D-pad, triggers and touch areas, read as one more device and set on its page in Extras |
 | [Crosshair](crosshair.md) | Crosshairs of your own over a game: a cross, a circle, a dot or a picture, set on its page in Extras |
 | [Magnifier](magnifier.md) | A zoom lens, a full-screen zoom or a spotlight over a game, set on its page in Extras |
 | [Twitch Chat](twitch-chat.md) | The people watching your stream play a controller by typing commands in chat, with the controller shown on stream |
@@ -115,5 +119,13 @@ and **List**.
 | [Headset Head Tracking](headset-motion.md) | Head rotation from a Sony headset as a motion source |
 | [Head Tracking (OpenTrack)](head-tracking.md) | A head pose from OpenTrack or FreeTrack as six mappable axes |
 | [Mice, Keyboards and Vendor Rows](peripherals.md) | Lighting and rumble for the mice and keyboards assigned to a virtual controller, and the Razer Chroma, Logitech LIGHTSYNC, SteelSeries GG, Razer Sensa, ASUS Aura, MSI Mystic Light and Corsair iCUE rows |
+| [Mouse Steering](mouse-steering.md) | Steering from a mouse's speed, position or travel, its scroll wheels, a trackball or spinner, the steer gate and Preview in the Source picker |
+| [Automation](automation.md) | Launchers, scripts and assistants at a level you set: consent per program, the question card, Allowed Programs and Activity |
+| [Assistants](assistants.md) | Assistants over MCP: adding one, the tools it calls, the guided pointer, and assistants on the web |
+| [Plugins](plugins.md) | Programs that add devices: approval by hash and signer, the lifecycle, declared settings, the Test Controller, Replay and the plugin kit |
+| [Scripts](scripts.md) | AutoHotkey v2, Python and PowerShell with one object model: installs, control names, holds, hotkeys, a script's own controller and examples |
+| [Problem Recorder](problem-recorder.md) | Record a Problem, the review before saving, the last 60 seconds, memory dumps and sending a file privately |
 
-*Last updated for PadForge 6.0.0.*
+Every switch `PadForge.exe` takes, and the `PadForge.Control` pipe a launcher talks to, are on [Command Line](../reference/command-line.md) in the Technical Reference.
+
+*Last updated for PadForge 6.1.0.*

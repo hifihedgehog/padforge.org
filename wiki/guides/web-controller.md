@@ -4,7 +4,7 @@
 
 Open the address PadForge shows on its **Web Controller** page from a phone, tablet, or another networked device. The tab shows up on the [Devices](../features/devices.md) page as a real input device, ready to assign to any [slot](../features/controller-slots.md).
 
-Useful for an extra controller, a phone as a second pad, or touchscreen play on a tablet.
+Useful for an extra controller, a phone as a second pad, or touchscreen play on a tablet. Each page takes the colors of PadForge's [theme](../features/themes.md) when it loads, and never the theme's picture. A page already open keeps its colors until it loads again.
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
@@ -346,4 +346,4 @@ The refresh works around an iOS Safari bug. On iOS, the connection fails on the 
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

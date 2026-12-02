@@ -258,6 +258,8 @@ Gives every `Model3DGroup` child of `model3DGroup` one shared accent material fr
 
 `EnsureHighlightMaterials()` is the backstop `Create` runs on every model. It gives each `ClickMap` group, each `ButtonMap` group, both stick rings, and every scene child the accent material when it has none, and keeps any highlight a model set by hand. The three Valve models call neither method themselves, so their glow comes from here.
 
+`CreateAccentHighlight()` marks every material it makes (`s_accentHighlights`, a `ConditionalWeakTable`). `RetintAccentHighlights()` gives each `HighlightMaterials` entry holding one of those a fresh material in the accent in force, and repoints any part lit at that moment to it. `ControllerModelView` calls it through `ThemeTokens.Follow` (#591), so a look put on while the model shows lights hover, press and the Map All flash in the new accent. An entry holding a material the model made itself stays, such as the DualSense's `MaterialTransparentFlat` where the touchpad has no highlight entry.
+
 ### Embedded Resource Loading
 
 ```csharp
@@ -296,7 +298,7 @@ protected void AttachRiderDecal(Model3DGroup host, string filename, Material mat
 protected static void ApplyMaterial(Model3DGroup group, Material material)
 ```
 
-`TryLoadTexturedMaterial` takes the atlas name a caller passes (`"Body.png"`), keeps its stem, and tries `.{folder}.{stem}.jpg` first and the packed `.{folder}.{stem}.pngbr` second, Brotli-expanding the second before decoding. `LoadTexturedMaterial` falls back to a flat `#5C5D60` gray. A texture already in use comes back from `s_textures` undecoded. Otherwise it decodes with `BitmapCacheOption.OnLoad` from a `MemoryStream`, disposes the stream right after `EndInit` (keeping it alive pinned the expanded image, about 21 MB per Xbox Series model), and wraps the bitmap in a frozen `DiffuseMaterial` over an `ImageBrush`. `ViewportUnits` must be `Absolute`: the default `RelativeToBoundingBox` remaps the image onto each mesh's texcoord bounding box, which would render the whole atlas squeezed onto every part's own UV island.
+`TryLoadTexturedMaterial` takes the atlas name a caller passes (`"Body.png"`), keeps its stem, and tries `.{folder}.{stem}.jpg` first and the packed `.{folder}.{stem}.pngbr` second, Brotli-expanding the second before decoding. `LoadTexturedMaterial` falls back to a flat `#5C5D60` gray. A texture already in use comes back from `s_textures` undecoded. Otherwise it decodes with `BitmapCacheOption.OnLoad` from a `MemoryStream`, empties the stream and disposes it right after `EndInit` (the frozen bitmap still holds the stream as its `StreamSource`, and a disposed `MemoryStream` keeps its buffer, which is the expanded image: about 21 MB per Xbox Series model and 33 MB for Starfield), and wraps the bitmap in a frozen `DiffuseMaterial` over an `ImageBrush`. `ViewportUnits` must be `Absolute`: the default `RelativeToBoundingBox` remaps the image onto each mesh's texcoord bounding box, which would render the whole atlas squeezed onto every part's own UV island.
 
 `AddGloss` wraps a material in a `MaterialGroup` with a `SpecularMaterial` on top. `DiffuseMaterial` has no specular term, so a semi-transparent diffuse layer renders as a flat tint and clear ABXY shells read as no shell at all.
 
@@ -1214,7 +1216,7 @@ the generic body pass.
 
 **File:** `PadForge.App/Views/ControllerModelView.xaml`, `ControllerModelView.xaml.cs`
 
-WPF `UserControl` hosting a `HelixViewport3D` for 3D controller visualization. It implements `IPictureWithPick`, the interface the controller page draws the picked control's ring through. The code-behind spans two partial files: `ControllerModelView.xaml.cs` (2,142 lines: rendering, input, hit testing, the pick box, flash) and `ControllerModelView.Annotations.cs` (911 lines: the annotation overlay, see below). Helpers in their own files: `ControllerModelFraming.cs` (the default camera), `ControllerModelPickBox.cs` (where a control is drawn), `LegendColumn.cs` and `TagLight.cs` (the legend, shared with the 2D view).
+WPF `UserControl` hosting a `HelixViewport3D` for 3D controller visualization. It implements `IPictureWithPick`, the interface the controller page draws the picked control's ring through. The code-behind spans two partial files: `ControllerModelView.xaml.cs` (2,145 lines: rendering, input, hit testing, the pick box, flash) and `ControllerModelView.Annotations.cs` (932 lines: the annotation overlay, see below). Helpers in their own files: `ControllerModelFraming.cs` (the default camera), `ControllerModelPickBox.cs` (where a control is drawn), `LegendColumn.cs` and `TagLight.cs` (the legend, shared with the 2D view).
 
 ### XAML Structure
 
@@ -1356,6 +1358,7 @@ The last three drive the annotation overlay (see [Annotation Overlay](#annotatio
 | `_touchpadCurrentlyHighlighted` | `bool` | Tracks the current touchpad material swap so it does not churn every frame |
 | `_touchpadFinger0Visual` / `_touchpadFinger1Visual` | `ModelVisual3D` | Finger-sphere visuals (orange, blue) parented under `ModelVisual3D` |
 | `_touchpadFinger0Transform` / `_touchpadFinger1Transform` | `TranslateTransform3D` | Per-finger position. Parked at `OffsetY = -10000` while the finger is up |
+| `_frames` | `RenderingSubscription` | Holds the frame handler on `CompositionTarget.Rendering` only while the view wants frames, is visible, and the window can render |
 
 Annotation-overlay fields live in the `ControllerModelView.Annotations.cs` partial and are covered in [Annotation Overlay](#annotation-overlay).
 
@@ -1366,7 +1369,7 @@ public void Bind(PadViewModel vm)
 public void Unbind()
 ```
 
-`Bind` subscribes to `PropertyChanged`, hooks `CompositionTarget.Rendering`, calls `EnsureModel()`, and rebuilds annotations. `OutputType`, `ProfileId`, or `Model3DAppearances` changes trigger `EnsureModel()`. `CurrentRecordingTarget` changes trigger flash animation and arrow overlays. The six live gyro and accel readout properties return early, because the 3D render never consumes them and a motion pad at rest otherwise re-armed the full refresh every tick. All other changes set `_dirty`.
+`Bind` asks `_frames` for frames, subscribes to `PropertyChanged`, calls `EnsureModel()`, and rebuilds annotations. `OutputType`, `ProfileId`, or `Model3DAppearances` changes trigger `EnsureModel()`. `CurrentRecordingTarget` changes trigger flash animation and arrow overlays. The six live gyro and accel readout properties return early, because the 3D render never consumes them and a motion pad at rest otherwise re-armed the full refresh every tick. All other changes set `_dirty`.
 
 ### Model Lifecycle
 
@@ -1406,7 +1409,7 @@ On a real rebuild: `_stickTransforms3D`, `_stickParts` and `_pickShapes` are cle
 
 ### Render-Frame Update Pipeline
 
-`CompositionTarget.Rendering` handler, once per display frame, gated by `_dirty` flag. It subscribes on `Loaded` and unsubscribes on `Unloaded`, so a page swapped out does not keep the view rooted:
+`CompositionTarget.Rendering` handler, once per display frame, gated by `_dirty` flag. A `RenderingSubscription` (`_frames`) holds the handler: wanted from `Loaded` or a bind until `Unloaded` or an unbind, so a page swapped out does not keep the view rooted, and attached only while the view is visible and the window can render. Any handler on that static event makes WPF draw a frame every vsync, so a hidden view or a window in the tray holds none:
 
 ```
 OnRendering()
@@ -1422,7 +1425,7 @@ OnRendering()
     +-> UpdateAnnotationChipLights() -- light each legend tag (no-op if overlay off)
 ```
 
-The visibility gate is a retained-page guard. Pages are eagerly instantiated and visibility-toggled, so `Loaded` fires at startup even for hidden pages and `Unloaded` never fires. Without it a connected device's 30 Hz updates kept `_dirty` set and this handler rebuilt the whole WPF3D transform and material graph every frame while invisible. `_dirty` stays set, so the first visible frame catches up. `IsVisible` stays true while minimized, which is why the minimize probe is a separate test.
+The visibility gate is a retained-page guard, kept beside the subscription. Pages are eagerly instantiated and visibility-toggled, so `Loaded` fires at startup even for hidden pages and `Unloaded` never fires. Without a guard a connected device's 30 Hz updates kept `_dirty` set and this handler rebuilt the whole WPF3D transform and material graph every frame while invisible. `_dirty` stays set, so the first visible frame catches up. `IsVisible` stays true while minimized, which is why the minimize probe is a separate test.
 
 `TrackWhereTheModelIsDrawn()` runs ahead of the dirty check, because dragging and the wheel write the camera and the model's angles directly and nothing else reports them. `UpdateTouchpadPreview3D()` runs every dirty frame but returns immediately when the current model has no `Touchpad`. `UpdateAnnotationChipLights()` returns immediately when the overlay is off.
 
@@ -1683,7 +1686,7 @@ public bool AnnotationsEnabled { get; set; }
 private void AnnotationToggle_Click(object sender, RoutedEventArgs e)
 ```
 
-The top-right toggle button (`AnnotationToggleButton`, Segoe MDL2 glyph `E8EC`) flips `AnnotationsEnabled` and raises `AnnotationsToggled`. Setting `AnnotationsEnabled` true starts the 150 ms `DispatcherTimer` and builds the overlay. Setting it false stops the timer, clears the canvas, and collapses it. The setter itself raises no event, so the owner's write-back cannot loop. While enabled the glyph and button border take `ColdBrush`.
+The top-right toggle button (`AnnotationToggleButton`, Segoe MDL2 glyph `E8EC`) flips `AnnotationsEnabled` and raises `AnnotationsToggled`. Setting `AnnotationsEnabled` true builds the overlay and hands the 150 ms `DispatcherTimer` to `_annotationClock`, a `RenderingSubscription` that runs it only while the view is visible and the window can render. When the view can be seen again, the clock starts the timer and posts one projection behind the next frame. Setting it false stops the timer, clears the canvas, and collapses it. The setter itself raises no event, so the owner's write-back cannot loop. While enabled the glyph and button border take `ColdBrush`.
 
 ### Chips
 
@@ -1711,10 +1714,10 @@ The tag is the one light. A press used to flash the tag blue for 250 ms while a 
 
 `LegendColumn.Tops` puts each tag beside its control where it can and never lets two overlap: a tag is pushed down by the one over it, and a column that would run past the picture's foot is pushed up from the foot. The first tag stands a gap under the corner buttons (`CornerBottom()`, how far down `CornerTools` reaches, which the page's view switch at the left shares). In a picture too short for the column at the usual 6 gap, the gap closes down to 2, and in one too short for that the column takes the corner's room too.
 
-The 150 ms `AnnotationTick` is the primary re-projection trigger, and it skips a hidden or minimized view. `CameraChanged` and `SizeChanged` also call `ReprojectAnnotations()`, but the direct `cam.Position` / rotation-angle writes this view uses bypass Helix's `CameraController`, so `CameraChanged` may never fire. The wheel zoom and Reset View re-project at once. The overlay hides during an active drag (`SetAnnotationsDragHidden`) and re-projects once when the drag ends. Only the tag lights update at render rate (from `OnRendering`). Tag positions move only on re-projection.
+The 150 ms `AnnotationTick` is the primary re-projection trigger. Its timer stops while the view is hidden or the window minimized, and a tick already queued when it stopped still returns early on the same test. `CameraChanged` and `SizeChanged` also call `ReprojectAnnotations()`, but the direct `cam.Position` / rotation-angle writes this view uses bypass Helix's `CameraController`, so `CameraChanged` may never fire. The wheel zoom and Reset View re-project at once. The overlay hides during an active drag (`SetAnnotationsDragHidden`) and re-projects once when the drag ends. Only the tag lights update at render rate (from `OnRendering`). Tag positions move only on re-projection.
 
 <!-- SCREENSHOT: 3d-model-annotation-overlay -->
-![3D controller model with the annotation overlay enabled: tags at both edges, leader lines, and a pulled trigger's tag partly lit](../images/3d-model-annotation-overlay.png)
+![3D controller model with the annotation overlay enabled: tags at both edges and their leader lines](../images/3d-model-annotation-overlay.png)
 
 ---
 
@@ -1755,7 +1758,7 @@ Xbox 360, all three Valve models, and Switch 2 Pro's generated parts use `Diffus
 | Category | Source | Storage | Usage |
 |----------|--------|---------|-------|
 | **Default** | Per-colorway atlases (`Body.jpg`, `Decal.png`, `Transparent.png`, `StickModule.jpg`, `Shell.jpg`) and the Switch 2 Pro's one atlas, or flat hex colors on Xbox 360, the Valve models, and the Switch 2 Pro's generated parts. Xbox 360 face overlays use `Alpha = 150`. Registered by `Paint` / `PaintTarget`, never by assigning a geometry's material alone. | `DefaultMaterials[group]` | Restored after highlight/flash |
-| **Highlight** | `CreateAccentHighlight()` reads `SystemAccentColorPrimary` (WPF-UI theme), falls back to `#FF6B2C` ember. `DrawAccentHighlights()` gives one shared material to every group in the scene at the time it runs. `EnsureHighlightMaterials()` then fills any interactive group still without one. | `HighlightMaterials[group]` | Applied on press or flash |
+| **Highlight** | `CreateAccentHighlight()` reads `SystemAccentColorPrimary` (WPF-UI theme), falls back to `#FF6B2C` ember (`EmberTheme.Accent`). `DrawAccentHighlights()` gives one shared material to every group in the scene at the time it runs. `EnsureHighlightMaterials()` then fills any interactive group still without one. `RetintAccentHighlights()` remakes them in a new look's accent. | `HighlightMaterials[group]` | Applied on press or flash |
 | **Gradient** | `ModelGlow.GradientHighlight()` interpolates ARGB for solid defaults, or layers an alpha-scaled accent overlay for textured ones. | `ConditionalWeakTable` keyed on the `GeometryModel3D` | Sticks and triggers (proportional) |
 
 Gradient materials are retained per geometry and mutated in place rather than reallocated. The DualSense `TransparentTrim` and `MuteButton` set their highlight material by hand, since `DrawAccentHighlights()` ran before either joined the scene.
@@ -1832,7 +1835,7 @@ A Home card's still and its `LiveStage` draw under the same three lights, built 
 
 | Technique | Detail |
 |-----------|--------|
-| **Visibility gate** | `OnRendering` returns before any work when the control is not visible or the window is minimized. |
+| **Visibility gate** | The frame handler is attached only while the control is visible and the window can render (`RenderingSubscription`), and `OnRendering` returns before any work when either is false. |
 | **Dirty flag batching** | 31 button roles + 4 axes + 2 triggers + touchpad preview + legend tag lights coalesced into one render-frame update. |
 | **Stepped tag lights** | A legend tag's brushes change only when its `TagLight` step does. |
 | **High-churn property skip** | The six gyro and accel readout properties never set `_dirty`, so a motion pad at rest does not re-arm the refresh every tick. |
@@ -1856,4 +1859,4 @@ A Home card's still and its `LiveStage` draw under the same three lights, built 
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

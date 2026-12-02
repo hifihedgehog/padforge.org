@@ -35,7 +35,7 @@ Switch 2 controllers are not included: no known method plays an audible tone on 
 Inside the card, the mirror controls appear for any device with a reachable speaker or actuator:
 
 - **DualSense and DualSense Edge:** USB or Bluetooth.
-- **DualShock 4:** Bluetooth, the Sony USB wireless adapter, or a cable for the second model (CUH-ZCT2). On the adapter or a cable the pad plays through its own USB audio device, the way a DualSense on USB does, and PadForge sends it to the built-in speaker, the headphone jack or both with the **Output Path** row. See [DualShock 4 on USB](#dualshock-4-on-usb). The first model (CUH-ZCT1) has no audio on a cable, so its mirror controls do not appear and the card says "PadForge has no path to a speaker on the selected device over this connection."
+- **DualShock 4:** Bluetooth, the Sony USB wireless adapter, or a cable for the second model (CUH-ZCT2). On the adapter or a cable the pad plays through its own USB audio device, the way a DualSense on USB does, and PadForge sends it to the built-in speaker, the headphone jack or both with the **Output Path** row. See [DualShock 4 on USB](#dualshock-4-on-usb). The first model (CUH-ZCT1) has no audio on a cable, so its mirror controls do not appear and the card says "PadForge has no path to a speaker on the selected device over this connection. Macro sounds for this pad play on the system default output."
 - **Wii Remote:** mirrors into its built-in speaker at the same low rate as its macro sounds.
 - **Haptic-tone pads:** mirror the captured audio as a tracking haptic tone, the same reduction a macro sound gets. Expect a pitch-following buzz, not the source audio.
 - **Steam Controller 2026 over USB or the dongle:** mirror the captured audio into the actuators as a low-passed stream. Bass and rumble come through as vibration. Content above the cutoff you set falls off at 24 dB per octave.
@@ -100,13 +100,13 @@ On a Steam Controller 2026 over USB or the dongle the same switch feeds the hapt
 
 ### Actuator Low-Pass Cutoff
 
-Shown only for a Steam Controller 2026 on a USB cable or its dongle. Keeps the haptic stream below this frequency so the pads vibrate instead of audibly playing sound. Around 250 Hz the actuators start to become audible. Raise it for sharper detail, lower it for quieter play. Range 60 to 1000 Hz, default 250, with a reset button whose tooltip reads "Reset to 250 Hz". The High Tones setting does nothing on this pad over those two transports. The cutoff takes its place.
+Shown only for a Steam Controller 2026 on a USB cable or its dongle. Keeps the haptic stream below this frequency so the pads vibrate instead of audibly playing sound. Around 250 Hz the actuators start to become audible. Raise it for sharper detail, lower it for quieter play. Range 60 to 1000 Hz, default 250, with a reset button, **Reset Actuator Low-Pass Cutoff**, that returns it to 250. The High Tones setting does nothing on this pad over those two transports. The cutoff takes its place.
 
 ---
 
 ## Steam Controller 2026 over USB or the dongle
 
-The Steam Controller 2026's firmware accepts a continuous audio stream for its actuators, two trackpads and two grips, over the USB cable and over the wireless dongle. PadForge uses it. On those two transports the pad is no longer a haptic-tone pad. Everything the slot plays, the system mirror, macro sounds, the Test button, the touchpad swipe ticks, and a virtual DualSense's authored haptics when the switch above is on, is mixed into one stream and sent to the actuators as audio at 8 kHz. Nothing has to be turned on. Assign the pad, and the Audio card's mirror and macro sounds start using the stream.
+The Steam Controller 2026's firmware accepts a continuous audio stream for its actuators, two trackpads and two grips, over the USB cable and over the wireless dongle. PadForge uses it. On those two transports the pad is no longer a haptic-tone pad. Everything the slot plays, the system mirror, macro sounds, the Test button, and a virtual DualSense's authored haptics when the switch above is on, is mixed into one stream and sent to the actuators as audio at 8 kHz. Touchpad ticks and clicks join the stream while it is playing something. When it is not, the pad plays its own tick and click effects, and a tick or a click never starts the stream. Nothing has to be turned on. Assign the pad, and the Audio card's mirror and macro sounds start using the stream.
 
 Several sources play at once without one silencing another. A game's haptics keep playing while a macro sound fires or the mirror runs. The Test button is the exception: for its 350 ms it replaces the mix with an 880 Hz tone that skips the cutoff.
 
@@ -257,7 +257,7 @@ The two kinds of output sound very different.
 
 **Real speaker (higher fidelity).** DualSense, DualSense Edge, and DualShock 4 play through their actual pad speaker. A DualShock 4 reaches its speaker over Bluetooth, on a cable (the second model) and on Sony's USB wireless adapter. The Wii Remote plays through its built-in speaker at a low sample rate, so expect beeps and short cues, not music or speech.
 
-**Haptic tone (lower fidelity).** Joy-Con, Pro, Steam, Deck, SInput, and Steam Controller 2026 pads have no speaker, only haptic actuators. PadForge reduces the sound to a single vibrating tone: one dominant pitch with a volume envelope. Beeps, alerts, and simple melodic cues come through. Speech and music do not. A haptic actuator plays one frequency at a time, so however many a pad has (one on a lone Joy-Con, two on a Pro or Steam Controller, four on the Steam Controller 2026) it still plays that one mono tone. A combined Joy-Con pair plays it through both Joy-Cons, and while a game is rumbling, the tone follows the side the rumble drives: left motor plays the left Joy-Con, right motor the right, both or neither play both. Pick short, distinct sounds for these pads.
+**Haptic tone (lower fidelity).** Joy-Con, Pro, Steam, Deck, SInput, and Steam Controller 2026 pads have no speaker, only haptic actuators. PadForge reduces the sound to a single vibrating tone: one dominant pitch with a volume envelope. Beeps, alerts, and simple melodic cues come through. Speech and music do not. A haptic actuator plays one frequency at a time, so however many a pad has (one on a lone Joy-Con, two on a Pro or Steam Controller, four on the Steam Controller 2026) it still plays that one mono tone. A combined Joy-Con pair plays it through both Joy-Cons, and while a game is rumbling, the tone follows the side the rumble drives: left motor plays the left Joy-Con, right motor the right, both or neither play both. Pick short, distinct sounds for these pads. A 2015 Steam Controller plays every tone at its full gain, +6 dB, the top of the range the pad takes.
 
 **Haptic stream (the Steam Controller 2026 over USB or the dongle, and the Flydigi Apex 6 Pro).** The sound itself goes to the actuators, low-passed: at the cutoff you set on the Steam Controller, at 400 Hz on the Apex 6 Pro. Bass-heavy cues land as felt vibration. A high beep is filtered out. Raise the Steam Controller's cutoff and the pad starts to be audible as a small speaker.
 
@@ -317,4 +317,4 @@ Every setting row has its own reset button that returns just that setting to its
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

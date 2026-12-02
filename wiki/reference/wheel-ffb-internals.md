@@ -127,7 +127,7 @@ The visibility gate is `PadPage.SyncTabVisibility`, through `WheelCenteringFacts
 
 ## Steering at-lock feedback
 
-This lane is separate from the force path above and runs in Step 3, not Step 2. `ApplySteeringLockFeedback` fires once per assigned device per tick from `InputManager.Step3.UpdateOutputStates.cs`, walking the slot's rows for a steering target driven by a steering Kind (winding or angle) or by a Motion Lean descriptor, whose lock state lives in the same `SourceKindRuntime` machine.
+This lane is separate from the force path above and runs in Step 3, not Step 2. `ApplySteeringLockFeedback` fires once per assigned device per tick from `InputManager.Step3.UpdateOutputStates.cs`, walking the slot's rows for a steering target driven by a steering Kind (winding or angle) or by a Motion Lean descriptor, whose lock state lives in the same `SourceKindRuntime` machine. Those count only on a row that drives a stick. A Mouse Travel source (`SourceEvaluator.IsMouseTravel`, #600) counts on any row, a virtual wheel's steering axis included, and its lock is kept by the row's layer (`row.LayerMask`). A row modifier source steers nothing and is skipped (`IsRowModifierSource`).
 
 Four channels, each with its own `PadSetting` toggle, all off by default:
 
@@ -177,7 +177,7 @@ The telemetry readers are original. Where a game's memory layout came from a pub
 
 ## Remote Link wheel relay
 
-A shared wheel works over [Remote Link](remote-link-internals.md) through a parallel dispatch in `InputService`. The consumer ships a semantic wheel frame, and `ApplyRemoteWheel` re-encodes it on the owner with the owner's own vendor writer, calling the same condition, constant-force, periodic, range, auto-center, and RPM-LED entry points Step 2 uses (`WriteCondition` / `WriteConstantForce` on Logitech and Thrustmaster, `WriteWheelCondition` / `WriteWheelConstantForce` on Fanatec, `WritePeriodic` on Thrustmaster only, then `WriteRange`, `WriteAutocenter`, and `WriteRpmLeds` on all three). This is why the writers are referenced from both Step 2 and `InputService`. The wheel frame also carries Vehicle mode's centering frame, which `ApplyRemoteWheel` (`InputService.cs` line 14188) joins to the game's force with `WheelCenteringWriter.MergedForce` and writes with `WheelCenteringWriter.Apply`, after the one-shot settings, as Step 2 does. A wheel outside the three vendors' lists returns from `ApplyRemoteWheel` at once and takes no centering from the peer.
+A shared wheel works over [Remote Link](remote-link-internals.md) through a parallel dispatch in `InputService`. The consumer ships a semantic wheel frame, and `ApplyRemoteWheel` re-encodes it on the owner with the owner's own vendor writer, calling the same condition, constant-force, periodic, range, auto-center, and RPM-LED entry points Step 2 uses (`WriteCondition` / `WriteConstantForce` on Logitech and Thrustmaster, `WriteWheelCondition` / `WriteWheelConstantForce` on Fanatec, `WritePeriodic` on Thrustmaster only, then `WriteRange`, `WriteAutocenter`, and `WriteRpmLeds` on all three). This is why the writers are referenced from both Step 2 and `InputService`. The wheel frame also carries Vehicle mode's centering frame, which `ApplyRemoteWheel` (`InputService.cs` line 14784) joins to the game's force with `WheelCenteringWriter.MergedForce` and writes with `WheelCenteringWriter.Apply`, after the one-shot settings, as Step 2 does. A wheel outside the three vendors' lists returns from `ApplyRemoteWheel` at once and takes no centering from the peer.
 
 ---
 
@@ -193,4 +193,4 @@ A shared wheel works over [Remote Link](remote-link-internals.md) through a para
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

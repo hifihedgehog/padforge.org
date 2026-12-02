@@ -6,4 +6,4 @@ In 5.3.0 the same rows light Razer and Logitech devices key by key or zone by zo
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

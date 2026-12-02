@@ -28,6 +28,7 @@ The controller page's **Lights & Sound** section holds the **Lighting** card for
 - A Switch Pro Controller or right Joy-Con (alone, in a pair, or in the charging grip), for the HOME button LED only
 - A Flydigi Apex 4, Apex 5 or Apex 6 Pro, once it has answered as one. See [Flydigi Apex pads](#flydigi-apex-pads) below
 - A mouse or keyboard that PadForge can light, of any brand and analog keyboard rows included, a lit device with a row of its own on the Devices page (a headset, a mousepad, a monitor, a light strip, a laptop light bar), and the Razer Chroma, Logitech LIGHTSYNC, SteelSeries GG, ASUS Aura, MSI Mystic Light and Corsair iCUE rows
+- A device a script, an assistant or a plugin adds that declares a light. See [Plugins](plugins.md) and [Scripts](scripts.md)
 
 The card's settings belong to the device picked under **Driven by** in the page's header, which its **This device** chip says.
 
@@ -332,7 +333,7 @@ The names belong to the model, so every keyboard of that model on this PC takes 
 
 ### Programs PadForge stands aside for
 
-Two programs that write one device's lights fight over it. PadForge reads the names of the running processes to tell which lighting programs run, every 5 seconds, and about twice a second while it lights a device such a program could take. When one starts, PadForge stops writing to the devices it lights at once and sends them no parting color, since the program has taken them. When it closes, PadForge lights them on its own again.
+Two programs that write one device's lights fight over it. PadForge reads the names of the running processes to tell which lighting programs run: about twice a second while it lights a device such a program could take, and every 5 seconds while it lights anything else or its window is open. Otherwise it reads them when Windows reports that one of these programs started or exited. When one starts, PadForge stops writing to the devices it lights at once and sends them no parting color, since the program has taken them. When it closes, PadForge lights them on its own again.
 
 While these programs run, PadForge lights their devices through them:
 
@@ -402,4 +403,4 @@ Some devices of the first table's makers are left to the program the same way wh
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

@@ -101,7 +101,7 @@ Left hand drives `LeftMotorSpeed`, right drives `RightMotorSpeed`. Amplitude cla
 
 Overlapping pulses on one hand keep the **later** end tick, so a shorter pulse cannot cut a longer one short, and a rapid burst holds the motor for the union of its pulses instead of chopping. Each pulse re-arms the one-shot timer for the earliest pending deadline.
 
-### The lock is load-bearing
+### Why the check sits inside the lock
 
 `OnHapticReceived` checks `_connected` only **inside** `_hapticLock`, and the comment there is worth preserving:
 
@@ -113,7 +113,7 @@ Without that check inside the lock, a haptic event arriving during teardown re-l
 
 ## Availability and install
 
-`HMaestroVRController.IsAvailable()` caches `HMVR.IsSteamVRInstalled` for 5 seconds (`AvailabilityTtlMs`), because the probe walks Steam's library metadata on disk, and the 5-second driver-status timer and every controller type list ask again. `ResetAvailability()` drops the cache so the gates lift right after an install instead of waiting out the TTL.
+`HMaestroVRController.IsAvailable()` caches `HMVR.IsSteamVRInstalled` for 5 seconds (`AvailabilityTtlMs`), because the 5-second driver-status timer and every controller type list ask again. The probe is HIDMaestro's `FindSteamVR`: it reads HIDMaestro's SteamVR path hint, Steam's uninstall entry for SteamVR and Steam's install path, and checks those folders and `C:\SteamVR` for `vrpathreg.exe`. `ResetAvailability()` drops the cache so the gates lift right after an install instead of waiting out the TTL.
 
 The cache's "has a value" flag is an explicit `bool`, not a sentinel timestamp. Seeding the tick with `long.MinValue` made `now - s_availCheckedTick` overflow negative, which always reads as inside the TTL, so the first call returned the default `false` and SteamVR read as absent forever.
 
@@ -136,7 +136,7 @@ Install lives in `DriverInstaller`:
 
 ### One background client that never launches SteamVR
 
-The service runs a single background thread (`OpenVrConsumer`, `IsBackground = true`) polling at about 90 Hz (`Thread.Sleep(11)`). It initializes OpenVR as `VRApplication_Background`, which by contract does not start SteamVR and instead returns `VRInitError_Init_NoServerForBackgroundApp` while the server is down. That error is the quiet retry signal, logged once rather than once per 5-second retry pass.
+The service runs a single background thread (`OpenVrConsumer`, `IsBackground = true`) polling at about 90 Hz (`Thread.Sleep(11)`). It initializes OpenVR as `VRApplication_Background`, which by contract does not start SteamVR and instead returns `VRInitError_Init_NoServerForBackgroundApp` while the server is down. That error is the quiet retry signal, logged once rather than once per 5-second retry pass. Before it calls the runtime, `OpenSession` checks that a `vrserver` process runs (`ServerRuns`), and with none it reads the same error without loading or calling OpenVR.
 
 The native `openvr_api.dll` is **not shipped**. It comes from the user's own SteamVR runtime, found through OpenVR's own path registry at `%LOCALAPPDATA%\openvr\openvrpaths.vrpath` (with `VR_PATHREG_OVERRIDE` honored first, as the reference does). `DiscoverRuntimeDll` file-checks the result, so a registry entry pointing at a deleted install reads as absent rather than as a load failure. A `NativeLibrary.SetDllImportResolver` hook redirects the vendored binding's `openvr_api` module name to that path. The binding itself is Valve's own C# file, vendored at `PadForge.App/ThirdParty/OpenVR/openvr_api.cs`.
 
@@ -165,7 +165,7 @@ The raw values sit at indices 6 and 7 on purpose. The generic-axis surface (`Has
 
 `ClassifyAxes` reads the five `Prop_AxisNType_Int32` properties: `1` is trackpad, `2` is joystick, `3` is trigger. The first trigger-typed axis is the trigger, the second is the analog grip.
 
-**Drivers on the IVRDriverInput (SteamVR Input) system never set those properties, and vrserver's legacy emulation does not synthesize them either.** All five read `0` on a real bench. So an all-`None` read falls back to the legacy-binding convention every shipped binding follows: axis 0 is the stick or pad, axis 1 is the trigger pull, axis 2 is the grip pull. That fallback is the path most hardware actually takes.
+**Drivers on the IVRDriverInput (SteamVR Input) system never set those properties, and vrserver's legacy emulation does not synthesize them either.** All five read `0` on real hardware. So an all-`None` read falls back to the legacy-binding convention every shipped binding follows: axis 0 is the stick or pad, axis 1 is the trigger pull, axis 2 is the grip pull. That fallback is the path most hardware actually takes.
 
 ### Sensors come from the runtime's velocity fields
 
@@ -212,4 +212,4 @@ Two statics feed the UI, which previously could only ever say SteamVR was instal
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

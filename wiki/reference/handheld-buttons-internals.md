@@ -34,7 +34,7 @@ There is no per-model table anywhere in this feature. A learned button is data, 
 
 The button row opens on the poll thread with no I/O (`HandheldButtonsDevice.Open` only wires events and pushes the registry). Everything that blocks lives in `HandheldSweep`, a worker task every `_handheldSweepIntervalMs` = 4000 ms:
 
-1. `HandheldDaemonWatch.Refresh` reads the running processes from `RunningProcessList`, about 7 ms on a PC with 400 processes and 9,000 threads, where a walk of every process with `Process.GetProcesses` took 240 to 360 ms of CPU.
+1. `HandheldDaemonWatch.Refresh` reads the running processes from `RunningProcessList`, which after its first read costs the id list and one wait per process and names only new ids. A walk of every process with `Process.GetProcesses` took 240 to 360 ms on a PC with 9,000 threads, every 4 s.
 2. `VendorHidRuntime.Enumerate` lists vendor collections and `SyncReaders` opens or closes readers.
 3. `SyncWmi` subscribes the wanted WMI classes.
 4. Once, `SystemMotionDevice.IsAvailable` probes for a gyrometer and opens the Motion row, which the next poll registers from `_systemMotionPending`.
@@ -131,7 +131,7 @@ The device turns `ButtonChanged` into `_chordDown[button]` plus a pulse.
 
 ### The firmware gate
 
-Subscribing every `WmiEvent` subclass on the bench machine bug-checked it (0x44, `MULTIPLE_IRP_COMPLETE_REQUESTS`, a miniport double-completing the enable IRP). A user-mode subscription to a kernel driver's WMI class can crash the kernel, and the culprit class was unrecoverable from the dump. The gate is therefore the mechanism, never a vendor allowlist: firmware hotkeys reach Windows through the ACPI-WMI mapper (`ACPI\PNP0C14`), and the firmware's `_WDG` object lists every GUID it serves.
+Subscribing every `WmiEvent` subclass bug-checked a test machine (0x44, `MULTIPLE_IRP_COMPLETE_REQUESTS`, a miniport double-completing the enable IRP). A user-mode subscription to a kernel driver's WMI class can crash the kernel, and the culprit class was unrecoverable from the dump. The gate is therefore the mechanism, never a vendor allowlist: firmware hotkeys reach Windows through the ACPI-WMI mapper (`ACPI\PNP0C14`), and the firmware's `_WDG` object lists every GUID it serves.
 
 `AcpiWmi.ReadBlocks` reads the DSDT and the first SSDT through `GetSystemFirmwareTable` and scans for `_WDG` followed by `BufferOp` (`0x11`). Each 20-byte block (Linux `drivers/platform/x86/wmi.c`, `struct guid_block`) is a 16-byte GUID, a notify id, a reserved byte, an instance count, and flags, where `0x08` marks an event. `EnumerateEventClasses` keeps only `WmiEvent` subclasses whose `guid` qualifier appears in that set, caches a non-empty answer for 60 s, and `Sync` applies the gate to every class it is about to start, so a class named by a hand-edited `PadForge.xml` or an imported set is refused the same way. Refusals are remembered until `StopAll`.
 
@@ -230,7 +230,7 @@ All through `SdlDiagLog`, so they ride the diagnostics mirror.
 
 ## Evidence status
 
-The WMI path has run on real hardware: a Lenovo Legion Pro 7 learned its Vantage (`LENOVO_UTILITY_EVENT`, `PressTypeDataVal` = 72, fires on press) and Smart Connect (value 1, fires only on a short tap) keys and triggered their mapped outputs. The chord and report paths have no handheld bench yet. Their contracts are the replay tests, built from byte-for-byte agreements between Handheld Companion and InputPlumber on the same hardware (Legion Go byte 20 paddle bits, the Ally `0x5A` key-code byte, the OneXPlayer frame). Where those two references disagreed on a layout, which happened fifteen times, a table would have shipped one of them wrong, and that is why there is no table.
+The WMI path has run on real hardware: a Lenovo Legion Pro 7 learned its Vantage (`LENOVO_UTILITY_EVENT`, `PressTypeDataVal` = 72, fires on press) and Smart Connect (value 1, fires only on a short tap) keys and triggered their mapped outputs. The chord and report paths have not run on a handheld. Their contracts are the replay tests, built from byte-for-byte agreements between Handheld Companion and InputPlumber on the same hardware (Legion Go byte 20 paddle bits, the Ally `0x5A` key-code byte, the OneXPlayer frame). Where those two references disagreed on a layout, which happened fifteen times, a table would have shipped one of them wrong, and that is why there is no table.
 
 ---
 
@@ -242,4 +242,4 @@ The WMI path has run on real hardware: a Lenovo Legion Pro 7 learned its Vantage
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

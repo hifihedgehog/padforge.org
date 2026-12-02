@@ -24,6 +24,8 @@
 
 > **6.0.0 additions.** `AppSettingsData.PollingRateMs` becomes `PollingRateHz`, a rate from 60 to 10000 Hz, and `ProfileData.PollingRateOverrideMs` becomes `PollingRateOverrideHz`. The old elements load once into `LegacyPollingIntervalMs` / `LegacyPollingIntervalOverrideMs` and turn into rates (see [Polling Interval to Rate](#polling-interval-to-rate-600)). `AppSettingsData` gains `OpenCards` (the cards opened further, `CardFoldState`), `HomeCards`, `AssignOfferHome` and the Extras switches' memories `HeadTrackingLastSources` / `OverlaysLastShown` / `ScreenOverlaysLastOn` / `CrosshairsLastOn` (#574), `Crosshairs` and `Magnifier` (#585, on `ProfileData` too), and `FlydigiScreenBindings` (#586), and loses `FirstRunTourCompleted`. `PadSetting` gains the twelve wheel centering fields `Centering*` (#588) and the gyro activation pair `GyroActivation` / `GyroRecenterOnEngage`, all in the checksum and the clone list, taking the checksum's force feedback group to 46, its gyro group to 48 and `CopyablePropertyNames` to 225. The Workshop gyro stamps `WorkshopGyroActivation`, `WorkshopGyroRatchetDescriptors` and `WorkshopGyroRecenterOnEngage` become carriers that fold onto those two fields at assignment and at load (`SettingsFileData.FoldCarriedGyroStamps`, see [Carried Gyro Stamps](#carried-gyro-stamps-600)). `ShiftActivator` gains `Flyout` and `MappingSet` gains `BaseFlyout` (#581). `UserDevice` gains `FlydigiApexModel` (#586), `HomeOfferPending` (#574) and `WheelCalibration`, and the runtime `Centering` (#588). `ActionData` gains `CrosshairNumber`, and `MacroActionType` runs through `MagnifierWhileHeld` (70, #585). `SettingsService.MarkViewStateDirty()` saves interface state quietly, and `MirrorOnly()` keeps a page's reload from marking the file changed.
 
+> **6.1.0 additions.** `AppSettingsData` gains the Touch Controller (#599: `EnableTouchController`, `TouchControllerPadId` and `TouchController`, see [TouchControllerData](#touchcontrollerdata-610)), and `ProfileData` gains its own `EnableTouchController` and `TouchControllerPadId`. #600 adds Automation (`EnableAutomation` and `AutomationLevel`, which replace `EnableExternalControl`, now read once as `LegacyEnableExternalControl`), `AllowedPrograms`, `WebAccess`, `AnswerDevices`, the plugins (`EnablePlugins`, `Plugins`, the Test Controller and Replay pairs), the problem recorder's four settings, the root element `ControllerDatabase`, `UserDevice.MouseDpi`, and the mouse-steering fields on `MappingSource` (`ParamTravel*`, `ParamMouse*`, `ParamAxisRelative`). The polling rate gains the pick fields `PollingRatePick*` and `PollingRateChosen`. `UserDevice` gains `HiddenFromList` (#611). The device and controllers overlays, the Unmapped Device Overlay, the overlay Duration and the Output join `AppSettingsData` and `ProfileData` (#600, #623). `TouchpadGestureSettings` gains the click-haptics pair `EnableClickHaptics` / `ClickHapticsIntensity` (#622), taking the `TPS:` checksum block to 59 fields an entry. A Radial Ring, a Touch Grid and a Hotbar save Opens With (#603). `ActionData` gains `ProblemRecordingMode` and the `TouchControllerPadStep` / `TouchControllerPadName` pair, and `MacroActionType` runs through `TouchControllerWhileHeld` (75). The plain DualShock 3 pressure fill adds `DualShock3PressureFilled` on the root and on each profile and `DualShock3PressureOwed` on `UserSetting` and `ProfileEntry`.
+
 ---
 
 This page is a developer reference for PadForge's settings persistence.
@@ -85,6 +87,8 @@ flowchart TD
 - `PadForge.App/Services/CrosshairData.cs`. (6.0.0, #585) `CrosshairData` and `MagnifierData`
 - `PadForge.App/Common/CardFoldState.cs`. (6.0.0, #574) The open cards, saved as `AppSettings.OpenCards`
 - `PadForge.App/Common/Input/PollingRates.cs`. (6.0.0) The polling rate's resolution, the old interval's conversion, and the profile dialog's choices
+- `PadForge.App/Services/TouchControllerData.cs`. (6.1.0, #599) `TouchControllerData` and the pad records saved inside it
+- `PadForge.App/Common/TouchController/TouchControllerPadRules.cs`. (6.1.0, #599) The limits a pad is brought inside on a save and on a load
 
 ---
 
@@ -112,7 +116,7 @@ XML document with `SettingsFileData` as the root element (serialized as `<PadFor
 
 ### File Discovery
 
-`SettingsService.FindSettingsFile()` search order:
+`SettingsService.FindSettingsFile()` first takes the path in the `PADFORGE_SETTINGS_FILE` environment variable when it is set (`BenchSettingsFileVariable`, a bench switch). PadForge then reads and saves that file in place of the one beside the exe, so a copy can be run while `PadForge.xml` stays as it was. The window's language at startup still comes from the file beside the exe. Otherwise the search order is:
 
 1. `PadForge.xml`. Preferred
 2. `Settings.xml`. Legacy fallback
@@ -151,6 +155,16 @@ public class SettingsFileData
     [XmlArray("Profiles")][XmlArrayItem("Profile")]
     public ProfileData[] Profiles { get; set; }
 
+    // #600: the controller database rows fetched since this release. Null,
+    // and so left out of the file, until Update Now stores a download.
+    [XmlElement("ControllerDatabase")]
+    public ControllerDatabaseData ControllerDatabase { get; set; }
+
+    // Written true by every save. A file from before HIDMaestro 2.4.1 has
+    // none, and its first load fills the empty pressure rows of its plain
+    // DualShock 3 (SIXAXIS) slots (DualShock3PressureFill).
+    [XmlElement] public bool DualShock3PressureFilled { get; set; } = true;
+
     // Run by LoadFromFile right after the deserialize, in this order.
     public void MigrateLegacySchema();     // old spellings, the pre-6 polling interval
     public void FoldCarriedGyroStamps();   // 6.0.0: Workshop gyro stamps onto assigned devices
@@ -182,7 +196,6 @@ public class SettingsFileData
       <DateCreated>2026-01-15T10:30:00</DateCreated>
       <DateUpdated>2026-01-15T10:30:00</DateUpdated>
       <IsEnabled>true</IsEnabled>
-      <IsHidden>false</IsHidden>
       <DisplayName></DisplayName>
       <HidHideEnabled>false</HidHideEnabled>
       <ConsumeInputEnabled>false</ConsumeInputEnabled>
@@ -377,6 +390,28 @@ public class SettingsFileData
     <WebControllerPlainHttpLocalOnly>false</WebControllerPlainHttpLocalOnly>
     <WebControllerAccessCodeProtected>AQAAANCMnd8BFdERjHoAwE...</WebControllerAccessCodeProtected>
     <Use2DControllerView>false</Use2DControllerView>
+    <EnableTouchController>true</EnableTouchController>
+    <TouchControllerPadId>3f9a1c07b2e4</TouchControllerPadId>
+    <TouchController>
+      <Opacity>0.7</Opacity>
+      <FadeIdleSeconds>0</FadeIdleSeconds>
+      <FadeWhileOtherPlays>false</FadeWhileOtherPlays>
+      <Size>1</Size>
+      <Labels>AsWritten</Labels>
+      <NewSticks>Floating</NewSticks>
+      <NewDpadWays>8</NewDpadWays>
+      <SlideBetweenButtons>true</SlideBetweenButtons>
+      <PressSound>false</PressSound>
+      <PressRumble>false</PressRumble>
+      <Display />
+      <HideFromRecordings>false</HideFromRecordings>
+      <Pads>
+        <Pad Id="3f9a1c07b2e4" Name="Arcade" Aspect="1.7778">
+          <Control Kind="stick" X="0.05" Y="0.55" W="0.2" H="0.35" Code="0" StickMode="floating" />
+          <Control Kind="button" X="0.8" Y="0.6" W="0.08" H="0.14" Code="0" Label="A" Shape="round" />
+        </Pad>
+      </Pads>
+    </TouchController>
     <EnableInputHiding>true</EnableInputHiding>
     <HidHideWhitelistPaths>
       <Path>C:\Games\emulator.exe</Path>
@@ -520,7 +555,7 @@ Represents a physical input device. Contains serializable (XML-persisted) proper
 | `CapAxisIndices` | `int[]` | `<CapAxisIndices>` | (v4.3.2) Axis twin of `CapButtonIndices`: the populated axis positions (a Move Navigation fills three of the first six and seven of the ten extras). Null/empty = dense fallback. |
 | `HasExtraGenericAxes` | `bool` | `<HasExtraGenericAxes>` | (#193) Device carries raw axes past the standard six that should surface as generic "Axis N" sources. Not derivable from the counts: it excludes devices whose extras are already sensor sources. |
 | `CapPovCount` | `int` | `<CapPovCount>` | POV hat count. |
-| `CapType` | `int` | `<CapType>` | `InputDeviceType` static-class constant (18=Mouse, 19=Keyboard, 20=Joystick, 21=Gamepad, 22=Driving, 23=Flight, 24=FirstPerson, 25=Supplemental, 26=Touchpad, 27=Midi, 28=Nfc, 29=ConsumerControl, 30=HeadsetMotion, 31=Microphone, 32=HandheldButtons, 33=SystemMotion, 34=HeadTracker, 35=Tablet, 36=VrController, 37=LogitechGKeys, 38=AnalogKeyboard, 39=WebMenus, 40=PeripheralLighting, 41=PeripheralHaptics, 42=KeyboardScreenKeys, 43=NovintFalcon, 44=GameTelemetry, 45=TwitchChat). 18–25 match DirectInput. 26–45 are PadForge extensions. 40 and 41 are the vendor rows (#494): Razer Chroma, Logitech LIGHTSYNC and SteelSeries GG light, Razer Sensa rumbles. |
+| `CapType` | `int` | `<CapType>` | `InputDeviceType` static-class constant (18=Mouse, 19=Keyboard, 20=Joystick, 21=Gamepad, 22=Driving, 23=Flight, 24=FirstPerson, 25=Supplemental, 26=Touchpad, 27=Midi, 28=Nfc, 29=ConsumerControl, 30=HeadsetMotion, 31=Microphone, 32=HandheldButtons, 33=SystemMotion, 34=HeadTracker, 35=Tablet, 36=VrController, 37=LogitechGKeys, 38=AnalogKeyboard, 39=WebMenus, 40=PeripheralLighting, 41=PeripheralHaptics, 42=KeyboardScreenKeys, 43=NovintFalcon, 44=GameTelemetry, 45=TwitchChat, 46=Program). 18–25 match DirectInput. 26–46 are PadForge extensions. 46 (6.1.0, #600) is a device a program adds over the Automation pipe: a script, an assistant or a plugin declares its controls by name and drives them. 40 and 41 are the vendor rows (#494): Razer Chroma, Logitech LIGHTSYNC and SteelSeries GG light, Razer Sensa rumbles. |
 | `HasGyro` | `bool` | `<HasGyro>` | Has gyroscope (DualSense, Switch Pro, DS4, Switch 2 Pro, Steam Controller, Steam Deck). |
 | `HasAccel` | `bool` | `<HasAccel>` | Has accelerometer. |
 | `HasAccelAux` | `bool` | `<HasAccelAux>` | (#199) Has an auxiliary (left-side) accelerometer: the Nunchuk's own sensor, or the left half of a combined Joy-Con pair. Mirrors `ISdlInputDevice.HasAccelAux`. |
@@ -542,7 +577,6 @@ Represents a physical input device. Contains serializable (XML-persisted) proper
 | `DateCreated` | `DateTime` | `<DateCreated>` | Record creation time (set in constructor). |
 | `DateUpdated` | `DateTime` | `<DateUpdated>` | Last update time (set by `LoadInstance()`/`LoadCapabilities()`). |
 | `IsEnabled` | `bool` | `<IsEnabled>` | Enabled for mapping (default: true). |
-| `IsHidden` | `bool` | `<IsHidden>` | Hidden from UI. Remains in SettingsManager but filtered from device list. |
 | `DisplayName` | `string` | `<DisplayName>` | User-assigned name. Overrides `InstanceName` in UI when set. |
 | `HidHideEnabled` | `bool` | `<HidHideEnabled>` | Hide from games via HidHide driver (default: false). |
 | `ConsumeInputEnabled` | `bool` | `<ConsumeInputEnabled>` | Suppress mapped inputs via low-level hooks (default: false). Keyboards/mice only. |
@@ -554,6 +588,8 @@ Represents a physical input device. Contains serializable (XML-persisted) proper
 | `TouchpadOnlyInPadForge` | `bool` | `<TouchpadOnlyInPadForge>` | Use Only in PadForge on a precision touchpad's row: while the engine runs, HidHide hides the touchpad's collection from every other program, Windows included, and PadForge opens it itself (`TouchpadCapture`). Kept apart from `HidHideEnabled`, which a touchpad's rows ignore. |
 | `TouchpadKeepPending` | `bool` | `<TouchpadKeepPending>` | True from the moment Use Only in PadForge is set until the user keeps it at the Keep prompt. Written at once, so a touchpad still pending when PadForge starts is one nobody kept, and it goes back to Windows. `[DefaultValue(false)]`. |
 | `HomeOfferPending` | `bool` | `<HomeOfferPending>` | (6.0.0, #574) Home still owes this device its offer. Set when PadForge meets a device for the first time, and cleared for good by Use It, by Not Now, or by any assignment to a virtual controller. A file from before 6.0.0 holds no such element, so a device known for years is never offered. `[DefaultValue(false)]`, so the element is written only while set. |
+| `HiddenFromList` | `bool` | `<HiddenFromList>` | (6.1.0, #611) The Devices page keeps the device in its Hidden fold rather than in its group, and the Unmapped Device Overlay leaves it out. The device works as before for its controllers, macros, scripts and recordings. Written only while set. The 5.x `IsHidden` flag was removed, and a file that still carries it opens with the device in its group. |
+| `MouseDpi` | `int` | `<MouseDpi>` | (6.1.0, #600) A mouse's DPI as the user sets it on its device panel: the counts it reports for each inch it moves. With it set, the Mouse Travel X and Mouse Travel Y sources also show their travel in centimeters. `0`, the default, is not set, and `[DefaultValue(0)]` leaves it out of the file. |
 
 ### Input Hiding
 
@@ -667,6 +703,7 @@ Links a physical device (`InstanceGuid`) to a virtual controller slot (`MapTo`) 
 | `IsEnabled` | `bool` | `<IsEnabled>` | `true` | Active mapping. Disabled mappings are skipped. |
 | `BlissBoxOwed` | `BlissBoxOwedMapping` | `<BlissBoxOwed>` | `None` | (#469) What a Bliss-Box port still owes this slot: a default built while the port had nothing to place its controls through, an assignment's or a live profile change's fill, or the button pressure rows of a change to the DualShock 3 (SIXAXIS): Full. The port completes it once it can be placed (`DeviceService.AutoMapIdentifiedPort`). Clear All, a paste, Copy From and Force Raw Joystick Mode drop it. `None` writes nothing. |
 | `BlissBoxKeptTargets` | `string[]` | `<BlissBoxKeptTargets><Target>` | `null` | (#469) The slot's targets the user bound, recorded or cleared while `BlissBoxOwed` was pending, which its completion leaves as the user left them. |
+| `DualShock3PressureOwed` | `bool` | `<DualShock3PressureOwed>` | `false` | (6.1.0) True when the first load after HIDMaestro 2.4.1 could not fill this plain DualShock 3 (SIXAXIS) slot's pressure rows from the pad's saved record: a record with no SDL GUID, or no record of the pad on this PC. The rows are filled once the pad connects, or at a change to a DualShock 3 preset with the pad there. `[DefaultValue(false)]`, so false writes nothing. `ProfileEntry` carries the same flag. |
 | `DateCreated` | `DateTime` | `<DateCreated>` | `DateTime.Now` | Creation time. |
 | `DateUpdated` | `DateTime` | `<DateUpdated>` | `DateTime.Now` | Last modified time. |
 
@@ -744,7 +781,7 @@ public string PadSettingChecksum { get; set; } = string.Empty;
 22. **VR custom mappings** (v4.2, #49). Same sorted key=value format, from the `VrMappings` dictionary. A lane missing here would let two devices whose settings differ only in that lane collapse into one stored object on the dedup-by-checksum save.
 23. **Mapping deadzones**. Same sorted key=value format (from `MappingDeadZones` dictionary), prefixed with `MDZ:` in the checksum string
 24. **Per-mapping bidirectional flags** (v4). Same sorted key=value format (from the `MappingBidirectional` dictionary), prefixed with `MBD:`. Without these, two devices identical except for a per-mapping Bidirectional flag collide on `SaveToFile`'s dedup and the dropped device inherits the survivor's flag.
-25. **Touchpad per-(device, pad) settings** (v3.3, 57 fields per entry). Keyed by `DeviceGuid@TouchpadIndex`, prefixed with `TPS:`, sorted by (DeviceGuid, TouchpadIndex) so the checksum is content-defined not array-order-defined. Each entry serializes the master Enable / Mode / CooldownMs, the gesture toggles + thresholds (swipes / radial zones / touch spots (`EnableTouchSpots`) / taps / multi-tap gap / longpress / two-finger / pinch / rotate / three- to five-finger / shape templates / match threshold), the Stick / D-Pad output knobs (EnableJoystickOutput / max radius / inner deadzone / DPadMode / activation threshold), the Mouse output knobs (sensitivity X/Y / invert X/Y), the mouse-feel block (MouseMomentum / MouseMomentumDecay / MouseMomentumMaxSpeed / MouseMomentumMinLift / MouseMomentumFlingGain / MouseMomentumStacking / MouseJitterReduction / MouseAcceleration), the Pointer Response block (PointerResponse / TrackpadThresholdMmPerSec / TrackpadPadWidthMm, the libinput port), the swipe-haptics pair (EnableSwipeHaptics / SwipeHapticsIntensity, v4.1, discussion #219), and the absolute-pointer region (PointerRegionSizeX/Y, PointerRegionCenterX/Y, PointerRegionAuthored, RegionSchema, #9). Skipping this category lets two devices with identical mappings but different Touchpad card settings collide on `SaveToFile`'s dedup-by-checksum, silently dropping one device's per-pad toggles.
+25. **Touchpad per-(device, pad) settings** (v3.3, 59 fields per entry). Keyed by `DeviceGuid@TouchpadIndex`, prefixed with `TPS:`, sorted by (DeviceGuid, TouchpadIndex) so the checksum is content-defined not array-order-defined. Each entry serializes the master Enable / Mode / CooldownMs, the gesture toggles + thresholds (swipes / radial zones / touch spots (`EnableTouchSpots`) / taps / multi-tap gap / longpress / two-finger / pinch / rotate / three- to five-finger / shape templates / match threshold), the Stick / D-Pad output knobs (EnableJoystickOutput / max radius / inner deadzone / DPadMode / activation threshold), the Mouse output knobs (sensitivity X/Y / invert X/Y), the mouse-feel block (MouseMomentum / MouseMomentumDecay / MouseMomentumMaxSpeed / MouseMomentumMinLift / MouseMomentumFlingGain / MouseMomentumStacking / MouseJitterReduction / MouseAcceleration), the Pointer Response block (PointerResponse / TrackpadThresholdMmPerSec / TrackpadPadWidthMm, the libinput port), the swipe-haptics pair (EnableSwipeHaptics / SwipeHapticsIntensity, v4.1, discussion #219), the click-haptics pair (EnableClickHaptics / ClickHapticsIntensity, #622), and the absolute-pointer region (PointerRegionSizeX/Y, PointerRegionCenterX/Y, PointerRegionAuthored, RegionSchema, #9). Skipping this category lets two devices with identical mappings but different Touchpad card settings collide on `SaveToFile`'s dedup-by-checksum, silently dropping one device's per-pad toggles.
 26. **Per-device mouse-gesture settings** (v4, #200). Keyed by `DeviceGuid`, prefixed with `MGS:`, sorted by DeviceGuid. Each entry serializes Enabled, GestureButtons, FlickThresholdCounts, CooldownMs, plus CustomEngageButton and CustomEngageDeviceGuid (v4.1, discussion #216). Without the custom pair, two devices differing only in the recorded Custom input collide and one gets dropped. Same dedup-collision guard as the touchpad block.
 
 The string is UTF-8 encoded, hashed with `MD5.HashData()`, and the first 4 bytes returned as 8-char uppercase hex:
@@ -1180,7 +1217,8 @@ On-disk XML (one outer wrapper per device-touchpad pair, with the actual setting
               PointerRegionSizeX="1.0" PointerRegionSizeY="1.0"
               PointerRegionCenterX="0.5" PointerRegionCenterY="0.5"
               PointerRegionAuthored="false" RegionSchema="0"
-              EnableSwipeHaptics="false" SwipeHapticsIntensity="0.5" />
+              EnableSwipeHaptics="false" SwipeHapticsIntensity="0.5"
+              EnableClickHaptics="false" ClickHapticsIntensity="0.5" />
   </Settings>
   <Settings DeviceGuid="..." TouchpadIndex="0">
     ...
@@ -1191,6 +1229,8 @@ On-disk XML (one outer wrapper per device-touchpad pair, with the actual setting
 The outer `<Settings>` is the `TouchpadSettingsEntry` wrapper that carries the `(DeviceGuid, TouchpadIndex)` key. The inner `<Settings>` is the actual `TouchpadGestureSettings` bundle, which serializes every toggle and threshold as `[XmlAttribute]`s on a single element.
 
 v4.1 adds the swipe-haptics pair `EnableSwipeHaptics` (default `false`) / `SwipeHapticsIntensity` (default `0.5`), the opt-in per-(device, pad) swipe-haptic ticks (discussion #219, a detent fires each time a finger travels a fixed distance across the pad).
+
+The click-haptics pair `EnableClickHaptics` (default `false`) / `ClickHapticsIntensity` (default `0.5`) follows it (#622): a click when the pad goes down and another when it comes up. A profile saved before the pair has neither attribute and loads both at their defaults.
 
 v4.3 extends the mouse-feel block with four momentum knobs (#291): `MouseMomentumMaxSpeed` (default `0`, unset), `MouseMomentumMinLift` (default `0.286`, the lift speed below which no glide starts), `MouseMomentumFlingGain` (default `1.0`), and `MouseMomentumStacking` (default `false`, whether a second fling adds to a live glide). All four ride the `TPS:` checksum block.
 
@@ -1303,9 +1343,10 @@ Per-virtual-controller mapping store. One `MappingSet` per slot, persisted under
 | `WorkshopGyroRatchetDescriptors` | attribute | (4.2.0, #9) Steam `gyro_ratchet_button_mask` as pipe-joined device-free descriptors. Since 6.0.0 a carrier only: it folds onto the device's `GyroActivation` as the Base layer's While Not Held on any of these buttons (`Base=Release,Any,...`), the way the Gyro card writes a ratchet, where the import stamped no `WorkshopGyroActivation`. |
 | `WorkshopGyroActivation` | attribute | (5.3.0) Steam gyro activations the engage button cannot carry, by layer, in the `GyroActivation` text form: several buttons, a set that needs all of them, or layers whose gyro groups turn the gyro on differently. Since 6.0.0 a carrier only, folded onto the device's `GyroActivation`. |
 | `WorkshopGyroRecenterOnEngage` | attribute | (5.3.0) Steam's Use Relative on a deflection mode with a gyro button. Since 6.0.0 a carrier only, folded onto the device's `GyroRecenterOnEngage`. |
+| `WorkshopPlayerLedMode` / `WorkshopPlayerLedBrightness` / `WorkshopMicLedMode` / `WorkshopHeadphoneVolume` | attributes | (#589) An import's player LEDs (a `PlayerLedMode` name), their brightness (a `PlayerLedBrightness` name), the mic LED (a `MicLedMode` name) and the headset volume in percent, as text. Empty = no stamp. |
 | `<Row>` | `MappingRow[]` | Every row across every layer, tagged by `MappingRow.LayerMask`. Base rows tag `Base`. Shift-layer rows tag the activator's mask. A single target can have multiple rows when more than one layer is configured. |
 | `<ShiftActivator>` | `ShiftActivator[]` | One entry per non-Base shift layer. Names the layer (`LayerMask`), the input that engages it, the mode, color, emoji, and debounce. Empty list = Base-only slot. |
-| `<Menu>` | `List<MenuDefinitionEntry>` | (v4.1, #9) Radial, touch, keyboard and hotbar menus authored for or imported onto this slot (`PadForge.Engine/Menus/MenuDefinitionEntry.cs`). Every scalar field serializes as an `[XmlAttribute]`: per-entry `DeviceGuid` (`""` = any device on the slot, the Workshop-import form), `MenuId` (default 1), `Name`, `Kind` (`Radial` / `Grid` / `Keyboard` / `Hotbar`, saved by name, the 5.3.0 two appended), `HostDescriptor` (an abstract stick, default `"Gamepad RightStick"`, `"Gamepad DPad"`, `"Gamepad Diamond"` for the face buttons, `"Touchpad N"`, or `"Custom"`), `HostHalf`, the custom host pair `CustomXDescriptor` / `CustomYDescriptor`, `ClickDescriptor`, `LayerMask`, `FireType` (default `Click`), `CellCount` (default 4), `HasCenter`, `ShowLabels` (default true), the overlay geometry (`PosXPercent` / `PosYPercent` default 50, `ScalePercent` default 100, `OpacityPercent` default 90), `EngageDeadzonePercent` (default 25), `SensitivityPercent` (default 100), `Enabled` (default true), `LayerHoldsOpen` (#413, default false: when `LayerMask` names a real layer, engaging that layer opens the menu and leaving it closes the menu, and the host surface only steers the hover), `ShowOnWebController` (#471, default false: a Touch Grid menu shows as a page on Web Menus phones assigned to the slot). Cells serialize as `<Item>` child elements (`MenuItemDefinition`: `Index`, `Label`, `Icon`, `IconScalePercent` (#413, default 100, the cell icon's size in percent of the menu's icon box, clamped to 25..200 by the editor and the overlay), `MacroName`, and the optional direct bindings `VirtualKey` / `XboxButtons` / `ExtendedButton`, all attributes). `MacroName` (v4.4, #390) names a macro on the same slot the cell triggers while fired. The cell is an additional trigger source, so the macro's own trigger mode keeps its meaning. A name the slot no longer declares is an inert no-op, and renames retag through the macro name-change hook. `Icon` is an emoji (#471, one text element, drawn as text), or resolves in order as a `pficon://Package/entry` icon-pack reference (#390), a loose image path (exe-relative preferred), or a bare Steam binding-icon file name. Both are append-only: absent in older files = empty. Items without a direct binding or macro deliver through rows / macros keyed on the fired descriptor `"Menu {MenuId} Item {k}"`. (5.3.0, #566) A `Keyboard` menu, the [On-Screen Keyboard](on-screen-keyboard-internals.md), adds `KeyboardLayout` (`Grid` / `Split` / `Wheel`, default `Grid`), `OpenDescriptor` (Opens With, default `""`: no input opens it), `OpenOnTextFocus` (default false), `FunctionRow` (default false) and `Suggestions` (default true), written on every keyboard menu, and these only when set: `OpenDeviceGuid`, `OpenAndDescriptor` and `OpenAndDeviceGuid` (a second input held with Opens With), `OpenThreshold` (the press point in percent, 0 = 50), `OpenPress` (`Hold`, `DoublePress`, `Release`, `WhileHeld`, `ShortPress`, `TriplePress` or `SinglePress`, absent = `Press`), `OpenPressMs` (0 = the press's default, 500 or 442), `TypesThrough` (absent = Windows Input, `"slot:N"` the Keyboard + Mouse slot at pad index N, else a HIDMaestro keyboard profile id) and `Symbols` (absent = the default set). Controls that differ from their layout's default serialize as `<KeyboardControl>` child elements (`KeyboardControlEntry`): `Layout`, `Action` (a `KeyboardControlAction` name) and `Descriptor` always, an empty `Descriptor` for a cleared control, and `DeviceGuid`, `AndDescriptor`, `AndDeviceGuid` and `Threshold` only when set. An untouched keyboard writes no `<KeyboardControl>`. (5.3.0) A `Hotbar` menu adds seven attributes: `HotbarWrap` (default false), `HotbarDismissOnFire` (default true) and `HotbarRecenter` (default true), written on every hotbar, and `HotbarShowDescriptor`, `HotbarPreviousDescriptor`, `HotbarNextDescriptor` and `HotbarFireDescriptor` only when set (absent = the host's direction). None of the keyboard or hotbar members is written on a menu of another `Kind`, so a radial or grid menu saves as it did before 5.3.0. Empty list = no menus. |
+| `<Menu>` | `List<MenuDefinitionEntry>` | (v4.1, #9) Radial, touch, keyboard and hotbar menus authored for or imported onto this slot (`PadForge.Engine/Menus/MenuDefinitionEntry.cs`). Every scalar field serializes as an `[XmlAttribute]`: per-entry `DeviceGuid` (`""` = any device on the slot, the Workshop-import form), `MenuId` (default 1), `Name`, `Kind` (`Radial` / `Grid` / `Keyboard` / `Hotbar`, saved by name, the 5.3.0 two appended), `HostDescriptor` (an abstract stick, default `"Gamepad RightStick"`, `"Gamepad DPad"`, `"Gamepad Diamond"` for the face buttons, `"Touchpad N"`, or `"Custom"`), `HostHalf`, the custom host pair `CustomXDescriptor` / `CustomYDescriptor`, `ClickDescriptor`, `LayerMask`, `FireType` (default `Click`), `CellCount` (default 4), `HasCenter`, `ShowLabels` (default true), the overlay geometry (`PosXPercent` / `PosYPercent` default 50, `ScalePercent` default 100, `OpacityPercent` default 90), `EngageDeadzonePercent` (default 25), `SensitivityPercent` (default 100), `Enabled` (default true), `LayerHoldsOpen` (#413, default false: when `LayerMask` names a real layer, engaging that layer opens the menu and leaving it closes the menu, and the host surface only steers the hover), `ShowOnWebController` (#471, default false: a Touch Grid menu shows as a page on Web Menus phones assigned to the slot). Cells serialize as `<Item>` child elements (`MenuItemDefinition`: `Index`, `Label`, `Icon`, `IconScalePercent` (#413, default 100, the cell icon's size in percent of the menu's icon box, clamped to 25..200 by the editor and the overlay), `MacroName`, and the optional direct bindings `VirtualKey` / `XboxButtons` / `ExtendedButton`, all attributes). `MacroName` (v4.4, #390) names a macro on the same slot the cell triggers while fired. The cell is an additional trigger source, so the macro's own trigger mode keeps its meaning. A name the slot no longer declares is an inert no-op, and renames retag through the macro name-change hook. `Icon` is an emoji (#471, one text element, drawn as text), or resolves in order as a `pficon://Package/entry` icon-pack reference (#390), a loose image path (exe-relative preferred), or a bare Steam binding-icon file name. Both are append-only: absent in older files = empty. Items without a direct binding or macro deliver through rows / macros keyed on the fired descriptor `"Menu {MenuId} Item {k}"`. (5.3.0, #566) A `Keyboard` menu, the [On-Screen Keyboard](on-screen-keyboard-internals.md), adds `KeyboardLayout` (`Grid` / `Split` / `Wheel`, default `Grid`), `OpenDescriptor` (Opens With, default `""`: no input opens it), `OpenOnTextFocus` (default false), `FunctionRow` (default false) and `Suggestions` (default true), written on every keyboard menu, and these only when set: `OpenDeviceGuid`, `OpenAndDescriptor` and `OpenAndDeviceGuid` (a second input held with Opens With), `OpenThreshold` (the press point in percent, 0 = 50), `OpenPress` (`Hold`, `DoublePress`, `Release`, `WhileHeld`, `ShortPress`, `TriplePress` or `SinglePress`, absent = `Press`), `OpenPressMs` (0 = the press's default, 500 or 442), `TypesThrough` (absent = Windows Input, `"slot:N"` the Keyboard + Mouse slot at pad index N, else a HIDMaestro keyboard profile id) and `Symbols` (absent = the default set). Controls that differ from their layout's default serialize as `<KeyboardControl>` child elements (`KeyboardControlEntry`): `Layout`, `Action` (a `KeyboardControlAction` name) and `Descriptor` always, an empty `Descriptor` for a cleared control, and `DeviceGuid`, `AndDescriptor`, `AndDeviceGuid` and `Threshold` only when set. An untouched keyboard writes no `<KeyboardControl>`. (5.3.0) A `Hotbar` menu adds seven attributes: `HotbarWrap` (default false), `HotbarDismissOnFire` (default true) and `HotbarRecenter` (default true), written on every hotbar, and `HotbarShowDescriptor`, `HotbarPreviousDescriptor`, `HotbarNextDescriptor` and `HotbarFireDescriptor` only when set (absent = the host's direction). (6.1.0, #603) A Radial Ring, a Touch Grid and a Hotbar take Opens With too. `OpenDescriptor` is written on a menu of any `Kind` while it is set, and on every keyboard menu, empty or not, as before. Its companions `OpenDeviceGuid`, `OpenAndDescriptor`, `OpenAndDeviceGuid`, `OpenThreshold`, `OpenPress` and `OpenPressMs`, written on a keyboard menu alone before 6.1.0, are written on any `Kind` whenever set. A hotbar reads its Show or Hide from Opens With when that is set, else from a `HotbarShowDescriptor` saved before Opens With took it (`MenuHotbar.ShowInput`), and the first edit of the hotbar's Opens With clears `HotbarShowDescriptor`, so the two never disagree. Opens With aside, none of the keyboard or hotbar members is written on a menu of another `Kind`. Empty list = no menus. |
 
 Last-engaged-wins resolves conflicts between simultaneously-active activators (the most recently engaged activator's layer is the active one).
 
@@ -1399,9 +1440,22 @@ Since 6.0.0 each source line on the controller page edits a source's gates and i
 | `ParamStickDeadZoneShape` | `int` | `0` | Stick-read deadzone geometry (Steam's `deadzone_shape`). `0` = off. `1` = axial, `ParamStickDeadZoneInner` and `ParamRangeOuter` rescale this axis by its own magnitude (Steam Cross / Square). `2` = radial, the rescale factor comes from the stick PAIR magnitude (Steam Circle). **Trap:** this coding is per-source only. The slot-level `DeadZoneShape` enum codes Axial = 0 / Radial = 1 / ScaledRadial = 2, so `1` means opposite things in the two channels. Never copy one into the other. |
 | `ParamStickDeadZoneInner` | `double` | `0` | Inner radius for `ParamStickDeadZoneShape` as a 0..1 fraction (Steam's `deadzone_inner_radius` / 32767). Its own field on purpose: `DeadZone` defaults to 50 as the BUTTON coercion's sentinel, so reading it as an analog inner radius would put a silent 50 percent hole in every unauthored source. |
 | `ParamAccel` | `double` | `0` | Rate-dependent gain on the mouse modes (Steam's `acceleration`): the touchpad delta scales by 1 + accel * \|v\|. `0` = off. |
+| `ParamTravelCounts` | `double` | `2000` | (6.1.0, #600) Mouse Travel family (`"Mouse Travel X"` / `"Mouse Travel Y"`, `"Wheel Travel"`, `"Wheel Travel Sideways"`, and an axis marked `ParamAxisRelative`): Travel to Full Lock, the counts from center to full lock, 100 to 50000. A stored value at or under 0 reads as 2000 (`EffectiveTravelCounts`). |
+| `ParamTravelCentering` | `string` | `"Off"` | Mouse Travel: what brings the wheel back. `"Off"` holds it where the hand left it, `"Spring"` returns it over `ParamTravelReturnTime`, `"Telemetry"` returns it as a car's front tires would at the game's speed and grip, `"GameForce"` lets the force a game sends the slot's virtual wheel turn it. A string so the set only grows. An unknown value reads as Off. |
+| `ParamTravelReturnTime` | `double` | `0.75` | Mouse Travel: Return Time in seconds, 0 to 5, how long Spring takes to bring a let-go wheel 95% of the way back, and Telemetry at 100 km/h on a dry road. `0` centers at once. |
+| `ParamTravelSteer` | `string` | `"Always"` | Mouse Travel, Mouse Speed and Mouse Position: when the mouse steers. `"Always"`, `"HeldCenter"` (only while the gate's input is held, back to center on release), `"HeldStay"` (only while held, the wheel stays where it was let go), `"Toggle"` (each press of the gate's input turns steering on or off), and `"Held"`, the While Held an earlier build wrote, which reads as HeldCenter or HeldStay by the source's Centering (`EffectiveMouseSteer`). The input it waits on is the source's `GateDescriptor`. With no gate picked the mouse always steers. |
+| `ParamTravelSteerDeviceGuid` | `string` | `null` | The device the Steer input is read on: a keyboard for a key, another pad for its button, `""` for any device on the slot. `null`, the form earlier builds wrote, reads it on the source's own device. Written only when not null. |
+| `ParamTravelSmoothingMs` | `double` | `0` | Mouse Travel, Mouse Speed and Mouse Position: the time constant in milliseconds the output follows with, 0 to 100, for a mouse that reports unevenly. `0` is off. |
+| `ParamTravelLockAtSpeed` | `double` | `100` | Mouse Travel: Lock at Speed, the percent of the lock left at 200 km/h, 20 to 100. `100` leaves the lock alone at every speed. |
+| `ParamMouseSpeedSensitivity` | `double` | `1.0` | (6.1.0, #600) Mouse Speed (a mouse's Axis 0 and 1): how much of the stick a speed gives, 0.1 to 10. `1` reaches the whole stick at 16,000 counts a second. |
+| `ParamMouseBackToCenter` | `double` | `0` | Mouse Speed: Back to Center in seconds, 0 to 2. Once the mouse slows or stops, the stick falls back no faster than this time constant. `0` lets it fall back with the speed. |
+| `ParamMousePositionAnchor` | `bool` | `false` | Mouse Position: Start Where Steering Began. With a Steer input, the stick measures from where the pointer was when steering began. Off, it measures from the center of the pointer's monitor. Written only when on. |
+| `ParamAxisRelative` | `bool` | `false` | (6.1.0, #600) The axis moves relatively: a trackball's or spinner's axis on a device that is no mouse, reporting how far it turned as a running total. Set, the source holds a position as Mouse Travel does and takes the travel settings. SDL gives no such flag, so the user sets it. Written only when on. |
 | `GateDescriptor` | `string` | `""` | Per-source AND companion: the source contributes only while this second descriptor reads true on the same device, evaluated through the chord-second-leg button read. Carries Steam's `requires_click` D-pad gate without spending the row-level combine. Empty = ungated. |
 | `Gate2Descriptor` | `string` | `""` | Second AND companion, for a host whose primary gate slot is already spent. Both gates must hold. Empty = no second gate. |
 | `NoInherit` | `bool` | `false` | Reserved for per-source fall-through suppression. Current evaluator uses `MappingRow.NoInherit` at row granularity. |
+
+Each `ParamTravel*` and `ParamMouse*` field is left out of the file while it holds its default, so a source that reads another input saves as it did before the mouse families existed, and a file from before them loads with the defaults.
 
 ### ShiftActivator
 
@@ -1477,13 +1531,31 @@ Application-level settings stored as a single `<AppSettings>` element.
 | `DiagnosticsLoggingEnabled` | `bool` | `[XmlElement]` | `false` | (v4.3, #303) Persistent mirror of the engine event ring to `diagnostics.log` beside the exe, for auto-started sessions where a launch flag cannot help. |
 | `StartAtLogin` | `bool` | `[XmlElement]` | `false` | Register as startup app |
 | `EnablePollingOnFocusLoss` | `bool` | `[XmlElement]` | `true` | Continue polling on focus loss |
-| `PollingRateHz` | `int` | `[XmlElement]` | `0` | (6.0.0) The Settings page's **Polling Rate (Unless a Profile Overrides It)**: how many times a second the engine reads the devices and updates the virtual controllers, 60 to 10000 (`InputManager.MinPollingRateHz` / `MaxPollingRateHz`). `0`, in a file that holds none, loads as `InputManager.DefaultPollingRateHz` (1000). `PollingRates.Resolve` holds the live rate to the range. |
+| `PollingRateHz` | `int` | `[XmlElement]` | `0` | (6.0.0) The Settings page's **Polling Rate (Unless a Profile Overrides It)**: how many times a second the engine reads the devices and updates the virtual controllers, 60 to 10000 (`InputManager.MinPollingRateHz` / `MaxPollingRateHz`). `0`, in a file that holds none, loads as `InputManager.DefaultPollingRateHz` (1000) and owes this PC a pick, which the engine measures at its next start. `PollingRates.Resolve` holds the live rate to the range. |
+| `PollingRatePickHz` | `int` | `[XmlElement]` | `0` | (6.1.0) The rate picked for this PC (`PollingRateLevels.Pick`). `0` = no pick. Written only with a pick, as are the five fields below it. |
+| `PollingRatePickPassMicroseconds` / `PollingRatePickProcessors` / `PollingRatePickDate` / `PollingRatePickAutomatic` / `PollingRatePickProcessor` | `double` / `int` / `string` / `bool` / `string` | `[XmlElement]` | `0` / `0` / `null` / `false` / `null` | (6.1.0) The pick's record: what one pass with its wake cost in microseconds, the PC's logical processors, the day as `yyyy-MM-dd`, whether PadForge made the pick on its own because the PC owed one (where Pick again did not), and the processor's model as Windows names it. A pick made on another PC (a PadForge folder copied here) is not shown, and while the rate is still that pick's and never chosen, the load reads the file as one with no saved rate. |
+| `PollingRateChosen` | `bool` | `[XmlElement]` | `false` | (6.1.0) The user chose the rate, in the Settings page's list or its custom box, since PadForge last picked or reset it. A copy of the file moved to another PC keeps a chosen rate. Written only when true. |
 | `LegacyPollingIntervalMs` | `int` | `[XmlElement("PollingRateMs")]`, read only | `0` | (6.0.0) The interval of a file saved before PadForge 6, 1 to 16 ms. `MigrateLegacySchema` turns it into `PollingRateHz` with `PollingRates.FromIntervalMs` (1000 / ms to the nearest hertz, a half going up, so 1 ms is 1000 Hz and 16 ms is 63 Hz) when the file holds no rate, then zeroes it. `[DefaultValue(0)]` keeps the zero out of the file, so the old element is never written again. See [Polling Interval to Rate](#polling-interval-to-rate-600). |
 | `HmInactivityDestroyTimeoutSeconds` | `int` | `[XmlElement]` | `60` | (v3.0) Seconds an HM VC waits for mapped devices to come back online before tearing itself down. `0` disables. |
-| `ThemeIndex` | `int` | `[XmlElement]` | `0` | UI theme index |
+| `ThemeIndex` | `int` | `[XmlElement]` | `0` | PadForge's own look: `0` System, `1` Light, `2` Dark. In force while `ThemeId` is absent. |
+| `ThemeId` | `string` | `[XmlElement]` | `null` | (#591) The picked theme: a starter's or a listed theme file's id. Absent for PadForge's own look. See [Themes Internals](themes-internals.md). |
+| `ThemeFiles` | `ThemeFileData[]` | `[XmlArray("ThemeFiles")][XmlArrayItem("Theme")]` | `null` | (#591) The listed theme files: the name each last gave and its stored path, exe-relative when the file is in the application directory, as a sound package's is. |
 | `Language` | `string` | `[XmlElement]` | `""` | Language code (`"en"`, `"fr"`, `"ja"`). Empty = system default. |
 | `EnableAutoProfileSwitching` | `bool` | `[XmlElement]` | `false` | Foreground-based auto profile switching |
-| `EnableExternalControl` | `bool` | `[XmlElement]` | `false` | (v4.4, #366) Serve the `PadForge.Control` named pipe while the engine runs. The held-profile pin is runtime only and never written. See [External Control Internals](external-control-internals.md). |
+| `EnableAutomation` | `bool` | `[XmlElement]` | `false` | (6.1.0, #600) Automation's switch: outside programs reach PadForge through its pipes. A file from before it reads false unless it held the old External Control switch on. The held-profile pin is runtime only and never written. See [External Control Internals](external-control-internals.md) and [Automation](../features/automation.md). |
+| `AutomationLevel` | `int` | `[XmlElement]` | `0` | (6.1.0, #600) What a program may do while Automation is on, as the number of `Automation.AutomationLevel`: `0` Commands, `1` Read, `2` Send Inputs, `3` Change Settings. A number no level has reads as 0. |
+| `LegacyEnableExternalControl` | `bool` | `[XmlElement("EnableExternalControl")]`, read only | `false` | (v4.4, #366) The External Control switch as files before #600 saved it. `MigrateLegacySchema` turns a true value into Automation on at Commands, which allows what the old switch allowed, and clears it. `ShouldSerializeLegacyEnableExternalControl` returns false, so it is never written again. |
+| `AllowedPrograms` | `AllowedProgramData[]` | `[XmlArray("AllowedPrograms")][XmlArrayItem("Program")]` | `null` | (6.1.0, #600) The programs the user allowed to work with PadForge at Read or above: each one's key, name, path, script, signer and level. Written only when the list holds one. |
+| `WebAccess` | `WebAccessData` | `[XmlElement("WebAccess")]` | `null` | (6.1.0, #600) Reach PadForge From the Web: its switch, the tunnel picked, a pasted address, the loopback port, and the web assistants allowed, with their tokens as SHA-256 hashes only. Written only while it holds something. See [Assistants](../features/assistants.md). |
+| `AnswerDevices` | `AnswerDeviceData[]` | `[XmlArray("AnswerDevices")][XmlArrayItem("Device")]` | `null` | (6.1.0, #600) The devices paired to answer PadForge's questions, each with its key as a SHA-256 hash only. Written only when the list holds one. |
+| `EnablePlugins` | `bool` | `[XmlElement]` | `false` | (6.1.0, #600) The Plugins extra's switch: PadForge runs the plugins the user approved. See [Plugins](../features/plugins.md). |
+| `Plugins` | `PluginData[]` | `[XmlArray("Plugins")][XmlArrayItem("Plugin")]` | `null` | (6.1.0, #600) The plugins the user added, in the order added: each one's file, the name its devices' identity is made from, the name it gave, the SHA-256 the user approved, and its switch. Written only when the list holds one. |
+| `TestControllerOn` / `TestControllerValues` | `bool` / `PluginValueData[]` | `[XmlElement]` / `[XmlArray("TestControllerValues")][XmlArrayItem("Value")]` | `false` / `null` | (6.1.0, #600) The built-in Test Controller's switch, and its settings that differ from their defaults, kept as a plugin's are. Each written only when it holds something. |
+| `ReplayOn` / `ReplayRepeat` | `bool` | `[XmlElement]` | `false` | (6.1.0, #600) The built-in Replay's switch, and whether it starts its recording again at the end. The recording it plays is picked in each session and never saved. Each written only when true. |
+| `ProblemRecordingKeepLastMinute` | `bool` | `[XmlElement]` | `false` | (6.1.0, #600) Keep the Last 60 Seconds: the problem recorder holds the last minute in memory for Save the Last 60 Seconds. Written only while on. See [Problem Recorder](../features/problem-recorder.md). |
+| `ProblemRecordingHideTypedKeys` | `bool` | `[XmlElement]` | `false` | (6.1.0, #600) Write Typed Letters and Numbers as One Key: a problem recording writes a keyboard's letter and number keys that no mapping and no macro reads as one key (`ProblemRecorder.MaskTypedKeys`). Written only while on. |
+| `ProblemRecordingLeaveOut` | `int` | `[XmlElement]` | `0` | (6.1.0, #600) What to Record: the parts of a problem recording the user leaves out, as `RecordingParts` bits. Written only when some part is left out. |
+| `ProblemRecordingSaveFolder` | `string` | `[XmlElement]` | `null` | (6.1.0, #600) Where the review's Save… last wrote a recording, offered next time. Written only once a recording was saved. |
 | `ActiveProfileId` | `string` | `[XmlElement]` | `null` | Active named profile ID (null = default) |
 | `SlotControllerTypes` | `int[]` | `[XmlArray][XmlArrayItem("Type")]` | `null` | Per-slot `VirtualControllerType` (0=Xbox, 1=PlayStation, 2=Extended, 3=Midi, 4=KeyboardMouse, 5=Nintendo, 6=Vr). Numeric values preserved from v2 so existing files load. Only created slots load a type. Uncreated slots keep the Xbox default so stale values cannot leak. |
 | `SlotSoundVolumes` | `int[]` | `[XmlArray("SlotSoundVolumes")][XmlArrayItem("Volume")]` | `null` | (#83) Per-slot master volume for macro sounds (0–100). |
@@ -1511,9 +1583,9 @@ Application-level settings stored as a single `<AppSettings>` element.
 | `WebControllerPlainHttpPort` | `int` | `[XmlElement]` | `8081` | The plain address's port. A stored value outside 1024-65535 loads as 8081 |
 | `WebControllerPlainHttpLocalOnly` | `bool` | `[XmlElement]` | `false` | Admit only loopback peers on the plain address, and remove its firewall rule |
 | `WebControllerAccessCodeProtected` | `string` | `[XmlElement]` | `null` | The plain address's access code, DPAPI-encrypted with machine scope by `WebControllerAccess.ProtectForStorage`, the protection Remote Link's Secure mode gives its private key. Missing, damaged, or written on another PC, it reads as null, the view model keeps a freshly generated code, and the load marks the file dirty so that code is saved |
-| `EnableChromaLightbar` | `bool` | `[XmlElement]`, read only | `false` | (v4.4, #373) The retired Razer Chroma lightbar mirror switch, the global leg. Read once at load by `PeripheralSwitchMigration` (#494), and `ShouldSerializeEnableChromaLightbar` returns false, so it is never written again (`SettingsService.cs` line 7374). |
-| `EnableSensaHaptics` | `bool` | `[XmlElement]`, read only | `false` | (v4.4, #374) The retired Razer Sensa switch, the global leg. Read once the same way (`SettingsService.cs` line 7382). |
-| `EnableLightsyncLightbar` | `bool` | `[XmlElement]`, read only | `false` | (v4.4, #382) The retired Logitech LIGHTSYNC lightbar mirror switch, the global leg. Read once the same way (`SettingsService.cs` line 7390). |
+| `EnableChromaLightbar` | `bool` | `[XmlElement]`, read only | `false` | (v4.4, #373) The retired Razer Chroma lightbar mirror switch, the global leg. Read once at load by `PeripheralSwitchMigration` (#494), and `ShouldSerializeEnableChromaLightbar` returns false, so it is never written again (`SettingsService.cs` line 8347). |
+| `EnableSensaHaptics` | `bool` | `[XmlElement]`, read only | `false` | (v4.4, #374) The retired Razer Sensa switch, the global leg. Read once the same way (`SettingsService.cs` line 8355). |
+| `EnableLightsyncLightbar` | `bool` | `[XmlElement]`, read only | `false` | (v4.4, #382) The retired Logitech LIGHTSYNC lightbar mirror switch, the global leg. Read once the same way (`SettingsService.cs` line 8363). |
 | `HeadTrackingEnabled` | `bool` | `[XmlElement]` | `false` | (v4.4, #355) The OpenTrack UDP input, the global leg. A file without `HeadTrackingIndependentInputs` reads it as the old master switch over UDP and FreeTrack. Per-profile leg: `ProfileData.EnableHeadTracking`. The Head Tracker device row exists while any of the three inputs is on. |
 | `HeadTrackingIndependentInputs` | `bool` | `[XmlElement]` | `false` | Marks a file saved after the inputs split. Every save writes `true`. On a file without it, load keeps FreeTrack on only when `HeadTrackingEnabled` and `HeadTrackingFreeTrack` were both on. |
 | `HeadTrackingUdpPort` | `int` | `[XmlElement]` | `4242` | (v4.4, #355) UDP port OpenTrack's "UDP over network" output sends to. Global only. |
@@ -1525,9 +1597,19 @@ Application-level settings stored as a single `<AppSettings>` element.
 | `HeadTrackingTranslationRange` | `int` | `[XmlElement]` | `30` | (v4.4, #355) Centimeters of head travel at full deflection for every translation axis without its own range, 1–500. Global only. |
 | `WebCustomLayoutsJson` | `string` | `[XmlElement]` | `"[]"` | (v4.3, #296) Custom web-controller layouts built in the browser, as one JSON array. Machine-scoped by design: a custom pad is this machine's hardware definition, not profile content, so it rides here and never in `ProfileData`. `WebCustomLayoutStore` validates it on load and on every mutation. |
 | `EnableTouchpadOverlay` | `bool` | `[XmlElement]` | `false` | (v3.2) On-screen touchpad overlay window |
+| `EnableTouchController` | `bool` | `[XmlElement]` | `false` | (6.1.0, #599) **Show Touch Controller**, as the profile in force at the save had it. Off in a file from before it. Per-profile leg: `ProfileData.EnableTouchController`. See [Touch Controller](../features/touch-controller.md). |
+| `TouchControllerPadId` | `string` | `[XmlElement]` | `""` | (6.1.0, #599) The store id of the **Pad Shown**, as the profile in force at the save had it. Empty for none chosen, the way a file from before it reads. Written only when a pad is chosen. Per-profile leg: `ProfileData.TouchControllerPadId`. |
+| `TouchController` | `TouchControllerData` | `[XmlElement]` | `null` | (6.1.0, #599) The Touch Controller's app-wide settings and every pad built for it. Null in a file from before it, which reads as the defaults and no pads. See [TouchControllerData](#touchcontrollerdata-610). |
 | `EnableMenuOverlay` | `bool` | `[XmlElement]` | `true` | (v4.1, #9) Radial / touch menu overlay window. Default on. Menus still hover and commit blind when disabled. |
 | `EnableShiftLayerFlyout` | `bool` | `[XmlElement]` | `true` | (v4.2) Whether the shift-layer flyout appears while a slot is on a non-Base layer. Display only. The layer still engages when off. |
 | `EnableProfileOverlay` | `bool` | `[XmlElement]` | `true` | (v4.2) Whether the profile-switch overlay appears on a profile change. The switch still happens when off. |
+| `EnableDeviceDisconnectedOverlay` | `bool` | `[XmlElement("EnableDeviceDisconnectedNote")]` | `false` | (#600) Whether the flyout names a mapped device when it disconnects. Saved under the name files have held since #600. |
+| `EnableDeviceConnectedOverlay` | `bool` | `[XmlElement("EnableDeviceConnectedNote")]` | `false` | (#600) Whether the flyout names a mapped device when it connects, and since #623 the virtual controllers it drives. Saved under its #600 name. |
+| `EnableControllersOverlay` | `bool` | `[XmlElement("EnableControllersNote")]` | `true` | (#600) Whether the flyout says the virtual controllers just turned on or off. `EnableControllersOverlaySpecified` records whether the file held it. A file without it takes it from the other overlays in `MigrateLegacySchema`: on only when one of them was on. Saved under its #600 name. |
+| `EnableUnmappedDeviceOverlay` | `bool` | `[XmlElement]` | `false` | (#623) Whether the flyout names a device no virtual controller uses when it connects. |
+| `UnmappedDeviceOverlayKinds` | `int` | `[XmlElement]` | `7` | (#623) The kinds the Unmapped Device Overlay names, a bit per Devices page group: Gamepad 1, Joystick 2, Wheel 4, Keyboard 8, Mouse 16, Other 32. A file without it reads 7. 0 is kept as a choice. |
+| `OverlayDurationSeconds` | `int` | `[XmlElement]` | `2` | (#623) How long the profile, controller and device overlays stay, 1 to 10 once the view model clamps it. A file without it reads 2, the time the overlays always took. |
+| `OverlayOutput` | `int` | `[XmlElement]` | `0` | (#623) Where the overlays show, as the number of `OverlayOutput`: 0 PadForge's window, 1 RivaTuner Statistics Server, 2 both. Any other number reads as 0. |
 | `TouchpadOverlayOpacity` | `double` | `[XmlElement]` | `0.25` | (v3.2) 0.0–1.0 |
 | `TouchpadOverlayMonitor` | `int` | `[XmlElement]` | `0` | (v3.2) Monitor index |
 | `TouchpadGestures` | `TouchpadCustomGesture[]` | `[XmlArray("DefaultProfileTouchpadGestures")][XmlArrayItem("Gesture")]` | `null` | (v3.3) The default profile's custom touchpad gestures. Named profiles store theirs under `ProfileData.TouchpadGestures`. This holds the active catalog when the default profile is active. |
@@ -1815,6 +1897,31 @@ The magnifier (#585). Stored as `<Magnifier>` on `AppSettings` and on each profi
 | `Border` / `BorderR` / `BorderG` / `BorderB` / `BorderThickness` | `bool` / `byte` / `double` | `true` / `0xFF` / `4` | Lens: the border, its color and its thickness (1 to 20). |
 | `SpotlightSize` / `SpotlightDim` | `double` | `400` / `0.6` | Spotlight: the circle's size (40 to 2000) and the dimming (0.1 to 0.95). |
 
+### TouchControllerData (6.1.0)
+
+**File:** `PadForge.App/Services/TouchControllerData.cs`
+
+The [Touch Controller](../features/touch-controller.md)'s app-wide settings (#599), saved as `AppSettings.TouchController`, and every pad built for it. Whether the Touch Controller is on and which pad shows belong to the profile: `EnableTouchController` and `TouchControllerPadId` on `AppSettingsData` and on each `ProfileData`. `DashboardViewModel.LoadTouchController` runs `Normalize()` at load, which brings every number inside its range, a hand-edited file's included, with a NaN or infinity read as the default.
+
+| Element | Type | Default | Description |
+|---|---|---|---|
+| `Opacity` | `double` | `0.7` | **Opacity**: the controls at rest, 0.1 to 1. A pressed control lights at full. |
+| `FadeIdleSeconds` | `int` | `0` | **Fade When Idle**: the seconds after the last touch at which the pad fades, 0 to 600. `0` is off. |
+| `FadeWhileOtherPlays` | `bool` | `false` | **Fade While Another Device Plays**: the pad fades while another device on the same virtual controller sends input. |
+| `Size` | `double` | `1` | **Size**: how many times its own size the pad is drawn, 0.5 to 2, before it shrinks to fit the display. |
+| `Labels` | `TouchControllerLabels` | `AsWritten` | **Labels**, by name: `AsWritten` (the label in the pad, or the control's slot name), `None`, or `FollowMapping` (what the control does on the virtual controller its device is assigned to, in that controller's glyph or name). |
+| `NewSticks` | `TouchControllerNewStick` | `Floating` | **New Sticks**, by name: `Floating` (the base appears where the thumb lands inside its box) or `Fixed` (the base stays at its box's middle). |
+| `NewDpadWays` | `int` | `8` | The **D-Pad** row under New Sticks: new D-pads are 8-way or 4-way. Any other number reads as 8. |
+| `SlideBetweenButtons` | `bool` | `true` | **Slide Between Buttons**: a thumb that slides from one button onto another lets the first go and presses the second. |
+| `PressSound` / `PressRumble` | `bool` | `false` | **Press Sound** and **Press Rumble**. |
+| `Display` | `string` | `""` | The display the pad shows on, by its Windows name (`\\.\DISPLAY2`). Empty is the primary display. |
+| `HideFromRecordings` | `bool` | `false` | **Hide From Recordings**: the pad stays on the screen and is left out of screenshots, recordings and streams. |
+| `<Pads><Pad>` | `TouchControllerPadData[]` | `null` | Every pad, in the order made, for every profile to choose from. Null when there are none, so a file without pads has no element for them. |
+
+Each `<Pad>` (`TouchControllerPadData`) carries the attributes `Id` (the store id a profile's `TouchControllerPadId` names), `Name`, `Aspect` (the first arrangement's screen, width over height) and `Aspect2` (the second arrangement's, written only when above 0), then one `<Control>` per control and the grip's middle in each arrangement as `<Grip X Y>` and `<Grip2 X Y>` (absent: the top's middle). A `<Control>` (`TouchControllerControlData`) holds `Kind` (`button`, `stick`, `slider` for a trigger, `dpad` or `touch`), its box `X` / `Y` / `W` / `H` as shares of the first arrangement's screen, `Code` (a button's slot with A at 0, a stick's first axis with 0 left and 3 right, a trigger's axis with 2 left and 5 right, 0 for a D-pad or touch area), and, each only when set, `Label`, `Shape` (`round` or `pill`), `StickMode` (`floating` or `fixed`), `DpadWays` (8 or 4) and `TriggerStyle` (`slide` or `press`). A `<Second X Y W H>` child gives its box in the second arrangement.
+
+Kinds and choices are words, so a word the store does not know drops one control or one choice, never the file. `TouchControllerPadRules.Clean` brings every pad inside the same limits on a save and on a load (`TouchControllerPads.Save` and `Load`), so a pad written by hand meets the rules of one made in Arrange: a name or label of at most 40 UTF-16 units, cut at a whole character, and at most 64 controls. At load, a pad with no control the rules keep is left out, one with more than 64 keeps its first 64, and one without an id the rules take, or with an id an earlier pad in the file has, gets a new id.
+
 ---
 
 ## MacroData and ActionData
@@ -1990,6 +2097,11 @@ public class ActionData
     // Profile Shortcut (#561)
     [XmlElement] public SwitchProfileMode ProfileShortcutMode { get; set; }
     [XmlElement] public string ProfileShortcutName { get; set; }
+    // Problem Recording (#600), written only when not Toggle
+    [XmlElement] public ProblemRecordingMode ProblemRecordingMode { get; set; }
+    // Show Touch Controller Pad (#599), written only for that step
+    [XmlElement] public TouchControllerPadStep TouchControllerPadStep { get; set; } = TouchControllerPadStep.Next;
+    [XmlElement] public string TouchControllerPadName { get; set; }
     // Set Key Colors and Clear Key Colors (#557). The lights' color is LightbarR/G/B.
     [XmlElement] public string KeyColorTargets { get; set; }
     [XmlElement] public MacroKeyColorStyle KeyColorStyle { get; set; } = MacroKeyColorStyle.Steady;
@@ -2061,7 +2173,7 @@ public class ActionData
 
 **`MacroActionType`** is **APPEND-ONLY** (`PadForge.App/ViewModels/MacroItem.cs`): the macro clipboard leg writes the enum numerically via `System.Text.Json` defaults, so inserting a member re-meanings every previously copied clipboard payload. The settings XML writes names and is insertion-safe, the clipboard is not. New members go at the end. The full ordered set (index in parentheses):
 
-`ButtonPress` (0), `ButtonRelease` (1), `KeyPress` (2), `KeyRelease` (3), `Delay` (4), `AxisSet` (5), `SystemVolume` (6), `AppVolume` (7), `MouseMove` (8), `MouseButtonPress` (9), `MouseButtonRelease` (10), `MouseScroll` (11), `ToggleTouchpadOverlay` (12, v3.2), `LightbarColor` (13), `LightbarColorClear` (14), `LightbarModeSet` (15), `LightbarModeCycle` (16), `SetGyroEngaged` (17), `Rumble` (18), `RumbleStop` (19), `RumbleTrigger` (20, #102), `RumbleTriggerStop` (21, #102), `PlaySound` (22, #83), `SoundStop` (23, #83), `MouseRecenter` (24, #108), `MouseFixPosition` (25, #109), `MouseLimitRegion` (26, #110), `DisconnectController` (27, #162), `RunProgram` (28), `TextBlock` (29, #201), `PointerModeCycle` (30, #203), `PointerModeSet` (31, #203), `GuideLedBrightness` (32, #209), `MoveMouseToScreenPosition` (33, #9), `RepeatKeyWhileHeld` (34), `RepeatVcButtonWhileHeld` (35), `ToggleVcButton` (36), `ToggleKey` (37), `GyroRecenter` (38), `AxisHold` (39), `MouseWheelTap` (40, translator v15), `MouseNudge` (41, translator v16), `CycleTapList` (42, translator v16), `ToggleMouseButton` (43, translator v18), `ToggleVcAxis` (44, translator v18), `RepeatVcAxisWhileHeld` (45, translator v18), `ToggleWheel` (46, translator v18), `AxisAdd` (47, #237 relative deflection), `ComboBreak` (48, #237), `AxisSetLatched` (49, #251), `AxisLatchRelease` (50, #251), `AxisScale` (51, #251), `HeadphoneVolumeUp` (52), `HeadphoneVolumeDown` (53), `VoiceListenWhileHeld` (54, #317 push-to-talk: while the macro is held, the voice recognizer's listen gate is open), `SwitchLayer` (55, #377: engages the shift layer named by `SwitchLayerMask`), `SetChromaColor` (56, #468), `ShowDreamcastScreen` (57, #469), `ShowKeyboardScreen` (58, #519), `KeyboardScreenMode` (59, #519), `Stopwatch` (60, #519), `PanKeyboardScreen` (61, #519), `TriggerEffect` (62, #531: plays a DSX trigger mode on the slot's DualSense triggers), `TriggerEffectStop` (63, #531), `SetKeyColors` (64, #557), `ClearKeyColors` (65, #557), `ToggleScreenOverlay` (66, #560), `ProfileShortcut` (67, #561), `ToggleCrosshair` (68, 6.0.0, #585: `CrosshairNumber` names the crosshair, 0 every one), `ToggleMagnifier` (69, 6.0.0, #585), `MagnifierWhileHeld` (70, 6.0.0, #585).
+`ButtonPress` (0), `ButtonRelease` (1), `KeyPress` (2), `KeyRelease` (3), `Delay` (4), `AxisSet` (5), `SystemVolume` (6), `AppVolume` (7), `MouseMove` (8), `MouseButtonPress` (9), `MouseButtonRelease` (10), `MouseScroll` (11), `ToggleTouchpadOverlay` (12, v3.2), `LightbarColor` (13), `LightbarColorClear` (14), `LightbarModeSet` (15), `LightbarModeCycle` (16), `SetGyroEngaged` (17), `Rumble` (18), `RumbleStop` (19), `RumbleTrigger` (20, #102), `RumbleTriggerStop` (21, #102), `PlaySound` (22, #83), `SoundStop` (23, #83), `MouseRecenter` (24, #108), `MouseFixPosition` (25, #109), `MouseLimitRegion` (26, #110), `DisconnectController` (27, #162), `RunProgram` (28), `TextBlock` (29, #201), `PointerModeCycle` (30, #203), `PointerModeSet` (31, #203), `GuideLedBrightness` (32, #209), `MoveMouseToScreenPosition` (33, #9), `RepeatKeyWhileHeld` (34), `RepeatVcButtonWhileHeld` (35), `ToggleVcButton` (36), `ToggleKey` (37), `GyroRecenter` (38), `AxisHold` (39), `MouseWheelTap` (40, translator v15), `MouseNudge` (41, translator v16), `CycleTapList` (42, translator v16), `ToggleMouseButton` (43, translator v18), `ToggleVcAxis` (44, translator v18), `RepeatVcAxisWhileHeld` (45, translator v18), `ToggleWheel` (46, translator v18), `AxisAdd` (47, #237 relative deflection), `ComboBreak` (48, #237), `AxisSetLatched` (49, #251), `AxisLatchRelease` (50, #251), `AxisScale` (51, #251), `HeadphoneVolumeUp` (52), `HeadphoneVolumeDown` (53), `VoiceListenWhileHeld` (54, #317 push-to-talk: while the macro is held, the voice recognizer's listen gate is open), `SwitchLayer` (55, #377: engages the shift layer named by `SwitchLayerMask`), `SetChromaColor` (56, #468), `ShowDreamcastScreen` (57, #469), `ShowKeyboardScreen` (58, #519), `KeyboardScreenMode` (59, #519), `Stopwatch` (60, #519), `PanKeyboardScreen` (61, #519), `TriggerEffect` (62, #531: plays a DSX trigger mode on the slot's DualSense triggers), `TriggerEffectStop` (63, #531), `SetKeyColors` (64, #557), `ClearKeyColors` (65, #557), `ToggleScreenOverlay` (66, #560), `ProfileShortcut` (67, #561), `ToggleCrosshair` (68, 6.0.0, #585: `CrosshairNumber` names the crosshair, 0 every one), `ToggleMagnifier` (69, 6.0.0, #585), `MagnifierWhileHeld` (70, 6.0.0, #585), `CenterMouseSteering` (71, 6.1.0, #600), `ProblemRecording` (72, 6.1.0, #600: `ProblemRecordingMode` says what it does), `ToggleTouchController` (73, 6.1.0, #599), `ShowTouchControllerPad` (74, 6.1.0, #599: `TouchControllerPadStep` picks the pad), `TouchControllerWhileHeld` (75, 6.1.0, #599).
 
 `HeadphoneVolumeUp` / `HeadphoneVolumeDown` step the slot's headphone-jack hardware volume (`DeviceSlotConfig.HeadphoneVolume`) by 10%, clamped to 0–100, and persist like any other Audio card edit.
 
@@ -2133,6 +2245,8 @@ The Rumble / RumbleTrigger action's per-motor strength + hold/fade fields (`Rumb
 | `TriggerEffectHold` | `MacroTriggerEffectHold` | `UntilRelease` | (#531) `Duration`, `UntilRelease` or `UntilStopped`. Append-only. |
 | `TriggerEffectMs` | `int` | `500` | (#531) The effect's length for `Duration`, 1 to 60,000 ms. |
 | `ProfileShortcutMode` / `ProfileShortcutName` | `SwitchProfileMode` / `string` | `0` / `null` | (#561) Profile Shortcut: what it does, and the profile's name when it names one. |
+| `ProblemRecordingMode` | `ProblemRecordingMode` | `Toggle` | (6.1.0, #600) Problem Recording, by name: `Toggle` starts a recording or stops the one that runs, `Mark` puts a marker into the recording, `SaveLastMinute` writes what Keep the Last 60 Seconds holds. Written only when not `Toggle`. |
+| `TouchControllerPadStep` / `TouchControllerPadName` | `TouchControllerPadStep` / `string` | `Next` / `null` | (6.1.0, #599) Show Touch Controller Pad, by name: `Named` (the pad of `TouchControllerPadName`), `Next` or `Previous` (round from the last or first pad). Written only for that step, the name only when set. |
 | `KeyColorTargets` | `string` | `null` | (#557) Set Key Colors and Clear Key Colors: the lights named, in the order picked (`"kUU"`, `"gNAME"`, `"all"`). The lights' color is `LightbarR` / `LightbarG` / `LightbarB`. |
 | `KeyColorStyle` | `MacroKeyColorStyle` | `Steady` | (#557) `Steady` (the color until the action ends), `Fade` (dimming to off over the action's time) or `Countdown` (the keys going dark one by one, the last one picked first). Saved by name, append-only. |
 | `KeyColorHold` / `KeyColorMs` | `MacroKeyColorHold` / `int` | `Duration` / `3000` | (#557) How long the colors hold: `Duration` (for `KeyColorMs` ms, the only hold Fade and Countdown take), `UntilRelease` (until the trigger is let go) or `UntilCleared` (until a Clear Key Colors action). |
@@ -2195,6 +2309,12 @@ public class ProfileData
     // 6.0.0: the pre-6 interval in ms, read once and never written.
     [XmlElement("PollingRateOverrideMs")][DefaultValue(0)]
     public int LegacyPollingIntervalOverrideMs { get; set; }
+
+    // #591: the profile's game look, null when it wears none. Authored.
+    [XmlElement] public ProfileGameLook GameLook { get; set; }
+    // Written true with every profile. A profile from before HIDMaestro
+    // 2.4.1 has none, and its plain DualShock 3 slots are filled once.
+    [XmlElement] public bool DualShock3PressureFilled { get; set; } = true;
 
     // Device-to-slot assignments captured with the profile
     [XmlArray("Entries")][XmlArrayItem("Entry")]
@@ -2280,11 +2400,23 @@ public class ProfileData
 
     // v3.2: on-screen touchpad overlay per-profile state
     [XmlElement] public bool EnableTouchpadOverlay { get; set; }
+    // #599: the Touch Controller and the pad it shows in this profile.
+    [XmlElement] public bool EnableTouchController { get; set; }
+    [XmlElement] public string TouchControllerPadId { get; set; } = string.Empty;
     // v4.1 (#9): radial / touch menu overlay, per-profile copy. Default on.
     [XmlElement] public bool EnableMenuOverlay { get; set; } = true;
     // v4.2: per-profile copies of the two display-only overlays.
     [XmlElement] public bool EnableShiftLayerFlyout { get; set; } = true;
     [XmlElement] public bool EnableProfileOverlay { get; set; } = true;
+    // #600: the device overlays and the controllers overlay, under their #600 names.
+    [XmlElement("EnableDeviceDisconnectedNote")] public bool EnableDeviceDisconnectedOverlay { get; set; }
+    [XmlElement("EnableDeviceConnectedNote")] public bool EnableDeviceConnectedOverlay { get; set; }
+    [XmlElement("EnableControllersNote")] public bool EnableControllersOverlay { get; set; } = true;
+    // #623: the Unmapped Device Overlay and its kinds, the Duration and the Output.
+    [XmlElement] public bool EnableUnmappedDeviceOverlay { get; set; }
+    [XmlElement] public int UnmappedDeviceOverlayKinds { get; set; } = 7;
+    [XmlElement] public int OverlayDurationSeconds { get; set; } = 2;
+    [XmlElement] public int OverlayOutput { get; set; }
 
     // #494: the retired vendor switches' opinions. Read once by
     // PeripheralSwitchMigration, cleared, and never written again
@@ -2350,10 +2482,16 @@ public class ProfileData
 | `EnableWebController` | `bool` | Web controller state |
 | `WebControllerPort` | `int` | Web controller port (default: 8080) |
 | `EnableTouchpadOverlay` | `bool` | (v3.2) Touchpad overlay window enable state |
+| `EnableTouchController` / `TouchControllerPadId` | `bool` / `string` | (6.1.0, #599) Whether the Touch Controller shows its pad in this profile, and the store id of that pad, so a game's profile shows that game's pad. Off and empty in a profile from before them. The id is written only when a pad is chosen. |
+| `GameLook` | `ProfileGameLook` | (#591) The profile's game look, or null when it wears none: the game's Steam `AppId` and `Game` name, and the colors `Background`, `Accent`, `Secondary` and `Attention` as `#RRGGBB`, all attributes. The picture is kept in the GameLooks folder beside PadForge (`GameLookStore`), so the profile holds a few short values. Authored like the pictures: no state save copies it. |
+| `DualShock3PressureFilled` | `bool` | (6.1.0) Written true with every profile. A profile stored or exported before HIDMaestro 2.4.1 has none, and its plain DualShock 3 (SIXAXIS) slots' empty pressure rows are filled once, at the load or the import that reads it (`DualShock3PressureFill`). |
 | `EnableMenuOverlay` | `bool` | (v4.1, #9) Menu overlay enable state. Default `true`. |
 | `EnableShiftLayerFlyout` | `bool` | (v4.2) Shift-layer flyout enable state. Default `true`. |
 | `EnableProfileOverlay` | `bool` | (v4.2) Profile-switch overlay enable state. Default `true`. |
-| `EnableChromaLightbar` / `EnableLightsyncLightbar` / `EnableSensaHaptics` | `bool?` | (v4.4, #373 / #382 / #374) The retired vendor switches' opinions in this profile. `PeripheralSwitchMigration` (#494) reads each once at load. It assigns the matching vendor row in this profile when the opinion was on, or when the profile has none and the global value was on, then clears the opinion. Never written again: each `ShouldSerialize` method returns false (`SettingsService.cs` lines 8549, 8555 and 8562). |
+| `EnableDeviceDisconnectedOverlay` / `EnableDeviceConnectedOverlay` / `EnableControllersOverlay` | `bool` | (#600) The device and controllers overlays in this profile, saved as `EnableDeviceDisconnectedNote`, `EnableDeviceConnectedNote` and `EnableControllersNote`. Defaults `false`, `false`, `true`. A profile without the controllers switch takes it from its own other overlays. |
+| `EnableUnmappedDeviceOverlay` / `UnmappedDeviceOverlayKinds` | `bool` / `int` | (#623) The Unmapped Device Overlay and its kinds in this profile. Defaults `false` and 7 (Gamepad, Joystick and Wheel). |
+| `OverlayDurationSeconds` / `OverlayOutput` | `int` / `int` | (#623) The Duration and the Output in this profile. Defaults 2 and 0 (PadForge's window). |
+| `EnableChromaLightbar` / `EnableLightsyncLightbar` / `EnableSensaHaptics` | `bool?` | (v4.4, #373 / #382 / #374) The retired vendor switches' opinions in this profile. `PeripheralSwitchMigration` (#494) reads each once at load. It assigns the matching vendor row in this profile when the opinion was on, or when the profile has none and the global value was on, then clears the opinion. Never written again: each `ShouldSerialize` method returns false (`SettingsService.cs` lines 9761, 9767 and 9774). |
 | `EnableHeadTracking` | `bool?` | (v4.4, #355) The OpenTrack UDP input. `null` = no opinion, the global `AppSettings.HeadTrackingEnabled` stands, and every profile saved before the field reads as `null`. A plain `bool` here would read as `false` in every pre-existing profile, and the first profile switch would turn the input off. Authored: the profile records a value when the Head Tracking switch changes while it is active, and no snapshot builder invents one, so the default snapshot and a Save As copy start with no opinion. The port, the OpenXR input, and the ranges stay global. |
 | `EnableHeadTrackingFreeTrack` | `bool?` | The FreeTrack input, same contract. |
 | `HeadTrackingIndependentInputs` | `bool` | False on profiles saved while `EnableHeadTracking` was one master switch for both inputs. `MigrateHeadTrackingInputs` converts such a profile once at load: a stored master opinion also becomes a FreeTrack opinion, gated by the old global FreeTrack preference. |
@@ -2386,6 +2524,16 @@ public class ProfileEntry
     [XmlElement] public Guid ProductGuid { get; set; }
     [XmlElement] public int MapTo { get; set; }
     [XmlElement] public string PadSettingChecksum { get; set; }
+    // What a Bliss-Box port still owes this assignment, and the targets it
+    // leaves as the user left them (#469). None writes nothing.
+    [XmlElement][DefaultValue(BlissBoxOwedMapping.None)]
+    public BlissBoxOwedMapping BlissBoxOwed { get; set; }
+    [XmlArray][XmlArrayItem("Target")]
+    public string[] BlissBoxKeptTargets { get; set; }
+    // 6.1.0: this assignment's plain DualShock 3 pressure fill is owed
+    // (UserSetting.DualShock3PressureOwed). False writes nothing.
+    [XmlElement][DefaultValue(false)]
+    public bool DualShock3PressureOwed { get; set; }
 }
 ```
 
@@ -2489,10 +2637,10 @@ public enum AxisTriggerDirection
 4. **Slot topology:** Clones `SlotCreated`/`SlotEnabled`, collects `OutputType`, `ProfileId` and the slot appearance per PadViewModel, and copies the seven per-group slot orders.
 5. **Type configs:** Snapshots the Extended configs of created Extended slots, plus the per-(slot, device), MIDI and KB+M configs.
 6. **Macros:** `BuildMacroData()`, so macro edits persist into the active profile.
-7. **Server and overlay settings:** DSU and web controller enable/port states, the four overlay switches, the touchpad overlay geometry, and the custom touchpad gestures.
+7. **Server and overlay settings:** the DSU, game mod, game telemetry and web controller states, the Touchpad Overlay switch and geometry, (6.1.0, #599) the Touch Controller's switch and `TouchControllerPadId`, the overlay switches, the Unmapped Device Overlay's kinds, the overlay Duration and Output (#600, #623), the Screen Overlays, crosshairs and magnifier, and the custom touchpad gestures.
 8. **Service toggles:** Refreshes a nullable leg from the live value only when the profile already holds an opinion. It never creates one.
 
-Identity members (`Id`, `Name`, `ExecutableNames`, `WorkshopSource`) are never rewritten.
+Identity members (`Id`, `Name`, `ExecutableNames`, `WorkshopSource`) are never rewritten, and authored members (`GameLook`, the pictures, `PollingRateOverrideHz`) are not copied by a state save.
 
 Called during `Save()` after checksum recomputation, so profiles always reflect latest edits.
 
@@ -2531,7 +2679,7 @@ lock (SettingsManager.UserDevices.SyncRoot)
 | `UserDevices` | `DeviceCollection` | All known physical devices. |
 | `UserSettings` | `SettingsCollection` | All device-to-slot assignments. |
 | `Profiles` | `List<ProfileData>` | Saved profiles. Empty = none. |
-| `ActiveProfileId` | `string` | Active named profile ID, or null for default. |
+| `ActiveProfileId` | `string` | Active named profile ID, or null for default. A change raises `ActiveProfileChanged` (#591) on the thread that made it, while the change is still under way. |
 | `PendingDefaultSnapshot` | `ProfileData` | Default profile snapshot from load, before named profile applies. Used by `InputService.Start`. |
 | `EnableAutoProfileSwitching` | `bool` | Auto-switch on foreground app change. |
 | `SlotCreated` | `bool[16]` | Which slots are created. Persisted. |
@@ -2539,7 +2687,9 @@ lock (SettingsManager.UserDevices.SyncRoot)
 | `SlotMappingSets` | `MappingSet[16]` | Per-slot mapping tables (rows and shift layers). Persisted as `<SlotMappingSets>`. |
 | `XboxSlotOrder` … `VrSlotOrder` | `List<int>` | The seven per-group visual orders. Mutated only through the `SlotOrders` helpers. Persisted. |
 | `GlobalMacros` | `GlobalMacroData[]` | Profile shortcuts and other app-wide macros. Persisted. |
-| `EnableExternalControl` | `bool` | Whether the external-control named pipe is served (#366). |
+| `EnableAutomation` | `bool` | (6.1.0, #600) Whether Automation is on: outside programs reach PadForge through its pipes, as the External Control switch of #366 let a launcher or script switch profiles. Off by default. |
+| `AutomationLevel` | `AutomationLevel` | (6.1.0, #600) What a program may do while Automation is on. |
+| `EnablePlugins` | `bool` | (6.1.0, #600) Whether PadForge runs the plugins the user approved. Off by default. |
 | `ExternalProfilePinActive` | `bool` | True while a profile was activated over the external-control pipe. The foreground monitor stands down while it holds. Never persisted. |
 
 ### Slot Limits
@@ -2580,18 +2730,23 @@ public sealed class DeviceList : List<UserDevice>
     public int Version { get; }
 }
 
+// A List<UserSetting> that raises UserSetting.AssignmentNotice on each
+// change to which records it holds.
+public sealed class SettingList : List<UserSetting> { }
+
 public class SettingsCollection
 {
-    public List<UserSetting> Items { get; } = new List<UserSetting>();
+    public SettingList Items { get; } = new SettingList();
     public object SyncRoot { get; } = new object();
     public int Count { get; }   // under the lock
 
-    public UserSetting FindByInstanceGuid(Guid guid) { ... }
     public List<UserSetting> FindByPadIndex(int padIndex) { ... }
+    public int FindByPadIndex(int padIndex, UserSetting[] buffer) { ... }
+    public int FindByInstanceGuid(Guid instanceGuid, UserSetting[] buffer) { ... }
 }
 ```
 
-(6.0.0) `DeviceList.Version` counts the changes made through the list's own methods, so a reader that keeps a record it found asks the list again only once the count moved, with no lock taken to learn that. A change made through a `List` or `IList` reference to it is not counted. `SettingsCollection.Count` sizes the reusable buffer the hot path hands the non-allocating `FindByPadIndex` overload.
+(6.0.0) `DeviceList.Version` counts the changes made through the list's own methods, so a reader that keeps a record it found asks the list again only once the count moved, with no lock taken to learn that. A change made through a `List` or `IList` reference to it is not counted. `SettingsCollection.Count` sizes the reusable buffer the hot path hands the non-allocating `FindByPadIndex` overload. `FindByInstanceGuid` fills a caller's buffer with a device's assigned rows and skips parked ones (`MapTo` of -1).
 
 ### Device Management Methods
 
@@ -2605,7 +2760,6 @@ public class SettingsCollection
 
 | Method | Description |
 |---|---|
-| `FindSettingByInstanceGuid(Guid)` | First UserSetting for device. Thread-safe. |
 | `FindSettingByInstanceGuidAndSlot(Guid, int)` | UserSetting for device+slot pair. Thread-safe. |
 | `AssignDeviceToSlot(Guid, int)` | Returns the existing row for that slot, else re-targets the device's parked row (`MapTo < 0`, which keeps its PadSetting), else creates a new row. Multi-slot: new entry per additional slot. Does NOT create a PadSetting. Thread-safe. |
 | `UnassignDevice(Guid)` | Remove all UserSettings for device. Thread-safe. |
@@ -2636,7 +2790,7 @@ public static PadSetting CreateDefaultPadSetting(UserDevice ud,
     ExtendedSlotConfig extended = null)
 ```
 
-Creates a default PadSetting with auto-mapped inputs. Only auto-maps when `ud.CapType == InputDeviceType.Gamepad` and `ForceRawJoystickMode` is off. Non-gamepads get an empty PadSetting. `profileId` names the HIDMaestro profile the SLOT will use: Nintendo automaps are wire-relative and the two Switch families share almost no indices, so it decides which wire the defaults bind. Null falls back to the original Pro Controller's. `extended` is the slot's Extended layout, so an Extended slot on a raw (non-gamepad) layout gets a raw-surface auto-map instead of standard gamepad fields its surface never reads.
+Creates a default PadSetting with auto-mapped inputs. Auto-maps only while `ForceRawJoystickMode` is off, and only for a device that is either `InputDeviceType.Gamepad` (SDL's layout) or has a `GamepadPlacement`: where it puts its inputs in that layout. The placement is a Bliss-Box port's controller read raw (`BlissBoxRuntime.GamepadMapFor`), the Twitch Chat row's usual words (#555), or (6.1.0, #600) the user's own controller database row for a device SDL does not read, such as a plugin's (`ControllerDatabaseMine.PlacementFor`). A Bliss-Box port read raw with no placement, and every other device, gets an empty PadSetting. `profileId` names the HIDMaestro profile the SLOT will use: Nintendo automaps are wire-relative and the two Switch families share almost no indices, so it decides which wire the defaults bind. Null falls back to the original Pro Controller's. `extended` is the slot's Extended layout, so an Extended slot on a raw (non-gamepad) layout gets a raw-surface auto-map instead of standard gamepad fields its surface never reads.
 
 Only inputs the device actually exposes get bound. Binding an output to a source the device lacks is not harmless, because a missing axis reads 0 and the stick mapper turns 0 into a hard upper-left deflection instead of a resting center. Each axis, button, and hat is gated against `DeviceObjects`. When `DeviceObjects` is unavailable (a capability-less ghost record), the full standard layout is used so a real gamepad assigned offline still maps.
 
@@ -2744,6 +2898,8 @@ Timer stops -> Tier 2: Save() -> SaveToFile(filePath)
     |    data.AppSettings = BuildAppSettings()  -- from SettingsViewModel
     |    data.Macros = BuildMacroData()  -- from all PadViewModels
     |    data.Profiles = SettingsManager.Profiles.ToArray()  -- only when any exist
+    |    data.ControllerDatabase = ControllerDatabaseSection.Compose(...)  -- (6.1.0, #600)
+    |      null, and so left out of the file, when there is no section
     |
     v  Step 6: XmlSafeText.Serialize into a byte buffer, then WriteWhole():
     |    the bytes go to PadForge.xml.tmp beside the file, flushed to disk,
@@ -2768,17 +2924,24 @@ The autosave tick raises `AutoSaved` after `Save()` returns. A direct `Save()` c
 LoadFromFile(filePath)
     |
     v  Step 1: XmlSerializer.Deserialize(stream) -> SettingsFileData
-    |  Then MigrateLegacySchema() (PlayStationConfigs spellings, and since
-    |  6.0.0 the pre-6 polling interval turned into a rate, on AppSettings,
-    |  every profile and the default snapshot), then FoldCarriedGyroStamps()
-    |  (6.0.0: a slot's carried Workshop gyro stamps onto the devices
-    |  already assigned there), and a legacy "Button 11" TouchpadClick
-    |  becomes "Touchpad 0 Click" on PadSettings paired with a touchpad device
+    |  Then MigrateLegacySchema() (PlayStationConfigs spellings, since
+    |  6.0.0 the pre-6 polling interval turned into a rate, and since
+    |  6.1.0 a missing Controllers overlay switch inferred from the other
+    |  overlays, on AppSettings, every profile and the default snapshot,
+    |  plus on AppSettings alone the old External Control switch turned
+    |  into Automation), then
+    |  FoldCarriedGyroStamps() (6.0.0: a slot's carried Workshop gyro stamps
+    |  onto the devices already assigned there), then (6.1.0, #600)
+    |  LoadControllerDatabase(data.ControllerDatabase, data.Profiles), and a
+    |  legacy "Button 11" TouchpadClick becomes "Touchpad 0 Click" on
+    |  PadSettings paired with a touchpad device
     |
     v  Step 2: Populate UserDevices
     |  Lock UserDevices.SyncRoot, clear, add the devices from XML
     |  deduplicated by InstanceGuid (richest record wins), carrying a live
-    |  record's runtime state onto its loaded twin
+    |  record's runtime state onto its loaded twin. HidHideEnabled is
+    |  cleared on a row with no Hide from Games (HidHide) switch (the Test
+    |  Controller, a replay, a web controller, a program's device)
     |
     v  Step 3: Populate UserSettings with PadSetting cloning
     |  Lock UserSettings.SyncRoot, clear, then for each UserSetting:
@@ -2790,7 +2953,9 @@ LoadFromFile(filePath)
     v  Step 4: Purge orphaned UserSettings
     |  RemoveAll(IsEmptyLegacyOrphan) -- MapTo < 0 AND no PadSetting.
     |  A parked row that still carries a PadSetting is kept: ApplyProfile
-    |  parks unassigned devices that way (#404)
+    |  parks unassigned devices that way (#404). Then (6.1.0, #600)
+    |  DropUnassignedProgramDevices(): a program's device nobody assigned
+    |  leaves with its program, so none piles up in the file
     |
     v  Step 4b: LoadOrMigrateSlotMappingSets(data.SlotMappingSets)
     |  A persisted set with authored content loads after SanitizeMappingSet,
@@ -2803,13 +2968,23 @@ LoadFromFile(filePath)
     |     PollingRateHz 0 loads as InputManager.DefaultPollingRateHz (1000),
     |     and CardFoldState.Load(OpenCards) restores the open cards
     |  b. SetLanguageFromCode(appSettings.Language)
-    |  c. Sync EnableAutoProfileSwitching and ActiveProfileId
+    |  c. Sync EnableAutoProfileSwitching, then (6.1.0, #600) AutomationLevel
+    |     before EnableAutomation, so the switch turns the host on at the
+    |     file's level, EnablePlugins and the plugins, then ActiveProfileId
     |  d. Load SlotCreated[] (MUST be before OutputType!)
     |     - If null: AutoCreateSlotsFromExistingAssignments()
     |  e. Load SlotEnabled[] (defaults to all-true on null)
     |  f. Load SlotControllerTypes[] (only for created slots)
     |  g. ApplyExtendedConfigs(), ApplyDeviceSlotConfigs(), ApplyMidiConfigs(), ApplyKbmConfigs()
     |  h. Load DSU/web server settings
+    |  i. Load the overlay switches and (6.1.0, #599) the Touch Controller:
+    |     the switch and pad of the profile in force at the save, the
+    |     app-wide settings, and TouchControllerPads.Load(Pads), which brings
+    |     each pad inside TouchControllerPadRules
+    |  Then (6.1.0, #600) the allowed programs, Reach PadForge From the Web
+    |  and the answer devices load from the file alone
+    |  (AutomationConsent, WebAccessStore, WebAnswer), so an undo that puts
+    |  app settings back never brings back a program the user removed
     |
     v  Step 6: LoadPadSettings(data.Settings, data.PadSettings)
     |  For each UserSetting, first device per slot only:
@@ -2843,7 +3018,15 @@ LoadFromFile(filePath)
     v  Step 9: MaskMappingSetsForUncreatedSlots(), then EnsureMotionRowsForAllSlots()
     |  Authored sets at uncreated slot indices are replaced with empty ones,
     |  judged against the topology LoadProfiles left. Then motion rows are
-    |  backfilled for motion-capable slots
+    |  backfilled for motion-capable slots, and RebuildGridsWhereMotionChanged
+    |  rebuilds the grid of each slot that gained a source
+    |
+    v  Step 9b: FillDualShock3Pressure(data) (6.1.0)
+    |  A file or profile from before HIDMaestro 2.4.1 has its plain
+    |  DualShock 3 (SIXAXIS) slots' ten pressure fields filled once, in the
+    |  live slots, every stored profile and the Default snapshot, after
+    |  LoadProfiles for the reason the ghost guard gives. A slot whose pad
+    |  has no saved record to fill from is marked DualShock3PressureOwed
     |
     v  Step 10: PeripheralSwitchMigration.Run (#494)
     |  The retired Chroma, LIGHTSYNC and Sensa switches become vendor-row
@@ -3000,6 +3183,22 @@ It runs in three places:
 
 Each profile's opinion is cleared once read, and the switches are never written again, so the migration runs once per file. A topology without the slot a row needs gets no assignment, as the old lane had nothing to read there either. A build that cannot load the Interhaptics engine (`PlatformSupport.SensaAvailable` is false on ARM64) only clears the Sensa switch. A migrated lighting row starts at Player Number, so it shows the game's lightbar as the mirror did, and the controller's player color while no game writes one.
 
+### External Control to Automation (6.1.0)
+
+A file saved before #600 holds `<EnableExternalControl>`, read into `LegacyEnableExternalControl`. `AppSettingsData.MigrateLegacySchema` turns a true value into `EnableAutomation` on at `AutomationLevel` Commands, which allows what the old switch allowed, unless the file already holds Automation on. It then clears the old value, which `ShouldSerializeLegacyEnableExternalControl` never writes, and drops the retired External Control card's key from `OpenCards`.
+
+### Controllers Overlay Default (6.1.0)
+
+A file or profile from before the controllers overlay (#600) has no `EnableControllersNote`. `MigrateLegacySchema` turns the overlay on only where one of the other overlays (menu, shift layer, profile, device disconnected, device connected) was on, so a new overlay never turns itself on for a user who had them off.
+
+### Removed IsHidden (6.0.1)
+
+The 5.x `IsHidden` flag on a device was removed in 6.0.1. A file that still carries it opens with the device in its group, and the unknown element is dropped at the next save. `HiddenFromList` (#611) is a new element under a new name.
+
+### DualShock 3 Pressure Fill (6.1.0)
+
+A file or profile from before HIDMaestro 2.4.1 has no `DualShock3PressureFilled`. Its first load fills the ten empty pressure rows of each plain DualShock 3 (SIXAXIS) slot once, from the pad's saved record (`DualShock3PressureFill`), in the live slots, every stored profile and the Default snapshot, and an imported profile at its import. A slot whose pad has no record to fill from is marked `DualShock3PressureOwed` on its `UserSetting` or `ProfileEntry` and filled when the pad connects or at a change to a DualShock 3 preset with the pad there. Every save writes the mark `true`.
+
 ---
 
 ## See Also
@@ -3014,4 +3213,4 @@ Each profile's opinion is cleared once read, and the switches are never written 
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

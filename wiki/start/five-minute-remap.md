@@ -91,4 +91,4 @@ generic joystick, an arcade encoder) from scratch.
   [Shift Layers](../guides/shift-layers.md).
 - Timed sequences on one press: [Macros](../guides/macros.md).
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

@@ -38,7 +38,9 @@ That totals 32, so PadForge reads the word whole and masks it rather than descri
 
 ## Finding the library
 
-`LogitechGKeyCatalog` builds the candidate list in order: the path under the SDK's registered CLSID (the default value of its `ServerBinary` key, read from both registry views), then the default install paths, x64 build first. That is the order Mumble's `GKey.cpp` uses.
+`LogitechGKeyCatalog` builds the candidate list in order: the path under the SDK's registered CLSID, then the default install paths under Program Files and Program Files (x86), x64 build first. That is the order Mumble's `GKey.cpp` uses.
+
+The registered path is the default value of the class's `ServerBinary` key, read only from the machine's own registrations under `HKEY_LOCAL_MACHINE`: the 32-bit class's two spellings under `Wow6432Node`, where the SDK registers itself, then the 64-bit one. `HKEY_CLASSES_ROOT` lays the user's classes over the machine's, and the user's programs can write those, so a registration there would choose the library PadForge loads with its rights. `LogitechServerCatalog.ReadPath` reads each value as written, takes its quotes off and fills its variables in from the machine's own environment, the rule the LCD and Arx libraries are found by.
 
 **Existing and loading are different questions.** An earlier cut returned the first path that existed, which strands an x86 registration on an x64 host: the file is there, and it will never load. The catalog hands back candidates and the source tries each until one loads, which is again what Mumble does.
 
@@ -114,4 +116,4 @@ Test coverage is uneven. The decode, the button map and the pulse have real beha
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

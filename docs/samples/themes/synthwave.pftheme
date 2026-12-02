@@ -1,0 +1,11 @@
+{
+  "name": "Synthwave",
+  "author": "PadForge",
+  "base": "dark",
+  "colors": {
+    "background": "#140A26",
+    "accent": "#FF4FD8",
+    "secondary": "#29E0FF",
+    "attention": "#FFD166"
+  }
+}

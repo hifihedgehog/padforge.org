@@ -2,7 +2,7 @@
 
 *Game mods made for DSX set your DualSense's adaptive triggers, lightbar, player lights and mute light through PadForge.*
 
-Fans have written mods that give games without DualSense support adaptive triggers: the Grand Theft Auto games, Red Dead Redemption 2, Skyrim, Fallout 4, Escape from Tarkov, Forza, Wreckfest 2, Richard Burns Rally and others. Each mod watches its game and sends what the triggers and lights should do to a program named DSX, over the network on your own PC. PadForge can take DSX's place. Turn on **Accept DSX Game Mods** and the mods send to PadForge, which plays their effects on the PlayStation controllers on your virtual controllers.
+Fans have written mods that give games without DualSense support adaptive triggers: the Grand Theft Auto games, Red Dead Redemption 2, Skyrim, Fallout 4, Escape from Tarkov, Forza, Wreckfest 2, Richard Burns Rally and others. Each mod watches its game and sends what the triggers and lights should do to a program named DSX, over the network on your own PC. PadForge can take DSX's place. Turn on **Accept DSX Game Mods** and the mods send to PadForge, which plays their effects on the DualSense and DualShock 4 controllers on your virtual controllers.
 
 PadForge speaks the same interface as DSX and as the open programs that took it up: DualSenseY, DSZ and a fork of DS4Windows. A mod written for any of them works with PadForge unchanged.
 
@@ -33,7 +33,7 @@ DSX and PadForge cannot both listen on one port. With DSX running on 6969 the li
 
 ### Where mods find the port
 
-Mods read the port from a file DSX writes. Mods made for DSX 2 read `C:\Temp\DualSenseX\DualSenseX_PortNumber.txt`, and some of them stop without it. Mods made for DSX 3.1 read `DSX_UDP_PortNumber.txt` in `%LOCALAPPDATA%\DSX` and use 6969 when it is missing. When the server starts, PadForge creates the first file if it is missing and corrects either file if it names another port. It makes the second file only for a port other than 6969, and it leaves both alone while DSX itself is running.
+Mods read the port from a file DSX writes. Mods made for DSX 2 read `C:\Temp\DualSenseX\DualSenseX_PortNumber.txt`, and some of them stop without it. Mods made for DSX 3.1 read `DSX_UDP_PortNumber.txt` in `%LOCALAPPDATA%\DSX` and use 6969 when it is missing. When the server starts, PadForge creates the first file if it is missing and corrects either file if it names another port. It makes the second file only for a port other than 6969. It leaves both alone while DSX itself is running, and leaves a file alone when it or a folder above it is a link to somewhere else.
 
 ### Run a DSX.exe Stand-In
 
@@ -43,9 +43,9 @@ Some mods check that a program named DSX is running before they send anything. D
 
 ## Which controller a mod drives
 
-Mods name the controller they drive by number, and every mod checked for this release sends controller 1 (number 0 in the packets). PadForge counts the virtual controllers that have an online DualSense, DualSense Edge or DualShock 4 on them, in the order of their numbers in the sidebar. A mod's controller 1 is the first of those, its controller 2 the second, and so on. A DualSense on virtual controller 2, behind a wheel on virtual controller 1, is still the mod's controller 1. When that list changes, because a virtual controller is turned on or off or a PlayStation controller arrives or leaves, a mod's effects move at once to the controller its number now names, and the controller they left drops them. A mod that sends to a number past the last of them gets a line that says so, for example *Listening on :6969. GTA5.exe is sending to controller index 1, and no virtual controller with a PlayStation controller on it has that index.*
+Mods name the controller they drive by number, and every mod checked for this release sends controller 1 (number 0 in the packets). PadForge counts the virtual controllers that have an online DualSense, DualSense Edge or DualShock 4 on them, a DualShock 4 through Sony's wireless adapter included, in the order of their numbers in the sidebar. A mod's controller 1 is the first of those, its controller 2 the second, and so on. A DualSense on virtual controller 2, behind a wheel on virtual controller 1, is still the mod's controller 1. When that list changes, because a virtual controller is turned on or off or one of those controllers arrives or leaves, a mod's effects move at once to the controller its number now names, and the controller they left drops them. A mod that sends to a number past the last of them gets a line that says so, for example *Listening on :6969. GTA5.exe is sending to controller index 1, and no virtual controller with a DualSense or DualShock 4 on it has that index.*
 
-What a mod sets goes to every PlayStation controller on that virtual controller:
+A DualShock 3 takes none of it. What a mod sets goes to every DualSense, DualSense Edge and DualShock 4 on that virtual controller:
 
 | | DualSense and DualSense Edge | DualShock 4 |
 |---|---|---|
@@ -58,7 +58,7 @@ A mod's lightbar color also reaches the mice, keyboards and lighting rows this v
 
 An Xbox controller with impulse triggers plays a mod's trigger vibrations on them when **Translate Adaptive Trigger Vibrations** is on, in the [Impulse Triggers](impulse-triggers.md) card of the controller page's **Rumble & Haptics** section. Resistance has no impulse equivalent.
 
-A Flydigi Apex pad on that virtual controller plays a mod's trigger effects the way it plays a game's: as resistance on an Apex 4 or Apex 5, rendered as vibration on an Apex 6 Pro. It plays them only on a virtual controller that also has a PlayStation controller on it, since a mod's numbers count only those. No Flydigi pad was run with this build.
+A Flydigi Apex pad on that virtual controller plays a mod's trigger effects the way it plays a game's: as resistance on an Apex 4 or Apex 5, rendered as vibration on an Apex 6 Pro. It plays them only on a virtual controller that also has a DualSense or DualShock 4 on it, since a mod's numbers count only those. No Flydigi pad was run with this build.
 
 ### Trigger thresholds
 
@@ -79,7 +79,7 @@ When they end, your own settings return: the trigger settings in the [Adaptive T
 
 ### What you see while a mod holds something
 
-- On the [Devices](devices.md) page, the selected controller names the program and what it sets, such as *GTA5.exe is setting this controller's triggers and lights*, with a **Clear Mod Effects** button below. A mouse, keyboard or lighting row the virtual controller lights reads *GTA5.exe is setting this device's lights*.
+- On the [Devices](devices.md) page, the selected controller names the program and what it sets, such as *GTA5.exe is setting this controller’s triggers and lights*, with a **Clear Mod Effects** button below. A mouse, keyboard or lighting row the virtual controller lights reads *GTA5.exe is setting this device’s lights*.
 - On the virtual controller's page, the **Adaptive Triggers** and **Impulse Triggers** cards in **Rumble & Haptics** and the **Lighting** card in **Lights & Sound** each show an orange line while a mod sets something there.
 
 ### Games and mods together
@@ -115,4 +115,4 @@ See the technical page, [Game Mods Internals](../reference/game-mods-internals.m
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

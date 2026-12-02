@@ -40,7 +40,7 @@ Select the row on the [Devices](devices.md) page and a **Key Depth** panel repla
 <!-- SCREENSHOT: devices-analog-keyboard -->
 ![An analog keyboard's row selected on the Devices page](../images/devices-analog-keyboard.png)
 
-The row has no Hide from Games, Consume Mapped Inputs (Hooks) or Input Mode settings. It reads a vendor interface beside the keyboard, and hiding that interface would hide it from the keyboard's own software too, which a Razer keyboard needs before it reports any depth.
+The row has no **Hide from Games (HidHide)** or **Consume Mapped Inputs (Hooks)** switch. It reads a vendor interface beside the keyboard, and hiding that interface would hide it from the keyboard's own software too, which a Razer keyboard needs before it reports any depth.
 
 ---
 
@@ -240,4 +240,4 @@ Keyboards that send the 0xA0 depth event without being asked, the MCHOSE Jet 75 
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

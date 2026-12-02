@@ -21,7 +21,7 @@
 
 The **Adaptive Triggers** card sits in the **Rumble & Haptics** section of a controller's page. It follows the device picked in the **Driven by** row of the controller's header, the same way the [Lighting](lighting.md) card does, so its chip reads **This device**. It appears when that device is a DualSense or DualSense Edge and hides for anything else. On a slot with a DualSense plus another pad, the card hides while the other pad is selected. Pick the DualSense in the Driven by row again and the card comes back.
 
-A [Flydigi Apex](flydigi-apex.md) 4, 5 or 6 Pro gets the card too. An Apex 4 and 5 play the effects with their force triggers. An Apex 6 Pro's triggers vibrate and do not resist, so each effect plays as a vibration that follows what the effect does. The card title's tooltip says which.
+A [Flydigi Apex](flydigi-apex.md) 4, 5 or 6 Pro gets the card too. An Apex 4 and 5 play the effects with their force triggers. An Apex 6 Pro's triggers vibrate and do not resist, so each effect plays as a vibration that follows what the effect does. The card title's tooltip says which. No Flydigi pad was run with this build.
 
 These settings drive the trigger when no game is writing to it. A game that programs the triggers itself writes through a separate path, and its effects override this card while it runs.
 
@@ -133,6 +133,29 @@ unchanged.
 
 ---
 
+## How a PlayStation pad's trigger press is read
+
+This part is about trigger input, not effects. It covers every pad SDL reads through its PS4 and PS5 drivers: the DualShock 4, the DualSense, the DualSense Edge, and third-party pads and fightsticks that identify as one of them.
+
+Each report from such a pad carries L2 and R2 twice: an analog value from 0 to 255, and a digital bit. Some fightsticks set only the bit and leave the value at 0, so SDL read a set bit with the value at 0 as a full press. A pad with analog triggers that sets the bit one report before its value moves then read as fully pressed for one report at the start of a press (#618).
+
+The bundled SDL now works out each trigger's kind from its reports, starting over each time it opens the pad:
+
+- A value above 0 makes the trigger analog. From then on the value alone counts and the bit is ignored.
+- A set bit with the value at 0 leaves the trigger where it was for that report. If the next report still has the bit set and the value at 0, the trigger is digital and reads as fully pressed while the bit is set. If the bit is clear, the kind stays open.
+- A trigger that no report settles within 50 ms turns digital, for a stick that sends a report only when an input changes.
+- A digital trigger that later sends a value above 0 turns analog.
+
+Limits:
+
+- On a stick that sets only the bit, the first press after the pad opens reads one report late, or 50 ms late on a stick that reports only on a change.
+- A pad whose bit leads its value by two or more reports still reads one full press on its first press after it opens.
+- No pad that sets its bit ahead of its value was run with this build. The reports of the pad behind #618 were never captured, so a one-report lead is the likely cause, not a measured one.
+
+The rule is in the SDL fork's `SDL_hidapi_ps_trigger.h`, and [SDL3 Integration](../reference/sdl3-integration.md) lists the fork's change.
+
+---
+
 ## Tips
 
 - For Multiple-Position Feedback, narrow the Range to a partial span (such as 20% to 60%) to feel the bumps. The default 0% to 100% range spreads them across the whole pull and can feel like one rough surface.
@@ -153,4 +176,4 @@ unchanged.
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

@@ -1,6 +1,6 @@
 # Switching from Another Tool
 
-*Moving a working setup from Steam Input, DS4Windows, reWASD or SimHub to PadForge, one game at a time, with a way back at every step.*
+*Moving a working setup from Steam Input, DS4Windows, reWASD, DSX or SimHub to PadForge, one game at a time, with a way back at every step.*
 
 Move one game at a time. Keep the old tool, its configuration and the game's bindings until PadForge does everything the game needs, and decide up front which jobs stay with the old tool. These steps follow PadForge's documentation and the other tools' own guides. No full migration was run while writing them, so test each step in your own setup.
 
@@ -119,7 +119,7 @@ For the trial, close the game and exit DS4Windows, plus any separate VIIPER tray
 
 ### Import it
 
-On the Profiles page, click **Get Profiles**, open **Import a File**, click **Import…**, and pick the profile's `.xml` in DS4Windows' `Profiles` folder. The dialog lists that folder among its places. Keep `Actions.xml` and `Auto Profiles.xml` one folder above it, where DS4Windows writes them: the import reads its special actions from the first and the profile's games from the second. Read every **Clean**, **Partial** and **Skipped** line before you click **Import**. The new profile reads your controller once you assign it to the profile's slots under **Used By** on the Devices page. More: [Import from reWASD and DS4Windows](profile-import.md).
+On the Profiles page, click **Get Profiles**, open **Import a File**, click **Import…**, and pick the profile's `.xml` in DS4Windows' `Profiles` folder. The dialog lists that folder among its places. Keep `Actions.xml` and `Auto Profiles.xml` one folder above it, where DS4Windows writes them: the import reads its special actions from the first and the profile's games from the second. Read every **Clean**, **Partial** and **Skipped** line before you click **Import**. The new profile reads your controller once you assign it to the profile's slots under **Used By** on the Devices page. More: [Import from reWASD, DS4Windows and DSX](profile-import.md).
 
 ### Fill the gaps by hand
 
@@ -154,7 +154,7 @@ For the trial, use reWASD's [Tray Agent](https://help.rewasd.com/interface/tray-
 
 ### Import it
 
-On the Profiles page, click **Get Profiles**, open **Import a File**, click **Import…**, and pick the `.rewasd` config. The dialog lists reWASD's shared `Profiles` folder among its places. The preview marks every binding **Clean**, **Partial** or **Skipped** with its reason. Shifts become shift layers, press types become macro fire modes, and unmapped keys ask for **Consume Mapped Inputs (Hooks)** on the keyboard or mouse. Keyboard and mouse inputs work as soon as the profile loads. Assign your controller to its slots under **Used By** on the Devices page. More: [Import from reWASD and DS4Windows](profile-import.md).
+On the Profiles page, click **Get Profiles**, open **Import a File**, click **Import…**, and pick the `.rewasd` config. The dialog lists reWASD's shared `Profiles` folder among its places. The preview marks every binding **Clean**, **Partial** or **Skipped** with its reason. Shifts become shift layers, press types become macro fire modes, and unmapped keys ask for **Consume Mapped Inputs (Hooks)** on the keyboard or mouse. Keyboard and mouse inputs work as soon as the profile loads. Assign your controller to its slots under **Used By** on the Devices page. More: [Import from reWASD, DS4Windows and DSX](profile-import.md).
 
 ### Fill the gaps by hand
 
@@ -178,6 +178,37 @@ For a soft press and a full press on an analog key, decide whether the soft acti
 Test each device alone, then a chord across devices. Check sticks and triggers at rest, partway and at full travel. Turn on the profile's game executables only after loading it by hand works, then move focus in and out of the game and check that the old reWASD config does not come back.
 
 To go back, leave the game, exit PadForge from the tray, restore hiding and startup settings, open reWASD, select the saved config and turn **Remap** on.
+
+## From DSX
+
+### Capture the profile
+
+DSX 3.1 and later save each profile as a `.dsx` file in `DSX_Savefile\Configuration Files\Controller Profiles` inside DSX's folder, `steamapps\common\DSX` in your Steam library. `Devices Info\DevicesInfoList.json` beside that folder records which controller uses which profile. Back up both. Note the virtual controller each profile emulates, its game feedback passthrough switches, and the game mods you run for DSX.
+
+For the trial, close the game and exit DSX from its tray icon. DSX rewrites its profile files when it exits, so the file then holds the settings DSX had.
+
+### Import it
+
+On the Profiles page, click **Get Profiles**, open **Import a File**, click **Import…**, and pick the `.dsx` file. The dialog lists DSX's profile folder among its places when DSX is installed through Steam. The preview marks every setting **Clean**, **Partial** or **Skipped** with its reason. The virtual controller, dead zones, adaptive triggers, stick, motion and touchpad modes, the lightbar and the player and mic LEDs come across. Assign your controller to the profile's slots under **Used By** on the Devices page. More: [Import from reWASD, DS4Windows and DSX](profile-import.md).
+
+### Fill the gaps by hand
+
+DSX publishes no numbers for the buttons of its Button Mapping, so only bindings on the D-pad come across. Every other binding is a **Skipped** line that says what it sent, such as LWin + D. Rebuild each one on its button as a mapping row or a macro. DSX's mouse, scroll and motion speeds carry no unit, so set them on the slot.
+
+A game mod made for DSX keeps working with no DSX installed. Turn on **Accept DSX Game Mods** on the Game Mods page, under Extras. More: [Game Mods](../features/game-mods.md).
+
+| DSX | In PadForge | Match |
+|---|---|---|
+| A Button Mapping binding | A mapping row or a macro | The button, the hold and the turbo timing |
+| An adaptive trigger preset | A macro to bind | The button that switched to it |
+| Motion to a stick | Gyro rows on that stick | The speed and which way each axis turns |
+| A game mod for DSX | Accept DSX Game Mods | The mod's trigger effects and lights |
+
+### Test it, then keep it or go back
+
+Check each binding you rebuilt, both triggers' effects, the lightbar and the gyro's direction. Restart the game after changing the controller type it sees. With DSX's passthrough switches on, the game set the lightbar, the LEDs and the adaptive triggers, and PadForge leaves them to the game the same way, so check them in the game.
+
+To go back, leave the game, exit PadForge from the tray, start DSX and select the saved profile.
 
 ---
 
@@ -236,8 +267,8 @@ Keep a copy of the profile before opening it in an older PadForge. An older buil
 | Reconnect | Reconnect the controller | The same route comes back |
 | Way back | Restore the old setup | The original behavior returns |
 
-Mark a check "not tested" when you lack the hardware or the game. When a required behavior fails, stop adding and keep the last working stage, or restore the old setup. Click **Save Snapshot** right after a failure and note the time and the exact step. More: [Logs and diagnostics](../troubleshooting.md#logs-and-diagnostics).
+Mark a check "not tested" when you lack the hardware or the game. When a required behavior fails, stop adding and keep the last working stage, or restore the old setup. Click **Save a Snapshot…** in Settings right after a failure and note the time and the exact step. More: [Logs and diagnostics](../troubleshooting.md#logs-and-diagnostics).
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

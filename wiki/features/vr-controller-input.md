@@ -63,6 +63,8 @@ PadForge suggests bindings for three interaction profiles and the runtime picks 
 
 A controller the runtime maps to the simple profile reports far fewer controls, because that profile has only two buttons beside its grip and aim poses. There is no stick, no trigger and no grip in it, so those axes stay at rest and Primary and Menu are the only buttons that move.
 
+On Touch controllers the right row's Menu Button never presses: PadForge binds no menu input on the right Touch controller.
+
 ---
 
 ## Mapping it
@@ -90,4 +92,4 @@ The row stays online while **Enable OpenXR Headset Input** is on, so mappings ca
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

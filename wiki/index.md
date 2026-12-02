@@ -30,7 +30,7 @@ does.</p>
   <a href="guides/">
     <span class="pf-eyebrow">Do a thing</span>
     <h3>Guides</h3>
-    <p>Task-by-task walkthroughs. Import a Steam, reWASD or DS4Windows config, aim with gyro, build macros, use your phone as a controller.</p>
+    <p>Task-by-task walkthroughs. Import a Steam, reWASD, DS4Windows or DSX config, aim with gyro, build macros, use your phone as a controller.</p>
   </a>
   <a href="features/">
     <span class="pf-eyebrow">Every control</span>
@@ -71,12 +71,20 @@ does.</p>
 - **Beyond the controller.** An [On-Screen Keyboard](features/on-screen-keyboard.md)
   you steer from a controller, a [Screen Overlay](features/screen-overlay.md) above
   other windows, a [Crosshair](features/crosshair.md) and a
-  [Magnifier](features/magnifier.md) over a game, and
-  [Twitch Chat](features/twitch-chat.md) commands that press a controller's buttons.
-- **Config import.** Bring an existing Steam Input, reWASD or DS4Windows
+  [Magnifier](features/magnifier.md) over a game, a
+  [Touch Controller](features/touch-controller.md) you build for a touch screen,
+  [Connection Overlays](features/connection-overlays.md) that name a device as it
+  comes and goes, and [Twitch Chat](features/twitch-chat.md) commands that press
+  a controller's buttons.
+- **Automation.** Launchers, [scripts](features/scripts.md) and
+  [assistants](features/assistants.md) work PadForge at a level you set on its
+  [Automation](features/automation.md) page, [plugins](features/plugins.md) add
+  devices of their own, and [command-line switches](reference/command-line.md)
+  reach a running copy.
+- **Config import.** Bring an existing Steam Input, reWASD, DS4Windows or DSX
   config across. Each setting PadForge can carry lands on a control you can
   edit, and the rest is listed with the reason. [Steam Workshop import](guides/steam-workshop-import.md) browses
-  community layouts, and [Import from reWASD and DS4Windows](guides/profile-import.md)
+  community layouts, and [Import from reWASD, DS4Windows and DSX](guides/profile-import.md)
   reads a profile file after a preview of what came across.
 - **Thirteen starter profiles.** Ready-made layouts for desktop use,
   WASD shooters, emulation, racing, space sims, and gyro aim. Load one
@@ -85,4 +93,4 @@ does.</p>
 PadForge is free, and its source is available under CC BY-NC-SA 4.0. The code, issues, and releases live at
 [github.com/hifihedgehog/PadForge](https://github.com/hifihedgehog/PadForge).
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

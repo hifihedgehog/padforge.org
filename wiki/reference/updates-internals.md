@@ -8,7 +8,9 @@ For the user-facing side see [Updates](../features/updates.md).
 | --- | --- |
 | `PadForge.App/Services/UpdateService.cs` | The check, the download and its checksum, the record of an install waiting for the next launch, the handover to the helper, the swap, the lease, and the cleanup. |
 | `PadForge.App/Services/UpdateController.cs` | The Updates card and the About page's update line: the timer, Check Now, Install and Restart, Release Notes, the background download, and every status line. UI thread only. |
+| `PadForge.App/Program.cs` | `Main`: a start without rights leaves while an update's lease stands, before it asks Windows for rights. |
 | `PadForge.App/App.xaml.cs` | `OnStartup`: helper mode, the lease check, the single-instance lock, and the waiting install. The helper's two dialogs. |
+| `PadForge.App/Common/CommandLineSwitches.cs` | `StartOptionsOnly`, the switches an install from the card hands on. |
 | `PadForge.App/PadForge.App.csproj` | `StampBuildIdentity`, which writes the build's commit count and hash into the assembly. |
 | `.github/workflows/build.yml` | The rolling dev release the pre-release channel reads. |
 
@@ -102,7 +104,7 @@ Windows will not overwrite an exe while it runs. PadForge follows two references
 PadForge.exe --apply-update <installed exe> <this PID> --handshake <attempt> <SHA-256> <commit or -> [original arguments]
 ```
 
-The commit is the one the offer named, a dev build's or a replaced release's, or `-` when it named none. The original arguments come from `App.StartupArgs`, without any `--updated` marker a previous update left.
+The commit is the one the offer named, a dev build's or a replaced release's, or `-` when it named none. The original arguments depend on who starts the install. **Install and Restart** passes `UpdateController.RelaunchArgs()`: the start options among `App.StartupArgs` (`CommandLineSwitches.StartOptionsOnly`), which are `--profile`, `--default-profile`, `--engine`, `--controllers`, `--slot`, `--show`, `--minimized`, `--tray` and `--maximized`. A one-time order such as `--record` or `--snapshot` has already run and is not repeated. The install at the next launch (`TryStartPendingInstall`) passes every switch of that start, since none of them has run yet. Neither passes an `--updated` marker a previous update left.
 
 The helper has 60 seconds (`HelperReadyTimeout`) to set Ready. If it does not, exits first, or the operation is canceled, it is killed and waited for up to ten seconds, and unless the operation was canceled, the card says why. A helper that will not stop is reported as `HelperFailure.NotStopped`. Once Ready is set, `UpdateController` sets Commit on the UI thread and exits through the app's normal shutdown. The channel switch also runs on that thread, so a change to Include Pre-Releases lands either before the commit, which it then stops, or after it, when PadForge is already on its way out.
 
@@ -111,7 +113,7 @@ The helper has 60 seconds (`HelperReadyTimeout`) to set Ready. If it does not, e
 `App.OnStartup` calls `TryRunApplyMode` before the lease check and the single-instance lock, because the old copy still holds that lock while it closes. When the first argument is `--apply-update`, the process is the helper and never goes on to start PadForge from the staging folder.
 
 1. **Right build.** When the offer named a commit, the helper compares it with its own stamped commit, which must be at least as long and start with it. Anything else exits with code 3 (`WrongBuildExitCode`), and the old copy reports that the download is a different build from the one the update names. This catches a tag moved before its file was replaced, or a dev title published before its zip.
-2. **Lease.** It creates the named mutex `Global\PadForge_UpdateLease_<install key>` exclusively. Global, so a launch in another session sees it too. A second helper for the same exe finds it taken and stops before it reports ready, and an ordinary launch of that exe (`IsUpdateInProgress` in `OnStartup`) leaves quietly while the lease exists.
+2. **Lease.** It creates the named mutex `Global\PadForge_UpdateLease_<install key>` exclusively. Global, so a launch in another session sees it too. A second helper for the same exe finds it taken and stops before it reports ready, and an ordinary launch of that exe leaves quietly while the lease exists: `Program.Main` checks `IsUpdateInProgress` before a start without rights asks for them, so no UAC prompt holds the exe being replaced, and `OnStartup` checks it again.
 3. **Handshake.** It sets Ready and waits for Commit for as long as the old copy runs. The old copy exiting without a commit means install nothing.
 4. **Wait for the old copy.** Every two minutes (`OldCopyNoticeInterval`) it asks whether to keep waiting, in a small window that answers itself once the old copy exits. Cancel skips the update, and PadForge still starts again once the old copy has closed.
 5. **Swap.** `Swap` copies the installed exe into `recovery-<attempt>` and checks it against its hash, then copies itself over the installed exe and checks that against the payload hash. If the second step fails, the old exe goes back and is checked again. Each step makes up to 60 attempts, 500 ms apart, while antivirus or the loader holds a file, and no retry writes over the only good copy.
@@ -202,4 +204,4 @@ Tests: `UpdateServiceTests`, `UpdateControllerTests` and `UpdateStatusCultureTes
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

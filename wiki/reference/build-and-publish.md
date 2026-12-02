@@ -13,6 +13,8 @@ PadForge.sln
 │   ├── Data/                 PadSetting, UserDevice, UserSetting
 │   ├── Flydigi/              Flydigi Apex protocol, trigger effects, screen format (#586)
 │   ├── Haptics/, Menus/, Mouse/, Touchpad/
+│   ├── Privacy/              The scrubber that replaces private values in a problem recording (#600)
+│   ├── Recording/            A problem recording's format: codec, reader, summary (#600)
 │   ├── RemoteLink/           Pairing and transport for the Remote Link feature
 │   └── Properties/           AssemblyInfo.cs
 │
@@ -21,7 +23,8 @@ PadForge.sln
 │   ├── Search/               Search's index, matcher and navigator (#574)
 │   ├── Views/                XAML pages and code-behind
 │   ├── ViewModels/           MVVM ViewModels
-│   ├── Services/             InputService, SettingsService, DeviceService, etc.
+│   ├── Services/             InputService, SettingsService, DeviceService, etc., and the
+│   │                         Automation/, Plugins/, Install/, Catalog/ and TouchController/ folders
 │   ├── Themes/               WPF resource dictionaries
 │   ├── WebAssets/             HTML/CSS/JS for browser virtual controller
 │   ├── VoiceModels/          Embedded Vosk model zip for voice macros
@@ -56,7 +59,10 @@ PadForge.sln
 │                             process against the bundled x64 SDL3.dll
 ├── PadForge.DsxStandIn/      The DSX.exe stand-in for DSX game mods (net462 WinExe, assembly name DSX).
 │                             PadForge.App builds it and embeds the exe
+├── PadForge.PluginProbe/     Console helper (net10.0) that compiles the plugin kit's C# file, so a kit
+│                             that would not build fails the build. PadForge.Tests starts it as a plugin
 │
+├── skills/padforge/          PadForge's own skill for assistants, embedded in the exe (#600)
 ├── docs/                     ui-exposure-ledger.md
 ├── screenshots/              Captured UI images the README uses
 ├── .github/                  Issue templates, the build workflow, and the issue and discussion automation workflows
@@ -72,6 +78,8 @@ PadForge.sln
     ├── SteamWorkshopSmoke/   Manually-run smoke harness for the live Steam network paths
     ├── SteamWorkshopSweep/   Wild-corpus regression sweep for the Workshop config translator
     ├── WdgProbe/             Runs the app's own ACPI _WDG / WMI learner path outside the app
+    ├── OutputFamilyProbe/    Creates one virtual controller of each family through PadForge's own code
+    │                         and reads what Windows delivers
     ├── combomeasure/         WPF width-measurement harness for the pad page's lighting pickers, every language
     ├── rowmeasure/           WPF width-measurement harness for fixed-size rows, every language
     ├── l10n/                 Translation checker, resx writer, and the rules every translation passes
@@ -130,7 +138,7 @@ Output: `PadForge.App/bin/Release/net10.0-windows10.0.26100.0/win-x64/publish/`
 
 | File | Description |
 |------|-------------|
-| `PadForge.exe` | about 297 MB, single-file self-contained. The only file in the publish directory |
+| `PadForge.exe` | single-file self-contained, about 297 MB for the x64 publish of 6.0.0. The only file in the publish directory |
 
 For Windows on ARM (since 4.5.1), add the runtime identifier:
 
@@ -156,14 +164,14 @@ Runs both xunit suites in the solution:
 
 | Project | Covers | Notes |
 |---------|--------|-------|
-| `PadForge.Tests` | App + Engine | References the same pre-built `HIDMaestro.Core.dll` the App uses (the FFB decoder tests construct SDK types) |
+| `PadForge.Tests` | App + Engine | References the same pre-built `HIDMaestro.Core.dll` the App uses (the FFB decoder tests construct SDK types). Builds `PadForge.NativeChecks` and `PadForge.PluginProbe` without taking their assemblies, and starts them as child processes |
 | `PadForge.SteamWorkshop.Tests` | Workshop client | Offline only: VDF fixtures under `Fixtures/`, hand-reviewed translation snapshots under `Golden/`. No test touches the live Steam network |
 
 The live Steam network paths are exercised by the manually-run `tools/SteamWorkshopSmoke` harness instead.
 
 ### What the tests leave alone
 
-A test run leaves the PC it runs on as it found it, apart from files in the temp folder, and reaches no other program or machine. Every call in the app, the engine and the workshop library that would change it is refused in the test process, by a flag that only a test assembly sets in a `[ModuleInitializer]`. The flags are false in the app, where each call runs as written. A test hands the code a fake, a seam, a path of its own, or a server of its own on 127.0.0.1. Reads of the PC are not refused, and neither are the app's own files in its own folders. The one read refused is the device tree walk behind a device's link (`DeviceTransport`), so a row's link is what its path and ids say on any machine the tests run on.
+A test run leaves the PC it runs on as it found it, apart from files in the temp folder, and reaches no other program or machine. Every call in the app, the engine and the workshop library that would change it is refused in the test process, by a flag that only a test assembly sets in a `[ModuleInitializer]`. The flags are false in the app, where each call runs as written. A test hands the code a fake, a seam, a path of its own, or a server of its own on 127.0.0.1. Reads of the PC are not refused, and neither are the app's own files in its own folders, with these exceptions. The device tree walk behind a device's link (`DeviceTransport`) is refused, so a row's link is what its path and ids say on any machine the tests run on. A problem recording made in a test reads no driver state, no Application log, no Downloads folder and no controller through XInput, DirectInput or Raw Input, and an install names no folder of the bench's own user. Each of those answers from a test's own seam or not at all.
 
 The refusals matter most in a mutation run, which builds the code with one check removed and so runs code no test ran before. Such a build started SteamVR from the test process on 2026-10-11 and again on 2026-10-12.
 
@@ -206,6 +214,18 @@ The refusals matter most in a mutation run, which builds the code with one check
 | Windows' full-screen magnifier zoom (#585) | `MagnifierNative` | `TestHostFenceTests` |
 | `xinput1_4.dll` loaded for OpenXInput's slot identity call (#583) | `XInputSlotIdentity` | `TestHostFenceTests` |
 | The GameInput service, which HIDMaestro's context asks `sc.exe` about and starts as it is built | A flag inside the HIDMaestro SDK, set through reflection by `GameInputServiceOffLimits` | `TestHostFenceTests` |
+| The Automation pipe of a PadForge running on the PC, served in its place or opened by the copy an assistant starts (#600) | `AutomationPipe`, `PipeOwner` | `TestHostFenceTests`, `AutomationPipeTests` |
+| A PadForge running on the PC: its windows looked up or posted to, its lock opened, its exit waited for (#600) | `RunningCopy` | `TestHostFenceTests` |
+| The console of whatever started the tests, and a message box | `CallerConsole` | `TestHostFenceTests` |
+| A copy of the exe started with administrator rights | `StartWithRights` | `TestHostFenceTests` |
+| A plugin started from anywhere but the test host's own folder (#600) | `PluginLauncher` | `TestHostFenceTests`, `PluginLauncherTests` |
+| A tunnel program for the web helper (#600) | `WebTunnels` | `TestHostFenceTests` |
+| The bench user's own folders named for an install, and any program an install starts (#600) | `UserFolders`, `UserInstall` | `TestHostFenceTests` |
+| A recording written to the bench's temp folder, the Downloads folder read, the Application log read for crashes (#600) | `RecordingFolder`, `NativeCrashRecord` | `TestHostFenceTests` |
+| A controller read through XInput, a force-feedback device asked through DirectInput, a game controller looked up in Raw Input, while a test records (#600) | `XInputReadBack`, `ForceActuators`, `RecorderReaders` | `TestHostFenceTests` |
+| A dialog placed on a monitor, where the desktop's clicks would reach it | `DialogWindow` | `TestHostFenceTests`, `DialogFrameTests` |
+| The Touch Controller's Arrange surface and touch windows placed on a monitor (#599) | `TouchControllerArrangeWindow`, `TouchControllerOverlay` | `TestHostFenceTests` |
+| A Raw Input usage registered or taken away by the precision touchpad reader or the Raw Input listener | `PrecisionTouchpadReader`, `RawInputListener` | `TestHostFenceTests`, `RawInputMousePauseTests` |
 
 `TestHostFenceTests` also lists every call of a kind that reaches the machine: process starts, clipboard writes, input imports, `CreateFile` imports, pipes, sound outputs, libraries loaded by path, and network clients. `TestHostListenerTests` lists every socket. A new call of one of those kinds fails its list until it is read and either given a refusal or entered as one that needs none.
 
@@ -269,13 +289,13 @@ Nobody publishes `libvosk.dll` for Windows ARM64. Vosk's maintainer wrote the re
 
 Four more features load a library the vendor's own software installs, and PadForge has no gate for them because the load itself answers. `LogitechGkey.dll` comes in x64 and x86 only (`LogitechGKeyCatalog`), and the SteamVR input service loads `bin\win64\openvr_api.dll` (`OpenVrConsumerService`), so an ARM64 process gets neither. The Logitech LED engine, which paints the LIGHTSYNC row's devices and any Logitech device a virtual controller lights while G HUB or Logitech Gaming Software runs (#494), and the OpenXR runtime are whatever the registry names, so they work in an ARM64 process only if the vendor registers an ARM64 one. None of these crashes the app. G-keys and OpenXR each show a status line. The LED SDK worker logs the failed load and tries again every 30 seconds while something assigned needs it, and the SteamVR input service logs the failed load and keeps retrying.
 
-One more ARM64 piece lives in the SDL fork. Its Xbox Elite paddle reader (`SDL_XINPUT_PADDLES`) builds for x64 and, since fork commit d0c7ef5cda, for ARM64. It has two routes. The Bluetooth route uses public WinRT calls. The USB and Xbox Wireless Adapter route reads an undocumented format from the Windows GameInput service, so the fork switches it on only where the files behind that format belong to a version family it has read, by product version: `GameInputSvc.exe` and `GameInput.dll` 0.2309.26100 from revision 8875, `Windows.Gaming.Input.dll` 10.0.26100 from 8737 and `drivers\xboxgip.sys` 10.0.26100 from 8972. `GameInputRedist.dll` is optional, and must be major version 3 when it is there. That is Windows 11 24H2 or 25H2 at build 26100.8973 or 26200.8973 (July 28, 2026) or later. On Windows 10 and older Windows 11 the route stays off, and paddles are read over Bluetooth only. The version resource carries no architecture, so one table serves x64 and ARM64. Until fork commit 178da5a25a the check was five exact file hashes. They matched the Windows updates dated 2026-08-27 to 2026-09-14 with GameInput redistributable 3.3.221.0, and no ARM64 installation (hifihedgehog/SDL#32). When the route stays off, the joystick's `SDL.joystick.xinput.paddle.error` property holds the reason. PadForge does not read it yet.
+One more ARM64 piece lives in the SDL fork. Its Xbox Elite paddle reader (`SDL_XINPUT_PADDLES`) builds for x64 and, since fork commit d0c7ef5cda, for ARM64. It has two routes. The Bluetooth route uses public WinRT calls. The USB and Xbox Wireless Adapter route reads an undocumented format from the Windows GameInput service, so the fork switches it on only where the files behind that format belong to a version family it has read, by product version: `GameInputSvc.exe` and `GameInput.dll` 0.2309.26100 from revision 8875, `Windows.Gaming.Input.dll` 10.0.26100 from 8737 and `drivers\xboxgip.sys` 10.0.26100 from 8972. `GameInputRedist.dll` is optional, and must be major version 3 when it is there. That is Windows 11 24H2 or 25H2 at build 26100.8973 or 26200.8973 (July 28, 2026) or later. On Windows 10 and older Windows 11 the route stays off, and paddles are read over Bluetooth only. The version resource carries no architecture, so one table serves x64 and ARM64. Until fork commit 178da5a25a the check was five exact file hashes. They matched the Windows updates dated 2026-08-27 to 2026-09-14 with GameInput redistributable 3.3.221.0, and no ARM64 installation (hifihedgehog/SDL#32). When the route stays off, the joystick's `SDL.joystick.xinput.paddle.error` property holds the reason. PadForge shows that reason on the device's panel.
 
 The reader is C++, so `SDL3.dll` imports `msvcp140.dll` on both architectures, and `vcruntime140_1.dll` on x64, where that file's exception handler exists. Neither `msvcp140.dll` nor `vcruntime140.dll` carries an `Exists` condition, so a missing one stops the build and names it. `BundledSdlRuntimeImportsTests` reads each bundled `SDL3.dll` for the runtime DLLs it names and fails when one is not in that architecture's `Resources/VisualCpp` folder. It was written before the ARM64 reader was delivered and failed on that delivery, which is how the ARM64 `msvcp140.dll` came to be bundled with it.
 
 Vosk's NuGet targets add their win-x64 natives whenever the BUILD machine is Windows, whatever the target. `DropX64OnlyNativesOnArm64` takes them back out of an ARM64 build, which gets its own `libvosk.dll` from a `Content` item. An ARM64 publish without that file is refused by `RequireBundledNatives`.
 
-Drivers follow the machine. HIDMaestro 2.4.1 and BthPS3 3.2.1 each carry an x64 and an ARM64 payload. On Windows on ARM every HIDMaestro virtual controller is a USB device on usbip-win2's host controller, which HIDMaestro installs in place of its own driver. Both builds embed both BthPS3 payloads, because the driver is chosen by the machine and not by the build. `Ds3DriverInstaller.SignDriverPackage()`, which signs the DualShock 3 WinUSB package and every package `VendorUsbDriverInstaller` writes, writes its catalog for `_v100_ARM64_RS3` on an ARM64 machine (`DriverPackageCatalog.OsAttribute`, fed `RuntimeInformation.OSArchitecture`). The ARM64 attribute names a Windows release, and RS3 is the first on ARM64. Windows MIDI Services needs nothing from the build on either architecture.
+Drivers follow the machine. HIDMaestro 2.4.2 and BthPS3 3.2.1 each carry an x64 and an ARM64 payload. On Windows on ARM every HIDMaestro virtual controller is a USB device on usbip-win2's host controller, which HIDMaestro installs in place of its own driver. Both builds embed both BthPS3 payloads, because the driver is chosen by the machine and not by the build. `Ds3DriverInstaller.SignDriverPackage()`, which signs the DualShock 3 WinUSB package and every package `VendorUsbDriverInstaller` writes, writes its catalog for `_v100_ARM64_RS3` on an ARM64 machine (`DriverPackageCatalog.OsAttribute`, fed `RuntimeInformation.OSArchitecture`). The ARM64 attribute names a Windows release, and RS3 is the first on ARM64. On a PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, Windows refuses that package for its signature. `Ds3DriverInstaller` remembers the refusal until the next start, does not offer the package again, and binds the pad to Windows' own WinUSB driver instead (`BindInboxWinUsb`). No DualShock 3 has been run on ARM64 with this build. Windows MIDI Services needs nothing from the build on either architecture.
 
 ## Project Configuration Details
 
@@ -311,7 +331,7 @@ Settings that matter here:
 | `GenerateAssemblyInfo` | `false` | Uses manual `Properties/AssemblyInfo.cs` |
 | `Nullable` | `disable` | Nullable reference types not used |
 | `AllowUnsafeBlocks` | `true` | Unsafe code in the App project |
-| `StartupObject` | `PadForge.Program` | The process's entry is `Program.Main`. A give-back task's run (`GiveBackRun`) answers there before any WPF assembly loads, because at a boot it runs in a session with no desktop. Every other start goes on to `App` |
+| `StartupObject` | `PadForge.Program` | The process's entry is `Program.Main`, which decides before any WPF assembly loads. A give-back task's run (`GiveBackRun`) answers there, because at a boot it runs in a session with no desktop. A client start (`ClientRun`) hands its switches to the running copy or serves an assistant, with its caller's rights. A start without administrator rights starts the exe again with them (`StartWithRights`). Every other start goes on to `App` |
 
 **WinForms implicit using removal**. Prevents `System.Drawing` / `System.Windows.Forms` ambiguity with WPF types:
 ```xml
@@ -349,7 +369,7 @@ App, Engine, and SteamWorkshop share one version via `SharedVersion.cs` at the r
 
 `SharedVersion.cs` carries `AssemblyVersion` and `AssemblyFileVersion`. The assemblies cannot drift apart because they compile against the same file. `Properties/AssemblyInfo.cs` in the App and the Engine carries the other assembly metadata (title, copyright, COM GUID, and theme info in the App). The SteamWorkshop one carries only `InternalsVisibleTo`. None of them carries version attributes. Every project sets `<GenerateAssemblyInfo>false</GenerateAssemblyInfo>` so the build does not regenerate either file.
 
-**Important:** Edit `SharedVersion.cs` to bump the version. Never re-introduce `AssemblyVersion` to `Properties/AssemblyInfo.cs`. It would override the shared version on whichever assembly carries it and the drift guard breaks. GitHub Releases use git tag names (e.g., `v4.4.0`) as the user-facing version, but the binary's `AssemblyVersion` should match. The current shared version is `6.0.0.0`.
+**Important:** Edit `SharedVersion.cs` to bump the version. Never re-introduce `AssemblyVersion` to `Properties/AssemblyInfo.cs`. It would override the shared version on whichever assembly carries it and the drift guard breaks. GitHub Releases use git tag names (e.g., `v4.4.0`) as the user-facing version, but the binary's `AssemblyVersion` should match. The current shared version is `6.1.0.0`.
 
 ### Build Identity
 
@@ -367,6 +387,7 @@ Every build between two releases carries the same version, so the App also stamp
 | **Concentus** | 2.2.2 | nuget.org | Pure-C# Opus encoder and decoder for the DualSense Bluetooth speaker and microphone streams |
 | **HelixToolkit.Core.Wpf** | 2.27.3 | nuget.org | 3D viewport rendering (OBJ model loading, camera, lighting) |
 | **Microsoft.Windows.CsWinRT** | 2.3.1 | nuget.org | Generates the projection of the in-box `Windows.Devices.Midi2` from `Resources/WinMD` at build time |
+| **ModelContextProtocol.Core** | 2.4.0 | nuget.org | The Model Context Protocol's C# SDK, core package only (Apache-2.0): the server assistants reach over the Automation pipe, and the copy of `PadForge.exe` an assistant starts (#600). It brings the Microsoft.Extensions.AI, Logging and DependencyInjection abstractions. No hosting package and no ASP.NET Core |
 | **Microsoft.Windows.Devices.Midi2** | 1.0.16-rc.3.7 | **nuget-local/** | Projection of the Windows MIDI Services App SDK runtime: Microsoft's install, or the build the Settings card installs |
 | **NAudio.Wasapi** | 2.2.1 | nuget.org | WASAPI capture, playback and endpoint enumeration, Media Foundation decode, and mixing through its NAudio.Core dependency: the controller speaker mirror, macro sounds, voice-macro microphones, bass shakers, and bass-driven rumble detection |
 | **Nefarius.Utilities.DeviceManagement** | 6.1.0 | nuget.org | Driver-store install, class filters, and USB CyclePort for the DualShock 3 Bluetooth stack (same library BthPS3's own installer uses) and for releasing a hidden USB controller |
@@ -375,7 +396,7 @@ Every build between two releases carries the same version, so the App also stamp
 | **Vosk** | 0.3.38 | nuget.org | Offline recognizer for voice macros (Apache-2.0, Alpha Cephei). Phrase-list grammar with an `[unk]` bucket, so non-phrase audio decodes as unknown. Its targets file also copies `libvosk.dll` and the MinGW runtime into the output |
 | **WPF-UI** | 4.3.0 | nuget.org | Fluent Design theme for WPF (dark mode, NavigationView, controls) |
 
-`HIDMaestro.Core` (the virtual controller client) is a project `<Reference>` with a `HintPath` into `Resources/HIDMaestro/`, not a NuGet package. The shipped DLL reports file version `2.3.0.0`. The csproj comment that names the shipped build is hand-maintained, so when the two disagree the DLL's own file version is the authority.
+`HIDMaestro.Core` (the virtual controller client) is a project `<Reference>` with a `HintPath` into `Resources/HIDMaestro/`, not a NuGet package. The shipped DLL reports file version `2.4.2.0`. The csproj comment that names the shipped build is hand-maintained, so when the two disagree the DLL's own file version is the authority.
 
 The App also holds `<ProjectReference>`s to `PadForge.Engine` and `PadForge.SteamWorkshop`, and one to `PadForge.DsxStandIn` that takes no assembly (`ReferenceOutputAssembly="false"`): the `EmbedDsxStandIn` target embeds the exe it builds as `PadForge.DsxStandIn.exe`, and a build without it stops.
 
@@ -610,6 +631,7 @@ HTML/CSS/JS for the browser-based virtual controller. Served at runtime by `WebC
 | `WebAssets/menus.html` | Web Menus: a slot's Touch Grid menus as tiles |
 | `WebAssets/display.html` | The controller picture page for a stream's browser source (#555): a read-only drawing of a slot's controller, lit from its live output |
 | `WebAssets/custom.html` | Custom controller builder UI |
+| `WebAssets/answer.html` | The page a paired phone answers PadForge's automation questions on (#600) |
 | `WebAssets/gamepad.html` | Browser Gamepad page: forwards a controller paired to the phone or built into the handheld |
 | `WebAssets/css/controller.css` | Gamepad styling |
 | `WebAssets/css/layout_view.css` | Styling of the resting controller drawing the home page's cards and the picture page share |
@@ -630,6 +652,28 @@ HTML/CSS/JS for the browser-based virtual controller. Served at runtime by `WebC
 ```
 
 Search (#574) builds its index from the markup of these five pages, read at run time, so the index cannot fall behind a page. Each file is both a WPF `Page` and an embedded resource.
+
+The catalog assistants read (#600) takes the dialogs' markup the same way: `Views\*Dialog.xaml`, `AutomationRequestCard.xaml`, `AddControllerView.xaml`, `SearchPanel.xaml`, `RecordingReviewView.xaml`, `HomePage.xaml`, `AboutPage.xaml` and `MainWindow.xaml`, under `PadForge.CatalogSources.%(Filename)%(Extension)`.
+
+### Automation Files (EmbeddedResource)
+
+What PadForge writes to disk on request (#600). The Automation page in Extras has **Save a Library…** and **Save the Skill as a ZIP…**, and the Plugins page has **Save the Plugin Kit…**:
+
+| Resource | Manifest name | Written by |
+|---|---|---|
+| `Resources/Automation/PadForge.ahk`, `padforge.py`, `PadForge.psm1` | `PadForge.Automation.*` | Save a Library… |
+| `Resources/Plugins/PadForgePlugin.cs`, `PadForgePlugin.csproj`, `build.ps1`, `plugin.py`, `plugin.ps1`, `plugin.ahk`, `README.md`, and `Services/Automation/PipeOwner.cs` | `PadForge.Plugins.*` | Save the Plugin Kit… |
+| `skills/padforge/**/*.md`, `**/*.json` | `PadForge.Assistant.Skill/<path>` | Save the Skill as a ZIP…, and served over the Skills extension |
+
+The plugin kit's C# file is excluded from PadForge's own compile (`<Compile Remove="Resources\Plugins\**" />`). `PipeOwner.cs` is compiled into PadForge and embedded beside the kit, so PadForge and a C# plugin keep one rule of who serves a PadForge pipe. `PadForge.PluginProbe` compiles the kit's file with warnings as errors.
+
+### Controller Database Baseline (EmbeddedResource)
+
+`gamecontrollerdb_baseline.txt` is what the bundled `SDL3.dll` carries of the community controller database, written by `tools/gen_controller_database_baseline.py` at each SDL take (#600). The Controller Database row in Settings, Updates keeps only the rows that are new or changed against it.
+
+### Starter Themes (EmbeddedResource)
+
+`Resources/Themes/*.pftheme`, embedded as `PadForge.Themes.<name>.pftheme` (#591). Each is a theme file, the same file Settings' **Save a Copy…** writes, generated by `tools/gen_starter_themes.py`.
 
 ### Voice Model (EmbeddedResource)
 
@@ -688,6 +732,7 @@ The matching overlay layouts live in `Models2D/ControllerOverlayLayout.cs` as tw
 <Resource Include="Resources\PadForge.ico" />
 <Resource Include="Resources\PadForge-logo.png" />
 <Resource Include="Resources\PadForge-icon.png" />
+<Resource Include="Resources\Fonts\Aurebesh.ttf" />
 ```
 
 | Resource | Purpose |
@@ -695,6 +740,7 @@ The matching overlay layouts live in `Models2D/ControllerOverlayLayout.cs` as tw
 | `PadForge.ico` | Application icon. Declared as `<Resource>`. The taskbar/exe icon is wired separately via `<ApplicationIcon>Resources\PadForge.ico</ApplicationIcon>` in the main PropertyGroup |
 | `PadForge-logo.png` | Brand wordmark image (About page, headers) |
 | `PadForge-icon.png` | Brand app-icon image |
+| `Resources/Fonts/Aurebesh.ttf` | The font Galactic Basic draws the interface in (#590, OFL-1.1, Reserved Font Name AUREBESH), byte for byte the font project's own file, because the license lets it keep that name only unmodified. Its license and attribution sit beside it |
 | `Resources/ControllerIcons.xaml` | XAML vector icon definitions (resource dictionary) |
 
 ## CI/CD (GitHub Actions)
@@ -796,7 +842,7 @@ The script does not build. Run `dotnet publish -c Release` first. It checks for 
 
 PadForge creates `PadForge.xml` alongside the executable to store settings, mappings, and profiles. An unhandled exception appends to `crash.log` in the same directory (`App.xaml.cs`, `AppDomain.CurrentDomain.BaseDirectory`). Those two files are the only ones PadForge is allowed to write beside the exe.
 
-PadForge always requests administrator privileges on startup (declared in `app.manifest` as `requireAdministrator`). HIDMaestro / HidHide management and the MIDI runtime's install and uninstall run inside the already-elevated process.
+PadForge runs with administrator rights. `app.manifest` declares `asInvoker`, because a start that hands its switches to the running copy, or serves an assistant, answers on its caller's console, which a copy Windows raised through its prompt cannot reach. The start that is the app asks Windows for the rights itself, once, with the same prompt (`Services/StartWithRights.cs`), and a start that already has them asks for nothing. HIDMaestro / HidHide management and the MIDI runtime's install and uninstall run inside the elevated process.
 
 ## Release Workflow
 
@@ -862,9 +908,10 @@ Standalone diagnostic utilities and development scripts. None of the tool projec
 | **combomeasure** | `cd tools/combomeasure && dotnet run` | net10.0-windows (WPF) | WPF-UI 4.3.0 | Renders the real WPF-UI ComboBox with the app's style and font, then reads back `ActualWidth` per option in every language `Languages.tsv` lists, a string a partial translation leaves out measured in English as the window shows it. Lists every option wider than the picker `PadPage.xaml` gives it, by language and key |
 | **rowmeasure** | `cd tools/rowmeasure && dotnet run` | net10.0-windows (WPF) | WPF-UI 4.3.0 | The same measurement for the fixed-size rows the 2026-09-15 audit flagged: the Profiles shortcut row, the raw hat strip, the equalizer row and its headings, the gesture recorder's hint and the pad page's first tier, in every language `Languages.tsv` lists. Reads each element's desired width, margin included, and lists every equalizer option and heading wider than its column, by language and key |
 | **PersonaVerify** | `dotnet run --project tools/PersonaVerify -- [diagLogPath]` | net10.0-windows10.0.26100.0 | NAudio 2.2.1 | Consumer-side integration check for HIDMaestro composite USB personas. Measures at the persona's own WASAPI endpoints instead of trusting PadForge's internal counters, which read healthy while Windows received full-scale noise. Also renders four channels (speaker on 1/2, authored haptics on 3/4) so the haptics lane is exercised with no game running. Pass a `PADFORGE_DIAG` log path for the log-backed checks. The audio checks run without it |
+| **OutputFamilyProbe** | `dotnet run --project tools/OutputFamilyProbe -- --list` | net10.0-windows10.0.26100.0 | PadForge.Engine, PadForge.App | Creates one virtual controller of each family through PadForge's own code path, submits a known state the way the poll loop does, and reads what Windows delivers. `--list` names each family, its profile, its lane and how it is read, and needs no rights |
 | **WdgProbe** | `dotnet run --project tools/WdgProbe -- [seconds]` | net10.0-windows | PadForge.Engine, System.Management 10.0.13 | Runs the handheld hidden-button learner's own path outside the app (#343): dumps the firmware ACPI `_WDG` table, lists the WMI event classes that pass the gate, then subscribes and prints every event for the given seconds. Compiles the app's `AcpiWmi.cs` and `WmiEventRuntime.cs` directly, so it cannot drift from what PadForge does |
 
-The v2 vJoy SDK utilities and the ad-hoc vJoy diagnostic scripts were deleted during the 4.1.0 cycle (dead-feature cleanup: `tools/` went from ~128 entries to 16, and has grown back to 78 entries with the capture, tracing, audit, lighting-table generator, and asset-generation scripts). Nothing in `tools/` targets the deprecated vJoy stack anymore.
+The v2 vJoy SDK utilities and the ad-hoc vJoy diagnostic scripts were deleted during the 4.1.0 cycle (dead-feature cleanup: `tools/` went from ~128 entries to 16, and has grown back to 82 entries with the capture, tracing, audit, lighting-table generator, and asset-generation scripts). Nothing in `tools/` targets the deprecated vJoy stack anymore.
 
 ### Development Scripts
 
@@ -894,7 +941,7 @@ The v2 vJoy SDK utilities and the ad-hoc vJoy diagnostic scripts were deleted du
 | `dualshock3_mesh.py` | Splits the bought DualShock 3 model into per-part OBJs and its atlas. Each stick is cut at the dome's edge, the bezel collar stays with the body, and the run prints the stick pivots and trigger hinges |
 | `probe_macro_list.ps1` | Dumps control type, class, and name of everything in the Macros part of Macros & Menus, so the capture harness's macro-presence gate can match on what UI Automation really exposes |
 | `verify_site_carousel.ps1` | Opens the padforge.org page (the local repository copy by default) in a visible browser and screenshots the finish carousel twice, 11 seconds apart by default, to prove it advances. Headless cannot answer this, because the carousel pauses on `document.hidden` |
-| `gen_*.py` (32 scripts) | Generators for the lighting tables (the `*.g.cs` files under `Common/Input/Peripherals/`, its `HidFamilies/` folder and `Views/`), the keyboard layouts and the 2D art. Each reads pinned commits of its reference projects (OpenRGB, QMK, the vendor SDK headers, SignalRGB's plugins) and writes one C# table. Run one when its reference moves, and commit the regenerated `.g.cs` with it |
+| `gen_*.py` (35 scripts) | Generators for the lighting tables (the `*.g.cs` files under `Common/Input/Peripherals/`, its `HidFamilies/` folder and `Views/`), the keyboard layouts and the 2D art. Each reads pinned commits of its reference projects (OpenRGB, QMK, the vendor SDK headers, SignalRGB's plugins) and writes one C# table. Run one when its reference moves, and commit the regenerated `.g.cs` with it. Two write data instead: `gen_starter_themes.py` writes the starter themes (#591), and `gen_controller_database_baseline.py` writes `gamecontrollerdb_baseline.txt` at each SDL take (#600) |
 | `overlay_positions.py` | Generates 2D overlay positions from labeled Gamepad-Asset-Pack SVGs. Positions are generated, never placed by eye |
 | `gen_2d_colorways.py` | Emits the 2D colorway art for the five stock families plus the derived DualSense Edge set. Only sprites that differ from the default are written |
 | `gen_dualsense_edge_art.py` | Extends the DualSense 2D set into `2DModels/DUALSENSEEDGE`, adding the four extra controls as floating tiles |
@@ -931,4 +978,4 @@ The v2 vJoy SDK utilities and the ad-hoc vJoy diagnostic scripts were deleted du
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

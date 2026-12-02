@@ -41,6 +41,7 @@ Worth knowing, because it explains the behavior you will see:
 - **Accelerometer is advertised only when the descriptor exposes it.** Some firmware reports orientation without it.
 - **The frame is remapped once, at ingest.** The tracker's axes are swapped and signed into the frame SDL uses for controllers. The map comes from the open-source sony-head-tracker project. Whether a headset then drives a mapping exactly as a gamepad does is not yet confirmed on hardware.
 - **The headset drops the tracker channel on its own.** The XM5 closes the sensor channel after a minute or two while staying connected for audio, and Windows removes the HID node with it. PadForge re-requests the Bluetooth HID service for that headset and the tracker comes back. Nothing to click.
+- **Windows sometimes fails to start the tracker.** It parks the tracker's node in a failed state, and PadForge binds Windows' own generic HID driver to it so the tracker appears. A node that fails with no other device change is found on PadForge's next 15-second look.
 
 ---
 
@@ -61,4 +62,4 @@ Worth knowing, because it explains the behavior you will see:
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

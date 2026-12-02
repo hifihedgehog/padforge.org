@@ -1,8 +1,8 @@
 # Profile Import Internals
 
-*How PadForge reads a reWASD `.rewasd` or a DS4Windows profile `.xml` as data, translates it into a `ProfileData`, and reports every binding before the user accepts it.*
+*How PadForge reads a reWASD `.rewasd`, a DS4Windows profile `.xml` or a DSX profile `.dsx` as data, translates it into a `ProfileData`, and reports every binding before the user accepts it.*
 
-This is the developer-side companion to [Import from reWASD and DS4Windows](../guides/profile-import.md) and issue #561.
+This is the developer-side companion to [Import from reWASD, DS4Windows and DSX](../guides/profile-import.md) and issues #561 and #589.
 
 ---
 
@@ -12,9 +12,10 @@ This is the developer-side companion to [Import from reWASD and DS4Windows](../g
 |---|---|
 | `PadForge.App/Common/ConfigImport/ForeignConfigReader.cs` | Size cap, kind detection, the safe JSON and XML parsers, sibling-file reads. |
 | `PadForge.App/Common/ConfigImport/ForeignConfigImporter.cs` | Entry point (`Translate`, `TranslateCore`), `ForeignImportResult`, the `ImportReasons` keys, the file dialog's places. |
-| `PadForge.App/Common/ConfigImport/ImportBuilder.cs` | `ImportInput`, `ImportOutput`, `ImportMacro`, and `ImportBuilder`, which both translators feed and which writes the profile. |
+| `PadForge.App/Common/ConfigImport/ImportBuilder.cs` | `ImportInput`, `ImportOutput`, `ImportMacro`, and `ImportBuilder`, which the translators feed and which writes the profile. |
 | `PadForge.App/Common/ConfigImport/RewasdTranslator.cs` | reWASD schema 3 to builder calls. |
 | `PadForge.App/Common/ConfigImport/Ds4WindowsTranslator.cs` | DS4Windows profile XML to builder calls. |
+| `PadForge.App/Common/ConfigImport/DsxTranslator.cs` | DSX profile JSON to builder calls. |
 | `PadForge.App/Common/ConfigImport/DirectInputKeys.cs` | DirectInput scan code to virtual key, through the active keyboard layout. |
 | `PadForge.Engine/Common/Mapping/BoundedReads.cs` | The bounded source descriptors (`Between`, `Sector`, `Stage`) the importers write and the engine reads. |
 | `PadForge.App/Views/ImportConfigDialog.xaml(.cs)` | The preview. |
@@ -28,9 +29,9 @@ The report type is the Workshop importer's: `TranslationReport` and `Translation
 
 ## Entry points
 
-`ShowGetProfiles(GetProfilesTab.File)` opens Get Profiles on **Import a File**, from the page's drop tile (`ProfilesPage.DropTile_Click` runs `GetProfilesCommand` with `"File"`). There `GetProfilesDialog.ChooseFile`, behind **Import…** and a click on the drop zone, opens a `Microsoft.Win32.OpenFileDialog` whose first filter is `Profiles_ImportFilterAll` over `*.pfprofile;*.rewasd;*.xml`, followed by the `.pfprofile` filter, `FileDialog_ForeignProfileFilter` and all files. `ForeignConfigImporter.ProfileFolders` yields `CommonDocuments\reWASD\Profiles` and `ApplicationData\DS4Windows\Profiles` when each exists, and each becomes a `FileDialogCustomPlace`. The dialog's `FileImporter` is `MainWindow.ImportProfileFile`. A refused file writes its reason to `FileProblemText` under the drop zone and keeps the window open. A drop on the zone reads each importable file and stops at the first refusal.
+`ShowGetProfiles(GetProfilesTab.File)` opens Get Profiles on **Import a File**, from the page's drop tile (`ProfilesPage.DropTile_Click` runs `GetProfilesCommand` with `"File"`). There `GetProfilesDialog.ChooseFile`, behind **Import…** and a click on the drop zone, opens a `Microsoft.Win32.OpenFileDialog` whose first filter is `Profiles_ImportFilterAll` over `*.pfprofile;*.rewasd;*.xml;*.dsx`, followed by the `.pfprofile` filter, `FileDialog_ForeignProfileFilter` and all files. `ForeignConfigImporter.ProfileFolders` yields `CommonDocuments\reWASD\Profiles`, `ApplicationData\DS4Windows\Profiles` and, for each Steam library (`SteamLibraries`: the registry's `SteamPath`, the default folder and `libraryfolders.vdf`), DSX's `DSX_Savefile\Configuration Files\Controller Profiles` under `steamapps\common\DSX` and its direct subfolders (`DsxProfileFolders`), when each exists, and each becomes a `FileDialogCustomPlace`. The dialog's `FileImporter` is `MainWindow.ImportProfileFile`. A refused file writes its reason to `FileProblemText` under the drop zone and keeps the window open. A drop on the zone reads each importable file and stops at the first refusal.
 
-`ProfilesPage.IsImportableFile` accepts a `.pfprofile` or anything `ForeignConfigImporter.HandlesFile` accepts (`.rewasd` or `.xml`, case-insensitive). The page's drop handler calls `ImportProfileFile` (the `ImportProfileFromFile` action MainWindow hands it) once per accepted file, and a refusal goes to the message line with `SetStatus(..., persist: true)`.
+`ProfilesPage.IsImportableFile` accepts a `.pfprofile` or anything `ForeignConfigImporter.HandlesFile` accepts (`.rewasd`, `.xml` or `.dsx`, case-insensitive). The page's drop handler calls `ImportProfileFile` (the `ImportProfileFromFile` action MainWindow hands it) once per accepted file, and a refusal goes to the message line with `SetStatus(..., persist: true)`.
 
 `ImportProfileFile(path, owner)` sends anything that is not a `.pfprofile` to `ForeignConfigImporter.Translate(path)`. A refused result returns `Strings.Get(result.RefusedKey)` as the problem and stops. Otherwise it shows `ImportConfigDialog` over `owner` with `ImportSink = AddWorkshopProfile`, the sink the Workshop and starter profiles land through. The dialog calls the sink with `applyAfter: false`, so the active profile is untouched. `AddWorkshopProfile` dedupes the name with `SettingsManager.UniqueProfileName`, adds the profile and its list item, and marks settings dirty. The message is `Status_WorkshopImported_Format` with the report's three counts.
 
@@ -43,7 +44,7 @@ The report type is the Workshop importer's: `TranslationReport` and `Translation
 | Guard | Value |
 |---|---|
 | `MaxFileBytes` | 16 MB. `ReadCapped` checks `FileInfo.Length` before reading a byte. |
-| Kind | `Detect` skips a UTF-8 BOM and whitespace. `{` is reWASD. Otherwise the bytes must parse as XML whose root local name is `DS4Windows`. The extension never decides. |
+| Kind | `Detect` skips a UTF-8 BOM and whitespace. `{` is JSON: DSX when the root holds `profile_type` and a `controller_general` object, reWASD otherwise. Otherwise the bytes must parse as XML whose root local name is `DS4Windows`. The extension never decides. |
 | JSON | `JsonDocument.Parse` with `MaxDepth = 64`, trailing commas allowed, comments skipped. |
 | XML | `DtdProcessing.Prohibit`, `XmlResolver = null`, `MaxCharactersFromEntities = 1024`, `MaxCharactersInDocument = MaxFileBytes`. A DTD refusal is reported as `FileHasDtd`, so a hostile file is not called merely unrecognized. |
 | Siblings | `TryReadSibling` reads a file one folder above the profile's folder (`Actions.xml`, `Auto Profiles.xml`) through the same cap and parser. Absent or malformed means the extra data is not there. |
@@ -58,7 +59,7 @@ The report type is the Workshop importer's: `TranslationReport` and `Translation
 
 | Member | Meaning |
 |---|---|
-| `Kind` | `Rewasd` or `Ds4Windows`. `ToolName` spells it as each project does. |
+| `Kind` | `Rewasd`, `Ds4Windows` or `Dsx`. `ToolName` spells it as each project does. |
 | `Profile`, `Report` | The `ProfileData` and its `TranslationReport`. |
 | `ReadsKeyboard`, `ReadsMouse`, `ReadsController` | Drive the preview's notes. |
 | `Runs`, `Starts` | Programs the buttons run and programs the profile starts on load, collected by `ImportBuilder.Run`. |
@@ -69,7 +70,9 @@ The report type is the Workshop importer's: `TranslationReport` and `Translation
 
 ## The builder
 
-Both translators describe bindings per layer and per physical input, and `ImportBuilder.Finish(name, executables)` turns the description into a `ProfileData`. The slot assembly follows `WorkshopProfileMaterializer` and `StarterProfileCatalog.Wrap`.
+The translators describe bindings per layer and per physical input, and `ImportBuilder.Finish(name, executables)` turns the description into a `ProfileData`. The slot assembly follows `WorkshopProfileMaterializer` and `StarterProfileCatalog.Wrap`.
+
+Every name the builder and the translators store comes from the string table, so it reads in the interface language at the import: an unnamed profile or macro (`Import_UnnamedProfile`, `Import_UnnamedMacro`), a release twin (`Common_ReleaseMacroName_Format`), a stick range, lightbar, extras, gesture or Launch Program macro, a layer (`Import_LayerName_Format`, `Import_ShiftLayerName_Format`), a DSX trigger preset or Button Mapping macro, and a reWASD mouse region.
 
 ### Inputs and outputs
 
@@ -79,7 +82,7 @@ Both translators describe bindings per layer and per physical input, and `Import
 
 ### Slots
 
-Pads come first in file order, one per `DeclarePad`, each with `MappingSet.Authoritative = true`. A Keyboard + Mouse slot follows when a binding targets keyboard or mouse output (pad id 0), or when there are macros or blocks and no pad. A file of pad bindings with no declared pad gets an Xbox slot. Unclaimed slots get a plain `MappingSet`, so a slot the user adds later automaps normally. Activators, menus, the gyro engage stamp and the `Workshop*` stamps (curves, rumble percent, idle disconnect, battery colors, gyro dead zone, touchpad glide) ride every claimed slot, because the layer and menu runtimes are per slot. `WorkshopTuningApplier` folds the stamps onto the assigned device later, only over its defaults.
+Pads come first in file order, one per `DeclarePad`, each with `MappingSet.Authoritative = true`. A Keyboard + Mouse slot follows when a binding targets keyboard or mouse output (pad id 0), or when there are macros or blocks and no pad. A file of pad bindings with no declared pad gets an Xbox slot. Unclaimed slots get a plain `MappingSet`, so a slot the user adds later automaps normally. Activators, menus, the gyro engage stamp and the `Workshop*` stamps (curves, rumble percent, idle disconnect, battery colors, player LEDs and their brightness, mic LED, headphone volume, gyro dead zone, touchpad glide) ride every claimed slot, because the layer and menu runtimes are per slot. `WorkshopTuningApplier` folds the stamps onto the assigned device later, only over its defaults.
 
 ### Merged keyboard and mouse rows
 
@@ -97,7 +100,7 @@ A layer with no activator gets a `Passive` (No Button) one, because an activator
 
 ### Macros
 
-`AddMacro` gives a macro that repeats until release and latches something an `OnRelease` twin that runs `ReleaseOf` its actions, so a stop between a down and its up leaves nothing held. A `Toggle` macro's twin is an `OnPress` that runs first. `AddHoldPair` writes a press macro and an `OnRelease` release on one `PairId`. Clearing an unset latch is a no-op, so a tap below a long-press threshold stays harmless. `ToMacroData` drops a macro whose trigger is missing a leg, clamps `TriggerHoldMs` to 50..10000 and `TriggerDoublePressMs` to 50..5000, and sets `ConsumeTriggerButtons` only for blocks.
+`AddMacro` gives a macro that repeats until release and latches something an `OnRelease` twin that runs `ReleaseOf` its actions, so a stop between a down and its up leaves nothing held. A `Toggle` macro's twin is an `OnPress` that runs first. `AddHoldPair` writes a press macro and an `OnRelease` release on one `PairId`. Clearing an unset latch is a no-op, so a tap below a long-press threshold stays harmless. `ToMacroData` drops a macro whose trigger is missing a leg, and one with no trigger at all unless it is `Always` or `Unbound` (a DSX preset, shipped for the user to bind), clamps `TriggerHoldMs` to 50..10000 and `TriggerDoublePressMs` to 50..5000, and sets `ConsumeTriggerButtons` only for blocks.
 
 The engine changes that carry this: `ToggleVcButton` honors `LatchDirection`, an Off clears matching On latches (inside its own macro for a hold pair, across the slot otherwise), and a Single Press yields to a Hold For macro on the same trigger and layer, found at the press (`FindHoldForBeside`, `MacroItem.HasSameTrigger`).
 
@@ -156,16 +159,33 @@ A profile color is `ProfileColor`: `LightbarColor`, `Reactive`, held 250 ms and 
 - **Leftovers.** `LaunchProgram` becomes an `Always` macro on every layer (`Layer = ""`) that runs it once and waits. `RumbleBoost` and `idleDisconnectTimeout` become stamps. Settings with nothing to land on are reported Skipped (`NoSuchSetting` or `ControllerSetting`).
 - **Executables.** `ExecutablesFor` reads the sibling `Auto Profiles.xml` and keeps each `Program` whose `Controller1` to `Controller8` names this profile.
 
+## DSX
+
+`DsxTranslator.Translate` reads a DSX 3.1+ `.dsx` profile, JSON whose sections are named in the file. It runs `ReadVirtualController`, `ReadStickModes`, `ReadMotion`, `BuildDefaultRows`, `ReadTouchpad`, `ReadTriggers`, `ReadLights`, `ReadHaptics`, `ReadMicButton` and `ReadMappingLab`, drops the pads for Native Mode, and calls `Finish` with DSX's own profile name.
+
+- **Modes by name.** A mode is matched by the words of its name, the words that also key its settings (`strobe_speed`, `flick_stick`). A name no word matches is reported Skipped with the name (`DsxModeName`). `DISABLED` and `OFF` (`IsDisabled`) send nothing: a disabled stick takes no default row, disabled motion keeps no passthrough, and a disabled touchpad feeds nothing.
+- **Virtual controller.** `ActiveVirtualDevice` picks `xbox-360-wired`, `dualshock-4-v1` or `-v2`, or `dualsense`, `dualsense-composite` when the subtype names the audio device, and the Edge forms. `NATIVE_MODE` drops the pads. A file with no `ActiveVirtualDevice` keeps the Xbox pad and reports the key Skipped. The `Use*Rumble` switch of the emulated controller set to false stamps a rumble percent of 0 (`RumbleOff`), and `UseGameFeedbackPassthrough` set to false is reported Skipped.
+- **Passthrough.** DSX's BETA 010 and 011 notes say its passthrough switches override a profile's adaptive trigger and LED settings. `UseDualSenseTriggers` on a DualSense, and `UseDualSenseLEDs` or `UseDualShockLEDs` on the controller that has them, leave those to the game (`DsxPassthrough`). Native Mode with `SendOutputData` off sends nothing of DSX's own (`DsxNoData`).
+- **Default rows.** Each control drives its own output under a `dsx:native:` control, apart from the `dsx:` control a binding on the same input reads under, so muting an input removes its default row alone. Swapped sticks drive each other's outputs.
+- **Zones.** Trigger start and end become the dead zone and range. An end at or below the start keeps the start as the dead zone and reports the end Skipped. A simple radial or axial stick zone becomes `ParamStickDeadZoneShape` 2 or 1. An advanced zone's dead zone, anti-dead zone and saturation become the shape's inner, `ParamAntiDeadzone` and `ParamRangeOuter`, its Range a `StickShape` scale, and the zone is reported Partial (`DsxShaping`), since DSX publishes none of its arithmetic.
+- **Triggers.** `lt_type` and `rt_type` are DSX's `TriggerMode` member names (the Apache-2.0 Mod System's `Models.cs`), with each mode's parameters in its README's order. FEEDBACK, WEAPON and VIBRATION play as modes 13, 16 and 17, which the #529 encoder writes identically and the action's picker lists. Each plays on an `Always` macro (`TriggerEffect`, `Duration` 500, a 250 ms `Delay`). Each saved preset becomes an `Unbound` macro with `UntilStopped` effects (`DsxPreset`), apart from the one in force, which `SavedPresets` finds by the active section's `preset_name` or `preset_id`, since every published profile writes active preset 0 beside an empty list.
+- **Lights.** Static, breathing, strobe, the color cycle and battery mode, the reWASD import's patterns at DSX's brightness. A section with no `colormode` is reported Skipped, as is each saved lightbar and haptics preset apart from the one in force. The player LEDs, their brightness, the mic LED and the headset volume are stamps (below).
+- **Motion.** DSX's six swap switches pair three axes, read as the DualSense's own: X pitch, Y yaw, Z roll (`DsxMotionAxes`). Motion to a stick uses `max_output_speed_deg_s` over `GyroFullScaleDegrees` = 500. Each mode binds only the axes the file turns on, and a mode with X and Y both off binds nothing and gets one line (`NoMotionAxis`). Motion to mouse and motion to keyboard read DSX's MMO switch as stick to mouse and stick to WASD do: a mouse button held with the mode's directions (`MmoMode`).
+- **Button Mapping.** Each binding's `comboHash` is FNV-1a over its `inputHashes` as little-endian 16-bit values, which all twenty published bindings match. A binding that fails it is Skipped (`DsxEdited`). Outputs at `0x4000` plus a Windows virtual-key code are keys and mouse buttons, and `profileSystemTarget` names a profile switch. Inputs 41 to 44 read as the D-pad (`DsxDpad`). Any other input or output number is Skipped with what the binding sent (`DsxNumber`), and an advanced output that holds no output is Skipped (`DsxEdited`). Single and Start hold their outputs (the reWASD import's rows and hold pairs), Release taps them, and turbo is a `Turbo` macro at `turboDelayMaxMs` (`DsxTurbo`).
+
+The stamps `WorkshopPlayerLedMode`, `WorkshopPlayerLedBrightness`, `WorkshopMicLedMode` and `WorkshopHeadphoneVolume` ride `MappingSet` beside the others and `CopyWorkshopStampsTo` carries them. `WorkshopTuningApplier.ApplyDeviceStamps` folds them and the battery colors onto the assigned device's `DeviceSlotConfig` where it still holds the defaults (PlayerNumber, High, Off, 100). Follow Device Mute with no microphone picked takes Windows' default capture endpoint (`AudioMuteService.DefaultCaptureId`).
+
 ---
 
 ## Format sources
 
-PadForge reads users' own files from published facts. It ships no copy of either tool's schema or code, and no third-party sample file is committed as a fixture.
+PadForge reads users' own files from published facts. It ships no copy of any tool's schema or code, and no third-party sample file is committed as a fixture.
 
 | Tool | Source |
 |---|---|
 | reWASD | The schema 3.0 dump `ConfigJSONSchema_3.0.json` and the enum dumps in hcn1z1's [shunt](https://github.com/hcn1z1/shunt) (MIT). DatMoshu's reWASD-Powertools docs: `schema-reference.md`, `gamepad-buttons.md`, `activators-and-modes.md`, `dik-keycodes.md`. reWASD's own help pages, cited in the translator's comments. |
 | DS4Windows | [Schmaldeo's fork](https://github.com/schmaldeo/DS4Windows): `DS4Windows/DS4Control/DTOXml/ProfileDTO.cs` (element names and defaults), `DS4Windows/DS4Control/Mapping.cs` (`shiftTriggerMapping`, the macro player, two-stage triggers, multi-action timing), `DS4Windows/DS4Control/ScpUtil.cs` (special actions and their default names). |
+| DSX | The profiles shared in winkywong1998's [DSX-profile-share](https://github.com/winkywong1998/DSX-profile-share), read for the keys and the values DSX writes. RAIZ-Zzz's [DualSense project](https://github.com/RAIZ-Zzz/Experience-Your-DualSense-Controller-in-ANY-Video-Games) (MIT), `dualsense/profile.py`, for the folder and `DevicesInfoList.json`. The Mod System in [Paliverse/DSX](https://github.com/Paliverse/DSX) (Apache-2.0), `DSX_Mod_Pipe_Example/Models.cs` and its README, for the trigger modes and their parameters. DSX's patch notes on Steam for the passthrough rule and the 3.1 format. |
 
 ---
 
@@ -176,17 +196,18 @@ PadForge reads users' own files from published facts. It ships no copy of either
 | `RewasdImportTests` | Every row of the reWASD table against hand-written files in the schema's shape, plus the refusals: `JsonThatIsNotSchema3_IsRefused`, `MalformedJson_IsRefused`, `OversizedFile_IsRefusedUnread`, `MissingFile_IsRefused`, `TooManyShifts_AreRefused`, `AMaskOfFiveInputs_IsRefused`, `ACircleThatNamesItself_EndsAndKeepsTheOtherSectors`, `AChainOfCirclesDeeperThanAnyMenu_Ends`, and `AnyValueOfTheWrongKind_NeverThrows`, which swaps every value of a file that uses the whole format for each JSON kind through `TranslateCore`. |
 | `Ds4WindowsImportTests` | Every row of the DS4Windows table against profiles in the shape `ProfileDTO.cs` writes, plus `ADtd_IsRefusedAndSaysWhy`, `ExpandingEntities_AreRefused`, `OtherFiles_AreRefused`, `BytesThatAreNoFile_AreRefused`, `AnyElementWithTheWrongText_NeverThrows`, and the `Actions.xml` sibling cases. |
 | `Ds4WindowsDefaultsTests` | A profile that leaves an element out imports as one that writes the `ProfileDTO` default. |
-| `ForeignConfigCorpusTests` | `EveryPublicRewasdFileImports` and `EveryPublicDs4WindowsProfileImports` read the public sample clones beside the repository when they are on disk (reWASD: `rewasd-profiles-supersmo`, `rewasd-profiles-yungcheeze`, `shunt-hcn1z1`, `reWASD-Powertools-DatMoshu`, `reWASDMappings-ShashankaNataraj`, and for DS4Windows four `ds4w-profiles-*` clones). At most one reWASD file may be refused, at least 46 DS4Windows profiles must import, and the trigger and stick tuning are checked against `Mapping.cs`'s math. A machine without the clones runs nothing here. |
+| `DsxImportTests` | Every row of the DSX table against hand-written profiles with the keys published profiles carry, the trigger modes through the encoder, the twenty published `comboHash` values, the Button Mapping's lowering, and the device stamps' fold. |
+| `ForeignConfigCorpusTests` | `EveryPublicRewasdFileImports`, `EveryPublicDs4WindowsProfileImports` and `EveryPublicDsxProfileImports` read the public sample clones beside the repository when they are on disk (reWASD: `rewasd-profiles-supersmo`, `rewasd-profiles-yungcheeze`, `shunt-hcn1z1`, `reWASD-Powertools-DatMoshu`, `reWASDMappings-ShashankaNataraj`, for DS4Windows four `ds4w-profiles-*` clones, and for DSX `DSX-profile-share`). Every DSX profile must import. At most one reWASD file may be refused, at least 46 DS4Windows profiles must import, and the trigger and stick tuning are checked against `Mapping.cs`'s math. A machine without the clones runs nothing here. |
 | `ImportedMacroRuntimeTests` | Runs what the importers write through the macro engine: single, double and long on one button, latch direction, hold pairs on one key, axis latches, Until Next Press, Profile Shortcut by name, and the stamps folding onto the assigned device only over its defaults. |
 
 ---
 
 ## Related pages
 
-- [Import from reWASD and DS4Windows](../guides/profile-import.md): the user guide.
+- [Import from reWASD, DS4Windows and DSX](../guides/profile-import.md): the user guide.
 - [Steam Workshop Config Import Internals](steam-workshop-import-internals.md): the materializer, tuning applier and report this importer shares.
 - [Settings and Serialization](settings-and-serialization.md): `ProfileData` and how it persists.
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

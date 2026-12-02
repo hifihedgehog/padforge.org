@@ -4,7 +4,7 @@
 
 ![The Touchpad card in the Motion & Touch section](../images/pad-touchpad.png)
 
-The **Touchpad** card sits in the **Motion & Touch** section of the controller page. It appears when the device picked under **Driven by** exposes a touchpad surface: DualSense, DualSense Edge, DualShock 4, Steam Controller (2015 and 2026), Steam Deck, an SInput pad with a touchpad, a [Web Controller](../guides/web-controller.md) client whose layout has a touchpad or that runs in touchpad-only mode, the on-screen [Touchpad Overlay](dashboard.md#touchpad-overlay), a Windows Precision Touchpad enumerated through the [Devices](devices.md) page, or a drawing tablet (below).
+The **Touchpad** card sits in the **Motion & Touch** section of the controller page. It appears when the device picked under **Driven by** exposes a touchpad surface: DualSense, DualSense Edge, DualShock 4, Steam Controller (2015 and 2026), Steam Deck, an SInput pad with a touchpad, a [Web Controller](../guides/web-controller.md) client whose layout has a touchpad or that runs in touchpad-only mode, the on-screen [Touchpad Overlay](dashboard.md#touchpad-overlay), a Windows Precision Touchpad enumerated through the [Devices](devices.md) page, a device a script, an assistant or a plugin adds that declares touchpads, or a drawing tablet (below).
 
 ---
 
@@ -66,19 +66,20 @@ Measured on one Goodix I2C touchpad: the switch took it in about a second, the K
 
 ## What lives on this card
 
-The card's face holds **Mouse Output**: Mouse Sensitivity X, Mouse Sensitivity Y and Jitter Reduction, with the rest of the mouse rows under **More**, and a live surface that draws the fingers on the pad. Under it, seven lines fold open, top to bottom:
+The card's face holds **Mouse Output**: Mouse Sensitivity X, Mouse Sensitivity Y and Jitter Reduction, with the rest of the mouse rows under **More**, and a live surface that draws the fingers on the pad. Under it, eight lines fold open, top to bottom:
 
 1. **Stick / D-Pad Output.** Turn a touchpad finger into a virtual analog stick (anchor-relative) and/or a wedge-thresholded D-pad.
 2. **Absolute Pointer.** The screen region the Touchpad Pointer sources map onto, which warp the cursor to where your finger sits on the pad.
 3. **Synthetic Pressure.** DualShock 2 / DualShock 3-style pressure simulation for pads that report a touch as full pressure.
 4. **Swipe Haptics.** A haptic tick each time the finger travels a set distance, like Steam Input's trackpad ticks. Shown only for pads PadForge can pulse.
-5. **Gesture Detection.** Master enable, recognize mode (in-box / custom / both), and cooldown between fires.
-6. **In-Box Gestures.** Swipes (4-way / 8-way), radial zones, taps, longpress, two-finger swipes, pinch / spread, rotate, three / four / five finger gestures, in-box shape templates.
-7. **Custom Gestures.** The profile's saved custom shape templates plus a recorder dialog to capture new ones.
+5. **Click Haptics.** A click when the pad is pressed in and another when it is let go, like a button. Shown only for pads PadForge can pulse.
+6. **Gesture Detection.** Master enable, recognize mode (in-box / custom / both), and cooldown between fires.
+7. **In-Box Gestures.** Swipes (4-way / 8-way), radial zones, taps, longpress, two-finger swipes, pinch / spread, rotate, three / four / five finger gestures, in-box shape templates.
+8. **Custom Gestures.** The profile's saved custom shape templates plus a recorder dialog to capture new ones.
 
-Mouse Output, Stick / D-Pad Output and Absolute Pointer are continuous output modes you bind in the [Button and Axis Mappings](mappings.md) table. Synthetic Pressure reshapes the device's existing Pressure sources rather than adding new ones, and Swipe Haptics is feedback with nothing to bind. The last three drive a per-tick gesture engine whose fires you bind the same way.
+Mouse Output, Stick / D-Pad Output and Absolute Pointer are continuous output modes you bind in the [Button and Axis Mappings](mappings.md) table. Synthetic Pressure reshapes the device's existing Pressure sources rather than adding new ones, and Swipe Haptics and Click Haptics are feedback with nothing to bind. The last three drive a per-tick gesture engine whose fires you bind the same way.
 
-On a multi-pad device (Steam Controller, Steam Deck) a **Touchpad Number** selector sits at the top of the card. Every setting here is kept per touchpad, so each pad carries its own gestures, mouse feel and pointer region, and the selector picks which pad the cards edit. Single-pad devices skip the selector. Synthetic Pressure is the one exception: it is stored per device and ignores the selector.
+On a multi-pad device (Steam Controller, Steam Deck) a **Touchpad Number** selector sits at the top of the card. Every setting here is kept per touchpad, so each pad carries its own gestures, mouse feel, pointer region and haptics, and the selector picks which pad the cards edit. A pad you have not set up keeps the defaults. Single-pad devices skip the selector. Synthetic Pressure is the one exception: it is stored per device and ignores the selector.
 
 > **Defaults are off.** Every output mode and gesture toggle starts disabled. Open the card, flip the master switch, then enable each gesture or output you actually want. Numeric thresholds (cooldown, swipe distance, tap time window, longpress duration, deadzones) keep tuned defaults so a feature works correctly the moment it's turned on. The one on-by-default switch is Jitter Reduction in Mouse Output, which only shapes motion you've already mapped.
 
@@ -175,16 +176,45 @@ Synthetic Pressure is stored per device, not per pad, so the Touchpad Number sel
 
 ## Swipe Haptics
 
-Pulses the controller's haptics as your finger travels across this touchpad, like Steam Input's trackpad ticks. Steam Controllers and the Steam Deck tick the actuator under the pad. An SInput pad plays a 20 ms tick at 160 Hz on the motor of the pad's side. DualSense and DualShock 4 pulse the rumble motors in a short burst, and game rumble always wins when it is stronger.
+Pulses the controller's haptics as your finger travels across this touchpad, like Steam Input's trackpad ticks. Steam Controllers and the Steam Deck tick the actuator under the pad. An SInput pad plays a 20 ms tick at 160 Hz on the motor of the pad's side. DualSense and DualShock 4 pulse the rumble motors in a short burst, and the motors play the stronger of the tick and the game's rumble.
 
 | Knob | Default | Effect |
 |---|---|---|
 | Enable Swipe Haptics | off | Fires a short haptic tick each time the finger moves a set distance on this pad. Landing a finger or clicking the pad never ticks. |
-| Pulse Intensity | 50% | Strength of each tick, 5–100%. |
+| Pulse Intensity | 50% | Strength of each tick, 5–100%. At 100% a Steam Controller 2026 ticks as strongly as it does on its own. |
+
+Travel counts the way the Steam Controller 2026's own firmware counts it. A move counts once the finger is 1,500 of the pad's 65,536 units (about 2%) from the last counted point, so a thumb resting on the pad, or pressing it down, never ticks. A tick comes for every 5,000 units counted. Ticks keep coming while the pad is held down. A press and a release each start the count over once the click has held its new state, 8 ms for a press and 16 ms for a release, so the click itself never ticks and a flicker of the click changes nothing. Ticks wait 180 ms after a release while the thumb comes off.
+
+On the Steam Controller 2026 a tick is the pad's own tick effect on the pad that was touched, at +2 dB at 100%, -4 dB at the default 50% and -23 dB at the bottom of the slider. While the pad's audio stream carries a cue (a macro sound, the system mirror, the Test button), the tick plays inside the stream instead, and it does not keep the stream running: 2 s after the cue ends, the ticks are the pad's own again. On the 2015 Steam Controller every tick carries the pad's full gain, +6 dB, the top of the range the pad takes, as its rumble does.
 
 The line appears only when the selected device has a haptic lane PadForge can pulse: Steam Controller (2015 and 2026), Steam Deck, an SInput pad with a touchpad, DualSense, DualSense Edge, and DualShock 4. Laptop trackpads, the on-screen overlay, and web touchpads have nothing to pulse, so the line stays hidden for them.
 
 The Steam Deck's left/right tick codes are inferred from the 2015 Steam Controller library and have not been hardware-benched, so the worst case on a Deck is a swapped side. No SInput pad was run with this build.
+
+---
+
+## Click Haptics
+
+Plays a click on the controller's haptics when this touchpad is pressed in and again when it is let go, like a button. The Steam Deck's and the Steam Controller 2026's pads give no click of their own while PadForge reads them, because SDL turns the pads' own click feel off when it takes them over, so this gives a press its feel back.
+
+| Knob | Default | Effect |
+|---|---|---|
+| Enable Click Haptics | off | Plays one click when this pad is pressed in and one when it is let go. |
+| Click Intensity | 50% | Strength of each click, 5–100%. At 100% a Steam Controller 2026 clicks as strongly as it does on its own. |
+
+A press counts once the pad's click has held for 8 ms, and a release once the click has been up for 16 ms, so a click that chatters at the pad's threshold plays once. A pad already held down when PadForge starts reading it stays silent until it is let go. A controller that drops and comes back starts the same way: a pad held when it dropped and let go by the time it returns plays no click, and neither does one pressed while it was gone. The click follows the same click PadForge reads for **Touchpad Click**, so what you feel matches the press a mapping sees. On a Steam Controller 2026 that is the pad's own click, so a press too light for the pad to count as a click plays nothing.
+
+| Device | The click |
+|---|---|
+| Steam Controller 2026 | The pad's own click effect on the pad that was pressed, at +6 dB at 100%, 0 dB at the default 50% and -20 dB at 5%. While the pad's audio stream carries a cue, the click plays inside the stream. |
+| Steam Deck, Steam Controller (2015) | The pulse Swipe Haptics plays, at the click's intensity. |
+| DualSense, DualShock 4 | A short burst on the rumble motors, which play the stronger of the click and the game's rumble. |
+| SInput pad | The 20 ms pulse at 160 Hz Swipe Haptics plays, on the motor of the pad's side. |
+| A Remote Link pad | A short tone over the link, as its ticks are. |
+
+A click goes out at once, even right after a tick, and the next tick waits 40 ms behind it, so a tick never lands on a click. Like Swipe Haptics, the line shows only for a device PadForge can pulse, and it is kept per touchpad.
+
+No Steam Controller 2026 had played its own ticks or clicks from PadForge when this build shipped. The Steam Deck's click uses the same inferred left and right codes as its ticks.
 
 ---
 
@@ -261,4 +291,4 @@ Shape matching runs two gesture recognizers on every single-finger shape and kee
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

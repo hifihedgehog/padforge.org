@@ -9,7 +9,7 @@ PadForge 6 deals with six drivers and services and a legacy v2 cleanup path:
 3. **Windows MIDI Services** is part of Windows 11 25H2 from the late-November 2026 update. Microsoft removed its separate runtime's installers on 2026-10-01, so on a PC without the in-box API `DriverInstaller` installs PadForge's build of the same runtime from hifihedgehog/PadForge-MIDI-Runtime, checked against a pinned SHA-256, and detects and uninstalls Microsoft's install and PadForge's alike. `MidiApiSelection` picks which API runs, and the legacy WinMM API needs no install.
 4. **SteamVR** is installed without the Steam client, by downloading Valve's `steamcmd` and running the anonymous `app_update` for app 250820 (issue #49). Uninstall is offered only for the install PadForge itself created.
 5. **The DualShock 3 Bluetooth stack** (BthPS3 + BthPS3PSM) ships as embedded driver packages and is installed from `Ds3DriverInstaller`, which also binds a docked DS3 to inbox WinUSB so the sixpair reports can be sent.
-6. **Controllers Windows leaves without a driver** get inbox WinUSB, or Windows' own Xbox 360 driver xusb22, from `VendorUsbDriverInstaller`, each through a package that names one ID and is signed on this machine: automatically for most, and only on request for four devices whose switch costs Windows something.
+6. **Controllers Windows leaves without a driver** get inbox WinUSB, or Windows' own Xbox 360 driver xusb22, from `VendorUsbDriverInstaller`, each through a package that names one ID and is signed on this machine: automatically for most, and only on request for five devices and for keyboards and mice, whose switch costs Windows something. On a PC that refuses PadForge's packages, WinUSB targets go to Windows' own winusb.inf instead.
 7. **Legacy v2 driver cleanup** offers to uninstall ViGEmBus and vJoy on first launch when either is detected. v2 used those two drivers as PadForge's virtual-controller backends. HIDMaestro replaces both.
 
 Driver-side code lives in the files below. The WinUSB keyboard, mouse and touchpad switch has its own sections ([Keyboards and mice](#keyboards-and-mice-use-only-in-padforge), [Touchpads](#touchpads)).
@@ -19,7 +19,7 @@ Driver-side code lives in the files below. The WinUSB keyboard, mouse and touchp
 - **`PadForge.App/Common/HidHideArm64Installer.cs`** (`PadForge.Common`) installs and removes HidHide on an ARM64 machine, and carries the startup check that stands in for HidHide's watchdog service there.
 - **`PadForge.App/Common/Input/InputManager.Step5.VirtualDevices.cs`** owns `EnsureHMaestroContext()`, which calls into the HM SDK to register the HIDMaestro driver with Windows.
 - **`PadForge.App/App.xaml.cs`** owns the launch-time HIDMaestro orphan sweep and the OEM-name orphan recovery, both before any virtual is created.
-- **`PadForge.App/Services/Ds3DriverInstaller.cs`** (`PadForge.Services`) installs BthPS3 and BthPS3PSM from embedded driver packages, signs and installs the DS3 WinUSB package on the machine that runs it, and arms PSM patching.
+- **`PadForge.App/Services/Ds3DriverInstaller.cs`** (`PadForge.Services`) installs BthPS3 and BthPS3PSM from embedded driver packages, signs and installs the DS3 WinUSB package on the machine that runs it, binds the pad to Windows' own winusb.inf where that package is refused, and arms PSM patching.
 - **`PadForge.App/Services/VendorUsbDriverInstaller.cs`** (`PadForge.Services`) writes, signs and binds the WinUSB and xusb22 packages, one ID each, and restores Windows' driver for an opted-in device.
 - **`PadForge.App/Common/Input/VendorUsbBindingService.cs`** (`PadForge.Common.Input`) sweeps the present USB nodes and binds each controller that needs a driver as it appears.
 
@@ -81,7 +81,7 @@ graph TD
     VX -->|"Include xusb22.inf CC_Install,<br/>same signing and forced bind"| VX_DEV["Clone Xbox 360 receiver on xusb22"]
     LC -.->|"msiexec /x ViGEm,<br/>cmd script for vJoy<br/>(pnputil /remove-device, sc, reg, rmdir)"| OLD["ViGEmBus / vJoy<br/>(only if detected)"]
 
-    HM -.-> ELEV["PadForge process<br/>(elevated via app.manifest)"]
+    HM -.-> ELEV["PadForge process<br/>(started with rights, StartWithRights)"]
     HH -.-> ELEV
     MS -.-> ELEV
     SV -.-> ELEV
@@ -92,7 +92,7 @@ graph TD
     LC -.-> ELEV
 ```
 
-`app.manifest` declares `<requestedExecutionLevel level="requireAdministrator" uiAccess="false"/>`, so Windows shows the UAC shield on the icon and prompts once when the process starts. Every install/uninstall path runs inside the already-elevated process. There are no further UAC prompts mid-session.
+The app runs with administrator rights, which `Program.Main` obtains through `StartWithRights` ([Elevation Strategy](#elevation-strategy)). Every install/uninstall path runs inside that elevated process. There are no further UAC prompts mid-session.
 
 The OpenXInput shim (`xinput1_4.dll` under `Resources/OpenXInput/x64/`, or `arm64/` for the ARM64 build) is **not** managed by `DriverInstaller`. It ships embedded inside `PadForge.exe` as a `<Content>` item bundled by `IncludeNativeLibrariesForSelfExtract`. `App.xaml.cs` calls `SetDllDirectory` on the single-file extract directory so the loader resolves PadForge's copy ahead of `C:\Windows\System32\xinput1_4.dll`. Nothing to install or uninstall, the shim is removed when you delete the PadForge folder.
 
@@ -130,7 +130,7 @@ Declared in `PadForge.App.csproj`:
 </EmbeddedResource>
 ```
 
-`HIDMaestro.Core.dll` is a `<Reference>`, not a `<ProjectReference>`. Using a project reference would build from source and pull in unstable in-progress work from the HIDMaestro repo. Updates happen by copying the Release build of `HIDMaestro.Core.dll` from the HIDMaestro repo into `Resources\HIDMaestro\` after a tag is cut there. The next release carries HIDMaestro 2.4.1, 6.0.0 and 6.0.1 shipped 2.3.0, 5.2.0 through 5.3.1 shipped 2.1.0, and 5.1.0 shipped 2.0.3. 1.12.0, 2.0.0, 2.1.0 and 2.4.0 each changed the driver, and 2.4.1 carries the 2.4.0 driver code under the version 2.4.1, so after each of these updates the first slot that needs the driver reinstalls it once. 2.3.0 carries the 2.1.0 driver unchanged, so nothing reinstalls on x64. The 1.6 line introduced the native OpenVR driver behind the VR slot type.
+`HIDMaestro.Core.dll` is a `<Reference>`, not a `<ProjectReference>`. Using a project reference would build from source and pull in unstable in-progress work from the HIDMaestro repo. Updates happen by copying the Release build of `HIDMaestro.Core.dll` from the HIDMaestro repo into `Resources\HIDMaestro\` after a tag is cut there. 6.1.0 carries HIDMaestro 2.4.2, 6.0.0 and 6.0.1 shipped 2.3.0, 5.2.0 through 5.3.1 shipped 2.1.0, and 5.1.0 shipped 2.0.3. 1.12.0, 2.0.0, 2.1.0 and 2.4.0 each changed the driver, and 2.4.1 and 2.4.2 carry the 2.4.0 driver code under their own versions, so after each of these updates the first slot that needs the driver reinstalls it once. 2.3.0 carries the 2.1.0 driver unchanged, so nothing reinstalls on x64. The 1.6 line introduced the native OpenVR driver behind the VR slot type.
 
 ---
 
@@ -143,8 +143,8 @@ Helpers reused across the install flows. `ExtractEmbeddedResource` and `CleanupT
 | `ExtractEmbeddedResource` | `(string resourceFileName, string tempDir)` | Finds resource via case-insensitive `IndexOf` on `GetManifestResourceNames()`, streams to `{tempDir}\{resourceFileName}`. Throws `FileNotFoundException` (listing all resource names) if not found. |
 | `ExtractInstallerBundle` | `(string exePath, string tempDir)` | Runs the WiX bootstrapper with `/extract` to unpack its MSI into `{tempDir}\Extracted\`. Recreates the directory if it exists. 60s timeout. |
 | `FindMsi` | `(string extractDir, string primaryName, string fallbackPattern)` | Searches recursively for an MSI: exact name first, then glob fallback. Throws `FileNotFoundException` if neither matches. |
-| `RunElevated` | `(string fileName, string arguments, out bool notTracked)` | Launches a child process with `Verb = "runas"`, hidden window, 180s timeout, and returns its exit code, or null when it is still running after the wait or when Windows started it without handing back a process (`notTracked`). PadForge is already elevated via `app.manifest`, so Windows does not show a UAC prompt when launching the child. Used by HidHide install/uninstall on x64, the MIDI runtime install and the legacy ViGEmBus uninstall (all three through `RunMsiElevated`), by the Visual C++ Redistributable runs, and by the legacy vJoy uninstall script. |
-| `RunMsiElevated` | `(string arguments, bool absentIsSuccess)` | `RunElevated("msiexec.exe", arguments, out bool untracked)`, held to its exit code. 0, 3010 and 1641 are success, and 1605 (not installed) only when `absentIsSuccess`. Anything else, a timeout, or a start Windows handed back no process for, throws `InstallerFailedException`. |
+| `RunElevated` | `(string fileName, string arguments, out bool notTracked)` | Launches a child process with a hidden window, 180s timeout, and returns its exit code, or null when it is still running after the wait or when Windows started it without handing back a process (`notTracked`). `ElevatedStart` builds the start: in an elevated process, which the app always is, a direct start with no window that inherits the app's rights, so no UAC prompt shows. Only a process without rights would go through `Verb = "runas"`. Used by HidHide install/uninstall on x64, the MIDI runtime install and the legacy ViGEmBus uninstall (all three through `RunMsiElevated`), by the Visual C++ Redistributable runs, and by the legacy vJoy uninstall script. |
+| `RunMsiElevated` | `(string arguments, bool absentIsSuccess)` | `RunElevated(System32Tool("msiexec.exe"), arguments, out bool untracked)`, held to its exit code. 0, 3010 and 1641 are success, and 1605 (not installed) only when `absentIsSuccess`. Anything else, a timeout, or a start Windows handed back no process for, throws `InstallerFailedException`. |
 | `CleanupTempDir` | `(string tempDir)` | Recursive delete, swallows all exceptions. Called in `finally` blocks. |
 | `FindUninstallProductCode` | `(string displayNameSubstring)` | Scans `HKLM\...\Uninstall` (Registry64 + Registry32) for a `DisplayName` containing the substring, then returns the subkey name only when Windows Installer marks the entry as its own (`WindowsInstaller` = 1 under a brace GUID key, `MsiProductCodeOrNull`), so a bootstrapper's own entry, and Inno and NSIS entries, fall through and the scan continues. Returns the MSI ProductCode GUID `{XXXXXXXX-...}` or `null`. Used for ViGEmBus uninstall, where PadForge does not embed the MSI. |
 
@@ -164,6 +164,8 @@ HIDMaestro's backend is a choice (`HMBackend`), and PadForge leaves it at `Auto`
 private void EnsureHMaestroContext()
 {
     if (_hmaestroContext != null || HmSetupHeld()) return;
+    // The test host installs no driver and sets up no context.
+    if (HMaestroVirtualController.OffLimitsForTest) return;
     lock (_hmaestroContextLock)
     {
         if (_hmaestroContext != null || HmSetupHeld()) return;
@@ -198,7 +200,7 @@ private void EnsureHMaestroContext()
 }
 ```
 
-`InstallDriver()` is idempotent and safe to call every `Start()`. Elevation is required, supplied by `app.manifest`.
+`InstallDriver()` is idempotent and safe to call every `Start()`. Elevation is required, and the app always has it ([Elevation Strategy](#elevation-strategy)).
 
 A failed setup holds for five seconds (`HmSetupRetryHoldMs`), so the other slots of the same start fail fast instead of each running the setup again, since creates run one at a time. The next create after that runs it again. A slot whose create failed keeps its own latch, which only a change to that slot clears: turning it off and on, a type or profile change, or a device reconnect. A retry therefore follows the user's next change, or a slot created later, and never loops on its own. A failure used to set a flag that only an engine stop cleared. A successful retry raises `ErrorResolved`, and `InputService.ClearResolvedError` clears "Error: Failed to initialize HIDMaestro." from the status line while it is still the message shown. An engine stop resets the hold with the context (`DisposeHMaestroContextOnShutdown`).
 
@@ -206,20 +208,7 @@ A failed setup holds for five seconds (`HmSetupRetryHoldMs`), so the other slots
 
 ### Settings page surface
 
-The HIDMaestro row of the **Drivers** card in `SettingsPage.xaml` shows a dot that turns ember while the driver of this PC's HIDMaestro backend is installed (an `Ellipse` styled `DriverDot` whose `DataTrigger` on `IsHIDMaestroInstalled` sets its `Fill` and `Stroke` to `EmberBrush`, as the HidHide row's does), the name over the line "Creates the virtual controllers." (`Settings_HIDMaestroLine`), the localized "Installed" or "Not Installed" (`HIDMaestroStatusText`) with the SDK assembly version beside it, and an **Uninstall** button (`DriverAction`, `UninstallHIDMaestroCommand`). `MainWindow.RefreshHIDMaestroStatus` sets `IsHIDMaestroInstalled` from `HIDMaestroRemoval.IsDriverInstalled()` at startup, on the five-second driver status timer and after a removal. `IsDriverInstalled()` gives the answer HIDMaestro's own `HMContext.IsDriverInstalled` gives for `Auto`, from two static probes that construct no context. On the USB/IP backend (`HMContext.MachineBackend`), as on Windows on ARM, it is the presence of usbip-win2's host controller (`HMContext.IsUsbipBackendAvailable`). On the UMDF2 backend it is a `hidmaestro.inf_*` folder under `DriverStore\FileRepository`. The version string is bound to `HIDMaestroVersion`, computed once at startup by `SettingsViewModel.GetEmbeddedHidMaestroVersion()` (a view-model method, not markup):
-
-```csharp
-private static string GetEmbeddedHidMaestroVersion()
-{
-    try
-    {
-        var asm = typeof(HIDMaestro.HMContext).Assembly;
-        var v = asm.GetName().Version;
-        return v != null ? $"v{v.Major}.{v.Minor}.{v.Build}" : string.Empty;
-    }
-    catch { return string.Empty; }
-}
-```
+The HIDMaestro row of the **Drivers** card in `SettingsPage.xaml` shows a dot that turns ember while the driver of this PC's HIDMaestro backend is installed (an `Ellipse` styled `DriverDot` whose `DataTrigger` on `IsHIDMaestroInstalled` sets its `Fill` and `Stroke` to `EmberBrush`, as the HidHide row's does), the name over the line "Creates the virtual controllers." (`Settings_HIDMaestroLine`), the localized "Installed" or "Not Installed" (`HIDMaestroStatusText`) with the installed driver's version beside it, and an **Uninstall** button (`DriverAction`, `UninstallHIDMaestroCommand`). `MainWindow.RefreshHIDMaestroStatus` sets `IsHIDMaestroInstalled` from `HIDMaestroRemoval.IsDriverInstalled()` at startup, on the five-second driver status timer and after a removal. `IsDriverInstalled()` gives the answer HIDMaestro's own `HMContext.IsDriverInstalled` gives for `Auto`, from two static probes that construct no context. On the USB/IP backend (`HMContext.MachineBackend`), as on Windows on ARM, it is the presence of usbip-win2's host controller (`HMContext.IsUsbipBackendAvailable`). On the UMDF2 backend it is HIDMaestro's two driver packages in the driver store, a `hidmaestro.inf_*` and a `hidmaestro_xusb.inf_*` folder under `DriverStore\FileRepository`, the folder test of HIDMaestro's own check. One package left by a removal that could not take the other is no install. `HIDMaestroVersion` is the installed driver's version, not the SDK's: `IsDriverInstalled(out string version)` reads the newest `DriverVer` among the `hidmaestro.inf` packages (`NewestDriverVersion`), bare, as major.minor.patch, and reads the INFs again only when the set of folders changes. It is null on the USB/IP backend, where HIDMaestro installs no driver of its own, and the row then shows no number. The BthPS3 Bluetooth row's version is the file version of the `BthPS3.sys` its service names (`Ds3DriverInstaller.InstalledBthPs3Version`).
 
 There is no Install button: the SDK assembly is always present in the publish output, so the Xbox / PlayStation / Nintendo / Extended categories are always enabled, and the driver installs with the first controller. **Uninstall** stays available with the driver gone, since HIDMaestro can leave other things behind, and its preview says when nothing is left. MIDI still depends on a MIDI API starting, Windows MIDI Services or the legacy one, and VR still depends on SteamVR.
 
@@ -276,9 +265,11 @@ With no usable ProductCode, an ARM64 machine takes `HidHideArm64Installer.Uninst
 public static bool TryGetHidHideStatus(out string version)
 ```
 
-One look answers both "installed" and the version, because the status timer asks every five seconds on the UI thread. `TryGetHidHideMsiInfo(out displayVersion, out productCode)` scans the Uninstall keys (Registry64 + Registry32) for `"HidHide"` or `"HID Hide"` in `DisplayName` (case-insensitive). Any such entry counts as installed. The ProductCode comes only from an entry Windows Installer marks as its own (`WindowsInstaller` = 1 under a brace GUID key). The version falls back to `"Installed"` when `DisplayVersion` is null or empty.
+One look answers both "installed" and the version, because the status timer asks every five seconds on the UI thread. One definition holds on both machines: the HidHide service, the HIDClass filter and the `root\HidHide` device node, read in that order through `HidHideArm64Installer.IsInstalled(serviceRegistered, hidClassFiltered, nodePresent)`. Upstream's x64 MSI makes all three in its own hook and takes them out in its removal hook, and the ARM64 install leaves the same three. A Windows Installer entry with no driver behind it is no install, and a driver with no entry is one.
 
-On an ARM64 machine with no such registration, `HidHideArm64Installer.IsInstalled()` decides, and the version is the driver file's own.
+The entry gives the version and the uninstall alone. `TryGetHidHideMsiInfo(out displayVersion, out productCode)` scans the Uninstall keys (Registry64 + Registry32) for `"HidHide"` or `"HID Hide"` in `DisplayName` (case-insensitive). The ProductCode comes only from an entry Windows Installer marks as its own (`WindowsInstaller` = 1 under a brace GUID key). The version is the entry's `DisplayVersion` where it has one, else the driver file's own (`InstalledDriverVersion`), and null when neither reads, so the card shows no number.
+
+The two registry reads come first, so a PC without HidHide walks no devices. The device node's answer is kept (`HidHideReads`) and read again only after Windows reports a device change (`DeviceChanges.Count`) or after PadForge installs or removes HidHide (`Forget`).
 
 ### The ARM64 path
 
@@ -343,7 +334,7 @@ internal static (MidiRuntimeOwner Owner, string Target) FindMidiRuntime()
 
 | Order | Owner | Found by | Target |
 |---|---|---|---|
-| 1 | `MicrosoftBundle` | The Uninstall entry whose `DisplayName` is "Windows MIDI Services Runtime and Tools", Registry64 then Registry32 | Its `UninstallString` |
+| 1 | `MicrosoftBundle` | The Uninstall entry whose `BundleUpgradeCode` is `{7AFB7A7B-86D4-42D7-8CB5-08F65DDCB1A9}`, Microsoft's "Windows MIDI Services Runtime and Tools" bundle, Registry64 then Registry32 | Its `UninstallString` |
 | 2 | `PadForgePackage` | `MsiEnumRelatedProducts` for upgrade code `{5C4B95B9-C1D9-4C00-8454-71560DDA7106}` | The ProductCode |
 | 3 | `MicrosoftPackage` | `MsiEnumRelatedProducts` for upgrade code `{297714BB-DD77-4748-A4C1-553AD66DA5D0}`, Microsoft's runtime package | The ProductCode |
 
@@ -458,7 +449,7 @@ public static void UninstallSteamVR()
 
 Throws when no owned install exists, when `vrserver` is running, and when the recorded path is a drive root. The drive-root check is deliberately independent of the install-side refusal, because the hint is a plain registry value anyone can edit and this is the line that calls `Directory.Delete(dir, recursive: true)`.
 
-Past the refusals it calls `OpenVrConsumerService.ReleaseRuntime()` first. PadForge loads SteamVR's own `openvr_api.dll` into this process and caches the handle, so the recursive delete used to skip that one file, report success anyway, and leave `openvr_api.dll` on disk under a directory the user believed was gone. Windows drops a freed module's lock asynchronously, so `DeleteSteamVrFolder` tries the delete up to ten times at 300 ms and catches the `IOException` or `UnauthorizedAccessException` of a failed try, the tenth included. It then re-checks `Directory.Exists(dir)` and throws `DriverCheckException` (`SteamVrNotRemoved`) when anything survived, because "uninstalled" has to mean the directory is gone.
+Past the refusals it calls `OpenVrConsumerService.ReleaseRuntime()` first, and `RemoveSteamVrFolder` lets go of any OpenXR runtime library PadForge loaded from under the folder (`OpenXrHeadPoseSource.ReleaseLibrariesUnder`) before the delete. PadForge loads SteamVR's own `openvr_api.dll` into this process and caches the handle, so the recursive delete used to skip that one file, report success anyway, and leave `openvr_api.dll` on disk under a directory the user believed was gone. Windows drops a freed module's lock asynchronously, so `DeleteSteamVrFolder` tries the delete up to ten times at 300 ms and catches the `IOException` or `UnauthorizedAccessException` of a failed try, the tenth included. It then re-checks `Directory.Exists(dir)` and throws `DriverCheckException` (`SteamVrNotRemoved`) when anything survived, because "uninstalled" has to mean the directory is gone.
 
 It clears the `SteamVRPath` value last and calls `HMaestroVRController.ResetAvailability()`. The HM driver registration needs no separate cleanup, because `vrpathreg`'s record lives inside the SteamVR install's own config and dies with the directory.
 
@@ -477,11 +468,11 @@ An `internal static` class that installs the Nefarius BthPS3 profile driver and 
 public static bool EnsureInstalled(Action<string> log)
 ```
 
-Called from `Ds3PairingService`, whose pairing ceremonies run it under the service's radio gate. Idempotent: when `BthPS3` is already a real service it reconciles the consumer registry values, repairs the PSM filter if its control device is missing, and re-arms patching. It also upgrades an older install in place: when the bundled `BthPS3.inf` carries a newer `DriverVer` than the installed `BthPS3.sys` (the bundle is 3.2.1.2117), `UpgradeInstalledDriversIfOlder` re-runs the three INFs, cycles the radio, and rewrites the consumer values. It does so only while `TryProbeBthPs3Children` finds no device on the `BTHPS3BUS` enumerator, that is, no controller connected through BthPS3 (`MayReplaceDriversNow`), since the radio cycle tears a connected one down, and under 2.12.0 to 3.2.0 that teardown is the 0x10D bugcheck of nefarius/BthPS3#182. A probe that fails counts as a connected controller.
+Called from `Ds3PairingService`, whose pairing ceremonies run it under the service's radio gate. Idempotent: when the profile driver is installed (`IsProfileDriverInstalled`: the `BthPS3` service with an `ImagePath` and `bthps3.inf` in the driver database) it reconciles the consumer registry values, repairs the PSM filter if its control device is missing, and re-arms patching. It also upgrades an older install in place: when the bundled `BthPS3.inf` carries a newer `DriverVer` than the installed `BthPS3.sys` (the bundle is 3.2.1.2117), `UpgradeInstalledDriversIfOlder` re-runs the three INFs, cycles the radio, and rewrites the consumer values. It does so only while `TryProbeBthPs3Children` finds no device on the `BTHPS3BUS` enumerator, that is, no controller connected through BthPS3 (`MayReplaceDriversNow`), since the radio cycle tears a connected one down, and under 2.12.0 to 3.2.0 that teardown is the 0x10D bugcheck of nefarius/BthPS3#182. A probe that fails counts as a connected controller.
 
 A pad already paired is rarely paired again, so a machine kept the driver installed at its last pairing. Launch now runs the upgrade too (`Ds3PairingService.UpgradeDriversAtStartup`, under the same radio gate, before the startup PSM reconcile). `Ds3DriverInstaller.UpgradeAtStartupIfOlder` proceeds when the service is installed, DsHidMini is not (its setup owns the stack it shares), and the bundle is newer (`ShouldUpgradeAtStartup`). It compares the versions from the embedded INF (`BundledBthPs3Version`) before extracting anything, then refuses new PlayStation links (`RequestPsmPatching(false)`), so none forms between the probe and the radio cycle. The startup reconcile that follows arms the filter for whichever drivers are in place. HIDMaestro's launch-time `InstallDriver` is the precedent.
 
-The "already installed" probe is `IsServiceInstalled`, which requires `ImagePath` under `SYSTEM\CurrentControlSet\Services\{name}`, not merely that the key exists. Any write under `Services\BthPS3\Parameters` creates the parent on the way down, so a settings write against a driver that was not installed yet left a key that looked installed to a null check and permanently blocked the install. `HasOrphanedBthPs3Key()` detects that exact damaged shape (key present, `ImagePath` absent) and deletes it before installing.
+A service left without its package, as BthPS3's own removal leaves one, takes the full install, whose last step advertises the profile service that removal turned off. The service half of the probe is `IsServiceInstalled`, which requires `ImagePath` under `SYSTEM\CurrentControlSet\Services\{name}`, not merely that the key exists. Any write under `Services\BthPS3\Parameters` creates the parent on the way down, so a settings write against a driver that was not installed yet left a key that looked installed to a null check and permanently blocked the install. `HasOrphanedBthPs3Key()` detects that exact damaged shape (key present, `ImagePath` absent) and deletes it before installing.
 
 The install itself, when the service is absent:
 
@@ -538,6 +529,24 @@ The docked pad decides, never the interface registry. A DS3 carries no USB seria
 
 Otherwise it signs the package, verifies trust, `InstallInf`s `ds3_winusb.inf`, then forces the bind with `UpdateDriverForPlugAndPlayDevices(IntPtr.Zero, @"USB\VID_054C&" + pidToken, infPath, INSTALLFLAG_FORCE | INSTALLFLAG_NONINTERACTIVE, out _)`. The forced call is required because the store install applies by driver ranking, and ranking prefers inbox WHQL `HidUsb` over an Authenticode-only package, so on a strict-ranking machine the plain install silently applies nothing. It then polls up to 20 times at 250 ms for the live nodes to report `WINUSB` with an active interface. `LastWinUsbFailure` records `"sign-failed"` or `"driver-untrusted"` so the pairing dialog reports the actual cause.
 
+### Windows' own WinUSB where the package is refused
+
+A PC that enforces Code Integrity can refuse the package: the forced update fails, and setupapi.dev.log records exit 0x800B0109 with "Driver package catalog file certificate does not belong to Trusted Root Certificates, and Code Integrity is enforced". An ARM64 Surface Pro with Memory integrity on refused it with the certificate in `Root` and `TrustedPublisher`, and the forced update's `GetLastError` was 265 (0x109). Which Windows setting causes the refusal has not been isolated.
+
+`NotePackageInstallError(err)` classifies the error. `IsPackageRefusal` is true for 0x109 and for any HRESULT of the certificate facility (`0x800Bxxxx`), and the refusal is then remembered for the life of the process (`PackageRefused`). The DS3 package and every `VendorUsbDriverInstaller` package share the one certificate, so a refusal of either stops both: from then on `EnsureWinUsbBound` neither signs, stocks nor forces the package and goes straight to `BindInboxWinUsb`. Before this, the auto-bind behind `Ds3DirectService`'s 15 s throttle offered the refused package again every 15 s while the pad stayed plugged in. A PC that has never refused keeps the package path unchanged.
+
+`BindNodeToInboxWinUsb(instanceId, service, interfaceGuid, log)` binds one node, the procedure Microsoft gives for a device with no INF of its own (WinUSB Installation for Developers, "system-provided device class"):
+
+1. `WriteInterfaceGuid` writes `DeviceInterfaceGUIDs` (REG_MULTI_SZ) into the node's `Device Parameters` key through `SetupDiCreateDevRegKey(DIREG_DEV)`. The DS3 passes `{B35924D6-3E16-4A9E-9782-5524A4B79BAC}`, the GUID `ds3_winusb.inf` writes, because winusb.inf's "WinUsb Device" entry registers no interface of its own. WinUSB registers the GUID the value names when it loads, so the reader, `HasActiveWinUsbInterface`'s `SPINT_ACTIVE` check and the device-change fingerprint find the pad as before. A node whose value cannot be written is left on its driver.
+2. `PnPDevice.InstallNullDriver`, then `InstallInboxWinUsb`: a class driver list from winusb.inf alone (`DI_ENUMSINGLEINF`, `DI_FLAGSEX_ALLOWEXCLUDEDDRVS`), the entry picked by hardware ID `USB\MS_COMP_WINUSB` (`PickInboxWinUsbDriver`, never by position, since the ADB entry in the same INF writes a GUID of its own), `SetupDiSetSelectedDriver` and `DiInstallDevice` with `DIIDFLAG_NOFINISHINSTALLUI`. The sequence is Nefarius.Utilities.DeviceManagement's `InstallNullDriver` and `InstallCustomDriver`.
+3. A node that took the null driver and not WinUSB is uninstalled and re-enumerated, so it comes back on its own driver.
+
+`BindInboxWinUsb` binds every live node of the pad that way, then waits with the same test as the package path (`WaitForWinUsbBind`). Nodes on `WINUSB` without the active interface get the value again and a port cycle (`UsbPnPDevice.CyclePort`, the "reconnect to the same port" step of Microsoft's procedure), then one more wait. A bind that still has no active interface uninstalls each node left on `WINUSB` and re-enumerates, so the pad returns to `HidUsb`, and `NoteInboxBind` holds those instance IDs for the run: `IsUsbPadNeedingWinUsb`, which only the auto-bind calls, skips a held node (`InboxBindHeld`), while a Pair click still tries. A bind that lands releases them. `LastWinUsbFailure` reads `"driver-untrusted"` after a refused package whose inbox bind did not land, which the pairing dialog shows as `Ds3Pair_DriverUntrusted`.
+
+`ListInboxBindings` names, for the driver removal, each DualShock 3 and Navigation node on `WINUSB` whose driver INF is winusb.inf itself and whose `DeviceInterfaceGUIDs` holds the DS3 GUID (`IsPadForgeInboxBinding`). A node on PadForge's package has an `oem*.inf` and goes with the package. `RestoreInboxBinding` deletes the value, uninstalls the node and re-enumerates it, and refuses in the test host (`OffLimitsForTest`).
+
+No DualShock 3 has been run through this route on ARM64. `Ds3InboxWinUsbTests` holds the classifier, the remembered refusal, the pick by hardware ID, the hold and the removal's filter.
+
 ### PSM patching
 
 | Constant | Value |
@@ -552,6 +561,8 @@ Both take a 4-byte `{ ULONG DeviceIndex }` input, indexing the filter's per-radi
 
 Both the raw-PDO pair and `AutoEnableFilter` are skipped entirely when `IsDsHidMiniInstalled()` is true. `RawPDO=1` makes BthPS3 enumerate its DS3 children with no function driver, which is what PadForge needs and what DsHidMini cannot live with, since its INF binds a UMDF stack to that same child. `App.xaml.cs` also calls `Ds3PairingService.ReconcilePsmPatchForCrashSafety("startup")` on a background task at every launch. Without DsHidMini, PadForge takes ownership and arms patching only when a PS3-family pad is paired or the machine carries a DualShock 3, PS Move or Navigation controller device node, present or not. With DsHidMini installed, PadForge removes its `AutoEnableFilter` override and keeps patching armed, because DsHidMini's pads connect only while it is.
 
+BthPS3 turns patching off on filter instance 0 when it refuses a connection from a pad outside the PlayStation 3 family, such as a DualShock 4 or a DualSense, so the pad's retry reaches the inbox HID stack (`L2CAP.Connect.c:215-279` in v3.2.1). Only its `AutoEnableFilter` timer turns patching back on, so with PadForge as the owner a paired DualShock 3 was refused until PadForge started again (#602). PadForge runs that grace itself. The filter saves each radio's state as `BthPS3PSMPatchEnabled` in the radio's `Device Parameters` key on every change, and `PsmAutoDisableWatch` watches that value with `RegNotifyChangeKeyValue`, which costs nothing while it does not change. When the value drops to 0 while PadForge owns the patch, the policy wants it on, and no Wii scan holds it off, `PsmPatchCoordinator.BeginRefusalGrace` turns patching off on every filter instance. `ReconcilePsmPatchForCrashSafety("auto-disabled")` turns it back on under the radio gate after `AutoEnableFilterDelay`, never under 15 s, and any enable ends the grace sooner. Every instance matters because radio restarts can leave the filter listing a stale instance ahead of the live one, and BthPS3's own disable then misses the instance that rewrites the retry. While a PlayStation 3 family pad is paired, a pad outside the family is refused once per connection and connects on its retry, as under BthPS3's own timer.
+
 ### Extraction
 
 ```csharp
@@ -562,11 +573,11 @@ Copies every manifest resource whose name starts with `BthPS3.` to `%TEMP%\PadFo
 
 ### Removal
 
-Settings, Drivers, BthPS3 Bluetooth's **Uninstall** removes the stack. PadForge installs it without BthPS3's setup, so Windows lists no program to uninstall, and nothing else removes it. `BthPS3Removal` (`PadForge.App/Services/BthPS3Removal.cs`) reads the PC into a `MachineState` and plans from it with `Plan`, a pure function: BthPS3's own setup's product (found by its display name, `Nefarius BthPS3 Bluetooth Drivers`, in the machine's uninstall list), the `BthPS3PSM` class filter, the `BthPS3` and `BthPS3PSM` services, the `bthps3.inf`, `bthps3_pdo_null_device.inf` and `bthps3psm.inf` packages in the driver database, the two binaries under `System32\drivers`, PadForge's `ds3_winusb.inf` packages and its signing certificate. `UninstallBthPS3Dialog` shows the plan from `Preview`, and `Run(stopEngine)` stops the engine, reads the PC again and removes what it finds.
+Settings, Drivers, BthPS3 Bluetooth's **Uninstall** removes the stack. PadForge installs it without BthPS3's setup, so Windows lists no program to uninstall, and nothing else removes it. `BthPS3Removal` (`PadForge.App/Services/BthPS3Removal.cs`) reads the PC into a `MachineState` and plans from it with `Plan`, a pure function: BthPS3's own setup's product (found by its display name, `Nefarius BthPS3 Bluetooth Drivers`, in the machine's uninstall list), the `BthPS3PSM` class filter, the `BthPS3` and `BthPS3PSM` services, the `bthps3.inf`, `bthps3_pdo_null_device.inf` and `bthps3psm.inf` packages in the driver database, the two binaries under `System32\drivers`, PadForge's `ds3_winusb.inf` packages and its signing certificate. `UninstallBthPS3Dialog` shows the plan from `Preview`, and `Run(stopEngine)` stops the engine, reads the PC again and removes what it finds. On a PC that refused the package, `MachineState.InboxBindings` (from `ListInboxBindings`) adds a `WinUsbBinding` item for each DualShock 3 or Navigation node PadForge put on Windows' own WinUSB, shown as “Controller on Windows’ WinUSB driver” (`BthPS3Uninstall_KindWinUsbBinding`). It is outside the stack, so DsHidMini keeping the stack does not keep it. A controller connected over Bluetooth, or a probe that fails, still holds the whole removal while the stack would go (`Blocker.ControllerConnected`, `Blocker.NotChecked`): `Run` then removes nothing, this item included. Its step is `RestoreInboxBinding`. It has not been run on ARM64.
 
 The steps follow BthPS3's own removal, `UninstallDrivers` in `BthPS3Installer/CustomActions.cs`, in its order: the filter's class registration, the profile service's advertisement withdrawn through a radio that is on (an off radio is switched on for it, as `HostRadio`'s constructor does, and switched off again at the end), the radio off with IOCTL `0x411184` and state 4, the radio device restarted with the port cycle `CycleBluetoothRadio` uses and a wait for its interface to leave and return, each package deleted from the store (`DriverStore.RemoveDriver`), and the radio on with state 2. When BthPS3's own setup installed the stack, its uninstaller runs first (`msiexec /x {product} /qn /norestart` through `RunTool`), and the steps then act on what it left. That setup leaves the two services and their binaries, which its INFs copy to `System32\drivers` (`DefaultDestDir = 12`). PadForge deletes the services through the Service Control Manager and the binaries, and Windows finishes either at its next start while the driver is still loaded. The WinUSB packages go through `Devcon.DeleteDriver` (`DiUninstallDriver`, then `SetupUninstallOEMInf`), so a docked controller gets back the driver Windows gives it, as `VendorUsbDriverInstaller.Restore` gives a node back. The certificate leaves `My`, `Root` and `TrustedPublisher` with its private key, and stays while another package in the driver database names it as signer.
 
-The stack stays while `IsDsHidMiniInstalled` is true, since DsHidMini needs it, and the preview lists it as kept. A removal that would take the stack is held while `TryProbeBthPs3Children` finds a controller on `BTHPS3BUS` or fails, the gate `MayReplaceDriversNow` keeps for the driver update: the radio restart tears a connected controller down, which is the 0x10D bugcheck under BthPS3 2.12.0 to 3.2.0 (nefarius/BthPS3#182). What the PC holds after the steps decides each item's outcome. Each step that changes the PC asks `OffLimitsForTest` first (`TestHostFenceTests`), and `BthPS3RemovalTests` runs the plan and the run against fakes. The Settings row reads `IsAnyBthPs3DriverInstalled`, two registry reads, on the driver status timer.
+The stack stays while `IsDsHidMiniInstalled` is true, since DsHidMini needs it, and the preview lists it as kept. A removal that would take the stack is held as a whole, every item included, while `TryProbeBthPs3Children` finds a controller on `BTHPS3BUS` or fails, the gate `MayReplaceDriversNow` keeps for the driver update: the radio restart tears a connected controller down, which is the 0x10D bugcheck under BthPS3 2.12.0 to 3.2.0 (nefarius/BthPS3#182). What the PC holds after the steps decides each item's outcome. Each step that changes the PC asks `OffLimitsForTest` first (`TestHostFenceTests`), and `BthPS3RemovalTests` runs the plan and the run against fakes. The Settings row reads `IsAnyBthPs3DriverInstalled` on the driver status timer: either driver's service with an `ImagePath` and its package in the driver database. The service reads come first, so a PC without BthPS3 reads no driver database, and the database is read again only after a change.
 
 ---
 
@@ -602,7 +613,7 @@ A node on any other driver, WinUSB and xusb22 included, is left alone.
 
 ```csharp
 internal static bool Bind(BindPlan plan, string instanceId, IReadOnlyList<UsbNode> nodes,
-    Action<string> log, CancellationToken ct, string[] from = null)
+    Action<string> log, CancellationToken ct, string[] from = null, OptInKind? kind = null)
 ```
 
 1. Refuses the ID when any present node it names sits outside `from` and is not already on the target driver. `from` defaults to no driver and `HidUsb`, or no driver alone for xusb22. `UpdateDriverForPlugAndPlayDevices` takes every node the ID names, so a second unit of the same model on another vendor's driver would otherwise go with it.
@@ -612,9 +623,13 @@ internal static bool Bind(BindPlan plan, string instanceId, IReadOnlyList<UsbNod
 5. `UpdateDriverForPlugAndPlayDevices` with `INSTALLFLAG_FORCE | INSTALLFLAG_NONINTERACTIVE` binds the node now, because driver ranking prefers an inbox driver, `HidUsb` here, over a package signed on this machine.
 6. Polls up to 20 times at 250 ms. Done means the node reports the service, `WINUSB` or `xusb22`, and an active interface of the driver's GUID sits on it: PadForge's `{FD826C66-...}` for WinUSB, and for xusb22 the XUSB interface `{EC87F1E3-C13B-4100-B5F7-8B84D54260CB}` that XInput walks. `HasActiveInterface` matches an interface path to the node by its instance ID, with `#` for each backslash.
 
+After the refusal checks, `RouteFor(plan, kind, Ds3DriverInstaller.PackageRefused)` picks the route. While no package has been refused it is `Package`, the steps above, on every PC. A forced update that fails with the signature refusal (`NotePackageInstallError`, shared with the DS3) sets the refusal for both installers, and from then on the route is `Inbox` for a WinUSB plan and `None` for an xusb22 plan or a `Keyboard` or `Mouse` opt-in. xusb22.inf names none of the xusb22 IDs, and the give-back task returns a keyboard or mouse by removing PadForge's package (`GiveBackRun`), which a binding made with no package would not undo. `None` logs that the PC refused the package and changes nothing.
+
+`BindInboxNow` puts every node the plan's ID names that sits on a driver in `from` on Windows' own WinUSB through `Ds3DriverInstaller.BindNodeToInboxWinUsb`, with the vendor GUID `{FD826C66-3556-4845-9436-0FE7580DED02}` (`InterfaceGuidValue`), the value the package's `[USB_Install.HW]` writes. libusb finds an interface of a composite device through that value (`windows_winusb.c` `get_guid`). `BindInbox` is done when the chosen node is on `WINUSB` with the interface active within 5 s (20 polls at 250 ms). Otherwise every node goes back: one still on `WINUSB` through `RestoreInboxBinding`, one whose bind failed already put back by `BindNodeToInboxWinUsb`. Each is then held for the run in the DS3's table, keyed by instance ID. The Devices page, the G19 screen and the Flydigi screen still try on a click. A bind that lands releases the hold. Unlike the DS3 route, there is no port cycle, since many of these nodes are interfaces of a composite device. No vendor device has been run through this route on any PC. `VendorInboxWinUsbTests` holds the route, the hold, the put-back and the take-back.
+
 ### VendorUsbBindingService
 
-`InputManager.InitializeSdl` starts it with the other side-band services, and `ShutdownSdl` stops it. A background thread named `VendorUsbBinder` lists the present USB nodes every 3 s in one SetupAPI pass (`ListPresentUsbNodes`: the USB enumerator, all classes, as libwdi lists devices), plans each one, and binds each planned ID once per sweep. An ID is bound at most once every 30 s, and after three failed binds the session stops trying it. The nodes that need a driver go to the diagnostics log as `VendorUSB: needs a driver:`, only when that list changes. Nothing here talks to SDL.
+`InputManager.InitializeSdl` starts it with the other side-band services, and `ShutdownSdl` stops it. A background thread named `VendorUsbBinder` lists the present USB nodes in one SetupAPI pass (`ListPresentUsbNodes`: the USB enumerator, all classes, as libwdi lists devices), plans each one, and binds each planned ID once per sweep. It sweeps at its start and after each device change (`DeviceChanges.Listen`), and every 3 s only while a bind waits for its retry or the last sweep failed (`DeviceWalkPacer`). With nothing owed it waits for the next device change. An ID is bound at most once every 30 s, and after three failed binds the session stops trying it. `AutoBindLeaves` skips, without counting an attempt or owing a retry, a node whose inbox bind failed this run and a plan with no route on a PC that refused the package. The nodes that need a driver go to the diagnostics log as `VendorUSB: needs a driver:`, only when that list changes. Nothing here talks to SDL.
 
 ### Opt-in bindings
 
@@ -636,7 +651,7 @@ A TouchSense mouse (#494), a Logitech iFeel Mouse or iFeel MouseMan, is bound so
 
 `DevicesViewModel.RefreshDriverOffer` asks `QueryOptIn` when a device is selected, and sweeps the USB nodes only when `IsOptInRow` says the row's IDs belong to an opt-in device. The answer is a bind offer when a node sits on a driver its target is bound from, or a restore offer when a node is on WinUSB with PadForge's interface active. A pad on the wireless receiver reports the wireless controller's 045E:02A1, so a row with that ID stands for the receiver. Before a bind, `MainWindow.SwitchDriverAsync` states the cost in a `ConfirmDialog`, then calls `Bind` with the target's `From` list. A restore calls `Restore` with no prompt. A bind adds the ID to `AppSettingsData.WinUsbOptIns`, and a restore removes every ID that names the node.
 
-`Restore(instanceId)` reads the node's `DEVPKEY_Device_DriverInfPath` and `DEVPKEY_Device_DriverProvider`, refuses a package whose provider is not `PadForge`, and deletes it with `Devcon.DeleteDriver`, which calls DiUninstallDriver to install the best remaining driver on every device the package served, then SetupUninstallOEMInf to take the package out of the driver store. `Restore` then polls for the node to leave WinUSB.
+`Restore(instanceId)` reads the node's `DEVPKEY_Device_DriverInfPath` and `DEVPKEY_Device_DriverProvider`, refuses a package whose provider is not `PadForge`, and deletes it with `Devcon.DeleteDriver`, which calls DiUninstallDriver to install the best remaining driver on every device the package served, then SetupUninstallOEMInf to take the package out of the driver store. `Restore` then polls for the node to leave WinUSB. A present node on `WINUSB` through winusb.inf itself with the vendor GUID in `DeviceInterfaceGUIDs` (`IsInboxBinding`) is PadForge's inbox binding: `Restore` undoes it through `Ds3DriverInstaller.RestoreInboxBinding` instead of deleting a package. Another program's binding to winusb.inf names its own GUID and stays.
 
 `MainWindow.CheckOptedInDrivers` runs 8 s into each start. `MovedBack` lists the opted-in IDs whose node Windows has put back on the driver it was taken from, from its INF directory or Windows Update, and the message line names them.
 
@@ -652,7 +667,7 @@ A keyboard's or mouse's Devices row offers **Use Only in PadForge**. The switch 
 
 The confirm names what shares the node and leaves with it (`Devices_DriverTakes_Format`: a mouse, a keyboard, media keys, power and sleep keys, a game controller, the maker's software link). The takeover is recorded in `KeyboardTakeovers` with the row's earlier Raw Input ID and kind (`Kind="Mouse"` for a mouse), so the new row (`WinUsbKeyboardDevice`, `WinUsbMouseDevice`) takes over that row's slots, mappings and macros.
 
-Reports are decoded from the HID report descriptor, since Windows' HID parser is not in the stack. `HidKeyboardReports` builds fields the way Linux's `hid-core.c` does: usages and their pages, fields by report ID, padding, variable bits, array values in the logical range and ErrorRollOver. `HidMouseReports` reuses that parser: button usages 1 to 5 are left, right, middle, side and extra, X and Y are motion when relative, and the wheel is read while AC Pan is not. A pressed keyboard usage becomes a key index through `KbmHidKeyMap.TargetOf` on the foreground layout, once per press. `WinUsbKeyboardChannel` is the one opened WinUSB interface, behind an interface the tests script.
+Reports are decoded from the HID report descriptor, since Windows' HID parser is not in the stack. `HidKeyboardReports` builds fields the way Linux's `hid-core.c` does: usages and their pages, fields by report ID, padding, variable bits, array values in the logical range and ErrorRollOver. `HidMouseReports` reuses that parser: button usages 1 to 5 are left, right, middle, side and extra, X and Y are motion when relative, and the wheel and AC Pan, the horizontal wheel, are read, each with its own Resolution Multiplier. A pressed keyboard usage becomes a key index through `KbmHidKeyMap.TargetOf` on the foreground layout, once per press. `WinUsbKeyboardChannel` is the one opened WinUSB interface, behind an interface the tests script.
 
 After the switch, `KeepDriverDialog` shows a countdown (`Devices_DriverKeepCountdown_Format`) of 15 seconds. **Keep** keeps the switch. Anything else, or no answer, restores Windows' driver. A row PadForge's driver serves no longer feeds the consume hook or HidHide and offers neither toggle, because a hook cannot tell keyboards apart and would eat the mapped keys on every other keyboard.
 
@@ -670,6 +685,7 @@ While the touchpad is taken, `TouchpadMouseDevice` is its mouse row, and `Touchp
 
 - Nothing here ran on hardware. The bench had none of the targets. The keyboard and mouse switch has not been tried on a bound device, and the touchpad switch was tried on one I2C touchpad (ACPI\GXTP5100): it took the touchpad in about a second and the Keep prompt gave it back at 15 seconds.
 - ARM64 Windows 11 carries xusb22. The file list of cumulative update KB5124008 for version 24H2 on ARM64 names xusb22.sys 10.0.26100.9278 and an xusb22.inf of 6,304 bytes, the size of the x64 one. No ARM64 PC has run the package.
+- On a PC that refuses PadForge's package, the clone receivers, the Guitar Hero Live dongle and keyboard and mouse takeovers have no route, and the inbox route for the rest has not run on hardware.
 - A chatpad or uDraw on a clone receiver stays unread. The clone receivers get xusb22, and the fork's accessory plan names no WinUSB binding for them.
 
 ---
@@ -728,7 +744,7 @@ Registry-based lookup means PadForge does not have to embed the 6 MB ViGEmBus in
 public static void UninstallVJoy()
 ```
 
-Builds a `.cmd` script at `%TEMP%\PadForge_vjoy_uninstall.cmd` and runs it via `RunElevated("cmd.exe", "/c \"{scriptPath}\"")`, deletes the script file with a best-effort `try/catch` after `RunElevated` returns (not a `finally`), then calls `CleanExtendedRegistryArtifacts()` in-process for the registry mop-up.
+Builds `PadForge_vjoy_uninstall.cmd` in a staging folder of its own (`StagingFolder("vJoy")`, `%TEMP%\PadForge_vJoy\<guid>\`) and runs it via `RunElevated` with System32's `cmd.exe /d /c`. Every tool in the script is named by its full System32 path (`System32Tool`), since `cmd.exe` looks in its working folder first for a bare name. It deletes the folder with a best-effort `try/catch` after `RunElevated` returns (not a `finally`), then calls `DeleteVJoyUninstallEntries()` and `CleanExtendedRegistryArtifacts()` in-process for the registry mop-up.
 
 The script is generated dynamically because the OEM `.inf` names are determined at runtime by `FindExtendedOemInfs()`.
 
@@ -736,25 +752,27 @@ The script is generated dynamically because the OEM `.inf` names are determined 
 flowchart TD
     A[FindExtendedOemInfs<br/>detect OEM .inf files] --> B
     B[Generate PadForge_vjoy_uninstall.cmd] --> C
-    C["RunElevated cmd.exe /c script<br/>(elevation inherited from PadForge)"]
+    C["RunElevated System32 cmd.exe /d /c script<br/>(elevation inherited from PadForge)"]
 
     subgraph CMD["Batch Script Execution"]
         direction TB
-        U1["pnputil /remove-device ROOT\\HIDCLASS\\NNNN /subtree<br/>for NNNN in 0000..0015"] --> U2
+        U1["pnputil /remove-device ROOT\\HIDCLASS\\NNNN /subtree<br/>for each node whose hardware ID starts with vJoy's"] --> U2
         U2["timeout /t 2"] --> U3
         U3["sc stop vjoy"] --> U4
         U4["timeout /t 2"] --> U5
         U5["sc delete vjoy"] --> U6
         U6["reg delete HKLM\\SYSTEM\\{CurrentControlSet,ControlSet001..003}\\Services\\vjoy /f<br/>(belt-and-braces if sc delete returned STOP_PENDING)"] --> U7
         U7["pnputil /delete-driver oemNN.inf /uninstall /force<br/>per stale OEM inf"] --> U8
-        U8["rmdir /s /q C:\\Program Files\\vJoy<br/>del System32\\drivers\\vjoy.sys"] --> U9
-        U9["powershell one-liner: scan HKLM Uninstall + WOW6432Node Uninstall<br/>for DisplayName -like '*vJoy*' and Remove-Item -Recurse -Force"]
+        U8["rmdir /s /q C:\\Program Files\\vJoy<br/>del System32\\drivers\\vjoy.sys"]
     end
 
     C --> CMD
-    CMD --> E[Delete .cmd file]
-    E --> D[CleanExtendedRegistryArtifacts<br/>C# method, no further elevation needed]
+    CMD --> E["Delete the script folder"]
+    E --> F["DeleteVJoyUninstallEntries<br/>Uninstall entries of vJoy setup, both views"]
+    F --> D[CleanExtendedRegistryArtifacts<br/>C# method, no further elevation needed]
 ```
+
+The nodes removed are the `ROOT\HIDCLASS` nodes whose hardware ID begins with `root\VID_1234&PID_0FFB&`, `root\VID_1234&PID_1FFB&` or `root\VID_1234&PID_BEAD&` (`VJoyNodeIds`), never another program's node there. `DeleteVJoyUninstallEntries` deletes, in both registry views, only the Uninstall entries vJoy's own setup writes: the key `{8E31F76F-74C3-47F1-9550-E041EEDC5FBB}_is1`, or a display name of `vJoy Device Driver` (`IsVJoysOwnUninstallEntry`).
 
 **Step ordering matters**: device nodes are removed before `sc stop` so the driver can fully unload from the kernel. Stopping the service while devices are still attached leaves it in `STOP_PENDING`, which is irrecoverable without a reboot.
 
@@ -1062,27 +1080,27 @@ HIDMaestro has no Install command, since PadForge installs its driver with the f
 
 ## Elevation Strategy
 
-PadForge requires elevation unconditionally. `app.manifest` declares:
+The app runs elevated, always. `app.manifest` declares:
 
 ```xml
-<requestedExecutionLevel level="requireAdministrator" uiAccess="false"/>
+<requestedExecutionLevel level="asInvoker" uiAccess="false"/>
 ```
 
-Windows shows the UAC shield on the icon and prompts once when the process starts. The previous v2 approach of relaunching mid-session via `Verb = "runas"` (and the conditional auto-elevation tied to vJoy presence) is gone. Every code path that needs admin runs inside the already-elevated process.
+so the exe starts with its caller's rights, and `Program.Main` decides what the process is before any of WPF loads. A give-back task's run (`GiveBackRun`) runs as SYSTEM from its task. A client (`ClientRun`: a start that hands its switches to the running PadForge, or serves an assistant) keeps the caller's rights, because it answers on the caller's console. A start of the app without rights (`Environment.IsPrivilegedProcess` false) calls `StartWithRights.Run`, which starts the exe again through the shell's `runas` verb with the same switches, less `--wait`, in the exe's own folder. It returns at once, or with `--wait` when the app exits, with the app's exit code. That is the one UAC prompt. A start that already has rights, from the Start at Login task, an update's restart or an administrator's prompt, asks for nothing and runs the app. A start without rights while an update's helper holds the lease leaves before it asks (`UpdateService.IsUpdateInProgress`). Every code path that needs admin runs inside the elevated app.
 
 | Scenario | Elevation Method | UAC Prompts |
 |---|---|---|
-| PadForge launch | `app.manifest` `requireAdministrator` | 1 (per launch, if UAC is enabled) |
+| PadForge launch | `StartWithRights.Run` (`runas`) when the start has no rights | 1 per launch without rights, 0 for a start that has them |
 | `HMContext.InstallDriver()` (HM driver register) | App already elevated | 0 |
 | HidHide install/uninstall | x64: `msiexec` via `RunElevated`. ARM64: `nefconc.exe` via `Process.Start`. The child inherits PadForge's elevation either way | 0 |
 | MIDI runtime install | `vc_redist.x64.exe` when the Visual C++ runtime is too old, as an install and then up to two repairs while the old runtime stays, then `msiexec`, all via `RunElevated`. The child inherits PadForge's elevation | 0 |
 | MIDI runtime uninstall | Direct `Process.Start` of the bundle's cached uninstaller, or of `msiexec /x` for a runtime package (no `runas`, which throws `Win32Exception` on some already-elevated systems) | 0 |
 | SteamVR install | Direct `Process.Start` of `steamcmd.exe`, plus an HKLM write for the path hint | 0 |
 | SteamVR uninstall | `Directory.Delete` plus an HKLM value delete, both in-process | 0 |
-| DS3 driver install (BthPS3, BthPS3PSM, WinUSB) | `Devcon.Install`, `UpdateDriverForPlugAndPlayDevices`, class-filter and `LocalMachine` certificate-store writes, all in-process | 0 |
+| DS3 driver install (BthPS3, BthPS3PSM, WinUSB) | `Devcon.Install`, `UpdateDriverForPlugAndPlayDevices`, class-filter and `LocalMachine` certificate-store writes, and on a PC that refused the package the inbox bind's `DiInstallDevice`, all in-process | 0 |
 | DS3 remembered-device record | `SeBackupPrivilege` / `SeRestorePrivilege` and `REG_OPTION_BACKUP_RESTORE` to write SYSTEM-ACL'd BTHPORT keys from the elevated token | 0 |
 | Legacy ViGEmBus uninstall | `msiexec /x {ProductCode}` via `RunElevated` | 0 |
-| Legacy vJoy uninstall | `cmd.exe /c {script}` via `RunElevated` | 0 |
+| Legacy vJoy uninstall | System32 `cmd.exe /d /c {script}` via `RunElevated` | 0 |
 | Driver runtime operations (HM device lifecycle, HidHide whitelist edits, etc.) | App already elevated | 0 |
 
 ---
@@ -1096,9 +1114,9 @@ Windows shows the UAC shield on the icon and prompts once when the process start
 | Windows MIDI Services runtime | `%TEMP%\PadForge_MidiRuntime\<guid>\`, a folder per attempt |
 | DS3 driver packages | `%TEMP%\PadForge\BthPS3Drivers\` |
 | Vendor USB packages | `%TEMP%\PadForge\VendorUsb\<ID>\`, where `<ID>` is the bound ID with every character other than a letter or digit turned into `_`, and `<ID>_xusb22\` for an xusb22 package |
-| Legacy vJoy uninstall script | `%TEMP%\PadForge_vjoy_uninstall.cmd` |
+| Legacy vJoy uninstall script | `%TEMP%\PadForge_vJoy\<guid>\PadForge_vjoy_uninstall.cmd`, a folder per attempt |
 
-The first three are cleaned up after each operation via `CleanupTempDir()`, and the vJoy script is removed with a direct `File.Delete()`.
+HidHide, the MIDI runtime and steamcmd's staging are cleaned up after each operation via `CleanupTempDir()`, except a HidHide or MIDI folder whose installer outlived its wait. The vJoy script's folder is deleted after the script runs.
 
 `%TEMP%\PadForge\BthPS3Drivers\` is the exception: it persists for the process lifetime and beyond, cached in a static inside `ExtractDrivers()`. The staged INFs are re-read on every filter repair, every WinUSB bind, and every trust check, and the WinUSB catalog is regenerated in place each time. The vendor USB folders persist too, and each bind rewrites its INF and regenerates its catalog.
 
@@ -1110,7 +1128,7 @@ HIDMaestro has no temp directory because PadForge does not unpack any installer 
 
 ### General Strategy
 
-The temp-dir install flows (HidHide, SteamVR, the MIDI runtime) use `try/finally` so their temp directory is deleted. HidHide and the MIDI runtime make one exception: an installer that outlived its wait may still be reading its staging folder, so that folder is left for Windows to clear. The vJoy uninstall deletes its `.cmd` script with a best-effort `try/catch` after the script runs.
+The temp-dir install flows (HidHide, SteamVR, the MIDI runtime) use `try/finally` so their temp directory is deleted. HidHide and the MIDI runtime make one exception: an installer that outlived its wait may still be reading its staging folder, so that folder is left for Windows to clear. The vJoy uninstall deletes its script's folder with a best-effort `try/catch` after the script runs.
 
 ### Per-driver
 
@@ -1123,7 +1141,7 @@ The temp-dir install flows (HidHide, SteamVR, the MIDI runtime) use `try/finally
 | SteamVR install | No rollback. The install is verdicted on `vrpathreg.exe` rather than on exit codes, retried up to three times, and throws `DriverCheckException` (`SteamVrDidNotLand`) carrying the folder and the tail of `steamcmd`'s output when the payload never lands. The install's status line words it through `DescribeDriverFailure`. A partial payload is left in place, since the next attempt resumes it. Temp staging is still cleaned in `finally`. |
 | SteamVR uninstall | Three refusals before anything is deleted, each a `DriverCheckException`: no owned install (`NoOwnedSteamVr`), `vrserver` running (`SteamVrRunning`), recorded path is a drive root (`SteamVrFolderIsDriveRoot`). Past those, `Directory.Delete` is not undoable, so the method proves the result instead: it unloads the cached `openvr_api.dll`, tries the delete up to ten times at 300 ms against the asynchronous lock release, and throws `DriverCheckException` (`SteamVrNotRemoved`) when the directory survives. |
 | DS3 driver install | `EnsureInstalled` returns `false` rather than throwing, and every failure mode logs its own cause. Partial states are repairable rather than rolled back: `HasOrphanedBthPs3Key()` clears the service shell an interrupted install leaves, and `RepairPsmFilter` re-runs the filter half when its control device is missing. |
-| DS3 WinUSB bind | `LastWinUsbFailure` distinguishes `sign-failed` from `driver-untrusted` so the pairing dialog names the actual cause. A pad owned by a third-party driver is never rebound. |
+| DS3 WinUSB bind | `LastWinUsbFailure` distinguishes `sign-failed` from `driver-untrusted` so the pairing dialog names the actual cause. A pad owned by a third-party driver is never rebound. A refused package goes to Windows' own WinUSB, and a failed inbox bind puts the nodes back on their own driver and holds them from the auto-bind for the run. Not yet run on ARM64. |
 | Legacy ViGEmBus uninstall | No-op when no ProductCode found. Otherwise relies on MSI rollback. |
 | Legacy vJoy uninstall | The `.cmd` script redirects every step's stderr to nul and continues regardless (`>nul 2>&1`). This is best-effort: a failed `pnputil` line should not prevent the next `sc delete`. The follow-up `CleanExtendedRegistryArtifacts()` is also per-key best-effort. |
 
@@ -1137,11 +1155,11 @@ There is no explicit rollback machinery in `DriverInstaller`. On partial failure
 
 - [Virtual Controllers](../features/virtual-controllers.md): `HMaestroVirtualController` (Xbox / PlayStation / Nintendo / Extended), `MidiVirtualController`, `KeyboardMouseVirtualController` consuming installed drivers
 - [HIDMaestro Deep Dive](hidmaestro-deep-dive.md): HM SDK surface (`HMContext`, `HMProfile`, `HMController`), thread-pool lifecycle, OpenXInput shim, bubble-up cascade, inactivity timeout
-- [Architecture Overview](architecture-overview.md): Elevation strategy (`requireAdministrator` in `app.manifest`)
+- [Architecture Overview](architecture-overview.md): Elevation strategy (`StartWithRights`)
 - [Build and Publish](build-and-publish.md): Embedded driver resources (the HidHide installer and the ARM64 driver package, while HIDMaestro is referenced as a managed assembly)
 - [Settings and Serialization](settings-and-serialization.md): Driver status display in `SettingsViewModel`
 - [XAML Views](xaml-views.md): `SettingsPage` driver install/uninstall buttons and guards
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

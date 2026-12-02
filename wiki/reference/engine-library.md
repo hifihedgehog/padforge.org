@@ -31,6 +31,7 @@ graph TB
         SMW[SdlMouseWrapper<br/>per-device mouse]
         WCD[WebControllerDevice<br/>browser gamepad]
         TOD[TouchpadOverlayDevice<br/>on-screen touchpad window]
+        TCD[TouchControllerDevice<br/>Touch Controller pad]
     end
 
     subgraph "Force Feedback"
@@ -52,6 +53,7 @@ graph TB
     SMW -.->|implements| ISDI
     WCD -.->|implements| ISDI
     TOD -.->|implements| ISDI
+    TCD -.->|implements| ISDI
     IVC -->|accepts| GP
     IVC -->|accepts| VRS
     IVC -->|accepts| KRS
@@ -70,20 +72,20 @@ graph TB
 
 | Namespace | Contents |
 |-----------|----------|
-| `PadForge.Engine` | Output state types, device wrappers, force-feedback types, common interfaces, `PrecisionTouchpadReader`, and the identity helpers `XInputSlotIdentity` (#583, XInput pads that share an ID) and `SInputControllerIdentity` (#584) |
+| `PadForge.Engine` | Output state types, device wrappers (`TouchControllerDevice`, the Touch Controller's device, #599, among them), force-feedback types, common interfaces, `PrecisionTouchpadReader`, and the identity helpers `XInputSlotIdentity` (#583, XInput pads that share an ID) and `SInputControllerIdentity` (#584) |
 | `PadForge.Engine.Data` | XML-persisted data models (PadSetting, UserSetting, UserDevice, MappingSet, etc.), and the text forms `GyroActivation` (+ `GyroActivationEntry`) and `LayerFlyout` |
-| `PadForge.Engine.Common` | `InputHookManager` (LL hook host), (v3.6) `ConsumerUsageTable`, `IdleInputDetector`, `GlobalHotkeyParser`, `LfeOutputState` (#234), `RelativeVelocityWindow`, `ShiftCycleStepper`, (v4.4) `HeadPose` (#355 head-tracking wire decode), `MachineIdentity` (#343 SMBIOS identity), `VendorReportLearner` (+ `VendorButtonDefinition` / `VendorButtonCandidate` / `VendorButtonKind`, #343), `HandheldChords` (`HandheldChordDefinition`, `ChordDecision`, `HandheldChordEngine`, #343), (v4.5) `OpenXrHeadPose` (#403 headset pose into the Head Tracker convention), (v5.0) `MotionRowsModel` + `MotionRowValues` (#475) |
+| `PadForge.Engine.Common` | `InputHookManager` (LL hook host), (v3.6) `ConsumerUsageTable`, `IdleInputDetector`, `LfeOutputState` (#234), `RelativeVelocityWindow`, `ShiftCycleStepper`, (v4.4) `HeadPose` (#355 head-tracking wire decode), `MachineIdentity` (#343 SMBIOS identity), `VendorReportLearner` (+ `VendorButtonDefinition` / `VendorButtonCandidate` / `VendorButtonKind`, #343), `HandheldChords` (`HandheldChordDefinition`, `ChordDecision`, `HandheldChordEngine`, #343), (v4.5) `OpenXrHeadPose` (#403 headset pose into the Head Tracker convention), (v5.0) `MotionRowsModel` + `MotionRowValues` (#475) |
 | `PadForge.Engine.Common.Mapping` | (v3.2) Multi-source mapping helpers: `CombineHelper`, `SourceEvaluator`, `SourceCoercion`, `SourceKindRuntime`, `TargetKind`, `MappingExpression` |
 | `PadForge.Engine.Haptics` | (v3.6) HD haptic tone path (#147): `HapticToneEncoder` (per-family wire bytes), `HapticToneReducer` (PCM to tone), `WiiSpeakerAdpcm` (Yamaha 4-bit ADPCM, off the live path). (v4.4) `TritonPcmEncoder` (Steam Controller 2026 PCM stream reports, #381) |
-| `PadForge.Engine.Touchpad` | (v3.3) Touchpad gesture pipeline: `GestureRecognizer` (Tier 1/2/3 detector), `ShapeRecognizer` (canonical $Q point-cloud matcher), `ShapeTemplate`, `AngularMarginRecognizer`, `InBoxShapeTemplates`, `TouchpadCustomGesture`, `TouchpadGestureContext`, `TouchpadGestureSettings`, `TouchpadSettingsEntry`, `TouchpadGestureAutoArm`, (v4.1) `SwipeHapticsEvaluator` (swipe-haptic distance detents, #219) |
+| `PadForge.Engine.Touchpad` | (v3.3) Touchpad gesture pipeline: `GestureRecognizer` (Tier 1/2/3 detector), `ShapeRecognizer` (canonical $Q point-cloud matcher), `ShapeTemplate`, `AngularMarginRecognizer`, `InBoxShapeTemplates`, `TouchpadCustomGesture`, `TouchpadGestureContext`, `TouchpadGestureSettings`, `TouchpadSettingsEntry`, `TouchpadGestureAutoArm`, (v4.1) `SwipeHapticsEvaluator` (swipe-haptic distance detents, #219), `ClickHapticsEvaluator` (the click-haptics debounce, #622) |
 | `PadForge.Engine.Mouse` | (v4) Mouse-gesture pipeline (#200): `MouseGestureRecognizer` (per-button flick classifier), `MouseGestureContext`, `MouseGestureSettings`, `MouseGestureSettingsEntry` |
-| `PadForge.Engine.Menus` | (v4.1) Radial / touch menus (#9 B-17): `MenuDefinitionEntry` (+ `MenuItemDefinition` and enums `MenuKind` / `MenuFireType` in the same file), `MenuSelectionMath`, `MenuEvaluator`, `MenuRuntimeState`. (5.3.0) `MenuHotbar` (the Hotbar style) and `KeyboardMenu.cs` (the On-Screen Keyboard's menu types, #566) |
+| `PadForge.Engine.Menus` | (v4.1) Radial / touch menus (#9 B-17): `MenuDefinitionEntry` (+ `MenuItemDefinition` and enums `MenuKind` / `MenuFireType` in the same file), `MenuSelectionMath`, `MenuEvaluator`, `MenuRuntimeState`. (5.3.0) `MenuHotbar` (the Hotbar style) and `KeyboardMenu.cs` (the On-Screen Keyboard's menu types, #566). (6.1.0) `MenuOpener` (+ `MenuOpenerState`, Opens With on a ring or grid, #603) and `MenuClock` |
 | `PadForge.Engine.RemoteLink` | (v4) Device sharing between PCs (#138): `LinkDiscovery`, `LinkServer`, `LinkConnection` (+ `ILinkControlChannel`), `LinkSession`, `LinkHandshake`, `PeerCrypto`, `PeerIdentity`, `IdentityProtector`, `PeerTrust` / `PeerTrustStore`, `RemotePeerDevice`, `CustomInputStateCodec`, `OutputEffectCodec`, `AntiReplayWindow`, `TcpControlChannel`, and the (#294 internet) lane: `LinkCode`, `IrohRelayClient`, `StunClient`, `NatProfile`, `PortPredictor`, `HolePuncher`, `PunchedConnection`, `UdpControlChannel`, plus the `Dht/` folder. `LinkAdmissionCoordinator.cs`, `LinkAssignments.cs` (`LinkAssignmentCodec`, `LinkAssignmentContext`, `LinkAssignmentChannel`), `LinkConnectionLifetime.cs` (`LinkConnectionLifetime`, `LinkDeviceInventory`) and `OwnedLinkCallbacks.cs` sit beside them. See [Remote Link Internals](remote-link-internals.md) |
 | `PadForge.Engine.Common.OpenXr` | (v4.5) OpenXR headset and motion controller input (#403): `OpenXrSession`, `OpenXrInterop` (structs, constants and the negotiation entry point), `OpenXrActions` (action set and suggested bindings), `OpenXrHeadPoseSource`, `OpenXrRuntimeCatalog`, `OpenXrHandState` (+ `OpenXrHand`). PadForge talks to the runtime directly rather than through the Khronos loader. See [OpenXR Input Internals](openxr-input-internals.md) |
 | `PadForge.Engine.Common.Logitech` | (v4.5) Logitech G-key input (#454): `LogitechGKeyInterop` (the packed event word), `LogitechGKeyMap` (the fixed 102-button layout), `LogitechGKeyCatalog` (library search), `LogitechGKeySource` (load, callback, teardown). See [Logitech G-Keys Internals](logitech-g-keys-internals.md) |
 | `PadForge.Engine.Tablets` | Windows pen and drawing tablet input: `WindowsTabletDevice`, an Engine-side `ISdlInputDevice` implementer, and its reader |
 | `PadForge.Engine.Touchpads` | (`Common/Touchpads/`) A precision touchpad PadForge reads alone, Use Only in PadForge: `TouchpadCapture`, `TouchpadPointer`, `TouchpadMouse` |
-| `PadForge.Engine.Steering` | (6.0.0, #588, `Common/Steering/`) Wheel centering: `SteeringModel`, `SteeringCurve`, `SteeringMeasures`, `SteeringVehicle`, `SteeringFeel`, `RoadGrip`, `SpeedUnits`, `WheelTorqueList`, `CenteringSettings`, `CenteringFrame`, `CenteringEffects`, `WheelCentering`, `OscillationGuard`, `WheelCalibration`, `WheelPlant`, `ReleaseTest`, `WheelCenteringRuntime`. See [Steering](#steering) and [Wheel Centering Internals](wheel-centering-internals.md) |
+| `PadForge.Engine.Steering` | (6.0.0, #588, `Common/Steering/`) Wheel centering: `SteeringModel`, `SteeringCurve`, `SteeringMeasures`, `SteeringVehicle`, `SteeringFeel`, `RoadGrip`, `SpeedUnits`, `WheelTorqueList`, `CenteringSettings`, `CenteringFrame`, `CenteringEffects`, `WheelCentering`, `OscillationGuard`, `WheelCalibration`, `WheelPlant`, `ReleaseTest`, `WheelCenteringRuntime`, (6.1.0, #600) `TireReturn`. See [Steering](#steering) and [Wheel Centering Internals](wheel-centering-internals.md) |
 | `PadForge.Engine.Flydigi` | (6.0.0, #586) The Flydigi Apex pads beyond SDL's input and rumble: `FlydigiApexProtocol` (+ `FlydigiApexModel`, `FlydigiApexIdentity`), the force-trigger effects (`FlydigiTriggerEngine`, `FlydigiTriggerTranslator`, `Apex6TriggerEffect` and its mixer and renderer) and the screen (`FlydigiScreenFormat`, `FlydigiScreenOta`, `FlydigiApex4XinputScreen`). See [Flydigi Apex Internals](flydigi-apex-internals.md) |
 | `SDL3` | P/Invoke |
 
@@ -110,6 +112,7 @@ graph TB
 - [ConsumerUsageTable](#consumerusagetable) (ConsumerUsageTable.cs)
 - [WebControllerDevice](#webcontrollerdevice) (WebControllerDevice.cs)
 - [TouchpadOverlayDevice](#touchpadoverlaydevice) (TouchpadOverlayDevice.cs)
+- [TouchControllerDevice](#touchcontrollerdevice) (TouchControllerDevice.cs)
 - [DeviceObjectItem](#deviceobjectitem) (DeviceObjectItem.cs)
 - [InputTypes](#inputtypes) (InputTypes.cs)
 - [ForceFeedbackState](#forcefeedbackstate) (ForceFeedbackState.cs)
@@ -138,6 +141,7 @@ graph TB
 - [TouchpadGestureSettings](#touchpadgesturesettings) (Touchpad/TouchpadGestureSettings.cs)
 - [TouchpadSettingsEntry](#touchpadsettingsentry) (Touchpad/TouchpadSettingsEntry.cs)
 - [SwipeHapticsEvaluator](#swipehapticsevaluator) (Touchpad/SwipeHapticsEvaluator.cs)
+- [ClickHapticsEvaluator](#clickhapticsevaluator) (Touchpad/ClickHapticsEvaluator.cs)
 - [MouseGestureRecognizer](#mousegesturerecognizer) (Mouse/MouseGestureRecognizer.cs)
 - [MouseGestureContext](#mousegesturecontext) (Mouse/MouseGestureContext.cs)
 - [MouseGestureSettings](#mousegesturesettings) (Mouse/MouseGestureSettings.cs)
@@ -146,6 +150,7 @@ graph TB
 - [MenuSelectionMath](#menuselectionmath) (Menus/MenuSelectionMath.cs)
 - [MenuEvaluator](#menuevaluator) (Menus/MenuEvaluator.cs)
 - [MenuHotbar](#menuhotbar) (Menus/MenuHotbar.cs)
+- [MenuOpener](#menuopener) (Menus/MenuOpener.cs)
 - [KeyboardMenu types](#keyboardmenu-types) (Menus/KeyboardMenu.cs)
 - [PadSetting](#padsetting) (Data/PadSetting.cs)
 - [RawMappingEntry](#rawmappingentry) (Data/PadSetting.cs)
@@ -573,10 +578,16 @@ public class CustomInputState
     // v4 mouse-gesture source (#200): unclamped Raw Input counts
     public int MouseRawDX;          // Raw mouse X counts since last poll (before Axis[0] clamp)
     public int MouseRawDY;          // Raw mouse Y counts since last poll (before Axis[1] clamp)
+    public int MouseRawWheel;       // Wheel units since last poll, 120 a notch (#600)
+    public int MouseRawWheelH;      // Sideways wheel units since last poll (#600)
 
     // v4.1+ capsense and NFC (nullable, allocated only when the capability exists)
     public bool[] CapSense;         // SDL_GetGamepadCapSense channels: 0 left stick top, 1 right stick top, 2 left grip, 3 right grip
     public bool[] NfcTag;           // Switch reader tag buttons (#241). Index 0 = "Any NFC Tag", index N = registry button N
+
+    // #600 program devices
+    public bool OwnButtonSixteen { get; set; } // button 16 is the device's own, not the first pad's click
+    public bool FirstPadClicked { get; }       // the first touchpad's click, wherever the state keeps it
 
     // Constructor
     public CustomInputState();
@@ -628,6 +639,9 @@ public class CustomInputState
 | `JoyCon2MouseDY` | float | 0.0 | (v3.6) Joy-Con 2 optical mouse Y delta since the previous poll (#154). +Y = toward the user (down). 0 when idle or absent. |
 | `MouseRawDX` | int | 0 | (v4) Unclamped Raw Input mouse X counts since the previous poll (#200). Feeds the mouse-gesture recognizer, which needs the counts before `Axis[0]` clamps them to the stick range. 0 when idle or non-mouse. |
 | `MouseRawDY` | int | 0 | (v4) Unclamped Raw Input mouse Y counts since the previous poll (#200). 0 when idle or non-mouse. |
+| `MouseRawWheel` / `MouseRawWheelH` | int | 0 | (#600) A mouse's wheel and sideways wheel in Raw Input's own units since the previous poll: 120 a notch, a fine-scrolling wheel's smaller steps kept whole. Up and away from the user is positive on the wheel, right on the sideways wheel. Set from the same consume that feeds the Mouse Scroll axis. 0 when idle or for a device with no wheel. |
+| `OwnButtonSixteen` | bool (property) | false | (#600) Button 16 is a button of the device's own, so its first touchpad's click is that pad's `Clicked` alone: a program's device that declared both. False for every other device, whose first pad's click rides `Buttons[16]`, SDL's `SDL_GAMEPAD_BUTTON_TOUCHPAD`. `CopyInto` and `ResetForReuse` carry it, and the Remote Link codec sends it. |
+| `FirstPadClicked` | bool (read-only) | | The first touchpad's click, wherever the state keeps it. Every reader of a "Touchpad 0 Click" reads it here. |
 | `GyroAux` | float[3] | 0.0 | Auxiliary gyro, rad/s, SDL native frame (#252). SDL delivers it as `SDL_SENSOR_GYRO_L`, which only the Switch drivers register: the LEFT Joy-Con of a combined pair, gen 1 and gen 2, whose primary `Gyro` is the right half. Unlike `AccelAux` this never carries a Nunchuk, because the Nunchuk has no gyro |
 | `CapSense` | bool[] | null | Capacitive touch channels from `SDL_GetGamepadCapSense` (SDL 3.6.0). Index 0 left stick top, 1 right stick top, 2 left grip, 3 right grip. Allocated on the first read, and only when `SDL_GamepadHasCapSense` reported at least one channel at device open |
 | `NfcTag` | bool[] | null | Switch right Joy-Con / Pro reader tag buttons (#241, fork SDL#15). Index 0 = "Any NFC Tag", index N = the tag whose stable `NfcTagRegistry` button is N. Null until NFC first arms on a reader-capable device, then retained and cleared all-false across disarm rather than re-nulled |
@@ -659,6 +673,7 @@ public interface ISdlInputDevice : IDisposable
     int NumAxes { get; }
     int RawAxisCount => NumAxes;                        // default; SdlDeviceWrapper overrides (#193)
     bool HasExtraGenericAxes => false;                  // raw axes beyond the standard six (#193)
+    bool ReadsSidewaysWheel => true;                    // the reader writes MouseRawWheelH on a mouse row (#600)
     int NumButtons { get; }
     int RawButtonCount { get; }
     int[] SupportedButtonIndices { get; }               // sparse list of exposed button positions
@@ -716,6 +731,7 @@ public interface ISdlInputDevice : IDisposable
 | `NumAxes` | `int` | Axis count (6 for gamepads) |
 | `RawAxisCount` | `int` | Total raw joystick axes before the gamepad layout caps `NumAxes` to 6. Default-interface member returning `NumAxes`. Only `SdlDeviceWrapper` overrides it (#193) |
 | `HasExtraGenericAxes` | `bool` | True when raw axes beyond the standard six surface as "Axis N" sources (#193). Default-interface member, `false` for everything but `SdlDeviceWrapper` |
+| `ReadsSidewaysWheel` | `bool` | True when the reader writes the sideways wheel (`CustomInputState.MouseRawWheelH`) on a mouse row, so Wheel Travel Sideways can move (#600). Default-interface member, `true`. A reader that hands one wheel only, a touchpad's mouse or a TouchSense mouse, says false |
 | `NumButtons` | `int` | Button count (22 standardized slots for SDL gamepads: 0–10 XInput, 11 Misc1, 12–15 paddles, 16 touchpad click, 17–21 Misc2–6. Raw count for joysticks) |
 | `RawButtonCount` | `int` | Raw joystick button count before gamepad remapping. May exceed `NumButtons` |
 | `SupportedButtonIndices` | `int[]` | Sparse list of button positions the device actually exposes. Lets the preview skip positions the device lacks (e.g., paddles) |
@@ -750,7 +766,7 @@ public interface ISdlInputDevice : IDisposable
 | `GetInputDeviceType` | `int GetInputDeviceType()` | Returns an `InputDeviceType` constant. |
 | `SetRumble` | `bool SetRumble(ushort low, ushort high, uint durationMs)` | Sends rumble. Default duration `uint.MaxValue`. SDL caps one call at 0xFFFF ms (about 65.5 s), and `RenewHeldRumble` keeps a held level past that cap. |
 | `StopRumble` | `bool StopRumble()` | Stops all rumble (`SetRumble(0, 0, 0)`). |
-| `SetTriggerRumble` | `bool SetTriggerRumble(ushort left, ushort right, uint durationMs)` | Sets the impulse-trigger motors. The default body calls `SDL_RumbleGamepadTriggers` on `GamepadHandle` and refuses when there is no gamepad handle, so only the SDL wrapper's call reaches a motor. `ForceFeedbackState` sends trigger rumble through it. |
+| `SetTriggerRumble` | `bool SetTriggerRumble(ushort left, ushort right, uint durationMs)` | Sets the impulse-trigger motors. The default body calls `SDL_RumbleGamepadTriggers` on `GamepadHandle` and refuses when there is no gamepad handle. `SdlDeviceWrapper` and `ProgramDevice` (#600, which passes the levels on to the program that drives it) implement their own. `ForceFeedbackState` sends trigger rumble through it to a device with a gamepad handle or one that relays its feedback (`IRelayedFeedbackDevice`, which `WebControllerDevice` and `ProgramDevice` implement). |
 | `RenewHeldRumble` | `void RenewHeldRumble()` | (#572) Keeps a held rumble level running past a cap in the layer below. Step 2's `ApplyForceFeedback` calls it on each device it drives, every poll, ahead of the slot lookup. The default body does nothing. `SdlDeviceWrapper` overrides it. |
 
 ---
@@ -801,8 +817,8 @@ Wraps an SDL joystick (and optionally its Gamepad overlay) for unified device ac
 |--------|-----------|-------------|
 | `Open` | `bool Open(uint instanceId)` | Opens SDL device. Tries Gamepad first, falls back to Joystick. Populates all properties. |
 | `GetCurrentState` | `CustomInputState GetCurrentState(bool forceRaw = false)` | Routes to `GetGamepadState()` (remapped) or `GetJoystickState()` (raw) based on device type and `forceRaw`. |
-| `GetDeviceObjects` | `DeviceObjectItem[] GetDeviceObjects()` | Builds `DeviceObjectItem[]` for each axis, hat, button. Uses `Math.Max(NumButtons, RawButtonCount)` for button count so extra raw buttons (beyond the 22 standardized gamepad slots) are included with generic "Button N" names. First 6 axes use standard GUIDs. Axes 6–23 surface as "Axis N" with a non-Slider axis GUID, and only raw axes 24 and up use Slider. On a gamepad, standard axis and button positions the device lacks (`SDL_GamepadHasAxis` / `SDL_GamepadHasButton`) are left out. |
-| `GetInputDeviceType` | `int GetInputDeviceType()` | Maps `SDL_JoystickType` to `InputDeviceType`. |
+| `GetDeviceObjects` | `DeviceObjectItem[] GetDeviceObjects()` | Builds `DeviceObjectItem[]` for each axis, hat, button. Uses `Math.Max(NumButtons, RawButtonCount)` for button count so extra raw buttons (beyond the 22 standardized gamepad slots) are included with generic "Button N" names. First 6 axes use standard GUIDs. Axes 6–23 surface as "Axis N" with a non-Slider axis GUID, and only raw axes 24 and up use Slider. On a gamepad, standard axis and button positions the device lacks (`SDL_GamepadHasAxis` / `SDL_GamepadHasButton`) are left out. (#600) A joystick opened raw also lists, after SDL's axes, the relative values SDL's DirectInput left out (`RelativeHidAxes.TryLeftOutRelative`), as `RelativeAxis` "Axis N" objects, so a spinner or a trackball can be marked as moving relatively. A joystick Raw Input has not read yet lists none, and sets `RelativeAxesUnread` so its objects are read again. |
+| `GetInputDeviceType` | `int GetInputDeviceType()` | Maps `SDL_JoystickType` to `InputDeviceType`. A Bliss-Box port read raw, and a joystick that keeps a saved raw read (`KeptSavedRawRead`), classify as a joystick where SDL types them a gamepad. |
 | `SetRumble` | `bool SetRumble(ushort lowFreq, ushort highFreq, uint durationMs)` | Sends rumble via `SDL_RumbleJoystick`. `false` if unsupported. A Steam Deck's motors are scaled by 54394/65535 first (the #179 firmware headroom). A Padix PSX converter (#440) and a Bliss-Box port whose motors the adapter's own commands drive (#469) return `false`, because PadForge writes those motors itself. A call SDL takes records the level as held when it is nonzero and asks for longer than SDL's 0xFFFF ms cap. |
 | `SetTriggerRumble` | `bool SetTriggerRumble(ushort left, ushort right, uint durationMs)` | Impulse-trigger motors via `SDL_RumbleGamepadTriggers` on the gamepad handle, held past SDL's cap the same way. `false` without a gamepad handle. |
 | `RenewHeldRumble` | `void RenewHeldRumble()` | (#572) Asks SDL again for a held motor or trigger level once it is `RumbleRenewAfterMs` old (half of `SdlRumbleCapMs` = 0xFFFF, so 32,767 ms), before SDL's cap would end it. The renewal sends `uint.MaxValue` as the duration. A refused renewal is tried again a half cap later, not on every poll. Whatever set the level (a slot's force, a Remote Link peer's relayed frame, a Bliss-Box hand-back), the device keeps it until the next call changes it. `SetRumble`, `SetTriggerRumble` and the renewal share one lock, so a renewal never restores a level a newer call replaced. |
@@ -815,6 +831,7 @@ Wraps an SDL joystick (and optionally its Gamepad overlay) for unified device ac
 | `OverrideInstanceGuid` | `void OverrideInstanceGuid(Guid sessionGuid)` | Replaces `InstanceGuid` with a session-scoped one. The device resolver calls it only when two live devices report the same serial and so hash to the same identity. |
 | `SetHomeLedBrightness` | `bool SetHomeLedBrightness(int percent)` | (4.1.0, #226) Switch HOME-button LED brightness via `SDL_SetJoystickLED` with an equal-RGB byte. SDL's Switch driver recovers max(r,g,b) as a 0–100 brightness and issues subcommand 0x38. Devices without the LED refuse inside SDL's own type check. The subcommand ACK wait blocks ~30–100 ms while SDL's global joystick lock is held, so call from a dedicated worker (`SwitchHomeLedSetter`), never the poll or UI thread. |
 | `StopRumble` | `bool StopRumble()` | `SetRumble(0, 0, 0)`. |
+| `PaddleRouteOffReason` | `string PaddleRouteOffReason()` | The reason SDL gives, in its own words, when this device's XInput paddle route did not start (`PaddleDataAvailableProperty`, `PaddleErrorProperty`), or null while it runs, after it ran, or when the device has none. A route that published a report (`PaddleReceivedProperty`) is left out. Reads the properties at the call and changes nothing. |
 
 ### Static Methods
 
@@ -825,6 +842,8 @@ Wraps an SDL joystick (and optionally its Gamepad overlay) for unified device ac
 | `BuildPathInstanceGuid` | `static Guid BuildPathInstanceGuid(string sdlDevicePath, ushort vid, ushort pid, string serial)` | (#562) `BuildInstanceGuid` over the path with no serial. `Guid.Empty` for a device with no serial, no path, or an SDL `XInput#` slot path. A Wii Remote on a Mayflash DolphinBar had no serial before hifihedgehog/SDL#47, so its saved entry is keyed by the bar slot's path, and this finds it the first time the remote arrives with a serial. |
 | `BackendFromGuid` | `static string BackendFromGuid(string sdlGuid)` | The `Backend` read, from a GUID string. |
 | `GunCon2OnScreen` | `static bool GunCon2OnScreen(short rawX, short rawY)` | `rawX > 10 && rawY > 5`. |
+| `OpensAsGamepad` | `static bool OpensAsGamepad(bool sdlMapsIt, ushort vendorId, ushort productId)` | Whether a device opens through SDL's gamepad mapping: whenever SDL has one, except for a Bliss-Box port PadForge reads raw (#469). |
+| `PaddleReasonOf` | `static string PaddleReasonOf(bool dataAvailable, string error)` | SDL's text while it says the paddle route's data is not available and gives a reason, else null. |
 
 ### Static Hooks
 
@@ -843,6 +862,8 @@ The Engine cannot see App-side services, so the App wires these at startup. Each
 | `HomeLedPercentToByte` | `internal static byte HomeLedPercentToByte(int percent)` | (4.1.0) 0–100 percent to the equal-RGB LED byte: `ceil(percent * 255 / 100)`. Ceiling is deliberate. SDL recovers percent as `(int)((v / 255.0f) * 100.0f)`, and the ceiling makes that round-trip exact for every percent where plain rounding slips low on some values (99 to 98). Unit-tested (`GuideLedTests`). |
 | `HatToCentidegrees` | `static int HatToCentidegrees(byte hat)` | SDL hat bitmask to centidegrees (&minus;1 for centered). |
 | `DpadToCentidegrees` | `static int DpadToCentidegrees(bool up, bool down, bool left, bool right)` | 4 D-pad booleans to centidegrees (supports 8-way diagonals). |
+| `ReadsRawThisSession` | `Func<uint, bool>` | (#600) Whether PadForge reads a joystick SDL lists as a joystick until SDL starts again: a device whose row was removed while SDL read it as a joystick. SDL keeps a mapping once given and has no call that takes one away. |
+| `KeepsSavedRawRead` | `Func<uint, bool>` | Whether a joystick SDL now maps keeps the raw read a saved assignment was made with, since opened as a gamepad its inputs would come back renumbered. `KeptSavedRawRead` says whether this joystick opened raw for it, and such a joystick classifies as a joystick, not a gamepad. |
 
 ### Instance GUID construction
 
@@ -864,7 +885,7 @@ Same-model duplicates without a serial go down branch 2. `StableXInputInstance.F
 
 ### Gamepad State Reading
 
-`GetGamepadState()` reads through SDL's gamecontrollerdb mapping layer, producing a standardized layout:
+`GetCurrentState` takes a gamepad's whole read in one call, `SDL_GetGamepadSnapshot` (hifihedgehog/SDL#58), the connection included, before any pooled state is touched, and returns null when the call fails or the pad is gone. `GetGamepadState` then builds the state from that snapshot through SDL's gamecontrollerdb mapping layer (`ReadSnapshotControls` for the axes, buttons, raw buttons past the mapping and the D-pad, and `PrimaryTouchpadClick`, the snapshot's touchpad button when the mapping has one, else the click read from finger pressure), producing a standardized layout:
 
 | Output | Indices |
 |--------|---------|
@@ -986,8 +1007,9 @@ Wraps a mouse device for unified input via `ISdlInputDevice`. State read from Ra
 |--------|-----------|-------------|
 | `Open` | `bool Open(RawInputListener.DeviceInfo deviceInfo)` | Opens from Raw Input enumeration. |
 | `UpdateHandle` | `void UpdateHandle(IntPtr newHandle)` | Swaps in a new Raw Input handle when the same physical mouse re-enumerates (after PTP registration, say). |
-| `GetCurrentState` | `CustomInputState GetCurrentState(bool forceRaw)` | Reads deltas via `ConsumeMouseDelta`, scroll via `ConsumeMouseScroll`, buttons via `GetMouseButtons` + `MergeHookedMouseState`. The deltas feed a `RelativeVelocityWindow` (25 ms, #331): X and Y = `AxisCenter + countsPerSecond * MotionScale / 1000`, scroll = `AxisCenter + windowSum * ScrollScale`, each clamped to 0–65535. The unwindowed per-poll deltas go to `MouseRawDX` / `MouseRawDY`. |
+| `GetCurrentState` | `CustomInputState GetCurrentState(bool forceRaw)` | Reads deltas via `ConsumeMouseDelta`, scroll via `ConsumeMouseScroll`, buttons via `GetMouseButtons` + `MergeHookedMouseState`. The deltas feed a `RelativeVelocityWindow` (25 ms, #331): X and Y = `AxisCenter + countsPerSecond * MotionScale / 1000`, scroll = `AxisCenter + windowSum * ScrollScale`, each clamped to 0–65535. The unwindowed per-poll deltas go to `MouseRawDX` / `MouseRawDY`, and the wheels' own units (`ConsumeMouseScroll`, `ConsumeMouseScrollH`) to `MouseRawWheel` / `MouseRawWheelH` (#600). |
 | `GetDeviceObjects` | `DeviceObjectItem[]` | 3 `RelativeAxis` (X, Y, Scroll) + 5 `PushButton` (L, M, R, X1, X2). Built by `MouseObjects`, which a mouse shared over Remote Link uses too. |
+| `DiscardPendingMotion` | `void DiscardPendingMotion()` | Drops the counts and wheel units gathered since the last read and resets the velocity window, so the next read starts as a freshly opened mouse's. The engine calls it on every pass while nothing reads the mouse. Poll thread. |
 | `GetInputDeviceType` | `int` | `InputDeviceType.Mouse` (18). |
 
 ---
@@ -1161,7 +1183,36 @@ Creates a web controller. `clientId` is a unique browser localStorage identifier
 | `HasRumble` / `HasGyro` / `HasAccel` | all `false` |
 | `DevicePath` | `"overlay://touchpad"` |
 
-The overlay window feeds touch state in through `UpdateStateMulti(TouchpadInputState, bool click)` (up to `OverlayMaxFingers` = 5 contacts from a touch display). The mouse makes no touch on the overlay: its right drag moves the window and its left button presses the click bar. The device exposes the resulting `CustomInputState` (`Touchpads[]` / `Buttons[16]`) through the standard `GetCurrentState` interface so Step 2 reads it the same way it reads SDL devices. There is only ever one overlay device per session (`SdlInstanceId = 0xFFFFFFFE`).
+InputService's UI timer passes the overlay window's snapshot (`TouchpadOverlay.GetMultiFingerState`) to `UpdateStateMulti(TouchpadInputState, bool click)`, up to `OverlayMaxFingers` = 5 contacts from a touch display. The window gives each finger a new contact id when it lands, so the gesture engine can tell a finger that stays from a new touch. The mouse makes no touch on the overlay: its right drag moves the window and its left button presses the click bar. The device exposes the resulting `CustomInputState` (`Touchpads[]` / `Buttons[16]`) through the standard `GetCurrentState` interface so Step 2 reads it the same way it reads SDL devices. There is only ever one overlay device per session (`SdlInstanceId = 0xFFFFFFFE`).
+
+---
+
+## TouchControllerDevice
+
+**File:** `PadForge.Engine/Common/TouchControllerDevice.cs`
+**Namespace:** `PadForge.Engine`
+
+(6.1.0, #599) The device behind the [Touch Controller](../features/touch-controller.md): the pad the user built, shown over the game, as a device like any other. It has one row on the Devices page, of the Gamepad kind (`GetInputDeviceType()` returns `InputDeviceType.Gamepad`), and is assigned and mapped as a physical pad is. A screen shows one pad at a time, so one row serves every pad, and its assignment and mapping stay when the pad changes.
+
+| Property | Value |
+|----------|-------|
+| `Name` / `ProductName` | `"Touch Controller"`. The name shown comes from the path, in the language in use |
+| `VendorId` / `ProductId` | `TouchControllerVendorId` `0xBEEF` / `TouchControllerProductId` `0xCA7D` |
+| `InstanceGuid` | `TouchControllerInstanceGuid`, `BEBC0001-0000-0000-0000-CAFEFACE0003` (fixed) |
+| `ProductGuid` | `TouchControllerProductGuid`, `BEBC0000-0000-0000-0000-CAFEFACE0003` (fixed) |
+| `DevicePath` | `TouchControllerPath`, `"overlay://pad"` |
+| `SdlInstanceId` | `SyntheticInstanceId.From(TouchControllerPath)` |
+| `NumAxes` | `AxisSlots` (6), the gamepad layout's axis slots. `SupportedAxisIndices` lists the ones the showing pad has |
+| `NumButtons` / `RawButtonCount` | The standard eleven (`StandardButtons`), reaching to the highest extended button the pad has (up to `LastExtendedButton`, 21, Misc 6), and to the touchpad click (`TouchpadClick`, 16) when the pad has a touch area. `SupportedButtonIndices` lists the real ones |
+| `NumHats` | 1 when the pad has a D-pad, else 0 |
+| `HasTouchpad` / `NumTouchpads` | Whether the pad has a touch area, one touchpad of `MaxFingers` (5, `TouchpadOverlayDevice.OverlayMaxFingers`) fingers |
+| `HasRumble` / `HasHaptic` / `HasGyro` / `HasAccel` | all `false`. `SetRumble` and `StopRumble` return false |
+
+`TouchControllerSurface` (same file, immutable) is what the showing pad has: its axes, buttons and hat (`TouchControllerGamepadSurface`, by their slot numbers in SDL's gamepad layout, button 16 never among them), a touch area or none, and where each axis rests. `TouchControllerSurface.Of(stickAxes, slideAxes, buttons, hasPov, hasTouchArea)` builds it: a stick's axis rests at `AxisMiddle` (32767) and a trigger's at 0, and an axis a stick and a trigger both drive rests at the middle. `SetSurface` takes the showing pad's surface. When it differs from the one in force, every control goes to its rest and `CapabilitiesChanged` is raised for the device's row to read the surface again. It returns false, and changes nothing, when the surface is the same. `GetDeviceObjects()` lists the surface's axes, buttons and hat, named as the gamepad layout names them. The touchpad's fingers and click are left out there, since the mapping picker lists a touchpad's own sources once.
+
+The touch windows' thread writes the state through `Edit<T>(T arg, Action<TouchControllerEdit, T> edit)`, copy-on-write (`TouchControllerStateCell`, the way `ProgramDevice` keeps its state): a change clones the published state under the device's lock, edits it with `TouchControllerEdit`'s setters (`SetButton`, `SetAxis`, `SetHat`, `SetFinger`, `SetTouchpadClick`, `ReleaseAll`) and publishes it with one `Volatile.Write`. The poll thread's `GetCurrentState` takes one `Volatile.Read` with no lock and copies the state into a pooled buffer, so the engine sees a touch on its next pass with no UI timer between. A change that sets what is already set publishes nothing. A control the surface does not have is left out, so a touch still landing on a pad that was just changed cannot reach a control the new one lacks. An axis value is clamped to 0..65535, a hat outside 0..35999 centidegrees centers, and a finger's position and pressure are clamped to 0..1. A finger that lands takes a new contact id.
+
+`ReleaseAll()` lets everything go at once: buttons up, axes at rest, the hat centered, fingers lifted and the click up. The App calls it when the engine stops (`TouchControllerService.EngineStopped`), when PadForge closes, when the pad hides, and when the windows are shown anew, placed elsewhere or taken down. `SetAttached` marks the device registered with the engine, and `Dispose` clears it.
 
 ---
 
@@ -1289,6 +1340,7 @@ Integer constants. 18–24 match the DirectInput device type values (`DI8DEVTYPE
 | `NovintFalcon` | 43 | A Novint Falcon opened through Force Dimension's library (#521): the handle's three axes and the grip's four buttons |
 | `GameTelemetry` | 44 | The Game Telemetry row (#531): Speed, RPM, Throttle, Brake, Clutch, Handbrake and Steering, one axis per custom variable, and Driving, Reverse, Neutral and Gear 1 to Gear 18 as buttons |
 | `TwitchChat` | 45 | A Twitch channel's chat (#555). Button 0 is Any Command, held while a command plays, and each chat word the streamer keeps is a button at the index it was given |
+| `Program` | 46 | A device a program adds over the Automation pipe (#600): a script, an assistant or a plugin declares its buttons, axes, sliders, hats, sensors and touchpads by name, and drives them |
 
 ### AnswersAnyDeviceSources
 
@@ -1301,7 +1353,7 @@ public static bool IsOutputOnly(int capType)   // PeripheralLighting or Peripher
 
 `IsOutputOnly` marks a row that takes output only (#494), so no stick, trigger or raw input surface applies to it.
 
-`AnswersAnyDeviceSources` returns **false** for `HeadTracker`, `Nfc`, `Microphone`, `HandheldButtons`, `ConsumerControl`, `Tablet`, `VrController`, `LogitechGKeys`, `AnalogKeyboard`, `WebMenus`, `PeripheralLighting`, `PeripheralHaptics`, `KeyboardScreenKeys`, `NovintFalcon`, `GameTelemetry` and `TwitchChat`.
+`AnswersAnyDeviceSources` returns **false** for `HeadTracker`, `Nfc`, `Microphone`, `HandheldButtons`, `ConsumerControl`, `Tablet`, `VrController`, `LogitechGKeys`, `AnalogKeyboard`, `WebMenus`, `PeripheralLighting`, `PeripheralHaptics`, `KeyboardScreenKeys`, `NovintFalcon`, `GameTelemetry`, `TwitchChat` and `Program`.
 
 Those rows publish their own vocabulary through the numbered Axis and Button arrays, or leave the arrays at zero, so a mapping whose `DeviceGuid` is empty, the "(Any Device)" wildcard, must not read them. A resting head tracker otherwise held both triggers at half pull, which is what discussion #431 reported. Four call sites honor it: the device-free macro trigger path, the mapping-set evaluator, the menu runtime, and the On-Screen Keyboard's runtime.
 
@@ -1531,9 +1583,9 @@ public struct ConditionAxisData
 **File:** `PadForge.Engine/Common/InputHookManager.cs`
 **Namespace:** `PadForge.Engine.Common`
 
-Manages `WH_KEYBOARD_LL` and `WH_MOUSE_LL` low-level hooks to suppress mapped keyboard/mouse inputs. A key or button PadForge's own virtual HID keyboard or mouse pressed is never consumed or read as a physical press: the hooks ask [OwnHidOutput](#ownhidoutput) first, since such a device carries no output tag. `IsExtendedKey` also covers the browser, volume, media and launch keys (VK 0xA6 to 0xB7), whose scan codes carry the E0 prefix. Only suppresses inputs in the active suppression sets. The same hooks fire global hotkeys and feed the handheld chord engine (#343). The keyboard hook decides through `ConsumeKey`, which numbers the event with `RawInputListener.KeyIndex` from its `vkCode`, `scanCode` and `LLKHF_EXTENDED`. Numpad Enter reaches the hook as VK_RETURN with `LLKHF_EXTENDED` and a mapping names it 0x88, so the hook used to miss a consumed Numpad Enter and swallow Numpad Enter with a consumed Enter (#486).
+Manages `WH_KEYBOARD_LL` and `WH_MOUSE_LL` low-level hooks to suppress mapped keyboard/mouse inputs. A key or button PadForge's own virtual HID keyboard or mouse pressed is never consumed or read as a physical press: the hooks ask [OwnHidOutput](#ownhidoutput) first, since such a device carries no output tag. `IsExtendedKey` also covers the browser, volume, media and launch keys (VK 0xA6 to 0xB7), whose scan codes carry the E0 prefix. Only suppresses inputs in the active suppression sets. The same hooks feed the handheld chord engine (#343). The keyboard hook decides through `ConsumeKey`, which numbers the event with `RawInputListener.KeyIndex` from its `vkCode`, `scanCode` and `LLKHF_EXTENDED`. Numpad Enter reaches the hook as VK_RETURN with `LLKHF_EXTENDED` and a mapping names it 0x88, so the hook used to miss a consumed Numpad Enter and swallow Numpad Enter with a consumed Enter (#486).
 
-Every key and mouse event PadForge sends through `SendInput` as output, from the Keyboard + Mouse virtual controller and the macro emitters, carries `OutputTag`, 0x50464F55 ("PFOU"), in `dwExtraInfo`. Absolute cursor positioning uses `SetCursorPos`, outside this `SendInput` tagging path. `HandleKeyboardEvent` and `HandleMouseButton`, the hooks' whole decision split from the callbacks, pass a tagged event before anything counts it as physical: no physical-key tracking, hotkeys, chords or consumption. Consuming a key used to swallow PadForge's own output of that key. A `ReplayTag` event is a physical key replayed, and it still takes consumption.
+Every key and mouse event PadForge sends through `SendInput` as output, from the Keyboard + Mouse virtual controller and the macro emitters, carries `OutputTag`, 0x50464F55 ("PFOU"), in `dwExtraInfo`. Absolute cursor positioning uses `SetCursorPos`, outside this `SendInput` tagging path. `HandleKeyboardEvent` and `HandleMouseButton`, the hooks' whole decision split from the callbacks, pass a tagged event before anything counts it as physical: no chords or consumption. Consuming a key used to swallow PadForge's own output of that key. A `ReplayTag` event is a physical key replayed, and it still takes consumption.
 
 ```csharp
 public class InputHookManager : IDisposable
@@ -1543,10 +1595,6 @@ public class InputHookManager : IDisposable
     void SetSuppressedKeys(HashSet<int> vkCodes);
     void SetSuppressedMouseButtons(HashSet<int> buttons);
     bool HasAnySuppression { get; }
-
-    int RegisterGlobalHotkey(int[] vkCodes, Action callback);
-    void UnregisterGlobalHotkey(int id);
-    void ClearGlobalHotkeys();
 
     static void MergeHookedKeyState(bool[] dest, int count);
     static void MergeHookedMouseState(bool[] dest, int count);
@@ -1575,19 +1623,17 @@ public class InputHookManager : IDisposable
 | `SetSuppressedKeys` | `void SetSuppressedKeys(HashSet<int> vkCodes)` | Updates the keys to suppress, as keyboard state indices (`RawInputListener.KeyIndex`), the numbers a keyboard mapping's `Button N` carries. Clears state for removed keys. Volatile reference swap. |
 | `SetSuppressedMouseButtons` | `void SetSuppressedMouseButtons(HashSet<int> buttons)` | Updates mouse button IDs to suppress (0=L, 1=M, 2=R, 3=X1, 4=X2). Clears state for removed buttons. Volatile reference swap. |
 | `HasAnySuppression` | `bool` (property) | `true` if any keys or mouse buttons suppressed. |
-| `RegisterGlobalHotkey` | `int RegisterGlobalHotkey(int[] vkCodes, Action callback)` | Registers a combo from `GlobalHotkeyParser.Parse`. The callback fires once on the rising edge when every key is held, with modifiers matching either side. Never suppresses the keystroke. Returns the id `UnregisterGlobalHotkey` takes. |
-| `UnregisterGlobalHotkey` / `ClearGlobalHotkeys` | `void UnregisterGlobalHotkey(int id)` / `void ClearGlobalHotkeys()` | Removes one registration, or all of them on engine teardown. |
 | `MergeHookedKeyState` | `static void MergeHookedKeyState(bool[] dest, int count)` | Merges suppressed-key state into dest (hook state is authoritative). Called by `SdlKeyboardWrapper`. |
 | `MergeHookedMouseState` | `static void MergeHookedMouseState(bool[] dest, int count)` | Same for mouse buttons. Called by `SdlMouseWrapper`. |
 | `SetLayerGatedSuppression` | `static void SetLayerGatedSuppression(HashSet<int> keys, HashSet<int> mouseButtons)` | The keys and buttons of the layer macros whose layer gate is open now and of the layer rows the engine evaluates now. The poll thread publishes them when they change, and the hooks suppress them beside the static sets until the next publish. |
-| `ConsumePaused` | `static bool` (property) | True while the engine evaluates nothing. The hooks then eat none of the consume sets, static or layer-gated, and a key or button already held goes on the way its down went. Chord swallows, global hotkeys and PadForge's own output are unaffected. Set by the poll thread. |
+| `ConsumePaused` | `static bool` (property) | True while the engine evaluates nothing. The hooks then eat none of the consume sets, static or layer-gated, and a key or button already held goes on the way its down went. Chord swallows and PadForge's own output are unaffected. Set by the poll thread. |
 | `DesktopInputOffLimits` | `static bool` (property) | True in the test host and nowhere else. The App's own `SendInput` and `SetCursorPos` calls ask it. |
 | `InjectReplay` / `InjectWinMask` | `static void InjectReplay(int code, bool down, int ident = 0)` / `static void InjectWinMask()` | `SendInput` a key or mouse button stamped with `ReplayTag` in `dwExtraInfo`, so the hook skips the chord engine for it and sends it down the normal consumption path, where a mapped key is still swallowed. `InjectWinMask` taps VK 0xFF so releasing a swallowed chord's Win key does not open Start. Called from the hook callback for a replay an event ends, which must land before that event goes on, and from the replay worker for the timed ones. `ident` is the physical key the hook saw, its scan code with 0x100 for `LLKHF_EXTENDED` (`ReplayIdentity`), and `ReplayKey` builds `wScan` and `KEYEVENTF_EXTENDEDKEY` from it. Numpad Enter and Enter share VK_RETURN, so a held Numpad Enter used to replay as Enter. |
 | `OutputKey` | `static (ushort Vk, bool Extended) OutputKey(int index)` | The key an authored output index sends: the index as its own VK with the extended-key table, except Numpad Enter's 0x88, which goes out as VK_RETURN with the extended flag. The Keyboard + Mouse virtual controller and the macro key emitter both send through it. |
 
 ### Hook Callbacks
 
-- **Keyboard:** Intercepts `WM_KEYDOWN/UP`, `WM_SYSKEYDOWN/UP` and hands each to `HandleKeyboardEvent`, which passes an `OutputTag` event at once. Tracks physical key state and checks the global hotkeys first, then offers the key to the chord engine, which can swallow it. Returns `(IntPtr)1` to suppress, `CallNextHookEx` to pass through. Captures state into `_hookedKeyState[]` before suppressing (LL hook runs before `WM_INPUT`).
+- **Keyboard:** Intercepts `WM_KEYDOWN/UP`, `WM_SYSKEYDOWN/UP` and hands each to `HandleKeyboardEvent`, which passes an `OutputTag` event at once, and a key PadForge's own virtual HID keyboard sends (`OwnHidOutput.IsOwnKey`). It then offers the key to the chord engine, which can swallow it, and decides consumption in `ConsumeKey`. A key's repeats and its up go the way its down went. Returns `(IntPtr)1` to suppress, `CallNextHookEx` to pass through. Captures state into `_hookedKeyState[]` before suppressing (LL hook runs before `WM_INPUT`).
 - **Mouse:** Intercepts button messages (`WM_[LR/M/X]BUTTONDOWN/UP`). Converts via `MouseMessageToButtonId()` and hands each to `HandleMouseButton`, which passes an `OutputTag` event at once. Offers the button to the chord engine when one is set, then captures suppressed buttons into `_hookedMouseState[]`.
 - Events injected by other software (`LLKHF_INJECTED` / `LLMHF_INJECTED`) and PadForge's own `ReplayTag` events skip the chord engine.
 
@@ -1625,7 +1671,7 @@ public class InputHookManager : IDisposable
 
 What PadForge's own virtual HID keyboards and mice hold, so the low-level hooks let that output through as they let `SendInput` output through. `SendInput` output carries `InputHookManager.OutputTag`, but a virtual HID keyboard reaches the hooks the way a real one does: no tag, no injected flag, and no device in `KBDLLHOOKSTRUCT` or `MSLLHOOKSTRUCT`. A key a slot sends that is also a consumed source key would be swallowed and recorded as a physical press the slot then reads back, held down by the key's own repeats. So a sender (`KbmHidKeyboard`, `KbmHidMouse`) records each key and button before the report that presses it, and each release before the report that lets go, and the hooks ask here first (`IsOwnKey`, `IsOwnButton`).
 
-A key matches by the hook's key index (`RawInputListener.KeyIndex`) or by its scan code and E0 flag, whichever the event agrees with: with Num Lock off Windows reads a keypad key as an arrow or Home, which changes the code and keeps the scan code. A key down counts as PadForge's from the press until Windows delivers the release, which covers the repeats Windows makes for a held HID key, including one that lands while the release is on its way. A key up is PadForge's once for each release a sender sent. A release Windows has not delivered in two seconds (`PendingWindowMs`) is dropped, so it cannot later take a physical release for PadForge's. While nothing is recorded, a hook event costs no lock (`s_any`).
+A key matches by the hook's key index (`RawInputListener.KeyIndex`) or by its scan code and E0 flag, whichever the event agrees with: with Num Lock off Windows reads a keypad key as an arrow or Home, which changes the code and keeps the scan code. A key down counts as PadForge's from the press until Windows delivers the release, which covers the repeats Windows makes for a held HID key, including one that lands while the release is on its way. A key up is PadForge's once for each release a sender sent. A release Windows has not delivered in two seconds (`PendingWindowMs`) is dropped, so it cannot later take a physical release for PadForge's. While nothing is recorded, a hook event costs no lock (`s_any`). A sender whose report the device refused takes its record back (`ForgetKeyDown`, `ForgetKeyUp`, `ForgetButton`), so the key's next press and release count alone, and `NoteKeyUp` and `NoteButton` return false when they recorded nothing. `HoldsButton` says whether a virtual HID mouse holds a button now, which the Raw Input listener's resume seed leaves out.
 
 ## RawInputListener
 
@@ -1634,6 +1680,8 @@ A key matches by the hook's key index (`RawInputListener.KeyIndex`) or by its sc
 
 Receives keyboard and mouse input via Windows Raw Input API, even when unfocused (`RIDEV_INPUTSINK`). Creates a hidden message-only window (`HWND_MESSAGE`) on a background thread. State tracked per-device via `RAWINPUT.header.hDevice` for multi-device isolation.
 
+While nothing reads a mouse, the engine stops listening to the mice (`SetMouseListening(false)`, decided by `InputManager.ReadGate`): the mouse usage alone is taken away from Windows with `RIDEV_REMOVE`, so a moving mouse no longer wakes the listener's thread. The keyboard and HID usages stay registered. The mice are still listed from `GetRawInputDeviceList`, so the device lists see them come and go. Either change lets go of every mouse's buttons, since a button released while the mice were not listened to sent no release. On a resume the buttons held at that moment are read once with `GetAsyncKeyState` after the registration, leaving out the buttons PadForge's own `SendInput` output (`NoteOwnButton`) and its virtual HID mice (`OwnHidOutput.HoldsButton`) hold. The merged mouse takes them, and so does the mouse itself when Raw Input lists one mouse. With two or more mice no single mouse is given them: a button held on one reads up on that mouse until it is pressed again. A record that presses or releases the button ends the seed. A change Windows refused is asked for again by the next call. `Stop` resets listening to on.
+
 ### DeviceInfo Struct
 
 ```csharp
@@ -1641,6 +1689,7 @@ public struct DeviceInfo
 {
     public IntPtr Handle;       // Raw Input device handle
     public string Name;         // Device display name
+    public bool   NameIsFallback; // Name is the generic fallback: no product string or registry name read
     public string DevicePath;   // Device interface path
     public uint   Type;         // 0 = mouse, 1 = keyboard, 2 = HID (Consumer Control)
     public ushort VendorId;     // USB VID
@@ -1662,14 +1711,18 @@ public struct DeviceInfo
 |--------|-----------|-------------|
 | `Start` | `static void Start()` | Starts the `PadForge.RawInputListener` message-pump thread, which creates the window and registers Raw Input. Returns without waiting for it. |
 | `Stop` | `static void Stop()` | Posts `WM_QUIT`, joins thread (2 s), and clears the per-device state. |
-| `EnumerateKeyboards` | `static DeviceInfo[] EnumerateKeyboards()` | All connected keyboards via `GetRawInputDeviceList`, with the "All Keyboards (Merged)" aggregate entry first. |
-| `EnumerateMice` | `static DeviceInfo[] EnumerateMice()` | All connected mice, with the "All Mice (Merged)" aggregate entry first. Releases buttons still held by a mouse that is gone. |
+| `SetMouseListening` / `MouseListening` | `static void SetMouseListening(bool listening)` / `static bool MouseListening` | Takes the mice's input or stops taking it, as described above. Any thread: the change is posted to the listener's thread. |
+| `NoteOwnButton` | `static void NoteOwnButton(int index, bool down)` | Notes a mouse button PadForge's `SendInput` output presses or releases (0 to 4: left, middle, right, X1, X2), so a resume's seed leaves it out. |
+| `Status` | `static string` (property) | For a problem recording (#600): `reading`, `starting`, or `not started` with the reason. |
+| `ReadHandles` | `static bool ReadHandles(List<(long Handle, uint Type, bool Claimed)> into)` | Each handle Raw Input lists, with its type and whether SDL's iCade driver claims the keyboard, sorted, before any name is read. False when a list call failed. |
+| `EnumerateKeyboards` | `static DeviceInfo[] EnumerateKeyboards()` | All connected keyboards via `GetRawInputDeviceList`, with the "All Keyboards (Merged)" aggregate entry first. The `out bool listed` overload says whether the list was read. |
+| `EnumerateMice` | `static DeviceInfo[] EnumerateMice()` | All connected mice, with the "All Mice (Merged)" aggregate entry first. Releases buttons still held by a mouse that is gone. Also has the `out bool listed` overload. |
 | `GetDeviceVidPid` | `static void GetDeviceVidPid(IntPtr hDevice, string devicePath, out ushort vendorId, out ushort productId)` | `HidD_GetAttributes` first, then `RIDI_DEVICEINFO`, then the `VID_xxxx&PID_xxxx` in the path. |
 | `ExtractFriendlyName` | `static string ExtractFriendlyName(string devicePath, uint type)` | HID product string, then the registry names, then a VID:PID label, then "Keyboard" / "Mouse" / "Consumer Control". |
-| `HasMouseState` / `ResolveMouseHandle` | `static bool HasMouseState(IntPtr hDevice)` / `static IntPtr ResolveMouseHandle(string devicePath)` | Whether a mouse handle has reported, and the live handle for a device path (handles change after a PTP registration). |
 | `GetKeyboardState` | `static void GetKeyboardState(IntPtr hDevice, bool[] dest, int count)` | Copies per-device key states. Aggregate handle for combined output. |
 | `ConsumeMouseDelta` | `static void ConsumeMouseDelta(IntPtr hDevice, out int dx, out int dy)` | Returns and resets accumulated mouse delta. |
-| `ConsumeMouseScroll` | `static int ConsumeMouseScroll(IntPtr hDevice)` | Returns and resets scroll delta. |
+| `ConsumeMouseScroll` / `ConsumeMouseScrollH` | `static int ConsumeMouseScroll(IntPtr hDevice)` / `static int ConsumeMouseScrollH(IntPtr hDevice)` | Returns and resets the wheel's delta, or the sideways wheel's (`RI_MOUSE_HWHEEL`, positive to the right, #600). |
+| `MouseTotals` | `static (long x, long y, long wheel, long wheelH) MouseTotals()` | Running totals of every mouse's motion and wheels since the listener started, which nothing consumes. The Source picker's Preview reads how far they moved (#600). |
 | `GetMouseButtons` | `static void GetMouseButtons(IntPtr hDevice, bool[] dest)` | Copies per-device button states (5: L, M, R, X1, X2). |
 | `EnumerateConsumerControls` | `static DeviceInfo[] EnumerateConsumerControls()` | Every Consumer Control HID collection (#168), plus the merged aggregate entry. |
 | `GetConsumerState` | `static void GetConsumerState(IntPtr hDevice, bool[] dest, int count)` | Copies per-device consumer-usage states. Pass `AggregateConsumerHandle` for the OR-merged view. |
@@ -1679,10 +1732,12 @@ public struct DeviceInfo
 
 - **Keyboard** (`RIM_TYPEKEYBOARD`): Reads `RAWKEYBOARD.VKey` and stores each key at `RawInputListener.KeyIndex`: a modifier reported neutral at its left or right code (Shift by scan code 0x2A or 0x36, Ctrl and Alt by `RI_KEY_E0`), Numpad Enter (VK_RETURN with `RI_KEY_E0`) at `NumpadEnterKey`, 0x88, apart from Enter, and every other key at its own code. The low-level hook numbers what it swallows through the same table (#486). Per-device state in `ConcurrentDictionary<IntPtr, bool[]>`. A record that is no key changes nothing: PadForge's own output (`ExtraInformation` equal to `InputHookManager.OutputTagValue`), an overrun (`MakeCode` 0xFF), and a record with no VKey (0xFF), half of an escaped sequence such as the fake Shift around PrintScreen. The make code loses its break bit before `KeyIndex`, since the On-Screen Keyboard can set it. RawInputDemo's keyboard handler does both (`RawInputDeviceKeyboard.cpp` lines 228-244). The iCade driver still sees every record first.
 - **Mouse** (`RIM_TYPEMOUSE`): Accumulates `lLastX`/`lLastY` deltas. Tracks buttons via `usButtonFlags`. Scroll via `RI_MOUSE_WHEEL`. A record whose `ulExtraInformation` is `OutputTagValue` is PadForge's own output and changes nothing (`ApplyMouseRecord`). Raw Input reports a `SendInput` event's `dwExtraInfo` there, with device handle 0.
-- **Scroll:** `usButtonData` is a signed `short`. Accumulated per-device, consumed by `ConsumeMouseScroll`.
+- **Scroll:** `usButtonData` is a signed `short`, the delta of whichever wheel the record flags: `RI_MOUSE_WHEEL` or the sideways `RI_MOUSE_HWHEEL` (right positive). A fine-scrolling wheel's steps smaller than a notch's 120 are kept whole. Accumulated per-device, consumed by `ConsumeMouseScroll` and `ConsumeMouseScrollH`, and added to the `MouseTotals` running totals.
 - **PadForge's own virtual devices:** `IsOwnVirtualDevicePath`, which the app sets to HidHide's HIDMaestro test, marks a device PadForge made through HIDMaestro, such as a Keyboard + Mouse slot's virtual keyboard or mouse. Its records reach no keyboard, mouse or consumer state, merged or not, so a slot fed by All Keyboards cannot type into itself. The answer is cached per device handle, and a listing drops the handles it no longer has, so a handle Windows reuses is asked again. `SetOwnVirtualDeviceForTests` sets an answer for a test.
 - **Absolute-mode skip:** when `RAWMOUSE.usFlags` has `MOUSE_MOVE_ABSOLUTE` (bit 0) set, `lLastX`/`lLastY` are absolute coordinates in 0..65535 over the active region, not deltas. RDP virtual mice, Wacom tablets in absolute mode, and some KVMs send these. Treating them as deltas would inject 0..65535-magnitude jumps into the gamepad-mapping aim and scroll paths, so the reader drops the delta for absolute events and still records the same report's buttons and wheel.
 - **Consumer Control** (`RIM_TYPEHID`, #168): each report carries the full set of held usages, read with `HidP_GetUsages`, so the device's slot array is rebuilt from every report rather than edited.
+- **Game controllers** (`RIM_TYPEHID`, #600): the listener also registers the generic joystick, gamepad and multi-axis usages. Their reports feed `RelativeHidAxes.Process`, which adds up the relative values SDL's DirectInput leaves out (see `SdlDeviceWrapper.GetDeviceObjects`), and `RawReportTap.Take`, which keeps the newest report of each report ID for a problem recording that watches the collection and costs nothing when none does.
+- **Arrival and removal:** the Consumer Control and game controller usages carry `RIDEV_DEVNOTIFY`. `OnDeviceChange` reads an arriving collection for its relative values and drops all a removed handle held (its layout, its preparsed data, its consumer keys), as SDL's raw input joystick driver deletes a removed device. The keyboard and mouse usages carry no `RIDEV_DEVNOTIFY`.
 
 ---
 
@@ -1772,8 +1827,10 @@ If no WM_INPUT report arrives for the device within `StaleThresholdTicks`, the n
 
 | Method | Signature | Description |
 |---|---|---|
+| `PrecisionTouchpadReader` | `PrecisionTouchpadReader(Func<string, bool> isOwnVirtualDevicePath = null)` | The test for HIDMaestro's own devices, the one `RawInputListener.IsOwnVirtualDevicePath` holds. A touchpad it names is never listed and its reports are passed over, so a virtual controller on a profile with a Digitizer Touch Pad collection is not offered back as an input device. Null leaves nothing out. |
 | `Start` | `void Start()` | Spawns the message-pump thread and registers for digitizer Raw Input. |
 | `Stop` | `void Stop()` | Posts `WM_QUIT`, joins thread. |
+| `SetListening` / `Listening` | `void SetListening(bool listening)` / `bool Listening { get; }` | Whether the reader takes the touchpads' reports while PadForge is in the background. On from the start. Off, the Touch Pad usage stays registered with `RIDEV_DEVNOTIFY` alone: arrivals and removals still reach the loop, and Windows sends reports only while PadForge's window has focus, so a touchpad that moves the pointer costs the loop nothing while nothing reads it. The engine decides when nothing reads the touchpads. Any thread. After a change Windows refused, the flags registered before stand and `Listening` still reads the state asked for. |
 | `IsAvailable` | `bool { get; }` | True once the reader's thread has registered for digitizer Raw Input. |
 | `GetDevices` | `(IntPtr, string, string, ushort, ushort)[] GetDevices()` | Snapshots known devices. Called from Step 1 enumeration. |
 | `ReadInto` | `void ReadInto(IntPtr hDevice, CustomInputState state)` | Per-device read. Allocates `state.Touchpads[0]` if absent. |
@@ -1945,11 +2002,13 @@ Chord-delivered hidden buttons take the other path, `HandheldChords` (`HandheldC
 | Family | Report | Encoder | Notes |
 |--------|--------|---------|-------|
 | Joy-Con / Switch Pro | 0x10 rumble payload | `EncodeJoyConRumble(freqHz, amp)` | Closed-form log2 encoding. `FoldJoyConFrequency` octave-folds out-of-band notes into [41, 626] Hz. Float32 math (MathF) to stay bit-faithful to the on-hardware reference. |
-| Steam Controller 2015 / Deck | 0x8F feature blob | `EncodeSteamClassic(freqHz, durationSeconds, haptic)` | Square-wave, pitch-only. The Deck's built-in controller reuses this exact path (no separate Deck encoder). |
+| Steam Controller 2015 / Deck | 0x8F feature blob | `EncodeSteamClassic(freqHz, durationSeconds, haptic)` | Square-wave, pitch-only. The Deck's built-in controller reuses this exact path (no separate Deck encoder). `StampSteam2015Gain` turns a blob for a 2015 pad into Valve's whole `MsgFireHapticPulse` (#621): length `SteamFullPulseLength` (0x0A), `Steam2015PulseGainDb` (+6 dB) little-endian in bytes 9 and 10, and normal priority (0) in byte 11. A blob that is not 0x8F, or too short, is left alone. No 2015 pad has run the gain with this build, and no source gives the gain Steam itself sends. |
 | Steam Controller 2026 (Triton) | 0x83 LFO-tone output | `EncodeTritonTone(haptic, freqHz, amp)` | 10-byte output report. Byte 2 is a signed int8 `gain_db` (0 dB at amp=1, floored at &minus;40, never positive). Actuator index 0/1/3/4 over BLE. Wired (PID 0x1302) and the puck relay drive the `TritonActuatorsWired` {0, 3} pad+grip pair, because four simultaneous actuators garble on serialized delivery (bench 2026-07-27). Grips driven through the per-note trackpad&rarr;grip frequency map so both sound the same pitch. |
 | SInput (#584) | 0x03 output report, command 0x01, haptics type 1 | `EncodeSInputHaptics(freqHz, leftAmp, rightAmp)` | The full 48-byte report (`SInputCommandLength`): the tone on band 1 of both sides, each side at its own amplitude, band 2 silent, every value a little-endian uint16. Both sides carry the frequency even when one is silent, because HOJA firmware reads its oscillator frequencies from the left side alone. Both amplitudes at zero is the stop. `FoldSInputFrequency` octave-folds into [41, 1252] Hz (`SInputFreqMin` / `SInputFreqMax`), and `SInputAmplitude` scales 0..1 to 0..65535. Ground truth: SINPUT-LIB-HID's packed haptic struct and HOJA-LIB-RP2040's `core_sinput.c`. |
 
-Supporting members: `MidiNoteToFrequency` (melodic cue helper), `JoyConNeutral` (the 4-byte neutral rumble payload), `JoyConFreqMin` / `JoyConFreqMax` / `JoyConAmpMax` (41 Hz, 626 Hz, 0.8), `SteamMagicPeriodRatio` (495483.0), the SC2015 pulse-train lane (`EncodeSteamClassicPulse`, `SteamPulsePadLeft` = 0x01, `SteamPulsePadRight` = 0x00, `SteamPulseOffTimeUs` = 600, `SteamPulseOnTimeUs(amp)`), `TritonActuators` / `TritonActuatorsWired` / `TritonIsGrip` / `TritonGripDriveHz` (Triton actuator addressing and grip drive), `EncodeTritonRumbleClear` (0x80 zero-rumble sent before arming a fresh tone over BLE only, never on the wired pad), the Triton tick lane (`EncodeTritonTickCommand`, `TritonSideLeft` = 0x01, `TritonSideRight` = 0x02, `TritonTickBaseGainDb` = &minus;50, `TritonTickGainDb(amp)`), and `AmpToGainDb` (shared amplitude-to-dB map). Switch 2 was dropped from the tone scope: no reference plays an audible tone on a Switch 2 actuator.
+Supporting members: `MidiNoteToFrequency` (melodic cue helper), `JoyConNeutral` (the 4-byte neutral rumble payload), `JoyConFreqMin` / `JoyConFreqMax` / `JoyConAmpMax` (41 Hz, 626 Hz, 0.8), `SteamMagicPeriodRatio` (495483.0), the SC2015 pulse-train lane (`EncodeSteamClassicPulse`, `SteamPulsePadLeft` = 0x01, `SteamPulsePadRight` = 0x00, `SteamPulseOffTimeUs` = 600, `SteamPulseOnTimeUs(amp)`), `TritonActuators` / `TritonActuatorsWired` / `TritonIsGrip` / `TritonGripDriveHz` (Triton actuator addressing and grip drive), `EncodeTritonRumbleClear` (0x80 zero-rumble sent before arming a fresh tone over BLE only, never on the wired pad), the Triton haptic command lane described below, and `AmpToGainDb` (shared amplitude-to-dB map).
+
+The Triton haptic command lane (#622) builds Valve's 4-byte `MsgHapticCommand`, output report 0x82: `[0x82][side][command][gain dB]` (`EncodeTritonHapticCommand(side, command, gainDb)`, the gain clamped to a signed byte). The side is an index, `TritonSideLeftPad` = 0 and `TritonSideRightPad` = 1 (sc26re, sc2-research and SteamlessController's hardware fix cb6b1f3 agree), and the command is Valve's `haptic_type_t`, `TritonCommandTick` = 1 and `TritonCommandClick` = 2. `TritonGainDb(amp, ceilingDb)` returns the ceiling plus 20 log10(amp), floored at `TritonGainFloorDb` = &minus;23 (the lowest gain the pad takes), or null at or below 0, which sends nothing. The ceilings are sc26re's lizard-mode levels, `TritonTickCeilingDb` = 2 and `TritonClickCeilingDb` = 6. An earlier lane sent the side as a bitmask at &minus;50 dB, which played a left-pad tick on the right pad. No Steam Controller 2026 has run this lane's ticks or clicks from PadForge with this build. Switch 2 was dropped from the tone scope: no reference plays an audible tone on a Switch 2 actuator.
 
 ---
 
@@ -2100,7 +2159,7 @@ Stored separately from UserSettings, linked via `PadSettingChecksum`. Multiple U
 
 ### Button Pressure Mappings (#476)
 
-How hard cross, circle, square, triangle, L1, R1 and the four D-pad directions are pressed. Only the DualShock 3 (SIXAXIS): Full preset carries them, and they read like the trigger mappings above. L2 and R2 pressure is the trigger pull itself.
+How hard cross, circle, square, triangle, L1, R1 and the four D-pad directions are pressed. The two DualShock 3 (SIXAXIS) presets carry them, the plain one since HIDMaestro 2.4.1, and they read like the trigger mappings above. L2 and R2 pressure is the trigger pull itself.
 
 | Property | Type | Serialization | Default |
 |----------|------|---------------|---------|
@@ -2211,7 +2270,7 @@ A DualShock 3's gyro senses yaw only. With `GyroSimulation` on, the pitch and ro
 
 | Member | Signature | Behavior |
 |--------|-----------|----------|
-| `SimulatedGyro.MissingAxes` | `static Axes MissingAxes(ushort vendorId, ushort productId, bool hasGyro, bool hasAccel)` | `Axes.Pitch` and `Axes.Roll` for a DualShock 3 (054C:0268) with both sensors, `Axes.None` for every other device. Gates the card, the runtime, and the slot summary's `SIM` token. |
+| `SimulatedGyro.MissingAxes` | `static Axes MissingAxes(ushort vendorId, ushort productId, bool hasGyro, bool hasAccel)` | `Axes.Pitch` and `Axes.Roll` for a DualShock 3 (054C:0268) with both sensors, `Axes.None` for every other device. Gates the card, the runtime, and the slot summary's **Simulate Pitch and Roll** entry. |
 | `AccelRateEstimator.Update` | `void Update(Vector3 acceleration, float deltaSeconds, float smoothingSeconds)` | The rotation rate the accelerometer can see, in SDL's sensor frame: normalize(S₂ × S₁) · angle / Δt between consecutive smoothed gravity directions (GamepadMotionHelpers `GamepadMotion.hpp:962-970`). The smoothing advances on every poll with the poll's own time. A sample more than 0.25 g from the pad's resting length reads zero and holds the smoothing, and more than 0.25 s of that, net of the time back inside, starts the estimate over. |
 | `SourceCoercion.SimulatedGyroProvider` | `static Func<string, int, SimulatedGyroSample?>` | The App's per-(device, slot) estimate, `InputManager.ReadGyroSimulation`. `ReadCalibratedGyroRate` asks it after the grip picks the source axis, for the body sensor only, and returns its rate without the stored bias. |
 | `SourceCoercion.ApplySimulatedGyro` | `static void ApplySimulatedGyro(string deviceGuid, int slotIndex, ref float pitch, ref float yaw, ref float roll)` | The same substitution for the Motion & Touch section's gyro readout, before its grip call. |
@@ -2486,10 +2545,10 @@ Opaque payloads the App-side Copy path fills and the Paste path consumes. `ToJso
 | `MigrateMaxRangeDirections` | `void MigrateMaxRangeDirections()` | Copies symmetric max range to null/empty negative-direction properties. |
 | `ComputeChecksum` | `string ComputeChecksum()` | 8-char hex checksum (first 4 bytes of MD5) from all properties. Keys sorted for determinism. |
 | `UpdateChecksum` | `void UpdateChecksum()` | Computes and stores checksum in `PadSettingChecksum`. |
-| `ClearMappingDescriptors` | `void ClearMappingDescriptors(IReadOnlyDictionary<string, string> seed = null, IReadOnlyDictionary<string, string> deadZoneSeed = null, IReadOnlyDictionary<string, string> bidirectionalSeed = null)` | Replaces every mapping descriptor (standard, raw, MIDI, KBM, VR) and the per-mapping deadzone and bidirectional entries. Preserves per-device tuning such as stick deadzones and FFB. With a `seed`, each descriptor is assigned its seeded value (or `""` when absent) in a single pass instead of being blanked for the caller to refill, and `deadZoneSeed` / `bidirectionalSeed` do the same for their entries. That matters because the ~1 kHz poll thread reads these properties directly, so a blank-then-refill leaves a window in which a tick sees empty descriptors and drives the pad to neutral. Callers on a frequent path must pass a seed. Pass null only to clear everything. |
+| `ClearMappingDescriptors` | `void ClearMappingDescriptors(IReadOnlyDictionary<string, string> seed = null, IReadOnlyDictionary<string, string> deadZoneSeed = null, IReadOnlyDictionary<string, string> bidirectionalSeed = null)` | Replaces every mapping descriptor (standard, raw, MIDI, KBM, VR) and the per-mapping deadzone and bidirectional entries. Preserves per-device tuning such as stick deadzones and FFB. With a `seed`, each descriptor is assigned its seeded value (or `""` when absent) in a single pass instead of being blanked for the caller to refill, and `deadZoneSeed` / `bidirectionalSeed` do the same for their entries. That matters because the poll thread reads these properties directly, so a blank-then-refill leaves a window in which a tick sees empty descriptors and drives the pad to neutral. Callers on a frequent path must pass a seed. Pass null only to clear everything. |
 | `GetAllMappingDescriptors` | `List<string> GetAllMappingDescriptors()` | All non-empty mapping descriptor strings. |
 | `ToJson` | `string ToJson(VirtualControllerType outputType = VirtualControllerType.Xbox, bool isExtended = false)` | JSON for clipboard. Embeds `__OutputType` / `__IsExtended` layout metadata, the mapping dicts (`__ExtendedMappings`, `__MidiMappings`, `__KbmMappings`, `__VrMappings`, `__MappingDeadZones`, `__MappingBidirectional`), the typed touchpad and mouse-gesture sub-trees (`__TouchpadSettings`, `__MouseGestureSettings`), and the clipboard-only per-slot payloads written only when set on the source: `__SlotDeviceConfigs` (was `__SlotPlayStationConfigs` before the DeviceSlotConfig rename), `__SlotExtendedConfig`, `__SlotMidiConfig`, `__SlotKbmConfig` (#205 SOCD), `__SlotShiftActivators` (#119 shift authoring), `__SlotMenus` (#9 B-17 menus), `__SlotSetExtras` (#236 / #240 / #270), `__SlotMacros` (#112), `__SlotPerDeviceSettings`, `__MultiSourceRows` (device-scoped rows), `__SlotRows` (whole-slot rows), and `__SlotProfile` (the source slot's HIDMaestro profile). |
-| `FromJson` | `static PadSetting FromJson(string json)` | Deserializes JSON. Returns null on invalid input. |
+| `FromJson` | `static PadSetting FromJson(string json)` | Deserializes JSON. Returns null on invalid input, and on text that is not PadForge's own copy (#600): a copy pastes only when it carries `__OutputType` or one of the nine names every release's copy has carried since 1.0.0 (`OwnCopyNames`), so another program's preset that shares names such as `ButtonA` does not paste. |
 | `FromJson` | `static PadSetting FromJson(string json, out VirtualControllerType, out bool)` | Same, also returns the source layout metadata so cross-layout paste can translate. Reattaches the typed `TouchpadSettings` / `MouseGestureSettings` and the clipboard-only payloads listed above. Still accepts the legacy `__SlotPlayStationConfigs` key (mapped to `SlotDeviceConfigsJson`) for payloads copied by pre-v4 builds. `ToJson` no longer writes it. |
 | `CopyFrom` | `void CopyFrom(PadSetting source)` | Reflection copy of every `CopyablePropertyNames` entry. Deep-copies mapping arrays and the `TouchpadSettings` and `MouseGestureSettings` typed sub-trees. Invalidates cached dicts. |
 | `CopyFromTranslated` | `void CopyFromTranslated(PadSetting source, VirtualControllerType srcType, bool srcIsExtended, VirtualControllerType tgtType, bool tgtIsExtended)` | Cross-layout copy via `MappingTranslation`. Translates mapping properties by canonical position. |
@@ -2530,6 +2589,7 @@ Links a physical device to a virtual controller slot and mapping. One per device
 | `ProductGuid` | `Guid` | `[XmlElement]` | | Product GUID for matching across sessions |
 | `ProductName` | `string` | `[XmlElement]` | `""` | Product name |
 | `MapTo` | `int` | `[XmlElement]` | `-1` | VC slot index (0–15). &minus;1 = unmapped. Raises `PropertyChanged`. |
+| `DualShock3PressureOwed` | `bool` | `[XmlElement]` `[DefaultValue(false)]` | `false` | True when the first settings load after HIDMaestro 2.4.1 could not fill this plain DualShock 3 (SIXAXIS) slot's pressure rows from the pad's saved record (no SDL GUID, or no record of the pad on this PC). The rows are filled once the pad connects, or at a change to a DualShock 3 preset with the pad there |
 | `PadSettingChecksum` | `string` | `[XmlElement]` | `""` | Links to a `PadSetting` |
 | `IsEnabled` | `bool` | `[XmlElement]` | `true` | Whether this mapping is enabled. Disabled = skipped in pipeline. |
 | `DateCreated` | `DateTime` | `[XmlElement]` | `DateTime.Now` | Creation timestamp |
@@ -2541,7 +2601,7 @@ Links a physical device to a virtual controller slot and mapping. One per device
 
 | Property | Type | Serialization | Description |
 |----------|------|---------------|-------------|
-| `InstanceGuidString` | `string` | `[XmlIgnore]` | Cached `InstanceGuid.ToString()` for the ~1 kHz Step 3 descriptor reads. Reset when `InstanceGuid` is assigned. |
+| `InstanceGuidString` | `string` | `[XmlIgnore]` | Cached `InstanceGuid.ToString()` for the per-pass Step 3 descriptor reads. Reset when `InstanceGuid` is assigned. |
 | `OutputState` | `Gamepad` | `[XmlIgnore]` | Mapped output from Step 3. Written by background thread. |
 | `RawMappedState` | `Gamepad` | `[XmlIgnore]` | Pre-processing state (axis-selected, Y-negated, before DZ/ADZ/linear/range). For UI preview. |
 | `RawHidOutputState` | `RawHidState` | `[XmlIgnore]` | Mapped raw output for Extended slots. Forwarded to HIDMaestro via `HMaestroVirtualController.SubmitRawHidState`. |
@@ -2560,6 +2620,7 @@ Links a physical device to a virtual controller slot and mapping. One per device
 |--------|-----------|-------------|
 | `GetPadSetting` | `PadSetting GetPadSetting()` | Returns cached PadSetting. |
 | `SetPadSetting` | `void SetPadSetting(PadSetting ps)` | Sets cached PadSetting. Called by SettingsManager on load/sync. |
+| `AssignmentNotice` / `RaiseAssignmentNotice` | `static event Action AssignmentNotice` / `static void RaiseAssignmentNotice()` | Raised on the writer's thread when a record's `InstanceGuid` or `MapTo` changes, and by the settings list when a record joins or leaves it, so a worker that follows the assignments can sleep between changes. Each handler runs in its own try. Handlers must not block. |
 
 ---
 
@@ -2617,15 +2678,16 @@ Data model for a physical input device. Serializable properties (settings-persis
 | `DateCreated` | `DateTime` | `[XmlElement]` | `DateTime.Now` | First creation timestamp. Vestigial. Serialized but never read by any consumer. |
 | `DateUpdated` | `DateTime` | `[XmlElement]` | `DateTime.Now` | Last update timestamp. Vestigial. Serialized but never read by any consumer. |
 | `IsEnabled` | `bool` | `[XmlElement]` | `true` | Record-level flag, shown as "Disabled" in the Devices list. It gates no input, and no control writes it. The per-slot `UserSetting.IsEnabled` is the flag that gates an assignment |
-| `IsHidden` | `bool` | `[XmlElement]` | `false` | Whether device is hidden from UI |
 | `DisplayName` | `string` | `[XmlElement]` | `""` | User-assigned name (overrides InstanceName) |
 | `HidHideEnabled` | `bool` | `[XmlElement]` | `false` | Hide device from games via HidHide when assigned |
 | `ConsumeInputEnabled` | `bool` | `[XmlElement]` | `false` | Suppress mapped KB/mouse inputs via hooks |
+| `HiddenFromList` | `bool` | `[XmlElement]` | `false` | (#611) Hide from List: the Devices page keeps the device in its Hidden fold, and the Unmapped Device Overlay leaves it out. The device works as before for its controllers, macros, scripts and recordings. Written only while set. The 5.x `IsHidden` flag was removed, and a file that still carries it opens with the device in its group |
 | `TouchpadOnlyInPadForge` | `bool` | `[XmlElement]` | `false` | Use Only in PadForge on a precision touchpad's row: HidHide hides the touchpad's collection from every other program while the engine runs and `TouchpadCapture` opens it. Kept apart from `HidHideEnabled`, which a touchpad's rows ignore |
 | `TouchpadKeepPending` | `bool` | `[XmlElement]` `[DefaultValue(false)]` | `false` | Set with the switch and cleared when the user keeps it at the Keep prompt. A touchpad still pending at start-up goes back to Windows |
 | `HomeOfferPending` | `bool` | `[XmlElement]` `[DefaultValue(false)]` | `false` | (#574) Home still owes this device its offer. Set when PadForge first meets the device, cleared for good by Use It, Not Now, or any assignment. A file from before version 6 holds none, so a known device is never offered |
 | `ForceRawJoystickMode` | `bool` | `[XmlElement]` | `false` | Bypass SDL gamepad remapping |
 | `IdleDisconnectSeconds` | `int` | `[XmlElement]` | 0 | Idle-disconnect countdown (#162). When Bluetooth-connected and idle this long, the host radio drops the link so the pad sleeps. 0 disables. No effect over USB. No charging gate. |
+| `MouseDpi` | `int` | `[XmlElement]` | 0 | (#600) A mouse's DPI as the user sets it on its device panel, the counts it reports per inch. With it set, Mouse Travel also shows its travel in centimeters. 0 is not set and is left out of the file. At most `MaxMouseDpi` (50000) |
 | `QuickChargeEnabled` | `bool` | `[XmlElement]` | `false` | Quick Charge (#372): when a Bluetooth-connected pad starts reporting that it charges, PadForge drops the Bluetooth link so the pad only charges |
 | `GunCalibration` | `string` | `[XmlElement]` | `""` | A GunCon 2's calibration (hifihedgehog/SDL#33), `"minX,maxX,minY,maxY"` in beam counts. Empty or unusable text reads as `GunCon2Calibration.Default`. `LoadFromSdlDevice` hands it to the gun's wrapper on every connect. A Wii Remote keeps its light-gun window here too (#485), in pointer counts, and empty or unusable text leaves it on its default aim range. |
 | `FalconCalibration` | `string` | `[XmlElement]` | `""` | A Novint Falcon's reach (#521) as `"x,y,z"` in millimeters, from Calibrate Reach. Empty means 60 mm on each axis |
@@ -2638,10 +2700,11 @@ Data model for a physical input device. Serializable properties (settings-persis
 | Property | Type | Serialization | Description |
 |----------|------|---------------|-------------|
 | `Device` | `ISdlInputDevice` | `[XmlIgnore]` | Live device handle. Set in Step 1. |
-| `IsOnline` | `bool` | `[XmlIgnore]` | Connected and opened. |
+| `IsOnline` | `bool` | `[XmlIgnore]` | Connected and opened. A change raises the static `OnlineNotice` event on the writer's thread, each handler in its own try, and a return online tells `OwnDrops` the device is back. |
 | `InstanceGuidString` | `string` | `[XmlIgnore]` | Cached `InstanceGuid.ToString()` for the poll loop. |
 | `OutputSync` | `object` | `[XmlIgnore]` | Lock that serializes a remote peer's relayed output frame and the feedback pass stopping the device (#416). |
 | `InputState` | `CustomInputState` | `[XmlIgnore]` | Current state snapshot (Step 2, atomic ref). |
+| `ReadInputState` | `CustomInputState` | `[XmlIgnore]` | (#600) The state the device itself reported on the same pass, before the On-Screen Keyboard and a program's holds swapped what mappings read. The same object as `InputState` when nothing swapped it. Written by Step 2 just before `InputState` |
 | `InputStateSeq` | `long` (field) | `[XmlIgnore]` | Publish counter Step 2 increments on every `InputState` republish. With pooled buffers a reference can recur with new content, so consumers compare this instead. |
 | `PtpStatePool` | `PooledInputStatePair` (field) | `[XmlIgnore]` | State buffers for the Precision Touchpad read path, which has no wrapper. |
 | `OldInputState` | `CustomInputState` | `[XmlIgnore]` | Previous state for change detection. |
@@ -2801,6 +2864,7 @@ Minimal SDL3 P/Invoke declarations for joystick, gamepad, keyboard, mouse, and h
 | Constant | Value | Description |
 |----------|-------|-------------|
 | `SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS` | `"SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS"` | Allow events when app not focused |
+| `SDL_HINT_XINPUT_ENABLED` | `"SDL_XINPUT_ENABLED"` | SDL's XInput switch, which SDL 3 kept under SDL 2's name |
 | `SDL_HINT_HIDAPI_IGNORE_DEVICES` | `"SDL_HIDAPI_IGNORE_DEVICES"` | Comma-separated `0xVVVV/0xPPPP` list hidapi must never enumerate or probe (#235) |
 | `SDL_HINT_JOYSTICK_BLACKLIST_DEVICES` | `"SDL_JOYSTICK_BLACKLIST_DEVICES"` | Joystick-layer blacklist. Set to `InputManager.JoystickBlacklistDevices` to suppress the PS Move family junk rows (#277) |
 | `SDL_HINT_JOYSTICK_HIDAPI_SWITCH2` | `"SDL_JOYSTICK_HIDAPI_SWITCH2"` | Switch 2 controller support |
@@ -2811,7 +2875,7 @@ Minimal SDL3 P/Invoke declarations for joystick, gamepad, keyboard, mouse, and h
 | `SDL_HINT_JOYSTICK_HIDAPI_SWITCH_SHAPED_RUMBLE` | `"SDL_JOYSTICK_HIDAPI_SWITCH_SHAPED_RUMBLE"` | The fork's frequency-shaped classic Switch rumble (#271 item 4) |
 | `SDL_HINT_JOYSTICK_HIDAPI_JOYCON_IR_SENSOR` | `"SDL_JOYSTICK_HIDAPI_JOYCON_IR_SENSOR"` | Right Joy-Con NIR camera (#151). Set on demand only, because the camera and the NFC reader share one MCU |
 | `SDL_HINT_JOYSTICK_HIDAPI_SWITCH_NFC` | `"SDL_JOYSTICK_HIDAPI_SWITCH_NFC"` | Switch NFC reader (#241). Also demand-gated |
-| `SDL_HINT_JOYSTICK_HIDAPI_PS3_SIXAXIS_DRIVER` | `"SDL_JOYSTICK_HIDAPI_PS3_SIXAXIS_DRIVER"` | Claims a DS3 in DsHidMini SixaxisCompatible mode (#194). Never set alongside `SDL_JOYSTICK_HIDAPI_PS3` |
+| `SDL_HINT_JOYSTICK_HIDAPI_PS3_SIXAXIS_DRIVER` | `"SDL_JOYSTICK_HIDAPI_PS3_SIXAXIS_DRIVER"` | Claims a DS3 in DsHidMini SixaxisCompatible mode (#194). PadForge never also sets SDL's `SDL_JOYSTICK_HIDAPI_PS3` hint: the regular PS3 driver outranks the SIXAXIS one in SDL's driver table |
 | `SDL_HINT_JOYSTICK_HIDAPI_FLYDIGI` | `"SDL_JOYSTICK_HIDAPI_FLYDIGI"` | Flydigi enhanced-protocol driver switch (#395). Written under the joystick lock and replayed before every `SDL_Init` |
 | `SDL_HINT_JOYSTICK_HIDAPI_XBOX_360` | `"SDL_JOYSTICK_HIDAPI_XBOX_360"` | PadForge sets it only to hold SDL's HIDAPI Xbox 360 driver off while a Flydigi Apex 4 screen send has the pad on WinUSB (#586, `InputManager.HoldXbox360HidapiDriver`), and back to `"1"`, the driver's default, after |
 | `SDL_HINT_JOYSTICK_HIDAPI_JOYCON_RINGCON` | `"SDL_JOYSTICK_HIDAPI_JOYCON_RINGCON"` | The Ring-Con on a right Joy-Con's rail (hifihedgehog/SDL#33). Set only while a "Ring-Con Squeeze" or "Ring-Con Pull" source is read, since it powers the MCU the camera and NFC share |
@@ -2852,18 +2916,18 @@ Minimal SDL3 P/Invoke declarations for joystick, gamepad, keyboard, mouse, and h
 | 9 | `SDL_JOYSTICK_TYPE_THROTTLE` |
 | 10 | `SDL_JOYSTICK_TYPE_COUNT` |
 
-**SDL_PowerState:**
+**SDL_PowerState** (constants):
 
 | Value | Name |
 |-------|------|
-| -1 | `SDL_POWERSTATE_ERROR` |
-| 0 | `SDL_POWERSTATE_UNKNOWN` |
-| 1 | `SDL_POWERSTATE_ON_BATTERY` |
-| 2 | `SDL_POWERSTATE_NO_BATTERY` |
 | 3 | `SDL_POWERSTATE_CHARGING` |
 | 4 | `SDL_POWERSTATE_CHARGED` |
 
+Only the two charging states are declared, as `int` constants. `SDL_GetGamepadPowerInfo` returns the state and the percent.
+
 ### Structs
+
+**SDL_GamepadSnapshot** (64 bytes, explicit layout, hifihedgehog/SDL#58): one gamepad's read in one call, under one joystick lock. `connected`, `axis0` to `axis5` in `SDL_GamepadAxis` order, `buttons` (bit n is `SDL_GamepadButton` n), `num_joystick_buttons`, and `joystick_buttons0` to `joystick_buttons3` for the first `JoystickButtonCount` (256) joystick buttons. `Axis(i)`, `Button(i)` and `JoystickButton(i)` read it. `SDL_GetGamepadSnapshot` fills it.
 
 **SDL_GUID**: one `byte[16] data` field, marshalled `ByValArray`. `SDL_GUIDToString` renders it, and the `GetJoystickGUIDString(IntPtr joystick)` helper wraps the pair into a 32-character string.
 
@@ -2875,13 +2939,13 @@ Minimal SDL3 P/Invoke declarations for joystick, gamepad, keyboard, mouse, and h
 
 **SDL_HapticPeriodic** (44 bytes): `type`, `direction`, `length`, `delay`, `button`, `interval`, `period`, `magnitude`, `offset`, `phase`, `attack_length`, `attack_level`, `fade_length`, `fade_level`.
 
-**SDL_HapticCondition** (68 bytes): `type`, `direction`, `length`, `delay`, `button`, `interval`, then the C arrays for 3 axes flattened into single fields, `right_sat0` to `right_sat2`, then `left_sat`, `right_coeff`, `left_coeff`, `deadband` and `center` the same way. No padding follows `interval`: `right_sat0` sits at offset 30, as in `SDL_haptic.h`.
+**SDL_HapticCondition** (68 bytes): `type`, `direction`, `length`, `delay`, `button`, `interval`, then the C arrays for 3 axes flattened into single fields: `right_sat0` to `right_sat2`, `left_sat0` to `left_sat2`, `right_coeff0` to `right_coeff2`, `left_coeff0` to `left_coeff2`, `deadband0` to `deadband2` and `center0` to `center2`. No padding follows `interval`: `right_sat0` sits at offset 30, as in `SDL_haptic.h`.
 
 **SDL_HapticRamp** (44 bytes): `type`, `direction`, `length`, `delay`, `button`, `interval`, `start`, `end`, `attack_length`, `attack_level`, `fade_length`, `fade_level`.
 
 **SDL_HapticEffect** (72 bytes, explicit layout): Union overlaying `type`, `leftright`, `constant`, `periodic`, `condition`, `ramp` all at `FieldOffset(0)`.
 
-**SDL_VirtualJoystickDesc** (136 bytes on x64) with **SDL_VirtualJoystickSensorDesc** and **SDL_VirtualJoystickTouchpadDesc** (8 bytes each): the virtual-joystick description for the Bluetooth DS3 bridge. Its callbacks are function pointers (`VJUpdate`, `VJRumble`, `VJSetLED`, and the rest), and the managed delegates must stay alive while the joystick is attached.
+**SDL_VirtualJoystickDesc** (136 bytes on x64) with **SDL_VirtualJoystickSensorDesc** and **SDL_VirtualJoystickTouchpadDesc** (8 bytes each): the virtual-joystick description for the Bluetooth DS3 bridge. Its callbacks are function pointers. The delegate types `VJSetPlayerIndex`, `VJRumble`, `VJSetLED` and `VJSetSensorsEnabled` are declared, and the managed delegates must stay alive while the joystick is attached.
 
 ### Haptic Constants
 
@@ -2899,13 +2963,10 @@ Minimal SDL3 P/Invoke declarations for joystick, gamepad, keyboard, mouse, and h
 | `SDL_HAPTIC_INERTIA` | `1 << 9` | Inertia condition |
 | `SDL_HAPTIC_FRICTION` | `1 << 10` | Friction condition |
 | `SDL_HAPTIC_LEFTRIGHT` | `1 << 11` | Left/right dual-motor |
-| `SDL_HAPTIC_CUSTOM` | `1 << 15` | Custom effect |
 | `SDL_HAPTIC_GAIN` | `1 << 16` | Gain control supported |
-| `SDL_HAPTIC_AUTOCENTER` | `1 << 17` | Auto-center supported |
 | `SDL_HAPTIC_INFINITY` | `0xFFFFFFFF` | Infinite duration |
 | `SDL_HAPTIC_POLAR` | 0 (byte) | Polar direction type |
 | `SDL_HAPTIC_CARTESIAN` | 1 (byte) | Cartesian direction type |
-| `SDL_HAPTIC_SPHERICAL` | 2 (byte) | Spherical direction type |
 | `SDL_HAPTIC_STEERING_AXIS` | 3 (byte) | Steering axis direction type |
 
 ### Gamepad Axis Constants
@@ -2918,7 +2979,6 @@ Minimal SDL3 P/Invoke declarations for joystick, gamepad, keyboard, mouse, and h
 | `SDL_GAMEPAD_AXIS_RIGHTY` | 3 | Right stick Y |
 | `SDL_GAMEPAD_AXIS_LEFT_TRIGGER` | 4 | Left trigger |
 | `SDL_GAMEPAD_AXIS_RIGHT_TRIGGER` | 5 | Right trigger |
-| `SDL_GAMEPAD_AXIS_COUNT` | 6 | Total axis count |
 
 ### Gamepad Button Constants
 
@@ -2950,9 +3010,8 @@ Minimal SDL3 P/Invoke declarations for joystick, gamepad, keyboard, mouse, and h
 | `SDL_GAMEPAD_BUTTON_MISC4` | 23 | Additional device-specific button |
 | `SDL_GAMEPAD_BUTTON_MISC5` | 24 | Additional device-specific button |
 | `SDL_GAMEPAD_BUTTON_MISC6` | 25 | Additional device-specific button |
-| `SDL_GAMEPAD_BUTTON_COUNT` | 26 | Total button count |
 
-`SDL_GAMEPAD_BUTTON_LABEL_UNKNOWN` (0), `A` (1), `B` (2), `X` (3), `Y` (4), `CROSS` (5), `CIRCLE` (6), `SQUARE` (7) and `TRIANGLE` (8) are the values `SDL_GetGamepadButtonLabel` returns for a face button (`SdlDeviceWrapper.FaceButtonLabel`).
+`SDL_GetGamepadButtonLabel` returns a face button's label (`SdlDeviceWrapper.FaceButtonLabel`). The file declares the labels PadForge tests for: `SDL_GAMEPAD_BUTTON_LABEL_UNKNOWN` (0), `SDL_GAMEPAD_BUTTON_LABEL_A` (1), `SDL_GAMEPAD_BUTTON_LABEL_B` (2), `SDL_GAMEPAD_BUTTON_LABEL_X` (3) and `SDL_GAMEPAD_BUTTON_LABEL_CROSS` (5).
 
 ### Sensor Type Constants
 
@@ -2962,28 +3021,14 @@ Minimal SDL3 P/Invoke declarations for joystick, gamepad, keyboard, mouse, and h
 | `SDL_SENSOR_GYRO` | 2 | Gyroscope |
 | `SDL_SENSOR_ACCEL_L` | 3 | Left accelerometer |
 | `SDL_SENSOR_GYRO_L` | 4 | Left gyroscope |
-| `SDL_SENSOR_ACCEL_R` | 5 | Right accelerometer |
-| `SDL_SENSOR_GYRO_R` | 6 | Right gyroscope |
 
 ### Capsense Constants (SDL 3.6.0)
 
 | Constant | Value | Description |
 |----------|-------|-------------|
 | `SDL_GAMEPAD_CAPSENSE_LEFT_STICK` | 0 | Left stick top |
-| `SDL_GAMEPAD_CAPSENSE_RIGHT_STICK` | 1 | Right stick top |
-| `SDL_GAMEPAD_CAPSENSE_LEFT_GRIP` | 2 | Left grip |
 | `SDL_GAMEPAD_CAPSENSE_RIGHT_GRIP` | 3 | Right grip |
 | `SDL_GAMEPAD_CAPSENSE_COUNT` | 4 | Channel count |
-
-### Mouse Button Masks
-
-| Constant | Value | Description |
-|----------|-------|-------------|
-| `SDL_BUTTON_LMASK` | `1 << 0` | Left button |
-| `SDL_BUTTON_MMASK` | `1 << 1` | Middle button |
-| `SDL_BUTTON_RMASK` | `1 << 2` | Right button |
-| `SDL_BUTTON_X1MASK` | `1 << 3` | X1 button |
-| `SDL_BUTTON_X2MASK` | `1 << 4` | X2 button |
 
 ### VirtualKeyName Array
 
@@ -2993,9 +3038,9 @@ Minimal SDL3 P/Invoke declarations for joystick, gamepad, keyboard, mouse, and h
 
 **Lifecycle**: `SDL_Init`, `SDL_Quit`, `SDL_EnableScreenSaver`, `SDL_GetError`, `SDL_SetHint`, `SDL_GetHint`, `SDL_free`, `SDL_GetTicksNS`
 
-**Joystick Enumeration**: `SDL_GetJoysticks`, `SDL_GetJoystickVendorForID`, `SDL_GetJoystickProductForID`, `SDL_GetJoystickProductVersionForID`, `SDL_GetJoystickTypeForID`, `SDL_GetJoystickNameForID`, `SDL_GetJoystickPathForID`, `SDL_IsGamepad`
+**Joystick Enumeration**: `SDL_GetJoysticks`, `SDL_GetJoystickVendorForID`, `SDL_GetJoystickProductForID`, `SDL_GetJoystickTypeForID`, `SDL_GetJoystickNameForID`, `SDL_GetJoystickPathForID`, `SDL_GetJoystickGUIDForID` (with the `GetJoystickGUIDStringForID` helper), `SDL_IsGamepad`
 
-**Gamepad Mappings**: `SDL_AddGamepadMappingsFromFile`, `SDL_AddGamepadMapping`, `SDL_GetGamepadMapping`
+**Gamepad Mappings**: `SDL_AddGamepadMapping`, and `SDL_GetGamepadMapping` bound privately behind the `GetGamepadMapping` helper
 
 **Joystick Instance**: `SDL_OpenJoystick`, `SDL_CloseJoystick`, `SDL_GetJoystickID`, `SDL_JoystickConnected`
 
@@ -3023,9 +3068,9 @@ Minimal SDL3 P/Invoke declarations for joystick, gamepad, keyboard, mouse, and h
 
 **Haptic**: `SDL_OpenHapticFromJoystick`, `SDL_CloseHaptic`, `SDL_GetHapticFeatures`, `SDL_CreateHapticEffect`, `SDL_UpdateHapticEffect`, `SDL_RunHapticEffect`, `SDL_StopHapticEffect`, `SDL_DestroyHapticEffect`, `SDL_SetHapticGain`, `SDL_GetNumHapticAxes`
 
-**Keyboard**: `SDL_GetKeyboards`, `SDL_GetKeyboardNameForID`, `SDL_GetKeyboardState`
+**Keyboard**: `SDL_GetKeyboards`, `SDL_GetKeyboardNameForID`
 
-**Mouse**: `SDL_GetMice`, `SDL_GetMouseNameForID`, `SDL_GetMouseState`, `SDL_GetRelativeMouseState`
+**Mouse**: `SDL_GetMice`, `SDL_GetMouseNameForID`
 
 **Version**: `SDL_GetVersion`, and the managed helper `SDL_Linked_Version`, which splits it into a `(major, minor, patch)` tuple
 
@@ -3172,7 +3217,7 @@ Preprocessed template ready for matching by `ShapeRecognizer` and `AngularMargin
 | `LookupTable` | `ushort[]` | Closest-point integer-grid LUT for $Q lower-bound short-circuit |
 | `LookupTableSize` | `int` | LUT grid resolution (typically `DefaultLookupTableSize`) |
 | `ThresholdOverride` | `float` | Per-template threshold override. 0 = use the slot's `GestureMatchThreshold` |
-| `Enabled` | `bool` | Per-gesture enable toggle (only meaningful for custom templates) |
+| `Enabled` | `bool` | Per-template enable flag. A custom gesture's comes from its saved `TouchpadCustomGesture.Enabled` |
 | `IsCustom` | `bool` | True for user-recorded gestures, false for in-box shapes |
 | `AngularSignature` | `double[]` | Per-segment direction angles for `AngularMarginRecognizer`. Null for multi-finger templates |
 | `AngularIsClosed` | `bool` | Angular scoring tries every cyclic starting point |
@@ -3206,7 +3251,7 @@ XML-serializable representation of a user-recorded custom gesture. Stored in the
 | `DeviceClass` | `string` | `[XmlAttribute]` | Device-class filter. `"any"` (default) matches every touchpad device, otherwise a class label such as `dualsense`, `ds4`, `steamdeck`, `steamcontroller`, `triton`, `precisiontouchpad`, or `overlay` |
 | `TouchpadIndex` | `int` | `[XmlAttribute]` | Pad index filter on multi-pad devices. `-1` (default) = any pad |
 | `Threshold` | `float` | `[XmlAttribute]` | Per-gesture recognition threshold. `0` = use the pad's `GestureMatchThreshold` |
-| `Enabled` | `bool` | `[XmlAttribute]` | Per-gesture disable toggle |
+| `Enabled` | `bool` | `[XmlAttribute]` | Per-gesture enable flag, read from the saved gesture. Off stops the gesture firing and keeps its recording. No control sets it: the Touchpad group's Custom Gestures list shows a gesture's name, its finger count and Remove, so only a hand-edited settings file turns one off |
 | `FingerPaths` | `List<FingerPath>` | `[XmlElement("FingerPath")]` | One recorded path per finger. Each `FingerPath` holds `Points`, serialized as `<P X="" Y="" T="">` elements: normalized 0..1 position plus a millisecond timestamp. The finger count is the number of paths (1..5) |
 
 `ToTemplate()` builds the `ShapeTemplate`: it normalizes the finger paths with `ShapeRecognizer.BuildCloud`, builds the LUT with `ShapeRecognizer.BuildLookupTable`, precomputes the angular signature for single-finger gestures, names the template `Custom_<Name>`, and copies `Threshold` into `ThresholdOverride` along with `Enabled`. It returns null for a gesture with no finger paths.
@@ -3294,7 +3339,11 @@ Per-`(slot, deviceGuid, padIdx)` toggles and thresholds. Stored as a nested XML 
 
 `MouseSensitivityX`, `MouseSensitivityY`, `MouseInvertX`, `MouseInvertY`. Per-axis multiplier (both default `1.0`, the calibrated baseline where a full horizontal pad sweep moves the cursor about 1920 pixels) and per-axis invert. The Touchpad card's slider, in the Motion & Touch section, spans 0.05 to 10. Applied when a touchpad-finger source is bound to a KBM virtual controller mouse axis.
 
-The same class carries the rest of the touchpad-to-pointer lane: the trackball momentum family (`MouseMomentum`, `MouseMomentumDecay` `0.90`, `MouseMomentumMaxSpeed`, `MouseMomentumMinLift` `0.286`, `MouseMomentumFlingGain` `1.0`, `MouseMomentumStacking`), `MouseJitterReduction` (default `true`), `MouseAcceleration`, the pointer-response block (`PointerResponse` default `"Simple"`, `TrackpadThresholdMmPerSec` `130`, `TrackpadPadWidthMm` `69`), the pointer-region block (`PointerRegionSizeX/Y` `1.0`, `PointerRegionCenterX/Y` `0.5`, `PointerRegionAuthored`, `RegionSchema`, `PointerStretchX/Y`), and the swipe-haptics pair (`EnableSwipeHaptics`, `SwipeHapticsIntensity` `0.5`).
+The same class carries the rest of the touchpad-to-pointer lane: the trackball momentum family (`MouseMomentum`, `MouseMomentumDecay` `0.90`, `MouseMomentumMaxSpeed`, `MouseMomentumMinLift` `0.286`, `MouseMomentumFlingGain` `1.0`, `MouseMomentumStacking`), `MouseJitterReduction` (default `true`), `MouseAcceleration`, the pointer-response block (`PointerResponse` default `"Simple"`, `TrackpadThresholdMmPerSec` `130`, `TrackpadPadWidthMm` `69`), the pointer-region block (`PointerRegionSizeX/Y` `1.0`, `PointerRegionCenterX/Y` `0.5`, `PointerRegionAuthored`, `RegionSchema`, `PointerStretchX/Y`), the swipe-haptics pair (`EnableSwipeHaptics`, `SwipeHapticsIntensity` `0.5`), and the click-haptics pair (#622, `EnableClickHaptics` `false`, `ClickHapticsIntensity` `0.5`). On the Steam Controller 2026 a click intensity of 1.0 plays the pad's own lizard-mode click level and 0.5 plays 0 dB (`HapticToneEncoder.TritonGainDb`). `Clone` carries both pairs.
+
+### Per-pad resolution
+
+`ResolveEntryForPad(entries, guidStr, padIdx)` returns the entry whose `DeviceGuid` and `TouchpadIndex` match the pad, or null, and repairs its region schema on the way (`RepairRegionSchema`, a no-op once `RegionSchema` is 1). `ResolveForPad` returns that entry's settings or `Default()`. A pad with no entry of its own reads the defaults and never borrows another pad's entry, so Click Haptics turned on for one pad of a Steam Controller 2026 clicks on that pad alone.
 
 ---
 
@@ -3322,15 +3371,32 @@ The runtime engine reads entries via `InputManager.TouchpadGestureSettingsProvid
 
 (4.1.0, #219) Distance-detent evaluator for swipe-haptic ticks. `SwipeHapticsState` (same file) is the per-`(slot, device, pad)` travel accumulator, owned by the polling thread with no cross-thread access. Semantics mirror SteamlessController's trackpad-haptics block (`ControllerManager.cpp`), the working Steam-Input-feel implementation for the Steam Controller 2026, generalized from its single-finger pads to one accumulator per finger slot (DS4 / DualSense track two fingers).
 
-`Update(SwipeHapticsState, TouchpadInputState, float tickDistance = DefaultTickDistance)` advances the accumulator with one pad snapshot and returns the number of ticks earned this frame (0 almost always, 1+ while a finger is moving):
+`Update(SwipeHapticsState, TouchpadInputState, long nowMs, float tickDistance = DefaultTickDistance)` advances the accumulator with one pad snapshot taken at `nowMs` and returns the number of ticks earned this frame (0 almost always, 1+ while a finger is moving):
 
-- Euclidean finger travel accumulates per frame. One tick per `DefaultTickDistance` = `5000f / 65536f` of the pad span (~0.076, SteamlessController's `TRACKPAD_HAPTIC_TICK_DISTANCE` of 5000 raw units on the int16 axis span). Not a user knob. Neither reference exposes it.
+- Travel counts from the last counted point, as the Steam Controller 2026's lizard mode counts it (#622, sc26re `app/src/haptics.c:776-781`). A move counts once the finger is more than `MoveThreshold` = `1500f / 65536f` from that point, and the point then moves to the finger. A resting or pressing thumb's wobble never adds up, and a slow creep counts in full once it passes the threshold. `SwipeHapticsState.AnchorX` / `AnchorY` hold the point.
+- One tick per `DefaultTickDistance` = `5000f / 65536f` of counted travel (~0.076 of the span, SteamlessController's `TRACKPAD_HAPTIC_TICK_DISTANCE` at ddb9117). Not a user knob.
 - A fast frame can earn multiple detents (a while-loop drains the accumulated travel).
 - The first frame of a touch seeds the baseline and never ticks. A same-slot contact-ID change reseeds like a fresh touch (PadForge's `TouchpadInputState` tracks contact identity, a deliberate divergence from the reference).
-- A held pad click follows the finger but never ticks, and reseeds so click travel doesn't convert to a move tick on release.
+- A held pad keeps ticking as the finger travels (#622), as the 2026 pad's lizard mode does. A press and a release each restart every finger's travel once `ClickHapticsEvaluator` confirms them, so the click itself never ticks and a click bit that dips or blips for a few milliseconds changes nothing. Nothing counts while a change waits to be confirmed, and no tick comes for `ReleaseQuietMs` = 180 ms after a confirmed release while the thumb peels off (SteamlessController's post-release grace, which it also arms at its confirmed release). A real move in those windows carries the counted point along, so the thumb's drift is dropped. `Click` (a `ClickHapticsState`) and `QuietUntilMs` on the state carry the debounce and the window.
 - A lifted finger drops its accumulator. The next touch starts fresh.
 
-The InputManager walk routes earned ticks to the device's haptic lane: Steam Controller family pads get a per-side actuator tick through `HapticToneService.QueueTouchpadPulse` (pad 0 = left actuator, pad 1 = right), Sony pads raise a `TouchpadPulseService` burst that the rumble dispatcher mixes into the motors. Both app-side services are documented on [Services Layer](services-layer.md).
+The InputManager walk (`UpdateSwipeHaptics`) routes earned ticks to the device's haptic lane: a device with a haptic tone family (`HapticToneService.DeviceHasHaptics`, the Steam Controller family among them) gets a per-side actuator tick through `HapticToneService.QueueTouchpadPulse` (pad 0 = left actuator, pad 1 = right), and a Sony pad raises a `TouchpadPulseService` burst that the rumble dispatcher mixes into the motors. Ticks earned in one frame make one pulse, at `TouchpadGestureSettings.SwipeHapticsIntensity`. Both app-side services are documented on [Services Layer](services-layer.md). The walk times the haptic lanes on the precise clock (`Stopwatch`), read once a pass and only for a pad with a haptic switch on, since `TickCount64` moves in 15.6 ms steps.
+
+---
+
+## ClickHapticsEvaluator
+
+**File:** `PadForge.Engine/Touchpad/ClickHapticsEvaluator.cs`
+**Namespace:** `PadForge.Engine.Touchpad`
+
+(#622) Confirms a pad's click edges for click haptics: one click when the pad goes down and one when it comes up, as the Steam Controller 2026's lizard mode plays them, the same click on either edge (sc26re `app/src/haptics.c:805-819`). `ClickHapticsState` (same file) is the per-`(slot, device, pad)` debounce, owned by the polling thread.
+
+`Update(ClickHapticsState, bool clicked, long nowMs)` returns the edge it confirmed, `ClickHapticsEdge.None`, `Press` or `Release`:
+
+- The first reading only records the click, so a pad held down when the state is made stays silent until it is let go.
+- A press is confirmed once the click has held for `PressConfirmMs` = 8 ms, and a release once it has been up for `ReleaseConfirmMs` = 16 ms. These are SteamlessController's measured 2 and 4 frames at 250 Hz (`ControllerManager.cpp:256-269`, 0feaf61), held as time because PadForge's poll runs at its own rate. A change that reverts before its wait is over is dropped, so chatter at the pad's threshold never clicks. SteamlessController measured deliberate gaps at 18 frames, well above the release wait. It feeds the wait a press it reads from contact area, because the firmware's click bit missed over half of a thumb's presses (`ControllerManager.cpp:1698-1703`). PadForge feeds it the click bit, the one a **Touchpad Click** mapping reads, so the click felt is the press a mapping sees, and on a 2026 pad a press too light for the firmware to count as a click plays nothing. `SwipeHapticsEvaluator` keys its restart and its release quiet on the same confirmed edges.
+
+The InputManager walk (`UpdateClickHaptics`) reads the pad's `Clicked`, the same click a **Touchpad Click** mapping reads, and on an edge queues `HapticToneService.QueueTouchpadClick` for a Steam Controller family or SInput device and a `TouchpadPulseService` burst for a Sony pad, at `TouchpadGestureSettings.ClickHapticsIntensity`. Turning the switch off, the recorder capturing the pad, the device going offline (`ForgetTouchpadHaptics`, which drops the swipe travel too), a profile switch (`ResetGestureContexts`) and an engine stop, which disposes the `InputManager` that holds the states, drop the state, so the next reading seeds again. A pad held at a disconnect and let go by the reconnect plays no release click.
 
 ---
 
@@ -3353,7 +3419,7 @@ public static void Update(
     long nowMs)
 ```
 
-The mapping descriptor is `Mouse Gesture {buttonIndex} {Gesture}`, with `buttonIndex` 0–5 (index 5 = Custom). Fired keys latch in `MouseGestureContext.FiredGesturesThisFrame` as `{buttonIndex} {Gesture}` (for example `3 Left`) across the cooldown window, mirroring the touchpad lane's indexed-pulse contract. The `Keys` table precomposes every `{buttonIndex} {Gesture}` string once, so the 1 kHz path allocates nothing.
+The mapping descriptor is `Mouse Gesture {buttonIndex} {Gesture}`, with `buttonIndex` 0–5 (index 5 = Custom). Fired keys latch in `MouseGestureContext.FiredGesturesThisFrame` as `{buttonIndex} {Gesture}` (for example `3 Left`) across the cooldown window, mirroring the touchpad lane's indexed-pulse contract. The `Keys` table precomposes every `{buttonIndex} {Gesture}` string once, so the per-pass path allocates nothing.
 
 ### Delta source
 
@@ -3433,7 +3499,7 @@ All fields are `[XmlAttribute]` except `Items` and `KeyboardControls`:
 | `MenuId` | `1` | Stable id unique within the owning slot's menu list. Rides the fired descriptor grammar `Menu {MenuId} Item {k}`. |
 | `Name` | `""` | Display name. |
 | `Kind` | `Radial` | Layout family. |
-| `HostDescriptor` | `"Gamepad RightStick"` | The input surface driving the menu: an abstract stick (`Gamepad LeftStick` / `Gamepad RightStick`), the button-pair hosts `Gamepad DPad` and `Gamepad Diamond` (the face buttons: north Y, south A, west X, east B), a touchpad (`Touchpad 0`..`Touchpad 2`), or `"Custom"` with the two raw axis descriptors below. Sticks engage on deflection past `EngageDeadzonePercent`. Touchpads engage on touch. Button-pair hosts engage on a press. A keyboard menu reads none of it. A hotbar reads it only for its default controls (`MenuHotbar.DefaultControl`). |
+| `HostDescriptor` | `"Gamepad RightStick"` | The input surface driving the menu: an abstract stick (`Gamepad LeftStick` / `Gamepad RightStick`), the button-pair hosts `Gamepad DPad` and `Gamepad Diamond` (the face buttons: north Y, south A, west X, east B), a touchpad (`Touchpad 0`..`Touchpad 2`), or `"Custom"` with the two raw axis descriptors below. On a Radial Ring or Touch Grid the editor names it Steer With (#603): it steers the highlight, and opens the menu only while Opens With (`OpenDescriptor`) is empty and no layer holds the menu open. A hotbar's host row reads Opens With and fills its empty controls with its directions. Sticks engage on deflection past `EngageDeadzonePercent`. Touchpads engage on touch. Button-pair hosts engage on a press. A keyboard menu reads none of it. A hotbar reads it only for its default controls (`MenuHotbar.DefaultControl`). |
 | `HostHalf` | `0` | Horizontal half-window for single-physical-pad hosts (DS4 / DualSense trackpad halves): 0 = whole surface, 1 = left half, 2 = right half. Sticks are always 0. |
 | `CustomXDescriptor` / `CustomYDescriptor` | `""` | Raw axis descriptors (`"Axis 3"`, `"Slider 0"`, ...) that steer the menu when `HostDescriptor` is `"Custom"`. This is what makes joysticks, wheels, and other non-gamepad devices first-class openers, since "Left/Right Stick" means nothing on them. Engage follows the same deadzone rule as sticks. |
 | `ClickDescriptor` | `""` | Assignable Click input for the Click / Click Release fire modes, any button-family descriptor. Empty = the host's default (stick click for stick hosts, pad click for touchpads, none for Custom). |
@@ -3452,23 +3518,23 @@ All fields are `[XmlAttribute]` except `Items` and `KeyboardControls`:
 | `ShowOnWebController` | `false` | (#471) Offer this Touch Grid menu to Web Menus phones on the slot, one page per menu. Ignored on a radial menu. Carried by `Clone`. |
 | `Items` | empty list | `[XmlElement("Item")]` list of `MenuItemDefinition`. |
 | `KeyboardLayout` | `Grid` | (5.3.0, #566) Keyboard menus: `Grid`, `Split` or `Wheel`. |
-| `OpenDescriptor` / `OpenDeviceGuid` | `""` | Keyboard menus: Opens With, a source descriptor in the legacy I/H half-axis form, and the device it reads (`""` every device that drives the menu). Empty: no input opens it. |
-| `OpenAndDescriptor` / `OpenAndDeviceGuid` | `""` | Keyboard menus: a second input held with Opens With. |
-| `OpenThreshold` | `0` | Keyboard menus: Opens With's press point in percent. 0 takes `KeyboardInput.DefaultThreshold` (50). |
-| `OpenPress` | `Press` | Keyboard menus: the `KeyboardOpenPress` that acts. |
-| `OpenPressMs` | `0` | Keyboard menus: the hold time or press window in ms. 0 takes the macro trigger's default (500 or 442). |
+| `OpenDescriptor` / `OpenDeviceGuid` | `""` | Opens With, in the descriptor form a keyboard control takes, and the device it reads (`""` every device that drives the menu). On a hotbar it is Show or Hide. Empty: a Radial Ring or Touch Grid opens with its Steer With input (`HostDescriptor`), as before #603, and a keyboard menu opens with no input. |
+| `OpenAndDescriptor` / `OpenAndDeviceGuid` | `""` | A second input held with Opens With, which makes it a combination. |
+| `OpenThreshold` | `0` | Opens With's press point in percent, for an analog input. 0 takes `KeyboardInput.DefaultThreshold` (50). |
+| `OpenPress` | `Press` | Opens On: the `KeyboardOpenPress` that opens and closes the menu, `Press` (0), `Hold` (1), `DoublePress` (2), `Release` (3), `WhileHeld` (4), `ShortPress` (5), `TriplePress` (6) or `SinglePress` (7). |
+| `OpenPressMs` | `0` | The hold time (Hold, Short Press) or press window (Double, Triple and Single Press) in ms, clamped to 10000 (`KeyboardMenuDefaults.MaxOpenPressMs`). 0 takes the macro trigger's default, `DefaultHoldMs` (500) or `DefaultDoublePressMs` (442). |
 | `OpenOnTextFocus` | `false` | Keyboard menus: open when a text box takes focus, close when focus leaves text boxes. |
 | `TypesThrough` | `""` | Keyboard menus: `""` Windows Input, `"slot:N"` the keyboard of the Keyboard + Mouse slot at pad index N, else a HIDMaestro keyboard profile id. |
 | `FunctionRow` | `false` | Keyboard menus: Esc, F1 to F12 and Delete. |
 | `Suggestions` | `true` | Keyboard menus: word suggestions from Windows' text prediction. |
 | `Symbols` | `""` | Keyboard menus: the symbols page's characters. Empty: `OskLayoutFrame.DefaultSymbols`. |
 | `KeyboardControls` | empty list | Keyboard menus: `[XmlElement("KeyboardControl")]` list of `KeyboardControlEntry`, only the controls that differ from their layout's default. |
-| `HotbarShowDescriptor` / `HotbarPreviousDescriptor` / `HotbarNextDescriptor` / `HotbarFireDescriptor` | `""` | (5.3.0) Hotbar menus: the four controls. Empty takes the host's direction. |
+| `HotbarShowDescriptor` / `HotbarPreviousDescriptor` / `HotbarNextDescriptor` / `HotbarFireDescriptor` | `""` | (5.3.0) Hotbar menus: the four controls. Empty takes the host's direction. Since #603 Show or Hide is set in Opens With (`OpenDescriptor`), and `HotbarShowDescriptor` is read only while Opens With is empty, as a Show or Hide saved before (`MenuHotbar.ShowInput`). |
 | `HotbarWrap` | `false` | Hotbar menus: stepping past an end goes on from the other (Steam's `scroll_wrap`). |
 | `HotbarDismissOnFire` | `true` | Hotbar menus: Fire hides the bar (Steam's Dismiss After Activation). |
 | `HotbarRecenter` | `true` | Hotbar menus: the selection returns to the middle cell while the bar is hidden (Steam's Re-Center Each Time). |
 
-Every keyboard and hotbar member has a `ShouldSerialize*` method that writes it only on a menu of its own `Kind`, and the optional ones only when set, so a radial or grid menu saves exactly as before 5.3.0.
+Every keyboard and hotbar member has a `ShouldSerialize*` method that writes it only on a menu of its own `Kind`, and the optional ones only when set. The Opens With members (`OpenDescriptor`, `OpenDeviceGuid`, `OpenAndDescriptor`, `OpenAndDeviceGuid`, `OpenThreshold`, `OpenPress`, `OpenPressMs`) are written on a menu of any `Kind` once set, so a ring's, a grid's and a hotbar's Opens With are saved. `OpenDescriptor` is also written empty on a keyboard menu, as it always was. A radial or grid menu with no Opens With saves exactly as before 5.3.0.
 
 `Clone()` deep-copies, the item list and `KeyboardControls` included. Every clone site (profile apply, slot copy, editor round-trips) must use it so item lists never alias.
 
@@ -3513,7 +3579,7 @@ Pure selection math for radial / grid menus. Inputs are in the SDL frame both st
 
 The per-menu commit state machine. `MenuRuntimeState` (same file) is one menu's runtime state, one instance per `(slot, device, menu id)`, owned by the poll thread: `Engaged` / `Clicked` (last-frame edges), `PhysicalEngaged` (stay-open menus only: the surface was physically engaged last frame while the menu was open), `HoveredIndex` (`-1` = none), `AssertedIndex` (item held by the hold-shaped fire types), `PulsedIndex` + `PulseUntilMs` (item fired by the one-shot fire types), `PulseSeq` (counts every commit pulse and never resets, so a reader can tell a pulse armed this frame from one still running), `StepIndex` (button-pair grid stepped selection, &minus;1 = nothing selected yet, persisting across presses), `PrevStepMask` (previous frame's direction bools for the stepping edge detector, bit 0 up, 1 down, 2 left, 3 right, or a hotbar's own bits, below), the hotbar's `HotbarShown`, `HotbarHeld` (&minus;1 = none), `HotbarReleaseAtMs` and `HotbarArmed`, and `Reset()`, which clears all of them.
 
-`Update(state, def, surfaceActive, clicked, dx, dy, nx, ny, nowMs)` advances one surface-mode menu per poll frame. `surfaceActive` = physically engaged AND the hosting layer active, so a layer ending lands as a release edge, which is exactly Steam's mode-shift-end commit. `ComputeSurfaceActive(def, physical, layerOk)` decides whether a menu is open: the layer gate alone for a stay-open menu (`LayerHoldsOpen` on a real layer, #413), the layer gate AND physical engagement otherwise. Stay-open menus advance through `UpdateLayerEngaged(state, def, menuActive, physical, clicked, centerAtRest, dx, dy, nx, ny, nowMs)` instead, where Touch Release commits on the physical lift or re-center while the menu stays open, and the layer ending commits only an interaction still in progress. Hover comes from `MenuSelectionMath`: radial menus use the center-relative deflection `(dx, dy)`, grids the absolute normalized position `(nx, ny)`. Fire-type semantics are grounded on Valve's shipped configurator strings ("Touch Menu Activation Style" / "Radial Menu Button Type"):
+`Update(state, def, surfaceActive, clicked, dx, dy, nx, ny, nowMs)` advances one surface-mode menu per poll frame. `surfaceActive` = physically engaged AND the hosting layer active, so a layer ending lands as a release edge, which is exactly Steam's mode-shift-end commit. `ComputeSurfaceActive(def, physical, layerOk)` decides whether a menu is open: the layer gate alone for a stay-open menu (`LayerHoldsOpen` on a real layer, #413), the layer gate AND physical engagement otherwise. The (#603) overload `ComputeSurfaceActive(def, physical, layerOk, openerSet, openerOpen)` takes Opens With: with it set, the menu is open while `MenuOpener` holds it open, in the surface's place, so the surface only steers, and the layer gate still applies. A layer that holds the menu open holds it either way. Stay-open menus advance through `UpdateLayerEngaged(state, def, menuActive, physical, clicked, centerAtRest, dx, dy, nx, ny, nowMs)` instead, where Touch Release commits on the physical lift or re-center while the menu stays open, and the layer ending commits only an interaction still in progress. Hover comes from `MenuSelectionMath`: radial menus use the center-relative deflection `(dx, dy)`, grids the absolute normalized position `(nx, ny)`. Fire-type semantics are grounded on Valve's shipped configurator strings ("Touch Menu Activation Style" / "Radial Menu Button Type"):
 
 | Fire type | Shape | Behavior |
 |---|---|---|
@@ -3535,7 +3601,7 @@ The App-side runtime (`InputManager.MenuRuntime.cs`) ticks these contexts from S
 **File:** `PadForge.Engine/Menus/MenuHotbar.cs`
 **Namespace:** `PadForge.Engine.Menus`
 
-(5.3.0) The Hotbar style, Steam Input's hotbar as `steamclient64.dll`'s `CHotbarMode` runs it. Steam builds the hotbar on its D-pad mode: Down shows or hides the bar, Left and Right step the selection, Up fires the selected cell. Here those four are `HotbarControl` inputs (`Show`, `Previous`, `Next`, `Fire`), each any button-family descriptor. The App-side runtime (`InputManager.MenuRuntime.cs`) reads each with `SourceCoercion.EvaluateForButtonTarget` at 50, a device-free stick control only on a device that has the stick (#431), and calls `Step` once per poll.
+(5.3.0) The Hotbar style, Steam Input's hotbar as `steamclient64.dll`'s `CHotbarMode` runs it. Steam builds the hotbar on its D-pad mode: Down shows or hides the bar, Left and Right step the selection, Up fires the selected cell. Here those four are `HotbarControl` inputs (`Show`, `Previous`, `Next`, `Fire`), each any button-family descriptor. The App-side runtime (`InputManager.MenuRuntime.cs`) reads each with `SourceCoercion.EvaluateForButtonTarget` at 50, a device-free stick control only on a device that has the stick (#431), and calls `Step` once per poll. A Show or Hide set in Opens With (#603) is read through the menu's Opens With inputs instead, on this device, into this device's bar.
 
 | Member | Value / behavior |
 |---|---|
@@ -3544,7 +3610,8 @@ The App-side runtime (`InputManager.MenuRuntime.cs`) ticks these contexts from S
 | `IsCellBound(def, index)` | True when `Items` holds an entry for the cell. Stepping skips cells without one. |
 | `Step(state, def, layerActive, show, previous, next, fire, nowMs)` | Advances one poll. Below. |
 | `DefaultControl(def, control)` | The control's input when the menu names none. Below. |
-| `ControlDescriptor(def, control)` | The menu's own descriptor for the control, else `DefaultControl`. |
+| `ControlDescriptor(def, control)` | The menu's own descriptor for the control, else `DefaultControl`. A Show or Hide set in Opens With is read there instead. |
+| `ShowInput(def)` | (#603) Show or Hide as an input: Opens With when it is set, one input or two held together, else the `HotbarShowDescriptor` saved before Opens With took it. Empty when neither is set, and the control then reads the host's down direction. |
 
 `Step` resets the state and returns when `layerActive` is false or `CellCount` is 0, so the bar starts over hidden with nothing held. Otherwise the selection starts at `StepIndex`, or at `CellCount / 2` when there is none. Edges come from a mask of Steam's direction bits (Fire 1, Show 2, Next 4, Previous 8) against `PrevStepMask`. A rising Show toggles `HotbarShown`, and hiding this way drops the selection, so the bar opens on the middle cell next time whatever `HotbarRecenter` says. While shown, a rising Next and a rising Previous each step from the selection the poll began with (`TryStep`: one cell at a time, at most a lap, to the next bound cell, stopping at an end unless `HotbarWrap`), Previous applied last.
 
@@ -3562,6 +3629,26 @@ After the fire step, a held Fire with `HotbarDismissOnFire` hides the bar, and a
 `DefaultControl` gives `Gamepad DPadDown`, `DPadLeft`, `DPadRight` and `DPadUp` for Show, Previous, Next and Fire on a D-pad host, and `Gamepad ButtonA`, `ButtonX`, `ButtonB` and `ButtonY` on a face-button host. On a stick or touchpad host it returns a `BoundedReads.Wedge` read of the host's ring descriptor (`SourceCoercion.LeftStickRingDescriptor`, `RightStickRingDescriptor`, or `Touchpad N Finger 0 Ring` with ` Left` or ` Right` for a `HostHalf`): a 90-degree span centered east for Next, north for Fire, west for Previous and south for Show, a margin of 90 / 50 degrees, engaging at `EngageDeadzonePercent` (clamped 1 to 95) plus 1.25 and holding down to it less 1.25, gated on the pad's click for a touchpad. A `Custom` host has no directions and returns `""`.
 
 `MenuHotbarTests` hold the toggle, stepping, wrap, the Previous-wins rule, each fire type, the re-center rules, the layer reset, the default controls, the settings round trip and the copy. `MenuHotbarEditorTests` hold the Menus tab rows.
+
+---
+
+## MenuOpener
+
+**File:** `PadForge.Engine/Menus/MenuOpener.cs`
+**Namespace:** `PadForge.Engine.Menus`
+
+(#603) Opens With on a Radial Ring or a Touch Grid: a press of the menu's own input opens and closes it, and Steer With then only moves the highlight. `MenuOpenerState` (same file) is one menu's press state on one slot, the fields the Keyboard menu keeps for its own Opens With: `Seen`, `Was`, `Fired`, `Open`, `DownMs`, `LastPressMs` and `Streak`. `Reset()` clears them.
+
+`Step(MenuOpenerState s, KeyboardOpenPress press, int ms, bool held, bool layerOk, long now)` advances one poll and returns whether the menu is open. `held` is this poll's press of Opens With, `ms` the hold time or press window (`KeyboardMenuDefaults.OpenPressMs`), and `layerOk` the menu's layer gate:
+
+- The first reading only records the press. An input held then waits for its release.
+- A menu outside its layer is closed and opens only in it.
+- `WhileHeld` opens on the press and closes on its release.
+- Every other mode opens on one act and closes on the next. The acts follow the macro trigger's rules, as the Keyboard menu's Opens With does: `Hold` once the press has lasted `ms`, `ShortPress` on a release before `ms`, `Release` on any release, `DoublePress` and `TriplePress` on the second and third press within `ms` of the one before, `SinglePress` when `ms` passes after one press with no second, and `Press` on the press. A single press that ends more than `SinglePressGraceMs` (250) past its window acts not at all, so a window that ended before a stop leaves no ghost press.
+
+The App keeps one `MenuOpenerState` per (slot, menu) (`InputManager.StepSharedOpener`), so an "(Any Device)" Opens With reads as held while any controller that runs the menu holds it, and a slot's controllers share one open state. An edit of Opens With starts the press over.
+
+`MenuClock` (`Menus/MenuClock.cs`) is the menu runtime's clock in milliseconds, `Environment.TickCount64` unless a test holds it (`Source`). Every time the runtime writes down, and every "now" it is weighed against, comes from `MenuClock.NowMs`.
 
 ---
 
@@ -3600,6 +3687,7 @@ After the fire step, a held Fire with `HotbarDismissOnFire` hides the bar, and a
 | `WheelPlant` | `WheelPlant.cs` | A simulated wheel: rim inertia and friction, a motor that answers a constant force after a delay, and firmware spring, damper and friction. The Release Test runs its damping search on it, and the tests hold the stability rule against it. |
 | `ReleaseTest` | `ReleaseTest.cs` | The Release Test, after ISO 17288-1's steering-release test. With hands off, it ramps a small torque until the wheel moves (friction and force sign), steps and coasts it (inertia and delay), repeats the step with the damper at each coefficient and pushes against the spring at each, then searches on a worker for the damping that returns the wheel without overshoot. It lets the wheel go from `ReleaseAngleFor(settings)` (the smaller of 90 degrees and 60% of half the range) twice, before and with the measurement, recording each for `ReleaseMs` (2500 ms). One step runs per poll. No step commands more than `MostShare` (0.45) of the wheel's torque, and it stops at `LockShare` (0.92) of half the range. Ends `Done`, `Canceled`, `Moving`, `NoMotion`, `NearLock` or `Unreadable` (`ReleaseTestOutcome`). |
 | `WheelCenteringRuntime` | `WheelCenteringRuntime.cs` | One wheel's centering as it runs: the composer, the parsed measurement, a Release Test while one runs, and the last frame. The poll thread calls `Step`, and the Centering card and the Release Test window call `Live`, `StartTest`, `CancelTest`, `ClearTest` and `Test` from the UI thread, all under one lock. `StaleMs` (1000) without a step marks centering off and a running test stalled. `CenteringLive` and `ReleaseTestStatus` carry what the card and the window show. |
+| `TireReturn` | `TireReturn.cs` | (6.1.0, #600) How fast a car's front tires bring a let-go wheel back at a speed, a grip and an angle, for a Mouse Travel source whose Centering is From Telemetry, which multiplies its spring's rate by `Scale(position, speed, grip)`. The torque is the steering model's for the default car with no jacking torque, over the straight line the torque leaves center on at `ReferenceSpeed` (100 km/h) on a dry road, so the answer is 1 at center at the reference and 0 at a standstill. A position stands for a wheel of `WheelRangeDegrees` (900) lock to lock. With no telemetry speed the reference speed stands in. |
 
 ---
 
@@ -3615,4 +3703,4 @@ After the fire step, a held Fire with `HotbarDismissOnFire` hides the bar, and a
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

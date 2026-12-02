@@ -22,6 +22,10 @@ Both connect over Bluetooth through the same bundled PlayStation Bluetooth drive
 
 Docking an original Move or a Navigation controller over USB also runs this on its own when the controller does not already hold this PC's address, so a controller that has never been paired pairs the first time you plug it in.
 
+The Navigation controller pairs through a WinUSB driver, as the DualShock 3 does. The Move wand doesn't need one. On a PC that refuses PadForge's own WinUSB package, such as an ARM64 Surface with Memory integrity on, the Navigation controller goes to Windows' own WinUSB driver instead ([DualShock 3](dualshock-3.md#usb-plug-in-and-play)). No Navigation controller has been run on ARM64 with this build.
+
+While a Move or a Navigation controller is paired, a DualShock 4 or a DualSense is turned away once each time it connects and connects on its retry, and a PlayStation 3 family controller can't connect for 15 seconds after that ([Coexisting with other Bluetooth devices](dualshock-3.md#coexisting-with-other-bluetooth-devices)).
+
 ---
 
 ## USB
@@ -89,4 +93,4 @@ The wheel's face buttons, Start and Select, and the Sharp Shooter's Move button,
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

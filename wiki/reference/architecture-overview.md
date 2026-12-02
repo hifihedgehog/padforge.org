@@ -116,16 +116,17 @@ graph TB
 
 ## Solution Structure
 
-Seven projects (PadForge.App, PadForge.Engine, PadForge.SteamWorkshop, PadForge.NativeChecks, PadForge.DsxStandIn, and the two test projects). All but PadForge.DsxStandIn target .NET 10:
+Eight projects (PadForge.App, PadForge.Engine, PadForge.SteamWorkshop, PadForge.NativeChecks, PadForge.PluginProbe, PadForge.DsxStandIn, and the two test projects). All but PadForge.DsxStandIn target .NET 10:
 
 | Project | Target | Role |
 |---|---|---|
 | **PadForge.App** | `net10.0-windows10.0.26100.0` (WPF, WinExe) | UI, input pipeline, virtual controllers, services |
 | **PadForge.Engine** | `net10.0-windows` (Class Library) | Shared data types, SDL3 P/Invoke, device wrappers, input state structures |
 | **PadForge.SteamWorkshop** | `net10.0-windows` (Class Library) | Steam Workshop config import (#9, v4.1): anonymous Steam clients over SteamKit2, VDF parser, Steam Input config model and translator, file cache. References Engine. See [Steam Workshop Config Import Internals](steam-workshop-import-internals.md) |
-| **PadForge.Tests** | `net10.0-windows10.0.26100.0` (xUnit) | Unit tests. References App, Engine and NativeChecks (`Microsoft.NET.Test.Sdk` + `xunit` + `coverlet.collector`) |
+| **PadForge.Tests** | `net10.0-windows10.0.26100.0` (xUnit) | Unit tests. References App, Engine, NativeChecks and PluginProbe (`Microsoft.NET.Test.Sdk` + `xunit` + `coverlet.collector`) |
 | **PadForge.SteamWorkshop.Tests** | `net10.0-windows` (xUnit) | Parser, client, cache, and translator tests, including 30 golden Workshop fixtures |
 | **PadForge.NativeChecks** | `net10.0-windows` (console Exe) | Out-of-process checks the test suite runs against a bundled `SDL3.dll` (joystick, keyboard, and mouse enumeration, button mapping). References Engine |
+| **PadForge.PluginProbe** | `net10.0` (console Exe) | The tests' helper for plugins (#600). It compiles the plugin kit's C# file (`Resources/Plugins/PadForgePlugin.cs`) with warnings as errors, so a kit that would not build fails the build. The plugin tests start it as a plugin |
 | **PadForge.DsxStandIn** | `net462` (WinExe, assembly name `DSX`) | The 5.5 KB DSX.exe stand-in for game mods that check for a running DSX (#529). It waits on PadForge's process and exits with it. PadForge.App builds it and embeds the exe as the resource `PadForge.DsxStandIn.exe`. See [Game Mods Internals](game-mods-internals.md) |
 
 `PadForge.App` references `PadForge.Engine` and `PadForge.SteamWorkshop`, and builds `PadForge.DsxStandIn` through a project reference that takes no assembly (`ReferenceOutputAssembly="false"`) and embeds its exe. The Engine has no WPF dependencies and is reusable. App, Engine, and SteamWorkshop use `GenerateAssemblyInfo=false` and share `AssemblyVersion` / `AssemblyFileVersion` via the repo-root `SharedVersion.cs` linked into each of their csproj files (`<Compile Include="..\SharedVersion.cs" Link="Properties\SharedVersion.cs" />`). Per-project `Properties/AssemblyInfo.cs` carries no version attributes.
@@ -138,12 +139,14 @@ Seven projects (PadForge.App, PadForge.Engine, PadForge.SteamWorkshop, PadForge.
 
 ```
 PadForge.App/
-  Program.cs                          # Process entry (StartupObject): answers a give-back task's run before WPF loads, then starts App
-  App.xaml / App.xaml.cs              # WPF application: update-helper and pending-update checks, single-instance mutex, single-file OpenXInput SetDllDirectory, global exception handling
+  Program.cs                          # Process entry (StartupObject), decided before WPF loads: a give-back task's run, a client start that hands its switches to the running copy or serves an assistant (ClientRun), a start without rights that starts the exe again with them (StartWithRights), or the app
+  App.xaml / App.xaml.cs              # WPF application: update-helper and pending-update checks, single-instance lock (InstanceLock) and the signal a second copy finds (InstanceSignal), single-file OpenXInput SetDllDirectory, global exception handling
   MainWindow.xaml / MainWindow.xaml.cs # Shell: title bar with Search and the profile switcher, sidebar, page hosting, event wiring
   MainWindow.BlissBox.cs / .Falcon.cs / .FlydigiScreen.cs / .KeyboardScreens.cs  # The shell's handlers for those devices' actions and dialogs
-  app.manifest                        # requireAdministrator, per-monitor DPI awareness
+  MainWindow.Answer.cs / .Assistant.cs / .Automation.cs / .Plugins.cs / .ProblemRecording.cs / .Web.cs  # The shell's side of the automation suite and the problem recorder (#600)
+  app.manifest                        # asInvoker, per-monitor DPI awareness. The app's own start asks for administrator rights itself (Services/StartWithRights.cs)
   gamecontrollerdb_padforge.txt       # Custom SDL gamepad mappings (two entries: the DualShock 3 under DsHidMini SDF / SXS and the PS VR Aim Controller (#506))
+  gamecontrollerdb_baseline.txt       # What the bundled SDL3.dll carries of the community controller database, written by tools/gen_controller_database_baseline.py (#600)
   Properties/
     AssemblyInfo.cs                   # Assembly metadata only (title, copyright, theme, COM GUID). AssemblyVersion + AssemblyFileVersion live in ..\SharedVersion.cs, linked into the App, Engine, and SteamWorkshop csproj files.
 
@@ -195,7 +198,7 @@ PadForge.App/
       SonyReportPackers.cs            # DS4 / DualSense Report 0x01 input passthrough packers
       UserEffectsDispatcher.cs        # Per-slot sole writer of Sony effect packets (rumble + lightbar + AT + mic LED), and the color of each lit mouse, keyboard and vendor row on the slot (#494)
       PlayStationEffectWriter.cs      # Low-level PlayStation effect packet write helper called by the dispatcher
-      TouchpadPulseService.cs         # Sony-side swipe-haptic pulse delivery: 80 ms bursts max-combined into the dispatcher's rumble bytes (#219)
+      TouchpadPulseService.cs         # Sony-side swipe-tick and click pulse delivery: 80 ms bursts max-combined into the dispatcher's rumble bytes (#219, #622)
       DualSensePassthroughDispatcher.cs # Per-slot worker forwarding game-driven DS5 effect output reports (AT)
       Ds5EffectSynthesizer.cs         # Builds DS5 (DualSense) effect packets from the slot's DeviceSlotConfig
       Ds4EffectSynthesizer.cs         # Builds DS4 (DualShock 4) effect packets from the slot's DeviceSlotConfig
@@ -281,7 +284,7 @@ PadForge.App/
   Views/
     HomePage.xaml(.cs), HomePage.Cards.cs # Home (#574): a card per controller with its live 3D or 2D picture, the engine's state, Add Controller
     PadPage.xaml(.cs)                 # The controller page: a header and six sections, from Mappings to Macros & Menus (#574)
-    ExtrasPage.xaml(.cs)              # Extras (#574): a catalog of twelve tiles, each opening the page of one optional feature
+    ExtrasPage.xaml(.cs)              # Extras (#574): a catalog of fifteen tiles (ExtrasPage.Keys), each opening the page of one optional feature
     AddControllerView.xaml(.cs)       # Add a Controller, hosted in a ShellDialog (#574)
     SearchPanel.xaml(.cs)             # Search (#574): the query, the grouped results and the key hints, hosted in a ShellDialog
     DevicesPage.xaml(.cs)             # Physical device list with live input visualization
@@ -389,6 +392,10 @@ PadForge.App/
     Shell.xaml                        # The sidebar's line icons and the templates that draw the sidebar (#574)
     Dialogs.xaml                      # The frame every PadForge 6 dialog is, and the parts the dialog boards repeat (#574)
     ZackslyIcons/                     # Vendor button-glyph icon set
+    Automation/                       # The AutoHotkey, Python and PowerShell libraries Save a Library… writes, and their examples (#600)
+    Plugins/                          # The plugin kit Save the Plugin Kit… writes: a C# plugin with its project and build script, one plugin per library language, and the kit's guide (#600)
+    Themes/                           # The starter themes, one .pftheme file each (#591)
+    Fonts/Aurebesh.ttf                # The Aurebesh font Galactic Basic is drawn in, with its license and attribution beside it (#590)
     BthPS3/                           # Microsoft-signed BthPS3 + BthPS3PSM drivers and the DS3 WinUSB INF (embedded)
     PadForge.ico                      # Application icon
     PadForge-logo.png                 # App logo bitmap (WPF Resource)
@@ -409,7 +416,7 @@ PadForge.App/
     Corsair/x64/iCUESDK.x64_2019.dll  # Corsair's iCUE SDK 4.0.84 redist library, loaded while iCUE runs (#557)
     MysticLight/x64/MysticLight_SDK_x64.dll  # MSI's Mystic Light SDK 1.0.0.8, loaded while Mystic Light runs (#557)
     WinMD/Windows.Devices.Midi2.winmd # Metadata of the in-box Windows MIDI Services API, projected at build time
-    HIDMaestro/HIDMaestro.Core.dll    # HIDMaestro SDK v2.4.1, x64 and ARM64 payloads of its driver and of usbip-win2's host controller in one assembly (HMContext, HMProfile, HMController, SubmitState, SubmitRawReport)
+    HIDMaestro/HIDMaestro.Core.dll    # HIDMaestro SDK v2.4.2, x64 and ARM64 payloads of its driver and of usbip-win2's host controller in one assembly (HMContext, HMProfile, HMController, SubmitState, SubmitRawReport)
     HidHide_1.5.230_x64.exe           # Embedded HidHide installer (x64 build only)
     HidHideArm64/                     # HidHide_ARM64.zip (the Microsoft-signed ARM64 driver) + nefconc.exe, embedded in both builds for ARM64 machines
 
@@ -430,6 +437,7 @@ PadForge.App/
     js/fullscreen.js                  # Fullscreen toggle where the browser offers element fullscreen (#402)
     menus.html                        # Web Menus: a slot's Touch Grid menus as tiles, with the profile picker (#471)
     display.html, js/display_client.js, css/layout_view.css, js/layout_view.js  # The controller picture page for a stream's browser source (#555), and the resting drawing it shares with the home page's cards
+    answer.html                       # The page a paired phone answers PadForge's automation questions on (#600, Services/WebAnswer.cs)
 
   Themes/
     Generic.xaml                      # Custom control default styles (RangeSlider)
@@ -494,6 +502,7 @@ PadForge.Engine/
     TouchpadGestureSettings.cs  # (v3.3) Per-(slot, device, padIdx) toggles + thresholds (every feature off by default)
     TouchpadSettingsEntry.cs    # (v3.3) Serialization wrapper that pairs TouchpadGestureSettings with its (DeviceGuid, TouchpadIndex) key inside PadSetting
     SwipeHapticsEvaluator.cs    # (v4.1) Per-(slot, device, pad) finger-travel accumulator emitting a swipe-haptic tick per travel detent (#219)
+    ClickHapticsEvaluator.cs    # Per-(slot, device, pad) debounce of the pad's click into a click on press and on release (#622)
     TouchpadGestureAutoArm.cs   # Turns on the gesture families an imported profile's mappings read
 
   Mouse/                        # Mouse-gesture recognition (#200)
@@ -545,6 +554,7 @@ tools/
   SteamWorkshopSmoke/           # Manually-run live-network smoke harness for the Workshop client
   SteamWorkshopSweep/           # Wild-corpus regression sweep for the Workshop config translator
   WdgProbe/                     # Runs the handheld learner's ACPI _WDG / WMI path outside the app (#343)
+  OutputFamilyProbe/            # One virtual controller of each family through PadForge's own code, read back from Windows
   combomeasure/                 # WPF width-measurement harness for the lighting pickers in every language
   rowmeasure/                   # The same harness for fixed-size rows (Profiles shortcut row, raw hat strip, equalizer row, gesture recorder hint, pad page first tier) in every language
   build-libvosk-arm64.sh        # Builds the ARM64 libvosk.dll bundled at PadForge.App/Resources/Vosk/arm64
@@ -593,7 +603,6 @@ The `Common/Input/`, `Services/`, `Engine/Data/`, and `Engine/RemoteLink/` trees
 - `CustomControllerLayout.cs`. Per-slot HID descriptor shape for the Extended VC path (replaces the v2 `ExtendedDeviceConfig` struct)
 - `MacroRumbleOverride.cs`. Per-slot ephemeral rumble override driven by the `MacroActionType.Rumble` action
 - `ShiftCycleStepper.cs`. Pure Next/Previous/wrap/Base stepping math for a Shift Cycle activator cursor (#119)
-- `GlobalHotkeyParser.cs`. Round-trips canonical keyboard-combo strings (e.g. `Ctrl+Alt+T`) to / from Win32 VK-code arrays for global hotkeys
 - `DeviceNameSanitizer.cs`. Cleans HID product-string device names (trailing NULs / fixed-size buffer junk)
 - `StableXInputInstance.cs`. Resolves a stable PnP instance ID for an XInput-backed Xbox pad when SDL reports a synthetic `XInput#N` path
 - `XboxControllerIdentity.cs`. Single source of truth for "is this an Xbox One+ pad that accepts the 9-byte impulse-trigger HID output report"
@@ -604,9 +613,9 @@ The `Common/Input/`, `Services/`, `Engine/Data/`, and `Engine/RemoteLink/` trees
 
 **Engine namespaces**
 
-- `Haptics/` (`HapticToneEncoder`, `HapticToneReducer`, `WiiSpeakerAdpcm`, and since 4.4.0 `TritonPcmEncoder` for the 2026 Steam Controller's native PCM haptics, #381). Since 4.1.0: `Menus/` (`MenuDefinitionEntry`, `MenuEvaluator`, `MenuSelectionMath`) and `Touchpad/SwipeHapticsEvaluator.cs`. The `RemoteLink/` subtree is listed in full above.
+- `Haptics/` (`HapticToneEncoder`, `HapticToneReducer`, `WiiSpeakerAdpcm`, and since 4.4.0 `TritonPcmEncoder` for the 2026 Steam Controller's native PCM haptics, #381). Since 4.1.0: `Menus/` (`MenuDefinitionEntry`, `MenuEvaluator`, `MenuSelectionMath`) and `Touchpad/SwipeHapticsEvaluator.cs`, joined by `Touchpad/ClickHapticsEvaluator.cs` (#622). The `RemoteLink/` subtree is listed in full above.
 
-New `InputDeviceType` values `Touchpad = 26`, `Midi = 27`, `Nfc = 28`, `ConsumerControl = 29` (append-only, serialized as ints in `PadForge.xml`) make NFC readers, Consumer Control collections, and MIDI devices device sources. Later cycles appended `HeadsetMotion = 30`, `Microphone = 31`, `HandheldButtons = 32`, `SystemMotion = 33`, `HeadTracker = 34`, `Tablet = 35`, `VrController = 36`, `LogitechGKeys = 37`, `AnalogKeyboard = 38`, `WebMenus = 39`, the vendor rows' `PeripheralLighting = 40` and `PeripheralHaptics = 41` (#494), `KeyboardScreenKeys = 42` (#519), `NovintFalcon = 43` (#521), `GameTelemetry = 44` (#531) and `TwitchChat = 45` (#555) under the same rule. A Remote Link peer's shared controller surfaces through `RemotePeerDevice` (an `ISdlInputDevice`), carrying the peer's own device type.
+New `InputDeviceType` values `Touchpad = 26`, `Midi = 27`, `Nfc = 28`, `ConsumerControl = 29` (append-only, serialized as ints in `PadForge.xml`) make NFC readers, Consumer Control collections, and MIDI devices device sources. Later cycles appended `HeadsetMotion = 30`, `Microphone = 31`, `HandheldButtons = 32`, `SystemMotion = 33`, `HeadTracker = 34`, `Tablet = 35`, `VrController = 36`, `LogitechGKeys = 37`, `AnalogKeyboard = 38`, `WebMenus = 39`, the vendor rows' `PeripheralLighting = 40` and `PeripheralHaptics = 41` (#494), `KeyboardScreenKeys = 42` (#519), `NovintFalcon = 43` (#521), `GameTelemetry = 44` (#531), `TwitchChat = 45` (#555) and `Program = 46` (a device a script, assistant or plugin adds over the Automation pipe, #600) under the same rule. A Remote Link peer's shared controller surfaces through `RemotePeerDevice` (an `ISdlInputDevice`), carrying the peer's own device type.
 
 ### Since 4.1.0
 
@@ -614,7 +623,7 @@ The 4.1.0 cycle's Workshop import (#9) and its discussion spin-offs added:
 
 - **Flick stick (#225)**. `SourceKindRuntime.TickFlickStick` turns stick rotation into calibrated mouse counts on the dedicated `KbmRawState.MouseFlickX` lane, resolved layer-aware off the `KbmMouseX` row and forwarded 1:1 by the KBM VC (no `MouseSensitivity`, no velocity accumulator)
 - **Absolute touchpad pointer (#9 B-15)**. A "Touchpad N Pointer" source family that claims the `MouseAbsX/Y` absolute-cursor lane while a finger is engaged (Steam's `mouse_region` behavior). The KBM VC positions the cursor via `SetCursorPos` on the primary monitor
-- **Touchpad swipe haptics (#219)**. `Engine/Touchpad/SwipeHapticsEvaluator.cs` accumulates finger travel into per-detent ticks. `TouchpadPulseService.cs` delivers 80 ms pulses through the Sony dispatcher's rumble bytes, `HapticToneService.QueueTouchpadPulse` covers the Steam Controller family
+- **Touchpad swipe haptics (#219)**. `Engine/Touchpad/SwipeHapticsEvaluator.cs` accumulates finger travel into per-detent ticks. `TouchpadPulseService.cs` delivers 80 ms pulses through the Sony dispatcher's rumble bytes, `HapticToneService.QueueTouchpadPulse` covers the Steam Controller family. Click haptics (#622) add `Engine/Touchpad/ClickHapticsEvaluator.cs`, which turns each pad's click into a click on press and on release through the same two lanes, `HapticToneService.QueueTouchpadClick` for the Steam Controller family
 - **Radial / touch menus (#9 B-17)**. `Engine/Menus/` (definition model on the slot's `MappingSet`), `InputManager.MenuRuntime.cs` (per-(slot, device, menu) hover-commit runtime), `MenuEditorItem.cs` (the menu editor's VM in Macros & Menus), `MenuOverlayWindow.xaml(.cs)` (click-through HUD)
 - **Mouse-gesture Custom activation (#216)**. A sixth gesture-activation session armed by a recorded cross-device input (keyboard key, gamepad button, wheel pedal) held while gesturing
 - **Switch HOME LED (#226)**. `SwitchHomeLedSetter.cs`, the third #209 Guide LED lane (see the writer list above)
@@ -675,7 +684,7 @@ A mouse, keyboard, lit unit or vendor row assigned to a virtual controller is an
 
 - `PeripheralOutputs.cs`. The hub: the link table, each row's haptic level, each lighting claim and the ruling between claims, the Set Chroma Color assertions, the backend states. Every setter is lock-free or takes only the hub's own leaf state
 - `PeripheralLinker.cs`. Vendor software presence, read from the registry, files and process names, the watch on running vendor programs, and the pure rules that tie a row to its output paths
-- `PeripheralOutputHost.cs`. Runs with the engine: the link pass every 500 ms, the walk of the present HID collections, claim pruning, the workers' lifetimes, the crash path, and the Razer Sensa worker while its row is assigned or Identify buzzes it
+- `PeripheralOutputHost.cs`. Runs with the engine: the link pass, every 500 ms while anything is lit or owed and on a notice otherwise, the walk of the present HID collections, claim pruning, the workers' lifetimes, the crash path, and the Razer Sensa worker while its row is assigned or Identify buzzes it
 - `PeripheralOutputRow.cs`. The Razer Chroma, Logitech LIGHTSYNC, SteelSeries GG and Razer Sensa rows, synthetic devices with no inputs
 - `PeripheralUnitRow.cs`. The row of a lit unit no mouse or keyboard row reaches: a headset, a mousepad or a light strip that Windows lists as a HID LampArray
 - `PeripheralLightingColor.cs` / `GameLightbarCapture.cs`. One device's color for one slot under the game's lightbar, and that lightbar as a DualShock 4 or DualSense virtual controller receives it
@@ -709,7 +718,7 @@ A mouse, keyboard, lit unit or vendor row assigned to a virtual controller is an
 
 ### Game mods (#529)
 
-Game mods written for DSX send DualSense trigger programs and lights as JSON over UDP on the same PC. With **Accept DSX Game Mods** on, PadForge listens in DSX's place and plays what the mods send on the PlayStation controllers on its virtual controllers. Detail on [Game Mods Internals](game-mods-internals.md).
+Game mods written for DSX send DualSense trigger programs and lights as JSON over UDP on the same PC. With **Accept DSX Game Mods** on, PadForge listens in DSX's place and plays what the mods send on the DualSense and DualShock 4 controllers on its virtual controllers. Detail on [Game Mods Internals](game-mods-internals.md).
 
 **App `Common/Input/`**
 
@@ -815,7 +824,7 @@ Engine `Common/Tablets/` holds the pen tablet capture (`WindowsTabletDevice`, `T
 
 ### Since 5.3.1, shipped in 6.0.0
 
-**The interface** (#574). PadForge 6 rebuilt the interface in place. The sidebar holds Home, Devices, Profiles, Extras, a Controllers label over one entry per controller, and Add Controller, with Settings and About in its footer (`MainWindow.xaml.cs`, `BuildNavigationItems`). `Views/HomePage.xaml(.cs)` and `HomePage.Cards.cs` replaced the Dashboard. `Views/ExtrasPage.xaml(.cs)` is a catalog of the optional features, twelve tiles that each open a page (`ExtrasPage.Keys`). The controller page groups its former tabs into six sections (`ViewModels/PadViewModel.Sections.cs`). Search is `Search/` and `Views/SearchPanel.xaml(.cs)`, Add a Controller is `Views/AddControllerView.xaml(.cs)` with `ViewModels/AddControllerViewModel.cs`, and the parts the shell and the dialogs share are `Resources/Shell.xaml`, `Resources/Dialogs.xaml`, `Views/DialogWindow.cs` and `Controls/ShellDialog.cs`. Home's cards move their pictures through `Models3D/ControllerStill.cs`, `LiveModel.cs`, `ControllerPose.cs`, `ModelGlow.cs` and `Models2D/LiveArt.cs`. `DashboardViewModel` kept its name and backs Home and Extras.
+**The interface** (#574). PadForge 6 rebuilt the interface in place. The sidebar holds Home, Devices, Profiles, Extras, a Controllers label over one entry per controller, and Add Controller, with Settings and About in its footer (`MainWindow.xaml.cs`, `BuildNavigationItems`). `Views/HomePage.xaml(.cs)` and `HomePage.Cards.cs` replaced the Dashboard. `Views/ExtrasPage.xaml(.cs)` is a catalog of the optional features, twelve tiles in 6.0.0 and fifteen in 6.1.0, each opening a page (`ExtrasPage.Keys`). The controller page groups its former tabs into six sections (`ViewModels/PadViewModel.Sections.cs`). Search is `Search/` and `Views/SearchPanel.xaml(.cs)`, Add a Controller is `Views/AddControllerView.xaml(.cs)` with `ViewModels/AddControllerViewModel.cs`, and the parts the shell and the dialogs share are `Resources/Shell.xaml`, `Resources/Dialogs.xaml`, `Views/DialogWindow.cs` and `Controls/ShellDialog.cs`. Home's cards move their pictures through `Models3D/ControllerStill.cs`, `LiveModel.cs`, `ControllerPose.cs`, `ModelGlow.cs` and `Models2D/LiveArt.cs`. `DashboardViewModel` kept its name and backs Home and Extras.
 
 **Polling rate.** The loop's rate is a number of passes a second, 60 to 10,000 (`InputManager.PollingRateHz`), resolved from the global setting and a profile's override by `Common/Input/PollingRates.cs`. `PollSchedule.cs` says when each pass is due, `EveryPassFrameGate.cs` spaces the frames sent on every pass at high rates, and `InputManager.PollLoad.cs` writes what the passes cost on the heartbeat line. See [Engine Thread](#1-engine-thread-inputmanager-polling-rate).
 
@@ -826,6 +835,36 @@ Engine `Common/Tablets/` holds the pen tablet capture (`WindowsTabletDevice`, `T
 **Crosshairs and the magnifier** (#585). App `Common/Crosshairs/`, `Services/CrosshairData.cs`, `Services/MagnifierService.cs`, `Services/InputService.Crosshairs.cs`, `Common/Input/InputManager.Crosshairs.cs` (the macro toggles), `Controls/CrosshairView.cs`, `Controls/MagnifierViews.cs` and `Views/PixelOverlay.cs`. Detail on [Crosshair and Magnifier Internals](crosshair-magnifier-internals.md).
 
 **Wheel centering** (#588). Engine `Common/Steering/` (the steering model, the vehicle, road grip, the Release Test), App `Common/Input/WheelCenteringWriter.cs` and `WheelCenteringFacts.cs`, `Common/Telemetry/SurfaceGrips.cs`, `Services/InputService.Centering.cs`, `ViewModels/PadViewModel.Centering.cs`, `Controls/SteeringCharts.cs` and `Views/ReleaseTestDialog.xaml(.cs)`. Detail on [Wheel Centering Internals](wheel-centering-internals.md).
+
+### Since 6.0.0, shipped in 6.0.1
+
+**Themes** (#591). App `Common/Themes/` (the theme file, its palette and tokens, the theme engine and manager, game looks and Steam game art, and `WebThemeSheet`, which dresses the web pages in the theme), `Controls/ThemeBackdrop.cs`, `Views/Controls/ThemeGallery.xaml(.cs)` and `Views/ThemeBuilderDialog.xaml(.cs)`. The starter themes are `Resources/Themes/*.pftheme`, written by `tools/gen_starter_themes.py`. Detail on [Themes Internals](themes-internals.md).
+
+**Languages and imports.** `Converter/LanguageFaceConverter.cs` and the Aurebesh font (`Resources/Fonts/`, #590), and `Common/ConfigImport/DsxTranslator.cs`, which imports a DSX profile (#589).
+
+### Since 6.0.1, shipped in 6.1.0
+
+**Touch Controller** (#599). An on-screen controller drawn over the desktop and played by touch. App `Common/TouchController/` holds the pad model, its placement, labels, scene and renderer, and the starter pads. App `Services/TouchController/` holds the service, the Arrange session and its host, and `Overlay/`, the plain Win32 windows the pad is drawn in (`TouchControllerOverlay`). The device is Engine `Common/TouchControllerDevice.cs`, which the service registers as a program's device is registered (`InputManager.TouchController.cs`), and `InputManager.TouchControllerPress.cs` plays Press Rumble. `Services/TouchControllerData.cs` is what `PadForge.xml` keeps, `Services/InputService.TouchController.cs`, `ViewModels/TouchControllerPage.cs` and `DashboardViewModel.TouchController.cs` run its page in Extras, and `Views/TouchControllerArrangeWindow.xaml(.cs)` is Arrange. See [Touch Controller](../features/touch-controller.md).
+
+**Automation** (#600). App `Services/Automation/` serves the `PadForge.Automation` pipe (`AutomationPipe`, one connection per program), with the sessions, the levels and consent, the approval questions, holds and claims, and the devices a program adds (`ProgramDevices`, `InputDeviceType.Program`). `Assistant/` is the Model Context Protocol server assistants reach over that pipe (`AssistantServer`, built on `ModelContextProtocol.Core`), its tools and their undo, and the copy of `PadForge.exe` an assistant starts. `Web/` is the web helper: the same protocol over HTTP (`WebMcp`), its access and its tunnels. `Services/Plugins/` starts and watches plugins, `Services/Install/` is `--install`, and `Services/Catalog/` lists the live objects and dialogs an assistant can name. On the engine side, `InputManager.Automation.cs` is the pass hook a program's watch reads, `InputManager.OutputCauses.cs` marks what a program fed, and `ProgramInputGate.cs` and `Common/OwnOutputGuard.cs` keep a program's keys and clicks from windows that run with rights and from PadForge's own question buttons. The libraries, the plugin kit and PadForge's skill for assistants are embedded resources (`Resources/Automation/`, `Resources/Plugins/`, `skills/padforge/`), and `PadForge.PluginProbe` builds the kit. See [Automation](../features/automation.md), [Assistants](../features/assistants.md), [Scripts](../features/scripts.md) and [Plugins](../features/plugins.md).
+
+**One running copy and the command line** (#600). `Common/CommandLineSwitches.cs` reads the command line the same way for every reader. `Services/ClientRun.cs` is a start that hands its switches to the running copy and prints the answer, `RunningCopy.cs` finds that copy, `InstanceLock.cs` is the single-instance lock in a private namespace bounded by the Administrators group, `InstanceSignal.cs` is the running copy's side, and `StartWithRights.cs` starts the app with administrator rights. See [Command Line](command-line.md).
+
+**Problem recorder** (#600). App `Common/Recording/` (the capture the poll thread feeds, the readers it compares, the store, the review and the save), Engine `Recording/` (the recording's format, `RecordingCodec` and `RecordingReader`) and Engine `Privacy/PrivacyScrubber.cs`, which replaces private values before a recording is saved. `Services/ProblemRecorder.cs`, `ProblemRecorderHost.cs`, `InputService.ProblemRecording.cs`, `MainWindow.ProblemRecording.cs` and `Views/RecordingReviewView.xaml(.cs)` run it. `InputManager.Recording.cs` holds the poll thread's taps. See [Problem Recorder](../features/problem-recorder.md).
+
+**Controller database** (#600). `Common/Input/ControllerDatabase*.cs` (the download, the rows, the baseline and the rule of which row SDL is given), `InputManager.ControllerDatabase.cs`, which hands SDL a new row before Step 1 opens its joystick, and `Services/ControllerDatabaseController.cs`, `ControllerDatabaseUpdater.cs` and `ControllerDatabaseProfileRows.cs`. `ViewModels/SdlMappingCard.cs` and `Views/SdlMappingDialog.xaml(.cs)` show a device's SDL mapping. See [Controller Database](../features/controller-database.md).
+
+**Connection overlays** (#623). `Services/DeviceOverlayDirector.cs` says what a device overlay shows, `InputService.DeviceOverlays.cs` runs them, and `Services/RtssOverlay.cs` shows the profile, controller, device and shift-layer overlays through RivaTuner Statistics Server. See [Connection Overlays](../features/connection-overlays.md).
+
+**Mouse steering** (#600). `InputManager.MouseTravel.cs` gives the engine's Mouse Travel input the road and the force a game sends, Engine `Common/Steering/TireReturn.cs` brings a let-go wheel back the way a car's front tires do, and `ViewModels/MappingItem.MouseTravel.cs`, `MappingSourceItem.MouseTravel.cs` and `Services/Catalog/MouseSteeringCatalog.cs` carry a row's mouse settings. See [Mouse Steering](../features/mouse-steering.md).
+
+**Menu opener** (#603). Engine `Menus/MenuOpener.cs` keeps Opens With's press state for each menu on each slot.
+
+**Polling rate levels.** `Common/Input/PollingRateLevels.cs` names the rates and picks one for a PC from what a pass costs there, measured by `InputManager.RatePick.cs` and `Services/InputService.RatePick.cs`. `ViewModels/SettingsViewModel.PollingRate.cs`, `Resources/PollingRateList.xaml`, `Controls/PollingRateListKeys.cs` and `Converter/PollingRateMsConverter.cs` draw the list.
+
+**Engine cost.** `InputManager.ReadGate.cs` stops reading a keyboard, mouse, touchpad, microphone or consumer control that nothing reads, and stops Raw Input's mouse listening while no mouse is read. `InputManager.SlotQuiet.cs` reuses Step 3's result for a slot whose devices did not move. `Services/InputService.UiPark.cs` slows the UI timer while the window cannot render, and `Services/UiWake.cs` asks for a UI pass when one is needed. `Common/Input/DeviceWalkPacer.cs` paces the device watch loops. `InputManager.PollQos.cs` opts the process out of Windows' power throttling, and `InputManager.QuietCount.cs`, `InputManager.PollPin.cs` and Engine `Common/LoopWakes.cs` serve bench switches (`PADFORGE_DIAG`, `PADFORGE_POLL_PIN`) and do nothing while those are unset.
+
+**Other additions.** `Common/Input/HMaestroContexts.cs` (the one place a HIDMaestro context is made or the SDK's sweep and removal are called), `Common/Input/AudioServiceWatch.cs` (the microphone list registers again when an audio service restarts), `Services/PsmAutoDisableWatch.cs` (#602), `Services/DriverStatusLane.cs`, `Services/DualShock3PressureFill.cs` and `Common/ProcessIntegrity.cs`.
 
 ### PadForge.SteamWorkshop
 
@@ -916,15 +955,18 @@ This keeps VMs testable and decoupled from the engine thread.
 Dependencies are wired manually in `App.xaml.cs` and `MainWindow.xaml.cs`:
 
 ```
-App.OnStartup()
+Program.Main()
+  → GiveBackRun (a give-back task's run answers here and exits)
+  → ClientRun (a start that hands its switches to the running copy, or serves an assistant, answers and exits)
+  → StartWithRights (a start without administrator rights starts the exe again with them and exits)
+  → App.OnStartup()
   → UpdateService.TryRunApplyMode (a copy started with --apply-update is the update installer: it replaces the old copy and exits)
   → UpdateService.IsUpdateInProgress (a launch while an update helper holds the exe exits quietly)
-  → Single-instance mutex check
+  → Single-instance lock (InstanceLock), then InstanceSignal opens for a second copy to find
   → UpdateService.TryStartPendingInstall (an update downloaded last session installs now, then this copy exits)
   → SetDllDirectory on the single-file extraction directory (OpenXInput's xinput1_4.dll ahead of System32)
   → HIDMaestro orphan sweep on a background task
   → Early language restore (regex parse of PadForge.xml before full load)
-  → Admin elevation (declared in app.manifest. requireAdministrator)
   → new MainWindow()
       → Creates MainViewModel (root VM with Pads[] array)
       → Creates SettingsService, InputService, RecorderService, DeviceService
@@ -978,7 +1020,7 @@ The engine thread reads `SettingsManager` without referencing the WPF-dependent 
 
 ## InputManager Partial Class Split
 
-`InputManager` is a `partial class` split across 33 files for **pipeline stage isolation**. Each file owns one stage's fields, helpers, and state. This avoids a 5000+ line monolith while keeping stages in a single class (they share per-slot arrays and virtual controller references).
+`InputManager` is a `partial class` split across 46 files for **pipeline stage isolation**. Each file owns one stage's fields, helpers, and state. This avoids a 5000+ line monolith while keeping stages in a single class (they share per-slot arrays and virtual controller references).
 
 | File | Stage | Responsibility |
 |---|---|---|
@@ -1013,6 +1055,17 @@ The engine thread reads `SettingsManager` without referencing the WPF-dependent 
 | `InputManager.OnScreenKeyboard.cs`, `.Output.cs`, `.TextFocus.cs` | Steps 2–5 | The On-Screen Keyboard (#566): its runtime on the poll thread, where its keys go (Types Through), and Open When a Text Box Is Selected |
 | `InputManager.Crosshairs.cs` | Step 4b helper | The Toggle Crosshair, Toggle Magnifier and Magnifier (While Held) macros (#585), carried out on the UI thread |
 | `InputManager.PressureRows.cs` | Steps 3–5 | The button pressure rows (discussion #476): Step 3 reads them per device, Step 4 keeps the harder press per button, and Step 5 hands them to the DualShock 3 (SIXAXIS): Full virtual controller |
+| `InputManager.TouchController.cs`, `.TouchControllerPress.cs` | Device rows | The Touch Controller's device (#599): the service registers its row as a program's device is registered, and Press Rumble's pulses per slot |
+| `InputManager.Automation.cs` | Step 2 | Automation (#600): the devices programs add, and the hook a program's watch reads at the end of Step 2 on every pass |
+| `InputManager.OutputCauses.cs` | Steps 2–5 | What a program fed (#600): Step 2 marks it per device, and after Step 4 each slot works out which keys, buttons and pointer a marked control reaches |
+| `InputManager.Recording.cs` | The loop | The problem recorder's taps (#600), one volatile read each while no recording runs |
+| `InputManager.ControllerDatabase.cs` | Step 1 | Controller database rows (#600): a new row goes to SDL when Step 1 meets the joystick it is for, before it opens it |
+| `InputManager.MouseTravel.cs` | Step 3 helper | The road and the force a game sends, for the Mouse Travel input (#600) |
+| `InputManager.ReadGate.cs` | Step 2 | Reads that pause while nothing reads the device, Raw Input's mouse listening among them |
+| `InputManager.SlotQuiet.cs` | Step 3 | Quiet slots: Step 3's result reused while nothing a slot's pure rows read moved |
+| `InputManager.RatePick.cs` | The loop | The rate the loop holds while it measures its pass for the polling rate's pick |
+| `InputManager.PollQos.cs` | The loop | The process's power throttling: opted out unless the `PADFORGE_POLL_QOS` bench switch says otherwise |
+| `InputManager.QuietCount.cs`, `.PollPin.cs` | The loop | Bench switches: the count of quiet passes under `PADFORGE_DIAG`, and the poll thread's core under `PADFORGE_POLL_PIN` |
 
 `SettingsManager` is also a partial class. Its collection types are declared alongside the Step 1 code that populates them.
 
@@ -1041,12 +1094,13 @@ The passes stand on one schedule (`PollSchedule`), and the thread sleeps between
 - Above 1000 passes a second (`FineClockAboveHz`) the loop also asks Windows for its finest clock (`NtSetTimerResolution`, half a millisecond on the PCs measured in the code's comments), and gives it back below that rate and while idle.
 - When the rate is above the wakes' own rate, or a wake landed late, the passes owed run back to back. The schedule bounds that, so a processor that cannot hold the rate still sleeps between its bursts (#331).
 - `PollingLoop` is compiled optimized before its first pass (`AggressiveOptimization`), so the runtime's mid-loop recompile no longer holds the thread between two passes.
+- The process opts out of Windows' power throttling (`InputManager.PollQos.cs`, `SetProcessInformation` with `ProcessPowerThrottling`), so Windows neither slows its threads nor ignores its timer resolution requests while the window is hidden or minimized. A Windows that refuses both is asked for execution speed alone.
 
-**Auto-idle** (about 20 passes a second, `Thread.Sleep(50)`) activates when no created and enabled slot has an online mapped device, unless a paired Remote Link peer is connected or a virtual controller is still waiting out its inactivity timeout. With **Continue Polling When Window Loses Focus** off and PadForge in the background, the loop sends neutral states once and then runs about 10 passes a second (`ApplyFocusSuspension`, `Thread.Sleep(100)`). Both branches restart the schedule, so no burst follows them.
+**Auto-idle** (about 20 passes a second, `Thread.Sleep(50)`) activates when no created and enabled slot has an online mapped device, unless a paired Remote Link peer is connected or a virtual controller is still waiting out its inactivity timeout. With **Continue Polling When Window Loses Focus** off and PadForge in the background, the loop sends neutral states once and then runs about 10 passes a second (`ApplyFocusSuspension`, `RestSuspended(100, ...)`). In that rest a program that follows devices, or a problem recording, has every online device read at the polling rate, and a program's single read is answered with one read of every device. Both branches restart the schedule, so no burst follows them.
 
 ### 2. UI Thread (WPF Dispatcher, ~30 Hz)
 
-`InputService` runs a `DispatcherTimer` at ~33ms interval:
+`InputService` runs a `DispatcherTimer` at ~33ms interval (`UiTimerIntervalMs`). While the window cannot render and no duty needs a pass at that rate, the timer parks at 1000 ms (`InputService.UiPark.cs`, `ParkedIntervalMs`), and a duty that has work asks for one pass through `UiWake`. Each pass:
 
 - Reads `CombinedOutputStates[]` / `CombinedKbmRawStates[]` for Home's cards and the controller page's picture
 - Reads `UserDevice.InputState` for Devices page live visualization (only when visible)
@@ -1078,7 +1132,9 @@ A background thread creates a message-only window (`HWND_MESSAGE`) and runs a `G
 
 Per-device state tracked via `RAWINPUT.header.hDevice` in concurrent dictionaries. The engine reads state in Step 2 via `GetKeyboardState()` / `ConsumeMouseDelta()`.
 
-**Async enumeration**: Keyboard, mouse, and Consumer Control discovery runs on a `Task.Run` background thread on each Step 1 pass (the first pass runs synchronously on the poll thread so devices are ready for Step 2), so slow HID enumeration never stalls the poll loop. Results merge into the device list on the next pass after the task completes.
+**Mouse listening pauses.** While nothing reads a mouse, `InputManager.ReadGate.cs` calls `RawInputListener.SetMouseListening(false)`, and the pump takes the mouse usage alone away from Windows (`RIDEV_REMOVE`), so a moving mouse no longer wakes it. The keyboard and HID usages stay registered. The mice are still listed from `GetRawInputDeviceList`, so the device lists see them come and go. Every reader outside the mappings (the window, a program or plugin session, a recording, the On-Screen Keyboard, a global macro) counts as a read. On a resume every mouse's buttons are let go, then the buttons held at that moment are read once (`SeedHeldButtons`) and set on the merged mouse, and on the mouse itself when Raw Input lists one mouse. With two or more mice no one mouse is given them, so a button held through a resume reads up on its mouse until it is pressed again. The buttons PadForge's own output holds are left out of the seed.
+
+**Async enumeration**: Keyboard, mouse, and Consumer Control discovery runs on a `Task.Run` background thread when a Step 1 pass finds a look due (`RawInputLookDue`): after a device change, or on a timer, when a timed look reads the handles first and lists the devices in full only if they moved. The first pass runs synchronously on the poll thread so devices are ready for Step 2. Slow HID enumeration never stalls the poll loop. Results merge into the device list on the next pass after the task completes.
 
 **Mouse path notes:** `lLastX`/`lLastY` are accumulated as relative deltas. For reports whose `usFlags` has `MOUSE_MOVE_ABSOLUTE` (bit 0) set, the `lLastX`/`lLastY` delta is discarded (buttons and wheel in the same report are still consumed): RDP virtual mice, Wacom tablets in absolute mode, and some KVMs deliver 0..65535 absolute coordinates that would inject huge spurious motion into the gamepad-mapping aim and scroll paths. PadForge's mouse-as-source path is delta-only by design. `RI_MOUSE_HWHEEL` (horizontal scroll) is currently dropped. Only `RI_MOUSE_WHEEL` is consumed.
 
@@ -1108,7 +1164,7 @@ _hookThread = new Thread(() => HookThreadProc(ready))
 };
 ```
 
-Created when a device has **Consume Mapped Inputs (Hooks)** enabled, or when a global hotkey is registered. Installs `WH_KEYBOARD_LL` / `WH_MOUSE_LL` hooks and runs a `GetMessageW` pump. Suppression sets update via volatile reference swap from the UI thread. Stopped when the engine stops or hiding is disabled.
+Created when a device has **Consume Mapped Inputs (Hooks)** enabled. Installs `WH_KEYBOARD_LL` / `WH_MOUSE_LL` hooks and runs a `GetMessageW` pump. Suppression sets update via volatile reference swap from the UI thread. Stopped when the engine stops or hiding is disabled.
 
 ### 8. Web Controller Server Thread
 
@@ -1147,7 +1203,7 @@ Injected input is processed synchronously: it traverses every process's low-leve
 
 ### 12. Peripheral Outputs (PeripheralOutputHost, with the engine)
 
-`InputService.Start()` starts `PeripheralOutputHost` (#494) beside the engine, and `Stop()` disposes it. The host owns a `PeripheralLink` thread, which reads vendor software presence every 5 s, walks the present HID collections for the direct backends, and runs the link pass every 500 ms. It starts fourteen workers: the `PeripheralHidpp` and `PeripheralGameSense` threads, the Razer Chroma and Logitech LED SDK loops on the thread pool, and one thread for each of the ten direct backends `DirectBackends.Create` lists, `PeripheralLampArray`, `PeripheralSteelSeries`, `PeripheralHidLighting`, `PeripheralOpenRgb`, `PadForge AURA SDK`, `PadForge MYSTIC LIGHT SDK`, `PeripheralIcue`, `PeripheralWootingSdk`, `PeripheralRazer` and `PeripheralTouchSense`. A `SensaHaptics` thread runs only while the Razer Sensa row is assigned to a virtual controller or Identify buzzes it, and each Logitech iFeel mouse bound to WinUSB has a `TouchSenseMouse` thread that reads its input reports. Neither the poll thread nor an effects dispatcher calls a vendor's software or writes to a mouse or keyboard. Step 2 stores haptic levels and the dispatchers store lighting claims in `PeripheralOutputs`, each behind a lock-free store or a leaf lock, and every device or vendor call runs on the worker that owns it.
+`InputService.Start()` starts `PeripheralOutputHost` (#494) beside the engine, and `Stop()` disposes it. The host owns a `PeripheralLink` thread, which reads vendor software presence, walks the present HID collections for the direct backends (every 30 s unless a walk is asked for sooner), and runs the link pass every 500 ms while anything is lit or owed. Otherwise it waits for a notice: a claim, an assignment, a device change, a backend's new snapshot, or a change to what the presence read looks at (`VendorStateNotice`), which reads the presence at once. Where that notice could not watch every source, the presence read stays due every 5 s. It starts fourteen workers: the `PeripheralHidpp` and `PeripheralGameSense` threads, the Razer Chroma and Logitech LED SDK loops on the thread pool, and one thread for each of the ten direct backends `DirectBackends.Create` lists, `PeripheralLampArray`, `PeripheralSteelSeries`, `PeripheralHidLighting`, `PeripheralOpenRgb`, `PadForge AURA SDK`, `PadForge MYSTIC LIGHT SDK`, `PeripheralIcue`, `PeripheralWootingSdk`, `PeripheralRazer` and `PeripheralTouchSense`. A `SensaHaptics` thread runs only while the Razer Sensa row is assigned to a virtual controller or Identify buzzes it, and each Logitech iFeel mouse bound to WinUSB has a `TouchSenseMouse` thread that reads its input reports. Neither the poll thread nor an effects dispatcher calls a vendor's software or writes to a mouse or keyboard. Step 2 stores haptic levels and the dispatchers store lighting claims in `PeripheralOutputs`, each behind a lock-free store or a leaf lock, and every device or vendor call runs on the worker that owns it.
 
 ### 13. Game Mod Server Thread (GameModServer, on demand)
 
@@ -1310,6 +1366,7 @@ Lighting takes a parallel path (#494). A DualShock 4 or DualSense virtual contro
 | **Concentus** | 2.2.2 | App | Pure-C# Opus encoder and decoder for the DualSense Bluetooth speaker and microphone |
 | **HelixToolkit.Core.Wpf** | 2.27.3 | App | 3D viewport for controller model visualization |
 | **Microsoft.Windows.CsWinRT** | 2.3.1 | App | Generates the projection of the in-box `Windows.Devices.Midi2` from `Resources/WinMD` |
+| **ModelContextProtocol.Core** | 2.4.0 | App | The Model Context Protocol's C# SDK, core package only (Apache-2.0): the server assistants reach over the Automation pipe, and the copy of `PadForge.exe` an assistant starts (#600). It brings the Microsoft.Extensions.AI, Logging and DependencyInjection abstractions. No hosting package and no ASP.NET Core |
 | **Microsoft.Windows.Devices.Midi2** | 1.0.16-rc.3.7 | App | Projection of the Windows MIDI Services App SDK runtime: Microsoft's install, or the build the Settings card installs |
 | **NAudio.Wasapi** | 2.2.1 | App | WASAPI loopback capture for bass-driven rumble, plus the WASAPI capture and render behind Bass Shakers, macro sounds, controller audio, haptic tones, and voice macros |
 | **Nefarius.Utilities.DeviceManagement** | 6.1.0 | App | Driver-store install, class filters, and USB CyclePort for the BthPS3 DualShock 3 stack (#116) and for releasing a hidden USB controller |
@@ -1321,7 +1378,7 @@ Lighting takes a parallel path (#494). A DualShock 4 or DualSense virtual contro
 | **System.Security.Cryptography.ProtectedData** | 10.0.13 | Engine | DPAPI wrap of the Remote Link private identity key at rest (#138) |
 | **SteamKit2** | 3.5.0 | SteamWorkshop | Anonymous Steam CM session for Workshop search (#9). LGPL-2.1: its license.txt grants 2.1 or any later version, and its package metadata says LGPL-2.1-only. protobuf-net and ZstdSharp.Port arrive transitively |
 
-`HIDMaestro.Core.dll` is referenced as a project-local `<Reference>` (`Resources/HIDMaestro/HIDMaestro.Core.dll`), not a NuGet package. The DLL is copied from a tagged HIDMaestro release build to keep PadForge pinned to a known-good HIDMaestro snapshot. The shipped build reports file version `2.3.0.0`. See [HIDMaestro Deep Dive](hidmaestro-deep-dive.md).
+`HIDMaestro.Core.dll` is referenced as a project-local `<Reference>` (`Resources/HIDMaestro/HIDMaestro.Core.dll`), not a NuGet package. The DLL is copied from a tagged HIDMaestro release build to keep PadForge pinned to a known-good HIDMaestro snapshot. The shipped build reports file version `2.4.2.0`. See [HIDMaestro Deep Dive](hidmaestro-deep-dive.md).
 
 Native libraries folded into `PadForge.exe` and extracted at first launch to the single-file extraction directory (`%TEMP%\.net\PadForge\<hash>\`). Each architecture folder below has an `arm64` twin the ARM64 build takes, except `Interhaptics`, `Corsair` and `MysticLight`, which ship x64 only:
 
@@ -1374,6 +1431,12 @@ Embedded resources (extracted at install/runtime):
 | `HidHideArm64/HidHide_ARM64.zip`, `HidHideArm64/nefconc.exe` | The ARM64 HidHide driver and the tool that installs it (both builds) |
 | `BthPS3/**/*` | BthPS3 + BthPS3PSM drivers and the DS3 WinUSB INF |
 | `gamecontrollerdb_padforge.txt` | PadForge SDL gamepad mapping additions |
+| `gamecontrollerdb_baseline.txt` | What the bundled `SDL3.dll` carries of the community controller database, against which the Controller Database row keeps only new or changed rows (#600) |
+| `Resources/Automation/PadForge.ahk`, `padforge.py`, `PadForge.psm1` | The script libraries Save a Library… writes (#600) |
+| `Resources/Plugins/*`, `Services/Automation/PipeOwner.cs` | The plugin kit Save the Plugin Kit… writes (#600) |
+| `skills/padforge/**/*.md`, `*.json` | PadForge's own skill for assistants, served over the Skills extension and written by Save the Skill as a ZIP… (`PadForge.Assistant.Skill/...`, #600) |
+| `Resources/Themes/*.pftheme` | The starter themes (`PadForge.Themes.*`, #591) |
+| `Views/*Dialog.xaml` and seven other views | The dialogs' markup, which the catalog reads (`PadForge.CatalogSources.*`, #600) |
 | `PadForge.DsxStandIn.exe` | The DSX.exe stand-in for DSX game mods, built by `PadForge.DsxStandIn` (`EmbedDsxStandIn` target) |
 | `Views/PadPage.xaml`, `SettingsPage.xaml`, `ExtrasPage.xaml`, `DevicesPage.xaml`, `ProfilesPage.xaml` | The pages' own markup, which Search builds its index from (`PadForge.SearchSources.*`, #574) |
 | `LICENSE`, `Resources/Strings/Languages.tsv` | The third-party notices (`PadForge.ThirdPartyNotices.txt`) and the language list |
@@ -1381,10 +1444,11 @@ Embedded resources (extracted at install/runtime):
 | `VoiceModels/*.zip` | The Vosk voice model, packed by `EmbedPackedArt` |
 | `WebAssets/**/*` | Web controller frontend (served by WebControllerServer) |
 | `2DModels/**/*.png` | 2D controller sprites (included as `<Resource>`, not `<EmbeddedResource>`) |
+| `Resources/Fonts/Aurebesh.ttf` | The Aurebesh font Galactic Basic is drawn in (a `<Resource>`, #590) |
 
 See [Build and Publish](build-and-publish.md#embedded-resources) for the full list.
 
-HIDMaestro's user-mode UMDF2 driver and signing assets ship inside `HIDMaestro.Core.dll` (referenced as a project-local `<Reference HintPath>` and bundled into the single-file EXE). `DriverInstaller` does not handle HM. On first engine start, `InputManager.Step5.VirtualDevices.EnsureHMaestroContext` calls `HMContext.InstallDriver()` to register the driver with Windows via `pnputil`. OpenXInput's `xinput1_4.dll` is embedded in the single-file EXE via `<Content>` + `IncludeNativeLibrariesForSelfExtract`. `App.xaml.cs` calls `SetDllDirectory` on the extract directory so the loader resolves PadForge's copy ahead of `C:\Windows\System32\xinput1_4.dll`. `devobj.dll` is deliberately not bundled. A stub `devobj.dll` from OpenXInput's source tree would hijack `setupapi.dll`'s own `DevObj*` imports and crash HID class enumeration. The system `devobj.dll` resolves from System32 unaided.
+HIDMaestro's user-mode UMDF2 driver ships inside `HIDMaestro.Core.dll` (referenced as a project-local `<Reference HintPath>` and bundled into the single-file EXE). `DriverInstaller` does not handle HM. On first engine start, `InputManager.Step5.VirtualDevices.EnsureHMaestroContext` calls `HMContext.InstallDriver()` to register the driver with Windows via `pnputil`. OpenXInput's `xinput1_4.dll` is embedded in the single-file EXE via `<Content>` + `IncludeNativeLibrariesForSelfExtract`. `App.xaml.cs` calls `SetDllDirectory` on the extract directory so the loader resolves PadForge's copy ahead of `C:\Windows\System32\xinput1_4.dll`. `devobj.dll` is deliberately not bundled. A stub `devobj.dll` from OpenXInput's source tree would hijack `setupapi.dll`'s own `DevObj*` imports and crash HID class enumeration. The system `devobj.dll` resolves from System32 unaided.
 
 ---
 
@@ -1543,4 +1607,4 @@ Pad indices are data identity. A pad's mappings, profile, devices, and settings 
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

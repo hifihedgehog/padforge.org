@@ -36,8 +36,9 @@ Profiles can switch on their own when a game gains focus, from a controller-butt
 | Flick Stick | Per-pad-per-slot [Flick Stick](../features/stick-deadzones.md#flick-stick) tuning. Dots per 360°, Flick Time, Flick Threshold, Snap Angle, Snap Strength, Front Angle Deadzone, Sweep Smoothing. |
 | Macros | All [Macros](macros.md). Triggers, actions, repeat modes. |
 | Menus | Per-slot radial and touch [Menus](menus.md): cells, host input, fire mode, and overlay placement. |
-| Touchpad outputs and gestures | Per-slot [Touchpad](../features/touchpad.md) toggles (Stick / D-Pad, Mouse, absolute pointer, swipe haptics, gesture detection) plus custom shape templates recorded with the recorder dialog. Different games can carry different gesture catalogs. |
+| Touchpad outputs and gestures | Per-slot [Touchpad](../features/touchpad.md) toggles (Stick / D-Pad, Mouse, absolute pointer, swipe haptics, click haptics, gesture detection) plus custom shape templates recorded with the recorder dialog. Different games can carry different gesture catalogs. |
 | Crosshairs, Magnifier and Screen Overlays | The [Crosshair](../features/crosshair.md), [Magnifier](../features/magnifier.md) and [Screen Overlay](../features/screen-overlay.md) settings from Extras. |
+| Overlays | Every setting on the **Overlays** page under Extras: which overlays show, the Unmapped Device Overlay's **Device Kinds**, **Duration** and **Output**. Each game's profile keeps its own. See [Connection Overlays](../features/connection-overlays.md). |
 | Extended slot shape | Per-slot Sticks, Triggers, POVs, and Buttons counts for Extended (HIDMaestro) slots. |
 | Polling rate override | Optional. A profile can carry its own polling rate, set in the profile dialog. While that profile is active it replaces the global Settings value. See [Polling rate override](#polling-rate-override). |
 
@@ -57,7 +58,7 @@ Set Default to your general layout, like a standard Xbox pad for platformers. Ma
 
 ## Auto-switch on app focus
 
-PadForge watches the foreground window at about 30 Hz. When the app in front matches a profile, that profile loads.
+PadForge checks the window in front about 30 times a second while its own window shows. While PadForge is minimized or hidden in the tray, it checks each time Windows reports a new window in front, and once a second. When the app in front matches a profile, that profile loads.
 
 1. Add one or more game executables to a profile.
 2. The matching app gains focus. PadForge loads the profile.
@@ -78,7 +79,7 @@ With **Switch Profiles by Game** on, a line under the card's title names the pro
 | **In front now: game.exe, and no profile has a game set yet** | No profile lists any program. Nothing can auto-switch until you add one. |
 
 <!-- SCREENSHOT: profiles-foreground-readout -->
-![The In front now line on the Automatic Switching card, naming a program a profile loads for](../images/profiles-foreground-readout.png)
+![The In front now line on the Automatic Switching card, naming the program in front](../images/profiles-foreground-readout.png)
 
 ---
 
@@ -141,7 +142,7 @@ The active profile's card carries an ember edge and a glow, and its controller p
 | **New Profile** | Top of the page | A profile with no controllers. |
 | **Get Profiles** | Top of the page | Opens Get Profiles: **Starters**, **Community**, and **Import a File**. |
 | **Load** | A card's foot | Applies that profile. Double-click on the card also loads. |
-| **Edit…** | **More** menu | Rename the profile, edit its games, and set its polling rate. Not on Default. |
+| **Edit…** | **More** menu | Rename the profile, edit its games, set its polling rate, and, on a profile imported from the Steam Workshop, turn its game's look on or off. Not on Default. |
 | **Save As…** | **More** menu, active card only | Clones the current setup into a new profile. |
 | **Save Current Setup Here** | **More** menu, other stored profiles | Replaces what the profile holds with the current setup. |
 | **Export…** | **More** menu | Writes the profile to a shareable `.pfprofile` file. |
@@ -151,7 +152,7 @@ The active profile's card carries an ember edge and a glow, and its controller p
 
 - **Starters**: save a ready-made genre archetype as a new profile. See [Start from a starter profile](starter-profiles.md). The page's **Starter Profiles** row shows the first four. A click on one adds it, and **See All** opens this tab.
 - **Community**: browse the Steam Workshop and import a community-made Steam Input config as a new profile. See [Steam Workshop Config Import](steam-workshop-import.md).
-- **Import a File**: read a `.pfprofile` back in, or turn a reWASD `.rewasd` config or a DS4Windows profile `.xml` into a new profile. See [Import from reWASD and DS4Windows](profile-import.md).
+- **Import a File**: read a `.pfprofile` back in, or turn a reWASD `.rewasd` config, a DS4Windows profile `.xml` or a DSX profile `.dsx` into a new profile. See [Import from reWASD, DS4Windows and DSX](profile-import.md).
 
 ---
 
@@ -159,24 +160,24 @@ The active profile's card carries an ember edge and a glow, and its controller p
 
 A profile can carry its own polling rate. In the **New Profile**, **Save As Profile**, or **Edit Profile** dialog, open **More** and pick a value from the **Polling Rate** dropdown.
 
-| Choice | Interval |
-|---|---|
-| **Default (Global Setting)** | Follows **Polling Rate (Unless a Profile Overrides It)** on the [Settings](../features/settings.md) page. |
-| **10000 Hz (0.1 ms)** | 0.1 ms |
-| **8000 Hz (0.125 ms)** | 0.125 ms |
-| **4000 Hz (0.25 ms)** | 0.25 ms |
-| **2000 Hz (0.5 ms)** | 0.5 ms |
-| **1000 Hz (1 ms)** | 1 ms |
-| **500 Hz (2 ms)** | 2 ms |
-| **250 Hz (4 ms)** | 4 ms |
-| **125 Hz (8 ms)** | 8 ms |
-| **60 Hz (16.667 ms)** | 16.667 ms |
+| Choice | Rate | Time between passes |
+|---|---|---|
+| **Use the global rate** | Follows **Polling Rate (Unless a Profile Overrides It)** on the [Settings](../features/settings.md) page. | |
+| **Power saver** | 125 Hz | 8 ms |
+| **Light** | 250 Hz | 4 ms |
+| **Balanced** | 500 Hz | 2 ms |
+| **Responsive** | 1,000 Hz | 1 ms |
+| **Fast** | 2,000 Hz | 0.5 ms |
+| **Faster** | 4,000 Hz | 0.25 ms |
+| **Fastest** | 8,000 Hz | 0.125 ms |
+| **Maximum** | 10,000 Hz | 0.1 ms |
+| **Custom rate** | Any rate from 60 to 10,000 Hz, typed in the box that opens beside the list, with its time between passes shown after it. | |
 
-A profile from before PadForge 6 stored its override as an interval in milliseconds. It converts to the nearest rate, and a rate the list does not hold gets an entry of its own in the dialog.
+A profile from before PadForge 6 stored its override as an interval in whole milliseconds. It converts to the nearest rate in hertz. A rate no level holds, such as one saved at 3 ms, opens on **Custom rate** with the rate in its box, so a save keeps it.
 
 While a profile that carries an override is active, the override sets the loop rate and the global Settings value does nothing. Every other profile, Default included, falls back to the global value.
 
-The Settings page names the profile in charge beside the polling rate box, in gold text:
+The Settings page names the profile in charge on the polling rate's row, in gold text:
 **Overridden while profile “Racing” is active: 125 Hz**. The line is hidden while
 the global value rules.
 
@@ -190,7 +191,7 @@ its target every cycle, so a new rate takes effect on the next tick.
 
 ## Share and back up profiles
 
-Export writes a profile to a `.pfprofile` file. That file is one archive holding the profile plus any sound packages its macros use, so a profile with custom macro sounds travels complete. Send it to someone else, or keep it as a backup.
+Export writes a profile to a `.pfprofile` file. That file is one archive holding the profile plus any sound packages its macros use, so a profile with custom macro sounds travels complete. A profile's [game look](../features/themes.md#a-steam-profiles-game-look) travels as its game and colors, without its picture. Send it to someone else, or keep it as a backup.
 
 1. Open the profile card's **More** menu.
 2. Click **Export…**.
@@ -206,11 +207,11 @@ Import reads a `.pfprofile` back in.
 
 Import does not activate the profile. Load it, or let auto-switch pick it up.
 
-The same tab reads reWASD `.rewasd` configs and DS4Windows profile `.xml` files. Those open a preview of what came across first, and **Import** there adds a new profile. See [Import from reWASD and DS4Windows](profile-import.md).
+The same tab reads reWASD `.rewasd` configs, DS4Windows profile `.xml` files and DSX `.dsx` profiles. Those open a preview of what came across first, and **Import** there adds a new profile. See [Import from reWASD, DS4Windows and DSX](profile-import.md).
 
 ### Drag and drop
 
-Drag a `.pfprofile`, `.rewasd` or DS4Windows `.xml` file from Explorer and drop it onto the profile cards to import it. A dashed **Drop to Import Profile** overlay appears while a valid file is over the cards. Several files dropped at once import one after another. The drop tile after the last card (**Drop a profile file here**, **PadForge, reWASD or DS4Windows**) and the **Import a File** tab take a drop the same way.
+Drag a `.pfprofile`, `.rewasd`, DS4Windows `.xml` or DSX `.dsx` file from Explorer and drop it onto the profile cards to import it. A dashed **Drop to Import Profile** overlay appears while a valid file is over the cards. Several files dropped at once import one after another. The drop tile after the last card (**Drop a profile file here**, **PadForge, reWASD, DS4Windows or DSX**) and the **Import a File** tab take a drop the same way.
 
 ---
 
@@ -220,6 +221,7 @@ The **Community** tab of **Get Profiles** imports a community-made Steam Input c
 
 - An imported profile carries only the pads the config actually drives. A config with both controller and keyboard/mouse bindings gets an **Xbox** pad and a **Keyboard + Mouse** pad, a pure keyboard/mouse layout gets a single Keyboard + Mouse pad, and a plain controller passthrough gets a single Xbox pad. Extra action sets arrive as [Shift Layers](shift-layers.md), cursor warps and autofire as [Macros](macros.md) on the Xbox pad.
 - It ships with no device assignments and no executable. Assign your controller to each created pad, then pick **Edit…** in the card's **More** menu and add the game's executable so auto-switch can pick it up.
+- It can wear the game's look, the game's library picture and four colors taken from it, while it is the active profile. Turn on **Wear the Game’s Look** at the import or later in **Edit…**. See [Themes](../features/themes.md#a-steam-profiles-game-look).
 - Imports always create a new profile. A taken name gets a number appended.
 - The profile remembers which Workshop config it came from, so **Check Imported Profiles for Updates** on the [Settings](../features/settings.md) page can tell you when the config changed upstream. A **Save As…** fork counts as your own work and drops that link, and so does **Save Current Setup Here**.
 
@@ -264,14 +266,16 @@ outside PadForge. Playnite and LaunchBox are the two everyone asks about, and
 both work the same way: run one command before the game starts and another after
 it closes.
 
-Turn it on from the **External Control** card on the **Profiles** page. Click the
-row to open it and switch on **Allow External Control by Launchers and Scripts**.
-The closed row shows **On** or **Off**. PadForge then serves a local named pipe,
-`PadForge.Control`, while the engine is running. Local machine only, off by
-default.
+Turn it on under **Extras**, **Automation**: switch on **Allow Outside Programs**.
+The level **Commands**, the default, is enough to switch profiles. PadForge then
+serves a local named pipe, `PadForge.Control`, while Automation is on, whether or
+not the engine runs. Local machine only, off by default. The **External Control**
+card on this page says what Automation allows now, with **Open Automation**. A
+settings file that had the old **Allow External Control by Launchers and Scripts**
+on opens with Automation on at Commands. See [Automation](../features/automation.md).
 
-<!-- SCREENSHOT: profiles-external-control -->
-![The External Control card on the Profiles page, opened, with its switch](../images/profiles-external-control.png)
+<!-- SCREENSHOT: profiles-external-control (the External Control card on the Profiles page, with Open Automation) -->
+![The External Control card on the Profiles page, with Open Automation](../images/profiles-external-control.png)
 
 ### The commands
 
@@ -284,13 +288,22 @@ are fixed ASCII and never translate.
 | `deactivate` | Releases the hold and goes back to Default. | `ok default` |
 | `query` | Reports the active profile and whether it is held. | `ok <name> pinned` or `ok <name> unpinned`. The name reads `default` when no profile is active. |
 
-Four replies cover the failures:
+The pipe takes more commands than these, for the engine, the virtual controllers,
+the window and diagnostics. [Command Line](../reference/command-line.md#the-padforgecontrol-pipe)
+lists them all.
+
+A command that fails answers with one of these. [Command Line](../reference/command-line.md#the-padforgecontrol-pipe)
+gives the answers of the pipe's other commands.
 
 | Reply | Cause |
 |---|---|
 | `error unknown-profile` | No profile matches that name or id. |
-| `error unknown-command` | The verb is not `activate`, `deactivate`, or `query`. |
+| `error unknown-command` | The verb is not one the pipe knows. |
 | `error empty` | The line was blank, or `activate` arrived with no name. |
+| `error not-allowed` | Automation is off. |
+| `error refused` | The program runs outside your Windows session or below medium integrity. |
+| `error waiting` | The switch would turn on an extra that listens on the network and is off now. PadForge asks you on its question card first and makes the switch if you allow it. |
+| `error too-many-questions` | The question card holds too many questions to put this one. Nothing changed. |
 | `error internal` | The command threw. |
 
 PadForge answers every connection, a blank line included, so a client waiting on
@@ -307,49 +320,48 @@ ends when:
 - you switch profiles yourself, by the profile switcher in the title bar, a card's
   **Load** button on this page (loading **Default** reverts), a controller shortcut, or a
   [Web Menus](web-controller.md#profiles-from-the-phone) phone,
-- you switch off **Allow External Control by Launchers and Scripts** while the engine runs,
-- the engine stops, or PadForge restarts.
+- you turn Automation off,
+- PadForge restarts.
 
-One exception: a profile set by `--profile` as PadForge starts, with **Allow External Control by Launchers
-and Scripts** off, stays held through an engine stop. Switch profiles yourself or restart PadForge to end it.
-The launch command runs once, so restarting the engine does not apply it again.
+A profile set by `--profile` as PadForge starts is held the same way. The launch
+command runs once, so restarting the engine does not apply it again.
 
-A `deactivate` and a switched-off setting both tell the foreground monitor to re-read
+A `deactivate` and Automation turned off both tell the foreground monitor to re-read
 the window in front, so a still-focused game picks its own rule back up on the
 next check.
 
-### PowerShell one-liner
+### From PowerShell
 
-Everything below builds on this line. It runs from a normal, unelevated process,
-with no UAC prompt:
+[Command Line](../reference/command-line.md#a-powershell-function) has `Send-PadForge`,
+a PowerShell function that checks the pipe belongs to PadForge, sends one line and
+returns the answer. It runs from a normal, unelevated process, with no UAC prompt:
 
 ```powershell
-$p = New-Object IO.Pipes.NamedPipeClientStream '.', 'PadForge.Control', InOut; $p.Connect(2000); $w = New-Object IO.StreamWriter $p; $w.WriteLine('activate Racing'); $w.Flush(); $p.Close()
+Send-PadForge 'activate Racing'
+Send-PadForge 'deactivate'
 ```
 
-Swap `activate Racing` for `deactivate` in the after-close command. A script that
-wants to check for `error unknown-profile` reads one line from the same pipe with
-a `StreamReader` before closing it.
+A script that wants to check for `error unknown-profile` tests the answer it returns.
 
 ### Playnite
 
 In a game's settings, add two script actions (or use a plugin):
 
-- **Before starting a game**: the one-liner with `activate <profile>`.
-- **After exiting a game**: the one-liner with `deactivate`.
+- **Before starting a game**: `Send-PadForge 'activate <profile>'`, with the function above it.
+- **After exiting a game**: `Send-PadForge 'deactivate'`.
 
 Two Playnite entries for the same game can activate two different profiles, which
 is exactly the "Play with Controller" versus "Play with Keyboard & Mouse" split.
 Plugin authors can skip PowerShell and open the pipe directly with
-`NamedPipeClientStream`, write one UTF-8 line ending in a newline, and read one
-line back.
+`NamedPipeClientStream`, check that the pipe's owner is Administrators, write one
+UTF-8 line ending in a newline, and read one line back.
 
 ### LaunchBox
 
 Add two Additional Applications to the game:
 
-1. **Application path**: `powershell.exe`. **Parameters**: `-WindowStyle Hidden -Command "<the one-liner with activate>"`. Check **Automatically run before main application**.
-2. The same with `deactivate`, checking **Automatically run after main application**.
+1. **Application path**: `PadForge.exe` (its full path). **Parameters**: `--profile "<profile>"`. Check **Automatically run before main application**.
+2. The same with `--default-profile`, checking **Automatically run after main application**.
 
 ### Command-line form
 
@@ -359,12 +371,10 @@ already up.
 
 | State | What happens |
 |---|---|
-| Already running | The second instance forwards the command over the pipe, prints the reply, and exits with no window. This needs **Allow External Control by Launchers and Scripts** on. With the pipe off it prints `error not-connected` and changes nothing. |
-| Not running | PadForge starts and applies the profile once the engine is up, so a launcher can start it straight into a profile. This one is an in-process apply and works with the pipe off. |
+| Already running | The second start hands the command to the running copy over the pipe, prints the reply, and exits with no window and no UAC prompt. This needs Automation on. With Automation off it exits with code 5 and changes nothing. |
+| Not running | PadForge starts, with its UAC prompt, and applies the profile once the engine is up, so a launcher can start it straight into a profile. This works with Automation off. |
 
-PadForge always runs elevated, so this form pops a UAC prompt when called from a
-normal process. Use the pipe one-liner from launchers and keep the exe form for
-elevated scripts and Task Scheduler jobs.
+The exit codes are on [Command Line](../reference/command-line.md#exit-codes).
 
 ---
 
@@ -374,10 +384,12 @@ A small flyout slides up from the taskbar when a controller shortcut, a Profile 
 
 | Stage | What shows |
 |---|---|
-| Profile name | The new profile's name. Two seconds. |
+| Profile name | The new profile's name, for the Duration. |
 | Initializing | **Initializing** with a flashing icon while the virtual controllers start up. |
-| Active | **Forging** with an accent-colored checkmark. The controllers are ready. Two seconds. |
-| Offline warning | After the Active stage, if one or more controllers have no online physical devices, a warning icon and **One or more controllers offline** show for another two seconds. |
+| Active | **Forging** with an accent-colored checkmark. The controllers are ready. For the Duration. |
+| Offline warning | After the Active stage, if one or more controllers have no online physical devices, a warning icon and **One or more controllers offline** show for another Duration. |
+
+The Duration is set on the **Overlays** page under Extras, 1 to 10 seconds, 2 by default. With **Output** set to **RivaTuner** or **Both**, RivaTuner Statistics Server shows the same stages inside the game, the name as **Profile: {name}**. See [Connection Overlays](../features/connection-overlays.md#where-they-show).
 
 The flyout matches the Windows 11 volume OSD styling and follows your light or dark theme.
 
@@ -431,8 +443,9 @@ The **Overlays** page under Extras carries a **Profile Switch Overlay** switch, 
 - [Button and Axis Mappings](../features/mappings.md): stored per profile.
 - [Macros](macros.md): stored per profile.
 - [Steam Workshop Config Import](steam-workshop-import.md): import community configs as profiles.
+- [Themes](../features/themes.md): the game look a Steam profile can wear.
 - [External Control Internals](../reference/external-control-internals.md): the pipe, its security descriptor, and the held-profile state machine.
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

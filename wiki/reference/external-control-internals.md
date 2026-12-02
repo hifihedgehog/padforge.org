@@ -1,8 +1,8 @@
 # External Control Internals
 
-*How a launcher or script drives profiles from outside PadForge: the named pipe, its security descriptor, the command grammar, the held-profile state machine, and the command-line form that maps onto it.*
+*How a launcher or script drives PadForge from outside: the `PadForge.Control` pipe, who it admits, the command grammar, the held-profile state machine, and the command-line form that maps onto it.*
 
-This is the developer-side companion to the external control section of [Profiles](../guides/profiles.md). Issue #366, asked in discussion #363 by a Playnite plugin author who had been rewriting `PadForge.xml` around each launch.
+This is the developer-side companion to the external control section of [Profiles](../guides/profiles.md) and to [Automation](../features/automation.md). Issue #366 added the pipe, asked in discussion #363 by a Playnite plugin author who had been rewriting `PadForge.xml` around each launch. Issue #600 folded it into Automation.
 
 ---
 
@@ -10,132 +10,132 @@ This is the developer-side companion to the external control section of [Profile
 
 | File | Role |
 |---|---|
-| `PadForge.App/Services/ExternalControlService.cs` | The pipe server. Accept loop, security descriptor, line framing. The executor is injected as `Func<string, string>` and the pipe name is a constructor parameter. |
-| `PadForge.App/Services/InputService.cs` | `StartExternalControlIfEnabled` / `StopExternalControl`, `ExecuteExternalControlCommand` (the grammar), `ExternalActivate`, `ExternalDeactivate`, `NoteManualProfileSwitch`. |
+| `PadForge.App/Services/ExternalControlService.cs` | The pipe server: the accept loop, the access list, the owner, the token check, line framing. The pipe name is a constructor parameter. |
+| `PadForge.App/Services/Automation/AutomationHost.cs` | Starts and stops both pipes with Automation, writes each control line into Activity, and reports a pipe name another program holds. |
+| `PadForge.App/Services/Automation/AutomationCommands.cs` | The command set: verbs, the level each needs, the limits on snapshots and recordings, the replies. |
+| `PadForge.App/Services/Automation/AutomationClientIdentity.cs` | The client token check both pipes share. |
+| `PadForge.App/Services/Automation/PipeOwner.cs`, `PipeOwner.Client.cs` | The owner rule every PadForge client applies before it sends. |
+| `PadForge.App/Services/InputService.cs` | `ExternalActivate`, `ExternalDeactivate`, `NoteManualProfileSwitch`, `ReleaseExternalPin`. |
 | `PadForge.App/Services/ForegroundMonitorService.cs` | `CheckForegroundWindow` returns early while the pin is held. |
-| `PadForge.App/Common/SettingsManager.cs` | `EnableExternalControl` (persisted opt-in) and `ExternalProfilePinActive` (runtime only). |
-| `PadForge.App/App.xaml.cs` | `ParseProfileCommand`, the first-instance `PendingProfileCommand` (applied by `InputService.Start`), and the second-instance pipe forward. |
-| `PadForge.App/Views/ProfilesPage.xaml` | The **Allow External Control by Launchers and Scripts** switch, in the Profiles page's own **External Control** card (`ExternalControlCard`). |
+| `PadForge.App/Services/ClientRun.cs`, `PadForge.App/Common/CommandLineSwitches.cs` | The command-line client: parsing, the hand-over to a running copy, exit codes. |
+| `PadForge.App/Views/ProfilesPage.xaml` | The **External Control** card, which says what Automation allows, with **Open Automation**. |
 
-Tests: `PadForge.Tests/ExternalControlTests.cs`.
+Tests: `ExternalControlTests`, `AutomationCommandsTests`, `AutomationPipeTests`, `ClientRunTests`, `CommandLineSwitchesTests`, `CommandLineFormsTests`.
 
 ---
 
 ## Why a pipe
 
-PadForge is manifested `requireAdministrator` (`app.manifest`). A plain `PadForge.exe <args>` from an unelevated launcher pops UAC on every launch, which rules out command-line arguments as the primary interface. A named pipe created by the elevated process carries a Medium default mandatory label, so a Medium-integrity client can connect as long as the DACL allows it.
+PadForge's manifest is `asInvoker`, and the app asks for administrator rights itself when it starts as the app (`StartWithRights`). The running copy has them, and a launcher does not. A named pipe the elevated process creates carries a Medium default mandatory label, so a Medium-integrity client can connect as long as the access list allows it. The command-line client runs before that rights check (`Program.Main` calls `ClientRun.TryRun` before `StartWithRights.Run`), so a second start that hands its switches to a running copy prompts nothing.
 
-The pattern mirrors Lenovo Legion Toolkit's `LenovoLegionToolkit.WPF/CLI/IpcServer.cs` (cloned): an elevated WPF app serving `NamedPipeServerStreamAcl.Create` with an `AuthenticatedUserSid` rule, opt-in behind a settings flag, one request-response per connection in a loop. DS4Windows is the cautionary opposite, also cloned: its command lane is `WM_COPYDATA` and it never calls `ChangeWindowMessageFilter`, so once it runs elevated it goes deaf to unelevated senders.
+The pattern mirrors Lenovo Legion Toolkit's `LenovoLegionToolkit.WPF/CLI/IpcServer.cs`: an elevated WPF app serving `NamedPipeServerStreamAcl.Create`, opt-in behind a settings flag, one request-response per connection in a loop. A `WM_COPYDATA` command lane would not do: without `ChangeWindowMessageFilter`, an elevated window drops those messages from unelevated senders.
 
 ---
 
 ## The server
 
-`ExternalControlService.PipeName` is `PadForge.Control`. `CreateServer` builds:
+`ExternalControlService.PipeName` is `PadForge.Control`.
 
 | Parameter | Value |
 |---|---|
 | Direction | `InOut` |
-| Instances | `MaxAllowedServerInstances` |
 | Mode | `Byte` |
-| Options | `Asynchronous` |
-| Buffers | 0 in, 0 out |
-| DACL | one rule: Authenticated Users, `ReadWrite`, Allow |
+| Options | `Asynchronous`, and the first instance made as the first of its name |
+| Access list | the desktop's user (the shell's SID): read and write. Administrators and the system: full control. Network logons: denied |
+| Owner | Administrators, or the system when PadForge runs as the system |
 
-No Everyone, no anonymous. `ExternalControlTests.ThePipeGrantsAuthenticatedUsers` pins the SID and the right.
+The first instance is created as the first of its name, so a program that took `PadForge.Control` before PadForge started is found out (`NameTaken`) and nothing is served beside it. Only administrators and the system may add an instance. The status card on the Automation page names a taken pipe, and PadForge tries again while Automation is on.
 
-`Start` runs `AcceptLoop` on a task. Each iteration creates a fresh server stream, waits for one connection, reads one line, runs the executor, writes one line, and disposes the stream. One command per connection. A bad connection never kills the loop. `Stop` cancels the token, which ends a pending `WaitForConnectionAsync`. It then connects a throwaway client (200 ms connect timeout) as a second nudge and waits up to 2 s for the loop.
+Each connection's token is checked before its line runs (`AutomationClientIdentity`): the desktop's user or PadForge's own user, in PadForge's own Windows session, at medium integrity or above, and not an app container. A client that fails is answered `error refused` and runs nothing.
 
-Requests and replies are UTF-8. `ReadLineAsync` collects bytes until `\n`, drops `\r`, stops at 1024 bytes, decodes the line as UTF-8, and trims it, so a profile name with non-ASCII characters matches by name. Splitting on those two bytes is safe because UTF-8 never uses them inside a multi-byte character. `WriteLineAsync` appends `\n`, encodes UTF-8, and flushes. `ExternalControlTests.TheRequestReadIsCapped` pins the cap.
-
-The server always answers, including on an empty line. An earlier guard skipped the write when the request was empty, and a client that sent a bare newline then blocked in its own read until the pipe closed, which reads as a hung launcher. The executor returning null or throwing yields `error internal`.
+Requests and replies are UTF-8, one line in and one line out, one command per connection. The request ends at `\n`, `\r` is dropped. A line longer than 1,024 bytes runs nothing and is answered `error too-long`. The rest of it is read and dropped, up to 64 KiB (`LongestDrained`), so the client is not left blocked in its write, and past that the connection is given up. The server always answers, an empty line included, since a client that sent a bare newline and got nothing blocked in its own read until the pipe closed. A client has 5 seconds to send and 5 to read. The executor returning null or throwing yields `error internal`.
 
 The pipe name is a constructor parameter because a pipe name is machine-global. A test that served the production name was answered by the running PadForge and failed carrying the real app's replies. Tests serve a name unique to the test and process.
+
+## The owner rule
+
+PadForge's clients, its command line, the `--mcp` helper and the script libraries, send nothing to a pipe named `PadForge.Control` or `PadForge.Automation` unless its owner is Administrators (`S-1-5-32-544`) or the system (`S-1-5-18`). They open the pipe at the Identification impersonation level and read the owner with `GetSecurityInfo`. [Command Line](command-line.md#a-powershell-function) has a PowerShell client that makes the same check.
 
 ---
 
 ## Lifecycle
 
-The pipe serves while the engine is running, the same gate as the DSU server:
+The pipe serves while Automation is on, whether or not the engine runs (`ThePipeIsServedWhetherOrNotTheEngineRuns`).
 
 | Event | Effect |
 |---|---|
-| Engine start, opt-in on | `StartExternalControlIfEnabled` creates and starts the server. |
-| Switch turned on, engine running | Same. With the engine stopped nothing starts, and the next engine start brings the pipe up. |
-| Switch turned off | `StopExternalControl` disposes the server, clears the pin, invalidates the foreground cache. With no server running it does nothing, so a pin stays. |
-| Engine stop | `StopExternalControl`, same effects. |
-| Reset to Defaults | Opt-in and pin both cleared. |
-
-`ExternalControlTests.ThePipeStarterIsEngineGated` pins the gate.
+| Automation turned on | The host creates and starts the control pipe and the Automation pipe. |
+| Automation turned off | Both stop, unless Plugins run, which keep the Automation pipe. The pin is released (`ReleaseExternalPin`) and the foreground cache invalidated. |
+| Engine start or stop | Nothing changes for the pipe or the pin. |
+| Reset to Defaults | Automation off, its level back to Commands, the pin cleared. |
 
 ---
 
 ## The grammar
 
-`InputService.ExecuteExternalControlCommand` runs off the UI thread when the pipe calls it (the command-line form calls it from `InputService.Start`) and marshals every state touch through the dispatcher. Verbs and replies are fixed ASCII, never localized, since this is a machine interface (`ExternalControlTests.TheGrammarIsNeverLocalized`). The first space splits verb from argument, so a profile name may contain spaces. The verb is lowercased.
+`AutomationCommands` reads each line and runs it on the UI thread. Verbs ignore case, replies are fixed ASCII and never translate (`TheGrammarIsNeverLocalized`). The first space splits verb from argument, so a profile name may contain spaces. Every verb needs the lowest level, **Commands**. A line that cannot be read is answered before the level check.
+
+The profile verbs keep their #366 contract:
 
 | Request | Reply |
 |---|---|
-| `activate <profile name or id>` | `ok <name>` with the profile's stored name, or `error unknown-profile` |
+| `activate <profile name or id>` | `ok <name>`, or `error unknown-profile` |
 | `activate` with no argument | `error empty` |
 | `deactivate` | `ok default` |
+| a program's `activate` or `deactivate` that would turn on an extra that listens on the network, off now | `error waiting` at once, and the switch once the user allows it on the question card (`AutomationCommands.SwitchAsked`), or `error too-many-questions` when the card holds too many questions |
 | `query` | `ok <name> pinned` or `ok <name> unpinned`, where `<name>` is `default` when no named profile is active |
 | empty or whitespace line | `error empty` |
+| a line longer than 1,024 bytes | `error too-long` |
 | anything else | `error unknown-command` |
 | executor threw or returned null | `error internal` |
 
-`ExternalActivate` resolves the argument by id first, then by case-insensitive name. It sets the pin before the switch so the foreground monitor cannot race the apply. If the target is already active it returns `ok <name>` without switching. Otherwise it saves the outgoing profile's state, sets `ActiveProfileId`, applies the profile, runs `ResetRuntimeStateForProfileSwitch` (the choke point every switch lane funnels through, which also resolves the [per-profile polling rate](settings-and-serialization.md#profiledata)), and shows the switch on the message line at the foot of the window (`MainViewModel.StatusText`). `ExternalDeactivate` clears the pin, invalidates the foreground monitor's cache, and if a named profile was active saves its state and applies Default.
+The rest of the command set (`state`, `version`, `engine`, `controllers`, `slot`, `show`, `hide`, `minimize`, `maximize`, `exit`, `snapshot`, `record`) is listed on [Command Line](command-line.md#the-padforgecontrol-pipe). A program may take one snapshot a minute and start one recording every ten seconds, and at most 20 snapshots and 20 recordings that programs made may wait for the user's review at once (`SnapshotEveryMs`, `RecordStartEveryMs`, `MostWaitingFromPrograms`). Past that the reply is `error too-soon` or `error limit-reached`.
+
+`ExternalActivate` resolves the argument by id first, then by case-insensitive name. It sets the pin before the switch so the foreground monitor cannot race the apply. If the target is already active it returns `ok <name>` without switching. Otherwise it saves the outgoing profile's state, sets `ActiveProfileId`, applies the profile and runs `ResetRuntimeStateForProfileSwitch`. `ExternalDeactivate` clears the pin, invalidates the foreground monitor's cache, and if a named profile was active saves its state and applies Default. The profile verbs work with the engine stopped, as the interface does.
+
+Each line is written into Activity on the Automation page, refused ones included.
 
 ---
 
 ## The held-profile state machine
 
-`SettingsManager.ExternalProfilePinActive` is a static bool, never persisted (`ExternalControlTests.ThePinIsNeverPersisted`). While it is true, `ForegroundMonitorService.CheckForegroundWindow` returns before reading the foreground window, after the auto-switch enable check.
-
-Without the pin the requester's case fails: focusing the game fires the foreground rule, or the no-match default revert, and undoes what the launcher chose. The pre-existing manual-override latch cannot substitute, because a different foreground match clears it by design.
+`SettingsManager.ExternalProfilePinActive` is a static bool, never persisted (`ThePinIsNeverPersisted`). While it is true, `ForegroundMonitorService.CheckForegroundWindow` returns before reading the foreground window, after the auto-switch enable check.
 
 | Transition | Where |
 |---|---|
 | Set | `ExternalActivate`, before the switch |
 | Cleared by the script | `ExternalDeactivate` |
-| Cleared by the user | `NoteManualProfileSwitch`, called ahead of every manual switch: the Profiles page **Load** button (Default included), the switcher that opens from the title bar's profile pill (`TitleProfilePill`), a controller profile shortcut, and a Workshop profile applied from the browse dialog. The user outranks a script. |
-| Cleared by lifecycle | `StopExternalControl` (switch off, engine stop) while the pipe is serving, Reset to Defaults, app restart. A pin set by a first-instance `--profile` while the pipe is off survives an engine stop. |
+| Cleared by the user | `NoteManualProfileSwitch`, called ahead of every manual switch: the Profiles page **Load** button (Default included), the title bar's profile switcher, a controller profile shortcut, and a Workshop profile applied from the browse dialog. The user outranks a script. |
+| Cleared when Automation turns off | `ReleaseExternalPin`, since no program could release it after that |
+| Cleared by lifecycle | Reset to Defaults, app restart |
 
-When `ExternalDeactivate` or `StopExternalControl` drops the pin, the monitor's dedup cache is invalidated (`InvalidateCache`), because it holds pre-pin state and a still-focused matched game must re-fire its rule on the next check. A manual switch drops it through `NoteManualProfileSwitch`, which sets the monitor's manual override instead. `ExternalControlTests.PinReleaseInvalidatesTheForegroundCache` and `AManualSwitchReleasesThePin` pin both halves.
-
-The pin proof on the live bench needed a same-window positive control: with no pin, focusing the matched executable auto-switched and closing it reverted, so the monitor was demonstrably firing. With the pin held, the same open-and-close left the profile untouched.
+When `ExternalDeactivate` or `ReleaseExternalPin` drops the pin, the monitor's dedup cache is invalidated (`InvalidateCache`), because it holds pre-pin state and a still-focused matched game must re-fire its rule on the next check. A manual switch drops it through `NoteManualProfileSwitch`, which sets the monitor's manual override instead (`PinReleaseInvalidatesTheForegroundCache`, `AManualSwitchReleasesThePin`).
 
 ---
 
 ## The command-line form
 
-`App.ParseProfileCommand` maps arguments onto the same grammar:
+`--profile "Name"` maps onto `activate Name`, and `--default-profile` onto `deactivate`, with the rest of the switches on [Command Line](command-line.md).
 
-| Argument | Command |
-|---|---|
-| `--profile "Name"` | `activate Name` |
-| `--default-profile` | `deactivate` |
-
-First instance: the command is stored as `PendingProfileCommand` and applied once at the tail of `InputService.Start`, directly in-process through `ExecuteExternalControlCommand`. That works with the pipe off, since the pipe is for driving an already-running instance. `ClearPendingProfileCommand` runs first so an engine restart does not re-apply it.
-
-Second instance: `OnStartup` sees the single-instance mutex taken. With a profile argument present it forwards the command over the pipe (`TryForwardExternalCommand`, 2 s connect timeout), writes the reply to standard output, and exits with no "already running" box. If the pipe is not being served (external control off) it writes `error not-connected`. While an in-app update holds its lease on the exe, every launch, `--profile` included, exits quietly before the single-instance check (see [Updates Internals](updates-internals.md)). `ExternalControlTests.ASecondInstanceForwardsInsteadOfNagging` and `TheCommandLineMapsOntoTheSameGrammar` pin it.
-
-Because the exe is elevated, this form prompts UAC when called from a normal process. The docs steer launchers to the pipe and keep the exe form for elevated scripts and Task Scheduler jobs.
+- **No copy running:** PadForge starts with the switches, and the starting copy applies them itself, with no Automation needed. A profile is applied once at the tail of `InputService.Start`, so an engine restart does not apply it again.
+- **A copy running:** the client finds it, checks the pipe's owner, sends each switch's line over `PadForge.Control` in order, prints each reply and exits. Automation off gives exit code 5, PadForge not running 4, an error reply 1 (`ASecondInstanceForwardsInsteadOfNagging`, `TheCommandLineMapsOntoTheSameGrammar`). `--show` falls back to a window message when Automation is off.
+- While an in-app update holds its lease on the exe, every launch exits quietly before the single-instance check (see [Updates Internals](updates-internals.md)).
 
 ---
 
 ## Persistence
 
-`AppSettingsData.EnableExternalControl`, `[XmlElement]`, default false. Every pre-#366 settings file deserializes to false, so the pipe stays off until asked (`ExternalControlIsOffUntilAsked`). The flag rides all four sibling persistence sites in `SettingsService`: load into the view model and `SettingsManager`, apply from the view model, build for save, and clear on Reset to Defaults (`TheOptInRidesEverySiblingSite`). The pin is not in the file.
+`AppSettingsData.EnableAutomation` and `AutomationLevel`, defaults off and Commands. A file that holds the old `EnableExternalControl` on, with Automation not on, loads as Automation on at Commands, and the old element is never written again. The pin is not in the file.
 
 ---
 
 ## Related pages
 
-- [Profiles](../guides/profiles.md): the user-side commands and the Playnite, LaunchBox, and PowerShell recipes.
-- [Settings and Serialization](settings-and-serialization.md): `EnableExternalControl` in `AppSettingsData`.
+- [Profiles](../guides/profiles.md): the user-side commands and the Playnite and LaunchBox recipes.
+- [Automation](../features/automation.md): the levels, consent and Activity.
+- [Command Line](command-line.md): every switch, the exit codes and the PowerShell client.
 - [Services Layer](services-layer.md): where `InputService` and `ForegroundMonitorService` sit.
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

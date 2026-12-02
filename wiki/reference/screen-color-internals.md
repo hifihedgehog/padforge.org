@@ -10,6 +10,7 @@ For the user-facing side see [Screen Color](../features/screen-color.md).
 | `ScreenCaptureWorker.cs` | `ScreenCaptureWorker`, the thread that reads one display, its states, waits and retirement. `IScreenGrabber`, `ScreenGrabResult`, `ScreenCaptureState`. |
 | `ScreenDxgi.cs` | `ScreenDxgi`, the DXGI and Direct3D 11 calls as raw COM slots. `ScreenDownscaler`, the GPU mip-chain reduction. `DesktopDuplicationGrabber`. The `ScreenGrabberWaiting` and `ScreenGrabberUnavailable` exceptions. |
 | `WindowsCaptureGrabber.cs` | `WindowsCaptureGrabber`, the Windows.Graphics.Capture path. `ScreenModeWatch`, its once-a-second check for display and HDR changes. |
+| `ScreenCaptureBench.cs` | `ScreenCaptureBench`, the capture's step counters. With `PADFORGE_DIAG` set, the capture thread writes one `SCREENBENCH` line every 10 s: pictures, reads with nothing new, frames that moved only the pointer, lost captures, the wait in `AcquireNextFrame`, each step of a picture's read and the thread's CPU time. Nothing is counted when the variable is unset. |
 | `ScreenColorMath.cs` | `ScreenFrame`, `ScreenRect` and `ScreenColorMath`: areas, Average, Most Common, saturation, brightness, smoothing, rotation and the scRGB conversion. Stateless. |
 | `PadForge.App/Common/Input/Peripherals/ScreenPicture.cs` | `ScreenPicture`, the spread picture a key frame carries, and `LightPlacement`, where each light of a device sits. |
 
@@ -27,6 +28,10 @@ The settings live on `DeviceSlotConfig` (the `ScreenColor*` properties) and `Dev
 Results are keyed by `ResultKey(Display, Area, Method, Saturation, Brightness, Smoothing)`. Devices with the same settings share one result, so a slot's devices cost one calculation between them. A result no device has asked for in `ForgetMs` (10,000 ms) is dropped the next time a new key is added. The source holds one lock, `s_gate`, only for arithmetic on a picture of a few thousand cells at the most.
 
 `StateOf(display)` reports a worker's state for the Lighting card without starting or touching one.
+
+### A settled color
+
+A pass of `UserEffectsDispatcher` on a slot that shows Screen Color lists every read it makes (`BeginUses`, one `ScreenUse` per read). The next tick checks that pass in `RepeatsSettledPass`: the configs first, then `CanRepeat`, then the rest of the pass's inputs (holds, routes, pulses, player number, device lists, assignment and owners, each device's record), and `TryRepeat` last. `TryRepeat` has each result take the newest picture the way a read takes it and step its smoothing once, and the repeat holds only when every light would get the same bytes as last time. The tick then writes nothing. After a repeat, when a smoothing step four ticks long (`RestCheckMs`) would move no channel (`AtRest`), the dispatcher stops its 33 ms timer. `Hold` keeps the results and their captures while it sleeps: a held result is never forgotten, and a worker with `Holds` above 0 is never idle. A new picture calls `Published` on the capture's thread, which wakes every holder of that display. A config change, a demand on the timer, a pass from outside the tick, a game's effect write and a peer's new output lease wake it too. The wake re-arms the timer on the grid of the last tick, and `Release` moves each result's last read to the grid point before now, so the next read steps as the old timer's would have.
 
 ---
 
@@ -48,7 +53,7 @@ Results are keyed by `ResultKey(Display, Area, Method, Saturation, Brightness, S
 
 After a frame, the wait is `Math.Max(FrameMs - work, work * (WorkShare - 1))`, where `work` is the grabber's `LastWorkMs`. A frame that took 5 ms waits 28 ms. One that took 20 ms waits 60 ms. `NoChange` asks again at once, since `Grab` itself waited.
 
-Retirement is two-sided. `Step` sees `IsIdle` and calls the source's `Retire`, which checks `IsIdle` again under `s_gate` and removes the worker from `s_workers` only if it is still the registered one. A read that arrived at the last moment keeps the worker alive. A stopped engine, a changed profile and a macro that switched a device off the mode all end a worker this way, with no hook of their own.
+Retirement is two-sided. `Step` sees `IsIdle` (nothing holds it and nothing has read it for `IdleStopMs`) and calls the source's `Retire`, which checks `IsIdle` again under `s_gate` and removes the worker from `s_workers` only if it is still the registered one. A read that arrived at the last moment keeps the worker alive. A stopped engine, a changed profile and a macro that switched a device off the mode all end a worker this way, with no hook of their own.
 
 ### States
 
@@ -214,7 +219,7 @@ The picture goes to peripherals only. In `UserEffectsDispatcher`, when a device'
 
 `UserEffectsDispatcher.ColorKeepsChanging(mode, baseModeShows)` is true for Screen Color while the base mode shows, and `PeripheralOutputs.SetLighting` carries it in the claim as `KeepsChanging`. A HID lighting model that stores each picture (`HoldMs` above 0) is sent nothing while it is true, in `HidLightingBackend.Paint`, and keeps showing its last picture. `SteelSeriesDirectBackend` treats its two headsets that store pictures the same way. A keyboard that also has a LampArray interface takes the changing colors through `LampArrayBackend`, which sends no lamp twice inside the device's minimum update interval (HID Usage Tables 1.6, section 26.3). See [Peripheral Outputs Internals](peripheral-outputs-internals.md).
 
-`UserEffectsDispatcher.IsAnimated` counts Screen Color among the modes that keep the effects timer running.
+`UserEffectsDispatcher.IsAnimated` counts Screen Color among the modes that keep the effects timer running, until the color settles ([A settled color](#a-settled-color)).
 
 ---
 
@@ -260,6 +265,7 @@ The setters clamp to the ranges, and each has a reset command. `DeviceSlotConfig
 | `ScreenColorSpreadClaimTests` | The claim's picture and `KeepsChanging`, spread off, other modes, a game or macro color over the picture, unchanged pictures waking nothing |
 | `ScreenColorSettingsTests` | The mode number, the defaults, the settings round trip, an older file, the resets, the ranges |
 | `ScreenColorMacroTests` | The mode in a macro cycle |
+| `ScreenColorSettleTests` (`ScreenColorSettleTests.cs`) | One scenario run with every tick's pass and again with the repeat and the sleep, on the same frames and clock, every tick's report compared, a held steering resistance included |
 | `ScreenDisplayListTests` | The Display box's list, a gone display, the words a screen reader hears, a language change, selection |
 
 `PadForge.Tests/PadViewsAuditFixTests.cs` holds the status timer's gate: `TheScreenColorTimer_RunsOnlyWhileTheLightsSectionShowsThatMode` and `TheScreenColorTimer_ReadsAgainWhenTheSectionOrThePageShowsOrHides`.
@@ -276,4 +282,4 @@ The tests drive the worker through `ScriptedGrabber` and the source's seams (`Gr
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

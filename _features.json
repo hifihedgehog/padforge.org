@@ -8,8 +8,8 @@
     "d": "Browse the community controller configs on the Steam Workshop and translate the one you pick into a PadForge profile: buttons, sticks, triggers, keyboard and mouse bindings, shift layers, and macros. Anonymous Steam connection, no account. An import report shows what came across clean and what was approximated. Off until you enable it in Settings."
   },
   {
-    "t": "reWASD and DS4Windows import",
-    "d": "Open a reWASD config or a DS4Windows profile and every binding is listed first, Clean, Partial or Skipped with its reason, then imported as an ordinary PadForge profile. Shift layers, multi-press macros, turbo, toggles, radial menus, gyro and touchpad modes, lightbar colors and adaptive trigger effects come across. Programs a profile would run are named before you accept it."
+    "t": "reWASD, DS4Windows and DSX import",
+    "d": "Open a reWASD config, a DS4Windows profile or a DSX profile and every binding is listed first, Clean, Partial or Skipped with its reason, then imported as an ordinary PadForge profile. Shift layers, multi-press macros, turbo, toggles, radial menus, gyro and touchpad modes, lightbar colors and adaptive trigger effects come across. Programs a profile would run are named before you accept it."
   },
   {
     "t": "Native wheel force feedback",
@@ -109,7 +109,7 @@
   },
   {
     "t": "Hotbar menus",
-    "d": "Steam Input\u2019s hotbar as a menu style: one row of cells run by Show or Hide, Previous, Next and Fire, each on any button, with Steam\u2019s fire modes and its Wrap Around, Hide After Firing and Re-Center Each Time switches."
+    "d": "Steam Input\u2019s hotbar as a menu style: one row of cells run by Show or Hide, Previous, Next and Fire, each on any input and Show or Hide also on two held together, with Steam\u2019s fire modes and its Wrap Around, Hide After Firing and Re-Center Each Time switches."
   },
   {
     "t": "Per-app profiles",
@@ -125,7 +125,7 @@
   },
   {
     "t": "Polling rate",
-    "d": "From 60 to 10,000 Hz, 1,000 by default, set in Settings and overridden per profile. The loop sleeps on a high-resolution waitable timer between passes, and above 2,000 Hz the passes due at one wake of Windows\u2019 timer run back to back. Bit-perfect axis passthrough at defaults. Built on SDL3."
+    "d": "Eight levels from Power saver at 125 Hz to Maximum at 10,000 Hz, or a custom rate from 60 Hz, set in Settings and overridden per profile. The first time the engine runs, PadForge times its own passes on the PC and picks the fastest level up to Responsive, 1,000 Hz, whose passes take at most half a percent of the whole processor. Pick again times it again. The loop sleeps on a high-resolution waitable timer between passes, and above 2,000 Hz the passes due at one wake of Windows\u2019 timer run back to back. Bit-perfect axis passthrough at defaults. Built on SDL3."
   },
   {
     "t": "Hide physical controllers",
@@ -205,15 +205,15 @@
   },
   {
     "t": "Controllers Windows cannot read",
-    "d": "Bluetooth LE pads, the iCade, serial I-Force wheels with force feedback, DJI RC remotes, clone Xbox 360 receivers, the Ring-Con, light guns, train controllers and arcade I/O boards, plus 286 pads from the community SDL_GameControllerDB."
+    "d": "Bluetooth LE pads, the iCade, serial I-Force wheels with force feedback, DJI RC remotes, clone Xbox 360 receivers, the Ring-Con, light guns, train controllers and arcade I/O boards, plus 310 pads from the community SDL_GameControllerDB."
   },
   {
     "t": "Rumble and lighting in mice and keyboards",
-    "d": "A mouse or keyboard assigned to a virtual controller takes that controller\u2019s lighting in its own Lights &amp; Sound section, with the same modes a DualSense lightbar has, and a haptic mouse takes its rumble: the Logitech MX Master 4, the SteelSeries Rival 500, 700 and 710, and the Logitech iFeel mice once they run on PadForge\u2019s driver. PadForge lights 1,572 RGB devices over USB by itself, key by key where their lights are known one by one, with per-layer Key Colors, Set Key Colors macros and Map Key Lights. While Synapse, G HUB or GG runs, that maker\u2019s devices light through it, and the ASUS Aura, MSI Mystic Light and Corsair iCUE rows light through those makers\u2019 SDKs."
+    "d": "A mouse or keyboard assigned to a virtual controller takes that controller\u2019s lighting in its own Lights &amp; Sound section, with the same modes a DualSense lightbar has, and a haptic mouse takes its rumble: the Logitech MX Master 4, the SteelSeries Rival 500, 700 and 710, and the Logitech iFeel mice once they run on PadForge\u2019s driver. PadForge lights 1,575 RGB devices over USB by itself, key by key where their lights are known one by one, with per-layer Key Colors, Set Key Colors macros and Map Key Lights. While Synapse, G HUB or GG runs, that maker\u2019s devices light through it, and the ASUS Aura, MSI Mystic Light and Corsair iCUE rows light through those makers\u2019 SDKs."
   },
   {
-    "t": "109 languages",
-    "d": "The interface in 109 languages, 42 of them complete, each listed under its own name. Arabic, Persian, Urdu and Central Kurdish lay it out right to left, while controller drawings and curves keep their left-to-right layout. With no language picked, PadForge follows the Windows display language."
+    "t": "112 languages",
+    "d": "The interface in 112 languages, 46 of them complete, each listed under its own name. Arabic, Persian, Urdu and Central Kurdish lay it out right to left, while controller drawings and curves keep their left-to-right layout. With no language picked, PadForge follows the Windows display language."
   },
   {
     "t": "Works with screen readers",
@@ -225,7 +225,7 @@
   },
   {
     "t": "DSX game mods without DSX",
-    "d": "Fan mods that give the Grand Theft Auto games, Red Dead Redemption 2, Skyrim, Fallout 4 and others adaptive triggers send to a program named DSX. PadForge takes its place: their trigger effects, lightbar, player lights and mute light play on the PlayStation controllers on your virtual controllers, with no DSX installed. Mods for DualSenseY, DSZ and the DS4Windows fork that speaks the same protocol work too."
+    "d": "Fan mods that give the Grand Theft Auto games, Red Dead Redemption 2, Skyrim, Fallout 4 and others adaptive triggers send to a program named DSX. PadForge takes its place: their trigger effects, lightbar, player lights and mute light play on the DualSense and DualShock 4 controllers on your virtual controllers, with no DSX installed. Mods for DualSenseY, DSZ and the DS4Windows fork that speaks the same protocol work too."
   },
   {
     "t": "DualSense haptics as rumble",
@@ -268,7 +268,67 @@
     "d": "Hand Held Legend\u2019s SInput protocol, both ways. An SInput pad arrives with its buttons, sticks, triggers, motion, touchpads, battery and rumble, and its haptics play PadForge\u2019s sounds. An Extended slot can be an SInput Gamepad that SDL opens with its motion and both touchpads. No SInput pad has run against PadForge yet, and no game has run on the virtual one."
   },
   {
-    "t": "HIDMaestro 2.3.0",
-    "d": "PadForge ships HIDMaestro 2.3.0, with 344 device profiles. PadForge offers 246 of them: 143 controllers, 51 keyboards and 52 mice. 97 cannot be deployed yet. Six profiles are new: a wired Xbox One S Controller (Model 1708) that Windows\u2019 own Xbox drivers bind, the USB forms of the Nintendo Switch Online Genesis, N64 and SNES pads, and the Joy-Con Charging Grip with the left or the right Joy-Con. No PadForge build has driven the six yet."
+    "t": "Touch Controller",
+    "d": "A pad you build, drawn over the game on a touch screen: buttons, sticks, a D-pad, triggers and touch areas, each where you put it. New Pad starts from the Full Gamepad, Racing Pad or Handheld Pad starter and opens Arrange on the screen the pad plays on. A touch on the pad goes to PadForge, a touch anywhere else goes to the window below, and the game keeps the focus. Every pad plays through one Touch Controller row on the Devices page, mapped like any controller, and each profile picks the pad it shows. Opacity, fading when idle, size, labels that follow the mapping, press sound and press rumble, and Hide From Recordings. A game in exclusive full screen hides the pad."
+  },
+  {
+    "t": "Automation",
+    "d": "Allow Outside Programs on the Automation page in Extras lets launchers, scripts and assistant programs work with PadForge, each up to the level you set: Commands (switch and release profiles, start and stop the engine, turn virtual controllers on and off), Read (devices, mappings, profiles, settings and every device\u2019s inputs as they happen, keys included), Send Inputs (devices a program adds and drives, held controls, named values for macro triggers) and Change Settings. A program that wants more than Commands asks once. PadForge.exe takes switches such as --profile from a launcher and hands them to the running copy. Off until you turn it on."
+  },
+  {
+    "t": "Scripts and assistants",
+    "d": "The Scripts card installs PadForge\u2019s library for AutoHotkey v2, Python or PowerShell, so a script reads devices and drives mappings at the level Automation allows. The Assistants card adds PadForge, with its skill, to an assistant program on this PC that speaks MCP, and its words show beside what it points at in PadForge."
+  },
+  {
+    "t": "Plugins",
+    "d": "Programs that add devices of their own, which map like any controller. PadForge shows a plugin\u2019s path, its signer and its SHA-256 and asks before it runs, and runs it with PadForge\u2019s administrator rights whenever the engine runs. Built in: a Test Controller that moves its sticks and triggers and presses its buttons by itself, so a mapping can be tried with no hardware, and Replay, which plays a problem recording back as the devices that made it."
+  },
+  {
+    "t": "Record a Problem",
+    "d": "On the Diagnostics card in Settings: records what PadForge sees while a problem happens, until Stop Recording, 30 minutes or a 20 MB zip, then opens the recording for you to read before you save it. Keep the Last 60 Seconds holds the last minute in memory for a problem that comes once an evening. Every key pressed on every device while it records is in it."
+  },
+  {
+    "t": "Connection overlays",
+    "d": "The Overlays page in Extras shows a menu while it is open, a shift layer\u2019s name, a profile change, the virtual controllers turning on or off, and a device\u2019s name when it connects or disconnects. A connect names the virtual controllers the device drives, and the Unmapped Device Overlay names a device no virtual controller uses, for the Device Kinds you pick. Every setting is saved in the profile."
+  },
+  {
+    "t": "RivaTuner overlay output",
+    "d": "Duration and Output on the Overlays page draws the overlays in PadForge\u2019s Window, inside the game through RivaTuner Statistics Server, or both. RivaTuner has to be running with its on-screen display on for the game, and PadForge does not start it. The Menu Overlay always shows in PadForge\u2019s window. Letters outside the system code page show as question marks in RivaTuner. The output has run in RivaTuner\u2019s desktop overlay, not yet in a game in exclusive full screen."
+  },
+  {
+    "t": "Several devices at once",
+    "d": "Ctrl+click and Shift+click pick several devices on the Devices page, which drag onto a controller together and share one panel: Used By for all of them, Hide from List, Copy Details and Remove Devices. Hide from List moves a device to the Hidden fold at the end of the list. A hidden device keeps working for its controllers, macros, scripts and recordings."
+  },
+  {
+    "t": "Click Haptics",
+    "d": "A click on the controller\u2019s haptics when a touchpad is pressed in and again when it is let go, on the Steam Controller 2026 (its own click), the Steam Deck, the 2015 Steam Controller, the DualSense, the DualShock 4 and SInput pads. On a 2026 pad it plays only on presses the pad counts as clicks. Swipe Haptics on the 2026 pad play its own tick on the trackpad touched. No 2026 Steam Controller has played those ticks or clicks from PadForge yet."
+  },
+  {
+    "t": "Custom themes",
+    "d": "Dark, Light, System Default, the starter themes, or a theme of your own. New Theme\u2026 builds one from your own colors and a picture, from a Steam game or a file, and the contrast floors keep every line of text readable. A theme is a .pftheme file: Add Theme\u2026 lists one where it is, and Save a Copy\u2026 writes the picked theme to a file. Wear the Game\u2019s Look on a game\u2019s profile shows that game\u2019s picture and colors while the profile is active. An exported profile carries the look\u2019s colors, not its picture. Windows high contrast overrides every theme."
+  },
+  {
+    "t": "Less work while nothing moves",
+    "d": "While the window is hidden, an Xbox virtual controller whose mappings read plain buttons and axes keeps its last result when none of them moved, and Windows stops sending mouse input to PadForge while no mapping, macro, menu or program reads a mouse. The first input that changes runs the mappings again."
+  },
+  {
+    "t": "Windows WinUSB fallback",
+    "d": "A DualShock 3 and the controllers PadForge reads through WinUSB get a driver package PadForge signs on the PC. A PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, refuses it, and PadForge then binds those controllers to Windows\u2019 own WinUSB driver and offers the package no more until it restarts. A keyboard or mouse taken for PadForge alone has no such fallback. No DualShock 3 or other such controller has run the fallback on ARM64 yet."
+  },
+  {
+    "t": "Menus opened by any input",
+    "d": "A radial or grid menu opens with Opens With: any input on a device assigned to the slot, a touchpad gesture or a menu cell included, or two inputs held together. Opens On decides how that press opens and closes the menu, and Steer With moves the highlight. While the menu is open, the Steer With input keeps its own mappings, so a stick that turns the camera still turns it."
+  },
+  {
+    "t": "Mouse Travel",
+    "d": "Mouse Travel X and Mouse Travel Y turn mouse movement into a position, the way a wheel holds one, reaching full lock after Travel to Full Lock. Steer lets the mouse steer all the time, or only while a Steer Input is held, then brings the wheel back to center or leaves it where it is. A Center Mouse Steering macro centers every Mouse Travel wheel on the virtual controller, and with the mouse\u2019s DPI set the travel also shows in centimeters."
+  },
+  {
+    "t": "Controller database updates",
+    "d": "Update Now on the Controller Database card in Settings downloads the community SDL_GameControllerDB from GitHub, or from an address you set, and keeps the mappings this version of PadForge lacks in the settings file. A new mapping is used at first only for a controller nothing else reads as a gamepad, that is not assigned and not in Force Raw Joystick Mode. The reset removes the downloaded mappings and keeps your own rows."
+  },
+  {
+    "t": "HIDMaestro 2.4.2",
+    "d": "PadForge ships HIDMaestro 2.4.2, with 344 device profiles. PadForge offers 246 of them: 143 controllers, 51 keyboards and 52 mice. 97 cannot be deployed yet. The virtual Bluetooth DualSense profiles rumble for programs that write report 0x31 in either of its framings, and for reports 0x32 to 0x39. Six profiles joined in PadForge 6.0: a wired Xbox One S Controller (Model 1708) that Windows\u2019 own Xbox drivers bind, the USB forms of the Nintendo Switch Online Genesis, N64 and SNES pads, and the Joy-Con Charging Grip with the left or the right Joy-Con. No PadForge build has driven the six yet."
   }
 ]

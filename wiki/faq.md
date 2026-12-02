@@ -22,6 +22,10 @@ Yes. Playing games with PadForge, streaming them, recording videos and using it 
 
 PadForge is one executable in a ZIP, and it keeps its settings in `PadForge.xml` beside it, so the folder moves as a unit. Drivers do not travel with it. Each PC installs HIDMaestro the first time a virtual controller is created there, and hiding, MIDI, Bluetooth DualShock 3 input and VR each bring their own installs. More: [Requirements](start/installation.md#requirements).
 
+### Can I change PadForge's colors?
+
+Yes. **Settings**, **General**, **Appearance** lists ten starter themes with pictures, and **New Theme…** builds your own from four colors and a picture from a Steam game or a file. A theme is one small file you can share. More: [Themes](features/themes.md).
+
 ### How do I make a DualSense look like an Xbox controller?
 
 With the DualSense connected and no controller made yet, [Home](features/dashboard.md) asks what games should see: click **Xbox**, and the new controller takes the DualSense. Later, click **Add Controller** in the sidebar, pick the DualSense under **Driven By** and click **Xbox**, or drag the DualSense from the [Devices](features/devices.md) page onto an Xbox controller in the sidebar. PadForge knows the DualSense and maps it for you: Cross drives A, Circle B, Square X and Triangle Y, and the sticks, triggers and D-pad sit where an Xbox pad has them. Games see an Xbox controller, and a game's rumble still shakes the DualSense. More: [Your First Controller](start/first-controller.md).
@@ -38,11 +42,11 @@ With the DualSense connected and no controller made yet, [Home](features/dashboa
 
 ### Can PadForge import my DS4Windows, reWASD or SimHub setup?
 
-DS4Windows and reWASD, yes. On the Profiles page, click **Get Profiles**, open **Import a File** and click **Import…**, or drop the file on the **Drop a profile file here** tile. Pick a reWASD `.rewasd` config or a DS4Windows profile `.xml`. A preview marks every binding **Clean**, **Partial** or **Skipped** with its reason, and **Import** adds it as a new profile without loading it. SimHub files are not read. Keep the old tool until the imported profile does everything the game needs. More: [Import from reWASD and DS4Windows](guides/profile-import.md) and [Switching from Another Tool](guides/switching.md).
+DS4Windows, reWASD and DSX, yes. On the Profiles page, click **Get Profiles**, open **Import a File** and click **Import…**, or drop the file on the **Drop a profile file here** tile. Pick a reWASD `.rewasd` config, a DS4Windows profile `.xml` or a DSX profile `.dsx`. A preview marks every binding **Clean**, **Partial** or **Skipped** with its reason, and **Import** adds it as a new profile without loading it. SimHub files are not read. Keep the old tool until the imported profile does everything the game needs. More: [Import from reWASD, DS4Windows and DSX](guides/profile-import.md) and [Switching from Another Tool](guides/switching.md).
 
 ### I hid my controller, but the game sees no controller at all. What should I check?
 
-A controller with no device creates nothing. Start the engine, turn the controller on and assign an online device to it, then reopen any game that only looks for controllers at startup. A failed HIDMaestro setup leaves "Error: Failed to initialize HIDMaestro." in the message line at the bottom of the window, and it runs again when you turn the controller off and on, change its type or profile, or reconnect its controller. More: [Extended Controllers Not Working](troubleshooting.md#extended-controllers-not-working).
+A controller with no device creates nothing. Start the engine, turn the controller on and assign an online device to it, then reopen any game that only looks for controllers at startup. A failed HIDMaestro setup leaves "Error: HIDMaestro could not be set up. The diagnostics log has the cause." in the message line at the bottom of the window, and it runs again when you turn the controller off and on, change its type or profile, or reconnect its controller. More: [Extended Controllers Not Working](troubleshooting.md#extended-controllers-not-working).
 
 ### Does an automatic update replace PadForge while it is running?
 
@@ -62,7 +66,7 @@ Copy `PadForge.xml` and export the profile you are working on first, then note w
 
 ### There is no crash.log. What helps a bug report?
 
-Click **Save Snapshot** right after the problem happens, or turn on **Keep a Diagnostics Log** before reproducing a longer one. Add the PadForge build, the controller and how it connects, the virtual preset, the active profile, and the game or program that misbehaved. A missing crash.log does not mean nothing went wrong. More: [Logs and diagnostics](troubleshooting.md#logs-and-diagnostics).
+Click **Save a Snapshot…** right after the problem happens, use **Record a Problem** while you make it happen, or turn on **Keep a Diagnostics Log** before reproducing a longer one. A snapshot and a recording open for you to read before you save them ([Problem Recorder](features/problem-recorder.md)). Add the PadForge build, the controller and how it connects, the virtual preset, the active profile, and the game or program that misbehaved. A missing crash.log does not mean nothing went wrong. More: [Logs and diagnostics](troubleshooting.md#logs-and-diagnostics).
 
 ---
 
@@ -136,9 +140,9 @@ No. Raw source names count from zero, while virtual outputs follow the numbering
 
 Turn on **Stick / D-Pad Output** on the **Touchpad** card, in the controller's **Motion & Touch** section, and map **Touchpad Stick X** and **Y** to the stick. Where the finger lands becomes the center, and moving away from it pushes the stick. **Max Radius** and **Inner Deadzone** set its travel and rest. More: [Touchpad](features/touchpad.md).
 
-### Should mouse steering use Mouse Speed, Mouse Position or Ramp?
+### Should mouse steering use Mouse Speed, Mouse Position, Mouse Travel or Ramp?
 
-**Mouse Speed** reads how fast the mouse moves. **Mouse Position** reads where the cursor sits relative to the center of the main screen, reaching full deflection at 10% of the screen width by default. **Ramp** ignores the mouse and moves the axis while its Up or Down key is held. Each one gives a resting mouse a different meaning, so pick the one that matches the game. More: [Mappings](features/mappings.md).
+**Mouse Speed** reads how fast the mouse moves and lets go when the hand stops. **Mouse Position** reads where the pointer sits from the center of its own monitor, reaching full deflection a tenth of that monitor's width out at the default Sensitivity. **Mouse Travel** reads how far the mouse has moved and holds the axis where the hand leaves it, as a wheel does. **Ramp** ignores the mouse and moves the axis while its Up or Down key is held. Each one gives a resting mouse a different meaning, so pick the one that matches the game. **Preview** in the Source picker shows each one on your own mouse before you pick it. More: [Mouse Steering](features/mouse-steering.md).
 
 ### Why does an axis picked as a Ramp or Incremental key do nothing?
 
@@ -198,7 +202,7 @@ Yes. Add each game's executable to one profile and turn on auto-switching. The p
 
 ### Should a launcher like Playnite edit PadForge.xml to pick a profile?
 
-No. Turn on **Allow External Control by Launchers and Scripts** on the Profiles page, and have the launcher send `activate <name>` to PadForge's `PadForge.Control` pipe before the game starts and `deactivate` after it closes. Auto-switching leaves the profile alone until then. More: [External control from launchers and scripts](guides/profiles.md#external-control-from-launchers-and-scripts).
+No. On the **Extras** page, open **Automation** and turn on **Allow Outside Programs**. At its default level, **Commands**, the launcher can send `activate <name>` to PadForge's `PadForge.Control` pipe before the game starts and `deactivate` after it closes, or run PadForge.exe with a switch that does the same. Auto-switching leaves the profile alone until then. More: [External control from launchers and scripts](guides/profiles.md#external-control-from-launchers-and-scripts) and [Command Line](reference/command-line.md).
 
 ### Can two players switch profiles independently?
 
@@ -334,4 +338,4 @@ A recognized phrase is a 175 ms press, not a held key. To make a phrase change s
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

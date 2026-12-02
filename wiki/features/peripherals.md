@@ -1,6 +1,6 @@
 # Mice, Keyboards and Vendor Rows
 
-*A mouse, keyboard or other lit device assigned to a virtual controller takes that controller's lighting and rumble on its own Lighting and Force Feedback cards, the way a DualSense does. PadForge lights 1,572 USB identities itself, across Logitech, Razer, SteelSeries and more than a hundred other families, and any HID LampArray device, while the maker's program is closed. While it runs, PadForge lights the device through that program or leaves it to it. Vendor rows reach the headsets, mousepads, speakers, PC parts and Razer Sensa HD gear that PadForge does not read.*
+*A mouse, keyboard or other lit device assigned to a virtual controller takes that controller's lighting and rumble on its own Lighting and Force Feedback cards, the way a DualSense does. PadForge lights 1,575 USB identities itself, across Logitech, Razer, SteelSeries and more than a hundred other families, and any HID LampArray device, while the maker's program is closed. While it runs, PadForge lights the device through that program or leaves it to it. Vendor rows reach the headsets, mousepads, speakers, PC parts and Razer Sensa HD gear that PadForge does not read.*
 
 ---
 
@@ -20,12 +20,12 @@ A lit device that no mouse or keyboard row stands for, such as a headset, a mous
 
 ## What PadForge lights
 
-PadForge lights these devices itself, with no maker's program running. The [supported devices](../devices/supported.md) page lists every one by name, 1,572 USB identities in all.
+PadForge lights these devices itself, with no maker's program running. The [supported devices](../devices/supported.md) page lists every one by name, 1,575 USB identities in all.
 
 | Family | How PadForge lights it |
 |---|---|
 | Logitech | Over HID++, for any mouse, keyboard or other device that reports lighting feature 0x8070, 0x8071, 0x8080 or 0x8081, with no model list. The G600 mouse and the X56 HOTAS through their own reports |
-| Razer | Through the device's own 90-byte feature reports for 221 product IDs, read out of OpenRazer and OpenRGB. The Kraken headsets, the Hanbo Chroma cooler, the Chroma ARGB controller, the Charging Pad Chroma and the other accessories OpenRGB and SignalRGB's plugins light, through their own reports |
+| Razer | Through the device's own 90-byte feature reports for 222 product IDs, read out of OpenRazer and OpenRGB. The Kraken headsets, the Hanbo Chroma cooler, the Chroma ARGB controller, the Charging Pad Chroma and the other accessories OpenRGB and SignalRGB's plugins light, through their own reports |
 | SteelSeries | Through the device's own control collection, for 102 product IDs, read out of rivalcfg, OpenRGB and SignalRGB's plugins |
 | The OpenRGB families | 54 keyboard families and 44 families of mice, mousepads, microphones, speakers, keypads, gamepads, monitors, laptop light bars, desk lights and strips, ported from OpenRGB's controllers with the frames OpenRGB sends: Corsair, ASUS Aura, Cooler Master, HyperX, Roccat, Wooting, MSI, Dell and Alienware, Lenovo, HP Omen, Gigabyte Aorus, EVGA, Cherry, Das Keyboard, QMK and many more |
 | SignalRGB's plugins | Every product SignalRGB's plugins light that OpenRGB does not, with the frames each plugin sends, Keychron and other QMK keyboards among them |
@@ -89,7 +89,7 @@ PadForge lights a device one way at a time, except where a device takes colors t
 5. Otherwise PadForge lights the device on its own: over the device's own protocol where PadForge speaks it, and over HID LampArray where the device offers that instead.
 6. A Razer or SteelSeries device PadForge cannot light on its own waits for Razer Synapse or SteelSeries GG.
 
-PadForge looks for the makers' programs by process name, about twice a second while it lights a device such a program could take, and every 5 seconds otherwise. When one starts, PadForge stops writing to its devices at once and sends no parting color, since the program has taken them. When it closes, PadForge lights them again. [Programs PadForge stands aside for](lighting.md#programs-padforge-stands-aside-for) lists every program and the devices it takes.
+PadForge looks for the makers' programs by process name: about twice a second while it lights a device such a program could take, and every 5 seconds while it lights anything else or its window is open. Otherwise it looks when Windows reports that one of these programs started or exited. When one starts, PadForge stops writing to its devices at once and sends no parting color, since the program has taken them. When it closes, PadForge lights them again. [Programs PadForge stands aside for](lighting.md#programs-padforge-stands-aside-for) lists every program and the devices it takes.
 
 ### Through the makers' programs
 
@@ -112,6 +112,8 @@ While neither G HUB nor Logitech Gaming Software runs, PadForge lights a Logitec
 
 Over Bluetooth a device confirms no color, so PadForge sends the color again with its next keep-alive, about every 5 seconds.
 
+A G733 headset whose firmware will not say how many lighting zones it has, as the wired G733 does, is lit as two zones, the count libratbag gives it. No G733 was run with this build.
+
 When PadForge starts painting through the LED engine, it saves the program's lighting, and it restores that lighting when it stops. PadForge loads the engine the program installed and ships no Logitech code. A Logitech device that reports lighting over HID++ in a way PadForge does not drive lights only through the LED engine, so its Lighting card shows while G HUB or Logitech Gaming Software runs.
 
 Two devices behave in ways worth knowing:
@@ -131,22 +133,22 @@ A Logitech device lit through feature 0x8071 can be held more firmly than by its
 
 Choose the second option when the device's own idle effect takes the color away, and the third when the device shows its own profile's lighting over the color. A device that would lose keys with its on-board memory mode off, the G915 TKL, has the first two options only.
 
-PadForge reads the device's mode before it changes it, leaves a device that is already out of on-board memory mode as it found it, and puts back the mode it read. The hold belongs to one virtual controller and one device. When two virtual controllers light the same device, the hold of the one whose color shows applies. Profiles carry the hold. **Copy From** and **Paste** carry it to the same device only, and **Reset All** leaves it. Its own reset button sets Colors Only.
+PadForge reads the device's mode before it changes it, leaves a device that is already out of on-board memory mode as it found it, and puts back the mode it read. The hold belongs to one virtual controller and one device. When two virtual controllers light the same device, the hold of the one whose color shows applies. Profiles carry the hold. **Copy From…** and **Paste** carry it to the same device only, and **Reset All** leaves it. Its own reset button sets Colors Only.
 
 If PadForge is ended by force while it holds a device with on-board memory mode off, the device stays that way until G HUB runs or the device restarts. A normal exit and a crash both put the mode back.
 
 ### Razer devices
 
-While neither Razer Synapse nor Razer Central runs, PadForge lights a Razer mouse, keyboard, keypad or accessory through the device's own feature reports, each key or zone on its own. 221 product IDs have a color PadForge can set this way, read out of OpenRazer and OpenRGB. PadForge takes the lock that OpenRGB and other third-party Razer tools share around each report it sends, as those tools do.
+While neither Razer Synapse nor Razer Central runs, PadForge lights a Razer mouse, keyboard, keypad or accessory through the device's own feature reports, each key or zone on its own. 222 product IDs have a color PadForge can set this way, read out of OpenRazer and OpenRGB. PadForge takes the lock that OpenRGB and other third-party Razer tools share around each report it sends, as those tools do.
 
 - PadForge never changes a device's brightness. A device whose own brightness is 0 shows no color while PadForge lights it.
 - Every color goes out with the report's no-store setting where the report has one, which asks the device not to save it.
 - The Orochi (wired), the Tartarus and the products that fall back to the same report are painted by a report with no such setting. They take a color only once it has held for a second, so a color that keeps moving writes nothing to them, and a **Set Chroma Color** press shorter than a second shows nothing on them.
 - While PadForge lights a Razer laptop's keyboard, it reads the keyboard every 2.5 seconds of quiet, which keeps the keyboard from falling back to its own lighting.
 - A lighting zone that a device names itself and then refuses a color for is left on the device's own lighting.
-- A Mouse Dock Pro with a mouse paired lights the mouse through its own rows, and the dock's own lights get a row of their own.
+- A Mouse Dock Pro or Mouse Dock V2 Pro with a mouse paired lights the mouse through its own rows, and the dock's own lights get a row of their own. No Mouse Dock V2 Pro was run with this build.
 
-The Kraken, Kraken V3 and Kraken V4 headsets, the Hanbo Chroma cooler, the Chroma ARGB controller and the Charging Pad Chroma light through their own reports, as OpenRGB lights them. Synapse lights them while it runs.
+The Kraken, Kraken V3 and Kraken V4 headsets, the Hanbo Chroma cooler, the Chroma ARGB controller and the Charging Pad Chroma light through their own reports, as OpenRGB lights them. Synapse lights them while it runs. The Kraken Kitty Black Edition V2 lights as a Kraken V3 headset, with four lights: Headset Left, Headset Right and the two cat ears. No Kraken Kitty Black Edition V2 was run with this build.
 
 ### SteelSeries devices
 
@@ -161,7 +163,7 @@ While SteelSeries GG is closed, PadForge lights a SteelSeries mouse, keyboard, h
 
 ### The other families
 
-Every other family lights through the reports its reference sends, ported from OpenRGB at commit 6b681e3c, from SignalRGB's plugins, or from the project that drives it. PadForge opens the device's lighting collection, reads what the reference reads first, and sends each picture the way the reference does. A family that needs a keep-alive gets one at the reference's interval, and one whose reference reads the device again before each picture does too.
+Every other family lights through the reports its reference sends, ported from OpenRGB at commit 252dbed4, from SignalRGB's plugins, or from the project that drives it. PadForge opens the device's lighting collection, reads what the reference reads first, and sends each picture the way the reference does. A family that needs a keep-alive gets one at the reference's interval, and one whose reference reads the device again before each picture does too.
 
 - A device that stores each picture in its own memory, such as a Lenovo Legion Gen 10 keyboard or a mouse lit through a stored Static mode, takes a picture only once it has held for a moment and no faster than its reference writes. A color that keeps changing, a color cycle or colors that follow sound, does not show on it, and the line above the Lighting card says so. On a few, the first picture writes over the effects stored on the device, and the tab says those do not come back.
 - A keyboard whose stored lighting PadForge writes over, such as a Lenovo Legion or Corsair keyboard, has that lighting read and saved in PadForge.xml first, and put back at the hand-back. A run that ends without one, as a forced kill does, puts it back at the next start.
@@ -253,7 +255,7 @@ PadForge offers the switch to an iFeel MouseMan, and to the iFeel Mouse that Win
 
 ### Razer Sensa HD
 
-The Razer Sensa row plays rumble on Razer Sensa HD devices such as the Wolverine V3 Pro, the Kraken V4 Pro and the Freyja. It appears on the Devices page once Razer Synapse is installed. Assign it to a virtual controller and it takes that controller's rumble on its Force Feedback card. Its engine runs only while the row is assigned, or while **Test Rumble** on the Devices page buzzes it.
+The Razer Sensa row plays rumble on Razer Sensa HD devices such as the Wolverine V3 Pro, the Kraken V4 Pro and the Freyja. It appears on the Devices page once Razer Synapse 4's Sensa HD Haptics runtime is installed. Assign it to a virtual controller and it takes that controller's rumble on its Force Feedback card. Its engine runs only while the row is assigned, or while **Test Rumble** on the Devices page buzzes it.
 
 The row plays through the Interhaptics engine and its Razer provider, which ship unmodified inside PadForge, and through Razer Synapse 4 with Sensa HD Haptics. In Synapse, set the device's Haptic Source to Sensa HD Games. A Wolverine V3 Pro renders Sensa only on a PC, in PC mode, with firmware v2.02 or later ([Razer's firmware updater](https://mysupport.razer.com/app/answers/detail/a_id/14630)). Hold Function, Menu and A together for two seconds to switch it to PC mode.
 
@@ -270,7 +272,7 @@ Seven rows on the [Devices](devices.md) page stand for output a vendor's softwar
 | Razer Chroma | Razer Synapse | Every Chroma category that no assigned Razer device lights from its own Lighting card: headsets, mousepads, and Chroma Link strips, and Razer mice, keyboards and keypads while no virtual controller lights a Razer device of that kind |
 | Logitech LIGHTSYNC | G HUB or Logitech Gaming Software | Every LED engine kind that no assigned Logitech device lights from its own Lighting card: headsets, mousepads, and speakers, and Logitech mice and keyboards while no virtual controller lights a Logitech device of that kind. Also, in one color, the devices Logitech's LED SDK manual lists without zones: the G710+, G600, G510, G110, G19, G105, G300, G11, G13 and G15 |
 | SteelSeries GG | SteelSeries GG | Headsets, and SteelSeries mice and keyboards while no virtual controller lights a SteelSeries device of that kind |
-| Razer Sensa | Razer Synapse, in the x64 build | Rumble on Razer Sensa HD devices, covered under Rumble above |
+| Razer Sensa | Razer Synapse 4's Sensa HD Haptics runtime, in the x64 build | Rumble on Razer Sensa HD devices, covered under Rumble above |
 | ASUS Aura | Armoury Crate, once its lighting service registers the Aura SDK | Motherboards, graphics cards and memory, and ASUS keyboards and mice while no virtual controller lights an ASUS device of that kind |
 | MSI Mystic Light | Mystic Light, in the x64 build | Motherboards and graphics cards, and MSI devices while no virtual controller lights one of that kind |
 | Corsair iCUE | iCUE 4 or 5, in the x64 build | Mousepads, headsets and headset stands, and Corsair devices while no virtual controller lights one of that kind |
@@ -292,7 +294,7 @@ Neither line shows while PadForge's input engine is stopped. On a virtual contro
 | *Colors go straight to* the device's name. *Its on-board memory mode is off while it is lit.* | A Logitech device held with its on-board memory mode off. |
 | *Colors go straight to* the device's name. *It stores each picture in its own memory, so changing colors, such as a color cycle or colors that follow sound, do not show. A color that stays the same does.* | The device stores each picture. A device whose first picture writes over its stored effects adds: *The first picture writes over the effects saved on the keyboard, and the old ones do not come back.* |
 | *Colors go straight to* the device's name. *Changing colors, such as a color cycle or colors that follow sound, do not reach it. A color that stays the same does.* | The device is sent no changing colors. |
-| *Colors go straight to* the device's name. *Changing colors go through its Dynamic Lighting interface. If the lights do not change, turn that interface on: some laptops do it in the BIOS, some in the maker's lighting app or with a hotkey.* | The device is lit both through its own controller and through its Dynamic Lighting interface. |
+| *Colors go straight to* the device's name. *Changing colors go through its Dynamic Lighting interface. If the lights do not change, turn that interface on: some laptops do it in the BIOS, some in the maker’s lighting app or with a hotkey.* | The device is lit both through its own controller and through its Dynamic Lighting interface. |
 | *Colors go straight to* the device's name. *Windows Dynamic Lighting holds its Dynamic Lighting interface, so changing colors do not reach it. Turn Windows Dynamic Lighting off for this device in Windows Settings and PadForge sends them there.* | The same device, while Windows lights its interface. |
 | *Colors go through Razer Synapse.* | The device lights through Synapse and PadForge has no way to light it on its own. The line names the program that runs instead where it is another: Logitech G HUB, Logitech Gaming Software, SteelSeries GG, Armoury Crate, Mystic Light or Corsair iCUE. |
 | *Colors go through Razer Synapse, which lights every device of this kind at once. While Razer Synapse is not running, PadForge lights this device on its own.* | The device lights through the maker's program for as long as that program runs. The line names the program that runs. |
@@ -381,4 +383,4 @@ The ARM64 build has no Razer Sensa row, because Razer ships no ARM64 engine. Log
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

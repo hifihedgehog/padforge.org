@@ -1,0 +1,5876 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="PadForge turns any input device into a virtual controller Windows games can use. These docs cover everything from first install to wire protocols.">
+      
+      
+      
+        <link rel="canonical" href="https://padforge.org/docs/features/scripts/">
+      
+      
+        <link rel="prev" href="../plugins/">
+      
+      
+        <link rel="next" href="../problem-recorder/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Scripts - PadForge Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#scripts" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="PadForge Documentation" class="md-header__button md-logo" aria-label="PadForge Documentation" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PadForge Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Scripts
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/hifihedgehog/PadForge" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hifihedgehog/PadForge
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../start/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../devices/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Devices
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../troubleshooting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Technical Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PadForge Documentation" class="md-nav__button md-logo" aria-label="PadForge Documentation" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    PadForge Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hifihedgehog/PadForge" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hifihedgehog/PadForge
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../start/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-controller/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your First Controller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/five-minute-remap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Five-Minute Remap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/steam-workshop-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import a Steam config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/profile-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import from reWASD, DS4Windows and DSX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/starter-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start from a starter profile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/web-controller/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phone as a controller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/gyro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Motion aiming (Gyro)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/macros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Macros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/shift-layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shift Layers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/menus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per-game Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/remote-link/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote Link
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steering with any stick
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screen readers and the keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/switching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switching from another tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../controller-slots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controller Slots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../virtual-controllers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual Controllers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mappings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Button and Axis Mappings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../on-screen-keyboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    On-Screen Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stick-deadzones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stick Deadzones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trigger-deadzones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trigger Deadzones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../touchpad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Touchpad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../force-feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Force Feedback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adaptive-triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive Triggers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../impulse-triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Impulse Triggers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lighting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lighting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../screen-color/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screen Color
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../peripherals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mice, Keyboards and Vendor Rows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../controller-audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controller Audio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bass-shakers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bass Shakers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wheels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheel-centering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wheel Centering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mouse-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mouse Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nfc-tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NFC Tags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voice-macros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voice Macros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../handheld-buttons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Handheld PC Buttons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../midi-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MIDI Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../logitech-g-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logitech G-Keys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analog-keyboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analog Keyboards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bliss-box/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bliss-Box Adapters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flydigi-apex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flydigi Apex Controllers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../keyboard-screens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keyboard Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../screen-overlay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screen Overlay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../touch-controller/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Touch Controller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connection-overlays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connection Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crosshair/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crosshair
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../magnifier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Magnifier
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../twitch-chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Twitch Chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../novint-falcon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Novint Falcon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../game-mods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game Mods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../game-telemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game Telemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vr-controllers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual VR Controllers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../headset-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Headset Head Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../head-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Head Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vr-controller-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VR Controller Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2D and 3D Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../input-precision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input Precision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../automation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assistants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assistants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripts
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#install-a-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install a library
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#devices-and-their-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Devices and their controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#holds-and-timing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Holds and timing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Holds and timing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-scripts-life" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A script's life
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hotkeys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hotkeys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hotkeys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#values-commands-and-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Values, commands and tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-controller-of-the-scripts-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A controller of the script's own
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tap-and-turbo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tap and turbo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-combo-on-one-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A combo on one button
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-stick-as-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A stick as keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-stick-as-the-mouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A stick as the mouse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#events-and-a-value-for-a-macro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events and a value for a macro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-controller-of-its-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A controller of its own
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../problem-recorder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problem Recorder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../controller-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controller Database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../driver-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Driver Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../themes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Themes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../devices/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Devices
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Devices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/supported/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/dualshock-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DualShock 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/ps-move/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PlayStation Move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/spacemouse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SpaceMouse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/wii-controllers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wii Controllers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Technical Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/architecture-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/input-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/engine-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/services-layer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services Layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/viewmodels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ViewModels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/xaml-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    XAML Views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/themes-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Themes Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/settings-and-serialization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings and Serialization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sdl3-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDL3 Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/hidmaestro-deep-dive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HIDMaestro Deep Dive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/driver-installation-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Driver Installation Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/updates-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Updates Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dsu-motion-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DSU Motion Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/dsu-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DSU Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/remote-link-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote Link Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/external-control-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Control Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/command-line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command Line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/steam-workshop-import-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steam Workshop Import Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/profile-import-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profile Import Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/on-screen-keyboard-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    On-Screen Keyboard Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/screen-color-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screen Color Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/crosshair-magnifier-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crosshair and Magnifier Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/touch-controller-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Touch Controller Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/twitch-chat-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Twitch Chat Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/controller-audio-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controller Audio Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/steam-controller-haptics-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steam Controller Haptics Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/peripheral-outputs-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peripheral Outputs Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sensa-haptics-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensa Haptics Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/vr-controllers-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual VR Controllers Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/headset-motion-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Headset Head Tracking Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/head-tracking-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Head Tracking Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/openxr-input-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenXR Input Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/wheel-ffb-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wheel Force Feedback Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/wheel-centering-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wheel Centering Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/midi-input-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MIDI Input Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/logitech-g-keys-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logitech G-Keys Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/analog-keyboards-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analog Keyboards Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/bliss-box-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bliss-Box Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/flydigi-apex-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flydigi Apex Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/keyboard-screens-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keyboard Screens Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/novint-falcon-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Novint Falcon Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/game-mods-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game Mods Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/game-telemetry-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game Telemetry Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/wii-controllers-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wii Controllers Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/handheld-buttons-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Handheld PC Buttons Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/2d-overlay-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2D Overlay System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/3d-model-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D Model System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/build-and-publish/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and Publish
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#install-a-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install a library
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#devices-and-their-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Devices and their controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#holds-and-timing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Holds and timing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Holds and timing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-scripts-life" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A script's life
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hotkeys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hotkeys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hotkeys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#values-commands-and-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Values, commands and tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-controller-of-the-scripts-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A controller of the script's own
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tap-and-turbo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tap and turbo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-combo-on-one-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A combo on one button
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-stick-as-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A stick as keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-stick-as-the-mouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A stick as the mouse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#events-and-a-value-for-a-macro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events and a value for a macro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-controller-of-its-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A controller of its own
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="scripts">Scripts<a class="headerlink" href="#scripts" title="Permanent link">&para;</a></h1>
+<p><em>Drive PadForge from AutoHotkey v2, Python or PowerShell with one object model: read any device, hold its controls, take a button from the game with a hotkey, and add a controller of the script's own.</em></p>
+<p>A script reaches PadForge through <a href="../automation/">Automation</a>, at the level set there. Each language has PadForge's own library, one file, with the same model in all three: a device is an object, and its properties are its controls, in plain units.</p>
+<div class="admonition warning">
+<p class="admonition-title">Anti-cheat</p>
+<p>Some online games' anti-cheat flags a player while AutoHotkey runs, or while a script drives the game. Check a game's rules before a script drives it.</p>
+</div>
+<!-- SCREENSHOT: extras-automation-scripts (the Scripts card on the Automation page) -->
+<p><img alt="The Scripts card on the Automation page, with a row for each language's library" src="../../images/extras-automation-scripts.png" /></p>
+<hr />
+<h2 id="install-a-library">Install a library<a class="headerlink" href="#install-a-library" title="Permanent link">&para;</a></h2>
+<p>The <strong>Scripts</strong> card on the Automation page has a row for each language. Each row checks, as you, whether its library is installed:</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Button</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Checking…</strong></td>
+<td>None until the check answers</td>
+</tr>
+<tr>
+<td><strong>PadForge’s library is installed for … and current. A script starts with ….</strong></td>
+<td><strong>Open Folder</strong></td>
+</tr>
+<tr>
+<td><strong>PadForge’s library is not installed for ….</strong></td>
+<td><strong>Install</strong></td>
+</tr>
+<tr>
+<td><strong>PadForge’s library is current for … and not installed for ….</strong></td>
+<td><strong>Install</strong></td>
+</tr>
+<tr>
+<td><strong>PadForge’s library for … differs from this PadForge’s copy.</strong></td>
+<td><strong>Update</strong></td>
+</tr>
+<tr>
+<td><strong>PadForge’s library is current for …. The copy for … differs from this PadForge’s.</strong></td>
+<td><strong>Update</strong></td>
+</tr>
+<tr>
+<td><strong>PadForge’s library for … differs from this PadForge’s copy, and it is not installed for ….</strong></td>
+<td><strong>Update</strong></td>
+</tr>
+<tr>
+<td><strong>PadForge’s library is current for …. The copy for … differs from this PadForge’s, and it is not installed for ….</strong></td>
+<td><strong>Update</strong></td>
+</tr>
+<tr>
+<td><strong>Installing…</strong>, while <strong>Install</strong> or <strong>Update</strong> runs</td>
+<td>The same button, which does nothing until the run ends</td>
+</tr>
+<tr>
+<td><strong>PadForge finds no Python: none is registered, installed from the Microsoft Store, listed by a py launcher or on your PATH.</strong>, on the Python row</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>No Python PadForge found answered within 10 seconds.</strong>, on the Python row</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>PadForge could not check it:</strong> and the reason, such as <strong>Windows names no Documents folder for you.</strong></td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>Each line names the places by what they are for: AutoHotkey v2, PowerShell 7, Windows PowerShell, or a Python by its version, such as Python 3.14.</p>
+<p><strong>Install</strong> writes the library where the language finds it, from a copy of PadForge.exe that runs with PadForge's rights:</p>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Where</th>
+<th>A script starts with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AutoHotkey v2</td>
+<td><code>Documents\AutoHotkey\Lib\PadForge.ahk</code></td>
+<td><code>#Include &lt;PadForge&gt;</code></td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td>A <code>PadForge</code> module folder for PowerShell 7 and one for Windows PowerShell. PowerShell 7's goes in the first folder of <code>PSModulePath</code> in <code>Documents\PowerShell\powershell.config.json</code>, or in <code>Documents\PowerShell\Modules</code> when that file names none. Windows PowerShell's goes in the first folder of your own <code>PSModulePath</code> variable, or in <code>Documents\WindowsPowerShell\Modules</code> when you have none</td>
+<td><code>Import-Module PadForge</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td>The user site of each Python found</td>
+<td><code>import padforge</code></td>
+</tr>
+</tbody>
+</table>
+<p>Documents moved to OneDrive counts. Under the card's <strong>More</strong>, <strong>Save a Library…</strong> writes one library where you pick, and <strong>Remove All</strong> takes out every installed copy. <code>PadForge.exe --install autohotkey</code>, <code>powershell</code> or <code>python</code> does the same from the <a href="../../reference/command-line/#-install">command line</a>, with <code>--remove</code> or <code>--check</code>.</p>
+<p>Turn on Automation at the level the script needs: <strong>Read</strong> to follow devices, <strong>Send Inputs</strong> to hold controls, take them in hotkeys and add controllers. A script that asks for more than Commands asks once, on PadForge's question card, which names its interpreter and its script file. Once it is allowed, its row under <strong>Allowed Programs</strong> can hold it to <a href="../automation/#a-programs-reach">its own devices and the ones you pick</a>. It still reads every device.</p>
+<p>A script asks for <strong>Send Inputs</strong> unless it connects first with another level. It can also ask to drive only the devices it adds, and its question card then says <strong>It asks to drive only its own devices.</strong></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">AutoHotkey</label><label for="__tabbed_1_2">Python</label><label for="__tabbed_1_3">PowerShell</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">PadForge</span><span class="o">.</span><span class="n">Connect</span><span class="p">(</span><span class="s">&quot;Steer Assist&quot;</span><span class="p">,</span> <span class="s">&quot;send-inputs&quot;</span><span class="p">,</span> <span class="p">,</span> <span class="s">&quot;own&quot;</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">padforge</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">&quot;Steer Assist&quot;</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">&quot;send-inputs&quot;</span><span class="p">,</span> <span class="n">reach</span><span class="o">=</span><span class="s2">&quot;own&quot;</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">Connect-PadForge</span> <span class="s1">&#39;Steer Assist&#39;</span> <span class="n">-Level</span> <span class="nb">send-inputs</span> <span class="n">-Reach</span> <span class="n">own</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>The level is <code>commands</code>, <code>read</code>, <code>send-inputs</code> or <code>change-settings</code>. The reach is <code>own</code>, or <code>all</code>, the default, which leaves the reach to the script's row. With <code>own</code>, the script never has all of PadForge: it drives and changes the devices it adds and the ones you pick on its row, and it still reads every device. A script can narrow its reach this way and never widen it.</p>
+<hr />
+<h2 id="devices-and-their-controls">Devices and their controls<a class="headerlink" href="#devices-and-their-controls" title="Permanent link">&para;</a></h2>
+<p>A device is found by its script ID, its type (<code>gamepad</code>, <code>keyboard</code>, <code>mouse</code>, <code>wheel</code>, <code>joystick</code>, <code>program</code> and so on) or a part of its name:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">AutoHotkey</label><label for="__tabbed_2_2">Python</label><label for="__tabbed_2_3">PowerShell</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">pad</span> <span class="o">:=</span> <span class="n">PadForge</span><span class="o">.</span><span class="n">Device</span><span class="p">(</span><span class="s">&quot;gamepad&quot;</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">pad</span> <span class="o">=</span> <span class="n">padforge</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">&quot;gamepad&quot;</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">$pad</span> <span class="p">=</span> <span class="nb">Get-PadForgeDevice</span> <span class="n">gamepad</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Its properties are its controls by the names scripts use: <code>A</code>, <code>B</code>, <code>LeftX</code>, <code>RightTrigger</code>, <code>DPad</code> for a pad, <code>MouseX</code> and <code>MouseLeft</code> for a mouse, <code>KeyA</code> for a keyboard, and <code>Axis0</code>, <code>Slider0</code>, <code>Hat0</code> and <code>Button0</code> for any device. They also go by number: <code>pad.Button[0]</code>, <code>pad.Axis[0]</code>, <code>pad.Slider[0]</code>, <code>pad.Hat[0]</code>. Python and PowerShell read names without regard to case. A name that is also a method's reads by index, as <code>pad["Set"]</code>.</p>
+<p>To find a device's script ID and its control names, select it on the <strong>Devices</strong> page. <strong>Details</strong> shows its <strong>Script ID</strong> with <strong>Copy</strong>, for a device that is not connected too, and <strong>More</strong> under <strong>Test Inputs</strong> lists the device's controls by their script names. A keyboard's keys are <code>KeyA</code>, <code>KeySpace</code>, <code>KeyLeftShift</code> and the like, and every key by its code, <code>Vk0</code> to <code>Vk255</code>. The ID is the same in every run and names nothing of the device's serial number or path.</p>
+<p>Values are plain units:</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Button</td>
+<td>true or false</td>
+</tr>
+<tr>
+<td>Stick</td>
+<td>-100 to 100, 0 at rest</td>
+</tr>
+<tr>
+<td>Trigger, slider</td>
+<td>0 to 100</td>
+</tr>
+<tr>
+<td>Hat</td>
+<td>Degrees clockwise from up, or -1 at rest. <code>HatUp</code>, <code>HatRight</code>, <code>HatDown</code> and <code>HatLeft</code> (<code>DPadUp</code> and so on, on a pad) read and set as buttons do</td>
+</tr>
+<tr>
+<td>Half an axis</td>
+<td><code>LeftXPlus</code> and <code>LeftXMinus</code>, 0 to 100 each</td>
+</tr>
+</tbody>
+</table>
+<p>A read costs nothing: the library keeps the device's whole state, which PadForge sends in full when the script starts following it. A device that is not connected reads nothing (<code>""</code> in AutoHotkey, <code>None</code> in Python, <code>$null</code> in PowerShell), and its <code>Connected</code> property is false.</p>
+<p>Every device PadForge knows can be read, keyboards and mice included.</p>
+<hr />
+<h2 id="holds-and-timing">Holds and timing<a class="headerlink" href="#holds-and-timing" title="Permanent link">&para;</a></h2>
+<p>Setting a property holds the control at that value for the game. Setting it to nothing gives it back:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>AutoHotkey</th>
+<th>Python</th>
+<th>PowerShell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hold</td>
+<td><code>pad.A := true</code></td>
+<td><code>pad.A = True</code></td>
+<td><code>$pad.A = $true</code></td>
+</tr>
+<tr>
+<td>Hold several at once</td>
+<td><code>pad.Hold("LeftX", 50, "LeftY", -20)</code></td>
+<td><code>pad.hold("LeftX", 50, "LeftY", -20)</code></td>
+<td><code>$pad.Hold('LeftX', 50, 'LeftY', -20)</code></td>
+</tr>
+<tr>
+<td>Hold a hat's direction</td>
+<td><code>pad.DPadUp := true</code></td>
+<td><code>pad.DPadUp = True</code></td>
+<td><code>$pad.DPadUp = $true</code></td>
+</tr>
+<tr>
+<td>Give back</td>
+<td><code>pad.A := ""</code> or <code>pad.Release("A")</code></td>
+<td><code>pad.A = None</code> or <code>pad.release("A")</code></td>
+<td><code>$pad.A = $null</code> or <code>$pad.Release('A')</code></td>
+</tr>
+<tr>
+<td>Put a value once</td>
+<td><code>pad.Set("LeftX", 40)</code></td>
+<td><code>pad.set("LeftX", 40)</code></td>
+<td><code>$pad.Set('LeftX', 40)</code></td>
+</tr>
+<tr>
+<td>Tap</td>
+<td><code>pad.Tap("A", 50)</code></td>
+<td><code>pad.tap("A", 50)</code></td>
+<td><code>$pad.Tap('A', 50)</code></td>
+</tr>
+<tr>
+<td>Taps in a row</td>
+<td><code>pad.Sequence("A", 50, "B", 50)</code></td>
+<td><code>pad.sequence("A", 50, "B", 50)</code></td>
+<td><code>$pad.Sequence('A', 50, 'B', 50)</code></td>
+</tr>
+</tbody>
+</table>
+<p>In Python, <code>False</code> and <code>0</code> are values like any other, so <code>pad.A = False</code> holds A up.</p>
+<p>A hat's direction is held as a button is, beside the hat's other directions: true presses it, false holds it released, and setting it to nothing gives it back. The held directions go over the hat as it stands, held whole or the device's own, so <code>DPad</code> held at Down with <code>DPadRight</code> held reads Down and Right. Up and Down together cancel, as Left and Right do.</p>
+<p><strong>Set</strong> puts a value once, until the device's own input moves that control. <strong>Tap</strong> and <strong>Sequence</strong> are timed on PadForge's own clock, not the script's. PadForge applies one change per control per pass, so a tap sent between two of its passes still lands, the press on one pass and the release on the next.</p>
+<p>What a script holds or sets reaches a game as any input does. Key and mouse output it feeds through a mapping or a macro is <a href="../automation/#output-held-from-administrator-windows">held back from windows that run as administrator</a>, while your own devices' output goes out.</p>
+<h3 id="a-scripts-life">A script's life<a class="headerlink" href="#a-scripts-life" title="Permanent link">&para;</a></h3>
+<p>A script and PadForge start in either order. While PadForge is not running, the library says why it waits and keeps trying. When PadForge starts again, the library puts back what the script held, claimed and followed, its controllers and its values.</p>
+<p>Before its device is found, and while PadForge is not running, setting a property, <strong>Hold</strong> and <strong>Set</strong> wait under the control's name and apply when the device is found, a <strong>Set</strong> once. A <strong>Tap</strong> or a <strong>Sequence</strong> is refused instead, with an error that says why: <code>PadForge is not connected</code> while PadForge does not run, and <code>the device is not connected</code> while PadForge runs and the device is not connected. A tap sent later, at a moment the script did not choose, is not the tap it asked for. A <strong>Tap</strong> or a <strong>Sequence</strong> on a controller of the script's own is refused the same way until PadForge has added the controller, and while PadForge is not running.</p>
+<p>The library beats on a timer of its own, every 31 ms, so a script busy in its own code keeps its holds. A script that stops beating for 250 ms lets go of what it held and claimed, and gets it back when it beats again. Its controllers go offline after 5 seconds of silence, and a second and a half after its pipe closes unless it comes back.</p>
+<hr />
+<h2 id="hotkeys">Hotkeys<a class="headerlink" href="#hotkeys" title="Permanent link">&para;</a></h2>
+<p>Hotkeys take AutoHotkey's own forms, in all three languages:</p>
+<table>
+<thead>
+<tr>
+<th>Hotkey</th>
+<th>Fires</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"A"</code></td>
+<td>When A is pressed. A is taken from the game while the hotkey exists.</td>
+</tr>
+<tr>
+<td><code>"~A"</code></td>
+<td>When A is pressed, and A stays the game's too.</td>
+</tr>
+<tr>
+<td><code>"A up"</code></td>
+<td>When A is let go.</td>
+</tr>
+<tr>
+<td><code>"HatUp"</code></td>
+<td>When the hat or D-pad goes up.</td>
+</tr>
+<tr>
+<td><code>"LeftX &gt; 80%"</code>, <code>"LeftX &lt; -80%"</code></td>
+<td>When the axis crosses the line, either side of center.</td>
+</tr>
+<tr>
+<td><code>"LeftX &gt; 80% up"</code></td>
+<td>When it comes back over the line.</td>
+</tr>
+</tbody>
+</table>
+<p>PadForge decides a claim inside its own pass, so the game never sees a press the hotkey took. The callback gets the hotkey's name. <code>pad.Hotkey("A", "Off")</code> removes one. A hotkey that takes a control from the game needs <strong>Send Inputs</strong>.</p>
+<p>A script also hears what happens in PadForge: a device that comes or goes (<code>OnDevice</code>), the profile (<code>OnProfile</code>), the engine (<code>OnEngine</code>) and the level (<code>OnLevel</code>), each control's changes (<code>pad.OnChange</code>) and the device's connection (<code>pad.OnConnect</code>). Python spells these <code>on_device</code>, <code>on_change</code> and so on, and PowerShell has <code>Register-PadForgeDeviceChange</code>, <code>Register-PadForgeProfile</code>, <code>Register-PadForgeEngine</code> and <code>Register-PadForgeLevel</code> beside the device's own <code>OnChange</code> and <code>OnConnect</code>.</p>
+<p>In Python, callbacks run one at a time, in order, on a thread of the library's own, and a script that only waits for them ends with <code>padforge.wait()</code>. In PowerShell, script blocks run on the script's own thread while <code>Wait-PadForge</code> waits, or whenever the script calls the module. A script with a loop of its own calls <code>Wait-PadForge -Seconds 0.01</code> in it.</p>
+<h3 id="values-commands-and-tools">Values, commands and tools<a class="headerlink" href="#values-commands-and-tools" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>SetValue("pull", 40)</code> hands a named value to Custom Expression macro triggers. It is set again after PadForge restarts.</li>
+<li>The commands of the <a href="../automation/#the-level">Commands level</a>: switch and release a profile, start and stop the engine, turn controllers on and off, show and hide the window, take a snapshot, and read the state.</li>
+<li><code>Outputs(1)</code> reads what virtual controller 1 sends the game now.</li>
+<li><code>Devices()</code> lists every device with its controls. A listed device is the same object <code>Device()</code> gives for its script ID, and it follows itself on its first use of any kind: a read, a hotkey, a change callback, a hold, <strong>Set</strong>, <strong>Tap</strong> or <strong>Sequence</strong>. As with <code>Device()</code>, reads give nothing until PadForge sends the device's state, on its next pass.</li>
+<li><code>Tool("press", '{"id":"..."}')</code> runs any <a href="../assistants/">assistant tool</a>, at the tool's own level. Its line runs to 65,536 bytes, so <code>import_profile</code> takes a profile file of about 48 KB in <code>content_base64</code>.</li>
+</ul>
+<hr />
+<h2 id="a-controller-of-the-scripts-own">A controller of the script's own<a class="headerlink" href="#a-controller-of-the-scripts-own" title="Permanent link">&para;</a></h2>
+<p>At <strong>Send Inputs</strong>, a script can add a controller of its own and drive it. It shows on the Devices page like any device and takes mappings. Its key keeps its identity, and its mappings, across runs.</p>
+<p>A declaration can name buttons, axes (<code>rest</code> 0 for a pedal, 50 for a stick), sliders and hats, and add a gyro and an accelerometer, touchpads with their finger counts, a battery, and the feedback it wants: <code>rumble</code>, <code>trigrumble</code>, <code>trigfx</code>, <code>light</code> and <code>player</code>. The script hears the game's rumble, trigger rumble, trigger effects, light and player number (<code>OnRumble</code>, <code>OnTriggerRumble</code>, <code>OnTriggerEffects</code>, <code>OnLight</code>, <code>OnPlayer</code>). The example <a href="#a-controller-of-its-own">A controller of its own</a> adds a wheel.</p>
+<hr />
+<h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
+<p>Each example is one of the files PadForge's tests run against a test pipe, in each language. The comment at the top says what it does and the level it needs.</p>
+<h3 id="tap-and-turbo">Tap and turbo<a class="headerlink" href="#tap-and-turbo" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">AutoHotkey</label><label for="__tabbed_3_2">Python</label><label for="__tabbed_3_3">PowerShell</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1">; Tap and turbo: A taps B for the game, and while X is held the game sees</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="c1">; Y pressed and let go ten times a second. Needs Send Inputs.</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">#Requires</span> <span class="n">AutoHotkey</span> <span class="n">v2</span><span class="o">.</span><span class="mi">0</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">#Include</span> <span class="o">&lt;</span><span class="n">PadForge</span><span class="o">&gt;</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">pad</span> <span class="o">:=</span> <span class="n">PadForge</span><span class="o">.</span><span class="n">Device</span><span class="p">(</span><span class="s">&quot;gamepad&quot;</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1">; A belongs to the script: the game never sees it, and sees B tapped.</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">pad</span><span class="o">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s">&quot;A&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">pad</span><span class="o">.</span><span class="n">Tap</span><span class="p">(</span><span class="s">&quot;B&quot;</span><span class="p">,</span> <span class="mi">60</span><span class="p">))</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="c1">; X stays the game&#39;s too (&quot;~&quot;), and drives Y while it is held.</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="n">pad</span><span class="o">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s">&quot;~X&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">SetTimer</span><span class="p">(</span><span class="n">Turbo</span><span class="p">,</span> <span class="mi">100</span><span class="p">))</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="n">pad</span><span class="o">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s">&quot;~X up&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">SetTimer</span><span class="p">(</span><span class="n">Turbo</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="n">Turbo</span><span class="p">()</span> <span class="o">=&gt;</span> <span class="n">pad</span><span class="o">.</span><span class="n">Tap</span><span class="p">(</span><span class="s">&quot;Y&quot;</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="n">Persistent</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Tap and turbo: A taps B for the game, and while X is held the game sees</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1"># Y pressed and let go ten times a second. Needs Send Inputs.</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="kn">import</span><span class="w"> </span><span class="nn">padforge</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">pad</span> <span class="o">=</span> <span class="n">padforge</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">&quot;gamepad&quot;</span><span class="p">)</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="c1"># A belongs to the script: the game never sees it, and sees B tapped.</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="n">pad</span><span class="o">.</span><span class="n">hotkey</span><span class="p">(</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">pad</span><span class="o">.</span><span class="n">tap</span><span class="p">(</span><span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="mi">60</span><span class="p">))</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="c1"># X stays the game&#39;s too (&quot;~&quot;), and drives Y while it is held.</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="n">turbo</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="n">pad</span><span class="o">.</span><span class="n">hotkey</span><span class="p">(</span><span class="s2">&quot;~X&quot;</span><span class="p">,</span> <span class="n">turbo</span><span class="o">.</span><span class="n">set</span><span class="p">)</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="n">pad</span><span class="o">.</span><span class="n">hotkey</span><span class="p">(</span><span class="s2">&quot;~X up&quot;</span><span class="p">,</span> <span class="n">turbo</span><span class="o">.</span><span class="n">clear</span><span class="p">)</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_turbo</span><span class="p">():</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>        <span class="n">turbo</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
+<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>        <span class="n">pad</span><span class="o">.</span><span class="n">tap</span><span class="p">(</span><span class="s2">&quot;Y&quot;</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a>
+<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a>
+<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a><span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">run_turbo</span><span class="p">,</span> <span class="n">daemon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a><span class="n">padforge</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c"># Tap and turbo: A taps B for the game, and while X is held the game sees</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="c"># Y pressed and let go ten times a second. Needs Send Inputs.</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="nb">Import-Module</span> <span class="n">PadForge</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="nv">$pad</span> <span class="p">=</span> <span class="nb">Get-PadForgeDevice</span> <span class="n">gamepad</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c"># A belongs to the script: the game never sees it, and sees B tapped.</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$pad</span><span class="p">.</span><span class="n">Tap</span><span class="p">(</span><span class="s1">&#39;B&#39;</span><span class="p">,</span> <span class="n">60</span><span class="p">)</span> <span class="p">})</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="c"># X stays the game&#39;s too (&quot;~&quot;), and drives Y while it is held.</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="nv">$turbo</span> <span class="p">=</span> <span class="nv">$false</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;~X&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$script:turbo</span> <span class="p">=</span> <span class="nv">$true</span> <span class="p">})</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;~X up&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$script:turbo</span> <span class="p">=</span> <span class="nv">$false</span> <span class="p">})</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="k">while</span> <span class="p">(</span><span class="nv">$true</span><span class="p">)</span> <span class="p">{</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>    <span class="k">if</span> <span class="p">(</span><span class="nv">$turbo</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$pad</span><span class="p">.</span><span class="n">Tap</span><span class="p">(</span><span class="s1">&#39;Y&#39;</span><span class="p">,</span> <span class="n">40</span><span class="p">)</span> <span class="p">}</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>    <span class="nb">Wait-PadForge</span> <span class="n">-Seconds</span> <span class="n">0</span><span class="p">.</span><span class="n">1</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="a-combo-on-one-button">A combo on one button<a class="headerlink" href="#a-combo-on-one-button" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">AutoHotkey</label><label for="__tabbed_4_2">Python</label><label for="__tabbed_4_3">PowerShell</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1">; A combo on one button: Back plays A, B, then X, each held 50 ms, timed on</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="c1">; PadForge&#39;s own clock. Needs Send Inputs.</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">#Requires</span> <span class="n">AutoHotkey</span> <span class="n">v2</span><span class="o">.</span><span class="mi">0</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nb">#Include</span> <span class="o">&lt;</span><span class="n">PadForge</span><span class="o">&gt;</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">pad</span> <span class="o">:=</span> <span class="n">PadForge</span><span class="o">.</span><span class="n">Device</span><span class="p">(</span><span class="s">&quot;gamepad&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">pad</span><span class="o">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s">&quot;Back&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">pad</span><span class="o">.</span><span class="n">Sequence</span><span class="p">(</span><span class="s">&quot;A&quot;</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="s">&quot;B&quot;</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="s">&quot;X&quot;</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="c1">; The left trigger, pulled past 90%, holds the right one full until it</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="c1">; comes back.</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="n">pad</span><span class="o">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s">&quot;~LeftTrigger &gt; 90%&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">pad</span><span class="o">.</span><span class="n">RightTrigger</span> <span class="o">:=</span> <span class="mi">100</span><span class="p">)</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="n">pad</span><span class="o">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s">&quot;~LeftTrigger &gt; 90% up&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">pad</span><span class="o">.</span><span class="n">RightTrigger</span> <span class="o">:=</span> <span class="s">&quot;&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="n">Persistent</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># A combo on one button: Back plays A, B, then X, each held 50 ms, timed on</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="c1"># PadForge&#39;s own clock. Needs Send Inputs.</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">padforge</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">pad</span> <span class="o">=</span> <span class="n">padforge</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">&quot;gamepad&quot;</span><span class="p">)</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="n">pad</span><span class="o">.</span><span class="n">hotkey</span><span class="p">(</span><span class="s2">&quot;Back&quot;</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">pad</span><span class="o">.</span><span class="n">sequence</span><span class="p">(</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;X&quot;</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="c1"># The left trigger, pulled past 90%, holds the right one full until it</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="c1"># comes back.</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="n">pad</span><span class="o">.</span><span class="n">hotkey</span><span class="p">(</span><span class="s2">&quot;~LeftTrigger &gt; 90%&quot;</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">pad</span><span class="o">.</span><span class="n">hold</span><span class="p">(</span><span class="s2">&quot;RightTrigger&quot;</span><span class="p">,</span> <span class="mi">100</span><span class="p">))</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="n">pad</span><span class="o">.</span><span class="n">hotkey</span><span class="p">(</span><span class="s2">&quot;~LeftTrigger &gt; 90</span><span class="si">% u</span><span class="s2">p&quot;</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">pad</span><span class="o">.</span><span class="n">release</span><span class="p">(</span><span class="s2">&quot;RightTrigger&quot;</span><span class="p">))</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="n">padforge</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c"># A combo on one button: Back plays A, B, then X, each held 50 ms, timed on</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="c"># PadForge&#39;s own clock. Needs Send Inputs.</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nb">Import-Module</span> <span class="n">PadForge</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="nv">$pad</span> <span class="p">=</span> <span class="nb">Get-PadForgeDevice</span> <span class="n">gamepad</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;Back&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$pad</span><span class="p">.</span><span class="n">Sequence</span><span class="p">(</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="n">50</span><span class="p">,</span> <span class="s1">&#39;B&#39;</span><span class="p">,</span> <span class="n">50</span><span class="p">,</span> <span class="s1">&#39;X&#39;</span><span class="p">,</span> <span class="n">50</span><span class="p">)</span> <span class="p">})</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="c"># The left trigger, pulled past 90%, holds the right one full until it</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="c"># comes back.</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;~LeftTrigger &gt; 90%&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$pad</span><span class="p">.</span><span class="n">RightTrigger</span> <span class="p">=</span> <span class="n">100</span> <span class="p">})</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;~LeftTrigger &gt; 90% up&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$pad</span><span class="p">.</span><span class="n">RightTrigger</span> <span class="p">=</span> <span class="nv">$null</span> <span class="p">})</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="nb">Wait-PadForge</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="a-stick-as-keys">A stick as keys<a class="headerlink" href="#a-stick-as-keys" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:3"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><input id="__tabbed_5_3" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">AutoHotkey</label><label for="__tabbed_5_2">Python</label><label for="__tabbed_5_3">PowerShell</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1">; The left stick as W, A, S and D, for a game that takes only keys. Each</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="c1">; direction is held down while the stick is past 50% that way. Needs Read.</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">#Requires</span> <span class="n">AutoHotkey</span> <span class="n">v2</span><span class="o">.</span><span class="mi">0</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nb">#Include</span> <span class="o">&lt;</span><span class="n">PadForge</span><span class="o">&gt;</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="n">pad</span> <span class="o">:=</span> <span class="n">PadForge</span><span class="o">.</span><span class="n">Device</span><span class="p">(</span><span class="s">&quot;gamepad&quot;</span><span class="p">)</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="n">Bind</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="c1">    ; &quot;~&quot; leaves the stick to the game as well.</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="n">pad</span><span class="o">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s">&quot;~&quot;</span> <span class="n">line</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">Send</span><span class="p">(</span><span class="s">&quot;{&quot;</span> <span class="n">key</span> <span class="s">&quot; down}&quot;</span><span class="p">))</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>    <span class="n">pad</span><span class="o">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s">&quot;~&quot;</span> <span class="n">line</span> <span class="s">&quot; up&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">Send</span><span class="p">(</span><span class="s">&quot;{&quot;</span> <span class="n">key</span> <span class="s">&quot; up}&quot;</span><span class="p">))</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="p">}</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="n">Bind</span><span class="p">(</span><span class="s">&quot;LeftY &lt; -50%&quot;</span><span class="p">,</span> <span class="s">&quot;w&quot;</span><span class="p">)</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="n">Bind</span><span class="p">(</span><span class="s">&quot;LeftY &gt; 50%&quot;</span><span class="p">,</span> <span class="s">&quot;s&quot;</span><span class="p">)</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="n">Bind</span><span class="p">(</span><span class="s">&quot;LeftX &lt; -50%&quot;</span><span class="p">,</span> <span class="s">&quot;a&quot;</span><span class="p">)</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="n">Bind</span><span class="p">(</span><span class="s">&quot;LeftX &gt; 50%&quot;</span><span class="p">,</span> <span class="s">&quot;d&quot;</span><span class="p">)</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a><span class="n">Persistent</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># The left stick as the D-pad, for a game that reads only the D-pad. Each</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="c1"># direction is held while the stick is past 50% that way. The AutoHotkey</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># example presses W, A, S and D. Python has no built-in for keys, so this</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="c1"># one holds the pad&#39;s own D-pad. Needs Send Inputs.</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">padforge</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">pad</span> <span class="o">=</span> <span class="n">padforge</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">&quot;gamepad&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="n">held</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">():</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>    <span class="c1"># A diagonal holds two directions, as in &quot;Up+Left&quot;. None gives the</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>    <span class="c1"># D-pad back to the pad.</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>    <span class="n">pad</span><span class="o">.</span><span class="n">DPad</span> <span class="o">=</span> <span class="s2">&quot;+&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;Up&quot;</span><span class="p">,</span> <span class="s2">&quot;Right&quot;</span><span class="p">,</span> <span class="s2">&quot;Down&quot;</span><span class="p">,</span> <span class="s2">&quot;Left&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">held</span><span class="p">)</span> <span class="ow">or</span> <span class="kc">None</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="k">def</span><span class="w"> </span><span class="nf">bind</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">direction</span><span class="p">):</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">press</span><span class="p">():</span>
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>        <span class="n">held</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">direction</span><span class="p">)</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>        <span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>
+<a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">let_go</span><span class="p">():</span>
+<a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a>        <span class="n">held</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="n">direction</span><span class="p">)</span>
+<a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a>        <span class="n">show</span><span class="p">()</span>
+<a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a>
+<a id="__codelineno-13-26" name="__codelineno-13-26" href="#__codelineno-13-26"></a>    <span class="c1"># &quot;~&quot; leaves the stick to the game as well.</span>
+<a id="__codelineno-13-27" name="__codelineno-13-27" href="#__codelineno-13-27"></a>    <span class="n">pad</span><span class="o">.</span><span class="n">hotkey</span><span class="p">(</span><span class="s2">&quot;~&quot;</span> <span class="o">+</span> <span class="n">line</span><span class="p">,</span> <span class="n">press</span><span class="p">)</span>
+<a id="__codelineno-13-28" name="__codelineno-13-28" href="#__codelineno-13-28"></a>    <span class="n">pad</span><span class="o">.</span><span class="n">hotkey</span><span class="p">(</span><span class="s2">&quot;~&quot;</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">&quot; up&quot;</span><span class="p">,</span> <span class="n">let_go</span><span class="p">)</span>
+<a id="__codelineno-13-29" name="__codelineno-13-29" href="#__codelineno-13-29"></a>
+<a id="__codelineno-13-30" name="__codelineno-13-30" href="#__codelineno-13-30"></a>
+<a id="__codelineno-13-31" name="__codelineno-13-31" href="#__codelineno-13-31"></a><span class="n">bind</span><span class="p">(</span><span class="s2">&quot;LeftY &lt; -50%&quot;</span><span class="p">,</span> <span class="s2">&quot;Up&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-32" name="__codelineno-13-32" href="#__codelineno-13-32"></a><span class="n">bind</span><span class="p">(</span><span class="s2">&quot;LeftY &gt; 50%&quot;</span><span class="p">,</span> <span class="s2">&quot;Down&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-33" name="__codelineno-13-33" href="#__codelineno-13-33"></a><span class="n">bind</span><span class="p">(</span><span class="s2">&quot;LeftX &lt; -50%&quot;</span><span class="p">,</span> <span class="s2">&quot;Left&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-34" name="__codelineno-13-34" href="#__codelineno-13-34"></a><span class="n">bind</span><span class="p">(</span><span class="s2">&quot;LeftX &gt; 50%&quot;</span><span class="p">,</span> <span class="s2">&quot;Right&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-35" name="__codelineno-13-35" href="#__codelineno-13-35"></a>
+<a id="__codelineno-13-36" name="__codelineno-13-36" href="#__codelineno-13-36"></a><span class="n">padforge</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c"># The left stick as W, A, S and D, for a game that takes only keys. Each</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="c"># direction holds a button of a controller of the script&#39;s own while the</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c"># stick is past 50% that way: PowerShell has no command of its own that</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="c"># presses a key, so map the four buttons to keys on PadForge&#39;s Devices</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c"># page. Needs Send Inputs.</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="nb">Import-Module</span> <span class="n">PadForge</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="nv">$keys</span> <span class="p">=</span> <span class="nb">Add-PadForgeController</span> <span class="n">stickkeys</span> <span class="s1">&#39;Stick Keys&#39;</span> <span class="n">-Buttons</span> <span class="n">W</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">D</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="nv">$pad</span> <span class="p">=</span> <span class="nb">Get-PadForgeDevice</span> <span class="n">gamepad</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="c"># &quot;~&quot; leaves the stick to the game as well.</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;~LeftY &lt; -50%&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$keys</span><span class="p">.</span><span class="n">W</span> <span class="p">=</span> <span class="nv">$true</span> <span class="p">})</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;~LeftY &lt; -50% up&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$keys</span><span class="p">.</span><span class="n">W</span> <span class="p">=</span> <span class="nv">$false</span> <span class="p">})</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;~LeftY &gt; 50%&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$keys</span><span class="p">.</span><span class="n">S</span> <span class="p">=</span> <span class="nv">$true</span> <span class="p">})</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;~LeftY &gt; 50% up&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$keys</span><span class="p">.</span><span class="n">S</span> <span class="p">=</span> <span class="nv">$false</span> <span class="p">})</span>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;~LeftX &lt; -50%&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$keys</span><span class="p">.</span><span class="n">A</span> <span class="p">=</span> <span class="nv">$true</span> <span class="p">})</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;~LeftX &lt; -50% up&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$keys</span><span class="p">.</span><span class="n">A</span> <span class="p">=</span> <span class="nv">$false</span> <span class="p">})</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;~LeftX &gt; 50%&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$keys</span><span class="p">.</span><span class="n">D</span> <span class="p">=</span> <span class="nv">$true</span> <span class="p">})</span>
+<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;~LeftX &gt; 50% up&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$keys</span><span class="p">.</span><span class="n">D</span> <span class="p">=</span> <span class="nv">$false</span> <span class="p">})</span>
+<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>
+<a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a><span class="nb">Wait-PadForge</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="a-stick-as-the-mouse">A stick as the mouse<a class="headerlink" href="#a-stick-as-the-mouse" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:3"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><input id="__tabbed_6_3" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">AutoHotkey</label><label for="__tabbed_6_2">Python</label><label for="__tabbed_6_3">PowerShell</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1">; The right stick moves the mouse, faster the further it goes, and the</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="c1">; right shoulder clicks. A read of the stick costs nothing: the library</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1">; keeps the pad&#39;s whole state. Needs Send Inputs, since the shoulder is</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="c1">; taken from the game.</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="n">#Requires</span> <span class="n">AutoHotkey</span> <span class="n">v2</span><span class="o">.</span><span class="mi">0</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="nb">#Include</span> <span class="o">&lt;</span><span class="n">PadForge</span><span class="o">&gt;</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="n">pad</span> <span class="o">:=</span> <span class="n">PadForge</span><span class="o">.</span><span class="n">Device</span><span class="p">(</span><span class="s">&quot;gamepad&quot;</span><span class="p">)</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="n">pad</span><span class="o">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s">&quot;RightShoulder&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">Click</span><span class="p">())</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="nb">SetTimer</span><span class="p">(</span><span class="n">Aim</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="n">Aim</span><span class="p">()</span> <span class="p">{</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>    <span class="n">x</span> <span class="o">:=</span> <span class="n">pad</span><span class="o">.</span><span class="n">RightX</span><span class="p">,</span> <span class="n">y</span> <span class="o">:=</span> <span class="n">pad</span><span class="o">.</span><span class="n">RightY</span>
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>    <span class="n">if</span> <span class="p">(</span><span class="n">x</span> <span class="o">=</span> <span class="s">&quot;&quot;</span><span class="p">)</span><span class="c1">                 ; not connected</span>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>        <span class="nb">return</span>
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>    <span class="n">if</span> <span class="p">(</span><span class="nf">Abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">10</span> <span class="o">||</span> <span class="nf">Abs</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">)</span>
+<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>        <span class="nb">MouseMove</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="nf">Abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="mi">500</span><span class="p">,</span> <span class="n">y</span> <span class="o">*</span> <span class="nf">Abs</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">/</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s">&quot;R&quot;</span><span class="p">)</span>
+<a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="p">}</span>
+<a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a>
+<a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a><span class="n">Persistent</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># The right stick aims, faster the further it goes, and the right shoulder</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="c1"># fires. The AutoHotkey example moves the mouse and clicks. Python has no</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c1"># built-in for that, so this one drives a controller of the script&#39;s own:</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="c1"># map its Aim X and Aim Y to a game&#39;s camera on PadForge&#39;s Devices page. A</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="c1"># read of the stick costs nothing: the library keeps the pad&#39;s whole state.</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="c1"># Needs Send Inputs, since the shoulder is taken from the game.</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="kn">import</span><span class="w"> </span><span class="nn">padforge</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="n">aim</span> <span class="o">=</span> <span class="n">padforge</span><span class="o">.</span><span class="n">add_controller</span><span class="p">(</span><span class="s2">&quot;pyaim&quot;</span><span class="p">,</span> <span class="s2">&quot;Aim Pad&quot;</span><span class="p">,</span> <span class="n">buttons</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Fire&quot;</span><span class="p">],</span> <span class="n">axes</span><span class="o">=</span><span class="p">[{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Aim X&quot;</span><span class="p">},</span> <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Aim Y&quot;</span><span class="p">}])</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a><span class="n">pad</span> <span class="o">=</span> <span class="n">padforge</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">&quot;gamepad&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="n">pad</span><span class="o">.</span><span class="n">hotkey</span><span class="p">(</span><span class="s2">&quot;RightShoulder&quot;</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">aim</span><span class="o">.</span><span class="n">tap</span><span class="p">(</span><span class="s2">&quot;Fire&quot;</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>
+<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a><span class="k">def</span><span class="w"> </span><span class="nf">curve</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>    <span class="c1"># Nothing near the center, then faster the further the stick goes.</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>    <span class="k">return</span> <span class="mi">0</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">10</span> <span class="k">else</span> <span class="n">v</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">/</span> <span class="mi">100</span>
+<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>
+<a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a>
+<a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a><span class="n">last</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a>    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">pad</span><span class="o">.</span><span class="n">RightX</span><span class="p">,</span> <span class="n">pad</span><span class="o">.</span><span class="n">RightY</span>
+<a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a>    <span class="k">if</span> <span class="n">x</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>               <span class="c1"># None while the pad is not connected</span>
+<a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a>        <span class="n">now</span> <span class="o">=</span> <span class="p">(</span><span class="n">curve</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">curve</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>
+<a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a>        <span class="k">if</span> <span class="n">now</span> <span class="o">!=</span> <span class="n">last</span><span class="p">:</span>
+<a id="__codelineno-16-27" name="__codelineno-16-27" href="#__codelineno-16-27"></a>            <span class="n">aim</span><span class="o">.</span><span class="n">hold</span><span class="p">(</span><span class="s2">&quot;AimX&quot;</span><span class="p">,</span> <span class="n">now</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;AimY&quot;</span><span class="p">,</span> <span class="n">now</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-16-28" name="__codelineno-16-28" href="#__codelineno-16-28"></a>            <span class="n">last</span> <span class="o">=</span> <span class="n">now</span>
+<a id="__codelineno-16-29" name="__codelineno-16-29" href="#__codelineno-16-29"></a>    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.01</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c"># The right stick aims, faster the further it goes, and the right shoulder</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="c"># fires. PowerShell has no command of its own that moves the mouse, so this</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c"># script drives a controller of its own instead: map its Aim X and Aim Y to</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="c"># the game&#39;s aim on PadForge&#39;s Devices page. A read of the stick costs</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c"># nothing: the library keeps the pad&#39;s whole state. Needs Send Inputs,</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="c"># since the shoulder is taken from the game.</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="nb">Import-Module</span> <span class="n">PadForge</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="nv">$aim</span> <span class="p">=</span> <span class="nb">Add-PadForgeController</span> <span class="n">aimpad</span> <span class="s1">&#39;Aim Pad&#39;</span> <span class="n">-Buttons</span> <span class="n">Fire</span> <span class="n">-Axes</span> <span class="p">@{</span> <span class="n">name</span> <span class="p">=</span> <span class="s1">&#39;Aim X&#39;</span> <span class="p">},</span> <span class="p">@{</span> <span class="n">name</span> <span class="p">=</span> <span class="s1">&#39;Aim Y&#39;</span> <span class="p">}</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="nv">$pad</span> <span class="p">=</span> <span class="nb">Get-PadForgeDevice</span> <span class="n">gamepad</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;RightShoulder&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$aim</span><span class="p">.</span><span class="n">Tap</span><span class="p">(</span><span class="s1">&#39;Fire&#39;</span><span class="p">,</span> <span class="n">50</span><span class="p">)</span> <span class="p">})</span>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="k">while</span> <span class="p">(</span><span class="nv">$true</span><span class="p">)</span> <span class="p">{</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>    <span class="nv">$x</span> <span class="p">=</span> <span class="nv">$pad</span><span class="p">.</span><span class="n">RightX</span>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>    <span class="nv">$y</span> <span class="p">=</span> <span class="nv">$pad</span><span class="p">.</span><span class="n">RightY</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>    <span class="k">if</span> <span class="p">(</span><span class="nv">$null</span> <span class="o">-ne</span> <span class="nv">$x</span><span class="p">)</span> <span class="p">{</span>
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>        <span class="c"># Past a tenth of the way, the further the stick goes the faster.</span>
+<a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>        <span class="k">if</span> <span class="p">(</span><span class="no">[Math]</span><span class="p">::</span><span class="n">Abs</span><span class="p">(</span><span class="nv">$x</span><span class="p">)</span> <span class="o">-le</span> <span class="n">10</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$x</span> <span class="p">=</span> <span class="n">0</span> <span class="p">}</span>
+<a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a>        <span class="k">if</span> <span class="p">(</span><span class="no">[Math]</span><span class="p">::</span><span class="n">Abs</span><span class="p">(</span><span class="nv">$y</span><span class="p">)</span> <span class="o">-le</span> <span class="n">10</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$y</span> <span class="p">=</span> <span class="n">0</span> <span class="p">}</span>
+<a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a>        <span class="nv">$aim</span><span class="p">.</span><span class="n">Hold</span><span class="p">(</span><span class="s1">&#39;AimX&#39;</span><span class="p">,</span> <span class="nv">$x</span> <span class="p">*</span> <span class="no">[Math]</span><span class="p">::</span><span class="n">Abs</span><span class="p">(</span><span class="nv">$x</span><span class="p">)</span> <span class="p">/</span> <span class="n">100</span><span class="p">,</span> <span class="s1">&#39;AimY&#39;</span><span class="p">,</span> <span class="nv">$y</span> <span class="p">*</span> <span class="no">[Math]</span><span class="p">::</span><span class="n">Abs</span><span class="p">(</span><span class="nv">$y</span><span class="p">)</span> <span class="p">/</span> <span class="n">100</span><span class="p">)</span>
+<a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a>    <span class="p">}</span>
+<a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a>    <span class="nb">Wait-PadForge</span> <span class="n">-Seconds</span> <span class="n">0</span><span class="p">.</span><span class="n">01</span>
+<a id="__codelineno-17-23" name="__codelineno-17-23" href="#__codelineno-17-23"></a><span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="events-and-a-value-for-a-macro">Events and a value for a macro<a class="headerlink" href="#events-and-a-value-for-a-macro" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:3"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><input id="__tabbed_7_3" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">AutoHotkey</label><label for="__tabbed_7_2">Python</label><label for="__tabbed_7_3">PowerShell</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1">; What happens in PadForge, and a value for a macro: a device that comes</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="c1">; or goes and a profile that changes show in a tooltip, and the left</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="c1">; trigger&#39;s pull is handed to Custom Expression triggers as &quot;pull&quot;.</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="c1">; Needs Read, and Send Inputs for the value.</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="n">#Requires</span> <span class="n">AutoHotkey</span> <span class="n">v2</span><span class="o">.</span><span class="mi">0</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="nb">#Include</span> <span class="o">&lt;</span><span class="n">PadForge</span><span class="o">&gt;</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="n">PadForge</span><span class="o">.</span><span class="n">OnDevice</span><span class="p">((</span><span class="n">id</span><span class="p">,</span> <span class="n">online</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">ToolTip</span><span class="p">(</span><span class="n">id</span> <span class="p">(</span><span class="n">online</span> <span class="o">?</span> <span class="s">&quot; connected&quot;</span> <span class="o">:</span> <span class="s">&quot; disconnected&quot;</span><span class="p">)))</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="n">PadForge</span><span class="o">.</span><span class="n">OnProfile</span><span class="p">((</span><span class="n">name</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">ToolTip</span><span class="p">(</span><span class="s">&quot;Profile: &quot;</span> <span class="n">name</span><span class="p">))</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="n">pad</span> <span class="o">:=</span> <span class="n">PadForge</span><span class="o">.</span><span class="n">Device</span><span class="p">(</span><span class="s">&quot;gamepad&quot;</span><span class="p">)</span>
+<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a><span class="n">pad</span><span class="o">.</span><span class="n">OnChange</span><span class="p">(</span><span class="s">&quot;LeftTrigger&quot;</span><span class="p">,</span> <span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">PadForge</span><span class="o">.</span><span class="n">SetValue</span><span class="p">(</span><span class="s">&quot;pull&quot;</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
+<a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a><span class="n">pad</span><span class="o">.</span><span class="n">OnConnect</span><span class="p">((</span><span class="n">connected</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">ToolTip</span><span class="p">(</span><span class="n">pad</span><span class="o">.</span><span class="n">Name</span> <span class="p">(</span><span class="n">connected</span> <span class="o">?</span> <span class="s">&quot; is here&quot;</span> <span class="o">:</span> <span class="s">&quot; went&quot;</span><span class="p">)))</span>
+<a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>
+<a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a><span class="n">Persistent</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># What happens in PadForge, and a value for a macro: a device that comes</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="c1"># or goes and a profile that changes are printed, and the left trigger&#39;s</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="c1"># pull is handed to Custom Expression triggers as &quot;pull&quot;. Needs Read, and</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="c1"># Send Inputs for the value.</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">padforge</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="k">def</span><span class="w"> </span><span class="nf">device_changed</span><span class="p">(</span><span class="n">device_id</span><span class="p">,</span> <span class="n">online</span><span class="p">):</span>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">device_id</span><span class="p">,</span> <span class="s2">&quot;connected&quot;</span> <span class="k">if</span> <span class="n">online</span> <span class="k">else</span> <span class="s2">&quot;disconnected&quot;</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="n">padforge</span><span class="o">.</span><span class="n">on_device</span><span class="p">(</span><span class="n">device_changed</span><span class="p">)</span>
+<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="n">padforge</span><span class="o">.</span><span class="n">on_profile</span><span class="p">(</span><span class="k">lambda</span> <span class="n">name</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Profile:&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>
+<a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a><span class="n">pad</span> <span class="o">=</span> <span class="n">padforge</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">&quot;gamepad&quot;</span><span class="p">)</span>
+<a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a><span class="n">pad</span><span class="o">.</span><span class="n">on_change</span><span class="p">(</span><span class="s2">&quot;LeftTrigger&quot;</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="n">padforge</span><span class="o">.</span><span class="n">set_value</span><span class="p">(</span><span class="s2">&quot;pull&quot;</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
+<a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a><span class="n">pad</span><span class="o">.</span><span class="n">on_connect</span><span class="p">(</span><span class="k">lambda</span> <span class="n">connected</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">pad</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;is here&quot;</span> <span class="k">if</span> <span class="n">connected</span> <span class="k">else</span> <span class="s2">&quot;went&quot;</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a>
+<a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a><span class="n">padforge</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c"># What happens in PadForge, and a value for a macro: a device that comes</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="c"># or goes and a profile that changes show on the console, and the left</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="c"># trigger&#39;s pull is handed to Custom Expression triggers as &quot;pull&quot;.</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="c"># Needs Read, and Send Inputs for the value.</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="nb">Import-Module</span> <span class="n">PadForge</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="nb">Register-PadForgeDeviceChange</span> <span class="p">{</span> <span class="k">param</span><span class="p">(</span><span class="nv">$id</span><span class="p">,</span> <span class="nv">$online</span><span class="p">)</span> <span class="nb">Write-Host</span> <span class="p">(</span><span class="nv">$id</span> <span class="p">+</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$online</span><span class="p">)</span> <span class="p">{</span> <span class="s1">&#39; connected&#39;</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">&#39; disconnected&#39;</span> <span class="p">}))</span> <span class="p">}</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="nb">Register-PadForgeProfile</span> <span class="p">{</span> <span class="k">param</span><span class="p">(</span><span class="nv">$name</span><span class="p">)</span> <span class="nb">Write-Host</span> <span class="s2">&quot;Profile: $name&quot;</span> <span class="p">}</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="nv">$pad</span> <span class="p">=</span> <span class="nb">Get-PadForgeDevice</span> <span class="n">gamepad</span>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">OnChange</span><span class="p">(</span><span class="s1">&#39;LeftTrigger&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="k">param</span><span class="p">(</span><span class="nv">$value</span><span class="p">)</span> <span class="nb">Set-PadForgeValue</span> <span class="n">pull</span> <span class="nv">$value</span> <span class="p">})</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">OnConnect</span><span class="p">({</span> <span class="k">param</span><span class="p">(</span><span class="nv">$connected</span><span class="p">)</span> <span class="nb">Write-Host</span> <span class="p">(</span><span class="nv">$pad</span><span class="p">.</span><span class="n">Name</span> <span class="p">+</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$connected</span><span class="p">)</span> <span class="p">{</span> <span class="s1">&#39; is here&#39;</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s1">&#39; went&#39;</span> <span class="p">}))</span> <span class="p">})</span>
+<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>
+<a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a><span class="nb">Wait-PadForge</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="a-controller-of-its-own">A controller of its own<a class="headerlink" href="#a-controller-of-its-own" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:3"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><input id="__tabbed_8_3" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">AutoHotkey</label><label for="__tabbed_8_2">Python</label><label for="__tabbed_8_3">PowerShell</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1">; A controller of the script&#39;s own: a wheel that a pad&#39;s shoulders turn and</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="c1">; its triggers drive, with a battery, motion and a touchpad, which hears the</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="c1">; game&#39;s rumble. Map it on PadForge&#39;s Devices page like any other. Needs</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="c1">; Send Inputs.</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="n">#Requires</span> <span class="n">AutoHotkey</span> <span class="n">v2</span><span class="o">.</span><span class="mi">0</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="nb">#Include</span> <span class="o">&lt;</span><span class="n">PadForge</span><span class="o">&gt;</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="n">wheel</span> <span class="o">:=</span> <span class="n">PadForge</span><span class="o">.</span><span class="n">AddController</span><span class="p">(</span><span class="s">&quot;padwheel&quot;</span><span class="p">,</span> <span class="s">&quot;Pad Wheel&quot;</span><span class="p">,</span> <span class="p">{</span>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>    <span class="nl">Buttons:</span> <span class="p">[</span><span class="s">&quot;Shift Up&quot;</span><span class="p">,</span> <span class="s">&quot;Shift Down&quot;</span><span class="p">],</span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>    <span class="nl">Axes:</span> <span class="p">[{</span><span class="n">name</span><span class="o">:</span> <span class="s">&quot;Steer&quot;</span><span class="p">},</span> <span class="p">{</span><span class="n">name</span><span class="o">:</span> <span class="s">&quot;Gas&quot;</span><span class="p">,</span> <span class="n">rest</span><span class="o">:</span> <span class="mi">0</span><span class="p">},</span> <span class="p">{</span><span class="n">name</span><span class="o">:</span> <span class="s">&quot;Brake&quot;</span><span class="p">,</span> <span class="n">rest</span><span class="o">:</span> <span class="mi">0</span><span class="p">}],</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>    <span class="nl">Gyro:</span> <span class="nv">true</span><span class="p">,</span> <span class="n">Touchpads</span><span class="o">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">Battery</span><span class="o">:</span> <span class="nv">true</span><span class="p">,</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>    <span class="nl">Feedback:</span> <span class="p">[</span><span class="s">&quot;rumble&quot;</span><span class="p">,</span> <span class="s">&quot;trigfx&quot;</span><span class="p">]})</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="n">wheel</span><span class="o">.</span><span class="n">Battery</span> <span class="o">:=</span> <span class="mi">100</span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="n">wheel</span><span class="o">.</span><span class="n">OnRumble</span><span class="p">((</span><span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">ToolTip</span><span class="p">(</span><span class="s">&quot;rumble &quot;</span> <span class="n">low</span> <span class="s">&quot; &quot;</span> <span class="n">high</span><span class="p">))</span>
+<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a>
+<a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a><span class="n">pad</span> <span class="o">:=</span> <span class="n">PadForge</span><span class="o">.</span><span class="n">Device</span><span class="p">(</span><span class="s">&quot;gamepad&quot;</span><span class="p">)</span>
+<a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a><span class="n">pad</span><span class="o">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s">&quot;LeftShoulder&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">wheel</span><span class="o">.</span><span class="n">Steer</span> <span class="o">:=</span> <span class="n">Max</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="n">wheel</span><span class="o">.</span><span class="n">Steer</span> <span class="o">-</span> <span class="mi">10</span><span class="p">))</span>
+<a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a><span class="n">pad</span><span class="o">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s">&quot;RightShoulder&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">wheel</span><span class="o">.</span><span class="n">Steer</span> <span class="o">:=</span> <span class="n">Min</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">wheel</span><span class="o">.</span><span class="n">Steer</span> <span class="o">+</span> <span class="mi">10</span><span class="p">))</span>
+<a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a><span class="n">pad</span><span class="o">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s">&quot;Y&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">wheel</span><span class="o">.</span><span class="n">Tap</span><span class="p">(</span><span class="s">&quot;ShiftUp&quot;</span><span class="p">,</span> <span class="mi">80</span><span class="p">))</span>
+<a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a><span class="n">pad</span><span class="o">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s">&quot;A&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">wheel</span><span class="o">.</span><span class="n">Tap</span><span class="p">(</span><span class="s">&quot;ShiftDown&quot;</span><span class="p">,</span> <span class="mi">80</span><span class="p">))</span>
+<a id="__codelineno-21-21" name="__codelineno-21-21" href="#__codelineno-21-21"></a><span class="n">pad</span><span class="o">.</span><span class="n">OnChange</span><span class="p">(</span><span class="s">&quot;RightTrigger&quot;</span><span class="p">,</span> <span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">wheel</span><span class="o">.</span><span class="n">Gas</span> <span class="o">:=</span> <span class="n">value</span><span class="p">)</span>
+<a id="__codelineno-21-22" name="__codelineno-21-22" href="#__codelineno-21-22"></a><span class="n">pad</span><span class="o">.</span><span class="n">OnChange</span><span class="p">(</span><span class="s">&quot;LeftTrigger&quot;</span><span class="p">,</span> <span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="o">*</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">wheel</span><span class="o">.</span><span class="n">Brake</span> <span class="o">:=</span> <span class="n">value</span><span class="p">)</span>
+<a id="__codelineno-21-23" name="__codelineno-21-23" href="#__codelineno-21-23"></a>
+<a id="__codelineno-21-24" name="__codelineno-21-24" href="#__codelineno-21-24"></a><span class="n">Persistent</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># A controller of the script&#39;s own: a wheel that a pad&#39;s shoulders turn and</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="c1"># its triggers drive, with a battery, motion and a touchpad, which hears the</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="c1"># game&#39;s rumble. Map it on PadForge&#39;s Devices page like any other. Needs</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="c1"># Send Inputs.</span>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">padforge</span>
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="n">wheel</span> <span class="o">=</span> <span class="n">padforge</span><span class="o">.</span><span class="n">add_controller</span><span class="p">(</span>
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>    <span class="s2">&quot;padwheel&quot;</span><span class="p">,</span> <span class="s2">&quot;Pad Wheel&quot;</span><span class="p">,</span>
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>    <span class="n">buttons</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Shift Up&quot;</span><span class="p">,</span> <span class="s2">&quot;Shift Down&quot;</span><span class="p">],</span>
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>    <span class="n">axes</span><span class="o">=</span><span class="p">[{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Steer&quot;</span><span class="p">},</span> <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Gas&quot;</span><span class="p">,</span> <span class="s2">&quot;rest&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span> <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Brake&quot;</span><span class="p">,</span> <span class="s2">&quot;rest&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">}],</span>
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>    <span class="n">gyro</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">touchpads</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">battery</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>    <span class="n">feedback</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;rumble&quot;</span><span class="p">,</span> <span class="s2">&quot;trigfx&quot;</span><span class="p">])</span>
+<a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a><span class="n">wheel</span><span class="o">.</span><span class="n">battery</span> <span class="o">=</span> <span class="mi">100</span>
+<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a><span class="n">wheel</span><span class="o">.</span><span class="n">on_rumble</span><span class="p">(</span><span class="k">lambda</span> <span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;rumble&quot;</span><span class="p">,</span> <span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a>
+<a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a><span class="n">pad</span> <span class="o">=</span> <span class="n">padforge</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">&quot;gamepad&quot;</span><span class="p">)</span>
+<a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a>
+<a id="__codelineno-22-18" name="__codelineno-22-18" href="#__codelineno-22-18"></a>
+<a id="__codelineno-22-19" name="__codelineno-22-19" href="#__codelineno-22-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">steer</span><span class="p">(</span><span class="n">by</span><span class="p">):</span>
+<a id="__codelineno-22-20" name="__codelineno-22-20" href="#__codelineno-22-20"></a>    <span class="n">wheel</span><span class="o">.</span><span class="n">Steer</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">wheel</span><span class="o">.</span><span class="n">Steer</span> <span class="o">+</span> <span class="n">by</span><span class="p">))</span>
+<a id="__codelineno-22-21" name="__codelineno-22-21" href="#__codelineno-22-21"></a>
+<a id="__codelineno-22-22" name="__codelineno-22-22" href="#__codelineno-22-22"></a>
+<a id="__codelineno-22-23" name="__codelineno-22-23" href="#__codelineno-22-23"></a><span class="k">def</span><span class="w"> </span><span class="nf">gas</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<a id="__codelineno-22-24" name="__codelineno-22-24" href="#__codelineno-22-24"></a>    <span class="n">wheel</span><span class="o">.</span><span class="n">Gas</span> <span class="o">=</span> <span class="n">value</span>
+<a id="__codelineno-22-25" name="__codelineno-22-25" href="#__codelineno-22-25"></a>
+<a id="__codelineno-22-26" name="__codelineno-22-26" href="#__codelineno-22-26"></a>
+<a id="__codelineno-22-27" name="__codelineno-22-27" href="#__codelineno-22-27"></a><span class="k">def</span><span class="w"> </span><span class="nf">brake</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<a id="__codelineno-22-28" name="__codelineno-22-28" href="#__codelineno-22-28"></a>    <span class="n">wheel</span><span class="o">.</span><span class="n">Brake</span> <span class="o">=</span> <span class="n">value</span>
+<a id="__codelineno-22-29" name="__codelineno-22-29" href="#__codelineno-22-29"></a>
+<a id="__codelineno-22-30" name="__codelineno-22-30" href="#__codelineno-22-30"></a>
+<a id="__codelineno-22-31" name="__codelineno-22-31" href="#__codelineno-22-31"></a><span class="n">pad</span><span class="o">.</span><span class="n">hotkey</span><span class="p">(</span><span class="s2">&quot;LeftShoulder&quot;</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">steer</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">))</span>
+<a id="__codelineno-22-32" name="__codelineno-22-32" href="#__codelineno-22-32"></a><span class="n">pad</span><span class="o">.</span><span class="n">hotkey</span><span class="p">(</span><span class="s2">&quot;RightShoulder&quot;</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">steer</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+<a id="__codelineno-22-33" name="__codelineno-22-33" href="#__codelineno-22-33"></a><span class="n">pad</span><span class="o">.</span><span class="n">hotkey</span><span class="p">(</span><span class="s2">&quot;Y&quot;</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">wheel</span><span class="o">.</span><span class="n">tap</span><span class="p">(</span><span class="s2">&quot;ShiftUp&quot;</span><span class="p">,</span> <span class="mi">80</span><span class="p">))</span>
+<a id="__codelineno-22-34" name="__codelineno-22-34" href="#__codelineno-22-34"></a><span class="n">pad</span><span class="o">.</span><span class="n">hotkey</span><span class="p">(</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">wheel</span><span class="o">.</span><span class="n">tap</span><span class="p">(</span><span class="s2">&quot;ShiftDown&quot;</span><span class="p">,</span> <span class="mi">80</span><span class="p">))</span>
+<a id="__codelineno-22-35" name="__codelineno-22-35" href="#__codelineno-22-35"></a><span class="n">pad</span><span class="o">.</span><span class="n">on_change</span><span class="p">(</span><span class="s2">&quot;RightTrigger&quot;</span><span class="p">,</span> <span class="n">gas</span><span class="p">)</span>
+<a id="__codelineno-22-36" name="__codelineno-22-36" href="#__codelineno-22-36"></a><span class="n">pad</span><span class="o">.</span><span class="n">on_change</span><span class="p">(</span><span class="s2">&quot;LeftTrigger&quot;</span><span class="p">,</span> <span class="n">brake</span><span class="p">)</span>
+<a id="__codelineno-22-37" name="__codelineno-22-37" href="#__codelineno-22-37"></a>
+<a id="__codelineno-22-38" name="__codelineno-22-38" href="#__codelineno-22-38"></a><span class="n">padforge</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c"># A controller of the script&#39;s own: a wheel that a pad&#39;s shoulders turn and</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="c"># its triggers drive, with a battery, motion and a touchpad, which hears the</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="c"># game&#39;s rumble. Map it on PadForge&#39;s Devices page like any other. Needs</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="c"># Send Inputs.</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="nb">Import-Module</span> <span class="n">PadForge</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="nv">$wheel</span> <span class="p">=</span> <span class="nb">Add-PadForgeController</span> <span class="n">padwheel</span> <span class="s1">&#39;Pad Wheel&#39;</span> <span class="n">-Buttons</span> <span class="s1">&#39;Shift Up&#39;</span><span class="p">,</span> <span class="s1">&#39;Shift Down&#39;</span> <span class="p">`</span>
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>    <span class="n">-Axes</span> <span class="p">@{</span> <span class="n">name</span> <span class="p">=</span> <span class="s1">&#39;Steer&#39;</span> <span class="p">},</span> <span class="p">@{</span> <span class="n">name</span> <span class="p">=</span> <span class="s1">&#39;Gas&#39;</span><span class="p">;</span> <span class="n">rest</span> <span class="p">=</span> <span class="n">0</span> <span class="p">},</span> <span class="p">@{</span> <span class="n">name</span> <span class="p">=</span> <span class="s1">&#39;Brake&#39;</span><span class="p">;</span> <span class="n">rest</span> <span class="p">=</span> <span class="n">0</span> <span class="p">}</span> <span class="p">`</span>
+<a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>    <span class="n">-Gyro</span> <span class="n">-Touchpads</span> <span class="n">2</span> <span class="n">-Battery</span> <span class="n">-Feedback</span> <span class="n">rumble</span><span class="p">,</span> <span class="n">trigfx</span>
+<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="nv">$wheel</span><span class="p">.</span><span class="n">Battery</span> <span class="p">=</span> <span class="n">100</span>
+<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="nv">$wheel</span><span class="p">.</span><span class="n">OnRumble</span><span class="p">({</span> <span class="k">param</span><span class="p">(</span><span class="nv">$low</span><span class="p">,</span> <span class="nv">$high</span><span class="p">)</span> <span class="nb">Write-Host</span> <span class="s2">&quot;rumble $low $high&quot;</span> <span class="p">})</span>
+<a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a>
+<a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="nv">$pad</span> <span class="p">=</span> <span class="nb">Get-PadForgeDevice</span> <span class="n">gamepad</span>
+<a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;LeftShoulder&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$wheel</span><span class="p">.</span><span class="n">Steer</span> <span class="p">=</span> <span class="no">[Math]</span><span class="p">::</span><span class="n">Max</span><span class="p">(-</span><span class="n">100</span><span class="p">,</span> <span class="nv">$wheel</span><span class="p">.</span><span class="n">Steer</span> <span class="p">-</span> <span class="n">10</span><span class="p">)</span> <span class="p">})</span>
+<a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;RightShoulder&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$wheel</span><span class="p">.</span><span class="n">Steer</span> <span class="p">=</span> <span class="no">[Math]</span><span class="p">::</span><span class="n">Min</span><span class="p">(</span><span class="n">100</span><span class="p">,</span> <span class="nv">$wheel</span><span class="p">.</span><span class="n">Steer</span> <span class="p">+</span> <span class="n">10</span><span class="p">)</span> <span class="p">})</span>
+<a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;Y&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$wheel</span><span class="p">.</span><span class="n">Tap</span><span class="p">(</span><span class="s1">&#39;ShiftUp&#39;</span><span class="p">,</span> <span class="n">80</span><span class="p">)</span> <span class="p">})</span>
+<a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">Hotkey</span><span class="p">(</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="nv">$wheel</span><span class="p">.</span><span class="n">Tap</span><span class="p">(</span><span class="s1">&#39;ShiftDown&#39;</span><span class="p">,</span> <span class="n">80</span><span class="p">)</span> <span class="p">})</span>
+<a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">OnChange</span><span class="p">(</span><span class="s1">&#39;RightTrigger&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="k">param</span><span class="p">(</span><span class="nv">$value</span><span class="p">)</span> <span class="nv">$wheel</span><span class="p">.</span><span class="n">Gas</span> <span class="p">=</span> <span class="nv">$value</span> <span class="p">})</span>
+<a id="__codelineno-23-19" name="__codelineno-23-19" href="#__codelineno-23-19"></a><span class="nv">$pad</span><span class="p">.</span><span class="n">OnChange</span><span class="p">(</span><span class="s1">&#39;LeftTrigger&#39;</span><span class="p">,</span> <span class="p">{</span> <span class="k">param</span><span class="p">(</span><span class="nv">$value</span><span class="p">)</span> <span class="nv">$wheel</span><span class="p">.</span><span class="n">Brake</span> <span class="p">=</span> <span class="nv">$value</span> <span class="p">})</span>
+<a id="__codelineno-23-20" name="__codelineno-23-20" href="#__codelineno-23-20"></a>
+<a id="__codelineno-23-21" name="__codelineno-23-21" href="#__codelineno-23-21"></a><span class="nb">Wait-PadForge</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>See also: <a href="../automation/">Automation</a>, <a href="../plugins/">Plugins</a>, <a href="../../reference/command-line/">Command Line</a>.</p>
+<hr />
+<p><em>Last updated for PadForge 6.1.0.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../plugins/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Plugins">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Plugins
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../problem-recorder/" class="md-footer__link md-footer__link--next" aria-label="Next: Problem Recorder">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Problem Recorder
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <nav class="product-footer-nav md-grid" aria-label="Site sections">
+    <a href="/">Home</a><a href="/press/">Press</a><a href="/specs.html">Specifications</a><a href="/docs/">Documentation</a>
+  </nav>
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

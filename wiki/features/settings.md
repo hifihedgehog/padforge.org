@@ -32,7 +32,7 @@ A dropdown at the top of the page lists each language under its own name, with i
 
 With no language picked, PadForge follows the Windows display language: its own translation, else the one its speakers read. Austrian German reads German, Taiwanese Chinese reads Traditional Chinese, and Norwegian Bokmål and Nynorsk read Norwegian. English reads British English in the regions whose English follows British conventions, such as the United Kingdom, Ireland, Australia, New Zealand, India and South Africa, and American English everywhere else. A language with no translation shows American English.
 
-The interface comes in 109 languages, 42 of them complete. A partial translation shows English wherever it has no string: its translator left out what could not be worded correctly rather than make it up. British English holds only the strings it writes differently and reads the American text for the rest. No native speaker has reviewed the translations.
+The interface comes in 112 languages, 46 of them complete. A partial translation shows English wherever it has no string: its translator left out what could not be worded correctly rather than make it up. British English holds only the strings it writes differently and reads the American text for the rest. Galactic Basic is the American text drawn in the Aurebesh alphabet. The language list keeps every name readable under every language: each own name in its language's letters, Galactic Basic's in Aurebesh, and the English name beside it in Latin letters. No native speaker has reviewed the translations.
 
 Arabic, Central Kurdish, Persian and Urdu lay the interface out right to left. Controller drawings, curves and other pictures keep their left-to-right layout, so a left stick stays on the left. The touchpad overlay, the on-screen menus and the light gun's calibration window stay left to right whole.
 
@@ -40,117 +40,120 @@ Arabic, Central Kurdish, Persian and Urdu lay the interface out right to left. C
 
 | Language | Own name | Tag | Strings |
 |---|---|---|---|
-| Afrikaans | Afrikaans | `af` | 4689 of 5470 |
-| Albanian | Shqip | `sq` | 4806 of 5470 |
-| Amharic | አማርኛ | `am` | 4832 of 5470 |
-| Arabic | العربية | `ar` | 4871 of 5470, right to left |
-| Armenian | Հայերեն | `hy` | 4823 of 5470 |
-| Basque | Euskara | `eu` | 4855 of 5470 |
+| Afrikaans | Afrikaans | `af` | 6646 of 6787 |
+| Albanian | Shqip | `sq` | 6745 of 6787 |
+| Amharic | አማርኛ | `am` | 6719 of 6787 |
+| Arabic | العربية | `ar` | 6773 of 6787, right to left |
+| Armenian | Հայերեն | `hy` | 6720 of 6787 |
+| Basque | Euskara | `eu` | 6754 of 6787 |
 | Belarusian | Беларуская | `be` | all |
 | Bengali | বাংলা | `bn` | all |
-| Bikol | Bikol | `bik` | 1158 of 5470 |
-| Bislama | Bislama | `bi` | 1605 of 5470 |
+| Bikol | Bikol | `bik` | 5574 of 6787 |
+| Bislama | Bislama | `bi` | 5985 of 6787 |
 | Bulgarian | Български | `bg` | all |
-| Burmese | မြန်မာ | `my` | 4851 of 5470 |
+| Burmese | မြန်မာ | `my` | 6740 of 6787 |
 | Cantonese (Traditional) | 廣東話（繁體） | `zh-HK` | all |
-| Cape Verdean Creole | Kabuverdianu | `kea` | 2945 of 5470 |
-| Catalan | Català | `ca` | 4870 of 5470 |
-| Cebuano | Cebuano | `ceb` | 3810 of 5470 |
-| Central Kurdish | کوردیی ناوەندی | `ckb` | 4855 of 5470, right to left |
-| Chichewa | Chichewa | `ny` | 1302 of 5470 |
-| Chinese (Pinyin) | Hànyǔ Pīnyīn | `zh-Latn` | 4780 of 5470 |
+| Cape Verdean Creole | Kabuverdianu | `kea` | 6186 of 6787 |
+| Catalan | Català | `ca` | all |
+| Cebuano | Cebuano | `ceb` | 6510 of 6787 |
+| Central Kurdish | کوردیی ناوەندی | `ckb` | 6742 of 6787, right to left |
+| Chichewa | Chichewa | `ny` | 5053 of 6787 |
+| Chinese (Pinyin) | Hànyǔ Pīnyīn | `zh-Latn` | 6765 of 6787 |
 | Chinese (Simplified) | 中文（简体） | `zh-Hans` | all |
 | Chinese (Traditional) | 中文（繁體） | `zh-Hant` | all |
-| Chuukese | Fosun Chuuk | `chk` | 529 of 5470 |
-| Croatian | Hrvatski | `hr` | 4862 of 5470 |
+| Chuukese | Fosun Chuuk | `chk` | 1612 of 6787 |
+| Croatian | Hrvatski | `hr` | 6765 of 6787 |
 | Czech | Čeština | `cs` | all |
 | Danish | Dansk | `da` | all |
 | Dutch | Nederlands | `nl` | all |
 | English (United Kingdom) | English (United Kingdom) | `en-GB` | all |
 | English (United States) | English (United States) | `en-US` | all |
-| Estonian | Eesti | `et` | 4861 of 5470 |
-| Fiji Hindi | Fiji Hindi | `hif` | 965 of 5470 |
-| Fijian | Vosa Vakaviti | `fj` | 644 of 5470 |
+| Estonian | Eesti | `et` | 6777 of 6787 |
+| Fiji Hindi | Fiji Hindi | `hif` | 6132 of 6787 |
+| Fijian | Vosa Vakaviti | `fj` | 3063 of 6787 |
 | Finnish | Suomi | `fi` | all |
 | French | Français | `fr` | all |
-| Georgian | ქართული | `ka` | 4844 of 5470 |
+| Galactic Basic (Aurebesh) | Galactic Basic | `en-Qaaa` | all |
+| Georgian | ქართული | `ka` | 6756 of 6787 |
 | German | Deutsch | `de` | all |
 | Greek | Ελληνικά | `el` | all |
-| Guarani | Avañeʼẽ | `gn` | 1101 of 5470 |
-| Gujarati | ગુજરાતી | `gu` | 4853 of 5470 |
-| Haitian Creole | Kreyòl ayisyen | `ht` | 4223 of 5470 |
-| Hawaiian | ʻŌlelo Hawaiʻi | `haw` | 933 of 5470 |
-| Hiligaynon | Hiligaynon | `hil` | 1522 of 5470 |
+| Guarani | Avañeʼẽ | `gn` | 3235 of 6787 |
+| Gujarati | ગુજરાતી | `gu` | 6780 of 6787 |
+| Haitian Creole | Kreyòl ayisyen | `ht` | 6740 of 6787 |
+| Hawaiian | ʻŌlelo Hawaiʻi | `haw` | 3103 of 6787 |
+| Hiligaynon | Hiligaynon | `hil` | 6135 of 6787 |
 | Hindi | हिन्दी | `hi` | all |
-| Hmong | Hmoob | `hmn` | 1371 of 5470 |
+| Hmong | Hmoob | `hmn` | 5248 of 6787 |
 | Hungarian | Magyar | `hu` | all |
 | Icelandic | Íslenska | `is` | all |
-| Igbo | Igbo | `ig` | 1274 of 5470 |
-| Ilocano | Ilokano | `ilo` | 1165 of 5470 |
+| Igbo | Igbo | `ig` | 4980 of 6787 |
+| Ilocano | Ilokano | `ilo` | 5444 of 6787 |
 | Indonesian | Bahasa Indonesia | `id` | all |
 | Italian | Italiano | `it` | all |
 | Japanese | 日本語 | `ja` | all |
-| Kannada | ಕನ್ನಡ | `kn` | 4828 of 5470 |
-| Kazakh | Қазақша | `kk` | 4858 of 5470 |
-| Khmer | ភាសាខ្មែរ | `km` | 4857 of 5470 |
-| Kinyarwanda | Ikinyarwanda | `rw` | 1721 of 5470 |
+| Kannada | ಕನ್ನಡ | `kn` | 6761 of 6787 |
+| Kazakh | Қазақша | `kk` | 6762 of 6787 |
+| Khmer | ភាសាខ្មែរ | `km` | 6760 of 6787 |
+| Kinyarwanda | Ikinyarwanda | `rw` | 4229 of 6787 |
+| Klingon | tlhIngan Hol | `tlh` | all |
 | Korean | 한국어 | `ko` | all |
-| Lao | ລາວ | `lo` | 4843 of 5470 |
+| Lao | ລາວ | `lo` | 6724 of 6787 |
 | Latvian | Latviešu | `lv` | all |
-| Lingala | Lingála | `ln` | 1800 of 5470 |
-| Lithuanian | Lietuvių | `lt` | 4858 of 5470 |
-| Luganda | Luganda | `lg` | 632 of 5470 |
-| Luxembourgish | Lëtzebuergesch | `lb` | 4835 of 5470 |
+| Lingala | Lingála | `ln` | 6033 of 6787 |
+| Lithuanian | Lietuvių | `lt` | 6743 of 6787 |
+| Luganda | Luganda | `lg` | 2732 of 6787 |
+| Luxembourgish | Lëtzebuergesch | `lb` | 6739 of 6787 |
 | Macedonian | Македонски | `mk` | all |
-| Malagasy | Malagasy | `mg` | 2039 of 5470 |
-| Malay | Bahasa Melayu | `ms` | 4859 of 5470 |
-| Malayalam | മലയാളം | `ml` | 4828 of 5470 |
-| Maltese | Malti | `mt` | 4792 of 5470 |
-| Marathi | मराठी | `mr` | 4843 of 5470 |
-| Mongolian | Монгол | `mn` | 4844 of 5470 |
-| Māori | Te Reo Māori | `mi` | 1849 of 5470 |
+| Malagasy | Malagasy | `mg` | 5844 of 6787 |
+| Malay | Bahasa Melayu | `ms` | 6785 of 6787 |
+| Malayalam | മലയാളം | `ml` | 6768 of 6787 |
+| Maltese | Malti | `mt` | 6715 of 6787 |
+| Marathi | मराठी | `mr` | 6771 of 6787 |
+| Mongolian | Монгол | `mn` | 6758 of 6787 |
+| Māori | Te Reo Māori | `mi` | 4845 of 6787 |
 | Nepali | नेपाली | `ne` | all |
-| Northern Sotho | Sepedi | `nso` | 1128 of 5470 |
+| Northern Sotho | Sepedi | `nso` | 3749 of 6787 |
 | Norwegian | Norsk | `no` | all |
-| Oromo | Afaan Oromoo | `om` | 1878 of 5470 |
-| Papiamento | Papiamentu | `pap` | 2622 of 5470 |
+| Oromo | Afaan Oromoo | `om` | 4263 of 6787 |
+| Papiamento | Papiamentu | `pap` | 6182 of 6787 |
 | Persian | فارسی | `fa` | all, right to left |
 | Polish | Polski | `pl` | all |
 | Portuguese (Brazil) | Português (Brasil) | `pt-BR` | all |
-| Portuguese (Portugal) | Português (Portugal) | `pt-PT` | 4863 of 5470 |
-| Quechua (Bolivia) | Qhichwa (Bolivia) | `quh` | 1445 of 5470 |
+| Portuguese (Portugal) | Português (Portugal) | `pt-PT` | 6755 of 6787 |
+| Quechua (Bolivia) | Qhichwa (Bolivia) | `quh` | 4872 of 6787 |
 | Romanian | Română | `ro` | all |
 | Russian | Русский | `ru` | all |
-| Samoan | Gagana Sāmoa | `sm` | 1075 of 5470 |
+| Samoan | Gagana Sāmoa | `sm` | 3979 of 6787 |
 | Serbian | Српски | `sr` | all |
-| Sesotho | Sesotho | `st` | 991 of 5470 |
-| Shona | ChiShona | `sn` | 1269 of 5470 |
-| Sinhala | සිංහල | `si` | 4819 of 5470 |
+| Sesotho | Sesotho | `st` | 5036 of 6787 |
+| Shona | ChiShona | `sn` | 4134 of 6787 |
+| Sindarin (Elvish) | Eglathrin | `sjn` | all |
+| Sinhala | සිංහල | `si` | 6745 of 6787 |
 | Slovak | Slovenčina | `sk` | all |
 | Slovenian | Slovenščina | `sl` | all |
 | Spanish | Español | `es` | all |
-| Swahili | Kiswahili | `sw` | 4793 of 5470 |
+| Swahili | Kiswahili | `sw` | 6748 of 6787 |
 | Swedish | Svenska | `sv` | all |
-| Tagalog | Tagalog | `fil` | 4673 of 5470 |
+| Tagalog | Tagalog | `fil` | 6591 of 6787 |
 | Tamil | தமிழ் | `ta` | all |
 | Telugu | తెలుగు | `te` | all |
 | Thai | ไทย | `th` | all |
-| Tok Pisin | Tok Pisin | `tpi` | 1897 of 5470 |
-| Tongan | Lea faka-Tonga | `to` | 627 of 5470 |
-| Tswana | Setswana | `tn` | 975 of 5470 |
+| Tok Pisin | Tok Pisin | `tpi` | 5628 of 6787 |
+| Tongan | Lea faka-Tonga | `to` | 2952 of 6787 |
+| Tswana | Setswana | `tn` | 4325 of 6787 |
 | Turkish | Türkçe | `tr` | all |
-| Twi | Twi | `tw` | 613 of 5470 |
-| Ukrainian | Українська | `uk` | 4859 of 5470 |
+| Twi | Twi | `tw` | 2320 of 6787 |
+| Ukrainian | Українська | `uk` | 6760 of 6787 |
 | Urdu | اردو | `ur` | all, right to left |
 | Vietnamese | Tiếng Việt | `vi` | all |
-| Waray | Winaray | `war` | 1350 of 5470 |
-| Welsh | Cymraeg | `cy` | 4832 of 5470 |
-| Western Armenian | Արեւմտահայերէն | `hyw` | 4815 of 5470 |
-| Xhosa | IsiXhosa | `xh` | 1680 of 5470 |
-| Yoruba | Èdè Yorùbá | `yo` | 1870 of 5470 |
-| Zulu | IsiZulu | `zu` | 2561 of 5470 |
+| Waray | Winaray | `war` | 5825 of 6787 |
+| Welsh | Cymraeg | `cy` | 6777 of 6787 |
+| Western Armenian | Արեւմտահայերէն | `hyw` | 6718 of 6787 |
+| Xhosa | IsiXhosa | `xh` | 5002 of 6787 |
+| Yoruba | Èdè Yorùbá | `yo` | 5130 of 6787 |
+| Zulu | IsiZulu | `zu` | 6160 of 6787 |
 
-Corrections and new translations land as pull requests. `tools/l10n/check_translation.py` checks a translation against the rules every file in the tree passes: placeholders, line breaks, digits, the names that stay in Latin letters, and decimal numbers written with a period.
+`tools/l10n/check_translation.py` in PadForge's source checks a translation against the rules every file in the tree passes: placeholders, line breaks, digits, the names that stay in Latin letters, and decimal numbers written with a period.
 
 > Profile Shortcuts dropdowns keep their picked value when you switch language. See [Profiles](../guides/profiles.md).
 
@@ -160,13 +163,16 @@ Corrections and new translations land as pull requests. `tools/l10n/check_transl
 
 ### Theme
 
+The **Theme** row picks PadForge's look from a gallery: **System Default**, **Light** and **Dark**, then the ten starter themes, then the theme files you add or build. **New Theme…**, **Add Theme…** and **Save a Copy…** stand in the row. See [Themes](themes.md).
+
 | Option | Behavior |
 |---|---|
 | **System Default** | Follows your Windows theme, read at launch and again whenever you re-pick this option. |
 | **Light** | Always light. |
 | **Dark** | Always dark. |
+| A starter or a theme file | Its own colors on its own base, dark or light, with its picture behind the top of the page. |
 
-Changes apply right away.
+Changes apply right away. The row's reset button returns to **System Default**.
 
 The 2D-versus-3D controller view is set on each controller's page, not here. See [3D and 2D Visualization](visualization.md).
 
@@ -212,6 +218,8 @@ Checks GitHub for new versions of PadForge and installs them from here.
 - **Check Now** checks right away. **Install and Restart** and **Release Notes** appear once a newer version is found.
 
 PadForge contacts only GitHub, and the only data it sends is its own version number. [Updates](updates.md) covers what an install does, pre-releases, and every message the card can show.
+
+The card's **Controller Database** row downloads newer rows of the community controller database when you click **Update Now**, and its **More** holds **Your Rows**. See [Controller Database](controller-database.md).
 
 ---
 
@@ -456,7 +464,7 @@ Controls the [Steam Workshop Config Import](../guides/steam-workshop-import.md) 
 
 The master opt-in, off by default. PadForge sends nothing to Steam until you check it.
 
-With it on, PadForge connects directly to Steam, and only when you act (a search, opening a config, or the update check below). The servers are all Steam's own: store.steampowered.com, api.steampowered.com and the connection servers it names, steamcommunity.com, cdn.steamusercontent.com, cdn.cloudflare.steamstatic.com, and avatars.fastly.steamstatic.com. PadForge sends your search text, the ids of the games, configs and creators involved, and its version number. The anonymous Steam logon also sends the OS type, a language, and a machine id built from SHA-1 hashes of the Windows machine GUID, the physical network adapters' MAC addresses and the boot disk serial. No telemetry, no third-party service, no Steam sign-in. [Steam Workshop Config Import](../guides/steam-workshop-import.md) says what each server receives.
+With it on, PadForge connects directly to Steam, and only when you act (a search, opening a config, the update check below, or getting a game's picture for a [theme](themes.md)). The servers are all Steam's own: store.steampowered.com, api.steampowered.com and the connection servers it names, steamcommunity.com, cdn.steamusercontent.com, cdn.cloudflare.steamstatic.com, and avatars.fastly.steamstatic.com. PadForge sends your search text, the ids of the games, configs and creators involved, and its version number. The anonymous Steam logon also sends the OS type, a language, and a machine id built from SHA-1 hashes of the Windows machine GUID, the physical network adapters' MAC addresses and the boot disk serial. No telemetry, no third-party service, no Steam sign-in. [Steam Workshop Config Import](../guides/steam-workshop-import.md) says what each server receives.
 
 The **Browse Community Configs** button on the [Profiles](../guides/profiles.md) page works either way. With the opt-in off, its dialog opens on an explanation panel and offers the enable step there.
 
@@ -535,15 +543,19 @@ Turning it on writes engine events continuously to `diagnostics.log` in the fold
 
 At 8 MB the file rolls over to `diagnostics.log.old`, so leaving it on for days costs one file plus its rollover. Each launch writes a marker line, so several sessions in one file stay easy to tell apart.
 
-### Save Snapshot
+### Record a Problem
 
-Writes the engine's most recent events to a new timestamped file and opens Explorer with it selected.
+**Start Recording**, make the problem happen, then **Stop Recording**. The recording opens for you to read, part by part, before **Save…** writes it where you pick. Under the card's **More** are **What to Record**, **Keep the Last 60 Seconds** and **Write Typed Letters and Numbers as One Key**. [Problem Recorder](problem-recorder.md) covers every part, the review, memory dumps and sending a file privately.
+
+### Save a Snapshot
+
+**Save a Snapshot…** takes PadForge, Windows, your devices and settings as they are now, with the engine's most recent events, and opens them through the same review as a recording.
 
 PadForge always keeps its recent engine events in memory, whether or not the log is on, so this captures the moments around something that just happened without having had logging enabled beforehand. Use it right after a glitch.
 
 ### Open Log Folder
 
-Opens the folder holding `diagnostics.log` and any snapshots.
+Opens the folder that holds `diagnostics.log` in Explorer. It sits beside **Keep a Diagnostics Log**, and its tooltip names the folder. A program working through [Automation](automation.md) can press it only after you allow it on PadForge's question card, as for anything that opens a file or a folder.
 
 ---
 
@@ -554,11 +566,12 @@ Opens the folder holding `diagnostics.log` and any snapshots.
 - [Controller Slots](controller-slots.md): add and manage virtual controllers.
 - [Devices](devices.md): physical controllers and assignments.
 - [Driver Management](driver-management.md): driver install detail.
+- [Themes](themes.md): the theme gallery, theme files and the builder.
 - [Profiles](../guides/profiles.md): per-app config and Profile Shortcuts.
-- [Profile Import](../guides/profile-import.md): bring in reWASD and DS4Windows profiles.
+- [Profile Import](../guides/profile-import.md): bring in reWASD, DS4Windows and DSX profiles.
 - [Steam Workshop Config Import](../guides/steam-workshop-import.md): the feature behind the Community Configs card.
 - [Troubleshooting](../troubleshooting.md): more help.
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

@@ -15,6 +15,8 @@ Connect the controller with a USB cable and it works right away. PadForge binds 
 
 One exception: if another PlayStation controller driver is already installed, PadForge leaves the controller to it and stays out of the way. Uninstall the other driver to let PadForge read the pad.
 
+PadForge signs its WinUSB driver package on your PC with a certificate it makes there. A PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, can refuse that package even with the certificate trusted. PadForge then binds the pad to Windows' own WinUSB driver instead, where Device Manager lists it as **WinUsb Device**, and offers its own package again only after it restarts. No DualShock 3 has been run on ARM64 with this build.
+
 ---
 
 ## Bluetooth: pair once
@@ -32,7 +34,7 @@ Bluetooth needs a one-time pairing. The controller has to be on a USB cable for 
 After this, press **PS** any time to reconnect. You pair once.
 
 <!-- SCREENSHOT: devices-ds3 -->
-![A paired DualShock 3 on the Devices page with its slot and battery](../images/devices-ds3.png)
+![A paired DualShock 3 on the Devices page, with its Bluetooth link and its Used By chips](../images/devices-ds3.png)
 
 ### One identity, either way
 
@@ -71,7 +73,7 @@ Turn on [Pitch and Roll Simulation](../guides/gyro.md#pitch-and-roll-simulation)
 Some third-party pads turn the sensor the other way. If turning left moves the aim right, turn on **Invert Yaw (X)** on the Gyro card. It flips PadForge's own gyro aim in Local space, and it reaches the virtual controller and the DSU server only with **Motion Passthrough** set to **Tuned**. In Player or World space with Pitch and Roll Simulation on, yaw and roll combine before the invert, so on such a pad use Local space.
 
 <!-- SCREENSHOT: pad-ds3-gyro -->
-![The Gyro card for a DualShock 3 with reference frame and sensitivity controls](../images/pad-ds3-gyro.png)
+![The Gyro card for a DualShock 3, with its sensitivity and calibration controls](../images/pad-ds3-gyro.png)
 
 ---
 
@@ -116,9 +118,11 @@ The PlayStation Bluetooth driver only steps in on a PC that has a DualShock 3 or
 
 One exception: with another DualShock 3 driver such as DsHidMini installed, the Bluetooth driver stays armed all the time. That setup's controllers can only connect while it is, so PadForge leaves it on.
 
+While it is armed, the driver turns away a DualShock 4 or a DualSense each time it connects, and switches its rerouting off so the pad's retry reaches Windows. With DsHidMini installed, the driver's own timer switches it back on. Otherwise PadForge switches rerouting off on every Bluetooth radio's filter and back on 15 seconds later, or after the delay set in BthPS3's own settings when that is longer, up to 60 seconds. So a DualShock 3 connects again after a DualShock 4 or a DualSense has, with no restart. The turned-away pad connects on its own retry a few seconds later. A DualShock 3 can't connect during those 15 seconds. A Bluetooth radio plugged in after PadForge starts is watched the same way, though no radio has been plugged in during a run with this build.
+
 When PadForge starts and finds a PlayStation Bluetooth driver older than the one it carries, it updates it, as long as no controller is connected through that driver at that moment. The update restarts Bluetooth once, so your other Bluetooth devices drop for a few seconds and reconnect. With one connected, the update waits for the next start or pairing. With DsHidMini installed, PadForge leaves the driver to DsHidMini's own setup. The driver PadForge carries, BthPS3 3.2.1, fixes a Windows crash (a blue screen) when a DualShock 3 disconnects over Bluetooth, which versions 2.12.0 to 3.2.0 could cause.
 
-**Uninstall** on the **BthPS3 Bluetooth** row in [Settings](../features/settings.md) removes the PlayStation Bluetooth driver and the WinUSB driver PadForge gives a DualShock 3 for pairing. It leaves the Bluetooth driver in place while a controller is connected over Bluetooth, and leaves it to DsHidMini where DsHidMini is installed. See [Driver Management](../features/driver-management.md#bthps3).
+**Uninstall** on the **BthPS3 Bluetooth** row in [Settings](../features/settings.md) removes the PlayStation Bluetooth driver and the WinUSB driver PadForge gives a DualShock 3 for pairing. A pad PadForge moved to Windows' own WinUSB driver goes back to its own driver, listed as **Controller on Windows’ WinUSB driver**. The removal won't run while a PlayStation controller is connected over Bluetooth: turn the controller off and try again. Where DsHidMini is installed, the Bluetooth driver stays for DsHidMini. See [Driver Management](../features/driver-management.md#bthps3).
 
 ---
 
@@ -134,7 +138,7 @@ When PadForge starts and finds a PlayStation Bluetooth driver older than the one
 ## Troubleshooting
 
 - **The pad doesn't show up over USB.** Another PlayStation controller driver may own it. Uninstall that driver, then reconnect the cable.
-- **Bluetooth won't connect after pairing.** Finish the USB pairing first, then unplug and press **PS**. The controller connects on a button press, not on its own.
+- **Bluetooth won't connect after pairing.** Finish the USB pairing first, then unplug and press **PS**. The controller connects on a button press, not on its own. Right after a DualShock 4 or a DualSense connects, wait 15 seconds and press **PS** again.
 - **The controller keeps reconnecting after you're done with it.** Remove it from the [Devices](../features/devices.md) list to clear the pairing.
 
 ---
@@ -148,4 +152,4 @@ When PadForge starts and finds a PlayStation Bluetooth driver older than the one
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

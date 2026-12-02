@@ -64,7 +64,7 @@ Twitch drops a `JOIN` for a channel that does not exist without a word, and answ
 
 `PRIVMSG` raises `Message(login, displayName, moderator, broadcaster, text)`. The login is the sender's nick and identifies them, since the display name can be a translation. `broadcaster` is the login equal to the channel, ComfyJS's test. `moderator` is the `mod` tag, or the broadcaster, since ForgePlay counts the broadcaster as a moderator.
 
-`NormalizeChannel` accepts a name or a twitch.tv address (`https://`, `http://`, `www.`, `m.`, `twitch.tv/`, a leading `#`), lowercases it, and returns empty unless it is 1 to 25 letters, digits and underscores.
+`NormalizeChannel` accepts a name or a twitch.tv address (`https://`, `http://`, `www.`, `m.`, `twitch.tv/`, a leading `#`), lowercases it, and returns empty unless it is 1 to 25 letters, digits and `_` characters.
 
 A host the test gate refuses (`OutboundNetworkGate.RefusesHost`) throws before any socket exists, so the test host never reaches Twitch.
 
@@ -196,4 +196,4 @@ The web controller's landing page and controller pages send the viewer's name (`
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

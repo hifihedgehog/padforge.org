@@ -128,4 +128,4 @@ See the technical page, [Crosshair and Magnifier Internals](../reference/crossha
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

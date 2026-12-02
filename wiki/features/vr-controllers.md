@@ -6,7 +6,7 @@
 
 PadForge can present a pair of VR motion controllers to SteamVR. Add a **VR** slot, assign a device to it, and SteamVR sees a left hand and a right hand. What moves those hands is up to you: a gamepad, a flight stick, a keyboard, a phone over Wi-Fi, or any other source PadForge can read.
 
-One slot serves **both** hands. There is no separate left slot and right slot to keep in sync.
+One slot serves both hands. There is no separate left slot and right slot to keep in sync.
 
 This page is the direction where PadForge *presents* hands to SteamVR. For the opposite direction, reading a real headset and its controllers *into* PadForge as mappable devices, see [VR Controller Input](vr-controller-input.md). That path uses OpenXR and does not need SteamVR. PadForge also reads the headset and controllers through a background OpenVR client whenever SteamVR is running with a headset attached.
 
@@ -16,7 +16,7 @@ This page is the direction where PadForge *presents* hands to SteamVR. For the o
 
 VR slots require **SteamVR**. Without it, the **VR** tile under **More Outputs** in the Add Controller dialog cannot be picked. Its line reads *Needs SteamVR. Install it from Settings, under Drivers.* and its tooltip *VR (requires SteamVR)*.
 
-You do not need a Steam account, the Steam client, or a headset plugged in to install the runtime. PadForge can fetch it for you: open **Settings**, find the **SteamVR** card, and use **Install**. The card's line reads *Runtime for virtual VR controllers.*, and its tooltip *VR runtime for virtual VR controllers. Installs from Valve’s servers with no Steam account or Steam client needed (several GB).*
+You do not need a Steam account, the Steam client, or a headset plugged in to install the runtime. PadForge can fetch it for you: open **Settings**, find the **SteamVR** card under **Drivers**, and use **Install**. The card's line reads *Runtime for virtual VR controllers.*, and its tooltip *VR runtime for virtual VR controllers. Installs from Valve’s servers with no Steam account or Steam client needed (several GB).*
 
 Two details before you start it:
 
@@ -58,7 +58,7 @@ Both hands carry the same control set, and all of it is mappable.
 | System | Button | Per hand |
 | A touch / B touch | Button | Capacitive touch, separate from the press. Map All skips these, so bind them by hand if you want them |
 
-Triggers and grips are genuinely analog. In the preview they fill from the bottom like a gauge rather than switching on and off, which is the quickest way to see whether a source is giving you a real analog value or just a button.
+Triggers and grips are analog. In the preview they fill from the bottom like a gauge rather than switching on and off, which is the quickest way to see whether a source is giving you a real analog value or just a button.
 
 ---
 
@@ -70,7 +70,7 @@ When a VR game buzzes a hand, that pulse does not stop at the virtual controller
 
 ## Motion
 
-PadForge does not fabricate positional tracking. The driver anchors both hands about half a meter ahead of the headset, one to each side, so they follow wherever you look rather than being tracked in the room. What this feature gives you is the **controls**: buttons, sticks, triggers and grips that SteamVR reads as a genuine controller pair.
+PadForge does not fabricate positional tracking. The driver anchors both hands about half a meter ahead of the headset, one to each side, so they follow wherever you look rather than being tracked in the room. What this feature gives you is the controls: buttons, sticks, triggers and grips that SteamVR reads as a genuine controller pair.
 
 ---
 
@@ -95,4 +95,4 @@ Stated plainly, because they will shape whether this is useful to you:
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

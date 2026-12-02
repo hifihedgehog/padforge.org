@@ -27,7 +27,7 @@ The feature is off by default. PadForge sends nothing to Steam until you enable 
 
 What the toggle allows, exactly:
 
-- PadForge connects directly to Steam, and only when you act: searching for a game, opening a game's config list, opening one config, or clicking the update check. Never at startup, never in the background.
+- PadForge connects directly to Steam, and only when you act: searching for a game, opening a game's config list, opening one config, clicking the update check, or getting a game's picture for a profile's [game look](../features/themes.md#a-steam-profiles-game-look). Never at startup, never in the background.
 - The servers contacted are all Steam's own: `store.steampowered.com` (game search), `api.steampowered.com` (Steam's server directory and the update check), the Steam connection servers that directory names (config lists and their details, over an anonymous session), `steamcommunity.com` (creator names), `cdn.steamusercontent.com` (the config files), and `cdn.cloudflare.steamstatic.com` (game artwork). Steam's own data names the config-file host.
 - PadForge sends your search text, the ids of the games, configs and creators involved (for the update check, the ids of the configs you imported), and its own version number. The anonymous Steam logon also sends the OS type, a language, and a machine id built from SHA-1 hashes of the Windows machine GUID, the MAC addresses of the physical network adapters, and the boot disk serial. No Steam sign-in, no Steam account needed, no telemetry, no third-party service.
 
@@ -115,6 +115,10 @@ Two buttons at the foot of Get Profiles finish the job:
 
 Imports always create a new profile. If the name is taken, PadForge appends a number. The message line confirms the result: "Imported “Skyrim DS4”: 31 clean, 4 partial, 2 skipped".
 
+A config with an empty title, or a template token in its place, reads its title and its action set names in PadForge's interface language when the config carries that language, and in English otherwise. The names the import writes itself, for an untitled config, a mode shift's layer, a macro or a menu, are in the interface language too.
+
+**Wear the Game’s Look**, beside **Becomes** in the head of the **What Comes Across** pane, makes the profile wear the game's library picture and four colors taken from it while the profile is active. It starts off. Turning it on gets the picture at once, so a game with no picture says so before the save. See [Themes](../features/themes.md#a-steam-profiles-game-look).
+
 ### What an imported profile looks like
 
 The profile carries only the virtual controllers the config actually drives. A config that mixes both natures gets two pads, a pure keyboard/mouse layout gets a single Keyboard + Mouse pad, and a plain controller passthrough gets a single gamepad. The gamepad is the type **Becomes** picked, Xbox or PlayStation. The rest of this page calls it the Xbox pad, its default:
@@ -182,7 +186,7 @@ Everything the browser fetches from Steam lands in a local cache at `%LOCALAPPDA
 - Artwork refreshes weekly. When Steam is unreachable, the stale copy still shows, so offline browsing keeps its art.
 - The cache is capped: 50 MB for data plus 60 MB for artwork, with the least recently used files evicted first.
 
-**Clear Cached Configs** on the Settings card empties the whole thing. Imported profiles are not part of the cache. They live in your normal PadForge settings and survive a clear.
+**Clear Cached Configs** on the Settings card empties the whole thing. Imported profiles are not part of the cache. They live in your normal PadForge settings and survive a clear. A game look's picture is kept apart from the cache too, in the `GameLooks` folder beside PadForge.
 
 ---
 
@@ -275,10 +279,11 @@ Features that skipped in older PadForge versions and translate whole now: double
 - [Shift Layers](shift-layers.md): what action sets become.
 - [Menus](menus.md): what radial menus, touch menus, and hotbars become.
 - [Macros](macros.md): what cursor warps, autofire, toggles, and long presses become.
-- [Profile Import](profile-import.md): the reWASD and DS4Windows import.
+- [Profile Import](profile-import.md): the reWASD, DS4Windows and DSX import.
 - [On-Screen Keyboard](../features/on-screen-keyboard.md): what Steam's Show Keyboard becomes.
 - [Devices](../features/devices.md): assign your controller to the imported pads, and cloak it from games.
+- [Themes](../features/themes.md): the game look an imported profile can wear.
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

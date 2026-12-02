@@ -64,7 +64,7 @@ Tags are keyed by UID, not by reader. They carry over when you swap readers, fro
 
 With the NFC reader selected, the Devices page's **Test Inputs** card lists your named tags under **NFC Tags**, plus an **Any NFC Tag** row. Tap a tag and its row highlights, so you can confirm the reader sees it and check which tag you just touched.
 
-![NFC reader named-tag list with a tapped tag row highlighted](../images/nfc-live-preview.png)
+![The NFC reader's Test Inputs card with its named tags and the Any NFC Tag row](../images/nfc-live-preview.png)
 
 ---
 
@@ -87,4 +87,4 @@ Bindings follow the tag itself, not its name. Rename a tag and its bindings stay
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

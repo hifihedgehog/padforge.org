@@ -5,7 +5,7 @@
 <!-- SCREENSHOT: pad-menus -->
 ![The Macros & Menus section listing three menus, Combat Wheel, Text Chat and Ability Bar, with Combat Wheel selected and its cells in the editor](../images/pad-menus.png)
 
-A menu puts a set of commands on an input surface. Engage the surface and a ring or grid appears on screen. Point at a cell and it highlights. Depending on the fire mode, the cell's binding fires on click, on release, or the whole time it is hovered. It is the same idea as Steam Input's radial and touch menus, and configs imported from the [Steam Workshop](steam-workshop-import.md) bring theirs along.
+A menu puts a set of commands on an input surface. Engage the surface and a ring or grid appears on screen. Point at a cell and it highlights. Depending on the fire mode, the cell's binding fires on click, on release, or the whole time it is hovered. Configs imported from the [Steam Workshop](steam-workshop-import.md) bring their radial menus, touch menus and hotbars along.
 
 Each slot has its own menu list. Open a controller, go to its **Macros & Menus** section, and click the **+** beside **Menus** (**New Menu**). The selected menu's **More** button holds **Duplicate**, **Remove Last Cell** and **Remove**, and its **Enabled** switch turns it off without deleting it.
 
@@ -34,18 +34,28 @@ Each slot has its own menu list. Open a controller, go to its **Macros & Menus**
 
 ## Opens With
 
-The **Opens With** picker sets the input that opens and steers the menu. It reads the physical controllers assigned to the slot, never the virtual controller's layout. The cell bindings below are what the menu outputs. A Record button next to the picker captures the host from a live input, and a reset restores the default (**Right Stick**).
+A **Radial Ring** or a **Touch Grid** opens with **Opens With**: any input on the controllers assigned to the slot, or two held together, picked from its list or recorded with its Record button. It is the row a [Keyboard](../features/on-screen-keyboard.md) menu opens with. **Opens On** then sets the press that opens and closes the menu: **On Press** (the default), **On Release**, **While Held**, **On Long Press**, **On Short Press**, **On Double Press**, **On Triple Press** or **On Single Press**. **While Held** shows the menu while the input is held and closes it on release. Every other choice opens the menu on one press and closes it on the next. **Opens On** appears once **Opens With** is set. **On Long Press** and **On Short Press** add a **Hold Time** (500 ms unless set), and the three counted presses add a **Press Window** (442 ms unless set), each from 50 to 10,000 ms.
+
+**Opens With** and **Opens On** are saved with the menu in every style. An input picked on **(Any Device)** is one input for the whole slot: a press on one of the slot's controllers opens the menu, and a press on another closes it.
+
+With **Opens With** set, **Steer With** only moves the highlight, so a stick that turns the camera never opens the menu. The menu runs as one a layer holds open does (see [Menus and shift layers](#menus-and-shift-layers)): **On Touch Release** fires when the stick comes back inside the deadzone or the finger lifts, and the menu stays open. Closing the menu with the stick still pushed fires the highlighted cell. **Steer With** keeps its own mappings while the menu is open. A menu on a named layer opens only in that layer, and leaving the layer closes it.
+
+Left empty, **Opens With** leaves the opening to **Steer With**, and the line under the picker says how: pushing the stick, pressing the D-pad or the face buttons, or touching the touchpad.
+
+### Steer With
+
+The **Steer With** picker sets the input that moves the highlight, and that opens the menu while **Opens With** is empty. It reads the physical controllers assigned to the slot, never the virtual controller's layout. The cell bindings below are what the menu outputs. A Record button next to the picker captures the host from a live input, and a reset restores the default (**Right Stick**). On a **Hotbar** this picker reads **Opens With**, since its four directions fill the bar's empty controls.
 
 | Host | How it engages |
 |---|---|
 | **Left Stick** / **Right Stick** | When the stick leaves the **Engage Deadzone** (default 25). |
 | **D-Pad** / **Face Buttons** | On a press of one of the four directions. The face buttons count by position: Y up, A down, X left, B right. On a **Radial Ring** the press points at the cell in that direction, two held together point between, and the press itself is the click unless a **Click Input** is recorded. On a **Touch Grid** the presses step through the cells instead, Right or Down forward and Left or Up back, stopping at either end, and each newly selected cell fires once, without **Fire Mode** or **Click Input**. |
-| **Touchpad 1** and **Touchpad 2** | On touch. A **Pad Half** picker (**Whole Pad**, **Left Half**, **Right Half**) narrows the menu to half the pad, so one pad can carry two menus, the way Steam treats the PS touchpad as two. |
+| **Touchpad 1** and **Touchpad 2** | On touch. A **Pad Half** picker (**Whole Pad**, **Left Half**, **Right Half**) narrows the menu to half the pad, so one pad can carry two menus. |
 | **Custom Axes** | Record any two axes as **Steer X** and **Steer Y**, then push past the deadzone like a stick. This is how joysticks, wheels, and other non-gamepad devices host menus. |
 
 ### Click Input
 
-**Click Input** sets the button the **On Click** and **On Click Release** fire modes read, recordable from any assigned device. Left empty it shows **(host default)**: the stick click for a stick host, the trackpad click for a touchpad. A **Custom Axes** host has no default click, so record one before using those two fire modes.
+**Click Input** sets the button the **On Click** and **On Click Release** fire modes read, recordable from any assigned device. Left empty it shows **(Host Default)**: the stick click for a stick host, the trackpad click for a touchpad. A **Custom Axes** host has no default click, so record one before using those two fire modes.
 
 ---
 
@@ -62,21 +72,21 @@ The **Opens With** picker sets the input that opens and steers the menu. It read
 
 ## Hotbar
 
-The **Hotbar** style is Steam Input's hotbar: a single row of cells, run by four controls.
+The **Hotbar** style is a single row of cells, run by four controls.
 
 <!-- SCREENSHOT: pad-menus-hotbar -->
 ![The Macros & Menus section with the Ability Bar menu selected, its Style set to Hotbar](../images/pad-menus-hotbar.png)
 
 | Control | What it does |
 |---|---|
-| **Show or Hide** | Shows the bar, and hides it on the next press. A bar hidden this way opens on its middle cell next time. |
+| **Show or Hide** | Shows the bar, and hides it on the next press. A bar hidden this way opens on its middle cell next time. It takes any input, or two held together. |
 | **Previous** | Selects the cell to the left, skipping cells with nothing set. |
 | **Next** | Selects the cell to the right, skipping cells with nothing set. |
 | **Fire** | Fires the selected cell, as **Fire Mode** says. |
 
 **Previous** and **Next** act only while the bar is shown. When both are pressed at the same moment, **Previous** wins. The bar opens on its middle cell: Cell 3 of a bar of six, Cell 2 of five.
 
-Each control takes any button on the slot's devices, picked from its list or recorded. A control left empty shows **(host default)** and takes the **Opens With** direction: down for **Show or Hide**, left for **Previous**, right for **Next**, up for **Fire**.
+**Previous**, **Next** and **Fire** each take any button on the slot's devices, picked from its list or recorded, and **Show or Hide** takes any input or two held together, the way **Opens With** does on a ring. A control left empty shows **(Host Default)** and takes the **Opens With** direction: down for **Show or Hide**, left for **Previous**, right for **Next**, up for **Fire**.
 
 | Opens With | The four directions |
 |---|---|
@@ -84,9 +94,9 @@ Each control takes any button on the slot's devices, picked from its list or rec
 | **Face Buttons** | A, X, B and Y, by position. |
 | **Left Stick** / **Right Stick** | The stick pushed into the 90-degree span around each direction, past the **Engage Deadzone**. |
 | **Touchpad 1** / **Touchpad 2** | The finger in the same spans, past the **Engage Deadzone**, only while the pad is clicked. **Pad Half** narrows it to one half. |
-| **Custom Axes** | None. Empty controls show **(not set)** and read nothing, so record all four. |
+| **Custom Axes** | None. Empty controls show **(Not Set)** and read nothing, so record all four. |
 
-Switching a menu to **Hotbar** sets its **Engage Deadzone** to 61, Steam's hotbar dead zone, when it still holds the ring default of 25. A stick or touchpad direction engages 1.25 points past the deadzone and lets go 1.25 points below it.
+Switching a menu to **Hotbar** sets its **Engage Deadzone** to 61 when it still holds the ring default of 25. A stick or touchpad direction engages 1.25 points past the deadzone and lets go 1.25 points below it.
 
 | Switch | Default | When on |
 |---|---|---|
@@ -94,7 +104,7 @@ Switching a menu to **Hotbar** sets its **Engage Deadzone** to 61, Steam's hotba
 | **Hide After Firing** | On | **Fire** hides the bar. Off, the bar stays up and the same cell can fire again. |
 | **Re-Center Each Time** | On | While the bar is hidden, the selection goes back to the middle cell. Off, a bar that **Fire** hid opens on the cell it fired. |
 
-**Fire Mode** runs the way Steam's hotbar runs it. A short tap holds the cell for 1/30 of a second.
+**Fire Mode** reads differently on a hotbar. A short tap holds the cell for 1/30 of a second.
 
 | Mode | When a cell fires |
 |---|---|
@@ -176,7 +186,7 @@ Exporting a profile as a `.pfprofile` bundles every icon package its menus refer
 
 ## The overlay
 
-While a menu is engaged, a click-through overlay draws the ring or grid at the configured spot on the primary monitor, with the hovered cell highlighted in PadForge's ember accent. It never steals focus from the game.
+While a menu is engaged, a click-through overlay draws the ring or grid at the configured spot on the monitor of the window in front, the game's, with the hovered cell highlighted in PadForge's ember accent. It never steals focus from the game.
 
 Per-menu appearance controls: **Show Labels**, **Screen Position** (X and Y percent, default centered), **Size** (10–400%), and **Opacity** (5–100%, default 90).
 
@@ -196,11 +206,11 @@ The switch appears on Touch Grid menus. A menu switched to Radial Ring keeps sho
 
 Each menu carries a **Layer** picker naming the [shift layer](shift-layers.md) that permits it. **Any Layer** is the default and the menu is always available. **Base** also allows the menu under other active layers. A named layer permits the menu only while that layer is the active one.
 
-**Layer Holds the Menu Open** changes how the menu opens. Normally a menu opens when you touch its surface or deflect its stick past the engage deadzone. With this on, the named layer opens it: the menu appears the moment the layer goes active and stays up for as long as it is held, and a **Steer With** picker chooses the physical input that moves the highlight while it is open. That input is read from the controllers assigned to the slot, and what each cell fires still comes from the cell's own binding. **Any Layer** and **Base** keep normal surface opening, so the toggle only does something on a named layer.
+**Layer Holds the Menu Open** changes how the menu opens. Without it, a menu opens by its [Opens With](#opens-with) input, or, while that is empty, by its **Steer With** input. With this on, the named layer opens it: the menu appears the moment the layer goes active and stays up for as long as it is held, and **Steer With** moves the highlight while it is open. That input is read from the controllers assigned to the slot, and what each cell fires still comes from the cell's own binding. **Any Layer** and **Base** open the menu the way its [Opens With](#opens-with) rows set, so the toggle only does something on a named layer.
 
 The fire modes read a little differently in this mode. **On Click** holds the highlighted cell's binding while the click input is held, and a highlighted radial center can fire with the stick at rest. **On Click Release** fires once when the click input releases, falling back to the previous selection if the surface releases in the same instant. **On Touch Release** fires when you lift off or return inside the engage deadzone while the menu stays open, and leaving the layer also commits a selection still being steered.
 
-A menu imported from a Steam config that lived on an action layer engages only while that layer is held. Releasing the layer counts as letting go, so an On Touch Release menu commits its hovered cell right there, matching Steam's mode-shift behavior.
+A menu imported from a Steam config that lived on an action layer engages only while that layer is held. Releasing the layer counts as letting go, so an On Touch Release menu commits its hovered cell right there.
 
 The row reset restores **Any Layer** and turns layer-held opening off.
 
@@ -225,4 +235,4 @@ Every setting row of a menu carries a per-field reset, and the overlay settings 
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

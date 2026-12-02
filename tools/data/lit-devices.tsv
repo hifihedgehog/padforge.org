@@ -34,6 +34,8 @@
 0414	7A42	Gigabyte Aorus 17X Backlight	OpenRGB GigabyteAorusLaptopController
 0414	7A43	Gigabyte Aorus 15BKF Keyboard	OpenRGB GigabyteAorusLaptopController
 0414	7A44	Gigabyte Aorus 15BKF Backlight	OpenRGB GigabyteAorusLaptopController
+0414	8005	Gigabyte Aorus 16X Keyboard	OpenRGB GigabyteAorusLaptopController
+0414	8012	Gigabyte Aorus 16X Backlight	OpenRGB GigabyteAorusLaptopController
 0416	5020	ViewSonic Monitor XG270QG	OpenRGB ViewSonicController
 0416	7372	Nuvoton keyboard	Nuvoton/Nuvoton_Keyboard_Controller.js
 0416	A0F8	Nuvoton keyboard	Nuvoton/Nuvoton_Keyboard2_Controller.js
@@ -679,6 +681,7 @@
 1532	00E3	Razer Basilisk V4 Pro (Wireless)	openrazer
 1532	00E7	Razer Naga Pro V3 (Wired)	openrazer
 1532	00E8	Razer Naga Pro V3 (Wireless)	openrazer
+1532	00F1	Razer Mouse Dock V2 Pro	openrazer
 1532	010D	Razer BlackWidow Ultimate 2012	openrazer
 1532	010E	Razer BlackWidow Stealth Edition	openrazer
 1532	010F	Razer Anansi	openrazer

@@ -26,7 +26,7 @@ Any app that asks for a "cemuhook motion server" or "DSU server" speaks this for
 
 ## Controllers that report motion
 
-Passing a controller's own motion through needs a gyro and accelerometer in that controller. Motion made from other inputs needs neither: assign an input to **Motion Pitch**, **Yaw** or **Roll** on a PlayStation or Nintendo slot, or an Extended slot on a Valve or SInput profile, and DSU broadcasts it from slots 1 to 4 while DSU is on. The table below covers controllers with sensors.
+Passing a controller's own motion through needs a gyro and accelerometer in that controller. Motion made from other inputs needs neither: assign an input to **Motion Pitch**, **Motion Yaw** or **Motion Roll** on a PlayStation or Nintendo slot, or an Extended slot on a Valve or SInput profile, and DSU broadcasts it from slots 1 to 4 while DSU is on. The table below covers controllers with sensors.
 
 | Reports motion | No motion sensors |
 |---|---|
@@ -41,6 +41,9 @@ Passing a controller's own motion through needs a gyro and accelerometer in that
 | 2015 Steam Controller | |
 | 2026 Steam Controller | |
 | SInput pads whose features reply reports a gyroscope and accelerometer | |
+| Flydigi Apex 4, 5 and 6, Vader 3, 3 Pro, 4 Pro and 5 Pro, with **Flydigi Enhanced Protocol** on in Settings | |
+
+An Apex 4 sends motion only while its Flydigi Space Station profile maps the gyro. Without that it sends zero on both sensors. No Flydigi pad has run this build.
 
 The [Devices](../features/devices.md) page shows live gyro and accelerometer values for any controller that has them.
 
@@ -53,7 +56,7 @@ The [Devices](../features/devices.md) page shows live gyro and accelerometer val
 3. Open **Extras** in the sidebar and turn on the **Motion Server** tile's switch, or open the tile and turn on **Enable DSU Motion Server (CemuHook Motion Provider Protocol)** at the top of its page.
 4. Leave the port at **26760**, or open **More** on the Motion Server page and type a different number in the **Motion Server Port** box. The reset button next to it returns the port to 26760.
 5. Start the input engine with the flame button on Home's **Input Engine** card.
-6. The flame on the Motion Server page's status card turns from gold to ember and the line beside it reads **Listening on port 26760**. Point your emulator at `127.0.0.1` port `26760` (see tables below).
+6. The flame on the Motion Server page's status card turns from gold to ember and the line beside it reads **Listening on port 26760**. Point your emulator at `127.0.0.1` port `26760` (see the guides below).
 
 Motion data flows the moment both ends are running.
 
@@ -176,4 +179,4 @@ If a direction reads backward on your controller, say which one on the [issue tr
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

@@ -2,7 +2,7 @@
 
 *Two per-stick steering modes make a thumbstick act like a steering wheel, plus a Motion Lean input that steers from controller tilt.*
 
-Winding and Angle to Axis live in the **Sticks & Triggers** section of a controller's page, one mode per stick: each stick's card has a **Steering** part under its **More** row. They write to the stick's virtual axis. Motion Lean is a separate input you map like a gyro source, tuned on the **Motion Steering** card inside the **Gyro** card, in the **Motion & Touch** section. The math follows JoyShockMapper's steering stick modes. The at-lock haptic feedback is PadForge's addition.
+Winding and Angle to Axis live in the **Sticks & Triggers** section of a controller's page, one mode per stick: each stick's card has a **Steering** part under its **More** row. They write to the stick's virtual axis. Motion Lean is a separate input you map like a gyro source, tuned on the **Motion Steering** card inside the **Gyro** card, in the **Motion & Touch** section. The math follows JoyShockMapper's steering stick modes. The at-lock haptic feedback is PadForge's addition. To steer with a mouse, a trackball or a spinner, see [Mouse Steering](../features/mouse-steering.md).
 
 Every mode is off by default. With **Steering Mode** set to **Off**, the stick is a normal stick. Pick a mode to make it act like a steering wheel.
 
@@ -100,9 +100,9 @@ The **Color** list picks where the lightbar color comes from:
 - **Random Hue**: a random full-brightness hue on every lock entry.
 - **Palette Step**: a dedicated palette editor. Add colors to step through, one per lock. The palette belongs to this card alone. Leave it empty and the pulse goes dark instead of borrowing colors from another feature, and the step position restarts at the first color when PadForge restarts.
 
-At-lock feedback fires for every steering source on the slot, including a **Nunchuk Lean** or **Left Joy-Con Lean** row. Steer from the second sensor and all four channels still work.
+At-lock feedback fires for every steering source on the slot, including a **Nunchuk Lean** or **Left Joy-Con Lean** row. Steer from the second sensor and all four channels still work. A stick mode or a lean source counts on a row that drives a stick. A **Mouse Travel** input from [Mouse Steering](../features/mouse-steering.md) counts on any row, a virtual wheel's steering axis included.
 
-A controller-speaker tone on lock entry is still planned. The speaker output it will ride on shipped with [Controller Audio](../features/controller-audio.md), but the tone itself is not implemented yet.
+No controller-speaker tone plays on lock entry.
 
 Physical feedback honors the per-slot test target: when you're testing one assigned device, only it reacts.
 
@@ -111,8 +111,8 @@ Physical feedback honors the per-slot test target: when you're testing one assig
 - The steering mode is per stick. Both sticks can run different modes at once, and each keeps its own winding state.
 - Switching profiles clears a stick's winding state. Setting a stick back to Off makes it a normal stick again.
 - The mode and its tunables save with the profile.
-- A DS4Windows profile with a steering wheel emulation axis imports as a Motion Lean row on that axis, with the inner deadzone at 0 and the outer deadzone set from the profile's range. See [Import from reWASD and DS4Windows](profile-import.md).
+- A DS4Windows profile with a steering wheel emulation axis imports as a Motion Lean row on that axis, with the inner deadzone at 0 and the outer deadzone set from the profile's range. See [Import from reWASD, DS4Windows and DSX](profile-import.md).
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

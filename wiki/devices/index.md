@@ -7,7 +7,11 @@ a virtual controller, play. The pages in this section exist for the families tha
 extra capabilities or extra setup steps worth their own walkthrough.
 
 Looking for one specific controller, wheel or stick? [**Supported Devices**](supported.md)
-lists every one PadForge knows by name, all 2,717 of them, grouped by family, the RGB keyboards, mice and other devices PadForge lights included.
+lists every one PadForge knows by name, all 2,721 of them, grouped by family, the RGB keyboards, mice and other devices PadForge lights included.
+A gamepad whose buttons land in the wrong places reads through an SDL
+mapping. Its **SDL Mapping** card on the Devices page says where that row came
+from and finds, pastes or guesses another
+([Controller Database](../features/controller-database.md)).
 
 | Family | Why it has a page |
 | --- | --- |
@@ -33,4 +37,4 @@ The Flydigi Apex 4, Apex 5 and Apex 6 Pro have a feature page too,
 [Flydigi Apex](../features/flydigi-apex.md), for their trigger effects,
 lighting and the screen on the pad.
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

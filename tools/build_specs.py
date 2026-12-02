@@ -108,14 +108,15 @@ CATS = [
  ("mapping", "Mapping and control", [
    "multi-source mappings", "multi-source mapping", "shift layers", "starter profiles",
    "socd cleaning", "stick-assisted triggers", "mouse gestures", "media keys as inputs",
-   "macros with action sequences", "on-screen keyboard", "hotbar menus",
+   "macros with action sequences", "on-screen keyboard", "hotbar menus", "menus opened by any input", "mouse travel",
    "per-app profiles", "six deadzone shapes",
    "unknown hardware welcome", "game telemetry as inputs"]),
  ("virtual", "Virtual controllers", [
    "nintendo virtual controller", "nintendo output", "virtual vr controllers",
    "midi virtual output", "hide physical controllers",
    "a keyboard or mouse for padforge alone", "steam workshop config import",
-   "rewasd and ds4windows import", "hidmaestro 2.3.0"]),
+   "rewasd, ds4windows and dsx import", "hidmaestro 2.4.2",
+   "windows winusb fallback"]),
  ("feel", "Feel and feedback", [
    "native wheel force feedback", "force feedback both ways", "impulse triggers",
    "trigger motors that feel the game", "adaptive triggers and lightbar",
@@ -131,12 +132,16 @@ CATS = [
    "joy-con 2 optical mouse"]),
  ("touch", "Touch and pointer", [
    "touchpad outputs", "touchpad as more than a touchpad", "on-screen touchpad overlay",
-   "mouse as a source", "3d and 2d visualization"]),
+   "mouse as a source", "3d and 2d visualization", "touch controller",
+   "click haptics"]),
  ("connect", "Devices and connectivity", [
    "remote link", "share controllers across your pcs", "phone-as-controller",
    "midi input", "a midi keyboard as a controller", "midi from a gamepad",
+   "controller database updates",
    "nfc tag triggers", "twitch chat plays", "wii controllers", "wii controllers, paired in-app",
-   "dualshock 3, paired in-app", "battery and idle disconnect", "polling rate", "sinput pads",
+   "dualshock 3, paired in-app", "battery and idle disconnect", "polling rate",
+   "less work while nothing moves", "several devices at once", "automation",
+   "scripts and assistants", "plugins", "sinput pads",
    "keyboard screens", "screen overlay"]),
 ]
 

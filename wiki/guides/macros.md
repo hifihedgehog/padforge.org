@@ -103,7 +103,7 @@ A trigger can be a touchpad gesture or a mouse gesture instead of a button combo
 3. Pick the gesture you want. It joins the trigger the same as a recorded input.
 
 <!-- SCREENSHOT: macro-add-from-list -->
-![The Add from List dropdown showing gestures alongside buttons and axes](../images/macro-add-from-list.png)
+![The Add from List dropdown open on the slot's inputs, (Any Device) first](../images/macro-add-from-list.png)
 
 Touchpad gestures (swipes, taps, pinch, rotate, shape templates) appear only after you enable them on the [Touchpad](../features/touchpad.md) cards in the **Motion & Touch** section. Mouse gestures (flick left, right, up, down, or a plain click) appear for each button picked under **Gesture Buttons** on the **Mouse Gestures** card in the **Sticks & Triggers** section, **Custom** included, and fire only while **Enable Mouse Gestures** is on. Gesture triggers work with every fire mode, including On Release.
 
@@ -131,13 +131,15 @@ Pick **Custom Expression** in the **Fire** dropdown when the shape you want is b
 
 Add up to 32 variables. Each one becomes a letter: `a` for the first, `b` for the second, and so on through `z`. Variables 27 through 32 go by index, `s[26]` through `s[31]`. The formula refers to those names.
 
-Each variable binds to one of three things:
+Each variable binds to one of five things:
 
 - An **Assigned Devices** input: any button or POV direction, or one of the first six axes (the stick and trigger axes), on any physical device assigned to the slot.
 - A **Virtual Controller** channel: a standard button, D-pad direction, trigger, or stick axis on the slot's combined virtual controller output. The macro reacts to what the slot is emitting after merge, so a macro can fire on its own virtual controller's behavior.
 - A **Game Telemetry** channel: the speed, RPM, gear, pedals or steering a driving game sends, or a custom telemetry variable, in its own unit (km/h, percent, gear number). See [Game Telemetry](../features/game-telemetry.md#telemetry-in-custom-expression-triggers).
+- A **Script Value**: a value a script or a program sets by name, as `SetValue("pull", 40)` does. Pick a name a program set this run, or type one a script has not set yet. See [Scripts](../features/scripts.md#values-commands-and-tools).
+- A **Device Connection**: pick a device, connected or not. The variable reads 1 while it is connected and 0 while it is not. See [Connection Overlays](../features/connection-overlays.md#a-devices-connection-as-a-value).
 
-Click the record icon (tooltip **Record Trigger**) on a variable row, push the input you want it to follow, and PadForge fills it in. Click the clear icon (tooltip **Clear**) to wipe a binding. A Game Telemetry variable has no record icon: pick its channel from the list.
+Click the record icon (tooltip **Record Trigger**) on a variable row, push the input you want it to follow, and PadForge fills it in. Click the clear icon (tooltip **Clear**) to wipe a binding. A Game Telemetry, Script Value or Device Connection variable has no record icon: pick its channel, name or device from the list.
 
 ### Trigger Formula
 
@@ -233,14 +235,14 @@ Click **Add Action** to add a Button Press step, then pick its kind from the **T
 | **Virtual Buttons** | Button Press, Button Release, Toggle Button, Repeat Button While Held |
 | **Virtual Axes & Wheel** | Set Axis, Hold Axis, Axis Add (Relative), Scale Axis, Set Axis (Latched), Release Axis Latches, Toggle Axis, Repeat Axis While Held, Toggle Wheel Scroll |
 | **Keyboard & Text** | Key Press, Key Release, Toggle Key, Repeat Key While Held, Text Block |
-| **Mouse** | Mouse Move, Mouse Button Press, Mouse Button Release, Toggle Mouse Button, Mouse Scroll, Mouse Wheel Tick, Nudge Cursor, Recenter Mouse, Fix Mouse Position, Limit Mouse Region, Move Mouse to Position |
+| **Mouse** | Mouse Move, Mouse Button Press, Mouse Button Release, Toggle Mouse Button, Mouse Scroll, Mouse Wheel Tick, Nudge Cursor, Recenter Mouse, Fix Mouse Position, Limit Mouse Region, Move Mouse to Position, Center Mouse Steering |
 | **Timing & Flow** | Delay, Combo Break, Cycle Tap List |
 | **Rumble** | Rumble, Stop Rumble, Rumble Trigger Override, Stop Trigger Vibration, Adaptive Trigger Effect, Stop Adaptive Trigger Effect |
 | **Lightbar & LEDs** | Set Lightbar Color, Clear Lightbar Override, Set Lightbar Mode, Cycle Lightbar Modes, Set Guide LED Brightness, Set Chroma Color, Set Key Colors, Clear Key Colors, Show Dreamcast Screen, Show Keyboard Screen, Keyboard Screen Mode, Stopwatch, Pan Keyboard Screen Picture |
 | **Sound & Volume** | Play Sound, Stop Sounds, System Volume, App Volume, Raise Headphone Volume, Lower Headphone Volume |
 | **Motion & Pointer** | Set Gyro Engaged, Gyro Recenter, Set Pointer Mode, Cycle Pointer Modes |
-| **Layers & Overlays** | Switch Layer, Toggle Touchpad Overlay, Toggle Screen Overlay, Toggle Crosshair, Toggle Magnifier, Magnifier (While Held) |
-| **System & Apps** | Profile Shortcut, Run Program, Voice Listen (While Held), Disconnect Controller |
+| **Layers & Overlays** | Switch Layer, Toggle Touchpad Overlay, Toggle Screen Overlay, Toggle Crosshair, Toggle Magnifier, Magnifier (While Held), Toggle Touch Controller, Show Touch Controller Pad, Touch Controller (While Held) |
+| **System & Apps** | Profile Shortcut, Problem Recording, Run Program, Voice Listen (While Held), Disconnect Controller |
 
 ### Button Press / Button Release
 
@@ -322,7 +324,11 @@ Each fire performs the next tap in the **Steps** list and advances. With **Wrap*
 
 ### Profile Shortcut
 
-Does what a [profile shortcut](profiles.md) does. The **Profile Shortcut** list picks **Specific Profile**, **Next Profile**, **Previous Profile**, **Toggle Window** or **Toggle Virtual Controllers Disabled**. Specific Profile adds a box for the profile's name, matched without regard to case. A name no profile has does nothing. The action runs once and the macro moves on.
+Does what a [profile shortcut](profiles.md) does. The **Profile Shortcut** list picks **Specific Profile**, **Next Profile**, **Previous Profile**, **Show or Hide PadForge** or **Turn Virtual Controllers On or Off**. Specific Profile adds a box for the profile's name, matched without regard to case. A name no profile has does nothing. The action runs once and the macro moves on.
+
+### Problem Recording
+
+Starts or stops a [problem recording](../features/problem-recorder.md), marks the one that runs, or saves the last 60 seconds, without leaving the game. The **Problem Recording** list picks **Start or Stop Recording**, **Mark the Recording** or **Save the Last 60 Seconds**. A mark lands at the moment the macro fires. Saving the last 60 seconds needs [Keep the Last 60 Seconds](../features/problem-recorder.md#keep-the-last-60-seconds) on.
 
 ### Run Program
 
@@ -496,6 +502,10 @@ Warp the cursor to a fixed screen spot in one press. One jump, no pinning: the c
 
 Good for map pings, minimap clicks, and menu buttons that always live at the same spot. Community configs imported from the [Steam Workshop](steam-workshop-import.md) use this action for their cursor-warp bindings.
 
+### Center Mouse Steering
+
+Puts the wheel of every **Mouse Travel** input on the macro's virtual controller back at center. It runs once and the macro moves on. See [Mouse Steering](../features/mouse-steering.md).
+
 ### Set Lightbar Color
 
 Push an RGB color to the slot's lights as a temporary override. The override beats the base lightbar mode and the Input Reactive overlay. Game-driven writes still win at the packet level.
@@ -589,6 +599,20 @@ Turns the [magnifier](../features/magnifier.md) on or off, as its own switch on 
 Shows the [magnifier](../features/magnifier.md) while the macro's trigger is held, for aiming down sights, with the zoom and lens set on the Magnifier page. It lets go 100 ms after the trigger releases. A magnifier already switched on stays on.
 
 The crosshairs, the lens and the spotlight draw over windows on the desktop. A game in exclusive full screen hides all three. In the magnifier's Full Screen mode Windows zooms the crosshairs with everything else, while the lens leaves them out. Windows' full-screen zoom serves one program at a time, and the Magnifier page says so when Windows refuses it.
+
+### Toggle Touch Controller
+
+Turns the [Touch Controller](../features/touch-controller.md) on or off in the profile in use, as its switch on the Touch Controller page does. It runs once and the macro moves on.
+
+### Show Touch Controller Pad
+
+Shows a pad on the [Touch Controller](../features/touch-controller.md) and turns the Touch Controller on. The list picks **Pad by Name**, **Next Pad** or **Previous Pad**. **Pad by Name** adds a box for the pad's name, matched without regard to case, and a name no pad has changes nothing. **Next Pad** and **Previous Pad** step through the pads in name order and go round at either end. It runs once and the macro moves on.
+
+### Touch Controller (While Held)
+
+Shows the Touch Controller's chosen pad while the macro's trigger is held, even with the Touch Controller switched off or its pad hidden to the grip. It lets go 100 ms after the trigger releases, and the pad goes back to how it was. With no pad chosen on the Touch Controller page it shows nothing.
+
+A macro on any slot reaches the Touch Controller, since it is one for the whole PC.
 
 ### Clear Lightbar Override
 
@@ -775,7 +799,7 @@ Consume works for virtual controller buttons, raw device buttons, and touchpad o
 | Type | Actions | Behavior |
 |---|---|---|
 | Sequential | Button Press / Release, Key Press / Release, Mouse Button Press / Release, Mouse Wheel Tick, Nudge Cursor, Move Mouse to Position, Delay, Set Axis, Switch Layer, and every other action not in the next two rows | One at a time, top to bottom. |
-| Continuous | System Volume, App Volume, Mouse Move, Mouse Scroll, Repeat Key While Held, Repeat Button While Held, Repeat Axis While Held, Voice Listen (While Held), Magnifier (While Held) | Every frame, all in parallel. |
+| Continuous | System Volume, App Volume, Mouse Move, Mouse Scroll, Repeat Key While Held, Repeat Button While Held, Repeat Axis While Held, Voice Listen (While Held), Magnifier (While Held), Touch Controller (While Held) | Every frame, all in parallel. |
 | Latched | Toggle Button, Toggle Key, Toggle Mouse Button, Toggle Axis, Toggle Wheel Scroll, Set Axis (Latched) | Fire in sequence, then the latched output persists until the next fire or a release. |
 
 All three mix in one macro. Two Mouse Move actions (X and Y) run in parallel while a Button Press in the same list runs in sequence next to them. A **Combo Break** splits the sequence: everything above it runs on the first press, everything below waits for the next.
@@ -893,4 +917,4 @@ An Extended slot carries up to 128 buttons, set in its **Buttons** field with **
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

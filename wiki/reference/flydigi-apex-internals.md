@@ -189,7 +189,7 @@ The Apex 4's screen is reachable only in Xbox mode, over interface 0's interrupt
 1. No `045E:028E` device may be present, since the binding moves every device of those IDs (`OtherXboxPads`).
 2. `05 ED` switches the pad to Xbox mode. It must come back within 10 s as the one new `045E:028E` device (`NoXboxPad`, `OtherXboxPads`), with a USB product string that names Flydigi (`NotApex4`).
 3. The node goes on the record in the settings file (`FlydigiScreenBindings`) before its driver moves, and SDL's HIDAPI Xbox 360 driver is held off (`InputManager.HoldXbox360HidapiDriver`), since WinUSB gives a device one handle and that driver opens such a pad on sight.
-4. `VendorUsbDriverInstaller.Bind` moves the node from `xusb22` to WinUSB, and the pad must answer the device-info command `A5 10` as an Apex 4 within 2 s. Every command here is 15 bytes, `A5`, the command and its arguments, with the sum of the bytes before it at the end (`FlydigiApex4XinputScreen.Command`).
+4. `VendorUsbDriverInstaller.Bind` moves the node from `xusb22` to WinUSB, through winusb.inf's own WinUsb Device entry on a PC that refused PadForge's packages for their signature (`RouteFor`, `Ds3DriverInstaller.PackageRefused`), and the pad must answer the device-info command `A5 10` as an Apex 4 within 2 s. Every command here is 15 bytes, `A5`, the command and its arguments, with the sum of the bytes before it at the end (`FlydigiApex4XinputScreen.Command`).
 5. Each frame goes as a start `A5 D0`, data packets `A5 D1` of 26 bytes and an end `A5 D2`, each acknowledged and sent again on any result but 0, five times at most, then the picture's end `A5 D3`. The replies sit at byte 14 of the 64-byte input report, `5A A5` and the command, with the result at byte 18.
 6. In a `finally` with the pipe still open, `A5 17` switches the pad back to DInput mode, whether the upload finished, was canceled or got no answer. A refused switch fails the send as `NotSwitchedBack`.
 7. In an outer `finally`, SDL's driver is let go and the node goes back to Windows' Xbox driver (`VendorUsbDriverInstaller.Restore`). A hand-back that fails stays on the record, and `MainWindow.GiveBackFlydigiScreenBindings` tries it at the next start.
@@ -219,7 +219,7 @@ Cloned beside PadForge:
 | flydigi-space-station-mac (Uilton Lopes) | 649b9f3 | The Apex 4's light block, profile slot and parcels, the Xbox-mode screen upload and the DInput refusal, and the serial port's settings. |
 | flydigi-apex4-linux (Jackwmtr) | afd2e43 | The Apex 4 trigger command, the apply flag, the repeats and the change rationing measured on the pad. |
 
-SDL's own Flydigi driver (`SDL_hidapi_flydigi.c` in the SDL fork) reads the pads' input and is the rumble path without a session.
+SDL's own Flydigi driver (`SDL_hidapi_flydigi.c` in the SDL fork) reads the pads' input and is the rumble path without a session. It names the Apex 4 and its editions by the same device types as `IsApex4DeviceType` and gives them motion (hifihedgehog/SDL#63). When its device-type query to a first-generation pad goes unanswered at the start, it asks again while the pad sends input, at once and then after waits that double from 1 s to 30 s, and reconnects the pad once under a new SDL id. `InputManager.Step1.UpdateDevices.cs` hands a joystick that arrives on the path of a row still online to that row, so the pad keeps its row through the reconnect.
 
 ---
 
@@ -238,4 +238,4 @@ SDL's own Flydigi driver (`SDL_hidapi_flydigi.c` in the SDL fork) reads the pads
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

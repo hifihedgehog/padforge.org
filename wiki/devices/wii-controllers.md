@@ -2,7 +2,7 @@
 
 *Pair a Wii Remote, Nunchuk, Classic Controller, or Wii U Pro Controller over Bluetooth and map it like any other pad.*
 
-![The Pair a Controller dialog scanning for a Wii controller](../images/wii-pair.png)
+![The Pair a Wii Remote dialog with the Nintendo Wii family picked, before a scan](../images/wii-pair.png)
 
 The Windows pairing wizard can't pair a Wii controller on its own. The controller's Bluetooth PIN isn't something you can type, and it changes with which sync method you use. PadForge runs the whole handshake through the Windows Bluetooth system, so you pair from inside the app.
 
@@ -271,4 +271,4 @@ Each Mouse Motion row has a **Sensitivity** dial. This needs PadForge's bundled 
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

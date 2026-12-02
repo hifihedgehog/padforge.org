@@ -105,11 +105,11 @@ Only one chain is ever read at runtime, so the pull model's single-reader rule h
 
 The `MacroMixer` is the sum every source already feeds. On a PCM sink that means the persona's haptic channels (`PersonaBuf`, fed by `SubmitPersonaHaptics` from HIDMaestro's pacing thread, scaled by Haptics Gain 25 to 300%), macro sounds, and the system-audio mirror behind its engage gate. The stream consumes the mix and nothing is silenced by it. The requester's original limitation, exclusive ownership of the actuators by one source, dissolves into mixing.
 
-Two things are synthesized into the stream instead of being sent as their own reports. The Audio card's test tone and a Remote Link relayed tone render as a sine at the requested frequency and amplitude. While the stream is armed, a touchpad swipe tick becomes a 160 Hz sine (`PcmPulseHz`) on its own side's channel with a decaying envelope, that side's pulse amplitude times 0.6, max-wins with whatever envelope is still ringing, because racing a 0x82 click against an active stream is an interaction no reference documents. With the stream disarmed the tick goes out as the ordinary 0x82 tick command. The pulse amplitudes (`PulseAmp`, `PulseAmpLeft`, `PulseAmpRight`) are read then zeroed on consumption, so a lowered slider takes effect on the next swipe (the 09-02 audit's F13).
+Two things are synthesized into the stream instead of being sent as their own reports. The Audio card's test tone and a Remote Link relayed tone render as a sine at the requested frequency and amplitude. While the stream is armed, a touchpad swipe tick becomes a 160 Hz sine (`PcmPulseHz`) on its own side's channel with a decaying envelope, that side's pulse amplitude times 0.6, max-wins with whatever envelope is still ringing. A touchpad click (#622) does the same at its full amplitude. No reference shows the stock firmware playing a 0x82 effect over a running stream, so neither races one against it. With the stream disarmed, a tick or a click goes out as the pad's own effect, one 0x82 report per pad (`HapticToneEncoder.EncodeTritonHapticCommand`): the side is an index, 0 for the left pad and 1 for the right, and the command is Valve's `haptic_type_t`, 1 for a tick and 2 for a click. The pulse and click amplitudes (`PulseAmp`, `PulseAmpLeft`, `PulseAmpRight`, `ClickAmpLeft`, `ClickAmpRight`) are read then zeroed on consumption, so a lowered slider takes effect on the next swipe (the 09-02 audit's F13).
 
 ### Arm and disarm
 
-`StreamTritonPcmTick` marks `PcmLastContentMs` whenever a tick's peak is audible. The stream is wanted while a test tone is active or within `PcmHangoverMs` (2000 ms) of the last content. Wanted and not armed arms. Not wanted and armed disarms, so an idle pad costs nothing on the wire.
+`StreamTritonPcmTick` marks `PcmLastContentMs` whenever the frame it rendered is audible. A touchpad tick or click rendered into the frame does not count (#622), so only the mix and the synthesized tones keep the stream armed, and 2 s after a cue ends the pad plays its own ticks and clicks again. The stream is wanted while a test tone is active or within `PcmHangoverMs` (2000 ms) of the last content. Wanted and not armed arms. Not wanted and armed disarms, so an idle pad costs nothing on the wire.
 
 `ArmTritonPcm` (`HapticToneService.cs`) sends, in order:
 
@@ -206,10 +206,12 @@ Cloned beside the repository and read in full.
 | SteamHapticsPlayer, `ReverseEngineering/FW-69FE17FF/fwstrings.txt:3849-3854` | the firmware's underrun-recovery failure strings |
 | sc2ds, `main.cpp:88-110`, `467-491` | second mu-law encoder, second 0x88 layout |
 | steam-controller-stuff, `dissector.lua:63-201`, `readme.md:59-135` | firmware-derived report and mode tables, 0x44 bit 6, the 0x86 versus 0x83 target tables |
-| SDL, `src/joystick/hidapi/steam/controller_structs.h` | the 0x80-0x85 tone family enum, `MsgHapticLfoTone`, `MsgHapticRumble` |
+| SDL, `src/joystick/hidapi/steam/controller_structs.h`, `SDL_hidapi_steam_triton.c:130-155`, `499-504` | the 0x80-0x85 tone family enum, `MsgHapticLfoTone`, `MsgHapticRumble`, `MsgHapticCommand` and `haptic_type_t` (the 0x82 tick and click), and the lizard-off setting SDL sends every 3 s, which keeps the pad's own clicks off |
+| sc26re, `app/src/haptics.c:29-31`, `548-569`, `753-820` | the pad's lizard-mode tick and click and their +2 dB and +6 dB gains, the 1,500-unit move threshold, the 0x82 side index |
+| sc2-research, `docs/HAPTICS.md:5`, `14` | the 0x82 side table (0 left, 1 right, 2 both) and the &minus;23 to +24 dB gain clamp |
 | SteamHapticsSinger, `main.cpp:24-37`, `252-285` | the 0x83 byte layout, 0 dB as the reference gain, the trackpad and grip note tables |
 | OpenPuck, `PROTOCOL.md 9.1`, `haptics.cpp` | the dongle relays output reports 0x80-0x86 to the pad's slot |
-| SteamlessController, `SteamController.cpp:337-359`, `HidDevice.cpp:181-220` | the one-report-per-40 ms write discipline, the overlapped `WriteFile` idiom |
+| SteamlessController, `SteamController.cpp:337-359`, `HidDevice.cpp:181-220`, `ControllerManager.cpp:256-285` | the one-report-per-40 ms write discipline, the overlapped `WriteFile` idiom, the click debounce and post-release grace, and the hardware fix to side 0 = left, 1 = right (cb6b1f3) |
 
 The requester (discussion #371) ran the shipped stream on hardware: native PCM works and the mixer resolved the swipe and mirror conflicts. The 09-01 idle-drain fix and the 09-02 audit changes are pinned by tests and arithmetic, not by a bench run.
 
@@ -223,4 +225,4 @@ The requester (discussion #371) ran the shipped stream on hardware: native PCM w
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

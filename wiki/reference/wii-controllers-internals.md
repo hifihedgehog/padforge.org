@@ -62,7 +62,7 @@ Filtering out the remembered state would hide a controller left half-paired by a
 
 `RunPairingPass` returns a `PairPassResult` carrying the Wii controllers seen this pass (`Found`), the ones it bonded (`Paired`), the total device count from the inquiry (`DiscoveredCount`), and an `Error` string (`no-radio`, `radio-info`, `no-bluetooth-stack`, `psm-verification-failed`, or `exception`, null on success). `RunPairingScan` loops passes and stops on the first pass that bonds a controller or reports an error, or when the user cancels. A pass that ends at once is paced to one per 100 ms. `PairDeviceDialog` accumulates the found controllers from each pass's progress report in a `HashSet`. Dolphin runs a fixed three iterations per click. PadForge instead loops until success, an error, or cancel.
 
-One cross-cutting side effect matters when a DualShock 3 is in play. The whole scan holds a `PsmPatchCoordinator.Suspension` from `Ds3DriverInstaller.SuspendPsmEnablingForWii()` (issue #199), and PadForge's own requests to enable PSM patching are deferred while it is held. Before each step of a pass, `CanContinuePairing` has the suspension verify the BthPS3 PSM filter: the first check disables patching on every radio and reads the state back, and later checks fail if the filter instances changed or patching came back on. A machine with neither BthPS3 driver installed passes. A failed check stops the scan with `psm-verification-failed`, which the dialog shows as *Wii pairing could not keep PS3 Bluetooth support paused. Close other controller tools and try again.* When the scan ends, releasing the suspension restores policy through `Ds3PairingService.ReconcilePsmPatchForCrashSafety("wii-scan-end")`. A Wii Remote's incoming HID connection must not enter BthPS3's identify/deny/destroy path, where the upstream use-after-free lives, so with patching off the Wii's standard HID PSMs pass through to the inbox Bluetooth stack, which is where a Wii Remote belongs anyway. See [Driver Management](../features/driver-management.md) for the BthPS3 crash-safety detail.
+One cross-cutting side effect matters when a DualShock 3 is in play. The whole scan holds a `PsmPatchCoordinator.Suspension` from `Ds3DriverInstaller.SuspendPsmEnablingForWii()` (issue #199), and PadForge's own requests to enable PSM patching are deferred while it is held. Before each step of a pass, `CanContinuePairing` has the suspension verify the BthPS3 PSM filter: the first check disables patching on every radio and reads the state back, and later checks fail if the filter instances changed or patching came back on. A machine with neither BthPS3 driver installed passes. A failed check stops the scan with `psm-verification-failed`, which the dialog shows as *Wii pairing could not keep PS3 Bluetooth support paused. Close other controller tools and try again.* When the scan ends, releasing the suspension restores policy through `Ds3PairingService.ReconcilePsmPatchForCrashSafety("wii-scan-end")`. While the suspension is held, a BthPS3 refusal of a DualShock 4 or a DualSense starts no grace (`PsmPatchCoordinator.BeginRefusalGrace`, #602). A Wii Remote's incoming HID connection must not enter BthPS3's identify/deny/destroy path, where the upstream use-after-free lives, so with patching off the Wii's standard HID PSMs pass through to the inbox Bluetooth stack, which is where a Wii Remote belongs anyway. See [Driver Management](../features/driver-management.md) for the BthPS3 crash-safety detail.
 
 ---
 
@@ -168,11 +168,11 @@ Each struct sets its `dwSize` from `Marshal.SizeOf<T>()` before the call, so the
 
 ---
 
-## IsWiiConnected and pairing narration
+## Post-pair recovery and pairing narration
 
-*An uncalled public helper, and where the pairing narration actually goes.*
+*What runs after a pairing, and where the pairing narration goes.*
 
-`IsWiiConnected()` is a fast state read with `fIssueInquiry = 0`, so it returns the radio's current connection state without paying the 2.5-second inquiry. Its intent, stated in the doc comment, is to time the SDL re-enumeration to the moment the controller actually connects (which happens on a button press, possibly seconds after the pair completes) rather than a fixed delay. It has no caller today. The shipped post-pair recovery uses the fixed-cadence `RescanWiiControllers` instead, which the `MainWindow` `PairRequested` handler runs after the dialog closes when the scan paired a Wii controller (`PairDeviceDialog.PairedWii`). A canceled dialog and the DualShock 3 and Move ceremonies skip it, because the toggle drops every connected Wii Remote for about 11 seconds.
+The post-pair recovery is the fixed-cadence `RescanWiiControllers`, which the `MainWindow` `PairRequested` handler runs after the dialog closes when the scan paired a Wii controller (`PairDeviceDialog.PairedWii`). A canceled dialog and the DualShock 3 and Move ceremonies skip it, because the toggle drops every connected Wii Remote for about 11 seconds. `WiiPairingService` no longer has a connection check to time the rescan by: the uncalled `IsWiiConnected` helper was removed.
 
 PadForge writes no pairing log file. The private `Log` helper is a one-line delegate to the in-memory diagnostics ring: `SdlDiagLog.WriteLine("WIIPAIR " + message)`, the same crash-context buffer the rest of the app narrates into. That ring is the only narration sink. The dialog shows only the pass result (found and paired names from `PairPassResult`), not the per-step handshake trace. There is no `LogPath`, no `LogLine`, and no lock or `try/catch` around logging, because a ring write does not throw the way a file write can. `RescanWiiControllers` does not narrate.
 
@@ -255,11 +255,11 @@ The four corner load cells ride the gamepad stick axes: `ReadTunedBalanceBoard` 
 
 - **Lean X**: `(right - left) / total`, clamped to `[-1..+1]`.
 - **Lean Y**: `(top - bottom) / total`.
-- **Total Weight**: each corner converted to kilograms and summed, minus the tare, scaled against `BalanceMaxKg`.
+- **Total Weight**: each corner converted to kilograms and summed, scaled against `BalanceMaxKg`.
 
 Calibration is auto-parsed, not user-entered. The SDL fork exposes the board's 24-byte calibration block as the hex property `SDL.joystick.wii.balance_board_calibration`, which `InputService.ParseBalanceCalibrationHex` reads once and re-lays into the 12-float `[corner × {Kg0, Kg17, Kg34}]` shape the coercion interpolates. Without calibration, Total Weight falls back to a coarse raw-sum approximation so the source stays monotonic.
 
-`SetBalanceTare` (`InputService.cs`) captures the current total weight as the zero-point so Total Weight reads 0 with whatever is on the board. It is code-reachable only. No UI element calls it today.
+There is no tare. The uncalled `SetBalanceTare` and the tare it fed into the read (`BalanceTareKgProvider`) were removed, so Total Weight always reads the full load.
 
 ---
 
@@ -378,4 +378,4 @@ A fork patch would read the block once after activation, use the per-axis zero a
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

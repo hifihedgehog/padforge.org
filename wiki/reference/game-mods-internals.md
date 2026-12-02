@@ -123,7 +123,7 @@ Step 5 applies the held thresholds right before submit, after button SOCD, on a 
 
 Every packet gets a reply at once, sent before the packet is applied, because the mods that wait for one block on `Receive` with no timeout. The reply carries DSX's fields and casing: `Status` ("DSX Received UDP Instructions", DSX's own text), `TimeReceived`, `isControllerConnected`, `BatteryLevel`, and the v3 `Devices` list. `GameModStatusDevices` builds that list at most every 250 ms: one entry per controller index, describing the first online Sony pad on that virtual controller, with DSX's `DeviceType` (0 DualSense, 1 Edge, 2 and 3 DualShock 4 v1 and v2, 4 the wireless adapter) and `ConnectionType` (0 USB, 1 Bluetooth, 2 the adapter).
 
-The status line on the Game Mods tile and page comes from `GameModServer.FormatStatus`: why the server is not listening, or the last sender's program and the sidebar number of the virtual controller its index reaches. An index past every virtual controller with a PlayStation controller, while some have one, gets its own line naming the index (`GameMods_SendingPastControllers_Format`). A start that found the port bound by another program is tried again every 3 seconds (`InputService.PortInUseRetryMs`) from `UpdateGameModLines`, while the switch is on and the engine runs, and a language change keeps a failed start's reason on the page.
+The status line on the Game Mods tile and page comes from `GameModServer.FormatStatus`: why the server is not listening, or the last sender's program and the sidebar number of the virtual controller its index reaches. An index past every virtual controller with a DualSense or DualShock 4, while some have one, gets its own line naming the index (`GameMods_SendingPastControllers_Format`). A start that found the port bound by another program is tried again every 3 seconds (`InputService.PortInUseRetryMs`) from `UpdateGameModLines`, while the switch is on and the engine runs, and a language change keeps a failed start's reason on the page.
 
 ### Port files
 
@@ -132,9 +132,11 @@ The status line on the Game Mods tile and page comes from `GameModServer.FormatS
 - `C:\Temp\DualSenseX\DualSenseX_PortNumber.txt`, which v2 mods read, is created when missing and rewritten when it names another port. Some of those mods stop without it.
 - `%LOCALAPPDATA%\DSX\DSX_UDP_PortNumber.txt`, which v3.1 mods read and fall back to 6969 without, is rewritten when it names another port and created only for a port other than 6969.
 
+Both paths belong to the user, and any program the user runs can replace `C:\Temp\DualSenseX` with a link to another folder. A path where the file or a folder above it is a reparse point (a junction, a symbolic link or a mount point) is left alone, checked before the folders are made and again right before the write (`GameModPortFiles.HasLink`).
+
 ### The stand-in
 
-`DsxStandIn` writes the embedded `PadForge.DsxStandIn.exe` resource to `%TEMP%\PadForge_DSX\DSX.exe` unless the same bytes are already there, and starts it with PadForge's process id. The stand-in is a separate .NET Framework 4.6.2 project of a few kilobytes, since a renamed copy of PadForge's single-file executable would extract its whole native bundle again under the new name. It waits on its parent and exits, and PadForge also places it in a job object with kill-on-close, so it ends however PadForge ends. It starts after the bind and stops before the socket closes, so a mod that sees a DSX process always gets its reply. The start goes through `ShellLaunch.Start`, the fenced `Process.Start`.
+`DsxStandIn` writes the embedded `PadForge.DsxStandIn.exe` resource to `%TEMP%\PadForge_DSX\DSX.exe` unless the same bytes are already there, and starts it with PadForge's process id. The stand-in is a separate .NET Framework 4.6.2 project of a few kilobytes, since a renamed copy of PadForge's single-file executable would extract its whole native bundle again under the new name. It waits on its parent and exits, and PadForge also places it in a job object with kill-on-close, so it ends however PadForge ends. It starts after the bind and stops before the socket closes, so a mod that sees a DSX process always gets its reply. The file is held open against writes and deletion from its check through the start, and compared with the embedded bytes again under that hold (`SameAsEmbedded`). The start goes through `ShellLaunch.StartOwnHelper`, which starts nothing in the test host.
 
 ---
 
@@ -144,4 +146,4 @@ The status line on the Game Mods tile and page comes from `GameModServer.FormatS
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

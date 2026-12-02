@@ -487,13 +487,14 @@ Source artwork: [Gamepad-Asset-Pack](https://github.com/AL2009man/Gamepad-Asset-
 
 **File:** `PadForge.App/Views/ControllerModel2DView.xaml`, `ControllerModel2DView.xaml.cs`
 
-WPF `UserControl` with a `Canvas` inside a `Viewbox` for resolution-independent scaling. About 1,250 lines of code-behind, plus a 908-line `ControllerModel2DView.Annotations.cs` partial that carries the annotation overlay (#175).
+WPF `UserControl` with a `Canvas` inside a `Viewbox` for resolution-independent scaling. About 1,280 lines of code-behind, plus a 908-line `ControllerModel2DView.Annotations.cs` partial that carries the annotation overlay (#175).
 
 ### XAML Structure
 
 ```xml
 <Grid>
-    <Viewbox Stretch="Uniform">
+    <!-- The pad keeps the room the 3D controller keeps around it -->
+    <Viewbox x:Name="ModelBox" Stretch="Uniform">
         <Canvas x:Name="ModelCanvas" ClipToBounds="True" />
     </Viewbox>
 
@@ -519,7 +520,7 @@ WPF `UserControl` with a `Canvas` inside a `Viewbox` for resolution-independent 
 
 Both canvases set `FlowDirection="LeftToRight"`, so a right-to-left language does not mirror the controller. The picker's tooltip is "Colorway" (`Pad_Colorway`) and the toggle's is "Mapping Annotations" (`Pad_ToggleAnnotations`).
 
-The `Viewbox` scales the canvas uniformly to fit available space. Canvas dimensions match the layout's `BaseWidth`/`BaseHeight` (e.g., 1545x955 for Xbox 360). `AnnotationCanvas` and the top-right chrome sit outside the `Viewbox` so they keep a fixed pixel size regardless of the model scale.
+The `Viewbox` scales the canvas uniformly to fit available space. Canvas dimensions match the layout's `BaseWidth`/`BaseHeight` (e.g., 1545x955 for Xbox 360). `MeasureOverride` and `ArrangeOverride` set `ModelBox.Margin` from `ControllerModelFraming.PictureRoom` at the view's size, the room the 3D camera keeps around its controller, so the pad's triggers stand below the picture's top and its grips above the picture's foot. `VRPreviewView` keeps the same room around its hands. `AnnotationCanvas` and the top-right chrome sit outside the `Viewbox` so they keep a fixed pixel size regardless of the model scale.
 
 ### Events
 
@@ -564,6 +565,7 @@ public event EventHandler<string> AnnotationChipNavigateRequested;
 | `_padClickTarget` | `Dictionary<string, string>` | Pad target to its click target (`Touchpad` to `TouchpadClick`, `LeftTouchpad` to `LeftTouchpadClick`), for hover and click-to-record |
 | `_padAreas` | `Dictionary<string, PadTouchArea>` | Each pad's touch area, measured from its click art |
 | `_pickRects` | `Dictionary<string, Rect>` | Target name to where the art draws it, in canvas pixels, for the picked-control ring |
+| `_frames` | `RenderingSubscription` | Holds the frame handler on `CompositionTarget.Rendering` only while the view wants frames and can be seen (see [Per-Frame Updates](#per-frame-updates)) |
 
 ### ViewModel Binding
 
@@ -572,8 +574,8 @@ public void Bind(PadViewModel vm)
 public void Unbind()
 ```
 
-`Bind` subscribes to `PropertyChanged`, hooks `CompositionTarget.Rendering`, calls `EnsureModel()`.
-`Unbind` stops flash, unhooks rendering, tears down the annotation overlay, clears VM reference.
+`Bind` asks `_frames` for frames, subscribes to `PropertyChanged`, and calls `EnsureModel()`.
+`Unbind` stops flash, gives up the frames, tears down the annotation overlay, clears VM reference.
 
 ### Model Selection
 
@@ -679,7 +681,7 @@ Loads a PNG through `EmbeddedBitmaps.Load(resourcePath)` (the `.g.resources` str
 
 ### Per-Frame Updates
 
-`CompositionTarget.Rendering` handler, gated by `_dirty`. The handler returns early when `!IsVisible` or when `AmbientMotionProbe.Instance.IsWindowMinimized`, because `IsVisible` stays true on a minimized window and the repaint would otherwise run per display frame against nothing. It runs `UpdateButtons`, `UpdateTriggers`, `UpdateSticks`, `UpdateTouchpadPreview` and `UpdateAnnotationChipLights`, in that order, so the legend tags light in the frame that lights the picture.
+`CompositionTarget.Rendering` handler, gated by `_dirty`. `_frames` (`Common/RenderingSubscription.cs`) attaches the handler only while the view wants frames (loaded or bound), is visible, and sits in a window that can render, and removes it the moment any of the three goes false. Any handler on that static event makes WPF draw a frame every vsync, so a hidden view or a window in the tray holds none. The handler keeps its own check as well and returns early when `!IsVisible` or when `AmbientMotionProbe.Instance.IsWindowMinimized`. `IsVisible` stays true on a minimized window, which is why the window's state is a separate test in both places. It runs `UpdateButtons`, `UpdateTriggers`, `UpdateSticks`, `UpdateTouchpadPreview` and `UpdateAnnotationChipLights`, in that order, so the legend tags light in the frame that lights the picture.
 
 #### UpdateButtons()
 
@@ -867,7 +869,7 @@ A device no preset names gets no picture, for the same reason a Nintendo card wi
 
 **File:** `PadForge.App/Views/ControllerSchematicView.xaml`, `ControllerSchematicView.xaml.cs`
 
-Procedurally generated view for custom Extended controllers. Displays stick circles, trigger bars, POV compasses, and button grids. About 979 lines of code-behind.
+Procedurally generated view for custom Extended controllers. Displays stick circles, trigger bars, POV compasses, and button grids. About 986 lines of code-behind.
 
 ### XAML Structure
 
@@ -887,7 +889,7 @@ public event EventHandler<string> ControllerElementRecordRequested;
 
 ### Brushes
 
-Most colors are theme-aware resource keys, applied with `SetResourceReference` so WPF re-resolves them on a light/dark switch. Two semantic colors (recording flash, hover) stay fixed.
+Most colors are theme-aware resource keys, applied with `SetResourceReference` so WPF re-resolves them on a light/dark switch. The recording flash and the hover are tones of the look's accent (`Common/Themes/ThemeLook.cs`, #591), the same on both grounds.
 
 | Name | Value | Usage |
 |------|-------|-------|
@@ -895,14 +897,14 @@ Most colors are theme-aware resource keys, applied with `SetResourceReference` s
 | `DimKey` | `"ControlStrokeColorDefaultBrush"` | Inactive borders |
 | `BgKey` | `"ControlFillColorDefaultBrush"` | Widget backgrounds |
 | `LabelKey` | `"TextFillColorSecondaryBrush"` | Text labels |
-| `FlashBrush` | `#FFA500` | Recording flash highlight (fixed) |
-| `HoverBrush` | `#FFA24D` | Hover highlight, ember family (fixed) |
+| `FlashBrush` | `ThemeLook.AccentFlashBrush`, the look's `EmberFlashColor`, `#FFA500` by default | Recording flash highlight |
+| `HoverBrush` | `ThemeLook.AccentLightBrush`, the look's `EmberLightColor`, `#FFA24D` by default | Hover highlight |
 
 There is no separate stick-dot brush. The dot uses `AccentKey`.
 
 ### Ember Bloom Glow (#175)
 
-Lit rig elements carry a static frozen `DropShadowEffect` (`EmberGlow` blur 12, `EmberGlowSmall` blur 8, color `#FF6B2C`, `ShadowDepth` 0). A `SetGlow(element, glow)` helper attaches or clears it, never animating. During per-frame render the glow follows the lit state: on a deflected stick dot (`EmberGlowSmall`), a non-empty trigger fill, and a pressed button circle. The KBM view uses the same `EmberGlow`/`SetGlow` pattern on pressed keys, the moving mouse dot, and a lit scroll arrow, and the MIDI view on pressed piano keys and live CC fills. Pressed mouse buttons take the ember fill with no glow.
+Lit rig elements carry a frozen `DropShadowEffect` from `ThemeLook.Glow` (`EmberGlow` blur 12, `EmberGlowSmall` blur 8, opacity 0.5, `ShadowDepth` 0) in the look's accent, `#FF6B2C` by default. The same glow object comes back until the look changes, so a `SetGlow(element, glow)` helper still tells glows apart by reference. It attaches or clears the glow, never animating. When a look is put on while the rig shows, the next frame sees `ThemeLook.Version` move past `_paintedLook` and paints every lit part again, the buttons included. During per-frame render the glow follows the lit state: on a deflected stick dot (`EmberGlowSmall`), a non-empty trigger fill, and a pressed button circle. The KBM view uses the same `EmberGlow`/`SetGlow` pattern on pressed keys, the moving mouse dot, and a lit scroll arrow, and the MIDI view on pressed piano keys and live CC fills. Pressed mouse buttons take the ember fill with no glow.
 
 ### Layout Constants
 
@@ -1162,7 +1164,7 @@ double angle = dir switch
 
 **File:** `PadForge.App/Views/KBMPreviewView.xaml`, `KBMPreviewView.xaml.cs`
 
-WPF `UserControl` for Keyboard+Mouse virtual controllers. Displays the slot's keyboard above its mouse: the generic keyboard on Windows input or the picked keyboard's board, and the mouse with the controls the picked mouse has. About 1,041 lines of code-behind. Every key, mouse control, arrow and lock light is a click-to-record control as well as a display.
+WPF `UserControl` for Keyboard+Mouse virtual controllers. Displays the slot's keyboard above its mouse: the generic keyboard on Windows input or the picked keyboard's board, and the mouse with the controls the picked mouse has. About 1,058 lines of code-behind. Every key, mouse control, arrow and lock light is a click-to-record control as well as a display.
 
 ### XAML Structure
 
@@ -1199,7 +1201,7 @@ Each board key stands for the row the input layout gives it: `KbmHidKeyMap.Targe
 
 Every live key has:
 - `CornerRadius(3)` rounded corners
-- `KeyNormalBrush` background (semi-transparent gray), `KeyPressedBrush` (`#FF6B2C` ember) on press. `AccentBrush`, used for pressed mouse buttons and movement, is the same ember, not blue. This preview shows what the virtual keyboard and mouse emit, so pressed states light ember (#175).
+- `KeyNormalBrush` background (semi-transparent gray), `KeyPressedBrush` on press. `KeyPressedBrush` and `AccentBrush`, used for pressed mouse buttons and movement, are both `ThemeLook.AccentBrush`, the look's accent (#591), which is ember `#FF6B2C` by default. This preview shows what the virtual keyboard and mouse emit, so pressed states light in the accent (#175). Hover takes `ThemeLook.AccentLightBrush` and the recording flash `ThemeLook.AccentFlashBrush`. The render loop rebuilds both canvases when the light/dark theme or the look changes (`_lastTheme`, `_builtLook`).
 - `ToolTip` with the row's current `TargetLabel` from `_vm.Mappings`, falling back to the key's own label
 - `MouseLeftButtonDown` fires `ControllerElementRecordRequested` with `"KbmKey{VKeyIndex:X2}"`
 - Hover: border highlight via `HoverBrush`
@@ -1245,7 +1247,7 @@ Each surface is skipped while its own target is mid-flash. The wheel fill is als
 
 ### Flash Animation
 
-400 ms `DispatcherTimer`, same pattern as other views. Target elements get `FlashBrush` (orange) on tick, restored on stop.
+400 ms `DispatcherTimer`, same pattern as other views. Target elements get `FlashBrush` (the look's flash tone, orange by default) on tick, restored on stop.
 
 ### Events
 
@@ -1263,7 +1265,7 @@ Same click-to-record pattern as all other views. `Bind(vm)` / `Unbind()` lifecyc
 
 A code-built `UserControl` that sits at the top center of the pad page's preview host, over the 2D and 3D views. It shows a Valve slot's capacitive touch sensors as capsules, because the front art has no place to click them: a stick cap's center records the stick button, and the grips have no art. `RolesFor(type, profileId)` lists the roles the slot's wire table carries (`NintendoPreviewMap.IndexOf`): Left and Right Stick Touch on both Steam Deck profiles and the 2026 Steam Controller, plus Left and Right Grip Touch on the 2026 pad. Every other slot gets none, and the strip collapses.
 
-Each capsule is labeled with the row's own string (`Mapping_CapSense*`). A language switch rebuilds the capsules through `Strings.CultureChanged`, since the view model's own refresh raises none of the properties the strip rebuilds on. It fills with ember while its output is on (`PadViewModel.LeftStickTouch` and its three twins), takes a warm edge on hover, and fires `ControllerElementRecordRequested` with its role on a click. `PadPage.OnModelRecordRequested` turns the role into the slot's raw row (`NintendoPreviewMap.ToRaw`, `RawBtn18` for the Deck's left stick), as it does for every Valve preview click. While a row records, `RoleOf` reads the role back from `CurrentRecordingTarget` and the capsule flashes on the 400 ms cycle the views use, beside the stick cap the views flash for the same row (`NintendoPreviewMap.ArtRole`). The strip subscribes to the view model only while loaded.
+Each capsule is labeled with the row's own string (`Mapping_CapSense*`). A language switch rebuilds the capsules through `Strings.CultureChanged`, since the view model's own refresh raises none of the properties the strip rebuilds on. It fills with the look's accent (`ThemeLook.Accent`, ember by default) while its output is on (`PadViewModel.LeftStickTouch` and its three twins), takes a warm edge on hover, and fires `ControllerElementRecordRequested` with its role on a click. `PadPage.OnModelRecordRequested` turns the role into the slot's raw row (`NintendoPreviewMap.ToRaw`, `RawBtn18` for the Deck's left stick), as it does for every Valve preview click. While a row records, `RoleOf` reads the role back from `CurrentRecordingTarget` and the capsule flashes on the 400 ms cycle the views use, beside the stick cap the views flash for the same row (`NintendoPreviewMap.ArtRole`). The strip subscribes to the view model only while loaded. A look put on while the strip shows paints every capsule again (`ThemeTokens.Follow`), since a lit, hovered or flashing capsule holds the old look's brushes.
 
 ## overlay_positions.py
 
@@ -1340,7 +1342,7 @@ Expects `Gamepad-Asset-Pack/Controller Asset Pack/` as a sibling of the PadForge
 
 **File:** `PadForge.App/Views/MidiPreviewView.xaml`, `MidiPreviewView.xaml.cs`
 
-WPF `UserControl` for MIDI virtual controllers. Displays a piano keyboard for note outputs and vertical CC sliders. About 815 lines of code-behind. The same control also runs in an input mode on the Devices page (see MIDI Input Mode below).
+WPF `UserControl` for MIDI virtual controllers. Displays a piano keyboard for note outputs and vertical CC sliders. About 832 lines of code-behind. The same control also runs in an input mode on the Devices page (see MIDI Input Mode below).
 
 ### XAML Structure
 
@@ -1360,15 +1362,15 @@ public event EventHandler<string> ControllerElementRecordRequested;
 
 ### Brushes
 
-Ember (#175): this is an output preview surface, so pressed and active states light ember. Several base colors are pre-cached dark/light pairs, swapped by `IsDarkTheme`. The fixed ember/flash colors are listed with their hex values.
+Ember (#175): this is an output preview surface, so pressed and active states light in the accent. Several base colors are pre-cached dark/light pairs, swapped by `IsDarkTheme`, which reads the look's ground (`EmberTheme.DarkGround`). The lit and flash colors are tones of the look's accent (`ThemeLook`, #591), listed with their default hex values.
 
 | Name | Value | Usage |
 |------|-------|-------|
-| `AccentBrush` | `#FF6B2C` ember | Active CC fill |
-| `WhiteKeyPressedBrush` | `#FFA24D` | White key pressed |
-| `BlackKeyPressedBrush` | `#C43D0C` | Black key pressed |
-| `HoverBrush` | `#FFA24D` | Hover highlight |
-| `FlashBrush` | `#FFA500` | Recording flash highlight |
+| `AccentBrush` | `ThemeLook.AccentBrush`, `#FF6B2C` ember by default | Active CC fill |
+| `WhiteKeyPressedBrush` | `ThemeLook.AccentLightBrush`, `#FFA24D` by default | White key pressed |
+| `BlackKeyPressedBrush` | `ThemeLook.AccentDeepBrush`, `#C43D0C` by default | Black key pressed |
+| `HoverBrush` | `ThemeLook.AccentLightBrush`, `#FFA24D` by default | Hover highlight |
+| `FlashBrush` | `ThemeLook.AccentFlashBrush`, `#FFA500` by default | Recording flash highlight |
 | `CcUpPulseBrush` | `#33C055` green | Encoder up detent flood (input mode) |
 | `CcDownPulseBrush` | `#E0882A` orange | Encoder down detent flood (input mode) |
 | `DimBrush` | dark `#606060` / light `#A0A0A0` | Inactive borders, labels |
@@ -1433,6 +1435,8 @@ Property change handling:
 - `OutputType` -> calls `RebuildLayout()`
 - `CurrentRecordingTarget` -> calls `UpdateFlashTarget()`
 - Any `MidiConfig` property -> calls `RebuildLayout()`
+
+The render loop also rebuilds the layout when the light/dark theme or the look changes (`_lastTheme`, `_builtLook`), and a language switch (`Strings.CultureChanged`) redraws it once the switch's other handlers have run, since the section titles are copied into the canvas as text.
 
 ### RebuildLayout()
 
@@ -1508,7 +1512,7 @@ The same control is reused on the Devices page to visualize a MIDI input device'
 - The repaint is skipped when the control is not visible or the window is minimized (`if (!IsVisible || AmbientMotionProbe.Instance.IsWindowMinimized) return;`), so the ~256-widget loop does not run against a collapsed panel.
 
 <!-- SCREENSHOT: midi-input-mode-devices-page -->
-![MIDI input preview on the Devices page showing live notes and CC bars](../images/midi-input-mode-devices-page.png)
+![MIDI input preview on the Devices page showing its note keys and CC bars](../images/midi-input-mode-devices-page.png)
 
 ### Click-to-Record Target Names
 
@@ -1523,7 +1527,7 @@ The same control is reused on the Devices page to visualize a MIDI input device'
 
 **File:** `PadForge.App/Views/VRPreviewView.xaml`, `VRPreviewView.xaml.cs`
 
-Live preview for a VR slot (#49). About 671 lines of code-behind. Same `Viewbox > Canvas` shape as the schematic and MIDI views, with the canvas named `VrCanvas`.
+Live preview for a VR slot (#49). About 697 lines of code-behind. Same `Viewbox > Canvas` shape as the schematic and MIDI views, with the canvas named `VrCanvas`.
 
 One VR slot drives both SteamVR hands, so the art is the pair side by side: `2DModels/VRCONTROLLER/VRController_base.png` at 975x726, with a per-element tint layer composited over it.
 
@@ -1560,7 +1564,7 @@ The flash timer is 450 ms here, not the 400 ms the other five views share.
 
 ## Menu Overlay: Macro Cells and Icon Packs (#390)
 
-The on-screen menu overlay (`PadForge.App/Views/MenuOverlayWindow.xaml.cs`) draws the ring or grid a `MenuDefinitionEntry` describes. Two cell-level additions shipped in 4.4.0: a cell can fire a macro by name, and a cell's icon can come from a user-supplied `.pficons` package or a loose image file.
+The on-screen menu overlay (`PadForge.App/Views/MenuOverlayWindow.xaml.cs`) draws the ring or grid a `MenuDefinitionEntry` describes. It comes up on the monitor that holds the window in front, read once as it shows, at the menu's `PosXPercent` and `PosYPercent` of that monitor's work area (`FlyoutPlacement`, #600). Two cell-level additions shipped in 4.4.0: a cell can fire a macro by name, and a cell's icon can come from a user-supplied `.pficons` package or a loose image file.
 
 ### MenuItemDefinition
 
@@ -1595,7 +1599,7 @@ A macro cell is not a separate execution path. The cell is one more trigger sour
 | Layer gate | same | `MacroLayerGateOpen` reads the layer engaged now. When it is closed, `LayerExitCommitOpensMacro` still passes a current stamp whose `MenuTriggerExitLayer` opens the macro's gate, so a cell committed by leaving its layer runs a macro scoped to that layer. |
 | Skip guard | same | When `!hasOwnTrigger && !menuCellHeld && !macro.IsExecuting`, a stamp whose release edge has passed (`!macro.WasTriggerActive`) is retired to `-1`, since nothing else clears `MenuTriggerTick`. The macro is then skipped when its stamp is `-1` and `MacroHoldsLiveState` reports nothing still held. The `!macro.IsExecuting` leg keeps evaluating a cell-started run so it completes and releases its latches, since a stamp is one tick wide. The `-1` sentinel keeps a never-stamped, trigger-less macro free. |
 
-Identity is the macro name. Macros carry no id and names are not unique on a slot, so an undeclared name is an inert no-op, the same convention the Switch Layer action uses for a stale layer mask. Renames retag: `MacroItem.Name`'s setter raises the static `MacroItem.Renamed` event (`PadForge.App/ViewModels/MacroItem.cs`), each `PadViewModel` subscribes for its lifetime and `OnMacroRenamed` (`PadForge.App/ViewModels/PadViewModel.cs`) filters on `PadIndex`, rewrites the slot's cells, refreshes the editors, and marks the config dirty.
+Identity is the macro name. Macros carry no id and names are not unique on a slot, so an undeclared name is an inert no-op, the same convention the Switch Layer action uses for a stale layer mask. Renames retag: `MacroItem.Name`'s setter raises the static `MacroItem.Renamed` event (`PadForge.App/ViewModels/MacroItem.cs`), each `PadViewModel` subscribes once and the event holds it weakly (`WeakHandlers`, since a strong hook kept every pad view model alive), and `OnMacroRenamed` (`PadForge.App/ViewModels/PadViewModel.cs`) filters on `PadIndex`, rewrites the slot's cells, refreshes the editors, and marks the config dirty.
 
 Editor side (`PadForge.App/ViewModels/MenuEditorItem.cs`): binding kinds are `0` none, `1` key, `2` button, `3` the read-only row-bound sentinel, `4` macro (`MacroKind`). `BindingKindOptions` offers **Macro** only while `MacroNamesProvider` returns at least one name or the cell already carries a `MacroName`. `MacroOptions` is built per read from the slot's macro names and appends a stale name as a marked entry (`Menu_Macro_Missing_Format`, "{0} (no such macro)") so the selection never lies. Setting `SelectedMacroName` clears `VirtualKey`, `XboxButtons`, and `ExtendedButton`, and setting any of those clears `MacroName`. `DropItemIfEmpty` counts `MacroName` as data. The picker's XAML lives in `PadForge.App/Views/PadPage.xaml` next to the key and button pickers, bound to `ShowMacroPicker` and `Menu_MacroPicker_Tip`.
 
@@ -1679,11 +1683,11 @@ A `.pfprofile` archive bundles icon packs under `icons/` with an alias map at `i
 
 | Function | Role |
 |----------|------|
-| `ReferencedIconPackages(profile)` | Distinct package names parsed from every `SlotMappingSets[].Menus[].Items[].Icon`. |
+| `ReferencedIconPackages(profile)` | Distinct package names parsed from every `SlotMappingSets[].Menus[].Items[].Icon`, every `ShiftActivators[].Icon` and each set's `BaseIcon`. |
 | `Export` | Adds each referenced pack's file as `icons/<file>` and one `alias\tfile` line per package name to the alias map, so a dedup-suffixed name on the exporting machine still maps to its file. |
 | `TryLandEntry(entry, appDir, fileName, fileExtension)` | The shared landing helper, extracted from the sound path and now used by both package families. Rejects a target outside `appDir` (ZipSlip). Reuses an existing file only when `EntryMatchesFile` proves byte-identical content, never name plus size. Renames on a clash with a `" (n)"` suffix. Copies with a 512 MB bound (`MaxPackageBytes`) and deletes the partial file on overrun or failure. Returns the landed path or null. |
 | `Import` | For each `icons/*.pficons` entry: `TryLandEntry`, then `IconPackageManager.Register(target, out probedName)`. When the alias map names this file, every alias not equal to the registered name is rewritten. Without a map entry, the probed name is rewritten when it differs. |
-| `RewriteIconPackageRefs(profile, from, to, alreadyRewritten)` | Walks `SlotMappingSets` to `Menus` to `Items`, rewrites `Icon` references whose package matches `from` to `MakeRef(to, entry)`, and marks each item so a later alias in the same import cannot re-match a reference already moved. |
+| `RewriteIconPackageRefs(profile, from, to, alreadyRewritten)` | Walks `SlotMappingSets` to the menu cells (`Menus` to `Items`), the shift layers (`ShiftActivators`) and the set's own `BaseIcon` (#471), rewrites `Icon` references whose package matches `from` to `MakeRef(to, entry)`, and marks each cell, layer or set so a later alias in the same import cannot re-match a reference already moved. |
 
 ### Tests
 
@@ -1697,7 +1701,7 @@ All six views share the same architecture:
 
 1. **ViewModel interface**. Read from `PadViewModel`, fire `ControllerElementRecordRequested` with PadSetting target names.
 2. **Bind/Unbind lifecycle**. `PadPage.BindActiveModelView()` calls `Unbind()` on all six, then `Bind(vm)` on the active one. Only one view processes `CompositionTarget.Rendering` at a time.
-3. **Dirty-flag rendering**. `CompositionTarget.Rendering` gated by `_dirty`, set by `PropertyChanged`. Every handler also returns early while the control is hidden or the window is minimized.
+3. **Dirty-flag rendering**. `CompositionTarget.Rendering` gated by `_dirty`, set by `PropertyChanged`. Each view holds its handler through a `RenderingSubscription`, attached only while the view wants frames, is visible, and sits in a window that can render. Every handler also returns early while the control is hidden or the window is minimized.
 4. **Interactions**. Click-to-record, hover highlight, flash animation (Map All), and the picked-control ring through `IPictureWithPick`. Same target names across views.
 5. **Model selection** (2D/3D only). `EnsureModel()` resolves the asset folder via `HMaestroProfileCatalog.ResolveAssetFolders(ProfileId, OutputType)`, which picks one of `"DS3"`, `"DS4"`, `"DualSense"`, `"DUALSENSEEDGE"`, `"XBOXONE"`, `"XBOXSERIES"`, `"SWITCHPRO"`, `"SWITCH2PRO"`, `"STEAMDECK"`, `"STEAMCONTROLLER"`, `"STEAMCONTROLLER2"`, or `"XBOX360"` for the 2D view (the 3D view takes the tuple's second folder). Extended slots without dedicated art route to `ControllerSchematicView` and VR slots to `VRPreviewView`, so this logic fires for Xbox, PlayStation, and Nintendo slots and for Extended slots on the five Valve profiles.
 
@@ -1711,7 +1715,7 @@ Key differences:
 | Flash rate | 400 ms | 400 ms | 400 ms | 400 ms | 400 ms | 450 ms |
 | Output type | Xbox, PlayStation, Nintendo, Extended Valve profiles | Xbox, PlayStation, Nintendo, Extended Valve profiles | Extended | KeyboardMouse | MIDI | Vr |
 | Assets | OBJ meshes and texture atlases (EmbeddedResource) | PNG images (Resource) | None (procedural) | PNG images (Resource) | None (procedural) | PNG images (Resource) |
-| Config rebuild | Model type or colorway change | Model type or colorway change | ExtendedConfig change | OutputType or theme change | MidiConfig change | None (fixed art) |
+| Config rebuild | Model type or colorway change | Model type or colorway change | ExtendedConfig change | OutputType, theme or look change | MidiConfig, theme, look or language change | None (fixed art) |
 
 ---
 
@@ -1726,4 +1730,4 @@ Key differences:
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

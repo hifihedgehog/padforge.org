@@ -21,6 +21,7 @@ For the user-facing side see [Keyboard Screens](../features/keyboard-screens.md)
 | `PadForge.App/Views/ScreenOverlay.xaml.cs` | The Screen Overlay's window: its styles, click-through, drag, grip and pan. |
 | `PadForge.App/Views/ScreenOverlayContentView.cs` | What an overlay shows, drawn to its window's size. |
 | `PadForge.App/Views/OverlayPlacement.cs` | Where an overlay window sits, by monitor and DPI. |
+| `PadForge.App/Views/FlyoutPlacement.cs` | The monitor of the window in front, and centering a window on a working area. |
 | `PadForge.App/ViewModels/ScreenOverlayItem.cs` | One overlay on the Screen Overlay page of Extras. |
 | `PadForge.App/Services/InputService.KeyboardScreens.cs` | The service's tick, and the overlay windows' lifecycle and toggles. |
 | `PadForge.Engine/Common/Logitech/LogitechServerCatalog.cs` | Finds LGS's libraries by their class registrations. |
@@ -69,7 +70,7 @@ LGS's library names no device (`LogitechLCDLib.h`), so LGS takes one picture for
 
 ## LGS's LCD library
 
-`LogitechServerCatalog` lists every existing path that the class registration `{D0E790A5-01A7-49AE-AE0B-E986BDD0C21B}` names in its `ServerBinary` key, the 64-bit registration first. Logitech's static library, `LogitechLCDLib.lib`, reads that key inside `LogiLcdInit`. henninglive/logitech-lcd reads the same class and then falls back to the bare DLL name along the PATH. PadForge loads only the registered paths, as Logitech's library does.
+`LogitechServerCatalog` lists every existing path that the class registration `{D0E790A5-01A7-49AE-AE0B-E986BDD0C21B}` names in its `ServerBinary` key, the 64-bit registration first. It reads only the machine's registrations under `HKEY_LOCAL_MACHINE`. `HKEY_CLASSES_ROOT` lays the user's classes over them, and the user's programs can write those, so a registration there would choose the library PadForge loads with its rights. `ReadPath` reads each value as written, takes its quotes off and fills its variables in from the machine's own environment. Logitech's static library, `LogitechLCDLib.lib`, reads that key inside `LogiLcdInit`. henninglive/logitech-lcd reads the same class and then falls back to the bare DLL name along the PATH. PadForge loads only the registered paths, as Logitech's library does.
 
 `LogitechLcdLibrary` tries each path until one loads and resolves all seven exports, and the module stays mapped for the life of the process. A failed load is tried again after 30 seconds. The header's functions return a C++ `bool`, so each return is marshaled as one byte.
 
@@ -126,7 +127,7 @@ Turning **Drive Keyboard Screens** off resets the service, which closes the hand
 
 `LogitechArxLibrary` loads from the class registration `{267CEDC5-DC30-4155-818B-C023A80AEA78}`, which Logitech's `LogitechGArxControlLib.lib` reads in `LoadFunctionPointers`. The callback takes an event type, a value, an argument and a context, and LGS receives it inside a two-pointer context structure that it keeps for the session. PadForge pins that structure for the session and makes the delegate once per library object, which is never dropped.
 
-Arx Control's row is there while the library loads, so it can be set before a phone connects, even to Off. The applet is one page holding one picture. The page goes out with `LogiArxAddContentAs` and `LogiArxSetIndex` right after the init, as the SDK's ARX_Test sample and LogitechStuff's CSRadar send theirs, and again on every phone arrival (event `0x08`), as ArxWidgetManager's widgets do. Each new picture goes out through `LogiArxAddImageFromBitmap` under one of two names in turn, `screen0.png` and `screen1.png`, and `LogiArxSetTagPropertyById` then points the page's image at it, so the app never reads a picture that is still being replaced. The bitmap is B, G, R, A, the order in the SDK guide's figure on page 12. LGS compresses each picture to PNG and sends it over Wi-Fi, so a new picture goes out at most every 250 ms.
+Arx Control's row is there while the library loads, so it can be set before a phone connects, even to Off. A registration whose library will not load or lacks the Arx exports leaves no row and gets its own line under the Settings switch, *found its library and could not use it, and the diagnostics log says why* (`ArxRouteFor`), apart from the line for no registration at all, *needs Logitech Gaming Software 8.52 or later*. The applet is one page holding one picture. The page goes out with `LogiArxAddContentAs` and `LogiArxSetIndex` right after the init, as the SDK's ARX_Test sample and LogitechStuff's CSRadar send theirs, and again on every phone arrival (event `0x08`), as ArxWidgetManager's widgets do. Each new picture goes out through `LogiArxAddImageFromBitmap` under one of two names in turn, `screen0.png` and `screen1.png`, and `LogiArxSetTagPropertyById` then points the page's image at it, so the app never reads a picture that is still being replaced. The bitmap is B, G, R, A, the order in the SDK guide's figure on page 12. LGS compresses each picture to PNG and sends it over Wi-Fi, so a new picture goes out at most every 250 ms.
 
 After 2 seconds with nothing to show, `LogiArxShutdown` ends the applet.
 
@@ -160,12 +161,13 @@ The engine checks the kept copy's hash again before it loads it, so a damaged co
 
 `Compose` turns a screen's mode into a picture at its kind's size:
 
-- Profile Name, Profile Number, Clock (`HH:mm`), Play Time and Stopwatch draw text with `RenderText`: Segoe UI Bold, centered, from the height inside the margin down one pixel at a time, to a floor of 6, until it fits. A monochrome screen gets aliased black text on white with no margin, cut to one bit at half luminance. A color screen gets white on black inside a margin of a twentieth of its width.
+- Profile Name, Profile Number, Clock (`HH:mm`), Play Time, Stopwatch and Offline Devices draw text with `RenderText` and its `FitText`: bold, centered, on as many lines as the words need, from the height inside the margin down one pixel at a time, to a floor of 6, until it fits. Text that does not fit at 6 keeps the lines the screen holds and ends in an ellipsis. The face is `TextFaces.Screen`: Segoe UI, or under Galactic Basic the Aurebesh font with Segoe UI behind it for the characters it lacks. A monochrome screen gets aliased black text on white with no margin, cut to one bit at half luminance. A color screen gets white on black inside a margin of a twentieth of its width, 4 pixels at the least.
+- Offline Devices lists the mapped devices that are offline, by the names the Devices list shows, joined with commas, or *All connected* (`OfflineDevicesText`). Mapped is the device overlays' own reading (`InputService.ReadMappedDevices`): a device a person plugs in, assigned to a controller that exists and is on.
 - Chosen Picture draws the picture at its own size with `RenderWindow`. Where the picture is larger than the screen, a screen-sized window shows it from the pan position, held to the picture's edges. Where it is smaller, it is centered.
 - Profile Picture draws the active profile's picture with `RenderFitted`, scaled down to fit and centered, never scaled up. Without a picture it shows the profile's name.
 - Lightbar Color fills the screen with the color through `RenderColor`. A monochrome screen shows the color's luminance, by the BT.601 weights, through a 4 by 4 Bayer matrix: white lights no pixel, black lights all and a mid gray half.
 
-Each screen keeps its last composed picture and what it shows, and draws again only when that changes, since a frame of the larger screens is over half a megabyte and the tick runs four times a second. Pictures are read through a 16 MB cap and decoded no larger than 2048 pixels on a side by `BoundedBitmap`. A picture that fails to load is read again after 5 seconds, or at once when a screen's settings change.
+Each screen keeps its last composed picture and what it shows, the text's face included, and draws again only when that changes, since a frame of the larger screens is over half a megabyte and the tick runs four times a second. Pictures are read through a 16 MB cap and decoded no larger than 2048 pixels on a side by `BoundedBitmap`. A picture that fails to load is read again after 5 seconds, or at once when a screen's settings change.
 
 Play Time counts from when the active profile switched in, and starts over when the engine starts.
 
@@ -236,11 +238,12 @@ Each tick, `TickOverlay` hands the sink a `ScreenOverlayContent`: a record of te
 - Profile Picture is the profile's picture, or its name as text.
 - Chosen Picture is the picture at its own size with the zoom and pan, or `Blank.NoPicture`.
 - Lightbar Color is `LightbarContent`, which asks `LightbarColors.TryGetLowest` with a filter for the chosen slot, or none for the lowest slot. No color gives `Blank.NoLightbar`.
+- Offline Devices is text from `OfflineDevicesText`.
 - Off is `ScreenOverlayContent.Nothing`.
 
 `OverlayPreview` gives the dialog the same content from choices not saved yet.
 
-With the switch off and no window up, `InputService.TickKeyboardScreens` runs `TickWithNothingUp`, which applies queued requests, counts play time and advances the overlays' shows, and then `ReleaseWhileIdle`. With the switch off and a window up, `CloseHost` closes the screens' sessions and the overlay keeps its pictures and play time. `Active` is true while the host runs or an overlay has run.
+With the switch off and no window up, `InputService.TickKeyboardScreens` runs `TickWithNothingUp`, which applies queued requests, counts play time and advances the overlays' shows, and then `ReleaseWhileIdle`. While the window is hidden or minimized the UI timer parks at one tick a second unless a duty needs it (`InputService.UiDutyLive`): the Keyboard Screens switch, an overlay window that is up and a show playing on an overlay (`AnyShow`) keep it at its full rate, and each queued request and each Toggle Screen Overlay wakes it (`UiWake.Request`). With the switch off and a window up, `CloseHost` closes the screens' sessions and the overlay keeps its pictures and play time. `Active` is true while the host runs or an overlay has run.
 
 ### Macros on an overlay
 
@@ -261,11 +264,11 @@ It has two states. `SetArranging(true)`, while PadForge is the foreground proces
 
 The right button or one finger drags the window, the grip sizes it, and the left button drags a zoomed picture's pan through `PanDragged` and `KeyboardScreenService.DragOverlayPan`. Each converts physical pixels to DIPs at the window's DPI. A lost capture or a hide ends a gesture. `KeepOnTop` walks the windows above the overlay (`GW_HWNDPREV`). When a visible window of another process sits above it, it puts the overlay back with `SetWindowPos(HWND_TOPMOST)` and `SWP_NOACTIVATE`, g-helper's check. It runs once a second while PadForge is not in front, and PadForge's own windows above it stay there. `SetContentOpacity` sets the opacity of the content view alone.
 
-`ScreenOverlayContentView` draws the content to its bounds and draws again only when the content changes. A picture scales by `PictureScale`, the size that fits the bounds with its proportions kept, times the zoom. `FitPicture` centers it, or above 100 percent starts an overflowing direction at the pan, `RenderWindow`'s rule. Text is Segoe UI Bold, white on black, inside a margin of a twentieth of the width (4 at the least), at the largest size that fits, found by halving. A color fills the bounds. The empty hint shows only while arranging, with the blank's reason.
+`ScreenOverlayContentView` draws the content to its bounds and draws again only when the content changes. A picture scales by `PictureScale`, the size that fits the bounds with its proportions kept, times the zoom. `FitPicture` centers it, or above 100 percent starts an overflowing direction at the pan, `RenderWindow`'s rule. Text is bold in `TextFaces.Screen`, white on black, inside a margin of a twentieth of the width (4 at the least), at the largest size that fits, found by halving. A change of the face, as a switch to or from Galactic Basic, draws it again. A color fills the bounds. The empty hint shows only while arranging, with the blank's reason.
 
 ### Placing the windows
 
-`InputService.SyncScreenOverlays` brings the windows into line with the page whenever `DashboardViewModel.ScreenOverlays` raises a change, and on engine start. It closes windows whose overlay is gone, hides and detaches one turned off, and creates, places, attaches and shows one turned on. An overlay with no saved place is centered on its monitor's working area by `OverlayPlacement.MoveToMonitor` and moved 32 DIPs down and across per number after the first. `OverlayPlacement.EnsureOnScreen` centers an overlay no monitor's working area overlaps. A finished drag or resize saves `Left`, `Top`, `Width`, `Height` and the monitor under the window's center (`GetCurrentMonitor`). Reset Position centers a window that is up, or clears the saved place of one that is down. The engine's stop closes the windows rather than hiding them.
+`InputService.SyncScreenOverlays` brings the windows into line with the page whenever `DashboardViewModel.ScreenOverlays` raises a change, and on engine start. It closes windows whose overlay is gone, hides and detaches one turned off, and creates, places, attaches and shows one turned on. An overlay with no saved place, one the user never placed or one whose Reset Position came while it was hidden, is centered by `FlyoutPlacement.CenterOn` on the working area of the monitor that holds the window in front (`FlyoutPlacement.Front`, read before it shows), and moved 32 DIPs (`ScreenOverlayStep`) down and across per number after the first. `OverlayPlacement.EnsureOnScreen` centers an overlay no monitor's working area overlaps. A finished drag or resize saves `Left`, `Top`, `Width`, `Height` and the monitor under the window's center (`GetCurrentMonitor`). Reset Position centers a window that is up on the monitor it is on, or clears the saved place of one that is down. The engine's stop closes the windows rather than hiding them.
 
 ### Tests
 
@@ -288,4 +291,4 @@ No keyboard with a screen, phone with Arx Control or S.T.R.I.K.E. 7 is on the be
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

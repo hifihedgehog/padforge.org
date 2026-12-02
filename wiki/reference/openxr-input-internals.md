@@ -98,6 +98,10 @@ The ranges are applied in the shared state fill, so every source that feeds thes
 
 `OpenXrHeadPoseSource` owns a thread that creates the session, pumps events, and publishes poses. On a runtime other than SteamVR the same thread waits for a headset, replaces a session the runtime lost, and asks for a new instance after the runtime retired one. [Head Tracking Internals](head-tracking-internals.md#the-status-line) has the rules. `Stop` joins it for up to 2 s (`StopJoinMs`). It cancels under the gate every state write of the loop takes (`Show`), so a thread that outlives the join changes nothing the source shows. The publish side is a lock around the latest sample. The read side is each row's `GetCurrentState`, called from the poll thread's input-state step (`InputManager.Step2.UpdateInputStates.cs`).
 
+## The runtime library
+
+`OpenXrSession.LoadLibraryOnce` loads a runtime's library once per full path and never unloads it on its own: a runtime that has had an instance created and destroyed does not always survive an unload and reload in one process. The SteamVR uninstall is the one exception, since it deletes the folder the library sits in. Before the delete, `DriverInstaller` calls `OpenXrHeadPoseSource.ReleaseLibrariesUnder` with the SteamVR folder. The libraries under it are refused first, so no new session takes one. Then the sources whose threads hold one of them are stopped (`StopHolders`), and only when each of those threads has ended are the libraries freed. A source on another runtime keeps running. A thread that outlives its stop leaves the library loaded. Either way the library is refused for the rest of the process (`OpenXrLibraryReleaseTests`).
+
 ---
 
 ## Residual
@@ -119,4 +123,4 @@ Test coverage is uneven and worth stating plainly. The device rows, the head-pos
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

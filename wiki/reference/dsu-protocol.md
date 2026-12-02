@@ -46,7 +46,7 @@ Accel and gyro must be in the same coordinate frame. `AccelX` and `GyroPitch` re
 
 The sign transform lives in `BuildPadDataPacket`, not in `MotionSnapshot`. The snapshot carries no protocol frame of its own, so the HID report packers read `InputManager.MotionSnapshots` in the same frame and apply their own conventions. Only the DSU packet path applies the negations, and only DSU clients see the flipped signs.
 
-Two things reach the snapshot before either consumer, in both states of the passthrough tuning toggle. The Gyro tab's Grip setting rotates gyro, accelerometer, and gravity together: `CaptureMotionSnapshot`, which `UpdateMotionSnapshots` reaches for every source it reads, calls `SourceCoercion.ApplyMotionGrip` on the body accelerometer, and `GetPassthroughGyro` applies the same rotation inside its calibrated read. On a DualShock 3 with Pitch and Roll Simulation on (#474), that calibrated read returns the accelerometer-derived rate for pitch and roll, before the rotation.
+Two things reach the snapshot before either consumer, in both states of the passthrough tuning toggle. The Gyro card's Grip setting rotates gyro, accelerometer, and gravity together: `CaptureMotionSnapshot`, which `UpdateMotionSnapshots` reaches for every source it reads, calls `SourceCoercion.ApplyMotionGrip` on the body accelerometer, and `GetPassthroughGyro` applies the same rotation inside its calibrated read. On a DualShock 3 with Pitch and Roll Simulation on (#474), that calibrated read returns the accelerometer-derived rate for pitch and roll, before the rotation.
 
 ---
 
@@ -153,7 +153,7 @@ sequenceDiagram
 ### Start()
 
 ```csharp
-public bool Start(int port = 26760)
+public bool Start(int port = DefaultPort)
 ```
 
 1. Returns `true` immediately if already running.
@@ -618,4 +618,4 @@ Standalone DSU client that displays received motion data per slot in real time. 
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

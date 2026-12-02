@@ -14,7 +14,7 @@
 
 ![The Updates card in Settings, after a check](../images/settings-updates.png)
 
-The **Updates** card is the last card in the **General** group of **Settings**, under **Window**. Its first row is the status line: *PadForge* and the version number before any check has run, then what the last check found. **Check Now** sits at the end of that row, and a progress bar shows under it while an update downloads. The **About** page shows the same state under PadForge's name and has its own **Check for Updates** and **Release Notes** buttons.
+The **Updates** card is the last card in the **General** group of **Settings**, under **Window**. Its first row is the status line: *PadForge* and the version number before any check has run, then what the last check found. **Check Now** sits at the end of that row, and a progress bar shows under it while an update downloads. The **About** page shows the same state under PadForge's name and has its own **Check for Updates** and **Release Notes** buttons. The card's last row is **Controller Database**, whose **Update Now** downloads new controller mappings ([Controller Database](controller-database.md)).
 
 The updater first shipped in PadForge 4.5.3. Version 4.5.2 and older have no updater, so updating from them takes one download from the [latest release](https://github.com/hifihedgehog/PadForge/releases/latest). Every version from 4.5.3 on updates itself.
 
@@ -28,7 +28,7 @@ The updater first shipped in PadForge 4.5.3. Version 4.5.2 and older have no upd
 | **Install Updates Automatically** | Off | Downloads a new version in the background and installs it the next time PadForge starts. Shown only while the automatic check is on. |
 | **Include Pre-Releases** | Off | Also offers the dev build of the latest commit, which gets fixes and features first and has had less testing. A newer release is still offered when the dev build has nothing newer. |
 
-Each switch has a reset button beside it, and **Reset All** in the card's header resets all three.
+Each switch has a reset button beside it. **Reset All** in the card's header resets all three switches and the **Controller Database** row.
 
 ## The buttons
 
@@ -45,7 +45,7 @@ When an automatic check finds a new version, the message line at the lower left 
 1. PadForge downloads the zip built for your PC's processor: `win-x64` on an x64 PC, `win-arm64` on an ARM64 PC. The machine decides, so an x64 copy running under emulation on an ARM64 PC moves to the ARM64 build.
 2. It checks the download against the SHA-256 checksum GitHub publishes for that file and refuses it on any mismatch. From the zip it takes `PadForge.exe` and nothing else.
 3. PadForge closes. The downloaded copy saves a copy of the old `PadForge.exe`, then writes itself over it and checks the result.
-4. The new version starts with the arguments the old one had, so a copy started with `--profile` comes back with it. The message line reads *PadForge was updated to 4.5.4 (r3700@1a2b3c4).*
+4. The new version starts with the start options the old one had: `--profile`, `--default-profile`, `--engine`, `--controllers`, `--slot`, `--show`, `--minimized`, `--tray` and `--maximized` come back. A one-time order such as `--record` or `--snapshot` is not repeated. An install at the next start hands on every switch of that start, since none of them has run yet. The message line reads *PadForge was updated to 4.5.4 (r3700@1a2b3c4).*
 
 Nothing is written beside `PadForge.exe`. The download, the copy of the old version and the record of an install waiting for the next start all live in `%TEMP%\PadForge_Update`. Once PadForge has run for 20 seconds with no check or download under way, it deletes the old copy and every download except one still waiting to install.
 
@@ -77,7 +77,7 @@ Changing **Include Pre-Releases** drops any offer on the card and anything waiti
 
 ## What PadForge sends
 
-The check talks to GitHub and nothing else: `api.github.com` for the release information, and `github.com` and its download servers for the file. The only data PadForge sends is its own version number. There is no account, no sign-in and no telemetry.
+The check talks to GitHub and nothing else: `api.github.com` for the release information, and `github.com` and its download servers for the file. The only data PadForge sends is its own version number. There is no account, no sign-in and no telemetry. **Update Now** on the **Controller Database** row has its own address and data, listed under [Controller Database](controller-database.md).
 
 GitHub allows 60 unauthenticated requests an hour from one address. PadForge's checks stay far inside that, but a network whose users share one address can spend it, and then the card says *GitHub is limiting requests from this network. Try again later.*
 
@@ -119,4 +119,4 @@ With **Check for Updates Automatically** off, the updater contacts nothing until
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

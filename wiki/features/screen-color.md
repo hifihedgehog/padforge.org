@@ -63,7 +63,7 @@ PadForge reads the screen through Windows' Desktop Duplication. Where that canno
 
 While Windows holds the desktop, for a UAC prompt or the lock screen, the light keeps its last color and the card says *Windows is holding the screen for now, so the light keeps its last color.* PadForge tries again at least once a second.
 
-When neither way runs, the card says *PadForge can’t read the screen on this PC right now and keeps trying. Save Snapshot in Settings records the reason.* The waits between tries grow to 8 seconds. **Save Snapshot** on the [Settings](settings.md) page writes the reason Windows gave. A capture that ends three times in a row with no picture also brings that line up.
+When neither way runs, the card says *PadForge can’t read the screen on this PC right now and keeps trying. Save Snapshot in Settings records the reason.* The waits between tries grow to 8 seconds. **Save a Snapshot…** on the [Settings](settings.md) page writes the reason Windows gave. A capture that ends three times in a row with no picture also brings that line up.
 
 A display change, such as a new resolution, an HDR switch or a display unplugged, rebuilds the capture. The light keeps its last color meanwhile, and the card shows no line unless the rebuild fails.
 
@@ -83,6 +83,7 @@ Through Desktop Duplication, a change to the slider takes effect the next time t
 
 - About 30 pictures a second at the most. When reading a picture takes longer than its share, PadForge spends no more than a quarter of its time reading.
 - A screen that has not changed sends no new picture.
+- Once the color stops changing, PadForge writes nothing more to the device and its lighting timer sleeps. A new picture from the screen or a changed setting wakes it.
 - The GPU shrinks the desktop to at most 64 cells across before PadForge reads it, so no full-size frame reaches the processor.
 - One capture serves every device that reads the same display, and devices with the same settings share one calculation.
 - The capture runs on its own thread at below-normal priority, only while a device reads it. It stops 2 seconds after the last device leaves the mode, the slot's profile changes it or the engine stops.
@@ -99,4 +100,4 @@ See the technical page, [Screen Color Internals](../reference/screen-color-inter
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

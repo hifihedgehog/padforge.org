@@ -25,7 +25,7 @@ The behavior and its constants come from two programs that drive the Falcon thro
 
 ## The library
 
-Force Dimension's license allows use and grants no right to redistribute, so PadForge loads the copy the user installed. `ForceDimensionCatalog.Candidates` lists every copy that exists, in order: the picked file, then for each SDK folder its `bin\dhd64.dll` and `lib\dhd64.dll`, then System32. `SdkRoots` reads the folders from the `FDSDK` environment variable, which Force Dimension's Python binding has users set, from the uninstall entries whose display name holds "Force Dimension" (`InstallLocation`, or Inno Setup's `Inno Setup: App Path`, in both registry views), and from each `sdk-*` folder under Program Files' `Force Dimension` or `ForceDimension` folder, newest version first.
+Force Dimension's license allows use and grants no right to redistribute, so PadForge loads the copy the user installed. `ForceDimensionCatalog.Candidates` lists every copy that exists, in order: the picked file, then for each SDK folder its `bin\dhd64.dll` and `lib\dhd64.dll`, then System32. `SdkRoots` reads the folders from the machine's `FDSDK` environment variable, which Force Dimension's Python binding has users set (`MachineEnvironment.Get`, never the process's copy, which comes from the user's part of the registry and could pick the library PadForge loads with its rights), from the uninstall entries whose display name holds "Force Dimension" (`InstallLocation`, or Inno Setup's `Inno Setup: App Path`, in both registry views), and from each `sdk-*` folder under Program Files' `Force Dimension` or `ForceDimension` folder, newest version first.
 
 `ForceDimensionLibrary.TryLoad` loads the first candidate that loads and binds 17 exports, all or none, with `__stdcall` delegates and the device ID as a signed byte, as `dhdc.h` declares them. A library missing one export is refused, so a call never lands on a missing entry. It is never freed, since the haptic threads hold its function pointers. Its reasons are `gate` (the test host's vendor gate), `platform` (a process that is not x64), `missing`, `load` and `exports`. `FalconRuntime.Acquire` tries again 30 seconds after a failed load. A copy picked while another is loaded is loaded beside it on the next sweep (`StagePick`). The sweep closes every Falcon on the old copy, the poll thread lets each one go, and the first sweep that finds none left hands over to the new copy (`SwapToStaged`), which opens them again. Neither module is freed, since a haptic thread stuck in a call returns into it. A pick that does not load leaves the copy in use and its Falcons, and the Settings row adds *The dhd64.dll you chose did not load, so PadForge uses the copy above.* (`PickNotLoaded`).
 
@@ -104,4 +104,4 @@ In the test host the library refuses to load (`VendorProgramGate`), the sweep op
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

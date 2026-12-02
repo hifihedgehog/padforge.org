@@ -35,7 +35,7 @@ All views live in `PadForge.App/Views/` (`PadForge.Views` namespace), except `Ma
 
 ## Application Shell (MainWindow)
 
-**Files:** `MainWindow.xaml`, `MainWindow.xaml.cs`, and the partial files `MainWindow.BlissBox.cs`, `MainWindow.Falcon.cs`, `MainWindow.FlydigiScreen.cs` and `MainWindow.KeyboardScreens.cs`. The sidebar and title bar templates and their line icons are in `Resources/Shell.xaml`.
+**Files:** `MainWindow.xaml`, `MainWindow.xaml.cs`, and the partial files `MainWindow.Answer.cs`, `MainWindow.Assistant.cs`, `MainWindow.Automation.cs`, `MainWindow.BlissBox.cs`, `MainWindow.Falcon.cs`, `MainWindow.FlydigiScreen.cs`, `MainWindow.KeyboardScreens.cs`, `MainWindow.Plugins.cs`, `MainWindow.ProblemRecording.cs` and `MainWindow.Web.cs`. The sidebar and title bar templates and their line icons are in `Resources/Shell.xaml`.
 
 The window is a `ui:FluentWindow` (`ExtendsContentIntoTitleBar="True"`, `WindowBackdropType="Mica"`, 1100 by 720, at least 900 by 600) in the body face at 13 (`BodyFontFamily`). It holds a title bar, the sidebar with the page area beside it, and four full-window overlays. There is no status bar. A message shows on a line over the page area's lower corner, and the engine's state, the live count and the polling rate stand in the engine block at the sidebar's foot.
 
@@ -52,23 +52,26 @@ Grid
 │   └─ ui:TitleBar AppTitleBar (52 tall)
 │       ├─ Header: AppBrandingBorder (PadForge-icon.png at 24, "PadForge" at 14 SemiBold)
 │       ├─ CenterContent: TitleSearchBox (ClickBorder, style TitleSearchBox, 34 tall, MaxWidth 560)
-│       └─ TrailingContent: TitleProfilePill (ProfilePill) + FullScreenBtn (StateToggleButton, 40 by 32)
+│       └─ TrailingContent: TitleProfilePill (ProfilePill) + ConnectedMark (Button, 32 tall)
+│            + FullScreenBtn (StateToggleButton, 40 by 32)
 ├─ Row 1: ui:NavigationView NavView (Template PadNavigationViewTemplate, OpenPaneLength 264)
 │   ├─ MenuItems: built in code (BuildNavigationItems)
 │   ├─ FooterMenuItems: NavSettings, NavAbout
 │   ├─ PaneFooter: EngineFootHalo > EngineFoot (the engine block)
 │   └─ ContentOverlay Grid
 │       ├─ StatusMessageLine (ZIndex 10, hit-test off)
+│       ├─ ThemeBackdropView (ThemeBackdrop, a theme's picture under the pages)
 │       ├─ HomePageView, PadPageView, DevicesPageView, ExtrasPageView,
 │       │  SettingsPageView, ProfilesPageView, AboutPageView
 │       ├─ AddControllerHost (ShellDialog, ZIndex 5, FrameMaxWidth 760) > AddControllerView
-│       └─ SearchHost (ShellDialog, ZIndex 5, FrameMaxWidth 660, ClosesOnGroundPress) > SearchPanelView
+│       ├─ SearchHost (ShellDialog, ZIndex 5, FrameMaxWidth 660, ClosesOnGroundPress) > SearchPanelView
+│       └─ RecordingReviewHost (ShellDialog, ZIndex 5, FrameMaxWidth 1100) > RecordingReviewView
 ├─ DriverOverlay (RowSpan 2, ZIndex 1000)
 ├─ ShutdownOverlay (RowSpan 2, ZIndex 1001)
 └─ StartupOverlay (RowSpan 2, ZIndex 1001)
 ```
 
-`UpdateSteelLayer` collapses `SteelLayer` in the Light theme, where the window's own backdrop shows.
+`UpdateSteelLayer` collapses `SteelLayer` in the Light theme, where the window's own backdrop shows. `ThemeBackdropView` draws a theme's picture (#591): all of it on Home, the header strip on the other pages (`NavigateToTag`).
 
 ### Title Bar
 
@@ -76,6 +79,7 @@ Grid
 
 - `TitleSearchBox` (AutomationId `TitleSearchBox`) is a `ClickBorder` that opens Search. It shows a `SearchLineGeometry` icon, the placeholder `Search_Placeholder` ("Search settings, devices and profiles") and a key chip (`KeyChip`, `TitleSearchShortcut`) whose text `ShowSearchShortcut` sets to `Key_Control` + " K". It is marked `WindowChrome.IsHitTestVisibleInChrome`, so only the box takes the pointer and the bar on either side still drags the window.
 - `TitleProfilePill` (`Views/Controls/ProfilePill`, AutomationId `ProfilePillStatusBar`) is the active-profile pill. A click opens `ShowProfileSwitcherPopup` under it, and `InputService.AutoProfileSwitchApplied` flares it. A second click inside `TouchClickDebounceMs` is dropped.
+- `ConnectedMark` (AutomationId `Main_ConnectedMark`) shows while a program other than a plugin is connected through Automation (#600): their count, with a globe while one came from the web and a network mark while one is on another PC of the network. Its tooltip and accessible name name the programs (`Main_ConnectedMark_Format` and its web forms), and a click opens Automation on Extras (`ConnectedMark_Click`). It hides on Home and while Automation's page shows. `MainWindow.Automation.cs` sets its words and state (`ShowConnectedMark`).
 - `FullScreenBtn` (`StateToggleButton`, name `Main_FullScreen`) runs `FullScreenBtn_Click`. Its icon is `FullScreenIcon`, a `GlyphText` in Segoe Fluent Icons.
 
 ### Navigation Model
@@ -166,7 +170,7 @@ Drag a pill to reorder virtual controller slots:
 
 ### Device Drop on a Pill
 
-The Devices page starts `DragDrop.DoDragDrop()` with a `DataObject` keyed `"DeviceInstanceGuid"` holding the device's `InstanceGuid`. Each pill sets `AllowDrop` and handles `DragOver`, `DragLeave` and `Drop` (`OnSidebarCardDragOver`, `OnSidebarCardDragLeave`, `OnSidebarCardDrop`), and the drop assigns the device to the pill's slot.
+The Devices page starts `DragDrop.DoDragDrop()` with a `DataObject` that holds the first device's `InstanceGuid` under `"DeviceInstanceGuid"` and every dragged device's under `"DeviceInstanceGuids"` (#611, see [Device Drag to a Pill](#device-drag-to-a-pill)). Each pill sets `AllowDrop` and handles `DragOver`, `DragLeave` and `Drop` (`OnSidebarCardDragOver`, `OnSidebarCardDragLeave`, `OnSidebarCardDrop`). `DroppedDevices` reads the list, or the one device when the list is absent, and the drop assigns each device to the pill's slot (`DeviceService.AssignDeviceToSlot`).
 
 ### Engine Block
 
@@ -196,28 +200,29 @@ Each overlay is a `#CC000000` scrim under a centered card (corner 8, padding 32,
 
 ### Composition Root (Code-Behind)
 
-`MainWindow.xaml.cs` (about 9,200 lines) wires services to view models. The constructor:
+`MainWindow.xaml.cs` (about 9,500 lines) wires services to view models. The constructor:
 
 1. Creates `MainViewModel` and sets it as the window's `DataContext` and `EngineFootHalo`'s.
 2. Sets the pages' `DataContext`: Home and Extras get `Dashboard`, Devices gets `Devices`, Settings, Profiles and About get `Settings`, and the controller page gets `Pads[0]` until navigation re-points it (with no pad context its whole binding tree would fail at startup). It calls `PadPageView.BindSlotState(Dashboard)` and `PadPageView.BindSteamVrState(Settings)`.
 3. Creates `SettingsService`, `InputService`, `RecorderService` and `DeviceService`, and hands `InputService` to the Devices, Settings and Profiles pages and the recorder to `PadPage`.
 4. Wires view-model and page events to the services:
    - Home's events: engine toggle (`InputService.Start` and `Stop`, the stop run on the thread pool after `ShowEngineStopping`), power toggles and deletes, the type tile (`ShowTypeBar`), drags (`SwapSlots`, `MoveSlot`), the Add Controller tile and the offer (`OpenAddController`), Add Device (the Devices page), an extra in use (`ExtrasPageView.Show(key)`) and Open Extras.
-   - The controller page's `SlotEnabledToggled`, `DeleteRequested` and `AddDeviceRequested`. The Profiles page's `ControllerOpenRequested`.
+   - The controller page's `SlotEnabledToggled`, `DeleteRequested` and `AddDeviceRequested`. The Profiles page's `ControllerOpenRequested` and `OpenAutomationRequested` (Automation on Extras).
    - Settings commands: save, reload and reset through `SettingsService`, driver installs and removals through `RunDriverOperationAsync`.
    - Per pad: `TestRumbleRequested` and the recording flow.
    - Profile import: `ImportProfileFile(path, owner)` reads a `.pfprofile`, or runs `ForeignConfigImporter.Translate` on another tool's config and shows the [ImportConfigDialog](#importconfigdialog), which lands the profile through `AddWorkshopProfile`.
    - Screen Overlays: `MainWindow.KeyboardScreens.cs` answers `Dashboard.ChooseScreenOverlayContentRequested` with `ConfigureScreenOverlay`, which opens [KeyboardScreenDialog](#keyboardscreendialog). The same file opens a keyboard screen's dialog from its Devices panel.
    - `MainWindow.BlissBox.cs` opens [BlissBoxPlayerDialog](#blissboxplayerdialog) and [DreamcastScreenDialog](#dreamcastscreendialog). `MainWindow.FlydigiScreen.cs` opens [FlydigiScreenDialog](#flydigiscreendialog) from a Flydigi Apex pad's panel. `MainWindow.Falcon.cs` holds the Novint Falcon card's and row's buttons.
    - Keyboard, mouse and touchpad driver switches: `Views.KeepDriverDialog.Show` after the switch, `KeepDriverSeconds` = 15 ([KeepDriverDialog](#keepdriverdialog)).
+   - The automation suite (#597, #600): `MainWindow.Automation.cs` (the connected mark, a program's requests and the command line's start steps), `MainWindow.Assistant.cs` (the assistants), `MainWindow.Answer.cs` and `MainWindow.Web.cs` (the web answers and access), `MainWindow.Plugins.cs` (the Plugins page) and `MainWindow.ProblemRecording.cs` (the problem recorder and [RecordingReviewView](#recordingreviewview)).
 
 ### Timer Architecture
 
 | Timer | Interval | Purpose |
 |-------|----------|---------|
-| `InputService._uiTimer` (`DispatcherTimer` at Render priority) | 33 ms (`UiTimerIntervalMs`) | `UiTimer_Tick` pushes engine state into the view models. Runs while the engine runs |
-| `_driverStatusTimer` | 5 s | `RefreshHidHideStatus()`, `RefreshHIDMaestroStatus()`, `InputService.RetryOwedGiveBacks()`, `RefreshBthPS3Status()`, `RefreshMidiServicesStatus()` and `SweepStatusMessage()`. Started once and stopped only on close, so the message line keeps decaying after the engine stops |
-| `CompositionTarget.Rendering` | each frame | The preview views (`ControllerModelView`, `ControllerModel2DView`, `ControllerSchematicView`, `KBMPreviewView`, `MidiPreviewView`, `VRPreviewView`, `MousePreviewControl`) draw per frame |
+| `InputService._uiTimer` (`DispatcherTimer` at Render priority) | 33 ms (`UiTimerIntervalMs`), 1 s (`ParkedIntervalMs`) while the window cannot render and no duty asks for the full rate | `UiTimer_Tick` pushes engine state into the view models. Runs while the engine runs |
+| `_driverStatusTimer` | 5 s | A `DriverStatusLane` pass (`_driverStatus.Tick`). While the window shows, `ReadDriverCards` reads HidHide, HIDMaestro, BthPS3, Windows MIDI Services and SteamVR. While it is hidden those reads are owed, and the window's show or a reader that needs them makes them (`EnsureDriverStatusCurrent`). `InputService.RetryOwedGiveBacks()` and `SweepStatusMessage()` run on every pass. Started once and stopped only on close, so the message line keeps decaying after the engine stops |
+| `CompositionTarget.Rendering` | each frame | The preview views (`ControllerModelView`, `ControllerModel2DView`, `ControllerSchematicView`, `KBMPreviewView`, `MidiPreviewView`, `VRPreviewView`, `MousePreviewControl`) draw per frame through a `RenderingSubscription`, which holds the handler only while the view wants frames, is visible and the window can render |
 
 ---
 
@@ -246,6 +251,7 @@ ScrollViewer HomeScroll
         ├─ EngineCard (Border, corner 12): EngineHalo, EngineWash, the engine flame in its ring,
         │    EngineStatusLine + EngineDevicesLine, EngineStats
         ├─ HomeOffer (Border, WaitWellBrush, AutomationId HomeOffer): shown on HasHomeOffer
+        ├─ RecordingWaitingCard: a finished problem recording, with Review and Delete (#600)
         ├─ Controllers head: ControllersHeading + ControllersCount, CardsChoice
         ├─ SlotsItemsControl (TileGridPanel): one card per SlotSummary + the Add Controller tile
         └─ Extras in use: ExtrasHeading, ExtrasInUseRows (TileGridPanel of ExtraTile), ExtrasFoot
@@ -317,7 +323,7 @@ The picture is the controller page's own view: a 3D still while the page shows 3
 
 ### Extras in Use
 
-`ExtrasInUseRows` is a `TileGridPanel` (least 300, gap 16) of `ExtraTile`s in `HomeExtraTile`, one per extra, in the Extras page's order: Web Controller (`EnableWebController`, its action `Home_ShowQr`, "Show QR"), Head Tracking (`HeadTrackingAnyEnabled`), Game Telemetry, Twitch Chat, Remote Link, Motion Server (`EnableDsuMotionServer`), Game Mods, Overlays (`OverlaysAnyEnabled`), Touchpad Overlay, Screen Overlay (`ScreenOverlaysAnyEnabled`), Crosshair (`CrosshairsAnyEnabled`) and Magnifier (`MagnifierEnabled`), the twelve keys of `ExtrasPage.Keys`. The section's heading is `Home_ExtrasInUse`. A tile shows while its extra's switch is on, with the extra's status line, and is lit while the engine runs (`Heat.IsLive` on `IsEngineOn`). `ExtraInUse_OpenRequested` raises `ExtraOpenRequested(key)`, which opens that extra's page. `ExtrasFoot` holds `ExtrasLine` while `ShowsExtrasRestLine` is true (how many others there are, its middle run `ExtrasLink` a link to the Extras page), or, while `ShowsExtrasIntro` is true, the Extras page's subtitle (`ExtrasIntroLine`, `Extras_Subtitle`) and `OpenExtrasButton` (`Home_OpenExtras`, AutomationId `Home_OpenExtras`). With every extra on it shows nothing.
+`ExtrasInUseRows` is a `TileGridPanel` (least 300, gap 16) of `ExtraTile`s in `HomeExtraTile`, one per extra, in the Extras page's order: Web Controller (`EnableWebController`, its action `Home_ShowQr`, "Show QR"), Head Tracking (`HeadTrackingAnyEnabled`), Game Telemetry, Twitch Chat, Remote Link, Motion Server (`EnableDsuMotionServer`), Game Mods, Overlays (`OverlaysAnyEnabled`), Touchpad Overlay, Touch Controller (`EnableTouchController`), Screen Overlay (`ScreenOverlaysAnyEnabled`), Crosshair (`CrosshairsAnyEnabled`), Magnifier (`MagnifierEnabled`), Automation (`EnableAutomation`) and Plugins (`EnablePlugins`), the fifteen keys of `ExtrasPage.Keys`. The section's heading is `Home_ExtrasInUse`. A tile shows while its extra's switch is on, with the extra's status line, and is lit while the engine runs (`Heat.IsLive` on `IsEngineOn`). `ExtraInUse_OpenRequested` raises `ExtraOpenRequested(key)`, which opens that extra's page. `ExtrasFoot` holds `ExtrasLine` while `ShowsExtrasRestLine` is true (how many others there are, its middle run `ExtrasLink` a link to the Extras page), or, while `ShowsExtrasIntro` is true, the Extras page's subtitle (`ExtrasIntroLine`, `Extras_Subtitle`) and `OpenExtrasButton` (`Home_OpenExtras`, AutomationId `Home_OpenExtras`). With every extra on it shows nothing.
 
 ### Event Handlers (Code-Behind)
 
@@ -380,7 +386,7 @@ Grid (2 rows)
 | `SteamVrState` / `SteamVrStateText` | `Pad_SteamVrState` | A VR slot's SteamVR state (`ShowSteamVrState`), bound through `BindSteamVrState(SettingsViewModel)` |
 | `SlotPowerButton` in `SlotPowerHalo` | `Pad_SlotPower` | A `StateToggleButton` bound to the slot's `SlotSummary` (`SelectedSlotSummary`, set by `BindSlotState(DashboardViewModel)`): the flame and `SlotStateWord` (`StateWord`, polite). `SlotPower_Click` raises `SlotEnabledToggled` with the inverse of `SettingsManager.SlotEnabled` |
 | `PadMoreButton` | `Pad_More` | `MoreMenu_Click` opens its menu: `Common_Copy` (`CopySettingsCommand`), `Common_Paste` (`PasteSettingsCommand`), `Pad_CopyFrom` ("Copy From…", `CopyFromCommand`, opens [CopyFromDialog](#copyfromdialog)), `Pad_ClearAll` (`ClearAllMappings_Click`), and `Main_DeleteVC` (`DeleteController_Click`, AutomationId `Pad_DeleteController`, raises `DeleteRequested`) |
-| `DrivenByList` | `Pad_DrivenByList` | A `ListBox` on `MappedDevices`, one pill per device (`MinHeight` 34, `MaxWidth` 460, corner 17). The selected pill is the device whose settings the page shows (`SelectedMappedDevice`). A device that is not connected is quiet with a dashed outline, a low battery gives a gold edge, and a light beside the name is ember while the device sends input |
+| `DrivenByList` | `Pad_DrivenByList` | A `ListBox` on `MappedDevices` in a `LineFillWrapPanel`, one pill per device (`MinHeight` 34, corner 17) holding the device's whole name, inside `DeviceFlow`, a `WrapPanel` with Add Device after it. The selected pill is the device whose settings the page shows (`SelectedMappedDevice`). A device that is not connected is quiet with a dashed outline, a low battery gives a gold edge, and a light beside the name is ember while the device sends input. Each pill's X (`UnassignButton`, `Pad_UnassignDevice`, tooltip `Pad_UnassignTooltip`, "Unassign from this controller", `UnassignDevice_Click`) takes the device off this controller after a confirm (#611) |
 | `AddDeviceButton` | `Pad_AddDevice` | `AddDevice_Click` raises `AddDeviceRequested`, and `MainWindow` opens the Devices page |
 | `AssignOfferBanner` | `AssignOfferBanner` | The assignment offer (Settings > Assignment Prompts), with `AssignOfferAccept` and `AssignOfferDismiss` |
 
@@ -502,7 +508,7 @@ A row's sources stand in `SourceLine` templates (`SourceLinePanel`). Under each 
 | Deadzone Shape | `Mapping_SourceDeadZoneShape` | `ParamStickDeadZoneShape` | `IsShapingShown` |
 | Inner Deadzone | `Mapping_SourceInnerDeadzone` | `ParamStickDeadZoneInnerPercent` | `IsShapingShown` |
 
-The template's data is the source's `ShapingHolder`: the row or an added source, or the row's mode holder when the first source reads keys. The values are `MappingSource.ParamCurveExponent`, `ParamRangeOuter`, `ParamAntiDeadzone`, `ParamStickDeadZoneShape`, `ParamStickDeadZoneInner`, `GateDescriptor` and `Gate2Descriptor`.
+A mouse source holding a position (#600) shows its Mouse Travel rows only where they apply (`IsMouseTravelSource`): Steer, the Steer Input and Smoothing, Travel to Full Lock in counts along a scale that multiplies, centering, Return Time and Lock at Speed, each with its reset (`Reset_MappingItem_ParamTravel*`). The template's data is the source's `ShapingHolder`: the row or an added source, or the row's mode holder when the first source reads keys. The values are `MappingSource.ParamCurveExponent`, `ParamRangeOuter`, `ParamAntiDeadzone`, `ParamStickDeadZoneShape`, `ParamStickDeadZoneInner`, `GateDescriptor` and `Gate2Descriptor`.
 
 #### Slot Bars
 
@@ -542,7 +548,7 @@ The template's data is the source's `ShapingHolder`: the row or an added source,
 | Group | Cards |
 |-------|-------|
 | `TabGyro` | `GyroCard` (`Pad_Gyro_Header`, "Gyro"), `GyroPassthroughCard`, `GyroCalibrationCard`, `GyroSensitivityCard`, then fold cards: `GyroGripCard` (`Pad_Gyro_Grip_Header`, "Grip"), `GyroEngageCard` (`Pad_Gyro_Engage_Header`, "Engage"), `GyroResponseCard` ("Response Shaping"), `GyroSpaceCard` ("Reference Frame"), `MotionSteeringFoldCard` ("Motion Steering"), `GyroTiltFoldCard` ("Gyro Tilt"), `GyroSimulationCard` ("Pitch and Roll Simulation", shown where the pad's gyro is simulated) and `CompassYawCard` ("Compass", shown on a Switch 2 controller with a magnetometer). The gyroscope cards collapse on an accelerometer-only device |
-| `TabTouchpad` | `TouchpadCard` (`Pad_Touchpad_Header`, "Touchpad"), then fold cards: `TouchpadStickFoldCard` ("Stick / D-Pad Output"), `TouchpadPointerFoldCard` ("Absolute Pointer"), `SyntheticPressureFoldCard` ("Synthetic Pressure"), `SwipeHapticsFoldCard` ("Swipe Haptics"), `GestureDetectionFoldCard` ("Gesture Detection"), `InBoxGesturesFoldCard` ("In-Box Gestures") and `CustomGesturesFoldCard` ("Custom Gestures", recorded through [TouchpadGestureRecorderDialog](#touchpadgesturerecorderdialog)) |
+| `TabTouchpad` | `TouchpadCard` (`Pad_Touchpad_Header`, "Touchpad"), then fold cards: `TouchpadStickFoldCard` ("Stick / D-Pad Output"), `TouchpadPointerFoldCard` ("Absolute Pointer"), `SyntheticPressureFoldCard` ("Synthetic Pressure"), `SwipeHapticsFoldCard` ("Swipe Haptics"), `ClickHapticsFoldCard` ("Click Haptics"), `GestureDetectionFoldCard` ("Gesture Detection"), `InBoxGesturesFoldCard` ("In-Box Gestures") and `CustomGesturesFoldCard` ("Custom Gestures", recorded through [TouchpadGestureRecorderDialog](#touchpadgesturerecorderdialog)) |
 | `TabPointer` | `IrPointerCard` (`Pad_Pointer_Header`, "IR Pointer"), a Wii Remote's IR camera tuning |
 
 The Engage card holds the gyro's activation rows, each with its reset: `Settings_GyroAimEngageMode` (Hold, Toggle, Release to Aim), then Layer (`Pad_GyroActivation_Layer`, which only picks the layer the rows below show, so it stores nothing and has no reset, shown while `HasShiftLayers`), Gyro On (`Pad_GyroActivation`, `GyroActivationMode`), Gyro On Buttons (`Pad_GyroActivation_Buttons`, a list over `GyroActivationButtons`, shown while `GyroActivationUsesButtons`), Needs (`Pad_GyroActivation_Needs`, `GyroActivationNeeds`) and Re-Center When Gyro Turns On (`Pad_GyroRecenterOnEngage`, `GyroRecenterOnEngage`). They edit `PadSetting.GyroActivation` through `PadViewModel.GyroActivation.cs`.
@@ -560,7 +566,7 @@ On a mouse, keyboard or vendor lighting row, `LightbarModeCard` stays, the DualS
 
 `MacrosSectionScroll` holds two columns that wrap: `MacrosListCard` (the macro list `MacroList` with `MacroAddButton` and `MacroListMoreButton`, and the menu list `MenuList` with `MenuAddButton`, each list's head being its part switch, `TabMacros` or `TabMenus`) and `MacrosEditorColumn` with `MacrosEditorCard`, whose own header-less `ContentTabControl` shows the macro editor (`MacroEditorHost`, bound to `SelectedMacro`) or the menu editor. A dot before each list entry is ember while the macro or menu is on. Under the menu editor stands `IconPackagesFoldCard` (`Pad_Menus_IconPackages_Header`, "Icon Packages").
 
-The macro editor's head carries `MacroMoreButton` (`Pad_More_Macro`), the trigger recorder (`MacroClearTrigger`, `MacroTriggerPick_PreviewKeyDown`, `MacroTriggerPick_SelectionChanged`) and `MacroRemoveButton`. Its action steps drag to reorder (`ActionsList_PreviewMouseLeftButtonDown`, `_PreviewMouseMove`, `_DragOver`, `_Drop`, `_PreviewKeyDown`). The menu editor carries `MenuMoreButton` (`Pad_More_Menu`), `MenuRemoveButton`, the cells (`MenuAddCell`, `MenuRemoveCell`, `MenuCellChooseIcon_Click` opening [IconPicker](#iconpicker)), the Hotbar style's rows (`MenuHotbar_Show`, `MenuHotbar_Previous`, `MenuHotbar_Next`, `MenuHotbar_Fire`, `MenuHotbar_Recenter`, `MenuHotbar_Wrap`, `MenuHotbar_DismissOnFire`) and the Keyboard style's rows (`MenuKeyboard_OpensWith`, `MenuKeyboard_EngageDeadzone`), each with a reset `Reset_MenuEditorItem_*` or `Reset_MenuCellItem_*`.
+The macro editor's head carries `MacroMoreButton` (`Pad_More_Macro`), the trigger recorder (`MacroClearTrigger`, `MacroTriggerPick_PreviewKeyDown`, `MacroTriggerPick_SelectionChanged`) and `MacroRemoveButton`. Its action steps drag to reorder (`ActionsList_PreviewMouseLeftButtonDown`, `_PreviewMouseMove`, `_DragOver`, `_Drop`, `_PreviewKeyDown`). The menu editor carries `MenuMoreButton` (`Pad_More_Menu`), `MenuRemoveButton`, the cells (`MenuAddCell`, `MenuRemoveCell`, `MenuCellChooseIcon_Click` opening [IconPicker](#iconpicker)), the Hotbar style's rows (`MenuHotbar_Show`, `MenuHotbar_Previous`, `MenuHotbar_Next`, `MenuHotbar_Fire`, `MenuHotbar_Recenter`, `MenuHotbar_Wrap`, `MenuHotbar_DismissOnFire`) the Opens With row (`MenuKeyboard_OpensWith`, `Menu_Keyboard_OpensWith`: any input on the slot's devices or two held together, shown on every style but the Hotbar, `ShowsOpensWithRow`, #603), the Keyboard style's `MenuKeyboard_EngageDeadzone`, each with a reset `Reset_MenuEditorItem_*` or `Reset_MenuCellItem_*`.
 
 ### Resources and Styles
 
@@ -613,7 +619,7 @@ The macro editor's head carries `MacroMoreButton` (`Pad_More_Macro`), the trigge
 
 ## ExtrasPage
 
-**Files:** `Views/ExtrasPage.xaml`, `Views/ExtrasPage.xaml.cs`, with `Controls/ExtraTile.cs` and `Controls/ExtraMarks.cs`
+**Files:** `Views/ExtrasPage.xaml`, `Views/ExtrasPage.xaml.cs`, `Views/ExtrasPage.ShellDrop.cs`, with `Controls/ExtraTile.cs` and `Controls/ExtraMarks.cs`
 
 Extras holds the optional features the Dashboard's Services section held in PadForge 5: a catalog of tiles, and one page per extra. Its `DataContext` is `DashboardViewModel`, the same instance as Home's, so an extra's switch on its tile, on its page and on Home's Extras in Use is one setting. The crosshair and magnifier parts of the view model are `DashboardViewModel.Crosshairs.cs`.
 
@@ -626,7 +632,8 @@ ScrollViewer PageScroll
     │   ├─ CatalogHead: Extras_Title (heading 1), Extras_Subtitle, OnCountText (Extras_OnCount)
     │   ├─ Extras_Group_Play ("More Ways to Play"): TileGridPanel of four tiles
     │   ├─ Extras_Group_Send ("Send It Elsewhere"): three tiles
-    │   └─ Extras_Group_Screen ("On Screen"): five tiles
+    │   ├─ Extras_Group_Screen ("On Screen"): six tiles
+    │   └─ Extras_Group_Programs ("With Other Programs"): two tiles
     └─ one StackPanel per extra, named <Key>Page, Collapsed until shown
 ```
 
@@ -643,11 +650,14 @@ Each group is a `TileGridPanel` (`MinItemWidth` 240, gap 14, `FillRows`, `Balanc
 | | `GameModsTile` | `GameMods` | `Dashboard_GameMods` ("Game Mods") | `EnableGameModServer` |
 | On Screen | `OverlaysTile` | `Overlays` | `Dashboard_Overlays` ("Overlays") | `OverlaysAnyEnabled` |
 | | `TouchpadOverlayTile` | `TouchpadOverlay` | `Dashboard_TouchpadOverlay` ("Touchpad Overlay") | `EnableTouchpadOverlay` |
+| | `TouchControllerTile` | `TouchController` | `Dashboard_TouchController` ("Touch Controller") | `EnableTouchController` |
 | | `ScreenOverlayTile` | `ScreenOverlay` | `Dashboard_ScreenOverlay` ("Screen Overlay") | `ScreenOverlaysAnyEnabled` |
 | | `CrosshairTile` | `Crosshair` | `Extras_Crosshair_Title` ("Crosshair") | `CrosshairsAnyEnabled` |
 | | `MagnifierTile` | `Magnifier` | `Extras_Magnifier_Title` ("Magnifier") | `MagnifierEnabled` |
+| With Other Programs | `AutomationTile` | `Automation` | `Extras_Automation_Title` ("Automation") | `EnableAutomation` |
+| | `PluginsTile` | `Plugins` | `Extras_Plugins_Title` ("Plugins") | `EnablePlugins` |
 
-`ExtrasPage.Keys` lists the twelve keys in this order, and Home's Extras in Use follows it. An `ExtraTile` carries the extra's switch (its `IsOn` is the extra's own setting), a glyph, a line, the live status in place of the word On, and is lit while its extra is on and the engine runs. A click anywhere else on a tile raises the routed `ExtraTile.OpenRequested`, handled once for the catalog by `Tile_OpenRequested`.
+`ExtrasPage.Keys` lists the fifteen keys in this order, and Home's Extras in Use follows it. A tile's switch carries the reach class of what it starts (`SwitchReach`: `Asks` with `SwitchWhy` Network for Web Controller, Head Tracking, Game Telemetry, Remote Link, Motion Server and Game Mods, `UsersOwn` for Automation and Plugins, `Free` for the rest). An `ExtraTile` carries the extra's switch (its `IsOn` is the extra's own setting), a glyph, a line, the live status in place of the word On, and is lit while its extra is on and the engine runs. A click anywhere else on a tile raises the routed `ExtraTile.OpenRequested`, handled once for the catalog by `Tile_OpenRequested`.
 
 ### Navigation
 
@@ -660,7 +670,7 @@ Each group is a `TileGridPanel` (`MinItemWidth` 240, gap 14, `FillRows`, `Balanc
 | `BackCommand` | Alt+Left and the keyboard's Back key return to the catalog while a page shows. Backspace does not, since it would leave a page from a read-only address box |
 | `OnPreviewMouseDown` | The mouse's Back button (XButton1) returns to the catalog |
 
-`MainWindow` calls `ShowCatalog()` when the user arrives at Extras from another page, and `Show(key)` when Home's Extras in Use opens an extra.
+`MainWindow` calls `ShowCatalog()` when the user arrives at Extras from another page, and `Show(key)` when Home's Extras in Use opens an extra. `Show` raises `ExtraShown`, which the title bar's connected mark follows.
 
 ### Extra Pages
 
@@ -675,13 +685,33 @@ Each page has the crumb, a head with an `ExtraBadge` (the extra's glyph, steel w
 | `RemoteLinkPage` | `EnableRemoteLinkCheckBox` (`EnableRemoteLink`), the paired PCs (`RemoteLink.TrustedPeers`: rename through `PeerRename_Click` and `PeerName_KeyDown`, `AllowRemoteAssignments`, `ConnectCommand`, `AssignmentsCommand`, `RevokeCommand`) and Revoke All (`RemoteLink.RevokeAllPeersCommand`), nearby PCs (`RemoteLink.NearbyUnpaired`, `PairCommand`), this PC's code (`CopyRemoteLinkCodeCommand`). Under More: `AutoReconnect`, `RemoteLinkPort`, the pairing identity (`RemoteLink.IdentityProtectionModes`, `RemoteLink.IdentityProtectionModeIndex`) and connect by address (`ConnectToPeerCommand`). `RemoteLink` is the `SettingsViewModel` instance |
 | `MotionServerPage` | `EnableDsuMotionServer`. Under More: `DsuMotionServerPort` (`ResetDsuPortCommand`) |
 | `GameModsPage` | `EnableGameModServer`. Under More: `GameModServerPort` (`ResetGameModPortCommand`) and `GameModDsxStandIn` |
-| `OverlaysPage` | `OverlaysSwitch` (`OverlaysAnyEnabled`) with Reset All (`Extras_ResetAll_Overlays`, `ResetOverlaysCommand`), and `EnableMenuOverlay`, `EnableShiftLayerFlyout`, `EnableProfileOverlay`, each with a preview (`OverlaysPreviewMenu`, `OverlaysPreviewShift`, `OverlaysPreviewProfile`). Its note links to Macros & Menus (`Extras_Link_Overlays`, `MenusLink_Click`, which opens the first controller's menus) |
+| `OverlaysPage` | `OverlaysSwitch` (`OverlaysAnyEnabled`). The What Shows card, with Reset All (`Extras_ResetAll_Overlays`, `ResetOverlaysCommand`): `EnableMenuOverlay`, `EnableShiftLayerFlyout`, `EnableProfileOverlay`, `EnableControllersOverlay`, `EnableDeviceDisconnectedOverlay`, `EnableDeviceConnectedOverlay` and `EnableUnmappedDeviceOverlay`, each with a preview (`OverlaysPreviewMenu`, `OverlaysPreviewShift`, `OverlaysPreviewProfile`, `OverlaysPreviewControllers`, `OverlaysPreviewDeviceDisconnected`, `OverlaysPreviewDeviceConnected`, `OverlaysPreviewDeviceUnmapped`), and under the last the six Device Kinds boxes (`Overlays_UnmappedKind_Gamepad` to `Overlays_UnmappedKind_Other`). The Duration and Output card (#623), with Reset All (`Extras_ResetAll_OverlayTiming`, `ResetOverlayTimingCommand`): `OverlayDurationSeconds` (1 to 10 seconds) and `OverlayOutputIndex` over `OverlayOutputNames`, and the line `Extras_Overlays_RivaTunerNotRunning` while `RivaTunerMissing`. `FollowOverlays` asks `RefreshRivaTunerStatus` each time the page shows and each time PadForge's window is activated while it shows, with no timer. Its notes say every setting is saved in the profile (`Extras_Overlays_SavedInProfile`) and link to Macros & Menus (`Extras_Link_Overlays`, `MenusLink_Click`, which opens the first controller's menus) |
 | `TouchpadOverlayPage` | `EnableTouchpadOverlay`, `TouchpadOverlayOpacity` (`ResetOpacityCommand`), Reset Position (`ResetTouchpadOverlayPositionCommand`) and Reset All (`Extras_ResetAll_TouchpadOverlay`) |
+| `TouchControllerPage` | See [Touch Controller Page](#touch-controller-page) |
 | `ScreenOverlayPage` | Add Overlay (`ScreenOverlay_Add`, `AddScreenOverlayCommand`) and one group per `ScreenOverlays` item: Enabled, Opacity, Choose What It Shows… (`ChooseCommand`), Reset Position, Remove and Reset All, with AutomationIds set from the item (`EnableId`, `OpacityId`, `ChooseId`, `ResetPositionId`, `RemoveId`, `ResetAllId`) |
 | `CrosshairPage` | Add (`Crosshair_Add`, `AddCrosshairCommand`) and one group per `Crosshairs` item: Enabled, Style (`StyleNames`, `StyleIndex`), Display (`DisplayChoices`, `Display`), Length, Radius, Sides, Thickness, Gap, Center Dot, T Shape, Dot Size, a picture (`CrosshairPicture_Click`, `OwnSizeCommand`, `KeepProportions`), Opacity, Outline and its thickness, Rotation and Smooth Edges |
 | `MagnifierPage` | Bound to `Magnifier` (a `MagnifierItem`): `Magnifier_Enable`, Reset All (`Extras_ResetAll_Magnifier`), `Magnifier_Mode`, `Magnifier_Follow`, `Magnifier_Display`, `Magnifier_Zoom` (`ZoomPercent`), `Magnifier_Shape`, `Magnifier_LensWidth` and the height, the border and its thickness, and the spotlight's size and dim |
+| `AutomationPage` | `Automation_Enable` (`EnableAutomation`), `AutomationStatusCard`, `AutomationLevelCard` (`Automation_Level` over `AutomationLevelNames`), `AutomationWaitingCard` (one [AutomationRequestCard](#automation-and-plugins-views) per `AutomationRequests` item, with Deny and Allow), `AutomationAssistantsCard` (`AssistantRows`, each with its menu, `AssistantMenu_Click`) with `AssistantsWebSwitch`, `AssistantsAnswerRow` and `AssistantsWebCard`, the Scripts card (`AutomationScriptsCard` on `ScriptsCardModel`, a `ScriptLibraryRows`, and under More Save a Library…, `SaveAutomationLibrary_Click`), `AutomationAllowedCard` (`AllowedPrograms`) and `AutomationActivityCard` (`AutomationActivity`, Clear and Export…, `ExportAutomationActivity_Click`). `RefreshAutomationPage` reads which assistant programs are on the PC each time the page shows |
+| `PluginsPage` | `Plugins_Enable` (`EnablePlugins`), `PluginsStatusCard`, the built-in plugins (`Plugins_Card_BuiltIn`: the Test Controller card, `PluginsTestController`, with its [PluginSettingsView](#automation-and-plugins-views), and Replay, `PluginsReplay`, with Open a Recording…, `OpenRecording_Click`), the user's plugins (`Plugins_Card_Yours`: one fold per `PluginRows` item, with Approve and Restart…, `ApprovePlugin_Click`, and its settings), Add a Plugin… (`AddPlugin_Click`), and under More Save the Plugin Kit… (`SavePluginKit_Click`) and the plugin log (`PluginLogLines`). A file dropped on the page goes through Add a Plugin…'s confirmation (`PluginsPage_DragOver`, `PluginsPage_Drop`) |
 
-The Screen Overlay's Choose What It Shows… raises `ChooseScreenOverlayContentRequested`, which `MainWindow.ConfigureScreenOverlay` answers with [KeyboardScreenDialog](#keyboardscreendialog). `FollowDisplays` refreshes the display lists while the page is visible.
+The Screen Overlay's Choose What It Shows… raises `ChooseScreenOverlayContentRequested`, which `MainWindow.ConfigureScreenOverlay` answers with [KeyboardScreenDialog](#keyboardscreendialog). `FollowDisplays` refreshes the display lists of the Crosshair, Magnifier and Touch Controller pages once a second while one of them shows.
+
+`ExtrasPage.ShellDrop.cs` takes a file dropped from Explorer on the Plugins page while PadForge runs with rights the desktop shell lacks: Windows keeps the shell's OLE drag from reaching such a window, so while the page shows the window takes the shell's older `WM_DROPFILES` and lets it and its two data messages through its message filter. When the page goes, the filter closes and WPF's own drop comes back.
+
+### Touch Controller Page
+
+`TouchControllerPage` (#599) is the panel. Its bindings are on `DashboardViewModel` and on `DashboardViewModel.TouchControllerPage`, a `ViewModels.TouchControllerPage`. The page's user side is on [Touch Controller](../features/touch-controller.md). How pads are stored, placed and played is on [Touch Controller Internals](touch-controller-internals.md).
+
+| Card | Contents |
+|------|----------|
+| Head | `TouchController_Enable` (`Extras_TouchController_Show`, "Show Touch Controller", `EnableTouchController`) with its reset |
+| `TouchControllerStatusCard` | A `StatusFlame` on `EnableTouchController` and `TouchControllerPage.IsShowing`, and `TouchControllerPage.StatusLine` (`TouchController_Status`), the line the catalog tile shows too |
+| `TouchControllerPadsCard` (`Extras_TouchController_Card_Pads`, "Pads") | New Pad (`TouchController_NewPad`, `TouchControllerNewPad_Click`), whose menu offers the four starters through `NewPadCommand` (`TouchController_NewPad_FullGamepad`, `_Racing`, `_Handheld`, `_TouchArea`). Pad Shown (`TouchController_PadShown` over `PadChoices`). `TouchController_NoPads` while `HasNoPads`. `TouchControllerPadList` over `Pads`: each pad's picture and name, a mark on the pad Pad Shown names (`IsChosen`), and Arrange, Duplicate and Remove (`ArrangeCommand`, `DuplicateCommand`, `RemoveCommand`, their ids from the item) |
+| `TouchControllerLookCard` (`Extras_TouchController_Card_Look`, "Look") | Reset All (`Extras_ResetAll_TouchControllerLook`, `ResetLookCommand`), Opacity (`TouchControllerOpacityPercent`), Fade When Idle (`TouchControllerFadeIdleSeconds`, `Settings_SecondsZeroNever`), Fade While Another Device Plays (`TouchControllerFadeWhileOtherPlays`), Size (`TouchControllerSizePercent`) and Labels (`TouchControllerLabelsIndex` over `LabelNames`) |
+| `TouchControllerFeelCard` (`Extras_TouchController_Card_Feel`, "Feel") | Reset All (`Extras_ResetAll_TouchControllerFeel`, `ResetFeelCommand`), New Sticks (`TouchControllerNewSticksIndex` over `StickNames`), D-Pad (`TouchControllerNewDpadsIndex` over `DpadNames`), Slide Between Buttons (`TouchControllerSlideBetweenButtons`), Press Sound (`TouchControllerPressSound`) and Press Rumble (`TouchControllerPressRumble`) |
+| `TouchControllerDisplayCard` (`Extras_TouchController_Card_Display`, "Display") | Reset All (`Extras_ResetAll_TouchControllerDisplay`, `ResetDisplayCommand`), Display (`TouchController_Display` over `DisplayChoices`), Hide From Recordings (`TouchControllerHideFromRecordings`), and Windows Gestures with Open Touch Settings (`TouchController_OpenTouchSettings`, `OpenTouchSettings_Click`, which opens `ms-settings:devices-touch`) |
+
+Every setting row has its reset. The notes link to Devices (`Extras_Link_TouchController`) and to Macros & Menus (`Extras_Link_TouchControllerMacros`). `FollowTouchController` sets `TouchControllerPage.PageShown` while the page is the one open, so the rows and pictures are made only then, sets `PictureScale` to the display's scale (again in `OnDpiChanged`), and hands the view model `ConfirmPadRemove`. Remove asks through [ConfirmDialog](#confirmdialog) only when profiles show the pad (`Extras_TouchController_RemoveTitle`, "Remove Pad", naming them). Arrange opens [TouchControllerArrangeWindow](#touchcontrollerarrangewindow).
 
 `ScreenOverlayItem` (`ViewModels/ScreenOverlayItem.cs`) is one overlay. Its `Number` is its identity and stays when another overlay is removed, so a macro that names overlay 3 keeps meaning the same window. A new overlay takes the lowest free number (`DashboardViewModel.AddScreenOverlay`), up to `KeyboardScreenInfo.MaxOverlays` (8). The window itself is [ScreenOverlay](#screenoverlay).
 
@@ -689,7 +719,7 @@ The Screen Overlay's Choose What It Shows… raises `ChooseScreenOverlayContentR
 
 ## DevicesPage
 
-**Files:** `Views/DevicesPage.xaml`, `Views/DevicesPage.xaml.cs`. Its view model is `DevicesViewModel` (with `DevicesViewModel.List.cs` and `DevicesViewModel.Board.cs`), each row a `DeviceRowViewModel`.
+**Files:** `Views/DevicesPage.xaml`, `Views/DevicesPage.xaml.cs`, `Views/DeviceDragCard.cs`. Its view model is `DevicesViewModel` (with `DevicesViewModel.List.cs`, `DevicesViewModel.Board.cs` and `DevicesViewModel.Pick.cs`), each row a `DeviceRowViewModel`.
 
 The list of every device PadForge knows, and a panel for the picked one. `DevicesPage.InputService` is a static reference `MainWindow` sets, which the gyro calibration and other per-device buttons reach through.
 
@@ -708,38 +738,49 @@ Grid PageRoot
     │   ├─ MainList (Devices_List_Main, ItemsSource MainView, grouped)
     │   ├─ NotConnectedFold (Devices_Fold_NotConnected, state key Devices.NotConnected)
     │   │    > NotConnectedList (Devices_List_NotConnected)
+    │   ├─ HiddenFold (Devices_Fold_Hidden, state key Devices.Hidden, shown on HasHidden)
+    │   │    > HiddenList (Devices_List_Hidden)
     │   └─ the drag hint (Devices_DragAssignHint)
     └─ PanelScroll (Devices_PanelScroll) > DevicePanel
-        ├─ EmptyCard: shown while no device is picked
-        └─ SelectedPanel
-            ├─ IdentityCard: DeviceStage (150 tall), the name, LinkTile, BatteryTile, Used By
-            ├─ TestCard: Test Inputs
-            ├─ SettingsCard: the device's settings
-            └─ DetailsCard (FoldList) > DetailsFold (Devices_Details, state key Devices.Details)
+        ├─ EmptyCard: shown while no device is picked (HasNoPick)
+        ├─ SelectedPanel: shown for one picked device (HasSelectedDevice)
+        │   ├─ IdentityCard: DeviceStage (150 tall), the name, Test Rumble, Hide from List
+        │   │    or Show in List, LinkTile, BatteryTile, Used By
+        │   ├─ TestCard: Test Inputs
+        │   ├─ SdlMappingCard: SDL Mapping
+        │   ├─ SettingsCard: the device's settings
+        │   ├─ PluginDeviceCard: a plugin's settings for a device it added
+        │   └─ DetailsCard (FoldList) > DetailsFold (Devices_Details, state key Devices.Details)
+        └─ BatchCard: shown for several picked devices (IsBatch)
 ```
 
-The show filter (`ShowSegments`) is a `SegmentTrack` of `SegmentRadio`s on `DevicesViewModel.Filter`: All, Gamepad, Joystick, Wheel, Keyboard, Mouse and Other (`Devices_Filter_All` to `Devices_Filter_Other`, the `DeviceFilter` enum, handled by `Filter_Checked`). The connection filter (`ConnectionSegments`) picks All, Connected or Not Connected (`Devices_Connection_All`, `_Connected`, `_NotConnected`, `Connection_Checked`). `MainView` is a `ListCollectionView` grouped by `DeviceRowViewModel.Section` (`PropertyGroupDescription`, `CustomSort = DevicesViewModel.SectionOrder`), so its parts stand in the show filter's order. The three lists share a size scope for the Link, Battery and Used By columns, and `DevicesViewModel.ShowLinkColumn` and `ShowBatteryColumn` drop a column no row fills.
+The show filter (`ShowSegments`) is a `SegmentTrack` of `SegmentRadio`s on `DevicesViewModel.Filter`: All, Gamepad, Joystick, Wheel, Keyboard, Mouse and Other (`Devices_Filter_All` to `Devices_Filter_Other`, the `DeviceFilter` enum, handled by `Filter_Checked`). The connection filter (`ConnectionSegments`) picks All, Connected or Not Connected (`Devices_Connection_All`, `_Connected`, `_NotConnected`, `Connection_Checked`). `MainView` is a `ListCollectionView` grouped by `DeviceRowViewModel.Section` (`PropertyGroupDescription`, `CustomSort = DevicesViewModel.SectionOrder`), so its parts stand in the show filter's order. The three lists (`MainList`, `NotConnectedList` and `HiddenList`, the devices Hide from List took) share a size scope for the Link, Battery and Used By columns, and `DevicesViewModel.ShowLinkColumn` and `ShowBatteryColumn` drop a column no row fills.
+
+The three lists share one pick, the view model's (#611). `DeviceList_SelectionChanged` takes a plain click or arrow as a pick in that list alone, and the other lists let go. With Ctrl or Shift held the pick adds what the other lists hold, so it can take rows from the main list and a fold at once. `DevicesViewModel.SetPicked` keeps the pick in the lists' order and makes `SelectedDevice` the device when one is picked, none when several are. `SyncListSelection` sets each list's picks from the view model's, never through a two-way binding, and runs again when a list's rows change (`OnListViewChanged`). Escape in a list lets go of the pick (`DeviceList_PreviewKeyDown`). A plain press on one of several picked rows is held back (`_pickOnRelease`), so a drag carries them all, and the row becomes the only pick when the button comes up with no drag.
 
 The table has two forms. `ListCard_SizeChanged` sets the inherited attached property `DevicesPage.IsWideTable` on the list card when its width is at least `TableMin` (696). Under that a row shows its link and battery after its type, and the head keeps Used By alone.
 
 ### Device Row
 
-`DeviceRowTemplate` (data type `DeviceRowViewModel`) in a `DeviceRowContainer` item style. Every row is 64 tall under the container's hairline. The row is an unnamed `Border` carrying three handlers (`DeviceCard_MouseDown`, `DeviceCard_MouseMove`, `DeviceCard_MouseUp`), which the accessibility allowlist keys by type and handler, so it must stay unnamed. A row shows the device's kind in a 36 by 36 tile (`Tile`, lit while the device sends input, `IsSending`), its name (`RowName`) with its type under it (`RowType`), the link (`LinkCell`, `DeviceLinkFact`), the battery (`BatteryCell`, `DeviceBatteryFact`), the slots that use it, Use It (`UseItButton`, `Devices_UseIt`, `Home_Offer_Use`) for a device no controller uses, and the remove button (`RowRemoveButton`, `Devices_RemoveRow`, `RemoveDevice_Click`) on every row of both lists, at opacity 0 until the pointer is on the row or the button has keyboard focus. `UseIt_Click` raises `NewControllerRequested` with the row's device, which opens Add a Controller. The picked row has an ember bar (`Bar`) and wash.
+`DeviceRowTemplate` (data type `DeviceRowViewModel`) in a `DeviceRowContainer` item style. Every row is 64 tall under the container's hairline. The row is an unnamed `Border` carrying three handlers (`DeviceCard_MouseDown`, `DeviceCard_MouseMove`, `DeviceCard_MouseUp`), which the accessibility allowlist keys by type and handler, so it must stay unnamed. A row shows the device's kind in a 36 by 36 tile (`Tile`, lit while the device sends input, `IsSending`), its name (`RowName`) with its type under it (`RowType`), the link (`LinkCell`, `DeviceLinkFact`), the battery (`BatteryCell`, `DeviceBatteryFact`), the slots that use it, Use It (`UseItButton`, `Devices_UseIt`, `Home_Offer_Use`) for a device no controller uses, and the remove button (`RowRemoveButton`, `Devices_RemoveRow`, `RemoveDevice_Click`) on every row of the three lists, at opacity 0 until the pointer is on the row or the button has keyboard focus. `UseIt_Click` raises `NewControllerRequested` with the row's device, which opens Add a Controller. The picked row has an ember bar (`Bar`) and wash.
 
 ### Device Panel
 
 | Card | Contents |
 |------|----------|
-| `IdentityCard` | `DeviceStage`: the device's picture (a still or the 2D art, set through `DevicesViewModel.SetPicture`) or its kind glyph. The name and type, Test Rumble (`TestRumbleButton`, `Devices_TestRumble`, `Pad_TestRumble`, shown while `SelectedDevice.HasRumble`, whose `IdentifyDevice_Click` rumbles the device so the user can tell which one it is), `LinkTile` and `BatteryTile` (`DeviceTile` style), and Used By: the slot chips (`UsedByChip`), led by a `ListLabel`, and New Controller (`NewControllerChip`, `Devices_UsedBy_New`, `NewController_Click`, which raises `NewControllerRequested` and opens Add a Controller with the device picked). `NumberUsedBy` gives the chips their place in the list for a screen reader |
+| `IdentityCard` | `DeviceStage`: the device's picture (a still or the 2D art, set through `DevicesViewModel.SetPicture`) or its kind glyph. The name and type, Test Rumble (`TestRumbleButton`, `Devices_TestRumble`, `Pad_TestRumble`, shown while `SelectedDevice.HasRumble`, whose `IdentifyDevice_Click` rumbles the device so the user can tell which one it is), Hide from List (`HideFromListButton`, `Devices_HideFromList`, `HideFromListCommand`) or Show in List (`ShowInListButton`, `Devices_ShowInList`, `ShowInListCommand`) (#611), `LinkTile` and `BatteryTile` (`DeviceTile` style), and Used By: the slot chips (`UsedByChip`), led by a `ListLabel`, and New Controller (`NewControllerChip`, `Devices_UsedBy_New`, `NewController_Click`, which raises `NewControllerRequested` and opens Add a Controller with the device picked). `NumberUsedBy` gives the chips their place in the list for a screen reader |
 | `TestCard` | Test Inputs. A gamepad shows `GamepadTest` (the stick rings in a `NamedPicture`, the trigger levels, and `PressedLine`, a chip per held button from `TestPressed`), and the full readout `RawFullView` under `TestMore` (`Devices_More_TestInputs`, shown on `ShowGamepadTest`). Any other device shows `RawFullView` as the card's body (`PlaceRawView`). The readout holds `MousePreviewControl` for a mouse, two `MidiPreviewView`s (`MidiNotesPreview`, `MidiCcPreview`) for a MIDI input, and the touchpad and Falcon previews (`TouchpadPreviewBorder`, `FalconPreviewBorder`) |
 | `SettingsCard` | `Devices_SettingsCard`, shown on `ShowSettingsCard`, with Reset All (`ResetAllSettingsButton`, `Devices_ResetAll`, `ResetSettingsCardCommand`, shown on `HasResettableSettings`). The device's settings: hiding (`HidingToggle_Click`), power and quick charge (`QuickCharge_Click`), the driver switches (`DriverBind_Click`, `DriverRestore_Click`), native arrows (`NativeArrows_Click`), gun calibration (`GunCalibrate_Click`, reset `Reset_DeviceRowViewModel_GunCalibration`), then the device's tools, and Remove (`Devices_Remove`) |
+| `SdlMappingCard` | `SdlMapping_Title` ("SDL Mapping"), on `DevicesViewModel.SdlMapping` (an `SdlMappingCard`), shown on its `ShowCard`: what SDL reads the device as and where the mapping came from, its id and row, with Copy, Remove Mine, Paste SDL Mapping… (`SdlPaste_Click`), Find a Mapping… (`SdlFind_Click`), Guess a Layout (`SdlGuess_Click`), Map Again and Community Database Page (`SdlCommunity_Click`). Paste, Find and Guess open [SdlMappingDialog](#dialog-windows) |
+| `PluginDeviceCard` | A device a plugin added (#600): the plugin's settings for it in a `PluginSettingsView`, with Reset All (`Devices_PluginResetAll`), shown while it has rows |
 | `DetailsFold` | The device's identifiers, with Copy Details (`Devices_CopyDetails`, `CopyDossier_Click`) and Submit Mapping (`Devices_SubmitMapping`, `SubmitMapping_Click`) |
+| `BatchCard` | Several picked devices (#611): `BatchStage` with up to three tiles stacked (`BatchStack`), `BatchTitle` and `BatchKinds`, the first four names and how many more (`BatchNames`, `BatchMore`), Used By for all of them (`BatchUsedByChips` over `BatchSlotItems`: a chip filled while every picked device is assigned to that controller and edged in ember while some are, a click running `BatchToggleSlotCommand`), Hide from List and Show in List (`Devices_BatchHideFromList`, `Devices_BatchShowInList`), Copy Details (`Devices_BatchCopyDetails`) and Remove Devices (`Devices_RemoveDevices`, `RemoveDevices_Click`, one confirm for all). It has no New Controller |
 
 Device-specific buttons open their dialogs: `RegisterNfcTag_Click` ([RegisterNfcTagDialog](#registernfctagdialog)), `LearnHandheldButton_Click` ([LearnHandheldButtonDialog](#learnhandheldbuttondialog)), `ManageVoicePhrases_Click` ([RegisterVoicePhraseDialog](#registervoicephrasedialog)), `ManageChatCommands_Click` ([ChatCommandsDialog](#chatcommandsdialog)), `MapKeyLights_Click` ([MapKeyLightsDialog](#mapkeylightsdialog)), `KeyboardScreen_Click` ([KeyboardScreenDialog](#keyboardscreendialog)), `FlydigiScreen_Click` ([FlydigiScreenDialog](#flydigiscreendialog)), `BlissBoxPlayer_Click` ([BlissBoxPlayerDialog](#blissboxplayerdialog)) and `DreamcastScreen_Click` ([DreamcastScreenDialog](#dreamcastscreendialog)). Others act in place: `FalconCalibrate_Click`, `ReadAsICade_Click`, `ReadAsKeyboard_Click`, `PakBackup_Click`, `PakRestore_Click`, `UsioTaiko_Click`, `UsioTekken_Click` and `ClearModEffects_Click`.
 
 ### Device Drag to a Pill
 
-`DeviceCard_MouseMove` starts `DragDrop.DoDragDrop(card, data, DragDropEffects.Link)` past the drag threshold, with a `DataObject("DeviceInstanceGuid", device.InstanceGuid)`. A drop on a sidebar pill assigns the device to that slot (see [Device Drop on a Pill](#device-drop-on-a-pill)).
+`DeviceCard_MouseMove` starts the drag past the system's drag distance. A picked row carries every picked device, itself first, and any other row carries itself (#611). The `DataObject` holds the first device's `InstanceGuid` under `DevicesPage.DeviceGuidFormat` ("DeviceInstanceGuid") and every device's under `DeviceGuidsFormat` ("DeviceInstanceGuids"). `DragDevices` runs `DragDrop.DoDragDrop(card, data, DragDropEffects.Link)` with a `DeviceDragCard` in the window's adorner layer: the first device's tile and name, and while the drag carries several, a stack behind it and the count in ember at its corner. Windows' drag runs its own loop, so the card follows the pointer on the source's `GiveFeedback`, from `GetCursorPos`. The card takes no hit test, so the drop lands on the pill under it. A drop on a sidebar pill assigns the devices to that slot (see [Device Drop on a Pill](#device-drop-on-a-pill)).
 
 ---
 
@@ -838,13 +879,13 @@ The page reads in one column of 1040 at the page's start, a `StackPanel` with `M
 
 | Group | Panel | Cards |
 |-------|-------|-------|
-| `Settings_Group_General` ("General") | `GeneralGroup` | Language (`Settings_Language`), Appearance (`Settings_Appearance`), Window (`Settings_Window`), Updates (`Settings_Updates`, which opens on its status and shows PadForge's version before any check) |
+| `Settings_Group_General` ("General") | `GeneralGroup` | Language (`Settings_Language`), Appearance (`Settings_Appearance`: Theme, with New Theme…, Add Theme… and Save a Copy… over a `ThemeGallery`, #591), Window (`Settings_Window`), Updates (`Settings_Updates`, which opens on its status and shows PadForge's version before any check, then Controller Database, `Settings_ControllerDatabase`, with Update Now and under its More the address, Change…, `ChangeDatabaseAddress_Click`, which opens `DownloadFromDialog`, and Add Rows, `AddDatabaseRows_Click`, which opens `SdlMappingDialog`) |
 | `Settings_Group_Input` ("Input") | `InputGroup` | Input Engine (`Settings_InputEngine`: `AutoStartEngine`, the Polling Rate row, `EnablePollingOnFocusLoss`, the inactivity timeout `HmInactivityDestroyTimeoutSeconds`, 0 to 3600, `Settings_SecondsZeroNever`), Assignment Prompts (`Settings_AssignOffer`), Battery Alerts (`Settings_BatteryNotify`, `TestBatteryNotify_Click`) |
 | `Settings_Group_Hardware` ("Hardware") | `HardwareGroup` | Hardware Support (`Settings_HardwareSupport`): analog keyboards, Bliss-Box, the Novint Falcon, Flydigi enhanced mode, G-keys, handheld buttons and keyboard screens |
 | `Settings_Group_Drivers` ("Drivers") | `DriversGroup` | One row per driver in the `DriverName` and `DriverLine` styles: HidHide (`Settings_HidHide`), HIDMaestro (`Settings_HIDMaestro`), BthPS3 (`Settings_BthPS3`), Windows MIDI Services (`Settings_MidiServices`, `MidiRuntimeInstallButton`, `MidiRuntimeUninstallButton`) and SteamVR (`Settings_SteamVR`, `SteamVrBrowse_Click`), then the HidHide Options fold (`HidHideOptions`, AutomationId `Settings_HidHideOptions`) with `Settings_HideDevices`, `Settings_KeepCloaksBetweenLaunches` and the application list as a block |
-| `Settings_Group_Data` ("Data & Privacy") | `DataGroup` | Community Configs (`Settings_CommunityConfigs`), Settings File (`Settings_SettingsFile`), Diagnostics (`Settings_Diagnostics`: `SaveDiagSnapshot_Click`, `OpenDiagFolder_Click`) |
+| `Settings_Group_Data` ("Data & Privacy") | `DataGroup` | Community Configs (`Settings_CommunityConfigs`), Settings File (`Settings_SettingsFile`), Diagnostics (`Settings_Diagnostics`: Record a Problem, `RecordProblem_Click`, `SaveDiagSnapshot_Click`, `OpenDiagFolder_Click`, and under its More what a recording takes, `Settings_RecordPart_*`, and Save the Last 60 Seconds, `SaveLastMinute_Click`) |
 
-The Polling Rate row is a `ui:NumberBox` on `PollingRateHz`, 60 to 10000. Its tooltip is `Settings_PollingRateTooltip_Format` filled with `PollingWakesPerSecond`, how often this PC wakes the poll loop, and `PollingOverrideNote` stands under it while the active profile carries a polling override, naming the profile and its rate.
+The Polling Rate row (`Settings_PollingRate`, "Polling Rate (Unless a Profile Overrides It)") is a list, `PollingRateList`, over `PollingRateChoices` (the levels of `PollingRateLevels`, each with its rate and the time between two passes, in the `PollingRateChoiceItem` style and `PollingRateChoiceTemplate` of `Resources/PollingRateList.xaml`), bound to `SelectedPollingRateChoice`. `PollingRateListKeys.StepsOverLines` makes the arrow keys and the wheel on the closed list step over the lines between groups. Custom Rate opens `PollingRateCustomBox`, a `ui:NumberBox` on `PollingRateCustomHz`, 60 to 10000, with Hz and the time between passes (`PollingRateMsConverter`). The tooltip is `Settings_PollingRateTooltip_Format` filled with `PollingWakesPerSecond`, how often this PC wakes the poll loop, and `PollingOverrideNote` stands in the row while the active profile carries a polling override, naming the profile and its rate. The line under the row says which level was picked for this PC and how (`PollingPickLead`, `PollingPickBold`, `PollingPickTrail`), with a bar while it is measured and Pick Again (`PickPollingRateAgainCommand`). The reset is `PollingRateHz`'s.
 
 ### Rows and Search
 
@@ -859,6 +900,9 @@ A setting is a `SettingRow` in a `SettingItem`. In the Ends layout (the inherite
 | `Group_Checked` | Shows the checked group |
 | `TestBatteryNotify_Click` | Shows a battery alert |
 | `SaveDiagSnapshot_Click`, `OpenDiagFolder_Click` | Dump the engine event ring to a file (#303) and open its folder |
+| `RecordProblem_Click`, `SaveLastMinute_Click` | Raise `ProblemRecordingAsked`, which `MainWindow.ProblemRecording.cs` answers: start or stop a problem recording, or save the last minute |
+| `NewTheme_Click`, `AddTheme_Click`, `SaveThemeCopy_Click` | Hand to `ThemeGalleryView`, whose New Theme and Edit open `ThemeBuilderDialog` |
+| `ChangeDatabaseAddress_Click`, `AddDatabaseRows_Click` | Open `DownloadFromDialog` and `SdlMappingDialog` in its Add Rows mode for the Controller Database |
 | `SteamVrBrowse_Click` | Picks SteamVR's folder |
 
 `SettingsPage.InputService` is a static reference `MainWindow` sets. Driver installs and removals are commands on `SettingsViewModel` that `MainWindow` runs through `RunDriverOperationAsync` under the driver overlay. `RebuildControllerSection` calls `SettingsViewModel.RefreshDriverGuards()`, which keeps a driver's removal disabled while slots of its type exist.
@@ -886,7 +930,9 @@ ScrollViewer
     └─ WaysRow (TileGridPanel, MinItemWidth 300, gap 16, FillRows)
         ├─ AutoSwitchCard: InFrontLine, InFrontDot (Profiles_InFront), Profiles_AutoSwitch
         ├─ ShortcutsCard: ProfileShortcuts, Profiles_AddShortcut, Profiles_ResetShortcuts
-        └─ ExternalControlCard > ExternalControlFold (Profiles_ExternalControl)
+        └─ ExternalControlCard (Profiles_ExternalControlTitle): AutomationAllowsText
+             (Profiles_AutomationAllows, AutomationAllowsLine) and Open Automation
+             (Profiles_OpenAutomation, OpenAutomation_Click)
 ```
 
 ### Profile Card
@@ -921,7 +967,7 @@ Recording a combo (`ShortcutLearn_Click`) listens on a timer (`RecordTimer_Tick`
 
 **Files:** `Views/GetProfilesDialog.xaml`, `Views/GetProfilesDialog.xaml.cs`, and `Views/CommunityConfigsPanel.xaml` for its Community tab.
 
-`GetProfilesDialog` replaced the starter browser and the Workshop browser of PadForge 5. It is a [DialogWindow](#dialog-windows) at the wide size (`IsWide`, `ShowClose`, resizable, 680 by 568, at least 560 by 480) titled `GetProfiles_Title`, with three tabs: Starters (`GetProfiles_Starters`, `StarterList`, a double click adds one), Community (`GetProfiles_Community`, `CommunityPanel`, the Steam Workshop configs) and From a File (`GetProfiles_File`, `FileDropZone`, AutomationId `GetProfiles_FileDrop`, with `FileProblemText` for a refused file). A search field (`SearchBox`) filters the open tab. The foot holds Cancel (`GetProfiles_Cancel`), Save and Apply (`GetProfiles_SaveApply`), Save (`GetProfiles_Save`) and Import (`GetProfiles_Import`). Whatever lands is an ordinary profile, registered through `ProfileSink` (`MainWindow.AddWorkshopProfile`, which names it uniquely and, with true, loads it). `ProfileFileResult` carries a file's outcome back. `MainWindow.ShowGetProfiles(tab)` opens it, on `SettingsViewModel.GetProfilesRequested` (the Profiles page's Get Profiles, See All and drop tile) and from Home's first page on its starters.
+`GetProfilesDialog` replaced the starter browser and the Workshop browser of PadForge 5. It is a [DialogWindow](#dialog-windows) at the wide size (`IsWide`, `ShowClose`, resizable, 680 by 568, at least 560 by 480) titled `GetProfiles_Title`, with three tabs: Starters (`GetProfiles_Starters`, `StarterList`, a double click adds one), Community (`GetProfiles_Community`, `CommunityPanel`, the Steam Workshop configs) and From a File (`GetProfiles_File`, `FileDropZone`, AutomationId `GetProfiles_FileDrop`, with `FileProblemText` for a refused file). The file tab's Open dialog lists PadForge's, reWASD's, DS4Windows' and DSX's profile files (#589). A search field (`SearchBox`) filters the open tab. The foot holds Cancel (`GetProfiles_Cancel`), Save and Apply (`GetProfiles_SaveApply`), Save (`GetProfiles_Save`) and Import (`GetProfiles_Import`). Whatever lands is an ordinary profile, registered through `ProfileSink` (`MainWindow.AddWorkshopProfile`, which names it uniquely and, with true, loads it). `ProfileFileResult` carries a file's outcome back. `MainWindow.ShowGetProfiles(tab)` opens it, on `SettingsViewModel.GetProfilesRequested` (the Profiles page's Get Profiles, See All and drop tile) and from Home's first page on its starters.
 
 ---
 
@@ -959,18 +1005,24 @@ Grid (ClipToBounds="True")
 ### State Machine
 
 ```
-Profile name (2 s) → Initializing (polling) → Active (2 s) → Offline (2 s) → hide
-                                                           └→ hide (none offline)
+Profile name (Duration) → Initializing (polling) → Active (Duration) → Offline (Duration) → hide
+                                                                     └→ hide (none offline)
 ```
 
 | Phase | Icon | Text | Timer |
 |-------|------|------|-------|
-| Profile | `E8F1` | The profile's name | `_dismissTimer`, 2 s |
+| Profile | `E8F1` | The profile's name | `_dismissTimer`, `Duration` |
 | Initializing | `E895` | `Main_Initializing` ("Initializing") | `_initMonitorTimer`, 33 ms, polling `CheckInitState` |
-| Active | `E73E` | `Main_Active` ("Forging") | `_dismissTimer`, 2 s |
-| Offline | `E7BA` in #FFB900 | `Main_ControllersOffline` ("One or more controllers offline") | `_dismissTimer`, 2 s |
+| Active | `E73E` | `Main_Active` ("Forging") | `_dismissTimer`, `Duration` |
+| Offline | `E7BA` in #FFB900 | `Main_ControllersOffline` ("One or more controllers offline") | `_dismissTimer`, `Duration` |
 
-While Initializing, `StatusIcon` flashes (opacity 1 to 0.3, 600 ms, reversing).
+`Duration` is the Overlays page's Duration (#623), 2 s by default, which `InputService` sets before each show. While Initializing, `StatusIcon` flashes (opacity 1 to 0.3, 600 ms, reversing).
+
+The device overlays (#600) use the same window outside the state machine. A connect shows `E73E` in #37C852 for the `Duration`, a drop `E7BA` in #FFB900 for twice the `Duration` (`DeviceOverlayTime`). A connect of devices no virtual controller uses (#623) shows `KindIcon`, the kind's own glyph or drawing as the Devices list draws it, in #FFB900 in place of `StatusIcon`. `InputService` words every line and shows one at a time.
+
+### RivaTuner output (#623)
+
+`Output` says where the window's lines go: the window, RivaTuner Statistics Server, or both. Each state hands its line to `Rtss`, the `RtssLines` entry it shares with the Shift Layer Flyout, through `Mirror`, with its glyph's color as `<C=RRGGBB>` when RivaTuner's shared memory is at version 2.11 or later. The profile's line is `Main_ProfileLine_Format` ("Profile: {0}"), since RivaTuner draws no icon. With RivaTuner alone the window never shows, and each state still runs on the same timers, since the device overlays take turns by them. `SlideAway` takes RivaTuner's line at once. `FollowOutput` hides a window the new choice no longer uses, with no slide.
 
 ### Public API
 
@@ -978,11 +1030,16 @@ While Initializing, `StatusIcon` flashes (opacity 1 to 0.3, 600 ms, reversing).
 |--------|-------------|
 | `CheckInitState` | `Func<(bool anyInitializing, bool allReady)>`, set by `InputService` |
 | `CheckAnyOffline` | `Func<bool>`, set by `InputService` |
+| `Duration`, `Output`, `Rtss` | Set by `InputService` before each show (#623) |
+| `IsUp`, `IsShowingDeviceOverlay` | Whether the flyout shows anything, and whether it is a device overlay |
 | `ShowProfileName(string)` | Starts the state machine |
-| `ShowVCsToggle(bool)` | A one-shot notice for the master virtual-controller switch, outside the state machine: `E73E` in #37C852 with `Main_VCsEnabled`, or `E7E8` in #E81B1C with `Main_VCsDisabled`, then a 2 s dismiss. `InputService.ShowVCsToggleOverlay` calls it |
-| `StopTimers()` | Stops both timers, at shutdown |
+| `ShowVCsToggle(bool)` | A one-shot notice for the master virtual-controller switch, outside the state machine: `E73E` in #37C852 with `Main_VCsEnabled`, or `E7E8` in #E81B1C with `Main_VCsDisabled`, for the `Duration`. `InputService.ShowVCsToggleOverlay` calls it |
+| `ShowDeviceOverlay(string, bool, string, Geometry)` | One device line (#600): the text, connected or not, and the kind's glyph or drawing for devices no virtual controller uses (#623) |
+| `UpdateDeviceOverlay(string, bool, bool)` | Changes the device overlay on screen in place, with no slide, restarting its time or keeping it |
+| `FollowOutput(OverlayOutput)` | The Output changed while the flyout may be up (#623) |
+| `StopTimers()` | Stops both timers and takes RivaTuner's line, at shutdown and engine stop |
 
-`ShowFlyout()` centers the window in `SystemParameters.WorkArea` with its bottom edge at the work area's, and the panel's bottom margin of 14 leaves the gap over the taskbar.
+`ShowFlyout()` puts the window at the bottom center of the work area of the monitor of the window in front (`FlyoutPlacement.Front`, `FlyoutPlacement.Place`), in that monitor's scale, and the panel's bottom margin of 14 leaves the gap over the taskbar. `StatusText.MaxWidth` is that monitor's line width, so a long line ends in an ellipsis. `OnLoaded` adds `WS_EX_TRANSPARENT`, so clicks pass through to the game.
 
 ---
 
@@ -1006,7 +1063,7 @@ ScrollViewer
         (About_ShowAllCredits)
 ```
 
-`PageColumn` keeps the page in one column of 1040 whatever the credits search leaves. Each credit is a `CreditRow` with a name (`CreditName`), a line (`CreditDesc`) and its license on a chip (`CreditChip`), all through `BidiText.Text`, in English name order. Bouncy Castle's chip reads `About_License_Mit`.
+`PageColumn` keeps the page in one column of 1040 whatever the credits search leaves. Each credit is a `CreditRow` with a name (`CreditName`), a line (`CreditDesc`) and its license on a chip (`CreditChip`), all through `BidiText.Text`, in English name order. Bouncy Castle's chip reads `About_License_Mit`. The list carries the Aurebesh font, the language references, the MCP SDK, the Microsoft extensions and the art of the theme starters (#591), each with its own license chip.
 
 ### Code-Behind
 
@@ -1045,11 +1102,13 @@ Every PadForge dialog is a `DialogWindow` (`Views/DialogWindow.cs`), a `Wpf.Ui.C
 
 | Dialog | Title | Opened by |
 |--------|-------|-----------|
+| `AnswerPairDialog` | `Answer_Pair_Title` ("Pair a Device") | `MainWindow.Answer.cs`, Pair a Device… on the Automation page's Answer From Another Device row (#600) |
 | `BlissBoxPlayerDialog` | `BlissBoxPlayer_Title` ("Player Number") | `MainWindow.BlissBox.cs`, a Bliss-Box port's row |
 | `ChatCommandsDialog` | `TwitchChat_DialogTitle` ("Chat Commands") | The Twitch Chat page on Extras, and the Devices page |
 | `ConfirmDialog` | the caller's | `ConfirmDialog.Show` across the app, ahead of a destructive or driver action |
 | `CopyFromDialog` | `CopyFrom_Title` ("Copy From") | The controller page's Copy From… and the macro copy |
 | `CustomTelemetryFormatsDialog` | `Telemetry_Formats_Title` ("Custom Formats") | The Game Telemetry page on Extras |
+| `DownloadFromDialog` | `ControllerDatabase_DownloadFrom` ("Download From") | The Controller Database's Change… in Settings (`ChangeDatabaseAddress_Click`) |
 | `DreamcastScreenDialog` | `DreamcastScreen_Title` ("Dreamcast Screen") | `MainWindow.BlissBox.cs` |
 | `FlydigiScreenDialog` | `FlydigiScreen_Title` ("Controller Screen") | `MainWindow.FlydigiScreen.cs`, a Flydigi Apex pad's Devices panel |
 | `GetProfilesDialog` | `GetProfiles_Title` ("Get Profiles") | `MainWindow.ShowGetProfiles` (see [Get Profiles](#get-profiles)) |
@@ -1059,7 +1118,10 @@ Every PadForge dialog is a `DialogWindow` (`Views/DialogWindow.cs`), a `Wpf.Ui.C
 | `LearnHandheldButtonDialog` | `Handheld_Title` ("Hidden Buttons") | The Devices page |
 | `ManageProfilesDialog` | `ManageProfiles_Title` ("Controller Presets") | The controller page |
 | `MapKeyLightsDialog` | `MapKeyLights_Title` ("Map Key Lights") | The Devices page |
+| `NetworkAssistantDialog` | `Net_Add_Title` ("Add a Network Assistant"), or `Net_Key_Title_Format` when it shows a key | `MainWindow.Web.cs`, Add a Network Assistant… and a new key (#600) |
+| `NetworkPortDialog` | `Net_Port_Title` ("Change the Port") | `MainWindow.Web.cs` (#600) |
 | `PairDeviceDialog` | `WiiPair_Title` ("Pair a Wii Remote") | `DevicesViewModel.PairRequested` |
+| `PickDevicesDialog` | `Reach_Pick_Title` ("Pick Devices") | `MainWindow.Web.cs`, Pick Devices… on an Allowed row or a network key's row (#600) |
 | `PickSoundDialog` | `PickSound_Title` ("Pick a Sound") | The controller page's sound actions and packages |
 | `ProfileDialog` | `ProfileDialog_SaveAs` ("Save As Profile") | `MainWindow`, for a new profile, Save As and Edit |
 | `RegisterNfcTagDialog` | `Nfc_Title` ("NFC Tags") | The Devices page |
@@ -1068,7 +1130,9 @@ Every PadForge dialog is a `DialogWindow` (`Views/DialogWindow.cs`), a `Wpf.Ui.C
 | `RemoteAssignmentsDialog` | `RemoteLink_AssignmentTitle_Format` | `InputService`, a paired PC's Assign Shared Devices |
 | `RemoteLinkPairDialog` | `RemoteLink_PairTitle` ("Pair with Another PC?") | `InputService`, a pairing request |
 | `RemoteLinkPasswordDialog` | `RemoteLink_PasswordSetTitle` ("Set a Password") | `InputService` |
+| `SdlMappingDialog` | By its `Mode`: `SdlMappingDialog_PasteTitle_Format`, `_FindTitle_Format` or `_GuessTitle_Format` with the device's name, or `SdlMappingDialog_AddTitle` | The Devices page's SDL Mapping card (Paste, Find, Guess) and the Controller Database's Add Rows in Settings |
 | `ShiftActivatorDialog` | `Pad_Shift_DialogTitle` ("Shift Layer") | The controller page's layer chips |
+| `ThemeBuilderDialog` | `ThemeBuilder_NewTitle` ("New Theme"), or `Settings_ThemeEdit` for an edit | `ThemeGallery`, New Theme… and a theme's Edit (#591) |
 | `TouchpadGestureRecorderDialog` | `Recorder_Title` ("Record a Gesture") | The Custom Gestures card |
 | `UninstallBthPS3Dialog` | `BthPS3Uninstall_Title` ("Uninstall BthPS3") | `MainWindow`, the BthPS3 removal |
 | `UninstallHIDMaestroDialog` | `HIDMaestroUninstall_Title` ("Uninstall HIDMaestro") | `MainWindow`, the HIDMaestro removal |
@@ -1085,7 +1149,7 @@ Copies another slot's settings, or its macros, to this one. `MainWindow` builds 
 
 **Files:** `Views/ProfileDialog.xaml`, `Views/ProfileDialog.xaml.cs`
 
-Creates or edits a profile: `NameBox`, the games that switch to it (`GamesHead`, `GamesLine`, `AddRunningGameButton`, `BrowseButton`), and under More (`ProfileMore`) the profile's polling rate (`PollingRateBox`). `SaveButton` saves.
+Creates or edits a profile: `NameBox`, the games that switch to it (`GamesHead`, `GamesLine`, `AddRunningGameButton`, `BrowseButton`), for a profile that knows its Steam game the game look's switch (`GameLookPanel`, `GameLookSwitch`, `Profile_GameLook`, "Wear the Game’s Look", #591, shown by `OfferGameLook`), and under More (`ProfileMore`) the profile's polling rate (`PollingRateBox`, the Polling Rate list of Settings, with its custom box in `PollingCustomPanel`). `SaveButton` saves.
 
 ### RegisterNfcTagDialog
 
@@ -1138,7 +1202,7 @@ The dialog listens on `VoiceMacroService.PhraseHeard` and lights the matching ro
 
 **Files:** `Views/ConfirmDialog.xaml`, `Views/ConfirmDialog.xaml.cs`
 
-The confirm. `ConfirmDialog.Show(owner, title, message, actionText, detail)` returns true when the action was chosen. A destructive form wears the danger button.
+The confirm. `ConfirmDialog.Show(owner, title, message, actionText, detail, kind, cancelText, starts)` returns true when the action was chosen. `ConfirmKind.Destructive`, the default, wears the danger button, and `ConfirmKind.Primary` the affirmative one (Add a Plugin…'s confirmation). `starts` names what the action would turn on that listens on the network, for a program's question (#600). `ConfirmDialog.Notice(owner, title, message, detail, closeText)` shows a message with one button to close it.
 
 ### ManageProfilesDialog
 
@@ -1186,7 +1250,9 @@ The shift-layer editor. It records the activator combo and sets up the layer, wi
 
 **Files:** `Views/ShiftLayerFlyout.xaml`, `Views/ShiftLayerFlyout.xaml.cs`
 
-A flyout in `ProfileSwitchOverlay`'s chrome (dark #2D2E2E with a #141516 edge, corner 8, a shadow border under a content border). It stays while a shift layer is engaged on the slot being viewed and slides out when the slot returns to Base. `ShowLayer` draws the layer's icon through `MenuIconResolver.ResolveLayerIcon`: a picture that resolves fills `StatusImage`, a single glyph shows in `StatusIcon`, and anything else shows ⇧. The Overlays page on Extras turns it on (`EnableShiftLayerFlyout`).
+A flyout in `ProfileSwitchOverlay`'s chrome (dark #2D2E2E with a #141516 edge, corner 8, a shadow border under a content border). It stays while a shift layer is engaged on the slot being viewed and slides out when the slot returns to Base. `ShowLayer` draws the layer's icon through `MenuIconResolver.ResolveLayerIcon`: a picture that resolves fills `StatusImage`, a single glyph shows in `StatusIcon`, and anything else shows ⇧. The Overlays page on Extras turns it on (`EnableShiftLayerFlyout`). It stands where `ProfileSwitchOverlay` does (`FlyoutPlacement`), and its `Output` and `Rtss` send its line to RivaTuner the same way (#623), through the `RtssLines` entry the two share.
+
+`FlyoutPlacement.cs` holds where the flyout family stands (#600): the profile flyout, the controllers on or off notice, the device overlays and this flyout show at the bottom center of the work area of the monitor that holds the window in front, in that monitor's own pixels. The menu overlay and the On-Screen Keyboard take the same monitor and stand at their menu's Screen Position on it (`At`, `AtInPixels`).
 
 ### TouchpadGestureRecorderDialog
 
@@ -1206,7 +1272,7 @@ A transparent, topmost `Window` (500 by 250, at least 150 by 80, titled `Dashboa
 
 The on-screen radial and grid menu (#9). A click-through window that never activates (`WindowStyle="None"`, `AllowsTransparency`, `Topmost`, `ShowInTaskbar="False"`, `ShowActivated="False"`, `SizeToContent="WidthAndHeight"`), with `WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TRANSPARENT` on `Loaded` and a `WndProc` hook answering `WM_MOUSEACTIVATE` with `MA_NOACTIVATE`.
 
-`InputService` owns it: on the UI timer it reads `InputManager.ActiveMenuOverlay` (the window is made on the first engage and hidden while no menu is engaged or `EnableMenuOverlay` is off) and calls `UpdateFromSnapshot`. The content is built in code on a `Canvas`: ring wedges for a radial menu, rounded cells for a grid, one row for a Hotbar menu. Geometry is rebuilt only when the menu or its `GeometrySig` changes, and each tick restyles the hovered cell. `MaxRenderCells` (64) caps the build. The window centers on the menu's `PosXPercent` and `PosYPercent` of the primary work area, clamped on screen.
+`InputService` owns it: on the UI timer it reads `InputManager.ActiveMenuOverlay` (the window is made on the first engage and hidden while no menu is engaged or `EnableMenuOverlay` is off) and calls `UpdateFromSnapshot`. The content is built in code on a `Canvas`: ring wedges for a radial menu, rounded cells for a grid, one row for a Hotbar menu. Geometry is rebuilt only when the menu or its `GeometrySig` changes, and each tick restyles the hovered cell. `MaxRenderCells` (64) caps the build. The window centers on the menu's `PosXPercent` and `PosYPercent` of the work area of the monitor that holds the window in front, in that monitor's pixels (`FlyoutPlacement.Front`, `FlyoutPlacement.AtInPixels`), clamped on screen.
 
 ### IconPicker
 
@@ -1315,7 +1381,7 @@ What one keyboard screen, or one Screen Overlay, shows (#519, #560): 700 wide, o
 
 The On-Screen Keyboard (#566), the window a Keyboard-style menu draws. A borderless, transparent, topmost `Window` (`SizeToContent="WidthAndHeight"`, `ShowActivated="False"`, `Focusable="False"`) with `WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW` on `Loaded` and the `MA_NOACTIVATE` hook, but without `WS_EX_TRANSPARENT`, so a mouse or touch screen can press its keys while the window being typed into keeps focus. `InputService.OnScreenKeyboard.cs` owns it, reads `InputManager.OnScreenKeyboardView` on the UI timer and calls `UpdateFromView`. Its `moved` and `resized` callbacks write the menu's Screen Position and Size, so the menu editor in Macros & Menus shows the change.
 
-Keys are 42 with a gap of 5 (`KeyUnit`, `Gap`), built in code from the `OskView` snapshot: `Build` runs when the shape changes and `Restyle` recolors on other ticks. The grip resizes between `MinScalePercent` (10) and `MaxScalePercent` (400). `Place` centers the window on the menu's position in the work area, clamped with `EdgeMargin`, and `BuildHints` makes the hint line. The window keeps left-to-right order in every language (`UiLanguage.KeepLeftToRight`). Engine side: [On-Screen Keyboard Internals](on-screen-keyboard-internals.md).
+Keys are 42 with a gap of 5 (`KeyUnit`, `Gap`), built in code from the `OskView` snapshot: `Build` runs when the shape changes and `Restyle` recolors on other ticks. The grip resizes between `MinScalePercent` (10) and `MaxScalePercent` (400). `Place` centers the window on the menu's position in the work area of the monitor that holds the window in front (`FlyoutPlacement.Front`), clamped with `EdgeMargin`, and `BuildHints` makes the hint line. The window keeps left-to-right order in every language (`UiLanguage.KeepLeftToRight`). Engine side: [On-Screen Keyboard Internals](on-screen-keyboard-internals.md).
 
 ### ScreenOverlay
 
@@ -1326,6 +1392,47 @@ What a keyboard screen shows, in a borderless window on the PC's display (#560).
 While another program is in front (`SetArranging(false)`) the window carries `WS_EX_TRANSPARENT`, so clicks reach the program beneath. While PadForge is in front (`SetArranging(true)`) it takes input and shows its ember outline and corner grip. A gesture in progress holds its state (`InGesture`). The right button or one finger drags the window, the left button pans a zoomed picture (`PanDragged`), the grip resizes, and both raise `PositionChanged`, which writes the item's place and size. `KeepOnTop` re-asserts the window's place over other programs' windows once a second (PadForge's own are skipped through `IsOurWindow`). `SetContentOpacity` lands on the content alone. `ShowContent` sets `EmptyHint` from the blank reason, shown only while arranging.
 
 `ScreenOverlayContentView` is a `FrameworkElement` that draws a `ScreenOverlayContent` in `OnRender`, in the overlay and in the dialog's preview: a color fills the bounds, a picture scales to fit with its proportions kept and pans within `PanLimits`, and text is white on black, as large as fits. `OverlayPlacement` holds the DPI-safe placement the Touchpad Overlay and the Screen Overlay share: `NoPlace`, `HasPlace`, `MoveToMonitor`, `EnsureOnScreen`, `IsOnScreen` and `GetCurrentMonitor`.
+
+### TouchControllerArrangeWindow
+
+**Files:** `Views/TouchControllerArrangeWindow.xaml`, `Views/TouchControllerArrangeWindow.xaml.cs`
+
+Arrange (#599): a pad over the whole of the display it is played on, opened by `TouchControllerArrangeHost` from a pad's Arrange on the [Touch Controller Page](#touch-controller-page), one at a time (a new Arrange ends the open one as a Cancel). A plain `Window`, not a `DialogWindow`: `WindowStyle="None"`, `AllowsTransparency`, `Topmost`, `ShowInTaskbar="False"`, titled `TouchController_Arrange_Title` ("Arrange"), with the stylus's press-and-hold, tap and flick feedback off. `Open` places it over the display with `SetWindowPos` in the display's pixels and places it again when Windows reports another rectangle. Unlike the touch windows it takes the focus, since the pad's name and a control's label are typed into it. `ScreenMoved` finds the display again by its name and fits the pad when the displays or the window's scale change.
+
+`Surface` takes every mouse and touch pointer and hands it to the `TouchControllerArrangeSession` in the screen's pixels (`PointerDown`, `PointerMove`, `PointerUp`, `PointerLost`). A veil at 0.6 alpha dims the game under it. `PixelLayer` draws the grid's dots, the screen's two middle lines and each control as the pad's own renderer draws it with its outline and resize handle (`PadRenderer`), drawing again only a control whose box, choice, label or pick changed.
+
+The tools stand in a panel (`Tools`) whose grip (`ToolsGrip`) moves it, first placed where it covers the least of the pad (`LeastCoveringPlace`), and set aside to 0.2 opacity while a control is dragged:
+
+| Part | AutomationId | What it does |
+|------|--------------|--------------|
+| Add (`Common_Add`) | `TouchControllerArrange_Add` | A menu of Buttons (A to Guide, Misc 1, the four paddles, Misc 2 and Misc 3, `AddableButtons`), Sticks (left and right), Triggers, D-Pad and Touch Area (`BuildAddMenu`) |
+| Remove (`Common_Remove`) | `TouchControllerArrange_Remove` | Removes the picked control |
+| Grid (`TouchController_Arrange_Grid`) | `TouchControllerArrange_Grid` | Moves and sizes snap to a step of `PadPlacement.Grid` units, on as Arrange opens |
+| Name box | `TouchControllerArrange_Name` | The pad's name |
+| Auto-Fit (`TouchController_Arrange_AutoFit`) | `TouchControllerArrange_AutoFit` | `TouchControllerArrangeSession.AutoFit` |
+| Done (`TouchController_Arrange_Done`) | `TouchControllerArrange_Done` | Raises `DoneAsked`. The host saves the pad, or keeps the window open and says why when the store refuses it |
+| Cancel (`Common_Cancel`) | `TouchControllerArrange_Cancel` | Raises `CancelAsked`. Escape is no Cancel, and a close by Windows counts as one |
+| The picked control's row (`PickedRow`) | `TouchControllerArrange_Round`, `_Pill`, `_Floating`, `_Fixed`, `_EightWay`, `_FourWay`, `_Slide`, `_Press`, `_Label` | Round or Pill for a button, Floating or Fixed for a stick, Eight-Way or Four-Way for a D-pad, Slide or Press for a trigger, and the control's Label |
+
+While no text box has the focus, the arrows move the picked control a grid step and with Shift size it, Delete removes it, and Page Down and Page Up pick the next or the previous control (`PressKey`). The open Add menu keeps its own keys (`KeyFrom`).
+
+### Automation and Plugins Views
+
+The automation suite's views (#600), outside the Dialog Windows table:
+
+| View | File | What it is |
+|------|------|-----------|
+| `AutomationRequestCard` | `Views/AutomationRequestCard.xaml` | A `Window` that asks the user to allow or refuse what a program asked, above other windows and without taking the focus. It shows the oldest question that waits, how many wait and the time left. Its questions are the Automation page's own list (`DashboardViewModel.AutomationRequests`), so an answer in one place clears the other |
+| `AssistantCallout` | `Views/AssistantCallout.xaml` | The guided pointer's callout: the assistant's name, its words and the step line. `AssistantPointer` fills, places and removes it |
+| `AssistantsWebSwitch`, `AssistantsAnswerRow` | `Views/AssistantsWebSwitch.xaml`, `Views/AssistantsAnswerRow.xaml` | Reach PadForge From the Web and Answer From Another Device, the rows under the Assistants card's More |
+| `AssistantsWebCard` | `Views/AssistantsWebCard.xaml` | The Assistants on the Web card. Its Runtime Key box never holds a kept key: it shows masked characters while one is kept |
+| `PluginSettingsView` | `Views/PluginSettingsView.xaml` | A plugin's declared settings, or one of its devices', on the Plugins page's cards and the Devices page's `PluginDeviceCard` |
+
+### RecordingReviewView
+
+**Files:** `Views/RecordingReviewView.xaml`, `Views/RecordingReviewView.xaml.cs`, `Views/RecordingWaitingCard.xaml`
+
+Read Your Recording (#600): a finished problem recording, part by part, in `RecordingReviewHost`, a `ShellDialog` over the page area (AutomationId `RecordingReviewDialog`, `FrameMaxWidth` 1100). `MainWindow.ProblemRecording.cs` opens it at a stop the user asked for and from Home's `RecordingWaitingCard` (Review, `HomeRecordingReview`, and Delete, `HomeRecordingDelete`). The view model does the work, and the view passes the clicks to it and says when the user closes it with the X. The problem recorder's user side is on [Problem Recorder](../features/problem-recorder.md).
 
 ---
 
@@ -1347,6 +1454,8 @@ All in `PadForge.App/Controls/` (`PadForge.Controls` namespace) unless noted. Ma
 | `CurveEditor` | `CurveEditor.xaml` | The response-curve editor of the stick and trigger cards |
 | `EqCurveControl` | `EqCurveControl.cs` | The graphic EQ's log-frequency curve with one handle per band (#347), drawn in `OnRender` |
 | `SwitchLook` | `SwitchLook.cs` | How a `CheckBox` in the `SwitchCheckBox` style draws as a switch while it stays a check box |
+| `PluginPad` | `PluginPad.cs` | A square dragged to set a position on two axes, -100 to 100 each (#600): a plugin's pad and the Test Controller's sticks. A release takes it back to the center |
+| `PollingRateListKeys` | `PollingRateListKeys.cs` | `StepsOverLines`: the arrow keys and the wheel on a closed Polling Rate list step over the lines between groups |
 
 ### Panels and Layout
 
@@ -1369,6 +1478,7 @@ All in `PadForge.App/Controls/` (`PadForge.Controls` namespace) unless noted. Ma
 | `ContentTabControl` | `ContentTabControl.cs` | A header-less `TabControl` whose peer lists the selected content, for a page that draws its own tabs |
 | `NavItemsControl` | `NavItemsControl.cs` | The sidebar's lists, whose entries offer Invoke and SelectionItem to UI Automation (`NavItemAutomationPeer`) |
 | `PickTemplateSelector` | `PickTemplateSelector.cs` | The two looks of a picker's choice: name and line in the open list, the name alone in the closed box |
+| `LineFillWrapPanel` | `LineFillWrapPanel.cs` | A `WrapPanel` that takes the whole width once its children run to a second line, for the controller page's device pills (#611) |
 
 ### Light, State and Pictures
 
@@ -1397,14 +1507,15 @@ All in `PadForge.App/Controls/` (`PadForge.Controls` namespace) unless noted. Ma
 | `BaseStyle` | `BaseStyle.cs` | Gives a control subclass the implicit style its base class has |
 | `HeldModifiers` | `HeldModifiers.cs` | The modifier keys held now, for a control that reads its own keys |
 | `TriggerTravelArc` | `TriggerTravelArc.xaml` | The trigger travel gauge |
+| `ThemeBackdrop` | `ThemeBackdrop.cs` | A theme's picture behind the top of the page (#591), at the page area's upper right, at most 1176 wide: the whole picture on Home, the header strip elsewhere |
 
-`Views/Controls/` holds `LabeledShapeIcon` (the labeled shape icon), `ProfilePill` (the title bar's profile pill) and `TriggerEffectGraph` (the adaptive-trigger effect graph). Code-only views in `Views/`: `KeyLightsView` (the Key Colors picture), `ScreenOverlayContentView`, `OverlayPlacement`, `TouchSensorStrip`, `TagLight`, `LegendColumn`, `WorkshopControllerPreview` and `GunCalibrationScreen`.
+`Views/Controls/` holds `LabeledShapeIcon` (the labeled shape icon), `ProfilePill` (the title bar's profile pill), `ThemeGallery` (the Appearance card's theme tiles, #591) and `TriggerEffectGraph` (the adaptive-trigger effect graph). Code-only views in `Views/` include `KeyLightsView` (the Key Colors picture), `ScreenOverlayContentView`, `OverlayPlacement`, `FlyoutPlacement`, `DeviceDragCard`, `TouchSensorStrip`, `TagLight`, `LegendColumn`, `WorkshopControllerPreview` and `GunCalibrationScreen`.
 
 ---
 
 ## Value Converters
 
-All in `PadForge.App/Converter/` (`PadForge.Converters` namespace). `App.xaml` registers them as `StaticResource`s: `ResetAllNameConverter` with the Reset All button style, the rest together after the styles. `PadPage.xaml` registers `FractionToPercentConverter`, which lives in `PadPage.xaml.cs`.
+All in `PadForge.App/Converter/` (`PadForge.Converters` namespace). `App.xaml` registers them as `StaticResource`s: `ResetAllNameConverter` with the Reset All button style, the rest together after the styles. `PadPage.xaml` registers `FractionToPercentConverter`, which lives in `PadPage.xaml.cs`, and `Resources/PollingRateList.xaml` registers `PollingRateMsConverter`.
 
 | Converter | Key | Description |
 |-----------|-----|-------------|
@@ -1439,6 +1550,9 @@ All in `PadForge.App/Converter/` (`PadForge.Converters` namespace). `App.xaml` r
 | `ShownNamesConverter` | `ShownNamesConverter` | A fold's hint naming only the rows the fold shows |
 | `OptionTextConverter`, `IndexTextConverter` | same | A folded card's line for a value picked from a list, by value or by place |
 | `FractionToPercentConverter` | `FractionToPercentConverter` (PadPage) | A 0 to 1 setting as 0 to 100, two-way, for the touchpad rows |
+| `InputWordsConverter` | `InputWordsConverter` | What a one-input picker reads in its box while its list holds no item for it: the saved input in words, or the empty word |
+| `LanguageFaceConverter` | `LanguageFaceConverter` | The face a language's own name is drawn in on the language picker (#590): Galactic Basic's in Aurebesh, every other in the body face |
+| `PollingRateMsConverter` | `PollingRateMsConverter` (`Resources/PollingRateList.xaml`) | The time between two passes beside the custom polling rate's box, as it is typed |
 
 The fold converters are in `FoldSummaryConverters.cs`. Each takes a strings-table string as one of its values, so a change of language reads the line again.
 
@@ -1448,9 +1562,9 @@ The fold converters are in `FoldSummaryConverters.cs`. Each takes a strings-tabl
 
 ### App.xaml Resources
 
-`App.xaml` merges, in order: `ui:ThemesDictionary Theme="Dark"` (the design-time default), `ui:ControlsDictionary`, a dictionary of the two font families, `Resources/ControllerIcons.xaml`, `Resources/Shell.xaml`, then the ember tokens dictionary (the brushes, `MiniTypeButtonActiveStyle`, `FlameOuterGeometry`, `LivenessFlameBase`). The root dictionary holds the app's own styles and the converters. Every dialog merges `Resources/Dialogs.xaml` itself (see [Dialog Windows](#dialog-windows)).
+`App.xaml` merges, in order: `ui:ThemesDictionary Theme="Dark"` (the design-time default), `ui:ControlsDictionary`, a dictionary of the two font families, `Resources/ControllerIcons.xaml`, `Resources/Shell.xaml`, `Resources/PollingRateList.xaml` (the Polling Rate list's look, which `Dialogs.xaml` merges too for a profile's dialog), then the ember tokens dictionary (the brushes, `MiniTypeButtonActiveStyle`, `FlameOuterGeometry`, `LivenessFlameBase`). The root dictionary holds the app's own styles and the converters. Every dialog merges `Resources/Dialogs.xaml` itself (see [Dialog Windows](#dialog-windows)).
 
-PadForge 6 uses one family for every word and number, Segoe UI Variable: `BodyFontFamily` ("Segoe UI Variable Text, Segoe UI") for body sizes and `DisplayFontFamily` ("Segoe UI Variable Display, Segoe UI") from 18 up. There is no monospace face. A number that changes or stands in a column keeps the body face and sets `Typography.NumeralAlignment="Tabular"`, and its cold color marks it as measured. The fonts merge ahead of `ControllerIcons.xaml`, since its `StaticResource` font references see only earlier dictionaries.
+PadForge 6 uses one family for every word and number, Segoe UI Variable: `BodyFontFamily` ("Segoe UI Variable Text, Segoe UI") for body sizes and `DisplayFontFamily` ("Segoe UI Variable Display, Segoe UI") from 18 up. There is no monospace face. A number that changes or stands in a column keeps the body face and sets `Typography.NumeralAlignment="Tabular"`, and its cold color marks it as measured. Every reference takes the two faces as a `DynamicResource`, so Galactic Basic (#590) sets Aurebesh faces over them in the application's resources and every page already built redraws (`UiLanguage.ApplyFaces`). The fonts stay merged ahead of `ControllerIcons.xaml`, whose styles read them.
 
 | Key (or implicit target) | What it does |
 |--------------------------|--------------|
@@ -1499,7 +1613,7 @@ PadForge 6 uses one family for every word and number, Segoe UI Variable: `BodyFo
 
 ### Theme Switching
 
-`SettingsViewModel.SelectedThemeIndex`: 0 follows Windows, 1 is Light, 2 is Dark. `MainWindow.OnThemeChanged` calls `ApplicationThemeManager.Apply(ApplicationTheme.Light)`, `Apply(ApplicationTheme.Dark)` or `ApplySystemTheme()`, then `EmberTheme.ApplyAccent()` and `UpdateSteelLayer()`, which shows `SteelLayer` in Dark only. Code that builds visuals takes its brushes by resource reference (`SetResourceReference`), so a theme change recolors them without a rebuild. The KBM, MIDI and mouse previews rebuild their visuals when the theme changes. The light theme keeps the system's Mica with white cards: its surfaces were not redesigned for PadForge 6.
+`SettingsViewModel.SelectedThemeIndex` is PadForge's own look: 0 follows Windows, 1 is Light, 2 is Dark. `SelectedThemeId` names a picked theme (#591), a starter or a listed theme file, and is empty for the own look. `MainWindow.OnThemeChanged` hands both to `ThemeManager.Apply`, the one place a look is put on. The theme in force is the builder's preview, else the active profile's game look (`SetGameLook`), else the picked theme. `ThemeManager` applies the theme's base (`ApplicationThemeManager.Apply` with Light or Dark), high contrast while Windows has it on (followed as it changes), or the own look (`Apply(ApplicationTheme.Light)`, `Apply(ApplicationTheme.Dark)` or `ApplySystemTheme()`), then `EmberTheme.ApplyAccent()`, then for a theme its `ThemeEngine` colors and Home's engine card. Its `Applied` event runs `UpdateSteelLayer()`, which shows `SteelLayer` in Dark only. Code that builds visuals takes its brushes by resource reference (`SetResourceReference`), so a theme change recolors them without a rebuild. The KBM, MIDI and mouse previews rebuild their visuals when the theme changes. The light theme keeps the system's Mica with white cards: its surfaces were not redesigned for PadForge 6.
 
 ### Ember Identity Brushes
 
@@ -1530,8 +1644,8 @@ Green, gold and red are for health alone, and `WaitBrush` is the one gold. `Them
                    Style="{StaticResource CardTitle}"/>
         <controls:SettingRow MinHeight="44">
             <TextBlock Text="{Binding Settings_PollingRate, Source={x:Static strings:Strings.Instance}}"/>
-            <ui:NumberBox Value="{Binding PollingRateHz, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                          Minimum="60" Maximum="10000"/>
+            <ComboBox ItemsSource="{Binding PollingRateChoices}"
+                      SelectedItem="{Binding SelectedPollingRateChoice, Mode=TwoWay}"/>
             <!-- the setting's reset -->
         </controls:SettingRow>
     </StackPanel>
@@ -1692,4 +1806,4 @@ private void ExtendedCustomize_Toggled(object sender, RoutedEventArgs e)
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

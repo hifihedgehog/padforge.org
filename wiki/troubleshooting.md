@@ -1,6 +1,6 @@
 # Troubleshooting
 
-*Common problems and how to fix them. Something not working, on Windows on ARM or anywhere else? Tell us right away: start a [Q&A discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) with the file from **Save Snapshot** ([Logs and diagnostics](#logs-and-diagnostics)), or ask on [Discord](https://discord.gg/qawTZHVhNH).*
+*Common problems and how to fix them. Something not working, on Windows on ARM or anywhere else? Tell us right away: start a [Q&A discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) with a [problem recording](features/problem-recorder.md) or the file from **Save a Snapshot…** ([Logs and diagnostics](#logs-and-diagnostics)), or ask on [Discord](https://discord.gg/qawTZHVhNH).*
 
 ![Settings page where most troubleshooting starts (drivers, polling rate, language)](images/settings.png)
 
@@ -27,8 +27,21 @@ Related pages: [Installation](start/installation.md), [Settings](features/settin
 3. Check Windows Device Manager. If the device does not appear under "Human Interface Devices" or "Sound, video and game controllers," the issue is the device or its driver.
 4. For Bluetooth controllers, pair and connect in Windows Bluetooth settings before starting PadForge.
 5. If HidHide is installed, another tool may have cloaked the device. PadForge adds itself to the HidHide whitelist automatically while **"Hide Devices from Games"** is on in [Settings](features/settings.md), so turn that toggle on if it is off and let PadForge manage hiding. If the message line at the bottom of the window says HidHide blocked PadForge from a device it had hidden, PadForge took that hide back, so the device keeps working in PadForge, and it hides again as soon as HidHide's whitelist changes or its Inverse application cloak goes off.
-6. Close other controller tools (DS4Windows, BetterJoy, reWASD, x360ce). They may intercept access.
+6. Close other controller tools (DS4Windows, BetterJoy, reWASD). They may intercept access.
 7. A DualShock 3 pairs through PadForge itself, with no separate driver tool to install. Connect it by USB, click **Pair a Controller** on the [Devices](features/devices.md) page, and follow the dialog. When it finishes, unplug the pad and press the PS button to connect over Bluetooth. It then streams with rumble and the player-number LED.
+8. While a DualShock 3 is paired, a DualShock 4 or a DualSense connecting over Bluetooth is refused once and connects on its own retry a few seconds later. PadForge then turns the PlayStation 3 patching off for 15 seconds, so a DualShock 3 cannot connect during that time.
+
+---
+
+## DualShock 3 on a PC That Enforces Code Integrity
+
+**A DualShock 3 on a USB cable does not pair on a PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on.**
+
+1. A DualShock 3 pairs over WinUSB. PadForge signs its own WinUSB driver package for the pad with a certificate it makes on the PC, and every x64 PC pairs through that package. An ARM64 Surface Pro with Memory integrity on refused it for its signature, with the certificate trusted.
+2. When Windows refuses the package for its signature, PadForge binds the pad to Windows' own WinUSB driver instead and carries on from there. It does not offer its package again until PadForge restarts. A Navigation controller takes the same path.
+3. If Windows' own WinUSB driver does not take the pad either, the pairing dialog reads "Windows will not install PadForge’s USB driver for the DualShock 3, because its signing certificate is not trusted on this PC." Start a [Q&A discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) with the file from **Save a Snapshot…** ([Logs and diagnostics](#logs-and-diagnostics)).
+4. No DualShock 3 has been run on ARM64 with this build. The fallback is built from Microsoft's procedure for binding WinUSB to a device with no driver package of its own, and it is untested on that hardware.
+5. **Uninstall** on the **BthPS3 Bluetooth** row in [Settings](features/settings.md), under **Drivers**, lists each pad left on Windows' driver as "Controller on Windows’ WinUSB driver" and puts it back on its own driver.
 
 ---
 
@@ -141,7 +154,7 @@ The game is reading both the physical controller and PadForge's virtual controll
 1. Accept the UAC prompt at PadForge startup. PadForge always runs as administrator. Canceling the prompt blocks startup entirely, so the engine never initializes HIDMaestro.
 2. The HIDMaestro row of the **Drivers** card on the [Settings](features/settings.md) page reads "Installed" once the driver is in Windows' driver store, or on Windows on ARM once usbip-win2's host controller is installed, which happens with the first virtual controller. It does not show whether a virtual controller exists right now.
 3. Check `joy.cpl` (Win+R > `joy.cpl`). An empty slot creates no controller: start the engine, turn the Extended slot on, assign an online device to it, and look again. If the controller is still missing, read the slot's status.
-4. A failed HIDMaestro setup leaves "Error: Failed to initialize HIDMaestro." in the message line at the bottom of the window. It runs again when you turn the slot off and on, change its type or profile, or reconnect its controller, and the message clears once it succeeds.
+4. A failed HIDMaestro setup leaves "Error: HIDMaestro could not be set up. The diagnostics log has the cause." in the message line at the bottom of the window. It runs again when you turn the slot off and on, change its type or profile, or reconnect its controller, and the message clears once it succeeds.
 5. If a slot stays stuck on "Initializing," check the **Inactivity Timeout** in [Settings](features/settings.md). After the timeout, a slot whose mapped devices stay offline has its live virtual controller torn down to free its kernel slot. The slot configuration (mappings, profile, position) is preserved. The virtual controller recreates automatically when the devices return online.
 
 ---
@@ -195,7 +208,7 @@ Where Windows MIDI Services does not run (Windows 10, Windows 11 before 24H2, Le
 
 1. All trigger components must be active **simultaneously**. Partial presses do not fire.
 2. For axis triggers, the input must exceed the configured **threshold percentage**.
-3. Check the macro's **Layer**. "Any layer" fires regardless of the engaged layer. Base and named layers fire only while that layer is engaged, exactly like a mapping row. A macro scoped to a shift layer is inert the whole time that layer is off.
+3. Check the macro's **Layer**. **Any Layer** fires regardless of the engaged layer. Base and named layers fire only while that layer is engaged, exactly like a mapping row. A macro scoped to a shift layer is inert the whole time that layer is off.
 4. Check the trigger mode. Several fire by design only on a specific press shape:
    - **On Long Press** fires after the trigger is held for the **Hold Time**. A quick tap does nothing.
    - **On Short Press** fires on release before the Hold Time elapses. Holding past it fires nothing.
@@ -264,7 +277,7 @@ Where Windows MIDI Services does not run (Windows 10, Windows 11 before 24H2, Le
 1. UAC is expected. PadForge always runs as administrator. HIDMaestro driver registration, HidHide whitelist edits, and the polling loop all run in that one elevated process.
 2. Clicking "No" on UAC blocks startup. Windows does not start an administrator-required app when the user declines the prompt. Run PadForge again and accept the prompt.
 3. PadForge allows only one instance. Check Task Manager for existing PadForge processes.
-4. Check for `crash.log` next to `PadForge.exe`. It appears only after a crash and records the error. Attach it to a bug report.
+4. Check for `crash.log` next to `PadForge.exe`. It appears only after a crash and records the error. The crash message names it and the page where reports go, a new Q&A discussion on PadForge's GitHub page: start one there and drop `crash.log` on it.
 5. PadForge ships as a single self-contained `PadForge.exe` with the .NET runtime and SDL3 embedded. Nothing needs installing separately. If startup still fails with no `crash.log`, the download may be truncated or corrupt. Re-download `PadForge.exe` from the [release page](https://github.com/hifihedgehog/PadForge/releases).
 
 ---
@@ -406,19 +419,19 @@ The imported profile replaces what the Steam config did. Disable Steam Input for
 **An imported profile does nothing in game.**
 
 1. Assign your physical controller to both of the profile's pads. Imports ship with no device assignments.
-2. Confirm the profile is active (load it, or add the game's executable via **Edit** for auto-switch).
+2. Confirm the profile is active (load it, or add the game's executable via **Edit…** for auto-switch).
 
 See [Steam Workshop Config Import](guides/steam-workshop-import.md) for the full feature guide.
 
 **An imported reWASD or DS4Windows profile does not behave like the original.**
 
-1. Read the preview's **Partial** and **Skipped** rows before importing. Each carries its reason, and [Import from reWASD and DS4Windows](guides/profile-import.md#what-reads-partial-or-skipped) lists what each one asks of you.
+1. Read the preview's **Partial** and **Skipped** rows before importing. Each carries its reason, and [Import from reWASD, DS4Windows and DSX](guides/profile-import.md#what-reads-partial-or-skipped) lists what each one asks of you.
 2. Import adds the profile without loading it. Select it on the Profiles page and click **Load**.
 3. Assign your controller to the profile's controller slots on the [Devices](features/devices.md) page. An import assigns no controller. Keyboard and mouse inputs read the merged rows, which the profile assigns itself.
 4. If keys still reach the game twice, turn on **Consume Mapped Inputs (Hooks)** for the keyboard or mouse, or **Hide from Games (HidHide)** for the controller, as the preview's reason says.
 5. Close reWASD or DS4Windows while testing. Both read the same controllers and can fight PadForge for them.
 
-See [Import from reWASD and DS4Windows](guides/profile-import.md) for the full feature guide.
+See [Import from reWASD, DS4Windows and DSX](guides/profile-import.md) for the full feature guide.
 
 ---
 
@@ -667,7 +680,7 @@ SDL3's gamepad mapping does not match the device's HID report layout (common wit
 
 1. A pad whose link drops keeps its place, with its sticks and buttons at rest. Windows connects the link again by itself. Within 12 seconds input resumes, or the pad leaves the list. A pad PadForge turns off itself (Idle Disconnect or a power-off) leaves at once, unless it keeps reporting for more than 2 seconds after the shutdown.
 2. A Joy-Con 2 clone such as the Mobapad M12-S drops its link about every 30 seconds. PadForge 6.0.0 is expected to show that as a short gap where earlier builds lost the pad for good. No clone has run this build, so that remains unconfirmed.
-3. To see what happened, turn on **Keep a Diagnostics Log** in [Settings](features/settings.md), or click **Save Snapshot** right after the drop. The lines come from SDL's input category and read `SDL [7/3]` before the text:
+3. To see what happened, turn on **Keep a Diagnostics Log** in [Settings](features/settings.md), or click **Save a Snapshot…** right after the drop. The lines come from SDL's input category and read `SDL [7/3]` before the text:
     - `BLE GATT session: MaintainConnection hr=0x...` when the pad connects. A value other than `0x00000000` is an error code from Windows, and the link is then not held.
     - `BLE Switch2 Windows pairing: paired` or `not paired`.
     - `BLE Switch2 link lost N ms after it came up (console path): waiting up to 12 s for it`, with `unified path` for a pad that streams its standard reports.
@@ -765,10 +778,12 @@ SDL3's gamepad mapping does not match the device's HID report layout (common wit
 
 **You want PadForge and what it installed off the PC.**
 
-1. Deleting `PadForge.exe` leaves HIDMaestro, the driver behind PadForge's virtual controllers, on the PC. Before you delete PadForge, find the **HIDMaestro** card in **Settings** and select **Uninstall**. It shows what HIDMaestro left, then stops the engine and removes HIDMaestro's virtual controllers, driver, certificate, registry keys and files ([Driver Management](features/driver-management.md#uninstall)).
-2. Uninstall HidHide, SteamVR and the Windows MIDI Services runtime from their cards on the same page if you installed them, and turn off **Start at Login**, which removes the `PadForge` task from Task Scheduler. Then close PadForge and delete its folder ([Installation](start/installation.md#uninstalling)).
-3. Already deleted PadForge? Download `HIDMaestro-v2.4.1.zip` (`HIDMaestro-v2.4.1-arm64.zip` on Windows on ARM) from the [HIDMaestro releases](https://github.com/hifihedgehog/HIDMaestro/releases/latest) and extract it. In a terminal opened as administrator, change to its `HIDMaestroUninstall` folder and run `.\HIDMaestroUninstall.exe`. Add `--include-usbip` to also remove usbip-win2 that an older PadForge set up with usbip-win2's own installer, its USB root hub filter included. Taking the filter off restarts every USB 3 root hub, so USB devices disconnect for a moment. Then uninstall HidHide (on an x64 PC) and the Windows MIDI Services runtime in Windows under **Settings → Apps → Installed apps**, delete the SteamVR folder PadForge installed (`C:\SteamVR` unless you picked another), and delete the `PadForge` task in Task Scheduler.
-4. Each item the removal keeps is listed with the reason. A USB persona's device record waits for the next restart, and a removal run after it takes the record. A program that still uses HIDMaestro blocks the removal until you close it.
+1. Deleting `PadForge.exe` leaves HIDMaestro, the driver behind PadForge's virtual controllers, on the PC. Before you delete PadForge, find the **HIDMaestro** row of the **Drivers** card in **Settings** and select **Uninstall**. It shows what HIDMaestro left, then stops the engine and removes HIDMaestro's virtual controllers, driver, certificate, registry keys and files ([Driver Management](features/driver-management.md#uninstall)).
+2. Uninstall HidHide, SteamVR, BthPS3 Bluetooth and the Windows MIDI Services runtime from their rows on the same page if they are installed, and turn off **Start at Login**, which removes the `PadForge` task from Task Scheduler.
+3. If you used Automation, open it from **Extras**. Select **Remove** on each row of the **Assistants** card that reads "Added.", which takes PadForge's entry and its skill out of that program. Under the **Scripts** card's **More**, select **Remove All**, which takes the script libraries out of Documents and out of each Python's user site. Under the **Assistants** card's **More**, turn off **Reach PadForge From This Network**, which removes the firewall rule **PadForge Assistants on This Network** and its address reservation ([Assistants](features/assistants.md), [Scripts](features/scripts.md)).
+4. Close PadForge and delete its folder ([Installation](start/installation.md#uninstalling)).
+5. Already deleted PadForge? Download `HIDMaestro-v2.4.2.zip` (`HIDMaestro-v2.4.2-arm64.zip` on Windows on ARM), or the same files of a later version, from the [HIDMaestro releases](https://github.com/hifihedgehog/HIDMaestro/releases/latest) and extract it. In a terminal opened as administrator, change to its `HIDMaestroUninstall` folder and run `.\HIDMaestroUninstall.exe`. Add `--include-usbip` to also remove usbip-win2 that an older PadForge set up with usbip-win2's own installer, its USB root hub filter included. Taking the filter off restarts every USB 3 root hub, so USB devices disconnect for a moment. Then uninstall HidHide (on an x64 PC) and the Windows MIDI Services runtime in Windows under **Settings → Apps → Installed apps**, delete the SteamVR folder PadForge installed (`C:\SteamVR` unless you picked another), and delete the `PadForge` task in Task Scheduler and `C:\ProgramData\PadForge`. PadForge's entry and skill in an assistant program, the script libraries and the firewall rule **PadForge Assistants on This Network** stay until you remove them by hand. BthPS3 and a DualShock 3 left on Windows' WinUSB driver come off from the **BthPS3 Bluetooth** row, so run PadForge once more for them.
+6. Each item the removal keeps is listed with the reason. A USB persona's device record waits for the next restart, and a removal run after it takes the record. A program that still uses HIDMaestro blocks the removal until you close it.
 
 ---
 
@@ -792,18 +807,17 @@ SDL3's gamepad mapping does not match the device's HID report layout (common wit
 PadForge writes no log files on its own. A healthy session leaves nothing on disk unless you ask for it. Next to `PadForge.exe`:
 
 - `PadForge.xml` holds your settings.
-- `crash.log` appears only after a crash. It records the error plus a tail of recent internal diagnostics. This is the file to attach to a bug report.
+- `crash.log` appears only after a crash. It records the error plus a tail of recent internal diagnostics. This is the file to attach to a bug report, and the crash message says where reports go.
 
 If PadForge has not crashed there is no `crash.log`, and that is normal.
 
 **Capturing a trace.** For a problem that is hard to reproduce, open **Settings** and find the **Diagnostics** card.
 
-- **Save Snapshot** writes the engine's most recent events to a timestamped file and shows it in Explorer. It works even with logging off, because those events are always held in memory, so it is the right button right after something goes wrong.
-- **Keep a Diagnostics Log** records continuously to `diagnostics.log` instead. It stays on across restarts, so use it for something that only appears minutes into a session or on a PadForge that starts with Windows. Turn it back off when you are done.
+- **Record a Problem** records everything PadForge sees while you make the problem happen, then opens the recording for you to read, part by part, before you save it. See [Problem Recorder](features/problem-recorder.md), which also covers memory dumps and sending a file privately.
+- **Save a Snapshot…** takes PadForge, Windows, your devices and settings as they are now, with the engine's most recent events, and opens them through the same review. It works even with logging off, because those events are always held in memory, so it is the right button right after something goes wrong. A snapshot also holds HidHide's flags and list, every present XInput interface and each virtual controller's HID node, which is what to attach for a controller that vanishes while HidHide runs. **Save…** in the review writes it where you pick, to Downloads the first time.
+- **Keep a Diagnostics Log** records continuously to `diagnostics.log` in the folder PadForge runs from. It stays on across restarts, so use it for something that only appears minutes into a session or on a PadForge that starts with Windows. Turn it back off when you are done.
 
-Both land in the folder PadForge runs from, and the card shows the path. A snapshot also writes HidHide's flags and list, every present XInput interface and each virtual controller's HID node, which is what to attach for a controller that vanishes while HidHide runs.
-
-`PADFORGE_DIAG` still works for benches: set it to a file path before launching and the same trace goes there for that session only.
+`PADFORGE_DIAG` still works for benches. PadForge runs with administrator rights, and a variable set in an ordinary console does not reach it. With PadForge closed, open PowerShell as administrator, set the variable to the full path of `diag.log` in the folder PadForge runs from, and start PadForge.exe from that window: `$env:PADFORGE_DIAG = 'C:\PadForge\diag.log'`, then `C:\PadForge\PadForge.exe`. The same trace goes there for that session only. PadForge takes no other file.
 
 ---
 
@@ -863,6 +877,7 @@ Both land in the folder PadForge runs from, and the card shows the path. A snaps
 | Volume macro wrong direction | Enable Invert Axis |
 | Volume indicator unwanted | Turn off Show Volume Indicator |
 | DualShock 3 not connecting | Pair through PadForge, unplug, press PS over Bluetooth |
+| DualShock 3 package refused on a Code Integrity PC | PadForge falls back to Windows' own WinUSB driver. Untested on ARM64 with this build |
 | Shift layer stuck or won't engage | Check mode, Delay, Fire on Release, axis threshold, activator online. A Toggle layer releases on a second tap or via Auto-Cancel |
 | Impulse Triggers card missing | Select an Xbox One/Elite/Series pad under Driven by. DualSense uses the Adaptive Triggers card |
 | Custom Expression macro silent | Record every variable, read the status line. Rising-edge means it must cross 0.5 |
@@ -893,9 +908,9 @@ Both land in the folder PadForge runs from, and the card shows the path. A snaps
 - [DSU Motion Server](reference/dsu-motion-server.md): Motion data for emulators
 - [Web Controller](guides/web-controller.md): Browser-based virtual controller
 - [Remote Link](guides/remote-link.md): Share a controller between PCs, on your network or across the internet
-- [Import from reWASD and DS4Windows](guides/profile-import.md): What each import row means and what to do about it
+- [Import from reWASD, DS4Windows and DSX](guides/profile-import.md): What each import row means and what to do about it
 - [Wii Controllers](devices/wii-controllers.md): Holds, emulator setup, and the Motion Plus limitation
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

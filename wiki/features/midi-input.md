@@ -2,7 +2,7 @@
 
 *Use a MIDI keyboard or pad controller as a mapping source. Notes, knobs, pitch bend, and encoders bind like buttons and axes.*
 
-![A MIDI device on the Devices page with the live note and CC preview](../images/midi-input.png)
+![A MIDI device on the Devices page with its note and CC preview](../images/midi-input.png)
 
 PadForge reads MIDI input devices the way it reads gamepads. A connected MIDI keyboard, pad controller, or control surface shows up on the [Devices](devices.md) page as an input device, and its notes and controls become sources you can map to any [slot](controller-slots.md). A piano key can press A. A knob can drive a trigger. A fader can move a stick axis.
 
@@ -27,7 +27,7 @@ Notes, CCs and encoder detents also work wherever PadForge takes an on/off input
 
 The whole MIDI namespace is always available: all 128 notes, all 128 CC numbers, and pitch bend. There is nothing to configure on the device first. A message means the same thing on any MIDI channel, so a note played on channel 1 and the same note on channel 10 map to one source.
 
-**Not mapped:** channel pressure, polyphonic aftertouch, and program change. Endless-encoder support covers the binary-offset style (sometimes labeled "Relative 2"). Two's-complement encoders read as absolute jumps. A signed-bit encoder is misread: one direction fires the up button and the other reads as absolute jumps. Fast encoder spins are capped at about 28 steps per second.
+Channel pressure, polyphonic aftertouch and program change are not mapped. Endless-encoder support covers the binary-offset style (sometimes labeled "Relative 2"). Two's-complement encoders read as absolute jumps. A signed-bit encoder is misread: one direction fires the up button and the other reads as absolute jumps. Fast encoder spins are capped at about 28 steps per second.
 
 ---
 
@@ -52,7 +52,7 @@ Under the legacy MIDI API, assign the device to a slot before step 3. That API o
 
 ## Requirements
 
-MIDI input rides Windows MIDI Services, the same stack the MIDI virtual controller uses. It is part of **Windows 11 25H2 from the late-November 2026 update**, and on 24H2 or later PadForge installs its runtime from **Settings**. See [Driver Management](driver-management.md#windows-midi-services).
+MIDI input rides Windows MIDI Services, the same stack the MIDI virtual controller uses. It is part of Windows 11 25H2 from the late-November 2026 update, and on 24H2 or later PadForge installs its runtime from **Settings**. See [Driver Management](driver-management.md#windows-midi-services).
 
 Without Windows MIDI Services, MIDI input runs on the legacy MIDI API, on any Windows. It reads notes, CC and pitch bend from MIDI 1.0 devices, and opens a port only while a slot has the device assigned, on this PC or on a Remote Link peer: on Windows 10, Windows 11 before 24H2 and in Legacy API mode a MIDI port serves one program at a time, so PadForge holds none that nothing uses. A device under the legacy API is a separate entry from the same device under Windows MIDI Services, so its slot assignments do not carry over between the two.
 
@@ -70,4 +70,4 @@ Under Windows MIDI Services, PadForge's own MIDI virtual controllers show up in 
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

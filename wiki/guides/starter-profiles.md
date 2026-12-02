@@ -233,4 +233,4 @@ and taking one back is the thing this design exists to avoid.
 - [Shift Layers](shift-layers.md) explains the mechanism the Hotbar and
   Emulation profiles are built on.
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

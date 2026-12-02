@@ -1,6 +1,6 @@
 # Keyboard Screens
 
-*The screens built into Logitech's GamePanel keyboards and the Mad Catz S.T.R.I.K.E. 7, and a phone running Logitech Arx Control: the profile, a clock, play time, a stopwatch, a picture or a DualShock 4 or DualSense lightbar's color, with the keys beside each screen as buttons.*
+*The screens built into Logitech's GamePanel keyboards and the Mad Catz S.T.R.I.K.E. 7, and a phone running Logitech Arx Control: the profile, a clock, play time, a stopwatch, a picture, a DualShock 4 or DualSense lightbar's color or the mapped devices that are not connected, with the keys beside each screen as buttons.*
 
 Several gaming keyboards carry a second screen with a row of keys for it. With **Drive Keyboard Screens** on, each screen gets its own row on the [Devices](devices.md) page. The row's panel sets what that screen shows, and the keys beside it are the row's buttons, so two keyboards with screens keep their own settings and their own keys. A macro can play pictures on a screen, switch its mode, run a stopwatch and pan a map.
 
@@ -26,6 +26,7 @@ Logitech Gaming Software's LCD Emulator shows what LGS shows on the screens of i
 Open **Settings** and turn on **Drive Keyboard Screens** on the **Hardware Support** card. It is off by default. While the engine runs, the line under the switch names only what the feature as a whole is missing, for example:
 
 - *Arx Control: needs Logitech Gaming Software 8.52 or later*
+- *Arx Control: found its library and could not use it, and the diagnostics log says why*
 - *S.T.R.I.K.E. 7: needs Strike7API.dll, so download it or choose a copy*
 - *Keyboard Screens: no screen found*
 
@@ -94,14 +95,15 @@ The ARM64 build of PadForge draws the Logitech screens directly. It cannot drive
 | **Chosen Picture** | A picture you choose, at its own size |
 | **Stopwatch** | The stopwatch the Stopwatch macro runs |
 | **Lightbar Color** | The color of the lightbar on the DualShock 4 or DualSense in the lowest slot this screen's row feeds, or in the lowest slot of all when the row feeds none. This is the default. |
+| **Offline Devices** | The mapped devices that are not connected, by the names the Devices page shows, or *All connected* when none is missing. A mapped device is one you plug in, assigned to a controller that exists and is on. |
 
-Text is drawn as large as it fits, dark on a monochrome screen's backlight and light on a color screen's black. A monochrome screen cuts a picture to black and white at half brightness, and shows a lightbar color's brightness as a dot pattern.
+Text is drawn as large as it fits, on as many lines as its words need, dark on a monochrome screen's backlight and light on a color screen's black. Text too long for the screen at the smallest size ends in an ellipsis. Under Galactic Basic the screens draw their text in Aurebesh. A monochrome screen cuts a picture to black and white at half brightness, and shows a lightbar color's brightness as a dot pattern.
 
 **Lightbar Color** follows the color PadForge sends the controller, whatever sets it: the **Lighting** card in the controller's **Lights & Sound** section, a game or a macro. With two keyboards in two slots, each screen shows its own player's color. Until a color has reached a lightbar, PadForge shows nothing on the screen, and the row's line says it is waiting for one.
 
 ### The dialog
 
-A screen's dialog sets its mode and shows a preview drawn the way the screen draws it. **Chosen Picture** takes any picture Windows can open, such as PNG, JPEG, BMP or GIF. A picture larger than the screen shows a window of the screen's size, and **Pan** sets where that window sits, in the picture's pixels, for a map. **Profile Picture** takes a picture for the active profile, and each profile keeps its own, which every screen in that mode shows.
+A screen's dialog sets its mode and shows a preview drawn the way the screen draws it. **Chosen Picture** takes any picture Windows can open, such as PNG, JPEG, BMP or GIF. A picture larger than the screen shows a window of the screen's size, and **Pan** sets where that window sits, in the picture's pixels, for a map. **Profile Picture** takes a picture for the active profile, and each profile keeps its own, which every screen in that mode shows. A file that will not open as a picture brings the notice *That file holds no picture PadForge can read.* in PadForge's own dialog.
 
 ---
 
@@ -134,4 +136,4 @@ See [Macros](../guides/macros.md) and the technical page, [Keyboard Screens Inte
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

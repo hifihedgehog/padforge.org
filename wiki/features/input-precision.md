@@ -1,6 +1,6 @@
 # Input Precision
 
-*PadForge reads your controller 1000 times a second by default, up to 10,000, and keeps the full resolution of every stick value on the way to the game.*
+*PadForge picks a polling rate for your PC, at most 1000 reads a second, takes any rate you set from 60 to 10,000, and keeps the full resolution of every stick value on the way to the game.*
 
 ![The Sticks & Triggers section: where the precision pipeline is visible to you](../images/pad-sticks.png)
 
@@ -12,11 +12,13 @@ Related pages: [Stick Deadzones](stick-deadzones.md), [Trigger Deadzones](trigge
 
 ## Polling rate
 
-PadForge reads every connected controller on its own background thread. The default rate is **1000 Hz** (once per millisecond).
+PadForge reads every connected controller on its own background thread, a set number of passes a second.
 
-You can change the rate in **[Settings](settings.md) > Input Engine > Polling Rate (Unless a Profile Overrides It)**, in passes a second from 60 to 10000. A higher rate means quicker reads and more CPU. A lower rate means slower reads and less CPU. Most people leave the default. A setting saved by PadForge 5 as an interval in milliseconds (1 to 16 ms) loads as the matching rate, 1000 Hz down to 63 Hz.
+On its first start, or with a settings file that holds no rate, PadForge picks the rate for the PC. When the engine starts it holds 1000 Hz, runs 250 passes to warm up, then times 2,000 of its own passes. It picks the fastest level up to **Responsive** (1000 Hz) at which those passes take at most 0.5% of the whole processor, and the slowest level, **Power saver** (125 Hz), when none fits. Until a pick is made the rate is 1000 Hz. A settings file that already holds a rate keeps it. A PadForge folder copied to another PC picks again there, unless the rate was set by hand.
 
-The box's tooltip names how often Windows wakes the engine on this PC. Windows wakes a sleeping thread on its clock's tick, so a rate above that runs several passes back to back at each wake: the rate holds, and the passes come in groups. Above 1000 Hz the engine asks Windows for its finest clock, which ticks every half millisecond (2000 wakes a second), and gives it back at 1000 Hz and below, while the engine idles, and while it pauses behind a game.
+The rate is set in **[Settings](settings.md) > Input Engine > Polling Rate (Unless a Profile Overrides It)**. The list holds eight levels, each with its rate and the time between two passes: **Power saver** 125 Hz, **Light** 250 Hz, **Balanced** 500 Hz, **Responsive** 1000 Hz, **Fast** 2000 Hz, **Faster** 4000 Hz, **Fastest** 8000 Hz and **Maximum** 10,000 Hz. The picked level carries the tag **Picked for this PC**. **Custom rate** at the end opens a box for any whole rate from 60 to 10000 Hz. A higher rate means quicker reads and more CPU. A lower rate means slower reads and less CPU. The note under the row names the picked level, with **How it was picked** (the passes timed, the cost of one, the processors and each level's share) and **Pick again**. The row's reset returns to the picked level, or to 1000 Hz with no pick. A setting saved by PadForge 5 as an interval in milliseconds (1 to 16 ms) loads as the matching rate, 1000 Hz down to 63 Hz.
+
+The list's tooltip names how often Windows wakes the engine on this PC. Windows wakes a sleeping thread on its clock's tick, so a rate above that runs several passes back to back at each wake: the rate holds, and the passes come in groups. Above 1000 Hz the engine asks Windows for its finest clock, which ticks every half millisecond (2000 wakes a second), and gives it back at 1000 Hz and below, while the engine idles, and while it pauses behind a game.
 
 By default PadForge keeps reading even when its window sits behind the game. The **Continue Polling When Window Loses Focus** switch, in the same **Input Engine** settings, controls that. Turn it off to pause reads whenever PadForge loses focus.
 
@@ -27,7 +29,7 @@ The [Home](dashboard.md) page shows the live rate as its **Polling rate** figure
 
 | Property | Value |
 |----------|-------|
-| Default rate | 1000 Hz (1 ms per read) |
+| Default rate | The level picked for the PC, at most 1000 Hz (1 ms per read). 1000 Hz before a pick |
 | Adjustable range | 60 Hz to 10,000 Hz |
 | Timing | No spin. The thread sleeps on a high-resolution timer between passes, and a pass starts up to one clock tick late, half a millisecond at the finest |
 | Idle rate | About 20 Hz when no slot is active, to save power |
@@ -44,9 +46,9 @@ The Wii pointer's **FPS Mouse** mode works the same way since 6.0.0: full aim as
 
 ### Per-profile override
 
-A profile can carry its own rate. The New Profile and Edit Profile windows have a **Polling Rate** dropdown under **More** with ten entries: **Default (Global Setting)**, then 10000 Hz (0.1 ms), 8000 Hz (0.125 ms), 4000 Hz (0.25 ms), 2000 Hz (0.5 ms), 1000 Hz (1 ms), 500 Hz (2 ms), 250 Hz (4 ms), 125 Hz (8 ms) and 60 Hz (16.667 ms). Pick anything but Default and that rate applies whenever the profile is active. **More** opens by itself on a profile with a rate of its own. See [Profiles](../guides/profiles.md).
+A profile can carry its own rate. The New Profile and Edit Profile windows have a **Polling Rate** list under **More**: **Use the global rate** first, then the same eight levels, then **Custom rate** with its box for 60 to 10000 Hz. Pick anything but **Use the global rate** and that rate applies whenever the profile is active. **More** opens by itself on a profile with a rate of its own. See [Profiles](../guides/profiles.md).
 
-The profile rate wins over the Settings value, which is why the Settings label reads “Unless a Profile Overrides It”. While such a profile is active, the Settings page prints the override beside the Polling Rate box: Overridden while profile “Name” is active: 250 Hz. Deactivate the profile and the global value returns.
+The profile rate wins over the Settings value, which is why the Settings label reads “Unless a Profile Overrides It”. While such a profile is active, the Settings page prints the override beside the Polling Rate list: Overridden while profile “Name” is active: 250 Hz. Deactivate the profile and the global value returns.
 
 ---
 
@@ -144,4 +146,4 @@ Xbox, Nintendo, and Extended slots skip a report identical to the last one and r
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

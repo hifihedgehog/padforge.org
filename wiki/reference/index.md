@@ -14,6 +14,7 @@ Nothing here is required reading for using the app.
 | [Services Layer](services-layer.md) | The App-side services |
 | [ViewModels](viewmodels.md) | The WPF view-model layer |
 | [XAML Views](xaml-views.md) | The view layer |
+| [Themes Internals](themes-internals.md) | How a theme's four colors become the whole look, the theme file, the picture, a Steam profile's game look and the web controller's colors |
 | [Settings and Serialization](settings-and-serialization.md) | PadForge.xml, round-trips, migration |
 | [Build and Publish](build-and-publish.md) | Building from source |
 
@@ -35,12 +36,14 @@ Nothing here is required reading for using the app.
 | [Game Mods Internals](game-mods-internals.md) | The DSX game mod packets, the trigger encodings, which controller each mod reaches, and when its effects end |
 | [Game Telemetry Internals](game-telemetry-internals.md) | The telemetry decoders, Auto-Detect, the Game Telemetry row, the wheel lights' hand-off and the Adaptive Trigger Effect action |
 | [Remote Link Internals](remote-link-internals.md) | Cross-PC device sharing on the wire |
-| [External Control Internals](external-control-internals.md) | The profile control pipe, its command grammar, and the held-profile state |
+| [External Control Internals](external-control-internals.md) | The control pipe, who it admits, its command grammar, and the held-profile state |
+| [Command Line](command-line.md) | Every switch, the exit codes, the `PadForge.Control` pipe's commands and a PowerShell function for it |
 | [Steam Workshop Import Internals](steam-workshop-import-internals.md) | The VDF parser and config translator |
-| [Profile Import Internals](profile-import-internals.md) | The reWASD and DS4Windows file parsers and how each setting maps to a PadForge one |
+| [Profile Import Internals](profile-import-internals.md) | The reWASD, DS4Windows and DSX file parsers and how each setting maps to a PadForge one |
 | [On-Screen Keyboard Internals](on-screen-keyboard-internals.md) | The keyboard overlay window, its key grid and how a controller drives it |
 | [Screen Color Internals](screen-color-internals.md) | Screen capture sampling and how the colors reach the lighting devices |
 | [Crosshair and Magnifier Internals](crosshair-magnifier-internals.md) | The crosshair and magnifier windows over a game, how they are drawn, and the macro actions that drive them |
+| [Touch Controller Internals](touch-controller-internals.md) | How a pad is stored, placed on a screen of any shape, drawn in its touch windows, read as a device and changed in Arrange |
 | [Twitch Chat Internals](twitch-chat-internals.md) | The chat connection, command parsing and how chat input becomes controller input |
 | [Controller Audio Internals](controller-audio-internals.md) | Speaker and haptic audio paths |
 | [Steam Controller Haptics Internals](steam-controller-haptics-internals.md) | The 2026 pad's PCM actuator stream and the tone lane it falls back to |

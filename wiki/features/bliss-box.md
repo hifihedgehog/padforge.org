@@ -82,7 +82,7 @@ Sticks and the D-pad land on the virtual controller's sticks and D-pad, and Star
 
 The N64 follows SDL's mapping exactly. Its C buttons do not form a right stick, and C-Right lands on Misc 2, which only the Switch 2 Pro's C button and the 18th button of a numbered Extended layout take. Bind them yourself if a game wants them elsewhere.
 
-A port assigned while it is empty, unplugged or holding a controller with no default mapping gets its default mapping once PadForge can place its controls: with the switch on, when the adapter reports a controller that has a default mapping, and with the switch off, when the port connects. Until then the slot shows nothing from the port. A row you set, record or clear in the meantime keeps what you gave it, and the rest fill in. **Clear All** on the Base layer, **Paste** and **Copy From…** on the slot, and turning on **Force Raw Joystick Mode (Bypass Gamepad Remapping)** for the port cancel the pending mapping. A change to the **DualShock 3 (SIXAXIS): Full** preset while the port's DualShock 2 is unplugged fills its pressure rows the same way once it is back.
+A port assigned while it is empty, unplugged or holding a controller with no default mapping gets its default mapping once PadForge can place its controls: with the switch on, when the adapter reports a controller that has a default mapping, and with the switch off, when the port connects. Until then the slot shows nothing from the port. A row you set, record or clear in the meantime keeps what you gave it, and the rest fill in. **Clear All** on the Base layer, **Paste** and **Copy From…** on the slot, and turning on **Force Raw Joystick Mode (Bypass Gamepad Remapping)** for the port cancel the pending mapping. A change to a **DualShock 3 (SIXAXIS)** preset, plain or **Full**, while the port's DualShock 2 is unplugged fills its pressure rows the same way once it is back.
 
 A slot mapped with a controller in the port keeps that mapping when you plug in a different kind of controller. To map the new one fresh, unassign the port from the slot and assign it again.
 
@@ -100,7 +100,7 @@ Select the port's row and a **DualShock 2 Pressure** readout in its panel shows 
 
 PadForge asks for the pressures every 50 ms, DeviceBuddy's own rate, and only while a DualShock 2 is in the port. On firmware 3.0 and a GPA the request costs the adapter none of its own controller reads.
 
-On a PlayStation slot running the **DualShock 3 (SIXAXIS): Full** preset, the default mapping puts ten of them on the slot's [pressure rows](mappings.md#button-pressure), all but L2 and R2, whose pressure is the trigger pull. The default L2 and R2 rows read the L2 and R2 buttons, which arrive with every report. For an analog pull, pick **L2 Pressure** and **R2 Pressure** on those rows instead.
+On a PlayStation slot running either DualShock 3 preset, **DualShock 3 (SIXAXIS)** or **DualShock 3 (SIXAXIS): Full**, the default mapping puts ten of them on the slot's [pressure rows](mappings.md#button-pressure), all but L2 and R2, whose pressure is the trigger pull. The default L2 and R2 rows read the L2 and R2 buttons, which arrive with every report. For an analog pull, pick **L2 Pressure** and **R2 Pressure** on those rows instead.
 
 ---
 
@@ -142,6 +142,8 @@ On a 3.x adapter, select a PlayStation dance mat's row and turn on **Read Arrows
 | **Clock** | The time of day, rewritten once a minute. |
 | **Play Time** | The hours and minutes since PadForge found the pad, rewritten once a minute. A pad out of its port for more than ten seconds starts again from zero. |
 | **Chosen Picture** | A picture you choose. |
+
+A name, a number or a time goes to the VMU in bold Segoe UI, or in Aurebesh with Galactic Basic as PadForge's language.
 
 Pictures come from a BMP or PNG, a VMU Animator `.lcd` file (its first frame) or a Dreamcast icon file (ICONDATA_VMS, a `.vms` that holds only an icon). A game save's `.vms` does not import. They are cut to the VMU's 48 by 32 black and white pixels.
 
@@ -198,4 +200,4 @@ If the adapter refuses its own picture back, PadForge leaves the player number a
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

@@ -55,7 +55,7 @@ A display is saved by its Windows name (`\\.\DISPLAY2`), as Screen Color saves o
 
 `CrosshairItem` holds its values in whole pixels and builds a new `Look` after every change. The window and the preview both draw from `Look`, so a change reaches both at once. `MagnifierItem.LensShape` sets the height to the width when the shape turns round, and `LensWidth` keeps the two equal while it is round, so a round lens stays a circle. `MagnifierItem.Load` sets the shape before the sizes, so a saved rectangle keeps its height.
 
-A change raises `Crosshairs` or `Magnifier` on `DashboardViewModel`. `InputService.OnDashboardPropertyChanged` (`InputService.cs` line 11782) answers with `ScheduleCrosshairSync` or `ScheduleMagnifierSync`, which queue one sync on the dispatcher however many changes arrive.
+A change raises `Crosshairs` or `Magnifier` on `DashboardViewModel`. `InputService.OnDashboardPropertyChanged` (`InputService.cs` line 12267) answers with `ScheduleCrosshairSync` or `ScheduleMagnifierSync`, which queue one sync on the dispatcher however many changes arrive.
 
 ---
 
@@ -152,4 +152,4 @@ Windows' full-screen magnifier has no filter list, so it zooms the crosshair win
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

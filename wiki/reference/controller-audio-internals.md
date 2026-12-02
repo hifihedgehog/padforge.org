@@ -101,7 +101,7 @@ Constants: 480 samples per Opus frame (10 ms at 48 kHz), 200 bytes per frame (ha
 
 Each tick time-compresses the 512-frame pull to 480 samples, then `SendDs5BtFrame` encodes it and assembles the 0x35 report: byte 0 is the report ID, byte 1 carries the sequence nibble (`Ds5Seq` advances mod 16), a 0x11 session-header packet carries `Ds5PktCounter` and the mic-session byte, and an audio-lane packet carries the 200-byte Opus payload. The last four bytes are a reflected CRC32 pre-seeded with the `0xA2` Sony Bluetooth output prefix. The firmware contract from the issue #83 hardware experiment is one report per tick, never bursts.
 
-Over Bluetooth the sink is addressed by packet ID, not by the firmware's output-path register. `Ds5BtAudioLanePid` returns `0x13` for the internal speaker (Default and Speaker Only) and `0x16` for every headset path. One report ID gets one stream: `Ds5BtWantsBothLanes` returns false, because two 0x35 reports per tick sharing one sequence counter made each lane's stream see jumps of two and warble. Every path except Headphones (Stereo) folds the frame to mono before encoding (`Ds5BtFrameNeedsMonoFold`), because the mono speaker taps one channel of a stereo stream rather than downmixing it.
+Over Bluetooth the sink is addressed by packet ID, not by the firmware's output-path register. `Ds5BtAudioLanePid` returns `0x13` for the internal speaker (Default and Speaker Only) and `0x16` for every headset path. One report ID gets one stream, so each tick sends one 0x35 report on one lane. Two 0x35 reports per tick sharing one sequence counter made each lane's stream see jumps of two and warble. Every path except Headphones (Stereo) folds the frame to mono before encoding (`Ds5BtFrameNeedsMonoFold`), because the mono speaker taps one channel of a stereo stream rather than downmixing it.
 
 ---
 
@@ -234,7 +234,7 @@ The encoders differ by family:
 | Family | Wire form | Notes |
 |---|---|---|
 | Joy-Con L/R, Pro, combined pair | `0x10` HD Rumble payload, 4-byte group | `EncodeJoyConRumble`: closed-form log2 frequency and two-segment log amplitude. Frequency folded into the `[41, 626]` Hz LF band. The combined pair writes each child's own packet on its own handle, side-routed by the active motor (#223). |
-| Steam Controller 2015, Steam Deck | `0x8F` square-wave feature blob, 64 bytes | `EncodeSteamClassic`: period and repeat from the note frequency. Pitch-only, no gain byte. The Deck reuses the 2015 encoder. |
+| Steam Controller 2015, Steam Deck | `0x8F` square-wave feature blob, 64 bytes | `EncodeSteamClassic`: period and repeat from the note frequency. Pitch-only. A 2015 pad's send path writes Valve's whole `MsgFireHapticPulse`, length `0x0A` with a +6 dB gain and normal priority (`StampSteam2015Gain`, #621). The Deck reuses the 2015 encoder and sends the 7-byte form. |
 | Steam Controller 2026 (Triton), Bluetooth `0x1303` | `0x83` LFO-tone OUTPUT report, 10 bytes | `EncodeTritonTone`: frequency `u16` LE plus a signed `gain_db` byte (0 dB unity, floored at -40). Never the 2015 `0x8F` feature report. Grips are driven through a per-note map so they match trackpad pitch. |
 | Steam Controller 2026, USB `0x1302` and dongle `0x1304` / `0x1305` | `0x86` configure plus `0x88` stereo PCM, 64 bytes | (#381) Not a tone at all. The sink reads the stereo mix through a Butterworth low-pass and a sinc downsample to 8 kHz and streams it, s16 wired and G.711 mu-law over the dongle. Cut and Fold are not applied. Falls back to `0x83` when the write ring cannot build. Full detail on [Steam Controller Haptics Internals](steam-controller-haptics-internals.md). |
 | SInput | Output report `0x03`, command `0x01`, haptics type 1, 48 bytes | (#584) `EncodeSInputHaptics`: the tone's frequency on band 1 of both sides and each side's amplitude as a `u16` over 65535, band 2 silent (SINPUT-LIB-HID `sinput_lib_protocol.c`). The frequency is octave-folded into 41 to 1252 Hz (`FoldSInputFrequency`) and written on both sides, because HOJA reads its oscillators from the left side alone. HOJA firmware plays the pitch, OpenPuck the amplitude only. The pad holds the last frame, so `StreamSInputTick` writes when the tone changes, again every `SInputRefreshMs` (50 ms) while a tone sounds, because SDL's own type 2 rumble write replaces the held frame whenever a game changes its rumble, and one all-zero stop when the cue ends. |
@@ -295,4 +295,4 @@ On the owner side `InputService` hands each received frame to `HapticToneService
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*
