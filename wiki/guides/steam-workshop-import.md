@@ -142,7 +142,7 @@ Where everything lands:
 - **Mouse regions on a touchpad** become the absolute [Touchpad Pointer](../features/touchpad.md#absolute-pointer) sources, so the cursor warps to your finger inside the config's region.
 - **PlayStation touchpad halves** map onto the left and right halves of the single DS4 or DualSense pad.
 - **Per-group sensitivity** from the config carries over as per-source Sensitivity on the affected rows, including per-row touchpad mouse sensitivity.
-- **Gates and shaping** the import puts on a source show on that source's line in the mapping table: **Only While**, **And While**, **Curve**, **Outer Range**, **Anti-Deadzone**, **Deadzone Shape** and **Inner Deadzone**, each with its reset. A flick stick's values show on the Flick Stick card, and they survive a save made before you assign a controller.
+- **Gates and shaping** the import puts on a source show on that source's line in the mapping table: **Only While**, **And While**, **Curve**, **Outer Range**, **Anti-Deadzone**, **Deadzone Shape** and **Inner Deadzone**, each with its reset. A flick stick's values show on the Flick Stick line, and they survive a save made before you assign a controller.
 
 ### After the import
 
