@@ -2,56 +2,44 @@ Here's how to set up a controller in PadForge from the keyboard, with NVDA readi
 
 PadForge runs as administrator, so use the installed copy of NVDA. A portable copy reads PadForge only when it runs as administrator too.
 
-On the Dashboard, Tab moves to Add Controller. Enter opens its list, and Enter again adds an Xbox 360 controller.
+With no controller made yet, Home names your controller, and asks what games should see. Tab to Xbox, and Enter makes the controller, gives it the DualSense, and opens its page.
 
-NVDA: Profiles, data item, 2 of 4
+NVDA: Devices, not selected, 2 of 5
 
-NVDA: Devices, data item, 3 of 4
+NVDA: Profiles, not selected, 3 of 5
 
-NVDA: list Add Controller, data item, 1 of 1 Add Controller, button
+NVDA: list Xbox, data item, 1 of 3 Xbox, button, The layout most PC games expect.
 
-NVDA: Xbox, button
+NVDA: Preset, combo box, Xbox Series X|S Controller (Bluetooth), collapsed Assigned “DualSense Wireless Controller” to Virtual Controller 1. Initializing
 
-NVDA: PadForge, window
+Tab on to List, and Space shows the mappings as a list.
 
-Tab on to Devices, and press Enter. Tab through the list to your controller, and Space picks it.
+NVDA: Reset Preset, button
 
-NVDA: Navigation Pane, toggle button, pressed
+NVDA: Enabled, toggle button, pressed, Forging
 
-NVDA: Full Screen, toggle button, not pressed
+NVDA: List, radio button, not checked
 
-NVDA: Devices, data item, 3 of 5
+Tab reaches each row. NVDA reads its output, its source, and its place among the twelve under Buttons. Enter opens a row's settings, and Enter again closes them.
 
-NVDA: Slot 1, data item, 4 of 5
+NVDA: More, button
 
-NVDA: ALL, list DualSense Wireless Controller [Online], not selected, 1 of 15
+NVDA: Mappings, data grid Buttons, grouping, expanded, 1 of 5
 
-NVDA: selected
+NVDA: A ← A, data item, 1 of 12
 
-Tab to the slot button marked 1, and Space assigns the pad to Slot 1.
+NVDA: B ← B, data item, 2 of 12
 
-NVDA: list 1, data item, 1 of 1 1, toggle button, not pressed, Toggle assignment
-
-NVDA: pressed Assigned "DualSense Wireless Controller" to Virtual Controller 1.
-
-In the sidebar, Tab to Slot 1, and Enter opens its page. Then Tab to the Mappings tab, and press Space.
-
-NVDA: Slot 1, data item, 4 of 5
-
-NVDA: Mappings, radio button, not checked
-
-Tab reaches each row of the table, and NVDA reads its output and its source. Enter opens a row's settings, and Enter again folds them away.
-
-NVDA: Mappings, data grid A ← A, data item, 1 of 22
-
-NVDA: B ← B, data item, 2 of 22
-
-NVDA: X ← X, data item, 3 of 22
+NVDA: X ← X, data item, 3 of 12
 
 NVDA: selected
 
-On a row, the arrow keys and letters do nothing, so a key your keyboard maps never changes the table.
+On a row, the arrow keys and letters do nothing, so a key your keyboard maps never changes the list.
 
 NVDA: X
 
-Find more guides at padforge.org.
+Ctrl+Tab moves to the next section of the page, here Sticks & Triggers.
+
+NVDA: Sticks, grouping list Left Thumbstick, data item, 1 of 2 Reset All, Left Thumbstick, button, Reset Left Thumbstick
+
+That's it. Find more guides at padforge.org.

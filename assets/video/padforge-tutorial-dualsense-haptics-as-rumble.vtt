@@ -9,49 +9,65 @@ Here's how to feel a game's DualSense haptics on a controller that only rumbles.
 You're hearing a generated voice.
 
 3
-00:00:09.075 --> 00:00:13.365
-This PlayStation controller has an Xbox Series X Controller assigned.
+00:00:09.075 --> 00:00:13.425
+This PlayStation controller has an Xbox Series X Controller on it.
 
 4
-00:00:13.935 --> 00:00:14.565
+00:00:13.575 --> 00:00:14.205
 Open it.
 
 5
-00:00:15.035 --> 00:00:18.725
+00:00:14.695 --> 00:00:18.365
 Its preset is DualSense (PS5): Full, the default,
 
 6
-00:00:19.075 --> 00:00:21.145
+00:00:18.715 --> 00:00:20.785
 and the one that carries a game's haptics.
 
 7
-00:00:22.375 --> 00:00:27.445
+00:00:22.025 --> 00:00:27.095
 Games that use the DualSense's haptics play them as sound, and send no rumble.
 
 8
-00:00:28.095 --> 00:00:34.395
+00:00:27.745 --> 00:00:34.045
 PadForge turns that sound's loudness into rumble on the Xbox pad: the left channel drives the left motor,
 
 9
-00:00:34.435 --> 00:00:36.305
+00:00:34.085 --> 00:00:35.955
 and the right channel the right.
 
 10
-00:00:39.534 --> 00:00:43.644
-On the Force Feedback tab, Overall Gain sets how strong it feels.
+00:00:37.347 --> 00:00:38.247
+In Rumble & Haptics,
 
 11
-00:00:44.454 --> 00:00:45.884
-Zero turns it off for this pad.
+00:00:38.287 --> 00:00:42.107
+the Force Feedback card's Overall Gain sets how strong it feels.
 
 12
-00:00:47.159 --> 00:00:48.729
-There's nothing else to set.
+00:00:42.147 --> 00:00:44.937
+Zero turns it off for this pad.
 
 13
-00:00:48.979 --> 00:00:50.549
-No game ran for this video.
+00:00:46.222 --> 00:00:49.582
+A DualSense on the same controller plays the haptics itself,
 
 14
-00:00:52.992 --> 00:00:55.522
+00:00:49.622 --> 00:00:51.592
+and gets none of this rumble.
+
+15
+00:00:52.797 --> 00:00:54.367
+There's nothing else to set.
+
+16
+00:00:54.617 --> 00:00:56.187
+No game ran for this video.
+
+17
+00:00:58.658 --> 00:00:59.588
+That's it.
+
+18
+00:00:59.718 --> 00:01:01.808
 Find more guides at padforge.org.

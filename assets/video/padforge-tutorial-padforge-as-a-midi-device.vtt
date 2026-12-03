@@ -9,53 +9,61 @@ Here's how to play a game controller as a MIDI device in PadForge.
 You're hearing a generated voice.
 
 3
-00:00:08.250 --> 00:00:11.490
-This MIDI controller came from Add Controller's music note,
+00:00:08.250 --> 00:00:09.600
+Click Add Controller.
 
 4
-00:00:11.530 --> 00:00:13.240
-with a DualSense assigned.
+00:00:10.090 --> 00:00:12.260
+Your DualSense is picked, under Driven By.
 
 5
-00:00:13.790 --> 00:00:14.420
-Open it.
+00:00:12.710 --> 00:00:14.200
+Under More Outputs, click MIDI.
 
 6
-00:00:15.600 --> 00:00:19.990
-The bar at the top sets the channel, how many sliders and notes it sends,
+00:00:16.606 --> 00:00:19.306
+PadForge opens its page, at Notes & Controls.
 
 7
-00:00:20.140 --> 00:00:22.750
-where they start, and how hard each note plays.
+00:00:19.346 --> 00:00:24.026
+The sticks and triggers send Control Change messages, shown as these sliders.
 
 8
-00:00:24.125 --> 00:00:26.485
-The sticks and triggers send Control Change messages.
-
-9
-00:00:26.525 --> 00:00:30.015
-These bars move as the pad's sticks do.
-
-10
-00:00:31.250 --> 00:00:33.940
+00:00:24.066 --> 00:00:27.656
 The buttons play notes, starting at middle C.
 
+9
+00:00:29.248 --> 00:00:31.718
+The MIDI Output card sets the channel.
+
+10
+00:00:32.248 --> 00:00:35.058
+Its More holds how many sliders and notes it sends,
+
 11
-00:00:35.245 --> 00:00:39.095
-In your music app, pick PadForge's MIDI port as an input.
+00:00:35.188 --> 00:00:37.798
+where they start, and how hard each note plays.
 
 12
-00:00:39.645 --> 00:00:41.855
-The port needs Windows MIDI Services,
+00:00:39.173 --> 00:00:43.043
+In your music app, pick this controller's MIDI port as an input.
 
 13
-00:00:42.185 --> 00:00:46.095
-and its card in Settings installs it on a PC that doesn't have it.
+00:00:43.573 --> 00:00:48.463
+The port comes from Windows MIDI Services, a row on the Drivers card in Settings.
 
 14
-00:00:46.565 --> 00:00:50.455
-Without it, an Output Port picker sends to a port you already have.
+00:00:49.213 --> 00:00:52.623
+On Windows 11, version 24H2 or later,
 
 15
-00:00:52.850 --> 00:00:55.380
+00:00:52.973 --> 00:00:55.543
+Install on that row sets it up where it's missing.
+
+16
+00:00:56.173 --> 00:00:59.983
+Without it, an Output Port picker sends to a port you already have.
+
+17
+00:01:02.167 --> 00:01:04.677
 Find more guides at padforge.org.

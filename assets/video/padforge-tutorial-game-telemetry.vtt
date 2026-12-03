@@ -13,61 +13,77 @@ and buzz the trigger at the redline.
 You're hearing a generated voice.
 
 4
-00:00:10.125 --> 00:00:13.295
-On the Dashboard, tick Listen for Game Telemetry.
+00:00:10.125 --> 00:00:15.075
+Open Extras, then Game Telemetry, and turn on Listen for Game Telemetry.
 
 5
-00:00:13.925 --> 00:00:15.385
-Leave the game on Auto-Detect,
+00:00:15.585 --> 00:00:17.355
+Leave the game on Auto-Detect.
 
 6
-00:00:15.425 --> 00:00:19.355
-and point the game's telemetry output at this PC and this port.
+00:00:18.625 --> 00:00:21.375
+Under More, set the port the game sends to.
 
 7
-00:00:20.864 --> 00:00:25.674
-The Devices page now lists a Game Telemetry row: speed, RPM,
+00:00:21.885 --> 00:00:25.475
+It starts at the port F1 and the Codemasters games use.
 
 8
-00:00:26.384 --> 00:00:29.334
-pedals, steering and gear, ready to map like a controller.
+00:00:26.045 --> 00:00:29.915
+Then point the game's telemetry output at this PC and that port.
 
 9
-00:00:31.957 --> 00:00:35.587
-For a redline buzz, open the controller's Macros tab,
+00:00:31.163 --> 00:00:35.973
+The Devices page now lists a Game Telemetry row: speed, RPM,
 
 10
-00:00:35.917 --> 00:00:38.687
-add a macro, and set Fire to Custom Expression.
+00:00:36.703 --> 00:00:39.633
+pedals, steering and gear, ready to map like a controller.
 
 11
-00:00:41.057 --> 00:00:42.267
-Add a variable.
+00:00:41.063 --> 00:00:44.843
+For a redline buzz, open the controller, then Macros & Menus.
 
 12
-00:00:42.677 --> 00:00:47.207
-Set its source to Game Telemetry, and pick RPM, as a percent of the maximum.
+00:00:44.883 --> 00:00:48.773
+Add a macro, and set Fire to Custom Expression.
 
 13
-00:00:48.582 --> 00:00:51.372
-In the formula, type a > 95.
+00:00:50.138 --> 00:00:51.348
+Add a variable.
 
 14
-00:00:55.199 --> 00:00:56.649
-Then add an action.
+00:00:51.778 --> 00:00:56.288
+Set its source to Game Telemetry, and pick RPM, as a percent of the maximum.
 
 15
-00:00:57.179 --> 00:01:00.669
-Make it an Adaptive Trigger Effect on the right trigger, and pick Vibration.
+00:00:57.663 --> 00:01:00.473
+In the formula, type a > 95.
 
 16
-00:01:02.149 --> 00:01:07.249
-With a game sending, the trigger buzzes above 95 percent RPM.
+00:01:01.985 --> 00:01:04.875
+Then add an action, and open its Type list.
 
 17
-00:01:07.289 --> 00:01:08.659
-No game ran for this video.
+00:01:05.545 --> 00:01:08.775
+Scroll down to the Rumble group, and pick Adaptive Trigger Effect.
 
 18
-00:01:11.075 --> 00:01:13.605
+00:01:09.345 --> 00:01:12.255
+Keep the right trigger, and set the effect to Vibration.
+
+19
+00:01:13.585 --> 00:01:18.685
+With a game sending, the trigger buzzes above 95 percent RPM.
+
+20
+00:01:18.725 --> 00:01:20.095
+No game ran for this video.
+
+21
+00:01:22.475 --> 00:01:23.405
+That's it.
+
+22
+00:01:23.535 --> 00:01:25.625
 Find more guides at padforge.org.

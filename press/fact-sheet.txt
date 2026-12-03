@@ -184,8 +184,9 @@ padforge-logo.png: Logo with wordmark. 800 x 800 transparent PNG.
 padforge-icon.png: App icon. 571 x 533 transparent PNG.
 
 Film
-PadForge 6.0, 152 seconds, with music and on-screen text and no narration. Landscape 1920 x 1080, portrait 1080 x 1920 and square 1080 x 1080 MP4s at 60 fps: https://padforge.org/press/#film.
+PadForge 6.1, 152 seconds, with music and on-screen text and no narration. Landscape 1920 x 1080, portrait 1080 x 1920 and square 1080 x 1080 MP4s at 60 fps: https://padforge.org/press/#film.
 A narrated version, 2 minutes, with a generated voice, English captions, a transcript and a recording of NVDA reading PadForge, is on the same page.
+The screenshots and the films show PadForge's Sonic the Hedgehog theme. Picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA.
 
 Images are supplied in their original proportions. Product names and artwork
 belong to their respective owners. See the source license and attributions.

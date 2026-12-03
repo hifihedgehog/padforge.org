@@ -5,7 +5,7 @@ WEBVTT
 Here's how to give a game its own profile,
 
 2
-00:00:03.380 --> 00:00:06.670
+00:00:03.400 --> 00:00:06.670
 so PadForge switches to it when the game comes to the front.
 
 3
@@ -13,53 +13,53 @@ so PadForge switches to it when the game comes to the front.
 You're hearing a generated voice.
 
 4
-00:00:10.300 --> 00:00:12.910
+00:00:10.300 --> 00:00:12.850
 Set PadForge up the way you want for the game.
 
 5
-00:00:13.400 --> 00:00:16.350
-Then open the Profiles page, and click Save As.
+00:00:13.300 --> 00:00:14.670
+Then open Profiles.
 
 6
-00:00:19.152 --> 00:00:20.682
-Name it after the game.
+00:00:15.100 --> 00:00:18.670
+On the active profile's card, open More, and pick Save As.
 
 7
-00:00:21.092 --> 00:00:23.102
-Click Browse, and pick the game's program.
+00:00:20.383 --> 00:00:22.033
+Name it after the game.
 
 8
-00:00:23.652 --> 00:00:25.882
-Here, Character Map stands in for a game.
+00:00:22.583 --> 00:00:25.533
+Here, Character Map stands in for a game, and it's running.
 
 9
-00:00:26.092 --> 00:00:26.982
-Then click Save.
+00:00:26.083 --> 00:00:29.713
+Under Games That Load It, click Add a Running Game, and pick its program.
 
 10
-00:00:28.369 --> 00:00:32.059
-Tick Auto-Switch Profiles Based on Foreground Application.
+00:00:30.223 --> 00:00:31.073
+Then click Save.
 
 11
-00:00:32.609 --> 00:00:35.159
-The Foreground line shows the program in front.
+00:00:32.442 --> 00:00:34.812
+Turn on Switch Profiles by Game.
 
 12
-00:00:37.168 --> 00:00:40.838
-Bring the game to the front, and PadForge loads its profile.
+00:00:35.382 --> 00:00:39.372
+The line under the title names the program in front, and the profile it loads.
 
 13
-00:00:41.408 --> 00:00:43.538
-The program's name lights up while it matches.
+00:00:40.667 --> 00:00:44.177
+Bring the game to the front, and PadForge loads its profile.
 
 14
-00:00:45.508 --> 00:00:49.218
+00:00:46.185 --> 00:00:49.895
 Switch to anything else, and PadForge goes back to Default.
 
 15
-00:00:50.128 --> 00:00:52.738
+00:00:50.805 --> 00:00:53.415
 Changes you make save into whichever profile is loaded.
 
 16
-00:00:55.333 --> 00:00:57.843
+00:00:55.150 --> 00:00:57.680
 Find more guides at padforge.org.

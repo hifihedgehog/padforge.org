@@ -1,73 +1,93 @@
 WEBVTT
 
 1
-00:00:00.800 --> 00:00:05.540
+00:00:00.800 --> 00:00:05.560
 Here's how to make two macros in PadForge: a button chord that sends a shortcut,
 
 2
-00:00:05.580 --> 00:00:07.650
+00:00:05.600 --> 00:00:07.670
 and a button that types a message.
 
 3
-00:00:08.240 --> 00:00:09.870
+00:00:08.240 --> 00:00:09.850
 You're hearing a generated voice.
 
 4
-00:00:11.275 --> 00:00:14.885
-Open the controller, go to the Macros tab, and click Add.
+00:00:11.275 --> 00:00:14.855
+Open the controller, and go to Macros & Menus.
 
 5
-00:00:16.710 --> 00:00:18.200
-Name it Task Manager.
+00:00:14.895 --> 00:00:16.605
+Click the + beside Macros.
 
 6
-00:00:19.601 --> 00:00:23.711
-Under Trigger, open Add from List, and pick Gamepad Left Shoulder.
+00:00:17.875 --> 00:00:20.485
+Click the pencil, and name it Task Manager.
 
 7
-00:00:24.121 --> 00:00:26.161
-Open it again, and add Gamepad Right Shoulder.
+00:00:21.850 --> 00:00:25.880
+Under When, open Add from List, and pick Gamepad Left Shoulder.
 
 8
-00:00:26.201 --> 00:00:28.911
-Holding both together is the chord.
+00:00:26.310 --> 00:00:29.590
+Open it again, and add the one just below it, Gamepad Right Shoulder.
 
 9
-00:00:31.136 --> 00:00:33.306
-Add an action, and make it a Key Press.
+00:00:29.630 --> 00:00:32.460
+Holding both together is the chord.
 
 10
-00:00:33.916 --> 00:00:38.366
-In Key Combo, type Control, Shift and Escape, each in curly braces.
+00:00:33.800 --> 00:00:36.070
+Next, under Do, click Add Action.
 
 11
-00:00:38.896 --> 00:00:40.966
-That shortcut opens Task Manager.
+00:00:36.620 --> 00:00:39.570
+Open its Type list, and scroll down to Keyboard & Text.
 
 12
-00:00:44.173 --> 00:00:46.223
-Click Add again for a second macro.
+00:00:41.695 --> 00:00:42.805
+Pick Key Press.
 
 13
-00:00:46.693 --> 00:00:49.463
-Name it Good Game, and give it Gamepad D-Pad Up.
+00:00:43.315 --> 00:00:47.585
+In Key Combo, type Control, Shift and Escape, each in curly braces.
 
 14
-00:00:52.426 --> 00:00:54.316
-Its action is a Text Block.
+00:00:48.155 --> 00:00:50.025
+That shortcut opens Task Manager.
 
 15
-00:00:54.646 --> 00:00:55.636
-Type the message here.
+00:00:51.395 --> 00:00:53.035
+Click the + again for a second macro.
 
 16
-00:00:56.801 --> 00:01:00.641
-Press up on the pad, and PadForge types it out, letter by letter.
+00:00:53.075 --> 00:00:54.515
+Name it Good Game.
 
 17
-00:01:00.681 --> 00:01:03.051
-Both macros save as you go.
+00:00:54.555 --> 00:00:57.865
+Then open Add from List, and scroll down.
 
 18
-00:01:05.225 --> 00:01:07.755
+00:01:01.105 --> 00:01:02.855
+Pick Gamepad D-Pad Up.
+
+19
+00:01:04.621 --> 00:01:07.621
+Add an action, and open its Type list.
+
+20
+00:01:07.661 --> 00:01:09.031
+Scroll to Keyboard & Text.
+
+21
+00:01:10.493 --> 00:01:13.063
+Pick Text Block, and type the message here.
+
+22
+00:01:14.218 --> 00:01:17.208
+Press up on the pad, and PadForge types it out.
+
+23
+00:01:19.508 --> 00:01:22.038
 Find more guides at padforge.org.

@@ -1,105 +1,105 @@
 WEBVTT
 
 1
-00:00:00.800 --> 00:00:05.590
-Here's how to install PadForge, add a virtual controller, and give it your pad.
+00:00:00.800 --> 00:00:05.030
+Here's how to install PadForge, and make your first virtual controller.
 
 2
-00:00:06.120 --> 00:00:07.730
+00:00:05.560 --> 00:00:07.190
 You're hearing a generated voice.
 
 3
-00:00:09.150 --> 00:00:13.300
+00:00:08.600 --> 00:00:12.690
 Download the win-x64 zip from the latest release on GitHub.
 
 4
-00:00:14.030 --> 00:00:17.620
+00:00:13.400 --> 00:00:16.870
 It holds PadForge.exe, and nothing else.
 
 5
-00:00:18.110 --> 00:00:20.400
-Extract it to any folder and run it.
+00:00:17.780 --> 00:00:19.730
+Extract it to any folder, run it,
 
 6
-00:00:20.910 --> 00:00:24.920
-Windows asks for administrator permission each time PadForge starts.
+00:00:19.920 --> 00:00:22.530
+and approve the one prompt for administrator rights.
 
 7
-00:00:26.250 --> 00:00:28.560
-On the Dashboard, click Add Controller.
+00:00:23.867 --> 00:00:26.497
+Plug in your pad, wired or Bluetooth.
 
 8
-00:00:29.875 --> 00:00:31.045
-Pick Xbox.
+00:00:27.207 --> 00:00:32.197
+Until a virtual controller exists, Home is one page, and its card names your pad.
 
 9
-00:00:31.755 --> 00:00:36.025
-Almost every PC game with controller support reads Xbox-style input,
+00:00:32.727 --> 00:00:34.997
+Under What should games see?, click Xbox.
 
 10
-00:00:36.255 --> 00:00:37.585
-so pick it when you're not sure.
+00:00:35.807 --> 00:00:39.097
+Almost every PC game with controller support reads it.
 
 11
-00:00:38.825 --> 00:00:41.675
-Plug in your controller and open the Devices page.
+00:00:40.292 --> 00:00:43.342
+That click makes the controller, and gives it your pad.
 
 12
-00:00:42.305 --> 00:00:45.975
-Select your pad, then click your slot under Virtual Controller Assignment.
+00:00:43.852 --> 00:00:47.142
+The controller shows in the sidebar, and its page opens.
 
 13
-00:00:46.605 --> 00:00:48.395
-Click it again to take the pad off.
+00:00:47.732 --> 00:00:51.942
+The first time, PadForge installs the HIDMaestro driver by itself.
 
 14
-00:00:48.845 --> 00:00:51.795
-You can also drag the pad onto your controller in the sidebar.
+00:00:53.738 --> 00:00:56.738
+Your pad's buttons, sticks and triggers are mapped 1:1,
 
 15
-00:00:52.165 --> 00:00:54.995
-Or take it off, and drag the controller onto the pad.
+00:00:56.778 --> 00:00:58.998
+so the controller is ready to play.
 
 16
-00:00:55.425 --> 00:00:59.235
-The first time, PadForge installs its driver on its own.
+00:00:59.038 --> 00:01:01.358
+Switch to List to see every row.
 
 17
-00:00:59.685 --> 00:01:03.395
-A recognized pad comes mapped, so the slot is ready to play.
+00:01:01.398 --> 00:01:05.508
+Open a row, and its Value shows what the game gets, live.
 
 18
-00:01:06.387 --> 00:01:09.977
-To check it, open the slot's Mappings tab and move a stick.
+00:01:06.838 --> 00:01:10.728
+To give a controller a device yourself, use the Devices page.
 
 19
-00:01:10.427 --> 00:01:13.277
-The Value column shows exactly what the game gets.
+00:01:11.258 --> 00:01:12.248
+Select the pad.
 
 20
-00:01:14.587 --> 00:01:18.497
-If a game reacts twice to every press, it sees both pads.
+00:01:12.618 --> 00:01:15.848
+A click on its controller, under Used By, takes it off.
 
 21
-00:01:19.207 --> 00:01:23.217
-Install HidHide in Settings, then tick Hide from Games on your pad.
+00:01:16.498 --> 00:01:19.628
+Drag the pad onto the controller in the sidebar, and it's back.
 
 22
-00:01:23.707 --> 00:01:26.717
-A pad you assign after the install comes ticked.
+00:01:20.888 --> 00:01:26.558
+If a game reacts twice to every press, it sees both your pad and the virtual one.
 
 23
-00:01:26.987 --> 00:01:29.077
-With no double input, you don't need it.
+00:01:27.188 --> 00:01:30.278
+Install HidHide, from the Drivers group in Settings.
 
 24
-00:01:31.450 --> 00:01:32.360
-That's it.
+00:01:30.908 --> 00:01:34.758
+A pad given to a controller after that is hidden from games already.
 
 25
-00:01:32.510 --> 00:01:34.380
-Your game now sees an Xbox controller.
+00:01:37.083 --> 00:01:38.013
+That's it.
 
 26
-00:01:34.970 --> 00:01:37.160
+00:01:38.143 --> 00:01:40.233
 Find more guides at padforge.org.

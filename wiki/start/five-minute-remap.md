@@ -8,12 +8,12 @@ You need a virtual controller with a physical pad assigned to it. That is
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-five-minute-remap-poster.jpg"
-       aria-label="Video: a five-minute remap, recorded live in PadForge 5.2.0">
-<source src="/assets/video/padforge-tutorial-five-minute-remap.mp4" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-five-minute-remap.vtt" default>
+       poster="/assets/video/padforge-tutorial-five-minute-remap-poster.jpg?v=2"
+       aria-label="Video: a five-minute remap, recorded live in PadForge 6.1.0">
+<source src="/assets/video/padforge-tutorial-five-minute-remap.mp4?v=2" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-five-minute-remap.vtt?v=2" default>
 </video>
-<figcaption>The A and B swap picked from each row's Source list, then a stick deadzone and a trigger's range, recorded live in PadForge 5.2.0 in 1 minute 10 seconds, before PadForge 6 rebuilt the interface, so the screens differ from the steps below. The narration is a generated voice, with English captions. <a href="/assets/video/padforge-tutorial-five-minute-remap-transcript.txt">Read the transcript</a>.</figcaption>
+<figcaption>The A and B swap picked from each row's Source list, then a stick's Deadzone and a trigger's Range in Sticks & Triggers, recorded live in PadForge 6.1.0 in 1 minute 16 seconds. The controller sat on the desk, so no button was pressed during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="/assets/video/padforge-tutorial-five-minute-remap-transcript.txt?v=2">Read the transcript</a>.</figcaption>
 </figure>
 
 ---

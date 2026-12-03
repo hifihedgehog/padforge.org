@@ -1,25 +1,25 @@
 Here's how to aim with gyro and Flick Stick in PadForge. You're hearing a generated voice.
 
-This Keyboard + Mouse controller has a DualSense assigned. Open it, and go to the Gyro tab.
+This Keyboard + Mouse controller has a DualSense on it. Open it, and go to Motion & Touch. The Gyro card is first.
 
-Put the controller down, hands off, and click Calibrate Gyro. The live readout should then sit near zero.
+Put the controller down, hands off, and click Calibrate Gyro. The live rates should then sit near zero.
 
-Below it, Sensitivity sets how far the pointer moves for each turn of the pad.
+Horizontal Sensitivity scales turns to the left and right. Vertical Sensitivity scales tilts up and down.
 
-Further down, Aim Engage Button turns gyro on only while you hold a button. Pick Left Trigger, the aim button in most shooters.
+Open the Engage line. Aim Engage Button turns gyro on only while you hold a button. Pick Gamepad Left Trigger. The gyro guide suggests it for shooters.
 
-On the Mappings tab, click the Mouse X row, and open its source list.
+Go to Keys & Mouse, and switch to List. Open the Mouse X row, then its Source list.
 
-Scroll to Flick Stick, for the right stick, and pick it.
+Scroll to Flick Stick (Right Stick), and pick it.
 
-Then click the Mouse Y row, and open its list.
+Then open the Mouse Y row, and its Source list.
 
-Gyro Pitch sits right after the touchpad inputs, near the end of the list. Pick it.
+Gyro Pitch is in the same list. Pick it.
 
-Now the stick turns you left and right, and tilting the pad aims up and down.
+Now the right stick turns you left and right, and tilting the pad aims up and down.
 
-On the Sticks tab, scroll to the end of the page. Flick Stick has a card of its own there, and its Flick Time sets how long a turn takes.
+In Sticks & Triggers, open the Flick Stick line, under Both Sticks. Flick Time sets how long a flick takes.
 
-Nothing moves while the pad sits on the desk. Pick it up, hold the left trigger, flick the right stick to turn, and tilt the pad to aim.
+Pick the pad up, hold the left trigger, flick the right stick to turn, and tilt the pad to aim.
 
-Find more guides at padforge.org.
+That's it. Find more guides at padforge.org.

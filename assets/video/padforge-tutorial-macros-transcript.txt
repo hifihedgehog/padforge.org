@@ -1,17 +1,23 @@
 Here's how to make two macros in PadForge: a button chord that sends a shortcut, and a button that types a message. You're hearing a generated voice.
 
-Open the controller, go to the Macros tab, and click Add.
+Open the controller, and go to Macros & Menus. Click the + beside Macros.
 
-Name it Task Manager.
+Click the pencil, and name it Task Manager.
 
-Under Trigger, open Add from List, and pick Gamepad Left Shoulder. Open it again, and add Gamepad Right Shoulder. Holding both together is the chord.
+Under When, open Add from List, and pick Gamepad Left Shoulder. Open it again, and add the one just below it, Gamepad Right Shoulder. Holding both together is the chord.
 
-Add an action, and make it a Key Press. In Key Combo, type Control, Shift and Escape, each in curly braces. That shortcut opens Task Manager.
+Next, under Do, click Add Action. Open its Type list, and scroll down to Keyboard & Text.
 
-Click Add again for a second macro. Name it Good Game, and give it Gamepad D-Pad Up.
+Pick Key Press. In Key Combo, type Control, Shift and Escape, each in curly braces. That shortcut opens Task Manager.
 
-Its action is a Text Block. Type the message here.
+Click the + again for a second macro. Name it Good Game. Then open Add from List, and scroll down.
 
-Press up on the pad, and PadForge types it out, letter by letter. Both macros save as you go.
+Pick Gamepad D-Pad Up.
+
+Add an action, and open its Type list. Scroll to Keyboard & Text.
+
+Pick Text Block, and type the message here.
+
+Press up on the pad, and PadForge types it out.
 
 Find more guides at padforge.org.

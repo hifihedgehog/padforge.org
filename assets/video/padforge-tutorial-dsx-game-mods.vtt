@@ -9,49 +9,61 @@ Here's how to run game mods made for DSX with PadForge, with no DSX installed.
 You're hearing a generated voice.
 
 3
-00:00:10.150 --> 00:00:14.710
+00:00:10.150 --> 00:00:14.690
 Fans have written DSX mods that give games like GTA V
 
 4
-00:00:14.750 --> 00:00:17.790
+00:00:14.730 --> 00:00:17.750
 and Red Dead Redemption 2 adaptive triggers and lights.
 
 5
-00:00:17.830 --> 00:00:23.720
-On the Dashboard, find Game Mods, and tick Accept DSX Game Mods.
+00:00:17.790 --> 00:00:22.600
+Open Extras, and under Send It Elsewhere, click Game Mods.
 
 6
-00:00:25.000 --> 00:00:27.370
-Leave the port at 6969.
+00:00:23.130 --> 00:00:25.300
+Turn on Accept DSX Game Mods.
 
 7
-00:00:28.160 --> 00:00:32.590
-DSX and its mods use that port, so close DSX first if it's running.
+00:00:27.117 --> 00:00:31.327
+The status line now reads Listening on port 6969.
 
 8
-00:00:33.918 --> 00:00:37.348
-Some mods check that a program named DSX is running.
+00:00:32.157 --> 00:00:36.887
+DSX and its mods use that port, so close DSX first if it's running.
 
 9
-00:00:37.858 --> 00:00:41.528
-For those, tick Run a DSX.exe Stand-In.
+00:00:38.242 --> 00:00:41.732
+Some mods check that a program named DSX is running.
 
 10
-00:00:42.693 --> 00:00:44.643
-Then start the game with its mod.
+00:00:42.262 --> 00:00:47.272
+For those, open More, and turn on Run a DSX.exe Stand-In.
 
 11
-00:00:45.213 --> 00:00:47.733
-While it sends, this line names the mod and
+00:00:47.622 --> 00:00:49.332
+Leave the port at 6969.
 
 12
-00:00:47.773 --> 00:00:49.903
-the virtual controller its effects reach.
+00:00:51.142 --> 00:00:53.112
+Then start the game with its mod.
 
 13
-00:00:50.473 --> 00:00:52.103
-No game ran for this video.
+00:00:53.682 --> 00:00:56.282
+While it sends, the status line names the mod
 
 14
-00:00:54.517 --> 00:00:57.027
+00:00:56.322 --> 00:00:58.752
+and the virtual controller its effects reach.
+
+15
+00:00:59.322 --> 00:01:01.012
+No game ran for this video.
+
+16
+00:01:03.433 --> 00:01:04.363
+That's it.
+
+17
+00:01:04.493 --> 00:01:06.583
 Find more guides at padforge.org.

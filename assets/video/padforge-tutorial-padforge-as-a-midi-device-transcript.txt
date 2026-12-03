@@ -1,13 +1,11 @@
 Here's how to play a game controller as a MIDI device in PadForge. You're hearing a generated voice.
 
-This MIDI controller came from Add Controller's music note, with a DualSense assigned. Open it.
+Click Add Controller. Your DualSense is picked, under Driven By. Under More Outputs, click MIDI.
 
-The bar at the top sets the channel, how many sliders and notes it sends, where they start, and how hard each note plays.
+PadForge opens its page, at Notes & Controls. The sticks and triggers send Control Change messages, shown as these sliders. The buttons play notes, starting at middle C.
 
-The sticks and triggers send Control Change messages. These bars move as the pad's sticks do.
+The MIDI Output card sets the channel. Its More holds how many sliders and notes it sends, where they start, and how hard each note plays.
 
-The buttons play notes, starting at middle C.
-
-In your music app, pick PadForge's MIDI port as an input. The port needs Windows MIDI Services, and its card in Settings installs it on a PC that doesn't have it. Without it, an Output Port picker sends to a port you already have.
+In your music app, pick this controller's MIDI port as an input. The port comes from Windows MIDI Services, a row on the Drivers card in Settings. On Windows 11, version 24H2 or later, Install on that row sets it up where it's missing. Without it, an Output Port picker sends to a port you already have.
 
 Find more guides at padforge.org.

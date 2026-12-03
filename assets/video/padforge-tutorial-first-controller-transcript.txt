@@ -1,15 +1,15 @@
-Here's how to install PadForge, add a virtual controller, and give it your pad. You're hearing a generated voice.
+Here's how to install PadForge, and make your first virtual controller. You're hearing a generated voice.
 
-Download the win-x64 zip from the latest release on GitHub. It holds PadForge.exe, and nothing else. Extract it to any folder and run it. Windows asks for administrator permission each time PadForge starts.
+Download the win-x64 zip from the latest release on GitHub. It holds PadForge.exe, and nothing else. Extract it to any folder, run it, and approve the one prompt for administrator rights.
 
-On the Dashboard, click Add Controller.
+Plug in your pad, wired or Bluetooth. Until a virtual controller exists, Home is one page, and its card names your pad. Under What should games see?, click Xbox. Almost every PC game with controller support reads it.
 
-Pick Xbox. Almost every PC game with controller support reads Xbox-style input, so pick it when you're not sure.
+That click makes the controller, and gives it your pad. The controller shows in the sidebar, and its page opens. The first time, PadForge installs the HIDMaestro driver by itself.
 
-Plug in your controller and open the Devices page. Select your pad, then click your slot under Virtual Controller Assignment. Click it again to take the pad off. You can also drag the pad onto your controller in the sidebar. Or take it off, and drag the controller onto the pad. The first time, PadForge installs its driver on its own. A recognized pad comes mapped, so the slot is ready to play.
+Your pad's buttons, sticks and triggers are mapped 1:1, so the controller is ready to play. Switch to List to see every row. Open a row, and its Value shows what the game gets, live.
 
-To check it, open the slot's Mappings tab and move a stick. The Value column shows exactly what the game gets.
+To give a controller a device yourself, use the Devices page. Select the pad. A click on its controller, under Used By, takes it off. Drag the pad onto the controller in the sidebar, and it's back.
 
-If a game reacts twice to every press, it sees both pads. Install HidHide in Settings, then tick Hide from Games on your pad. A pad you assign after the install comes ticked. With no double input, you don't need it.
+If a game reacts twice to every press, it sees both your pad and the virtual one. Install HidHide, from the Drivers group in Settings. A pad given to a controller after that is hidden from games already.
 
-That's it. Your game now sees an Xbox controller. Find more guides at padforge.org.
+That's it. Find more guides at padforge.org.

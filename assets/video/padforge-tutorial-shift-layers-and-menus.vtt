@@ -13,77 +13,89 @@ and a ring of commands on a stick with a radial menu.
 You're hearing a generated voice.
 
 4
-00:00:11.500 --> 00:00:14.650
-On the controller's Mappings tab, click Shift Layer.
+00:00:11.500 --> 00:00:12.830
+Open the controller.
 
 5
-00:00:16.561 --> 00:00:18.951
-Name the layer, then pick what turns it on.
+00:00:13.260 --> 00:00:15.770
+In Mappings, switch to List, and click Add Layer.
 
 6
-00:00:19.381 --> 00:00:20.631
-Here, it's the left shoulder.
+00:00:17.150 --> 00:00:19.240
+The Shift Layer window opens.
 
 7
-00:00:22.472 --> 00:00:25.072
-Hold keeps the layer on while you hold the button.
+00:00:19.830 --> 00:00:23.280
+Name the layer, then pick the input that holds it, under Held With.
 
 8
-00:00:25.112 --> 00:00:30.212
-Tick Inherit Unmapped Targets, so every button you leave alone keeps its usual job.
+00:00:23.730 --> 00:00:25.100
+Here, it's the left shoulder.
 
 9
-00:00:30.252 --> 00:00:31.702
-Then save.
+00:00:26.884 --> 00:00:29.284
+Set Unmapped Controls to Fall Through to Base,
 
 10
-00:00:32.947 --> 00:00:35.597
-The layer gets its own tab above the grid.
+00:00:29.324 --> 00:00:32.614
+so every button you leave alone keeps its usual job.
 
 11
-00:00:36.047 --> 00:00:38.917
-A row you bind on it works only while the layer is on.
+00:00:32.984 --> 00:00:33.794
+Then save.
 
 12
-00:00:40.190 --> 00:00:41.620
-Now the Menus tab.
+00:00:35.134 --> 00:00:38.404
+The layer gets a chip in the row of layers, after Base.
 
 13
-00:00:41.790 --> 00:00:42.400
-Click Add.
+00:00:38.934 --> 00:00:41.824
+A row you bind on it works only while the layer is on.
 
 14
-00:00:43.640 --> 00:00:47.570
-The new menu is a radial ring on the right stick, with four cells.
+00:00:43.106 --> 00:00:44.976
+Now Macros & Menus.
 
 15
-00:00:49.132 --> 00:00:51.342
-Give each cell a label and a binding.
+00:00:45.326 --> 00:00:46.676
+Click the + beside Menus.
 
 16
-00:00:51.772 --> 00:00:52.742
-This one says Map.
+00:00:48.056 --> 00:00:52.586
+The new menu is a radial ring, steered with the right stick, with four cells.
 
 17
-00:00:54.477 --> 00:00:57.387
-Open its binding list, and choose Controller Button.
+00:00:53.316 --> 00:00:56.366
+Opens With is empty, so pushing the stick opens it.
 
 18
-00:00:57.737 --> 00:00:59.867
-Then pick the button it presses: Back.
+00:00:57.543 --> 00:01:00.513
+Click a cell's pencil to give it a name and an action.
 
 19
-00:01:01.152 --> 00:01:04.372
-With the pad in hand, hold the left shoulder for the layer,
+00:01:00.963 --> 00:01:01.893
+This one says Map.
 
 20
-00:01:04.412 --> 00:01:06.842
-and push the right stick to open the menu.
+00:01:04.877 --> 00:01:07.347
+Open Action, and choose Controller Button.
 
 21
-00:01:07.412 --> 00:01:09.922
-Point at a cell, and click the stick to fire it.
+00:01:07.797 --> 00:01:09.727
+Then pick the button it presses: Back.
 
 22
-00:01:12.217 --> 00:01:14.727
+00:01:11.002 --> 00:01:14.222
+With the pad in hand, hold the left shoulder for the layer,
+
+23
+00:01:14.262 --> 00:01:16.692
+and push the right stick to open the menu.
+
+24
+00:01:17.262 --> 00:01:19.772
+Point at a cell, and click the stick to fire it.
+
+25
+00:01:22.050 --> 00:01:24.560
 Find more guides at padforge.org.

@@ -1,53 +1,81 @@
 WEBVTT
 
 1
-00:00:00.800 --> 00:00:05.330
-Here's how PadForge keeps itself up to date, and where you remove its drivers.
+00:00:00.800 --> 00:00:05.070
+Here's how PadForge keeps itself up to date, and where its drivers are.
 
 2
-00:00:06.000 --> 00:00:07.610
+00:00:05.480 --> 00:00:07.110
 You're hearing a generated voice.
 
 3
-00:00:09.025 --> 00:00:11.815
-Open Settings, and find the Updates card.
+00:00:08.525 --> 00:00:11.055
+Open Settings, and search for Updates.
 
 4
-00:00:12.385 --> 00:00:16.795
-PadForge checks GitHub 20 seconds after it starts, then every 12 hours.
+00:00:11.745 --> 00:00:15.155
+Check for Updates Automatically is on, unless you turn it off.
 
 5
-00:00:18.443 --> 00:00:20.493
-Click Check Now to look right away.
+00:00:15.845 --> 00:00:20.395
+PadForge then checks GitHub 20 seconds after it starts, and every 12 hours.
 
 6
-00:00:21.103 --> 00:00:22.433
-When a newer version is out,
+00:00:21.725 --> 00:00:23.775
+Click Check Now to look right away.
 
 7
-00:00:22.723 --> 00:00:25.733
-Install and Restart puts it in place, and starts it again.
+00:00:24.405 --> 00:00:25.735
+When a newer version is out,
 
 8
-00:00:27.329 --> 00:00:30.299
-Or turn on Install Updates Automatically,
+00:00:26.025 --> 00:00:29.575
+Install and Restart puts it in place, and starts PadForge again.
 
 9
-00:00:30.609 --> 00:00:33.659
-and a new version goes in the next time PadForge starts.
+00:00:30.850 --> 00:00:34.000
+Or turn on Install Updates Automatically.
 
 10
-00:00:37.934 --> 00:00:40.104
-Further down are the driver cards.
+00:00:34.590 --> 00:00:36.790
+A new version then downloads in the background,
 
 11
-00:00:40.574 --> 00:00:46.544
-Uninstall removes a driver, HIDMaestro and BthPS3 included.
+00:00:36.830 --> 00:00:39.600
+and goes in the next time PadForge starts.
 
 12
-00:00:47.274 --> 00:00:50.004
-PadForge installs them again when something needs them.
+00:00:41.163 --> 00:00:43.673
+Clear the search, and open the Drivers group.
 
 13
-00:00:52.325 --> 00:00:54.855
+00:00:44.263 --> 00:00:48.013
+It holds one card, with a row for each driver: HidHide,
+
+14
+00:00:48.283 --> 00:00:53.753
+HIDMaestro, BthPS3 Bluetooth, Windows MIDI Services and SteamVR.
+
+15
+00:00:55.343 --> 00:00:57.453
+Uninstall removes a driver.
+
+16
+00:00:58.103 --> 00:01:00.993
+HidHide stays locked while a device is still hidden,
+
+17
+00:01:01.203 --> 00:01:06.753
+and BthPS3 waits while a PlayStation controller is connected over Bluetooth.
+
+18
+00:01:07.603 --> 00:01:10.893
+HIDMaestro's Uninstall first lists what it left on the PC,
+
+19
+00:01:11.323 --> 00:01:14.033
+and the next virtual controller installs it again.
+
+20
+00:01:15.492 --> 00:01:18.002
 Find more guides at padforge.org.

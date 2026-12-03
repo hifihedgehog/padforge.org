@@ -5,7 +5,7 @@ WEBVTT
 Here's what to do when a game reacts twice to every press,
 
 2
-00:00:03.880 --> 00:00:06.010
+00:00:03.880 --> 00:00:05.990
 or sees no controller at all.
 
 3
@@ -17,65 +17,81 @@ You're hearing a generated voice.
 If every press counts twice,
 
 5
-00:00:11.525 --> 00:00:15.985
+00:00:11.405 --> 00:00:15.295
 the game reads both your pad and PadForge's virtual controller.
 
 6
-00:00:16.025 --> 00:00:17.275
+00:00:16.005 --> 00:00:17.215
 HidHide fixes that.
 
 7
-00:00:17.665 --> 00:00:19.705
-Open Settings and find the HidHide Driver card.
+00:00:17.525 --> 00:00:19.335
+Open Settings, and go to Drivers.
 
 8
-00:00:19.745 --> 00:00:24.915
-Install it there if it's missing, and keep Hide Devices from Games on.
+00:00:20.025 --> 00:00:22.175
+HidHide has a row on the Drivers card.
 
 9
-00:00:26.150 --> 00:00:30.640
-Then open the Devices page, select your pad, and tick Hide from Games.
+00:00:22.565 --> 00:00:24.215
+Install it there if it's missing.
 
 10
-00:00:32.052 --> 00:00:35.252
-A Bluetooth pad that a game or Steam opened first
+00:00:25.625 --> 00:00:28.495
+Its options sit in a fold at the foot of the card.
 
 11
-00:00:35.292 --> 00:00:38.392
-stays visible to it until the pad reconnects.
+00:00:29.045 --> 00:00:31.795
+Open it, and keep Hide Devices from Games on.
 
 12
-00:00:38.432 --> 00:00:41.242
-Turn the pad off and on, or restart the game.
+00:00:33.025 --> 00:00:36.035
+Then open the Devices page, and select your pad.
 
 13
-00:00:41.772 --> 00:00:43.682
-If Steam starts before PadForge,
+00:00:36.865 --> 00:00:39.655
+Scroll to its Settings card, and turn on Hide from Games.
 
 14
-00:00:44.172 --> 00:00:47.462
-turn on Keep Devices Cloaked Between Launches, in Settings.
+00:00:41.050 --> 00:00:44.230
+A Bluetooth pad that a game or Steam opened first
 
 15
-00:00:48.902 --> 00:00:52.032
-If a game sees no controller, check the Dashboard.
+00:00:44.270 --> 00:00:47.370
+stays visible to it until the pad reconnects.
 
 16
-00:00:52.582 --> 00:00:56.352
-The controller's flame should be lit, and the engine should say Forging.
+00:00:47.410 --> 00:00:50.160
+Turn the pad off and on, or restart the game.
 
 17
-00:00:57.042 --> 00:01:01.112
-Some games look for controllers only when they start, so restart the game.
+00:00:50.710 --> 00:00:52.600
+If Steam starts before PadForge,
 
 18
-00:01:02.401 --> 00:01:06.501
-If the Devices page is empty, try another port or cable,
+00:00:53.130 --> 00:00:56.860
+turn on Keep Devices Cloaked Between Launches, in the same fold.
 
 19
-00:01:06.541 --> 00:01:10.431
-and connect a Bluetooth pad in Windows before you start PadForge.
+00:00:58.175 --> 00:01:01.045
+If a game sees no controller, check Home.
 
 20
-00:01:12.642 --> 00:01:16.552
+00:01:01.535 --> 00:01:04.725
+The engine reads Forging, and so does the controller's card.
+
+21
+00:01:05.295 --> 00:01:09.465
+Some games look for controllers only when they start, so restart the game.
+
+22
+00:01:10.725 --> 00:01:14.745
+If the Devices page is empty, try another port or cable,
+
+23
+00:01:14.785 --> 00:01:19.835
+and pair a Bluetooth pad in the Windows Bluetooth settings, before you start PadForge.
+
+24
+00:01:22.208 --> 00:01:26.118
 Find more fixes under Troubleshooting, at padforge.org.

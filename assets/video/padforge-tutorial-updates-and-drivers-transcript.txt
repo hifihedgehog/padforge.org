@@ -1,11 +1,13 @@
-Here's how PadForge keeps itself up to date, and where you remove its drivers. You're hearing a generated voice.
+Here's how PadForge keeps itself up to date, and where its drivers are. You're hearing a generated voice.
 
-Open Settings, and find the Updates card. PadForge checks GitHub 20 seconds after it starts, then every 12 hours.
+Open Settings, and search for Updates. Check for Updates Automatically is on, unless you turn it off. PadForge then checks GitHub 20 seconds after it starts, and every 12 hours.
 
-Click Check Now to look right away. When a newer version is out, Install and Restart puts it in place, and starts it again.
+Click Check Now to look right away. When a newer version is out, Install and Restart puts it in place, and starts PadForge again.
 
-Or turn on Install Updates Automatically, and a new version goes in the next time PadForge starts.
+Or turn on Install Updates Automatically. A new version then downloads in the background, and goes in the next time PadForge starts.
 
-Further down are the driver cards. Uninstall removes a driver, HIDMaestro and BthPS3 included. PadForge installs them again when something needs them.
+Clear the search, and open the Drivers group. It holds one card, with a row for each driver: HidHide, HIDMaestro, BthPS3 Bluetooth, Windows MIDI Services and SteamVR.
+
+Uninstall removes a driver. HidHide stays locked while a device is still hidden, and BthPS3 waits while a PlayStation controller is connected over Bluetooth. HIDMaestro's Uninstall first lists what it left on the PC, and the next virtual controller installs it again.
 
 Find more guides at padforge.org.

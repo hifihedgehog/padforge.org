@@ -1,20 +1,20 @@
 Here's how to put a second layout on one controller with a shift layer, and a ring of commands on a stick with a radial menu. You're hearing a generated voice.
 
-On the controller's Mappings tab, click Shift Layer.
+Open the controller. In Mappings, switch to List, and click Add Layer.
 
-Name the layer, then pick what turns it on. Here, it's the left shoulder.
+The Shift Layer window opens. Name the layer, then pick the input that holds it, under Held With. Here, it's the left shoulder.
 
-Hold keeps the layer on while you hold the button. Tick Inherit Unmapped Targets, so every button you leave alone keeps its usual job. Then save.
+Set Unmapped Controls to Fall Through to Base, so every button you leave alone keeps its usual job. Then save.
 
-The layer gets its own tab above the grid. A row you bind on it works only while the layer is on.
+The layer gets a chip in the row of layers, after Base. A row you bind on it works only while the layer is on.
 
-Now the Menus tab. Click Add.
+Now Macros & Menus. Click the + beside Menus.
 
-The new menu is a radial ring on the right stick, with four cells.
+The new menu is a radial ring, steered with the right stick, with four cells. Opens With is empty, so pushing the stick opens it.
 
-Give each cell a label and a binding. This one says Map.
+Click a cell's pencil to give it a name and an action. This one says Map.
 
-Open its binding list, and choose Controller Button. Then pick the button it presses: Back.
+Open Action, and choose Controller Button. Then pick the button it presses: Back.
 
 With the pad in hand, hold the left shoulder for the layer, and push the right stick to open the menu. Point at a cell, and click the stick to fire it.
 

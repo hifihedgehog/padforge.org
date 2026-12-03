@@ -5,57 +5,77 @@ WEBVTT
 Here's how to bring a Steam Input layout from the Steam Workshop into PadForge.
 
 2
-00:00:05.860 --> 00:00:07.490
+00:00:05.860 --> 00:00:07.510
 You're hearing a generated voice.
 
 3
-00:00:08.925 --> 00:00:13.075
-First, open Settings, and tick Enable Community Configs.
+00:00:08.925 --> 00:00:13.275
+On the Profiles page, click Get Profiles, and open the Community tab.
 
 4
-00:00:13.585 --> 00:00:16.855
-PadForge then contacts Steam's servers only when you search,
+00:00:14.600 --> 00:00:17.180
+Community Configs is off until you turn it on,
 
 5
-00:00:17.185 --> 00:00:19.495
-open a config, or check for updates.
+00:00:17.220 --> 00:00:19.960
+here, or in Settings, under Data & Privacy.
 
 6
-00:00:21.116 --> 00:00:25.866
-On the Profiles page, click Browse Community Configs, and search for your game.
+00:00:20.000 --> 00:00:23.760
+PadForge then contacts Steam only when you act,
 
 7
-00:00:27.785 --> 00:00:29.995
-Its configs are listed by rating.
+00:00:23.800 --> 00:00:26.770
+such as when you search or open a config.
 
 8
-00:00:30.505 --> 00:00:32.395
-A chip narrows them to your controller.
+00:00:29.405 --> 00:00:31.375
+Search for your game, and pick it.
 
 9
-00:00:32.945 --> 00:00:35.315
-Open one to read its translation manifest.
+00:00:32.455 --> 00:00:34.665
+Its configs are listed by rating.
 
 10
-00:00:37.195 --> 00:00:39.665
-Clean rows carry over as they are.
+00:00:35.155 --> 00:00:37.005
+A chip narrows them to your controller.
 
 11
-00:00:40.175 --> 00:00:41.445
-Partial ones work with a difference.
+00:00:37.515 --> 00:00:39.085
+Click one to see what comes across.
 
 12
-00:00:42.175 --> 00:00:44.785
-Skipped ones are left out, and each row says why.
+00:00:40.894 --> 00:00:43.344
+Clean rows carry over as they are.
 
 13
-00:00:46.281 --> 00:00:47.711
-Click Save Profile.
+00:00:43.874 --> 00:00:45.144
+Partial ones work with a difference.
 
 14
-00:00:48.301 --> 00:00:53.031
-The new profile has no controller yet, so assign yours, and link the game's program.
+00:00:45.874 --> 00:00:48.484
+Skipped ones are left out, and each row says why.
 
 15
-00:00:55.442 --> 00:00:57.952
+00:00:49.819 --> 00:00:51.309
+Click Save Profile.
+
+16
+00:00:51.779 --> 00:00:55.229
+Then assign your own controller to every pad the import made.
+
+17
+00:00:55.719 --> 00:00:57.469
+To load the profile with its game,
+
+18
+00:00:57.759 --> 00:01:00.969
+open the card's More menu, pick Edit, and add the game.
+
+19
+00:01:02.992 --> 00:01:03.922
+That's it.
+
+20
+00:01:04.052 --> 00:01:06.142
 Find more guides at padforge.org.

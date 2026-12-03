@@ -1,13 +1,13 @@
 Here's how to make a DualSense look like an Xbox controller to your games. You're hearing a generated voice.
 
-On the Dashboard, click Add Controller, and pick Xbox.
+Turn on your DualSense, by cable or Bluetooth. With no controller made yet, Home names it, and asks what games should see. Click Xbox.
 
-Turn on your DualSense, by cable or Bluetooth, and open the Devices page. Drag the DualSense onto the new controller in the sidebar.
+PadForge makes the controller, gives it the DualSense, and opens its page. It knows the DualSense, so it maps it for you. Switch to List. Cross drives A, Circle drives B, Square drives X, and Triangle drives Y. The sticks, triggers and D-pad go where an Xbox pad has them.
 
-PadForge knows the DualSense, so it maps it for you. Open the controller's Mappings tab. Cross drives A, Circle drives B, Square X, and Triangle Y. The sticks, triggers and D-pad go where an Xbox pad has them.
+Games now see an Xbox controller. A game's rumble still shakes the DualSense.
 
-Games now see an Xbox controller, and show Xbox prompts. A game's rumble still shakes the DualSense.
+You can also do it yourself. On the Devices page, select the DualSense. A click on its controller, under Used By, takes it off. Drag the DualSense onto the controller in the sidebar, and it's back.
 
-If a game also sees the DualSense itself, tick Hide from Games on its panel in Devices. Once HidHide is installed, PadForge ticks it for you.
+If a game also sees the DualSense itself, turn on Hide from Games, in its Settings card. Once HidHide is installed, PadForge turns it on for you.
 
 That's it. Find more guides at padforge.org.

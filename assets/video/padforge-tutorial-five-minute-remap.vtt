@@ -13,61 +13,77 @@ quiet a drifting stick, and make a trigger reach full sooner.
 You're hearing a generated voice.
 
 4
-00:00:09.925 --> 00:00:13.135
-Open your controller's page, then its Mappings tab.
+00:00:09.925 --> 00:00:12.115
+Open your controller from the sidebar.
 
 5
-00:00:13.645 --> 00:00:16.935
-Each row is one output the game sees, and A comes first.
+00:00:12.725 --> 00:00:14.475
+Its page opens on Mappings.
 
 6
-00:00:18.269 --> 00:00:20.129
-To make your pad's B button drive A,
+00:00:15.065 --> 00:00:17.855
+With the pad in hand, click a control on the picture,
 
 7
-00:00:20.169 --> 00:00:24.049
-click the A row, open its Source list, and pick B.
+00:00:18.045 --> 00:00:20.235
+then press the input that should drive it.
 
 8
-00:00:24.089 --> 00:00:25.399
-It takes effect at once.
+00:00:21.400 --> 00:00:23.290
+Without the pad, use the list.
 
 9
-00:00:27.126 --> 00:00:29.246
-Do the same on the B row, and pick A.
+00:00:23.760 --> 00:00:24.410
+Switch to List.
 
 10
-00:00:29.286 --> 00:00:31.776
-The swap is done, and there is no save step.
+00:00:24.880 --> 00:00:28.110
+Each row is one output the game sees, and A comes first.
 
 11
-00:00:33.051 --> 00:00:35.721
-With the pad in hand, the record button is quicker.
+00:00:29.740 --> 00:00:31.580
+To make the pad's B button drive A,
 
 12
-00:00:36.291 --> 00:00:38.161
-Click it, then press the button you want.
+00:00:31.620 --> 00:00:35.300
+click the A row, open its Source list, and pick B.
 
 13
-00:00:42.012 --> 00:00:47.242
-On the Sticks tab, raise Deadzone X and Y a little, to ignore a drifting stick.
+00:00:35.340 --> 00:00:36.290
+It works at once.
 
 14
-00:00:47.832 --> 00:00:50.722
-The circle beside them shows the stick before and after.
+00:00:39.578 --> 00:00:41.698
+Do the same on the B row, and pick A.
 
 15
-00:00:52.066 --> 00:00:55.356
-On the Triggers tab, pull the right end of Range in,
+00:00:41.738 --> 00:00:44.228
+The swap is done, and there is no save step.
 
 16
-00:00:55.566 --> 00:00:58.016
-and the trigger reads full before it bottoms out.
+00:00:45.503 --> 00:00:47.843
+For a drifting stick, open Sticks & Triggers.
 
 17
-00:01:00.342 --> 00:01:03.952
-Each change works at once, and PadForge saves it for you.
+00:00:47.883 --> 00:00:51.943
+Raise the stick's Deadzone a little, just enough to stop the drift.
 
 18
-00:01:04.302 --> 00:01:06.432
+00:00:51.983 --> 00:00:56.373
+It sets both axes, and the preview draws it as a circle.
+
+19
+00:00:57.728 --> 00:01:00.918
+On a trigger's card, pull the right end of Range in,
+
+20
+00:01:01.128 --> 00:01:03.578
+and the trigger reads full before it bottoms out.
+
+21
+00:01:05.775 --> 00:01:09.385
+Each change works at once, and PadForge saves it for you.
+
+22
+00:01:09.735 --> 00:01:11.865
 Find more guides at padforge.org.

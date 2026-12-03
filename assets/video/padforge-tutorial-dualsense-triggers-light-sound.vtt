@@ -1,61 +1,73 @@
 WEBVTT
 
 1
-00:00:00.800 --> 00:00:03.570
-Here's how to set a DualSense's adaptive triggers,
+00:00:00.800 --> 00:00:06.010
+Here's how to set a DualSense's adaptive triggers, lightbar and speaker in PadForge.
 
 2
-00:00:03.940 --> 00:00:06.010
-lightbar, and speaker in PadForge.
-
-3
-00:00:06.680 --> 00:00:08.290
+00:00:06.700 --> 00:00:08.290
 You're hearing a generated voice.
 
+3
+00:00:09.700 --> 00:00:13.040
+This Xbox controller has a DualSense on it.
+
 4
-00:00:09.700 --> 00:00:13.210
-Open the controller, and go to the Adaptive Triggers tab.
+00:00:13.080 --> 00:00:14.700
+Open it, and go to Rumble & Haptics.
 
 5
-00:00:14.516 --> 00:00:16.306
-Pick an effect for each trigger.
+00:00:14.740 --> 00:00:17.670
+The Adaptive Triggers card is there.
 
 6
-00:00:17.056 --> 00:00:19.726
-Weapon is a soft pull into a firm click, like a gun.
+00:00:19.295 --> 00:00:21.035
+Open the left trigger's picker,
 
 7
-00:00:21.554 --> 00:00:24.124
-Range sets where the effect starts and ends.
+00:00:21.075 --> 00:00:24.805
+and pick Weapon: a soft pull into a firm click, like a gun.
 
 8
-00:00:24.834 --> 00:00:26.644
-Strength sets how hard it pushes back.
+00:00:26.120 --> 00:00:28.690
+Range sets where the effect starts and ends.
 
 9
-00:00:27.999 --> 00:00:30.849
-On the Lighting tab, Mode sets the lightbar.
+00:00:29.400 --> 00:00:31.210
+Strength sets how hard it pushes back.
 
 10
-00:00:31.399 --> 00:00:33.529
-Rainbow Cycle turns it through every color.
+00:00:32.470 --> 00:00:35.930
+In Lights & Sound, the Lighting card's Mode sets the lightbar.
 
 11
-00:00:34.926 --> 00:00:37.996
-On the Audio tab, tick Mirror System Audio,
+00:00:35.970 --> 00:00:37.770
+Player Number is the default.
 
 12
-00:00:38.346 --> 00:00:40.856
-and the PC's sound plays from the pad's speaker.
+00:00:37.810 --> 00:00:41.260
+Rainbow Cycle turns it through every color.
 
 13
-00:00:42.201 --> 00:00:46.811
-A game that drives the triggers or the lightbar itself takes over while it runs.
+00:00:42.570 --> 00:00:47.200
+On the Audio card, turn on Mirror System Audio to the Controller Speaker,
 
 14
-00:00:47.261 --> 00:00:48.631
-Pick up the pad to feel it.
+00:00:47.490 --> 00:00:49.860
+and the PC's sound plays from the pad.
 
 15
-00:00:50.883 --> 00:00:53.393
+00:00:51.145 --> 00:00:55.815
+A game that drives the triggers or the lightbar itself takes over while it runs.
+
+16
+00:00:56.305 --> 00:00:57.955
+Pick up the pad to feel the trigger.
+
+17
+00:01:00.350 --> 00:01:01.280
+That's it.
+
+18
+00:01:01.410 --> 00:01:03.500
 Find more guides at padforge.org.

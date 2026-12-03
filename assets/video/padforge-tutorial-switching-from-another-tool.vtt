@@ -1,61 +1,89 @@
 WEBVTT
 
 1
-00:00:00.800 --> 00:00:03.670
+00:00:00.800 --> 00:00:03.650
 Here's how to move to PadForge from Steam Input,
 
 2
-00:00:04.060 --> 00:00:08.210
-DS4Windows, reWASD, or SimHub, one game at a time.
+00:00:04.060 --> 00:00:08.950
+DS4Windows, reWASD, DSX, or SimHub, one game at a time.
 
 3
-00:00:08.720 --> 00:00:10.310
+00:00:09.500 --> 00:00:11.070
 You're hearing a generated voice.
 
 4
-00:00:11.700 --> 00:00:12.870
+00:00:12.500 --> 00:00:13.690
 First, back up.
 
 5
-00:00:13.300 --> 00:00:16.850
-On the Profiles page, Export saves the profile you're working on.
+00:00:14.160 --> 00:00:17.710
+On the Profiles page, a profile card's More menu holds Export.
 
 6
-00:00:18.100 --> 00:00:19.730
+00:00:20.125 --> 00:00:21.755
 Coming from Steam Input?
 
 7
-00:00:20.380 --> 00:00:22.930
-Browse Community Configs imports a Workshop layout.
+00:00:22.345 --> 00:00:26.235
+Get Profiles brings in a Steam Workshop layout, on its Community tab.
 
 8
-00:00:27.031 --> 00:00:28.961
-Give every input one owner.
+00:00:28.109 --> 00:00:33.269
+From DS4Windows, reWASD, or DSX, open Import a File here,
 
 9
-00:00:29.671 --> 00:00:32.101
-Stop the old tool for that game, and in Settings,
+00:00:33.309 --> 00:00:36.099
+or drag the tool's own file onto your profiles.
 
 10
-00:00:32.511 --> 00:00:34.801
-let HidHide hide the real pad from games.
+00:00:36.889 --> 00:00:38.739
+Here, it's a DSX profile.
 
 11
-00:00:36.181 --> 00:00:39.231
-Then rebuild in layers: the controller type,
+00:00:40.084 --> 00:00:44.734
+The preview marks every binding Clean, Partial, or Skipped, with its reason.
 
 12
-00:00:39.441 --> 00:00:41.691
-then the mappings, then layers and macros.
+00:00:45.344 --> 00:00:47.774
+Click Import, and the profile joins your list.
 
 13
-00:00:42.441 --> 00:00:44.671
-Test each one in the game before the next.
+00:00:49.531 --> 00:00:50.401
+Load it.
 
 14
-00:00:45.906 --> 00:00:50.896
-Keep the old tool and its setup until PadForge does everything the game needs.
+00:00:50.631 --> 00:00:52.361
+Then, on the Devices page,
 
 15
-00:00:53.300 --> 00:00:55.810
+00:00:52.771 --> 00:00:55.901
+give your controller to the profile's controller, under Used By.
+
+16
+00:00:57.725 --> 00:00:59.655
+Give every input one owner.
+
+17
+00:01:00.325 --> 00:01:04.035
+Stop the old tool for that game, and check that Hide from Games is on,
+
+18
+00:01:04.185 --> 00:01:06.575
+so games see only PadForge's controller.
+
+19
+00:01:08.037 --> 00:01:13.787
+Then fill the gaps by hand, in layers: mappings, then shift layers, then macros.
+
+20
+00:01:14.477 --> 00:01:17.947
+Keep the old tool until PadForge does everything the game needs.
+
+21
+00:01:20.233 --> 00:01:21.163
+That's it.
+
+22
+00:01:21.293 --> 00:01:23.383
 Find more guides at padforge.org.

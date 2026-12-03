@@ -9,57 +9,77 @@ Here's how to make a DualSense look like an Xbox controller to your games.
 You're hearing a generated voice.
 
 3
-00:00:08.425 --> 00:00:11.595
-On the Dashboard, click Add Controller, and pick Xbox.
+00:00:08.425 --> 00:00:11.145
+Turn on your DualSense, by cable or Bluetooth.
 
 4
-00:00:13.566 --> 00:00:18.416
-Turn on your DualSense, by cable or Bluetooth, and open the Devices page.
+00:00:11.185 --> 00:00:15.545
+With no controller made yet, Home names it, and asks what games should see.
 
 5
-00:00:19.166 --> 00:00:21.816
-Drag the DualSense onto the new controller in the sidebar.
+00:00:15.585 --> 00:00:16.815
+Click Xbox.
 
 6
-00:00:25.912 --> 00:00:29.672
-PadForge knows the DualSense, so it maps it for you.
+00:00:18.300 --> 00:00:23.240
+PadForge makes the controller, gives it the DualSense, and opens its page.
 
 7
-00:00:29.712 --> 00:00:32.352
-Open the controller's Mappings tab.
+00:00:23.280 --> 00:00:26.080
+It knows the DualSense, so it maps it for you.
 
 8
-00:00:32.392 --> 00:00:36.152
-Cross drives A, Circle drives B, Square X, and Triangle Y.
+00:00:26.120 --> 00:00:27.520
+Switch to List.
 
 9
-00:00:36.192 --> 00:00:40.442
-The sticks, triggers and D-pad go where an Xbox pad has them.
+00:00:27.560 --> 00:00:32.580
+Cross drives A, Circle drives B, Square drives X, and Triangle drives Y.
 
 10
-00:00:41.848 --> 00:00:45.818
-Games now see an Xbox controller, and show Xbox prompts.
+00:00:32.620 --> 00:00:36.410
+The sticks, triggers and D-pad go where an Xbox pad has them.
 
 11
-00:00:46.368 --> 00:00:48.678
-A game's rumble still shakes the DualSense.
+00:00:38.194 --> 00:00:40.524
+Games now see an Xbox controller.
 
 12
-00:00:49.998 --> 00:00:52.768
-If a game also sees the DualSense itself,
+00:00:40.934 --> 00:00:43.184
+A game's rumble still shakes the DualSense.
 
 13
-00:00:53.138 --> 00:00:55.588
-tick Hide from Games on its panel in Devices.
+00:00:44.494 --> 00:00:46.264
+You can also do it yourself.
 
 14
-00:00:56.378 --> 00:00:59.648
-Once HidHide is installed, PadForge ticks it for you.
+00:00:46.814 --> 00:00:49.304
+On the Devices page, select the DualSense.
 
 15
-00:01:01.825 --> 00:01:02.755
-That's it.
+00:00:49.854 --> 00:00:52.964
+A click on its controller, under Used By, takes it off.
 
 16
-00:01:02.885 --> 00:01:04.975
+00:00:53.574 --> 00:00:57.104
+Drag the DualSense onto the controller in the sidebar, and it's back.
+
+17
+00:00:58.369 --> 00:01:01.059
+If a game also sees the DualSense itself,
+
+18
+00:01:01.429 --> 00:01:03.999
+turn on Hide from Games, in its Settings card.
+
+19
+00:01:04.609 --> 00:01:08.059
+Once HidHide is installed, PadForge turns it on for you.
+
+20
+00:01:10.408 --> 00:01:11.338
+That's it.
+
+21
+00:01:11.468 --> 00:01:13.558
 Find more guides at padforge.org.

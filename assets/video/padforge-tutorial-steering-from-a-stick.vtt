@@ -1,57 +1,61 @@
 WEBVTT
 
 1
-00:00:00.800 --> 00:00:03.120
-Here's how to steer with a thumbstick in PadForge,
+00:00:00.800 --> 00:00:03.320
+Here's how PadForge lets a thumbstick steer,
 
 2
-00:00:03.160 --> 00:00:05.890
+00:00:03.360 --> 00:00:05.770
 for driving games when you have no wheel.
 
 3
-00:00:06.420 --> 00:00:08.050
+00:00:06.260 --> 00:00:07.870
 You're hearing a generated voice.
 
 4
-00:00:09.450 --> 00:00:12.140
-Open the controller, and go to the Sticks tab.
+00:00:09.275 --> 00:00:11.775
+Open the controller, and go to Sticks & Triggers.
 
 5
-00:00:12.610 --> 00:00:14.240
-Each stick has a Steering section.
+00:00:11.815 --> 00:00:15.225
+Each stick's card has a Steering part, under More.
 
 6
-00:00:15.939 --> 00:00:19.149
+00:00:17.873 --> 00:00:21.063
 Steering Mode starts on Off, which keeps it a normal stick.
 
 7
-00:00:19.619 --> 00:00:20.149
+00:00:21.553 --> 00:00:22.063
 Pick Winding.
 
 8
-00:00:21.514 --> 00:00:24.624
+00:00:23.448 --> 00:00:26.578
 Now turning the stick around winds a virtual wheel.
 
 9
-00:00:25.474 --> 00:00:30.424
+00:00:27.408 --> 00:00:32.358
 Wind Range is the travel from lock to lock: 900 degrees, two and a half turns.
 
 10
-00:00:31.839 --> 00:00:36.569
-Ease off the stick, and the wheel unwinds toward center, at the Unwind Rate.
+00:00:34.114 --> 00:00:36.124
+Wind Power curves the output.
 
 11
-00:00:38.294 --> 00:00:40.624
-Angle to Axis is the other mode.
+00:00:36.674 --> 00:00:40.944
+Ease off the stick, and the wheel unwinds toward center, at the Unwind Rate.
 
 12
-00:00:41.114 --> 00:00:45.404
-The stick's angle maps straight to one axis, and letting go drops it to center.
+00:00:42.756 --> 00:00:46.736
+Angle to Axis is the other mode, for X or for Y.
 
 13
-00:00:46.769 --> 00:00:50.099
-With the pad in hand, turn the stick in circles to steer.
+00:00:46.776 --> 00:00:51.106
+The stick's angle sets that axis directly, and letting go drops it to center.
 
 14
-00:00:52.467 --> 00:00:54.977
+00:00:52.506 --> 00:00:55.836
+With the pad in hand, turn the stick in circles to steer.
+
+15
+00:00:58.192 --> 00:01:00.702
 Find more guides at padforge.org.
