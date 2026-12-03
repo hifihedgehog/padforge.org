@@ -917,3 +917,16 @@ a { color: inherit; text-decoration: none; }
 .give b { color: var(--text-1); }
 .give a { color: var(--ember-hot); }
 .give-small { margin-top: 0.6rem; font-size: 0.875rem; color: var(--text-3); }
+
+/* What people say: reviews and players' posts, each with its source */
+.quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+.quote { margin: 0; display: flex; flex-direction: column; gap: 1.1rem; padding: 1.5rem; background: var(--card); border: 1px solid var(--card-edge); border-top-color: var(--card-edge-top); border-radius: var(--radius); }
+.quote blockquote { margin: 0; }
+.quote blockquote p { margin: 0; color: var(--text-1); font-size: 1.05rem; line-height: 1.55; }
+.quote figcaption { margin-top: auto; display: flex; align-items: center; gap: 0.75rem; color: var(--text-2); font-size: 0.9rem; line-height: 1.45; }
+.quote figcaption img { width: 36px; height: 36px; border-radius: 8px; flex: none; object-fit: contain; }
+.quote figcaption img.quote-badge { width: auto; height: 40px; border-radius: 0; }
+.quote figcaption b { color: var(--text-1); font-weight: 600; }
+.quote figcaption a { color: var(--text-2); text-decoration: underline; text-underline-offset: 2px; }
+.quote figcaption a:hover { color: var(--ember-lift); }
+.quotes-more { margin: 1.75rem auto 0; max-width: 46rem; text-align: center; color: var(--text-2); }
