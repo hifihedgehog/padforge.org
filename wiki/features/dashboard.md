@@ -21,7 +21,7 @@ Home is the top entry of the sidebar. Top to bottom it shows:
 
 While no virtual controller exists, Home shows its [first page](#before-the-first-controller) in place of all of them.
 
-The on/off switches of the extras ride the active [profile](../guides/profiles.md), in two shapes. The Motion Server, Game Mods, Game Telemetry, Web Controller, Touchpad Overlay, Screen Overlay, Crosshair and Magnifier settings, the Touch Controller switch and the pad it shows, the DSX.exe stand-in switch, the Overlays page's seven switches, its Device Kinds and its Duration and Output, the Motion Server, Game Mods, Game Telemetry and Web Controller ports, the touchpad overlay's opacity and place, and Game Telemetry's game, forward port and Full Speed are stored in every profile and follow it on each switch. The custom telemetry formats are one list for every profile. The head-tracking UDP and FreeTrack switches are stored as opinions: a profile records one only when you change the switch while that profile is active, a profile with no opinion leaves the switch alone on a profile switch, and the global setting stands until some profile has one. Remote Link and Auto-Reconnect stay global, since a link between two PCs is not a per-game setting. Enable OpenXR Headset Input stays global too, and so do the Web Controller's plain HTTP settings and access code. The Twitch Chat switch, channel and **Who Approves !claim** are global as well, so a profile switch never opens or closes the chat connection. The plain address runs only while the Web Controller runs, so a profile that turns the Web Controller off closes both of its ports.
+The on/off switches of the extras ride the active [profile](../guides/profiles.md), in two shapes. The Motion Server, Game Mods, Game Telemetry, Web Controller, Touchpad Overlay, Screen Overlay, Crosshair and Magnifier settings, the Touch Controller switch and the pad it shows, the DSX.exe stand-in switch, the Overlays page's seven switches, its Device Kinds and its Duration and Output, the Motion Server, Game Mods, Game Telemetry and Web Controller ports, the touchpad overlay's opacity and place, and Game Telemetry's game, forward port and Full Speed are stored in every profile and follow it on each switch. The custom telemetry formats are one list for every profile. The head-tracking UDP and FreeTrack switches are stored as opinions: a profile records one only when you change the switch while that profile is active, a profile with no opinion leaves the switch alone on a profile switch, and the global setting stands until some profile has one. Remote Link and Auto-Reconnect stay global, since a link between two PCs is not a per-game setting. Remote Play stays global as well, with its switch, its devices and its pause. While it is on, a profile switch leaves the Web Controller's port where it is, so a phone keeps the address it knows. Enable OpenXR Headset Input stays global too, and so do the Web Controller's plain HTTP settings and access code. The Twitch Chat switch, channel and **Who Approves !claim** are global as well, so a profile switch never opens or closes the chat connection. The plain address runs only while the Web Controller runs, so a profile that turns the Web Controller off closes both of its ports. While Remote Play is on, the main one stays open for it.
 
 Driver install status is on the driver cards of the [Settings](settings.md) page. See [Driver Management](driver-management.md).
 
@@ -132,7 +132,7 @@ Home goes back to this page when the last controller is deleted.
 
 ## Extras in Use
 
-Under the cards, **Extras in Use** lists each extra that is on as a tile: its symbol, its name, "On." with its live status, and a button that opens the extra's page. The Web Controller's tile adds **Show QR**, which opens its page too. A line under the tiles says how many more extras there are, for example "9 more in Extras. An extra is off until you turn it on.", with Extras as a link.
+Under the cards, **Extras in Use** lists each extra that is on as a tile: its symbol, its name, "On." with its live status, and a button that opens the extra's page. The tiles of the Web Controller and of Remote Play add **Show QR**, which opens the extra's page too. A line under the tiles says how many more extras there are, for example "9 more in Extras. An extra is off until you turn it on.", with Extras as a link.
 
 While no extra is on, the heading reads **Extras** and the section holds one line, "Optional features. Each one stays out of the way until you turn it on.", and an **Open Extras** button.
 
@@ -142,11 +142,12 @@ While no extra is on, the heading reads **Extras** and the section holds one lin
 
 ![The Extras catalog: the tiles in four groups, each with its switch and its status line](../images/extras-catalog.png)
 
-**Extras** is its own sidebar entry, after Profiles. Its catalog holds fifteen tiles in four groups, with a count such as "3 of 15 on" in its head. Each tile has a switch at its corner that turns the extra on or off without leaving the catalog. A click anywhere else on the tile opens the extra's page.
+**Extras** is its own sidebar entry, after Profiles. Its catalog holds sixteen tiles in four groups, with a count such as "3 of 16 on" in its head. Each tile has a switch at its corner that turns the extra on or off without leaving the catalog. A click anywhere else on the tile opens the extra's page.
 
 | Group | Extra | Tile line | Full page |
 |-------|-------|-----------|-----------|
 | More Ways to Play | Web Controller | Use a phone or tablet as a controller. | [Web Controller](../guides/web-controller.md) |
+| More Ways to Play | Remote Play | Play this PC’s games on a phone, tablet or another PC. | [Remote Play](remote-play.md) |
 | More Ways to Play | Head Tracking | Look around with a head tracker or VR headset. | [Head Tracking](head-tracking.md) |
 | More Ways to Play | Game Telemetry | Map speed, pedals and gears from driving games. | [Game Telemetry](game-telemetry.md) |
 | More Ways to Play | Twitch Chat | Let viewers press buttons by typing in chat. | [Twitch Chat](twitch-chat.md) |
@@ -167,6 +168,10 @@ Every extra's page has the same frame: **Extras / *name*** to go back (Alt+Left,
 ### Web Controller
 
 The page's switch is **Enable Web Controller Server**. **Connect a Phone** shows the QR code and the address with **Copy Address**, and **Phones** lists the phones connected ("No phones connected." while none is). **More** holds **Web Controller Port** (default `8080`), **Also Serve Plain HTTP**, **Plain HTTP Port** (default `8081`), **This PC Only**, **Access Code** with **New Code**, and the **Plain HTTP Address** with its own **Copy Address**. See [Web Controller](../guides/web-controller.md).
+
+### Remote Play
+
+The page's switch is **Enable Remote Play**. The status card says whether a device can watch and who does, with **Pause**, **Resume** and **Stop All**. **Connect a Phone, Tablet or PC** shows the QR code and the address with **Copy Address**. **Waiting for You** holds the devices that ask, while one does, and **Watching Now** the ones that watch, each with **Stop** and **Stop and Block**. **Devices** lists the ones you have answered for, each with **Control This PC**, its permission and **Remove**. **More** holds **Automatic Virtual Controller** and **Web Controller Port**, the same setting as on the Web Controller's page. See [Remote Play](remote-play.md).
 
 ### Head Tracking
 
@@ -244,7 +249,7 @@ A transparent window above other programs that shows a picture, a timer, the tim
 - [Devices](devices.md): view physical controllers and assign them to controllers.
 - [Settings](settings.md): engine options, appearance, drivers.
 - [Profiles](../guides/profiles.md): per-app profile switching.
-- [Web Controller](../guides/web-controller.md), [Remote Link](../guides/remote-link.md), [Head Tracking](head-tracking.md), [Game Telemetry](game-telemetry.md), [Twitch Chat](twitch-chat.md), [Game Mods](game-mods.md), [DSU Motion Server](../reference/dsu-motion-server.md), [Screen Overlay](screen-overlay.md), [Crosshair](crosshair.md), [Magnifier](magnifier.md): the extras.
+- [Web Controller](../guides/web-controller.md), [Remote Play](remote-play.md), [Remote Link](../guides/remote-link.md), [Head Tracking](head-tracking.md), [Game Telemetry](game-telemetry.md), [Twitch Chat](twitch-chat.md), [Game Mods](game-mods.md), [DSU Motion Server](../reference/dsu-motion-server.md), [Screen Overlay](screen-overlay.md), [Crosshair](crosshair.md), [Magnifier](magnifier.md): the extras.
 - [Menus](../guides/menus.md): the radial and touch menus the Menu Overlay draws.
 
 ---

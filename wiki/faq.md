@@ -284,6 +284,10 @@ The card, in the **Rumble & Haptics** section, also drives the physical device a
 
 ## Phones, browsers and Remote Link
 
+### Can I see and play this PC's games on my phone?
+
+Yes, with [Remote Play](features/remote-play.md) on the same network. The phone's browser shows the PC's screen and plays its sound, with a controller over the picture. Nothing is installed on the phone, and you allow each device on the PC. The [Web Controller](guides/web-controller.md) is the controller alone, without the picture.
+
 ### Are Browser Gamepad, phone motion and Web Menus the same thing?
 
 No. **Browser Gamepad** forwards a controller paired to the phone. Phone motion reads the phone's own sensors and needs the HTTPS address. **Web Menus** shows a slot's Touch Grid menus as tiles to tap. More: [Browser Gamepad](guides/web-controller.md#browser-gamepad-a-controller-paired-to-the-phone).

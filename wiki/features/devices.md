@@ -417,6 +417,12 @@ A phone that opens the web controller's [Web Menus](../guides/web-controller.md#
 
 ---
 
+## Remote Play devices
+
+A phone, tablet or computer that opens [Remote Play](remote-play.md) shows up as a row typed **Gamepad**, named **Remote Play:** and the device's name, as in **Remote Play: Sam (iPhone)**. The row carries the pad on its screen or the controller connected to it, whichever plays. A device that starts to watch gets a new Xbox 360 controller, unless one of your virtual controllers uses it already or **Automatic Virtual Controller** is off on the Remote Play page.
+
+---
+
 ## Touch Controller
 
 With **Show Touch Controller** on, on the Touch Controller page of [Extras](dashboard.md#touch-controller), a row named **Touch Controller** and typed **Gamepad** carries the pad drawn on the touch screen. Every pad you build plays through this one row, so one assignment and one mapping serve them all. The row is online while a pad shows and stays listed when the pad goes. PadForge feeds it, so it has no hiding rows, no Force Raw Joystick Mode and no **Submit Device Mapping**. See [Touch Controller](touch-controller.md).
@@ -648,7 +654,7 @@ By default, PadForge uses SDL3's gamepad layer for known gamepads. SDL3 translat
 ### How to turn it on
 
 1. Select the device's row
-2. In the panel, open **Details** (the switch shows for gamepad-type devices only. It is hidden for sources with no Windows HID path: web controller clients, the touchpad overlay, the Touch Controller, MIDI devices, NFC readers, microphones, the Hidden Buttons, System Motion, Head Tracker, VR Controller, Logitech G-Keys, keyboard screen, and Novint Falcon rows, and pads reaching this PC over Remote Link. A device that already has Force Raw Joystick Mode on shows the switch whatever its type or source, so you can turn it off.)
+2. In the panel, open **Details** (the switch shows for gamepad-type devices only. It is hidden for sources with no Windows HID path: web controller clients, Remote Play devices, the touchpad overlay, the Touch Controller, MIDI devices, NFC readers, microphones, the Hidden Buttons, System Motion, Head Tracker, VR Controller, Logitech G-Keys, keyboard screen, and Novint Falcon rows, and pads reaching this PC over Remote Link. A device that already has Force Raw Joystick Mode on shows the switch whatever its type or source, so you can turn it off.)
 3. Turn on **Force Raw Joystick Mode (Bypass Gamepad Remapping)**
 4. Saved right away. Persists across restarts.
 
@@ -757,7 +763,7 @@ Sets how much physical travel (1-100%) maps to full output, with one slider per 
 ### HidHide switch grayed out or missing
 
 - **Grayed out**: HidHide is not installed. Install it from [Driver Management](driver-management.md).
-- **Missing**: the device has no Windows HID path to hide (web controller clients, the touchpad overlay, the Touch Controller, MIDI devices, NFC readers, microphones, the Hidden Buttons, System Motion, Head Tracker, VR Controller, Logitech G-Keys, keyboard screen, Novint Falcon, Game Telemetry, Twitch Chat, Lighting and Haptics rows, pads reaching this PC over Remote Link), or it is a merged row such as "All Keyboards (Merged)", which stands for many devices and has no HID instance of its own. HidHide cannot cloak either kind, so the switch is left out instead of shown disabled. An analog keyboard row has no switch either, since hiding its analog interface would hide it from the vendor's own software, which a Razer keyboard needs before it reports at all.
+- **Missing**: the device has no Windows HID path to hide (web controller clients, Remote Play devices, the touchpad overlay, the Touch Controller, MIDI devices, NFC readers, microphones, the Hidden Buttons, System Motion, Head Tracker, VR Controller, Logitech G-Keys, keyboard screen, Novint Falcon, Game Telemetry, Twitch Chat, Lighting and Haptics rows, pads reaching this PC over Remote Link), or it is a merged row such as "All Keyboards (Merged)", which stands for many devices and has no HID instance of its own. HidHide cannot cloak either kind, so the switch is left out instead of shown disabled. An analog keyboard row has no switch either, since hiding its analog interface would hide it from the vendor's own software, which a Razer keyboard needs before it reports at all.
 - **Also missing**: a USB keyboard or mouse switched with **Use Only in PadForge**, and a precision touchpad row. Their card holds **Restore the Windows Driver**, **Give Back to Windows** or **Use Only in PadForge** instead. See [Use Only in PadForge](#use-only-in-padforge).
 
 ---

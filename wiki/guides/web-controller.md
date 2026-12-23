@@ -4,7 +4,7 @@
 
 Open the address PadForge shows on its **Web Controller** page from a phone, tablet, or another networked device. The tab shows up on the [Devices](../features/devices.md) page as a real input device, ready to assign to any [slot](../features/controller-slots.md).
 
-Useful for an extra controller, a phone as a second pad, or touchscreen play on a tablet. Each page takes the colors of PadForge's [theme](../features/themes.md) when it loads, and never the theme's picture. A page already open keeps its colors until it loads again.
+Useful for an extra controller, a phone as a second pad, or touchscreen play on a tablet. To see the PC's screen on the phone as well, use [Remote Play](../features/remote-play.md). Each page takes the colors of PadForge's [theme](../features/themes.md) when it loads, and never the theme's picture. A page already open keeps its colors until it loads again.
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
@@ -67,9 +67,9 @@ The web controller is built into PadForge. Nothing extra to install. The phone o
 
 | Requirement | Details |
 |-------------|---------|
-| **Port** | TCP 8080 (default), set as **Web Controller Port** on the Web Controller page, under **More**. 1024 to 65535. |
-| **Firewall** | Every time the server starts, PadForge rewrites its "PadForge Web Controller" inbound rule to allow the port in use. The [plain HTTP address](#plain-http-address) gets a rule of its own, "PadForge Web Controller (HTTP)", which PadForge removes when that address stops or is set to This PC Only. Third-party firewalls may need a manual TCP allow rule for each port. |
-| **Max clients** | 16 browser tabs at once |
+| **Port** | TCP 8080 (default), set as **Web Controller Port** on the Web Controller page, under **More**. 1024 to 65535. [Remote Play](../features/remote-play.md) uses the same port and has the setting on its page too. While Remote Play is on, a profile switch leaves the port as it is. |
+| **Firewall** | Every time the server starts, PadForge rewrites its "PadForge Web Controller" inbound rule to allow the port in use. The [plain HTTP address](#plain-http-address) gets a rule of its own, "PadForge Web Controller (HTTP)", which PadForge removes when that address stops or is set to This PC Only. Remote Play's picture goes out on UDP at the main port's number and has a third rule, "PadForge Remote Play". Third-party firewalls may need a manual TCP allow rule for each port. |
+| **Max clients** | 16 browser tabs at once, the controllers of Remote Play included |
 
 **Can't reach the URL?**
 
@@ -77,7 +77,7 @@ The web controller is built into PadForge. Nothing extra to install. The phone o
 - Confirm the firewall allows port 8080
 - Try a different port if 8080 is already in use. While the switch is on and the engine runs, PadForge checks the port again every 3 seconds and starts the controller once the other program lets it go
 
-Stopping PadForge stops the server.
+Stopping PadForge stops the server. The switch stops the Web Controller's pages alone: while Remote Play is on, its page stays at the same address.
 
 ---
 
@@ -239,7 +239,7 @@ The page can read the phone's own gyroscope and accelerometer and stream them to
 
 Browsers only hand out sensor readings over a secure connection. PadForge binds a self-signed certificate and serves the controller over **HTTPS** whenever that binding succeeds, which needs PadForge running elevated. If the binding fails it falls back to plain HTTP, and everything except the phone sensors and Browser Gamepad's keep-the-screen-on request still works. The **Connect a Phone** card then says why under the address. When another program's certificate holds the port, choosing another port brings HTTPS back.
 
-Because the certificate is self-signed, the phone shows a one-time warning the first time it connects. Accept it and the connection is remembered.
+Because the certificate is self-signed, the phone shows a warning the first time it connects. Accept it and the browser remembers that for a while, Chrome for a week. [The warning in your browser](../features/remote-play.md#the-warning-in-your-browser) has the steps for each browser.
 
 Motion is off until you ask for it. When the page is served over HTTPS and the browser exposes the sensors, a **Motion** button appears in the bottom right corner of any gamepad layout. It turns ember while motion is sent. Tap it to start streaming and tap it again to stop. Browsers that ask permission for the sensors, Safari on iOS among them, ask on that tap, so there the button is required, not optional. The Touchpad page has no motion button.
 
@@ -279,6 +279,8 @@ The page sends nothing and takes no client slot. Up to four open at once. See [T
 Browsers expose the motion sensors only over HTTPS, so a layout opened on the plain address on a touch device shows **Motion needs HTTPS**, or **Motion: open over HTTPS** when PadForge also serves HTTPS. A tunnel or proxy that serves HTTPS makes the page secure again, so motion works there as long as the browser offers the sensors and the proxy carries the controller's connection as well as the page.
 
 Plain HTTP is unencrypted. Anyone who can watch the network sees the input and the access code. Across the internet, use a tunnel or proxy that adds HTTPS.
+
+[Remote Play](../features/remote-play.md) opens on the plain address too, at `/play?code=` and the access code, while the Web Controller is on. A browser gets no key there to be recognized by, so PadForge asks about the device each time, and **New Code** ends its picture. A tunnel or proxy carries that page and not the picture, which goes straight from the PC to the device.
 
 The [Browser Gamepad](#browser-gamepad-a-controller-paired-to-the-phone) page's request to keep the screen on needs HTTPS as well, and a browser that blocks cookies loads the first page and nothing after it.
 
@@ -338,6 +340,7 @@ The refresh works around an iOS Safari bug. On iOS, the connection fails on the 
 ## Related pages
 
 - [Home](../features/dashboard.md): the Web Controller tile while the server is on.
+- [Remote Play](../features/remote-play.md): the PC's picture and sound in the same browser, with a controller over it.
 - [Devices](../features/devices.md): see the web controller's row and assign it to a slot.
 - [Twitch Chat](../features/twitch-chat.md): the controller picture for an OBS browser source.
 - [Controller Slots](../features/controller-slots.md): create a virtual controller for the web controller to feed.

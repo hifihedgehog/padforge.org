@@ -66,7 +66,9 @@ Consent tells you which program is asking. It is no barrier against software alr
 
 ### The question card
 
-The card sits at the bottom right of the screen PadForge's window is on, above other windows. It takes no focus, so it never pulls you out of a game, and it never raises PadForge's window. Its buttons ignore clicks and keys that PadForge itself sends while a program drives it. To answer from the keyboard, use the same question in **Waiting for You** on the Automation page. An answer in either place ends the question in both.
+The card sits at the bottom right of the screen PadForge's window is on, above other windows. It takes no focus, so it never pulls you out of a game, and it never raises PadForge's window. Its buttons ignore clicks and keys that PadForge itself sends while a program drives it, and while a device of [Remote Play](remote-play.md) is a controller here or may control this PC. To answer from the keyboard, use the same question in **Waiting for You** on the Automation page. An answer in either place ends the question in both.
+
+A device that asks to watch this PC through Remote Play comes up on the same card. Its question is listed on the Remote Play page.
 
 The card shows one question at a time, with **1 of 3** while more wait, and the time left: **No answer in 1:45 counts as no.** A program may have three questions waiting, and all programs ten. It hides while a PadForge dialog is open and comes back with the time it had left.
 
@@ -89,7 +91,7 @@ For a setting, the card names the setting and the value it would take. For an ex
 
 ### What only you can do
 
-Some controls no program can reach at any level: the whole Automation page, its approvals and the windows it opens, the question card, the Plugins page's own controls, the web and network switches and their cards, **Answer From Another Device** and its pairing window, the address the controller database downloads from, access codes such as the Web Controller's, the review of a problem recording and **What to Record**, the path of the settings file, and the connected mark in the title bar. A program that tries is refused, and **Activity** shows **Only you can change this**.
+Some controls no program can reach at any level: the whole Automation page, its approvals and the windows it opens, the question card, the Plugins page's own controls, the web and network switches and their cards, **Answer From Another Device** and its pairing window, the address the controller database downloads from, access codes such as the Web Controller's, what gives a device of Remote Play its rights (the answer to its question, **Resume**, **Stop and Block** and the whole **Devices** card), the review of a problem recording and **What to Record**, the path of the settings file, and the connected mark in the title bar. A program that tries is refused, and **Activity** shows **Only you can change this**.
 
 ---
 
@@ -137,6 +139,8 @@ The first time output is held during a program's session, **Activity** shows one
 ## The connected mark
 
 While any program other than a plugin is connected, a small mark in the title bar, between the profile switcher and the window buttons, shows how many. It shows a globe while one of them came from the web, and a network sign while one is an [assistant on this network](assistants.md#assistants-on-this-network). Hover it to see who is connected, and click it to open Automation. It is hidden on Home and on the Automation page, where a card already names who is connected.
+
+Devices that watch this PC through Remote Play have a mark of their own beside it. See [See who is watching](remote-play.md#see-who-is-watching).
 
 ---
 

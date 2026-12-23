@@ -194,6 +194,8 @@ Keeps PadForge running when you click the window's close button or press Alt+F4.
 
 Keeps the tray icon visible while the window is open, so **Show PadForge** and **Exit** in its menu are always one click away. Off by default. Pair it with **Close to System Tray** to quit from the tray without closing the window first.
 
+While a device watches this PC through [Remote Play](remote-play.md), the tray icon has a red dot, its tip names the device, and its menu has **Stop Remote Play**.
+
 ### Start Minimized
 
 Opens PadForge minimized to the taskbar. Combine with **Minimize to System Tray** for a launch with only a tray icon.

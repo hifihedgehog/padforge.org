@@ -54,6 +54,8 @@ Set Default to your general layout, like a standard Xbox pad for platformers. Ma
 
 > **Important.** Changes you make on any page (Home, a controller's page, Extras, etc.) save into the profile that is loaded right now.
 
+[Remote Play](../features/remote-play.md) belongs to the PC, and no profile changes its switch, its devices or a pause. A profile does hold a **Web Controller Port**, the port Remote Play uses too. While Remote Play is on, a profile switch leaves that port as it is, so a device that is watching keeps its picture.
+
 ---
 
 ## Auto-switch on app focus

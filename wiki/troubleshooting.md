@@ -859,6 +859,7 @@ If PadForge has not crashed there is no `crash.log`, and that is normal.
 | DSU port in use | Close the other program, and the server starts within 3 seconds, or change the port |
 | Web controller disconnected | Same network, check firewall, change the port on the Web Controller page |
 | iOS Safari drops the web controller | Keep Safari in the foreground or install the page as a PWA |
+| Remote Play opens and shows no picture | Allow UDP on the web port in your firewall, leave a guest Wi-Fi, turn off a VPN. See [Remote Play](features/remote-play.md#troubleshooting) |
 | Remote Link PC not appearing | Same network, enable on both, allow firewall, or connect by address |
 | Remote Link pairing fails | Codes must match on both screens, then retry the handshake |
 | Remote Link device missing after pairing | Check the pairing is active, assign the shared device to a controller |
