@@ -337,7 +337,7 @@ The Web Controller extra.
 
 ### Remote Play
 
-The Remote Play extra, in `DashboardViewModel.RemotePlay.cs`.
+The Remote Play extra. Its two settings are in `DashboardViewModel.cs`, its page and the questions that wait are in `DashboardViewModel.RemotePlay.cs`.
 
 | Member | Type | Default | Description |
 |--------|------|---------|-------------|
@@ -874,7 +874,7 @@ The page follows `RemotePlaySessions` and its store. `Attach` joins it to them o
 | `StopAllCommand` / `IsWatched` | Stops everyone who watches. |
 | `Waiting` / `HasWaiting` | The devices that ask, as `RequestItem`s, oldest first. |
 | `Watching` | A `RemotePlayWatcherItem` for each device that watches: `Name`, `Line` (its address and since when, and that its connection dropped), `StopCommand`, and `BlockCommand` with `CanBlock`, which is false for a device PadForge cannot know again. |
-| `Devices` / `HasDevices` | A `RemotePlayDeviceItem` for each device the user answered for: `Name`, `Line` (when it last watched), `Control`, `Choice` in `Choices` (Always Allow, Ask Every Time, Never Allow) and `RemoveCommand`. A change counts at once. |
+| `Devices` / `HasDevices` | A `RemotePlayDeviceItem` for each device the store keeps: `Name`, `Line` (that it watches now, or when it last did), `Control`, `Choice` in `Choices` (Always Allow, Ask Every Time, Never Allow) and `RemoveCommand`. A change counts at once. |
 | `Address` / `HasAddress`, `Qr` / `HasQr`, `CopyAddressCommand` | What a device opens, its QR code and Copy. `ShowAddress` sets them, with the reason when there is no address. |
 | `IsWithoutHttps` | The address is plain HTTP, so PadForge cannot recognize a device. |
 | `ShowHeldPort` | Internal. Another program or Windows holds the UDP port. 0 clears it. |

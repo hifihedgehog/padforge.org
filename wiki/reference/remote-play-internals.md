@@ -85,7 +85,7 @@ The `Host` rule keeps out a page on another site whose name was pointed at this 
 
 ### The browser's key
 
-A browser is known again by the cookie `PadForgePlay`. It holds 32 random bytes as 43 characters, for `/play` alone, for 400 days, `HttpOnly`, `Secure` and `SameSite=Lax`. PadForge keeps nothing of a new key until the user has answered for the device, and then its SHA-256 hash alone. Over plain HTTP the page sets no cookie, so the user is asked each time.
+A browser is known again by the cookie `PadForgePlay`. It holds 32 random bytes as 43 characters, for `/play` alone, for 400 days, `HttpOnly`, `Secure` and `SameSite=Lax`. PadForge keeps nothing of a new key until the user allows the device or blocks it, and then its SHA-256 hash alone. Over plain HTTP the page sets no cookie, so the user is asked each time.
 
 `Lax` is there for links. Under `Strict`, a link to the page from a chat would come without the cookie, and the page would put a new key in place of the one the user allowed.
 
@@ -183,7 +183,7 @@ The three permissions are `RemotePlayPermission.Ask`, `Always` and `Never`, whic
 
 `RequestCard` comes up over whatever the user is doing, so a press on it counts only once the question has stood for the double-click time. While a dialog of PadForge is open the card stays hidden, and its time runs on.
 
-`Stop` ends one session and remembers its token, so a page that was away at that moment does not come back by itself. `Refused`, `Stopped` and `Blocked` end the device's pad with the picture. `StopPlain` ends every session that came by the plain address, for a new access code. `Pause` ends everything and refuses every device until its time is over.
+`Stop` ends one session and remembers its token, so a page that was away at that moment does not come back by itself. `Refused`, `Stopped` and `Blocked` end the device's pad with the picture. `StopPlain` ends every session that came by the plain address. That happens for a new access code, and when the listener starts without that address or with one that only this PC can open. `Pause` ends everything and refuses every device until its time is over.
 
 `Changed` and `PauseChanged` are raised on the thread that made the change. The interface goes over to its own thread before it reads `Entries`.
 
@@ -372,9 +372,9 @@ A profile holds a web port. While Remote Play is on, a profile switch leaves the
 
 The switch asks the user first, as every setting of class Asks does. The address, **Pause**, **Stop All** and each **Stop** are free. What gives a right belongs to the user: the answers on a card, **Resume**, **Stop and Block** and everything on the **Devices** card. `PadForge.Tests/ReachSnapshot.json` lists the class of each control.
 
-Two guards back that up. A control that gives a right carries `common:OwnOutputGuard.Refuses="True"`. `ProgramInputGate` then leaves out clicks and keys that PadForge itself makes, while a program drives PadForge, while a device that watches has a pad here or may control this PC, and for 3 seconds after PadForge's own touch. Without it, a phone's pad with a mouse mapping could press **Allow** for the next phone.
+Two guards back that up. A control that gives a right carries `common:OwnOutputGuard.Refuses="True"`. `ProgramInputGate` then leaves out clicks and keys that PadForge itself makes, while a program drives PadForge, while a device of Remote Play has a pad here, while one that watches may control this PC, and for 3 seconds after PadForge's own touch. Without it, a phone's pad with a mouse mapping could press **Allow** for the next phone.
 
-A program that undoes its own changes cannot turn Remote Play on again that way: `AssistantUndoStore.UndoNewestOf` refuses the undo. **Undo** on the **Activity** card is the user's own press and puts everything back. See [Driving PadForge with a Program](../features/automation.md).
+A program that undoes its own changes cannot turn Remote Play on again that way: `AssistantUndo.UndoNewestOf` refuses the undo. **Undo** on the **Activity** card is the user's own press and puts everything back. See [Driving PadForge with a Program](../features/automation.md).
 
 ---
 
@@ -425,12 +425,12 @@ No harness in the repository drives a real browser.
 
 ## What must not break
 
-- Nothing runs while nobody watches: no thread, no timer, no capture, no open UDP port.
+- While nobody watches there is no thread of Remote Play, no capture, no encoder and no open UDP port. All that may run is a one-shot timer, a card's or a pause's for example.
 - The lock order, and no waiting in a member of `IRemotePlayStream`.
 - No token goes to the socket inside a `PageSocket`.
 - The capture keeps a device of its own.
 - One viewer's encoder trouble stays that viewer's.
-- The browser's key travels over HTTPS alone and is kept as a hash. Nothing of a request is logged.
+- The browser's key travels over HTTPS alone and is kept as a hash. Of all that a page sends, only its pad's name may reach the log.
 - The checks of `Host` and `Origin` in `Judge`.
 - Each control that gives a right refuses PadForge's own output and belongs to the user in the reach catalog.
 - `RemotePlayWeb.Files` follows what `play.html` links, `ENDS` follows `RemotePlayEnd`, and `play_client.js` has the names of `RemotePlayView`.

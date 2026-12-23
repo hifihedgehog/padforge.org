@@ -104,11 +104,11 @@ When a device asks to watch, a card comes up at the bottom right of the screen t
 | On the card | What it does |
 |---|---|
 | **Let It Control This PC Too** | Gives the device the right to control this PC, beside its own controller. Clear the box for a device that should only watch and play. |
-| **Remember for This Device** | Keeps your answer. With **Allow** the device watches from now on without asking. With **Don’t Allow** it is turned away from now on without asking. While the box is empty, PadForge asks each time. |
+| **Remember for This Device** | Keeps your answer. With **Allow** the device watches from now on without asking. With **Don’t Allow** it is turned away from now on without asking. The box is empty at first, and while it is empty, PadForge asks each time. |
 | **Don’t Allow** | Turns the device away. It sees nothing of the PC. |
 | **Allow** | Starts the picture on the device. |
 
-**Let It Control This PC Too** is ticked when a new device asks, and empty when its address starts with `http://`. For a device you answered before, it is as you left it. The card says what the right means: **With touch, mouse and keyboard it can do everything you can do here.**
+**Let It Control This PC Too** is ticked when a new device asks, and empty when its address starts with `http://`. For a device you allowed before, it is as you left it. The card says what the right means: **With touch, mouse and keyboard it can do everything you can do here.**
 
 <!-- GAP: What a watching device with this right can do: touch, mouse and keyboard on the PC's own windows, and how to switch between them and the pad. -->
 
@@ -118,7 +118,7 @@ Up to three devices can wait at once. The card then says which one you see, such
 
 After **Don’t Allow** the device has to wait before it can ask again, 30 seconds at first and twice as long after each further no. Its button counts down: **Ask Again in 0:30**.
 
-The name on the card is the device's model or its kind, such as iPhone. If you typed a name under **Your Name** on the [Web Controller](../guides/web-controller.md)'s page in the same browser, that name comes first. A device you have answered for keeps the name it had then.
+The name on the card is the device's model or its kind, such as iPhone. If you typed a name under **Your Name** on the [Web Controller](../guides/web-controller.md)'s page in the same browser, that name comes first. A device on the list of [your devices](#your-devices) keeps the name it came with the first time.
 
 ---
 
@@ -216,13 +216,13 @@ The tray icon is there while PadForge is in the tray, or always with **Always Sh
 | **Pause** | The first card | Stops everything and lets nobody watch for **1 Hour**, **4 Hours** or **1 Day**. A restart of the PC does not end the pause. **Resume** does. |
 | **Stop Remote Play** | The menu of the tray icon, while somebody watches | The same as **Stop All**. |
 
-**Stop** does not keep a device out. One with **Always Allow** starts again as soon as somebody presses **Play Again** on it. Use **Pause**, **Stop and Block** or the page's switch to keep it out.
+**Stop** does not keep a device out. One with **Always Allow** starts again as soon as somebody presses **Play Again** on it. The controller of a device on the list of [your devices](#your-devices) comes back when its page is loaded again, and PadForge does not ask about that. Use **Pause**, **Stop and Block** or the page's switch to keep it out.
 
 ---
 
 ## Your devices
 
-The **Devices** card lists the devices you have answered for, with the time each one last watched. It holds up to 32. After that, a new device takes the place of the one with **Ask Every Time** that has been away the longest.
+The **Devices** card lists the devices you allowed and the ones you turned away for good, with the time each one last watched. It holds up to 32. After that, a new device takes the place of the one with **Ask Every Time** that has been away the longest.
 
 | On its row | What it does |
 |---|---|
@@ -259,7 +259,7 @@ Remote Play belongs to the PC and not to a [profile](../guides/profiles.md). Its
 - Nobody sees anything before you press **Allow**, unless you gave the device **Always Allow**. The page itself opens for anyone on your network.
 - The picture, the sound and what you press go straight between the PC and the device, encrypted. Nothing goes through a server on the internet, and there is no account. There is one exception: at an address that starts with `http://`, what you press is not encrypted.
 - PadForge saves nothing of the picture or the sound.
-- PadForge's settings file keeps this for each device you answered for: its name, your answer, when you first answered and when it last watched, what was picked in its menu, and a fingerprint of the key its browser holds. The fingerprint cannot be turned back into the key.
+- PadForge's settings file keeps this for each device on the **Devices** card: its name, your answer, when it came on the list and when it last watched, what was picked in its menu, and a fingerprint of the key its browser holds. The fingerprint cannot be turned back into the key.
 - The browser keeps that key in a cookie for up to 400 days, and beside it the PC's name and the picks of the menu.
 - [Problem recordings](problem-recorder.md) leave out the names and the fingerprints of the devices.
 

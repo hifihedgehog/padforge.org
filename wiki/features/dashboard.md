@@ -171,7 +171,7 @@ The page's switch is **Enable Web Controller Server**. **Connect a Phone** shows
 
 ### Remote Play
 
-The page's switch is **Enable Remote Play**. The status card says whether a device can watch and who does, with **Pause**, **Resume** and **Stop All**. **Connect a Phone, Tablet or PC** shows the QR code and the address with **Copy Address**. **Waiting for You** holds the devices that ask, while one does, and **Watching Now** the ones that watch, each with **Stop** and **Stop and Block**. **Devices** lists the ones you have answered for, each with **Control This PC**, its permission and **Remove**. **More** holds **Automatic Virtual Controller** and **Web Controller Port**, the same setting as on the Web Controller's page. See [Remote Play](remote-play.md).
+The page's switch is **Enable Remote Play**. The status card says whether a device can watch and who does, with **Pause**, **Resume** and **Stop All**. **Connect a Phone, Tablet or PC** shows the QR code and the address with **Copy Address**. **Waiting for You** holds the devices that ask, while one does, and **Watching Now** the ones that watch, each with **Stop** and **Stop and Block**. **Devices** lists the ones you allowed or turned away for good, each with **Control This PC**, its permission and **Remove**. **More** holds **Automatic Virtual Controller** and **Web Controller Port**, the same setting as on the Web Controller's page. See [Remote Play](remote-play.md).
 
 ### Head Tracking
 

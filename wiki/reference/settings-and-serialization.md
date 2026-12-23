@@ -1557,7 +1557,7 @@ Application-level settings stored as a single `<AppSettings>` element.
 | `AnswerDevices` | `AnswerDeviceData[]` | `[XmlArray("AnswerDevices")][XmlArrayItem("Device")]` | `null` | (6.1.0, #600) The devices paired to answer PadForge's questions, each with its key as a SHA-256 hash only. Written only when the list holds one. |
 | `EnableRemotePlay` | `bool` | `[XmlElement]` | `false` | Remote Play's switch: devices may ask to watch this PC. Machine-scoped, never in `ProfileData`, so no profile opens this PC's screen to others. See [Remote Play](../features/remote-play.md). |
 | `RemotePlayNewController` | `bool` | `[XmlElement]` | `true` | **Automatic Virtual Controller**: a controller of a device that watches gets a new Xbox 360 virtual controller, unless one uses it already. Machine-scoped. |
-| `RemotePlayDevices` | `RemotePlayDeviceData[]` | `[XmlArray("RemotePlayDevices")][XmlArrayItem("Device")]` | `null` | The devices the user answered for in Remote Play. Written only when the list holds one. See [RemotePlayDeviceData](#remoteplaydevicedata). |
+| `RemotePlayDevices` | `RemotePlayDeviceData[]` | `[XmlArray("RemotePlayDevices")][XmlArrayItem("Device")]` | `null` | The devices Remote Play knows: the ones the user allowed and the ones turned away for good. Written only when the list holds one. See [RemotePlayDeviceData](#remoteplaydevicedata). |
 | `RemotePlayPausedUntil` | `DateTime` | `[XmlElement]` | unset | The end of Remote Play's pause in UTC, so a pause holds through a restart. Written only during one. |
 | `EnablePlugins` | `bool` | `[XmlElement]` | `false` | (6.1.0, #600) The Plugins extra's switch: PadForge runs the plugins the user approved. See [Plugins](../features/plugins.md). |
 | `Plugins` | `PluginData[]` | `[XmlArray("Plugins")][XmlArrayItem("Plugin")]` | `null` | (6.1.0, #600) The plugins the user added, in the order added: each one's file, the name its devices' identity is made from, the name it gave, the SHA-256 the user approved, and its switch. Written only when the list holds one. |
@@ -1937,7 +1937,7 @@ Kinds and choices are words, so a word the store does not know drops one control
 
 **File:** `PadForge.App/Services/RemotePlay/RemotePlayData.cs`
 
-One device the user answered for in [Remote Play](../features/remote-play.md): a `<Device>` in `<RemotePlayDevices>`. `RemotePlayStore` keeps at most 32. A load drops an entry without an `Id`, one with the `Id` of an earlier entry, and one that has both a `KeyHash` and a `Peer` or neither.
+One device the user allowed or turned away for good in [Remote Play](../features/remote-play.md): a `<Device>` in `<RemotePlayDevices>`. `RemotePlayStore` keeps at most 32. A load drops an entry without an `Id`, one with the `Id` of an earlier entry, and one that has both a `KeyHash` and a `Peer` or neither.
 
 | Property | Type | Default | Description |
 |---|---|---|---|
