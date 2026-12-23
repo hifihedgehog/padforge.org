@@ -16,6 +16,7 @@ graph TB
         SS[SettingsService<br/>XML load/save . auto-save . profiles]
         DS[DeviceService<br/>Device list sync . HidHide]
         GMS[GameModServer #529<br/>DSX game mod UDP . loopback]
+        RPL[Remote Play<br/>Sessions . capture . encoders . sound]
         RS[RecorderService<br/>Input mapping recorder]
         FMS[ForegroundMonitorService<br/>Per-app profile switching]
     end
@@ -70,6 +71,7 @@ graph TB
     IS --> FMS
     IS --> PH
     IS --> GMS
+    IS --> RPL
     MODS -.->|UDP, default 6969, loopback| GMS
     IM --> GTD
     GAMES -.->|UDP, default 20777, every address| GTD
@@ -101,6 +103,7 @@ graph TB
     DS --> HH
     IM -.->|UDP, default 26760| DSU_CLIENT
     IM -.->|HTTP+WS| BROWSER
+    RPL -.->|WebRTC over UDP| BROWSER
     IM -.->|TCP+UDP, crypto-paired| PEER
 
     style UI fill:#e1f5fe
@@ -225,7 +228,7 @@ PadForge.App/
     DsuMotionServer.cs                # UDP server on a configurable port (default 26760). DSU/Cemuhook motion protocol
     ForegroundMonitorService.cs       # Polls GetForegroundWindow at 30Hz for per-app profile switching
     RecorderService.cs                # Input mapping recorder (physical input → mapping descriptors)
-    WebControllerServer.cs            # Embedded HTTP+WebSocket server for browser-based virtual controllers
+    WebControllerServer.cs            # Embedded HTTP+WebSocket server for browser-based virtual controllers and Remote Play's page
     CursorControlService.cs           # Samples the desktop cursor at 200 Hz for the Mouse Position X/Y sources (#107) while one is read or a pin/clamp is engaged, every 250 ms otherwise
     GyroCalibratorService.cs          # Averages held-still gyro readings into a per-(device, slot) at-rest bias
     NfcReaderService.cs               # PC/SC context + monitor thread raising TagDetected on tag presence (#150)
@@ -284,7 +287,7 @@ PadForge.App/
   Views/
     HomePage.xaml(.cs), HomePage.Cards.cs # Home (#574): a card per controller with its live 3D or 2D picture, the engine's state, Add Controller
     PadPage.xaml(.cs)                 # The controller page: a header and six sections, from Mappings to Macros & Menus (#574)
-    ExtrasPage.xaml(.cs)              # Extras (#574): a catalog of fifteen tiles (ExtrasPage.Keys), each opening the page of one optional feature
+    ExtrasPage.xaml(.cs)              # Extras (#574): a catalog of sixteen tiles (ExtrasPage.Keys), each opening the page of one optional feature
     AddControllerView.xaml(.cs)       # Add a Controller, hosted in a ShellDialog (#574)
     SearchPanel.xaml(.cs)             # Search (#574): the query, the grouped results and the key hints, hosted in a ShellDialog
     DevicesPage.xaml(.cs)             # Physical device list with live input visualization
@@ -824,7 +827,7 @@ Engine `Common/Tablets/` holds the pen tablet capture (`WindowsTabletDevice`, `T
 
 ### Since 5.3.1, shipped in 6.0.0
 
-**The interface** (#574). PadForge 6 rebuilt the interface in place. The sidebar holds Home, Devices, Profiles, Extras, a Controllers label over one entry per controller, and Add Controller, with Settings and About in its footer (`MainWindow.xaml.cs`, `BuildNavigationItems`). `Views/HomePage.xaml(.cs)` and `HomePage.Cards.cs` replaced the Dashboard. `Views/ExtrasPage.xaml(.cs)` is a catalog of the optional features, twelve tiles in 6.0.0 and fifteen in 6.1.0, each opening a page (`ExtrasPage.Keys`). The controller page groups its former tabs into six sections (`ViewModels/PadViewModel.Sections.cs`). Search is `Search/` and `Views/SearchPanel.xaml(.cs)`, Add a Controller is `Views/AddControllerView.xaml(.cs)` with `ViewModels/AddControllerViewModel.cs`, and the parts the shell and the dialogs share are `Resources/Shell.xaml`, `Resources/Dialogs.xaml`, `Views/DialogWindow.cs` and `Controls/ShellDialog.cs`. Home's cards move their pictures through `Models3D/ControllerStill.cs`, `LiveModel.cs`, `ControllerPose.cs`, `ModelGlow.cs` and `Models2D/LiveArt.cs`. `DashboardViewModel` kept its name and backs Home and Extras.
+**The interface** (#574). PadForge 6 rebuilt the interface in place. The sidebar holds Home, Devices, Profiles, Extras, a Controllers label over one entry per controller, and Add Controller, with Settings and About in its footer (`MainWindow.xaml.cs`, `BuildNavigationItems`). `Views/HomePage.xaml(.cs)` and `HomePage.Cards.cs` replaced the Dashboard. `Views/ExtrasPage.xaml(.cs)` is a catalog of the optional features, twelve tiles in 6.0.0, fifteen in 6.1.0 and sixteen with Remote Play, each opening a page (`ExtrasPage.Keys`). The controller page groups its former tabs into six sections (`ViewModels/PadViewModel.Sections.cs`). Search is `Search/` and `Views/SearchPanel.xaml(.cs)`, Add a Controller is `Views/AddControllerView.xaml(.cs)` with `ViewModels/AddControllerViewModel.cs`, and the parts the shell and the dialogs share are `Resources/Shell.xaml`, `Resources/Dialogs.xaml`, `Views/DialogWindow.cs` and `Controls/ShellDialog.cs`. Home's cards move their pictures through `Models3D/ControllerStill.cs`, `LiveModel.cs`, `ControllerPose.cs`, `ModelGlow.cs` and `Models2D/LiveArt.cs`. `DashboardViewModel` kept its name and backs Home and Extras.
 
 **Polling rate.** The loop's rate is a number of passes a second, 60 to 10,000 (`InputManager.PollingRateHz`), resolved from the global setting and a profile's override by `Common/Input/PollingRates.cs`. `PollSchedule.cs` says when each pass is due, `EveryPassFrameGate.cs` spaces the frames sent on every pass at high rates, and `InputManager.PollLoad.cs` writes what the passes cost on the heartbeat line. See [Engine Thread](#1-engine-thread-inputmanager-polling-rate).
 
@@ -865,6 +868,10 @@ Engine `Common/Tablets/` holds the pen tablet capture (`WindowsTabletDevice`, `T
 **Engine cost.** `InputManager.ReadGate.cs` stops reading a keyboard, mouse, touchpad, microphone or consumer control that nothing reads, and stops Raw Input's mouse listening while no mouse is read. `InputManager.SlotQuiet.cs` reuses Step 3's result for a slot whose devices did not move. `Services/InputService.UiPark.cs` slows the UI timer while the window cannot render, and `Services/UiWake.cs` asks for a UI pass when one is needed. `Common/Input/DeviceWalkPacer.cs` paces the device watch loops. `InputManager.PollQos.cs` opts the process out of Windows' power throttling, and `InputManager.QuietCount.cs`, `InputManager.PollPin.cs` and Engine `Common/LoopWakes.cs` serve bench switches (`PADFORGE_DIAG`, `PADFORGE_POLL_PIN`) and do nothing while those are unset.
 
 **Other additions.** `Common/Input/HMaestroContexts.cs` (the one place a HIDMaestro context is made or the SDK's sweep and removal are called), `Common/Input/AudioServiceWatch.cs` (the microphone list registers again when an audio service restarts), `Services/PsmAutoDisableWatch.cs` (#602), `Services/DriverStatusLane.cs`, `Services/DualShock3PressureFill.cs` and `Common/ProcessIntegrity.cs`.
+
+### Remote Play
+
+This PC's picture and sound on another device, which plays from there. App `Services/RemotePlay/` holds who may watch (`RemotePlaySessions`, `RemotePlayStore`), the page's routes and its talk with the PC, the capture and the encoders (`Picture/`) and the sound (`Sound/`). Engine `RemotePlay/` holds what needs no desktop: packets, pacing and rate (`Media/`), PadForge's own WebRTC code (`Rtc/`) and the stream between two paired PCs (`Link/`). `Services/InputService.RemotePlay.cs`, `ViewModels/RemotePlayPage.cs` and `MainWindow.RemotePlay.cs` run it, and `Services/PageSocket.cs` is the web socket of every page. The page is `WebAssets/play.html` with `play_client.js` and `play_picture.js`. See [Remote Play Internals](remote-play-internals.md).
 
 ### PadForge.SteamWorkshop
 
@@ -1073,7 +1080,7 @@ The engine thread reads `SettingsManager` without referencing the WPF-dependent 
 
 ## Threading Model
 
-Seventeen documented execution contexts. Some run whenever the engine runs, the rest start on demand. The on-demand device services added since 4.2.0 spin their own named threads on top of these (`OpenVrConsumer` for #287, `SpaceMouseMonitor` / `SpaceMouseRead` for #288, `PsMoveDirectRead` / `PsMoveDirectWrite` for #277, `VoiceMacro` for #317, `PadForge.HeadTrackerUdp` for #355), each publishing through the same `ISdlInputDevice` or SDL virtual-joystick seam Step 1 already reads. Head tracking (#355) is an extra: `HeadTrackingRuntime` is a static mirror the Home and Extras view model (`DashboardViewModel`) writes on the UI thread and the poll thread reads. Its UDP and FreeTrack inputs switch independently. Each has a global value (`AppSettingsData.HeadTrackingEnabled`, `AppSettingsData.HeadTrackingFreeTrack`) and a nullable per-profile opinion (`ProfileData.EnableHeadTracking`, `ProfileData.EnableHeadTrackingFreeTrack`), and the global value stands whenever the active profile has no opinion. The OpenXR input (#403), the port, and the ranges are global only. With every input off there is no device row, no UDP socket, no FreeTrack mapping, and no thread.
+Eighteen documented execution contexts. Some run whenever the engine runs, the rest start on demand. The on-demand device services added since 4.2.0 spin their own named threads on top of these (`OpenVrConsumer` for #287, `SpaceMouseMonitor` / `SpaceMouseRead` for #288, `PsMoveDirectRead` / `PsMoveDirectWrite` for #277, `VoiceMacro` for #317, `PadForge.HeadTrackerUdp` for #355), each publishing through the same `ISdlInputDevice` or SDL virtual-joystick seam Step 1 already reads. Head tracking (#355) is an extra: `HeadTrackingRuntime` is a static mirror the Home and Extras view model (`DashboardViewModel`) writes on the UI thread and the poll thread reads. Its UDP and FreeTrack inputs switch independently. Each has a global value (`AppSettingsData.HeadTrackingEnabled`, `AppSettingsData.HeadTrackingFreeTrack`) and a nullable per-profile opinion (`ProfileData.EnableHeadTracking`, `ProfileData.EnableHeadTrackingFreeTrack`), and the global value stands whenever the active profile has no opinion. The OpenXR input (#403), the port, and the ranges are global only. With every input off there is no device row, no UDP socket, no FreeTrack mapping, and no thread.
 
 ### 1. Engine Thread (InputManager, polling rate)
 
@@ -1176,7 +1183,7 @@ var acceptThread = new Thread(() => AcceptLoop(ownedListener, token, generation,
 };
 ```
 
-Created when the web controller server is enabled. Runs an `HttpListener` accept loop, one loop for the main address and the optional plain HTTP address, and rules on each plain-address request's access code before dispatching it. WebSocket connections spawn async tasks per client. Each browser client creates a `WebControllerDevice` (implements `ISdlInputDevice`) visible in Step 1 enumeration. Also serves static assets and the `/api/layout` and `/api/info` JSON.
+Runs while the web controller or Remote Play is on, and while the page that answers an assistant's questions is needed. It is an `HttpListener` accept loop, one loop for the main address and the optional plain HTTP address, and rules on each plain-address request's access code before dispatching it. WebSocket connections spawn async tasks per client. Each browser client creates a `WebControllerDevice` (implements `ISdlInputDevice`) visible in Step 1 enumeration. Also serves static assets and the `/api/layout` and `/api/info` JSON.
 
 ### 9. Mouse Injector Thread (InputManager, ~500 Hz)
 
@@ -1224,6 +1231,10 @@ Each display a Screen Color lighting mode reads (#559) gets a background thread 
 ### 17. Text Focus Watcher (OskTextFocusWatcher, on demand)
 
 `OskTextFocusWatcher` (#566) subscribes to UI Automation's focus event on a background thread named `PadForge text focus`, and only while a keyboard menu has **Open for Text Boxes** on, because a focus watcher costs every program that answers UI Automation a query per focus change.
+
+### 18. Remote Play (on demand)
+
+Remote Play has threads only while a device watches: one for each display it captures, one or two for each encoder, one for the PC's sound, one for each connection that sends, one for each address of the PC in use, and one for each handshake. Each ends with its last user. [Remote Play Internals](remote-play-internals.md#threads-and-locks) has their names and priorities.
 
 ### Thread Safety Summary
 
@@ -1363,18 +1374,18 @@ Lighting takes a parallel path (#494). A DualShock 4 or DualSense virtual contro
 | Package | Version | Project | Purpose |
 |---|---|---|---|
 | **CommunityToolkit.Mvvm** | 8.4.2 | App | MVVM: `ObservableObject`, `SetProperty`, `RelayCommand` |
-| **Concentus** | 2.2.2 | App | Pure-C# Opus encoder and decoder for the DualSense Bluetooth speaker and microphone |
+| **Concentus** | 2.2.2 | App, Engine | Pure-C# Opus encoder and decoder for the DualSense Bluetooth speaker and microphone, and for Remote Play's sound |
 | **HelixToolkit.Core.Wpf** | 2.27.3 | App | 3D viewport for controller model visualization |
 | **Microsoft.Windows.CsWinRT** | 2.3.1 | App | Generates the projection of the in-box `Windows.Devices.Midi2` from `Resources/WinMD` |
 | **ModelContextProtocol.Core** | 2.4.0 | App | The Model Context Protocol's C# SDK, core package only (Apache-2.0): the server assistants reach over the Automation pipe, and the copy of `PadForge.exe` an assistant starts (#600). It brings the Microsoft.Extensions.AI, Logging and DependencyInjection abstractions. No hosting package and no ASP.NET Core |
 | **Microsoft.Windows.Devices.Midi2** | 1.0.16-rc.3.7 | App | Projection of the Windows MIDI Services App SDK runtime: Microsoft's install, or the build the Settings card installs |
-| **NAudio.Wasapi** | 2.2.1 | App | WASAPI loopback capture for bass-driven rumble, plus the WASAPI capture and render behind Bass Shakers, macro sounds, controller audio, haptic tones, and voice macros |
+| **NAudio.Wasapi** | 2.2.1 | App | WASAPI loopback capture for bass-driven rumble, plus the WASAPI capture and render behind Bass Shakers, macro sounds, controller audio, haptic tones, voice macros, and Remote Play's sound |
 | **Nefarius.Utilities.DeviceManagement** | 6.1.0 | App | Driver-store install, class filters, and USB CyclePort for the BthPS3 DualShock 3 stack (#116) and for releasing a hidden USB controller |
 | **System.Management** | 10.0.13 | App | ACPI-WMI event subscriptions for handheld hidden buttons and their learner (#343) |
 | **System.Speech** | 10.0.13 | App | SAPI recognizer session for voice macros (#317) |
 | **Vosk** | 0.3.38 | App | Offline voice-macro recognizer (Apache-2.0). Phrase-list grammar with an `[unk]` bucket |
 | **WPF-UI** | 4.3.0 | App | Fluent Design theme (Windows 11-style UI) |
-| **BouncyCastle.Cryptography** | 2.7.0 | Engine | Remote Link crypto: X25519, Ed25519, ChaCha20-Poly1305, HKDF-SHA256 (#138) |
+| **BouncyCastle.Cryptography** | 2.7.0 | Engine | Remote Link crypto: X25519, Ed25519, ChaCha20-Poly1305, HKDF-SHA256 (#138). The DTLS handshake of Remote Play |
 | **System.Security.Cryptography.ProtectedData** | 10.0.13 | Engine | DPAPI wrap of the Remote Link private identity key at rest (#138) |
 | **SteamKit2** | 3.5.0 | SteamWorkshop | Anonymous Steam CM session for Workshop search (#9). LGPL-2.1: its license.txt grants 2.1 or any later version, and its package metadata says LGPL-2.1-only. protobuf-net and ZstdSharp.Port arrive transitively |
 
@@ -1442,7 +1453,7 @@ Embedded resources (extracted at install/runtime):
 | `LICENSE`, `Resources/Strings/Languages.tsv` | The third-party notices (`PadForge.ThirdPartyNotices.txt`) and the language list |
 | `3DModels/**/*.obj`, `*.png`, `*.jpg` | 3D controller meshes and atlases. The `EmbedPackedArt` target Brotli-packs the meshes and PNG atlases (`.objbr`, `.pngbr`), and the JPEG atlases embed as they are |
 | `VoiceModels/*.zip` | The Vosk voice model, packed by `EmbedPackedArt` |
-| `WebAssets/**/*` | Web controller frontend (served by WebControllerServer) |
+| `WebAssets/**/*` | The pages of the web controller and of Remote Play (served by WebControllerServer) |
 | `2DModels/**/*.png` | 2D controller sprites (included as `<Resource>`, not `<EmbeddedResource>`) |
 | `Resources/Fonts/Aurebesh.ttf` | The Aurebesh font Galactic Basic is drawn in (a `<Resource>`, #590) |
 
@@ -1540,6 +1551,7 @@ Each row of the language picker declares its own language through `CultureLangua
 | `InputService` | `Services/InputService.cs` | Singleton | UI–engine bridge, 30Hz timer, macro recording, DSU/web lifecycle |
 | `SettingsService` | `Services/SettingsService.cs` | Singleton | XML persistence, auto-save, profile CRUD, ViewModel sync |
 | `DeviceService` | `Services/DeviceService.cs` | Singleton | Device list sync, HidHide whitelist management |
+| `RemotePlaySessions` | `Services/RemotePlay/RemotePlaySessions.cs` | Singleton (`Shared`) | Who may watch this PC, who does, and the devices that are kept |
 | `PeripheralOutputs` | `Common/Input/Peripherals/PeripheralOutputs.cs` | Static | Peripheral output hub (#494): link table, haptic levels, lighting claims, Set Chroma Color, backend states |
 
 ---
@@ -1604,6 +1616,7 @@ Pad indices are data identity. A pad's mappings, profile, devices, and settings 
 - [SDL3 Integration](sdl3-integration.md): SDL3 P/Invoke, device enumeration, state reading, haptic
 - [Build and Publish](build-and-publish.md): Build commands, publish configuration, CI/CD
 - [Peripheral Outputs Internals](peripheral-outputs-internals.md): Mice, keyboards and vendor rows as output devices of a virtual controller
+- [Remote Play Internals](remote-play-internals.md): the picture, the sound and the input of a device that watches this PC
 
 ---
 
