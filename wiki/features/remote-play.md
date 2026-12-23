@@ -370,3 +370,6 @@ If two controllers move together, see [Another PC](#another-pc).
 - [Connection Overlays](connection-overlays.md): how long the note about a watching device stays, and where it shows.
 - [Automation](automation.md): what other programs may do with Remote Play.
 - [Remote Link](../guides/remote-link.md): controllers of one PC on another.
+- [Remote Play Internals](../reference/remote-play-internals.md): how it works inside, for developers.
+
+<!-- GAP: the "Last updated" line of this page. -->

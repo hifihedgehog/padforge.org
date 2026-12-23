@@ -177,6 +177,7 @@ nav:
       - DSU Motion Server: reference/dsu-motion-server.md
       - DSU Protocol: reference/dsu-protocol.md
       - Remote Link Internals: reference/remote-link-internals.md
+      - Remote Play Internals: reference/remote-play-internals.md
       - External Control Internals: reference/external-control-internals.md
       - Command Line: reference/command-line.md
       - Steam Workshop Import Internals: reference/steam-workshop-import-internals.md
