@@ -205,7 +205,8 @@ The refusals matter most in a mutation run, which builds the code with one check
 | A DSU server on the port every DSU client polls | `DsuMotionServer` | `TestHostFenceTests` |
 | A game mod server on the port every DSX mod sends to, and the port files the mods read | `GameModServer`, `GameModPortFiles` | `TestHostFenceTests` |
 | A telemetry row bound to a game's port, and Assetto Corsa's shared memory | `GameTelemetryDevice`, `KunosSharedMemory` | `TestHostFenceTests` |
-| The start of a display capture | `ScreenColorSource` | `TestHostFenceTests` |
+| The start of a display capture, Remote Play's included | `ScreenColorSource` | `TestHostFenceTests` |
+| Windows' video encoders looked for or opened | `MediaFoundation` | `TestHostFenceTests` |
 | A give-back task registered or deleted in Task Scheduler | `GiveBackTask` | `TestHostFenceTests` |
 | A laptop's lighting set through its ACPI device or WMI method, a serial port opened, the mainboard name read through WMI | `OwnLightingChannels`, `AsusAuraCoreLighting` | `TestHostFenceTests` |
 | A connection to an OpenRGB SDK server, OpenRGB's process opened for its command line, its settings file read | `OpenRgbTcpLink`, `OpenRgbServerPort` | `TestHostFenceTests` |
@@ -384,12 +385,12 @@ Every build between two releases carries the same version, so the App also stamp
 | Package | Version | Source | Purpose |
 |---------|---------|--------|---------|
 | **CommunityToolkit.Mvvm** | 8.4.2 | nuget.org | MVVM: `ObservableObject`, `RelayCommand` |
-| **Concentus** | 2.2.2 | nuget.org | Pure-C# Opus encoder and decoder for the DualSense Bluetooth speaker and microphone streams |
+| **Concentus** | 2.2.2 | nuget.org | Pure-C# Opus encoder and decoder for the DualSense Bluetooth speaker and microphone streams. The Engine references it too, for Remote Play's sound |
 | **HelixToolkit.Core.Wpf** | 2.27.3 | nuget.org | 3D viewport rendering (OBJ model loading, camera, lighting) |
 | **Microsoft.Windows.CsWinRT** | 2.3.1 | nuget.org | Generates the projection of the in-box `Windows.Devices.Midi2` from `Resources/WinMD` at build time |
 | **ModelContextProtocol.Core** | 2.4.0 | nuget.org | The Model Context Protocol's C# SDK, core package only (Apache-2.0): the server assistants reach over the Automation pipe, and the copy of `PadForge.exe` an assistant starts (#600). It brings the Microsoft.Extensions.AI, Logging and DependencyInjection abstractions. No hosting package and no ASP.NET Core |
 | **Microsoft.Windows.Devices.Midi2** | 1.0.16-rc.3.7 | **nuget-local/** | Projection of the Windows MIDI Services App SDK runtime: Microsoft's install, or the build the Settings card installs |
-| **NAudio.Wasapi** | 2.2.1 | nuget.org | WASAPI capture, playback and endpoint enumeration, Media Foundation decode, and mixing through its NAudio.Core dependency: the controller speaker mirror, macro sounds, voice-macro microphones, bass shakers, and bass-driven rumble detection |
+| **NAudio.Wasapi** | 2.2.1 | nuget.org | WASAPI capture, playback and endpoint enumeration, Media Foundation decode, and mixing through its NAudio.Core dependency: the controller speaker mirror, macro sounds, voice-macro microphones, bass shakers, bass-driven rumble detection, and Remote Play's capture of the PC's sound |
 | **Nefarius.Utilities.DeviceManagement** | 6.1.0 | nuget.org | Driver-store install, class filters, and USB CyclePort for the DualShock 3 Bluetooth stack (same library BthPS3's own installer uses) and for releasing a hidden USB controller |
 | **System.Management** | 10.0.13 | nuget.org | WMI queries behind the handheld hidden-button learner (ACPI `_WDG` event classes) |
 | **System.Speech** | 10.0.13 | nuget.org | SAPI recognizer behind the voice-macro trigger (#317) |
@@ -412,14 +413,15 @@ The Workshop client is the #9 community config import feature. Every client cons
 
 | Package | Version | Purpose |
 |---|---|---|
-| **BouncyCastle.Cryptography** | 2.7.0 | X25519 / Ed25519 / ChaCha20-Poly1305 for Remote Link pairing and transport, on the Win10 1809 floor where the in-box AEAD is gated to Win11 22000+ |
+| **BouncyCastle.Cryptography** | 2.7.0 | X25519 / Ed25519 / ChaCha20-Poly1305 for Remote Link pairing and transport, on the Win10 1809 floor where the in-box AEAD is gated to Win11 22000+, and the DTLS handshake of Remote Play with a browser |
+| **Concentus** | 2.2.2 | Pure-C# Opus encoder and decoder for Remote Play's sound |
 | **System.Security.Cryptography.ProtectedData** | 10.0.13 | DPAPI at-rest protection for this PC's Remote Link identity key |
 
 All SDL3 and system interop still uses raw `[DllImport]` P/Invoke.
 
 ### Test Projects
 
-`PadForge.Tests` and `PadForge.SteamWorkshop.Tests` both reference coverlet.collector 6.0.4, Microsoft.NET.Test.Sdk 17.14.1, xunit 2.9.3, and xunit.runner.visualstudio 3.1.4. `PadForge.Tests` also references Jint 4.17.0, a JavaScript interpreter its touchpad web-page tests run the page script in.
+`PadForge.Tests` and `PadForge.SteamWorkshop.Tests` both reference coverlet.collector 6.0.4, Microsoft.NET.Test.Sdk 17.14.1, xunit 2.9.3, and xunit.runner.visualstudio 3.1.4. `PadForge.Tests` also references Jint 4.17.0, a JavaScript interpreter its web-page tests run the pages' scripts in.
 
 ### Local NuGet Source (`nuget-local/`)
 
@@ -619,7 +621,7 @@ Carbon set whole and bring only their own shell texture.
 <EmbeddedResource Include="WebAssets\**\*" />
 ```
 
-HTML/CSS/JS for the browser-based virtual controller. Served at runtime by `WebControllerServer`, which runs an `HttpListener` accept loop, not Kestrel.
+HTML/CSS/JS for the browser-based virtual controller and for Remote Play's page. Served at runtime by `WebControllerServer`, which runs an `HttpListener` accept loop, not Kestrel.
 
 | File | Purpose |
 |------|---------|
@@ -633,16 +635,24 @@ HTML/CSS/JS for the browser-based virtual controller. Served at runtime by `WebC
 | `WebAssets/custom.html` | Custom controller builder UI |
 | `WebAssets/answer.html` | The page a paired phone answers PadForge's automation questions on (#600) |
 | `WebAssets/gamepad.html` | Browser Gamepad page: forwards a controller paired to the phone or built into the handheld |
+| `WebAssets/play.html` | Remote Play's page: the PC's picture with a pad over it |
 | `WebAssets/css/controller.css` | Gamepad styling |
 | `WebAssets/css/layout_view.css` | Styling of the resting controller drawing the home page's cards and the picture page share |
+| `WebAssets/css/pad_widgets.css` | Styling of a custom pad's controls, for the pad's own page and Remote Play's |
 | `WebAssets/js/controller_client.js` | WebSocket client logic |
 | `WebAssets/js/custom_client.js` | Custom layout client logic |
 | `WebAssets/js/pad_fit.js` | Places a custom pad's controls on a screen of any shape, each keeping its size and shape |
+| `WebAssets/js/pad_widgets.js` | Draws a custom pad's controls and reads touches on them, for the pad's own page and Remote Play's |
 | `WebAssets/js/gamepad_client.js` | Gamepad API reader and WebSocket forwarding for the Browser Gamepad page |
+| `WebAssets/js/gamepad_map.js` | Puts a controller the Gamepad API reads into PadForge's slots, for the Browser Gamepad page and Remote Play's |
 | `WebAssets/js/layout_view.js` | One controller drawing at rest, shared by the home page's cards and the controller picture page (#555) |
 | `WebAssets/js/display_client.js` | The controller picture page's client: it lights the drawing from the slot's live output and shows who plays through Twitch chat. It sends nothing |
-| `WebAssets/js/fullscreen.js` | Fullscreen toggle for the web controller pages, added where the browser supports element fullscreen |
+| `WebAssets/js/play_client.js` | Remote Play's client: the talk with the PC, the menu, the pad and what it sends |
+| `WebAssets/js/play_picture.js` | Remote Play's picture and sound: one WebRTC connection that only receives |
+| `WebAssets/js/fullscreen.js` | Fullscreen toggle for the web controller pages and Remote Play's, added where the browser supports element fullscreen |
 | `WebAssets/js/nipplejs.min.js` | Virtual joystick library |
+
+<!-- GAP: a row for WebAssets/js/play_input.js, which is in the exe and which no page links yet. -->
 
 ### Page Markup for Search (EmbeddedResource)
 
@@ -653,7 +663,7 @@ HTML/CSS/JS for the browser-based virtual controller. Served at runtime by `WebC
 
 Search (#574) builds its index from the markup of these five pages, read at run time, so the index cannot fall behind a page. Each file is both a WPF `Page` and an embedded resource.
 
-The catalog assistants read (#600) takes the dialogs' markup the same way: `Views\*Dialog.xaml`, `AutomationRequestCard.xaml`, `AddControllerView.xaml`, `SearchPanel.xaml`, `RecordingReviewView.xaml`, `HomePage.xaml`, `AboutPage.xaml` and `MainWindow.xaml`, under `PadForge.CatalogSources.%(Filename)%(Extension)`.
+The catalog assistants read (#600) takes the dialogs' markup the same way: `Views\*Dialog.xaml`, `RequestCard.xaml`, `AddControllerView.xaml`, `SearchPanel.xaml`, `RecordingReviewView.xaml`, `HomePage.xaml`, `AboutPage.xaml` and `MainWindow.xaml`, under `PadForge.CatalogSources.%(Filename)%(Extension)`.
 
 ### Automation Files (EmbeddedResource)
 
