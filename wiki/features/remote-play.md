@@ -328,7 +328,7 @@ If the Remote Play page says **HTTPS could not be set up, so PadForge cannot rec
 
 PadForge lowers the quality by itself when the network cannot carry it, and raises it again when it can.
 
-1. Connect the PC to the router with a cable. This helps most.
+1. Connect the PC to the router with a cable.
 2. Take the phone closer to the router, and use its 5 GHz network.
 3. Set **Quality** to **Least Delay** in the menu on the device.
 4. Let fewer devices watch at once.

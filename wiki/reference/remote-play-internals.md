@@ -370,7 +370,7 @@ A profile holds a web port. While Remote Play is on, a profile switch leaves the
 
 ## What a program may do
 
-The switch asks the user first, as every setting of class Asks does. The address, **Pause**, **Stop All** and each **Stop** are free. What gives a right belongs to the user: the answers on a card, **Resume**, **Stop and Block** and everything on the **Devices** card. `PadForge.Tests/ReachSnapshot.json` lists the class of each control.
+The switch asks the user first when a program turns it on. Turning it off asks nothing, and neither does a new **Web Controller Port**: a control whose reason is the network asks only when it is turned on (`AssistantCatalog.AskFor`). The address, **Automatic Virtual Controller**, **Pause**, **Stop All** and each **Stop** are free. What gives a right belongs to the user: the answers on a card, **Resume**, **Stop and Block** and everything on the **Devices** card. `PadForge.Tests/ReachSnapshot.json` lists the class of each control.
 
 Two guards back that up. A control that gives a right carries `common:OwnOutputGuard.Refuses="True"`. `ProgramInputGate` then leaves out clicks and keys that PadForge itself makes, while a program drives PadForge, while a device of Remote Play has a pad here, while one that watches may control this PC, and for 3 seconds after PadForge's own touch. Without it, a phone's pad with a mouse mapping could press **Allow** for the next phone.
 
