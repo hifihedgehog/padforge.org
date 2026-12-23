@@ -398,19 +398,24 @@ None of these lines has a device's name, address or key. The web listener's own 
 
 ## Tests
 
-The tests are in `PadForge.Tests`. None of them opens a real browser, plays or records a sound, or touches the desktop.
+The tests are in `PadForge.Tests`. None of them opens a real browser, plays or records a sound, or touches the desktop. The table names files. Two of them hold a part of a class with another name, which matters for a test filter: `RemotePlayControllerTests.cs` is `RemotePlayWiringTests`, and `LinkServerRemotePlayTests.cs` is `LinkServerTests`.
 
-| Tests | What they run on |
+| File | What it runs on |
 |---|---|
-| `RemotePlaySessionsTests`, `RemotePlayControllerTests` | A clock the test turns |
+| `RemotePlaySessionsTests` | A clock the test turns |
 | `RemotePlayWebTests` | The real listener on the loopback address |
-| `RemotePlayPageTests`, `PlayPageTouchTests` | The page's own scripts in a made-up browser (`PageScript.cs`, on the Jint interpreter) |
+| `PageSocketTests` | A made-up socket that behaves as `HttpListener`'s does, and real ones on the loopback address |
+| `RemotePlayPageTests` | The page's own scripts in the Jint interpreter, with made-up elements, sockets, video, clock and storage |
 | `RemotePlayRtcTests` | The RFCs' test vectors, and a whole connection on loopback |
-| `RemotePlayRateTests`, `RemotePlayMediaTests` | Simulated networks and time |
-| `RemotePlayPictureTests`, `RemotePlayViewerTests` | Windows' software renderer and made-up encoders |
-| `RemotePlaySoundTests`, `RemotePlayHostTests` | A made-up sound and made-up displays |
+| `RemotePlayRateTests` | Simulated networks and time |
+| `RemotePlayMediaTests` | A made-up path that keeps every packet |
+| `RemotePlayPictureTests`, `RemotePlayViewerTests` | Windows' software renderer, made-up encoders and a made-up display |
+| `RemotePlaySoundTests` | A made-up sound |
+| `RemotePlayHostTests` | Made-up displays, and UDP ports on the loopback address |
 | `RemotePlayLink*Tests`, `LinkServerRemotePlayTests` | Two ends in one process, over simulated networks or loopback sockets |
-| `RemotePlayWiringTests`, `RemotePlaySettingsPageTests`, `RemotePlaySignsTests` | The service and the page's view model with stand-ins |
+| `RemotePlayWiringTests`, `RemotePlayControllerTests` | `InputService` with stand-ins |
+| `RemotePlaySettingsPageTests`, `RequestCardTests` | The page's view model and the request card, with real sessions on a clock the test turns |
+| `RemotePlaySignsTests` | The title bar's mark, the tray icon and its menu, and the note over a game on a display far off the real ones |
 
 `TestHostFences.cs` closes what a test must not reach: the desktop's input, the screen, Media Foundation, the sound devices, the firewall and the network outside the PC. A part that is new needs its own seam or fence. What exists: the constructor of `RemotePlayHost` takes the displays, the viewer's way to a display and the sound, `StreamViewer.EncoderMaker` makes the encoders, `RemotePlaySessions` takes a `TimeProvider`, and `InputService` has `PlaySessions` and `PlayFirewall`.
 
@@ -433,7 +438,7 @@ No harness in the repository drives a real browser.
 - A stream never takes a relay.
 - A profile leaves the web port alone while Remote Play is on.
 
-<!-- GAP: touch, mouse and keyboard from a watching device. What goes here: the messages behind the input flag (PlayPageInput, play_input.js), RemotePlayInput, TouchOutput and its thread, the release of what is held down when a device goes away, and Consume Mapped Inputs. -->
+<!-- GAP: touch, mouse and keyboard from a watching device. What goes here: the messages behind the input flag (PlayPageInput, play_input.js), RemotePlayInput, TouchOutput and its thread, the release of what is held down when a device goes away, and Consume Mapped Inputs. Their tests go into the table above: PlayPageTouchTests with PageScript.cs, RemotePlayInputTests, RemotePlayLinkInputTests, TouchOutputTests. -->
 
 <!-- GAP: the mute of this PC while somebody watches. What goes here: which outputs are muted, who sets them back, and what follows a crash. -->
 
