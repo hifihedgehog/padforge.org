@@ -125,6 +125,7 @@ nav:
       - Bliss-Box Adapters: features/bliss-box.md
       - Flydigi Apex Controllers: features/flydigi-apex.md
       - Keyboard Screens: features/keyboard-screens.md
+      - Remote Play: features/remote-play.md
       - Screen Overlay: features/screen-overlay.md
       - Touch Controller: features/touch-controller.md
       - Connection Overlays: features/connection-overlays.md

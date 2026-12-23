@@ -104,6 +104,7 @@ and **List**.
 | [Analog Keyboards](analog-keyboards.md) | How far every key is pressed on analog and Hall effect keyboards, as mapping sources |
 | [Bliss-Box Adapters](bliss-box.md) | Retro controllers in Bliss-Box ports: their button names, DualShock 2 pressure, rumble, the Dreamcast screen and N64 Controller Pak saves |
 | [Keyboard Screens](keyboard-screens.md) | The screens on Logitech GamePanel keyboards, the Mad Catz S.T.R.I.K.E. 7 and Logitech Arx Control, and the keys beside them as buttons |
+| [Remote Play](remote-play.md) | This PC's screen and sound in the browser of a phone, a tablet or another computer, with a controller over the picture |
 | [Screen Overlay](screen-overlay.md) | A picture, a timer, the time or a lightbar's color shown above other windows on any PC, set on its page in Extras |
 | [Connection Overlays](connection-overlays.md) | A line over the game when a device disconnects or connects, the controllers it drives, devices no virtual controller uses, RivaTuner Statistics Server for exclusive fullscreen, and a device's connection for macros and screens |
 | [Touch Controller](touch-controller.md) | A pad you build, shown over the game on a touch screen: buttons, sticks, a D-pad, triggers and touch areas, read as one more device and set on its page in Extras |
