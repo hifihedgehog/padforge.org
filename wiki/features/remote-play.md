@@ -10,7 +10,7 @@ You need three things:
 
 - The PC, with PadForge open and its [engine](dashboard.md) running.
 - A phone, a tablet or another computer on the same network as the PC, the same Wi-Fi for example.
-- A browser that can show the picture: Safari from version 15.4, Chrome or Edge from version 83, or Firefox from version 132.
+- A browser that can show the picture: Safari from version 15.4, Chrome or Edge from version 87, or Firefox from version 132.
 
 Up to four devices can watch at the same time. Each one plays with a controller of its own.
 
@@ -126,19 +126,21 @@ The name on the card is the device's model or its kind, such as iPhone. If you t
 
 Tap the picture once when it starts. A browser plays no sound before you touch the page, click it or press a key.
 
+The PC's own screen goes on when a device starts to watch, and it stays on until nobody looks any more. What you play can be seen there too.
+
 ### The pad on the screen
 
 The page draws a standard pad: two sticks, the D-pad, A, B, X and Y, the bumpers, the triggers, Back, Guide and Start. The small button beside each stick is the stick's click.
 
 Hold the phone sideways, and the picture fills the screen with the pad over its two sides. Hold it upright, and the picture is at the top with the pad below it. The pad is gray while it has no connection to the PC.
 
-Another pad is a tap away: open the [menu](#the-menu-on-the-device) and pick one under **Pad**. The list has **Standard**, each pad you made with [Build Your Own](../guides/web-controller.md) in the Web Controller, and **None** for a picture with nothing over it.
+To use another pad, open the [menu](#the-menu-on-the-device) and pick one under **Pad**. The list has **Standard**, each pad you made with [Build Your Own](../guides/web-controller.md#build-your-own-layout) in the Web Controller, and **None** for a picture with nothing over it.
 
 ### A controller connected to the device
 
 Connect a controller to the phone, the tablet or the computer and press one of its buttons. The first press only tells the browser that the controller is there. From then on it plays, and the pad on the screen goes away until you touch the screen. The PC sees one controller, whichever of the two you use.
 
-Rumble plays on the connected controller where the browser can reach its motors. Where it cannot, the phone vibrates if its browser lets it. On an iPhone the browser can do neither.
+Rumble plays on the connected controller where the browser can reach its motors. Where it cannot, the phone vibrates if its browser lets it. On an iPhone or iPad the browser can do neither.
 
 ### The controller on the PC
 
@@ -177,11 +179,13 @@ Each device keeps its own picks for the next visit.
 
 ## When the phone locks or loses the network
 
-Lock the phone or open another app, and the page lets go of every button and the PC stops sending. Open the page again and the picture comes back by itself.
+Lock the phone or open another app, and the page lets go of every button and the PC stops sending. Open the page again soon and the picture comes back by itself. After some minutes away the page asks the PC anew.
 
-When the connection drops, the page says **Reconnecting** and keeps trying for two minutes. The PC keeps the device's place for those two minutes, so the picture goes on without another question. After that the page says **Connection Lost**, and **Try Again** asks the PC anew. A device with **Always Allow** then starts at once. For any other the card comes up on the PC again.
+When the connection drops, the page says **Reconnecting** and keeps trying for two minutes. The PC keeps the device's place for those two minutes, so the picture goes on without another question. After that the page says **Connection Lost**, and **Try Again** asks the PC anew.
 
-The device's screen stays on while the page waits or plays.
+A device with **Always Allow** starts at once when it asks anew. For any other the card comes up on the PC again.
+
+The device's screen stays on while the page waits or plays, if its browser lets it.
 
 One device plays on one page at a time. Open the address in a second tab, and the first one says **Playing on Another Page**.
 
@@ -193,7 +197,7 @@ While somebody watches, the PC shows it. No setting turns these signs off.
 
 | Where | What you see |
 |---|---|
-| PadForge's title bar | A mark with the number of devices. Point at it to read their names, and click it to open the Remote Play page. |
+| PadForge's title bar | A mark with the number of devices. Point at it to read their names, and click it to open the Remote Play page. Home and the Remote Play page name the devices themselves, so the mark is not there. |
 | PadForge's icon in the system tray | A red dot. Point at the icon to read the names. |
 | A note over the game | **Watching this PC: Sam (iPhone)**, for a few seconds when a device starts. |
 | The Remote Play page | The line on the first card, and **Watching Now** with each device, its address and the time it came. |
@@ -223,8 +227,8 @@ The **Devices** card lists the devices you have answered for, with the time each
 | On its row | What it does |
 |---|---|
 | **Control This PC** | The same right as **Let It Control This PC Too** on the card. A change counts at once. |
-| **Permission to Watch** | **Always Allow**: it watches without asking. **Ask Every Time**: the card comes up each time. **Never Allow**: it is turned away, and a picture it has ends. |
-| **Remove** | Forgets the device and ends its picture. The next time it asks as a new device. |
+| The dropdown beside it | **Always Allow**: it watches without asking. **Ask Every Time**: the card comes up each time. **Never Allow**: it is turned away, and a picture it has ends. |
+| **Remove** | Forgets the device and ends its picture. The next time, it asks as a new device. |
 
 **Ask Every Time** is about the picture only. A device on this list is a controller on your PC as soon as its page is open, even before you answer the card. **Never Allow** and **Remove** end that.
 
@@ -253,7 +257,7 @@ Remote Play belongs to the PC and not to a [profile](../guides/profiles.md). Its
 ## Privacy
 
 - Nobody sees anything before you press **Allow**, unless you gave the device **Always Allow**. The page itself opens for anyone on your network.
-- The picture, the sound and what you press go straight between the PC and the device, encrypted. Nothing goes through a server on the internet, and there is no account.
+- The picture, the sound and what you press go straight between the PC and the device, encrypted. Nothing goes through a server on the internet, and there is no account. There is one exception: at an address that starts with `http://`, what you press is not encrypted.
 - PadForge saves nothing of the picture or the sound.
 - PadForge's settings file keeps this for each device you answered for: its name, your answer, when you first answered and when it last watched, what was picked in its menu, and a fingerprint of the key its browser holds. The fingerprint cannot be turned back into the key.
 - The browser keeps that key in a cookie for up to 400 days, and beside it the PC's name and the picks of the menu.
@@ -280,10 +284,11 @@ The last row has an exception. On HDMI and many USB outputs Windows does the vol
 
 ### The page does not open
 
-1. Look at the first card on the Remote Play page. It has to say **Ready. Nobody is watching.** or name a device that is watching.
-2. Check that the device is on the same network as the PC. A phone on mobile data is not, and a guest Wi-Fi often keeps devices apart. Turn off a VPN on either one.
-3. Compare the address, with `https://` at its start and the port after the colon.
-4. If you use a firewall other than Windows Firewall, allow TCP and UDP on that port.
+1. Check that the PC is on and not asleep. The page cannot wake it.
+2. Look at the first card on the Remote Play page. It has to say **Ready. Nobody is watching.** or name a device that is watching.
+3. Check that the device is on the same network as the PC. A phone on mobile data is not, and a guest Wi-Fi often keeps devices apart. Turn off a VPN on either one.
+4. Compare the address, with `https://` at its start and the port after the colon.
+5. If you use a firewall other than Windows Firewall, allow TCP and UDP on that port.
 
 If the card says **Port 8080 in use**, another program has the port. PadForge tries again every few seconds. To use another port, open **More**, change **Web Controller Port** and scan the new QR code.
 
@@ -314,7 +319,7 @@ If the Remote Play page says **HTTPS could not be set up, so PadForge cannot rec
 | On the PC: **Another program or Windows holds UDP port 8080, so no picture can be sent. Choose another port under More.** | Change **Web Controller Port** under **More** and scan the new QR code. |
 | On the device: **No Picture**, **GAMING-PC could not make the picture.** | Press **Try Again**. If it comes back, restart PadForge and update the driver of the graphics card. |
 | On the device: **No Display** | The PC has no screen connected. Connect one. |
-| On the device: **This Browser Cannot Show It** | Update the browser. On an iPhone, Lockdown Mode turns the picture off. |
+| On the device: **This Browser Cannot Show It** | Update the browser or use another one. On an iPhone, Lockdown Mode turns the picture off. |
 | On the device: **Tap to Play** | The phone saves power and plays nothing by itself. Press **Play**. |
 | On the device: **Waiting for Windows** | A security prompt or the lock screen is up on the PC. Answer it there. |
 | A black picture with sound | The video is protected. |
