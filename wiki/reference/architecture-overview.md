@@ -781,6 +781,7 @@ Driving games send their telemetry over UDP, and Assetto Corsa publishes it in s
 
 - `ScreenColorSource.cs`. The color or picture one device's settings ask of the screen, with one result shared by devices with the same settings. Reading keeps a display's capture running
 - `ScreenCaptureWorker.cs`, `ScreenDxgi.cs`, `WindowsCaptureGrabber.cs`. The capture thread and its two grabbers, Desktop Duplication and Windows.Graphics.Capture
+- `StreamedScreen.cs`. The small pictures Remote Play makes of a display for the lighting while it reads that display, and the grabber that takes them
 - `ScreenColorMath.cs`. One downscaled picture of a display and the reductions taken from it. `Peripherals/ScreenPicture.cs` is the small picture a device's lights spread across
 
 **App `Common/Input/Twitch/`** (#555). The Twitch Chat row. Detailed on [Twitch Chat Internals](twitch-chat-internals.md).

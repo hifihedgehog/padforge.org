@@ -10,6 +10,7 @@ For the user-facing side see [Screen Color](../features/screen-color.md).
 | `ScreenCaptureWorker.cs` | `ScreenCaptureWorker`, the thread that reads one display, its states, waits and retirement. `IScreenGrabber`, `ScreenGrabResult`, `ScreenCaptureState`. |
 | `ScreenDxgi.cs` | `ScreenDxgi`, the DXGI and Direct3D 11 calls as raw COM slots. `ScreenDownscaler`, the GPU mip-chain reduction. `DesktopDuplicationGrabber`. The `ScreenGrabberWaiting` and `ScreenGrabberUnavailable` exceptions. |
 | `WindowsCaptureGrabber.cs` | `WindowsCaptureGrabber`, the Windows.Graphics.Capture path. `ScreenModeWatch`, its once-a-second check for display and HDR changes. |
+| `StreamedScreen.cs` | `StreamedScreen`, the small pictures Remote Play makes of a display for the lighting. `StreamedGrabber`, which hands them to the worker. |
 | `ScreenCaptureBench.cs` | `ScreenCaptureBench`, the capture's step counters. With `PADFORGE_DIAG` set, the capture thread writes one `SCREENBENCH` line every 10 s: pictures, reads with nothing new, frames that moved only the pointer, lost captures, the wait in `AcquireNextFrame`, each step of a picture's read and the thread's CPU time. Nothing is counted when the variable is unset. |
 | `ScreenColorMath.cs` | `ScreenFrame`, `ScreenRect` and `ScreenColorMath`: areas, Average, Most Common, saturation, brightness, smoothing, rotation and the scRGB conversion. Stateless. |
 | `PadForge.App/Common/Input/Peripherals/ScreenPicture.cs` | `ScreenPicture`, the spread picture a key frame carries, and `LightPlacement`, where each light of a device sits. |
@@ -81,16 +82,29 @@ Neither grabber can tell a held desktop from a mode change when a capture ends: 
 
 `ScreenColorSource.FirstThatRuns` tries `DesktopDuplicationGrabber` first and `WindowsCaptureGrabber` only when the first throws `ScreenGrabberUnavailable`. A `ScreenGrabberWaiting` from the first reaches the worker unchanged: a desktop Windows holds for now is no reason to change ways.
 
-`DesktopDuplicationGrabber` sorts `DuplicateOutput` failures the way Prismatik's `DDuplGrabber::_reallocate` does:
+`ScreenDxgi.Refused` sorts `DuplicateOutput` failures the way Prismatik's `DDuplGrabber::_reallocate` does, with `E_INVALIDARG` added:
 
 | HRESULT | Value | Becomes |
 | --- | --- | --- |
 | `DXGI_ERROR_UNSUPPORTED` | `0x887A0004` | Unavailable: the PC cannot duplicate this output, as on many laptops with two GPUs |
 | `DXGI_ERROR_NOT_CURRENTLY_AVAILABLE` | `0x887A0022` | Unavailable: the most programs that may duplicate an output already do |
 | `E_NOTIMPL` | `0x80004001` | Unavailable |
+| `E_INVALIDARG` | `0x80070057` | Unavailable: PadForge duplicates this output already |
 | Anything else, `E_ACCESSDENIED` among them | | Waiting |
 
 A failed `CreateDXGIFactory1`, `D3D11CreateDevice` or an empty desktop also throws `ScreenGrabberUnavailable`.
+
+### While Remote Play reads the display
+
+Windows gives a program one Desktop Duplication of a display, and the picture somebody plays by needs it more than a light. So while [Remote Play](remote-play-internals.md) reads a display, the lighting opens no capture of it and takes small pictures from Remote Play.
+
+- `DisplayPictures`, the part of Remote Play that captures, calls `ScreenColorSource.Streamed` with the display's GDI name and a `StreamedScreen` before it opens its capture, and again when it lets go of the display.
+- The worker compares `ScreenColorSource.StreamOf(Output)` with its grabber's `Screen` before each grab. When the two differ it drops the grabber and builds the next one at its next step. Its last picture stays meanwhile.
+- `MakeGrabber` returns a `StreamedGrabber` for a display Remote Play reads. For any other display the order above holds.
+- Remote Play makes the pictures with the same `ScreenDownscaler`, at most 30 a second and none while no light reads them (`StreamedScreen.IsRead`). `Start` has the card make one after the viewers' pictures, and a later turn takes it with `Finish` and no wait, so no viewer waits for a light.
+- `StreamedScreen.Held` is set while Windows keeps the desktop to itself. The grabber then answers `Lost`, and a new one throws `ScreenGrabberWaiting`.
+
+A Windows.Graphics.Capture beside the stream would not help. While any capture of that kind runs, Windows draws the pointer into the duplication's picture, measured on Windows 11 build 26200. Before Windows 11 it also draws a yellow border around the display.
 
 ---
 
@@ -98,9 +112,10 @@ A failed `CreateDXGIFactory1`, `D3D11CreateDevice` or an empty desktop also thro
 
 The DXGI and Direct3D 11 calls go through function pointers to raw vtable slots, numbered by each method's place in the C vtable struct of the Windows SDK 10.0.26100 headers (`d3d11.h`, `dxgi.h`, `dxgi1_2.h`, `dxgi1_5.h`, `dxgi1_6.h`).
 
-- `FindOutput(display, ...)` walks every adapter (`EnumAdapters`, slot 12) and every output (`EnumOutputs`, slot 7), reading `DXGI_OUTPUT_DESC` (`GetDesc`, slot 7): the GDI name at byte 0, `AttachedToDesktop` at 80, `Rotation` at 84, the `HMONITOR` at 88. An attached output whose name matches wins. Otherwise the primary, the attached output at the desktop's origin, is used. A device must come from the adapter its output is connected to (Microsoft, `IDXGIOutput5::DuplicateOutput1`), which is why it walks every adapter, as Prismatik's `DDuplGrabber` does. An overload hands the factory to the caller.
+- `FindOutput(display, ...)` walks every adapter (`EnumAdapters`, slot 12) and every output (`EnumOutputs`, slot 7), reading `DXGI_OUTPUT_DESC` (`GetDesc`, slot 7): the GDI name at byte 0, the corner on the desktop at 64 and 68, `AttachedToDesktop` at 80, `Rotation` at 84, the `HMONITOR` at 88. An attached output whose name matches wins. Otherwise the primary, the attached output at the desktop's origin, is used. A device must come from the adapter its output is connected to (Microsoft, `IDXGIOutput5::DuplicateOutput1`), which is why it walks every adapter, as Prismatik's `DDuplGrabber` does. An overload hands the factory to the caller.
 - `IsCurrent(factory)` is `IDXGIFactory1::IsCurrent` (slot 13), false once the adapters or outputs the factory saw have changed. Sunshine asks it on every frame because "This will return false if the HDR state changes" (`src/platform/windows/display_base.cpp:337-341`).
-- `CreateDevice(adapter, ...)` is `D3D11CreateDevice` with `D3D_DRIVER_TYPE_UNKNOWN`, no flags and the runtime's feature levels.
+- `CreateDevice(adapter, ...)` is `D3D11CreateDevice` with `D3D_DRIVER_TYPE_UNKNOWN` and the runtime's feature levels. The lighting passes no flags. Remote Play's `StreamGpu` passes its own.
+- `Duplicate(output, device, hdr, ...)` starts a Desktop Duplication, `Refused` turns its failure into the exception to throw, and `RotationOf` reads the rotation. `DesktopDuplicationGrabber` and Remote Play's `DisplayDuplication` both use them.
 - `IsHdr(output)` reads `DXGI_OUTPUT_DESC1` through `IDXGIOutput6::GetDesc1` (slot 27) and compares the color space at byte 100 with `DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020` (12).
 - `SdrWhiteNits(display)` walks the active paths of `QueryDisplayConfig`, matches the source's GDI name (`DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME`, type 1), and reads `DISPLAYCONFIG_SDR_WHITE_LEVEL` (type 11). The level is in thousandths of 80 nits, so nits are `level * 80 / 1000`. Any failure returns 200 nits.
 - `IsAttached(display)` reads `DISPLAY_DEVICEW.StateFlags` at byte 324 for `DISPLAY_DEVICE_ATTACHED_TO_DESKTOP`.
@@ -120,7 +135,7 @@ For a texture of width `W`, the mip level is the smallest `m` with `W >> m <= Ma
 | 2560 by 1600 | 6 | 40 by 25 |
 | 3840 by 2160 | 6 | 60 by 33 |
 
-`Build` makes two textures in the frame's own format: a scaling texture with `mip + 1` levels, bound as render target and shader resource with `D3D11_RESOURCE_MISC_GENERATE_MIPS`, with a shader resource view on it, and a staging texture of the picture's size with CPU read access. `Read` copies the frame into level 0 (`CopySubresourceRegion`, context slot 46), calls `GenerateMips` (slot 54), copies the chosen level into the staging texture, and maps it with `Map` (slot 14, `D3D11_MAP_READ`), then `Unmap` (slot 15). The textures are rebuilt only when the frame's width, height or format changes. A step the device refuses returns null, which the grabber reports as `Lost`.
+`Build` makes two textures in the frame's own format: a scaling texture with `mip + 1` levels, bound as render target and shader resource with `D3D11_RESOURCE_MISC_GENERATE_MIPS`, with a shader resource view on it, and a staging texture of the picture's size with CPU read access. `Read` is `Start` and then `Finish`. `Start` copies the frame into level 0 (`CopySubresourceRegion`, context slot 46), calls `GenerateMips` (slot 54) and copies the chosen level into the staging texture. `Finish` maps that with `Map` (slot 14, `D3D11_MAP_READ`), then `Unmap` (slot 15). Without `wait` it adds `D3D11_MAP_FLAG_DO_NOT_WAIT` and returns null while the card is not done. The textures are rebuilt only when the frame's width, height or format changes. A step the device refuses returns null, which the grabber reports as `Lost`.
 
 A `DXGI_FORMAT_B8G8R8A8_UNORM` frame (87) is read byte by byte. A `DXGI_FORMAT_R16G16B16A16_FLOAT` frame (10) is read as half floats through `ScreenColorMath.ScRgbToRgb`. The cells then pass through `ScreenColorMath.Oriented` with the output's rotation.
 
@@ -136,7 +151,7 @@ A `DXGI_FORMAT_B8G8R8A8_UNORM` frame (87) is read byte by byte. A `DXGI_FORMAT_R
 - Any other failure, `ACCESS_LOST` from a mode change, an HDR switch or the secure desktop among them, is `Lost`.
 - A frame whose `LastPresentTime` is 0 only moved the pointer, ScreenCapture.NET's test (`DX11ScreenCapture.CaptureScreen`), and is `NoChange`.
 
-`ReleaseFrame` (slot 14) runs after every acquired frame. A Desktop Duplication frame carries no pointer.
+`ReleaseFrame` (slot 14) runs after every acquired frame. A Desktop Duplication frame carries no pointer, unless a Windows.Graphics.Capture runs beside it.
 
 ---
 
@@ -149,6 +164,8 @@ The build needs Windows 10 build 18362 (version 1903) and `GraphicsCaptureSessio
 `PoolFormat(hdr, ...)` picks the pool's format: `R16G16B16A16Float` with the display's SDR white level on an HDR display, since 8-bit color there comes out clipped (Microsoft, Screen capture), as Sunshine does for scRGB (`src/platform/windows/frame_contract.cpp`, `select_wgc_capture_format`). On SDR it is `B8G8R8A8UIntNormalized`. The pool is `Direct3D11CaptureFramePool.CreateFreeThreaded` with 2 buffers at the item's size.
 
 `TurnOffBorderAndPointer` sets `IsCursorCaptureEnabled` to false on build 19041 and later. On build 20348 and later it asks `GraphicsCaptureAccess.RequestAccessAsync(Borderless)` and sets `IsBorderRequired` to false. A refusal is logged and the capture runs with the border.
+
+Remote Play's `DisplayGraphicsCapture` uses the static parts of this class: `NeedsThisWindows`, `Wrap`, `ItemOf`, `PoolFormat`, `TurnOffBorderAndPointer`, `Newest` and `TextureOf`.
 
 `Grab`:
 
@@ -257,7 +274,7 @@ The setters clamp to the ranges, and each has a reset command. `DeviceSlotConfig
 | Class | Covers |
 | --- | --- |
 | `ScreenColorMathTests` | The areas, the custom clamp, `CellRange`, Average, Most Common on dark, gray and red-wrap scenes, saturation, brightness, the smoothing time constant, rotation, the scRGB conversion, `ColorKeepsChanging` |
-| `ScreenCaptureWorkerTests` | Start and retire, the pace, `NoChange`, a lost capture and its rebuild, the state a rebuild answers, Unavailable at the third end, the waits and their limits, the return to the picked display |
+| `ScreenCaptureWorkerTests` | Start and retire, the pace, `NoChange`, a lost capture and its rebuild, the state a rebuild answers, Unavailable at the third end, the waits and their limits, the return to the picked display, the change to Remote Play's pictures and back |
 | `ScreenGrabberOrderTests` | The first grabber when it runs, the second when it cannot, a wait that changes nothing, the newest pool frame, the float pool on HDR, the HDR-switch rebuild, `ScreenModeWatch` |
 | `ScreenColorSourceTests` | One capture per display, shared results, the return check, the spread method, black before the first picture, smoothing over time, the order of steps, each area, the last color through a rebuild, `StateOf`, retirement, the picture's size, coverage, identity and smoothing, the test host reading nothing |
 | `LightPlacementTests` | Reported positions, layouts, zones and edges, the best layout |
@@ -278,6 +295,7 @@ The tests drive the worker through `ScriptedGrabber` and the source's seams (`Gr
 
 - [Screen Color](../features/screen-color.md)
 - [Peripheral Outputs Internals](peripheral-outputs-internals.md): the backends that take the colors and pictures.
+- [Remote Play Internals](remote-play-internals.md): the capture that hands the lighting its pictures.
 - [Input Pipeline](input-pipeline.md)
 
 ---
