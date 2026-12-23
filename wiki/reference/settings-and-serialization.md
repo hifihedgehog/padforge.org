@@ -350,6 +350,13 @@ public class SettingsFileData
     <ThemeIndex>0</ThemeIndex>
     <Language></Language>
     <EnableAutoProfileSwitching>false</EnableAutoProfileSwitching>
+    <EnableRemotePlay>true</EnableRemotePlay>
+    <RemotePlayNewController>true</RemotePlayNewController>
+    <RemotePlayDevices>
+      <Device Id="q7Yd0w3KfL2x" Name="Phone" KeyHash="9f2c41d0a7..." Permission="Always" Input="false" Added="2026-10-02T18:20:05Z" LastWatched="2026-10-09T19:41:30Z">
+        <View Quality="Balanced" Sound="true" Display="" Pointer="1" Fit="Whole" Pad="standard" PadOpacity="0.6" PlayOnOpen="true" />
+      </Device>
+    </RemotePlayDevices>
     <ActiveProfileId />
     <SlotControllerTypes>
       <Type>0</Type>    <!-- VirtualControllerType enum: 0=Xbox (XmlEnum="Microsoft" on disk), 1=PlayStation (XmlEnum="Sony"), 2=Extended, 3=Midi, 4=KeyboardMouse, 5=Nintendo, 6=Vr -->
@@ -1548,6 +1555,10 @@ Application-level settings stored as a single `<AppSettings>` element.
 | `AllowedPrograms` | `AllowedProgramData[]` | `[XmlArray("AllowedPrograms")][XmlArrayItem("Program")]` | `null` | (6.1.0, #600) The programs the user allowed to work with PadForge at Read or above: each one's key, name, path, script, signer and level. Written only when the list holds one. |
 | `WebAccess` | `WebAccessData` | `[XmlElement("WebAccess")]` | `null` | (6.1.0, #600) Reach PadForge From the Web: its switch, the tunnel picked, a pasted address, the loopback port, and the web assistants allowed, with their tokens as SHA-256 hashes only. Written only while it holds something. See [Assistants](../features/assistants.md). |
 | `AnswerDevices` | `AnswerDeviceData[]` | `[XmlArray("AnswerDevices")][XmlArrayItem("Device")]` | `null` | (6.1.0, #600) The devices paired to answer PadForge's questions, each with its key as a SHA-256 hash only. Written only when the list holds one. |
+| `EnableRemotePlay` | `bool` | `[XmlElement]` | `false` | Remote Play's switch: devices may ask to watch this PC. Machine-scoped, never in `ProfileData`, so no profile opens this PC's screen to others. See [Remote Play](../features/remote-play.md). |
+| `RemotePlayNewController` | `bool` | `[XmlElement]` | `true` | **Automatic Virtual Controller**: a controller of a device that watches gets a new Xbox 360 virtual controller, unless one uses it already. Machine-scoped. |
+| `RemotePlayDevices` | `RemotePlayDeviceData[]` | `[XmlArray("RemotePlayDevices")][XmlArrayItem("Device")]` | `null` | The devices the user answered for in Remote Play. Written only when the list holds one. See [RemotePlayDeviceData](#remoteplaydevicedata). |
+| `RemotePlayPausedUntil` | `DateTime` | `[XmlElement]` | unset | The end of Remote Play's pause in UTC, so a pause holds through a restart. Written only during one. |
 | `EnablePlugins` | `bool` | `[XmlElement]` | `false` | (6.1.0, #600) The Plugins extra's switch: PadForge runs the plugins the user approved. See [Plugins](../features/plugins.md). |
 | `Plugins` | `PluginData[]` | `[XmlArray("Plugins")][XmlArrayItem("Plugin")]` | `null` | (6.1.0, #600) The plugins the user added, in the order added: each one's file, the name its devices' identity is made from, the name it gave, the SHA-256 the user approved, and its switch. Written only when the list holds one. |
 | `TestControllerOn` / `TestControllerValues` | `bool` / `PluginValueData[]` | `[XmlElement]` / `[XmlArray("TestControllerValues")][XmlArrayItem("Value")]` | `false` / `null` | (6.1.0, #600) The built-in Test Controller's switch, and its settings that differ from their defaults, kept as a plugin's are. Each written only when it holds something. |
@@ -1578,7 +1589,7 @@ Application-level settings stored as a single `<AppSettings>` element.
 | `GameTelemetryFullSpeed` | `int` | `[XmlElement]` | `300` | (#531) The speed, km/h, that moves the Speed axis all the way. 10-1000 |
 | `GameTelemetryFormats` | `List<CustomTelemetryFormat>` | `[XmlArray][XmlArrayItem("Format")]` | empty | (#531) The custom formats, one list for every profile. Each `Format` carries `Name`, `Kind`, `Length`, `Key`, `BigEndian`, `UseGearValues`, `GearReverse` and `GearNeutral` as attributes and one `Field` per field (`Target`, `Name`, `Offset`, `Axis`, `Type`, `Key`, `Scale`, `Min`, `Max`). `Axis` is a variable's slot on the row, counted after the standard axes, and is written only for a variable that has one. A file without it gives the variables their slots in first-use order. A format that repeats an earlier one's name, ignoring case, is dropped on load. A non-finite number leaves the default |
 | `EnableWebController` | `bool` | `[XmlElement]` | `false` | Embedded web controller server |
-| `WebControllerPort` | `int` | `[XmlElement]` | `8080` | Web controller port |
+| `WebControllerPort` | `int` | `[XmlElement]` | `8080` | Web controller port. Remote Play has the same one, TCP for its page and UDP for the picture |
 | `EnableWebControllerPlainHttp` | `bool` | `[XmlElement]` | `false` | Also serve the web controller over plain HTTP on its own port, behind the access code. Machine-scoped, never in `ProfileData`, so a profile switch never opens or closes a port |
 | `WebControllerPlainHttpPort` | `int` | `[XmlElement]` | `8081` | The plain address's port. A stored value outside 1024-65535 loads as 8081 |
 | `WebControllerPlainHttpLocalOnly` | `bool` | `[XmlElement]` | `false` | Admit only loopback peers on the plain address, and remove its firewall rule |
@@ -1921,6 +1932,25 @@ The [Touch Controller](../features/touch-controller.md)'s app-wide settings (#59
 Each `<Pad>` (`TouchControllerPadData`) carries the attributes `Id` (the store id a profile's `TouchControllerPadId` names), `Name`, `Aspect` (the first arrangement's screen, width over height) and `Aspect2` (the second arrangement's, written only when above 0), then one `<Control>` per control and the grip's middle in each arrangement as `<Grip X Y>` and `<Grip2 X Y>` (absent: the top's middle). A `<Control>` (`TouchControllerControlData`) holds `Kind` (`button`, `stick`, `slider` for a trigger, `dpad` or `touch`), its box `X` / `Y` / `W` / `H` as shares of the first arrangement's screen, `Code` (a button's slot with A at 0, a stick's first axis with 0 left and 3 right, a trigger's axis with 2 left and 5 right, 0 for a D-pad or touch area), and, each only when set, `Label`, `Shape` (`round` or `pill`), `StickMode` (`floating` or `fixed`), `DpadWays` (8 or 4) and `TriggerStyle` (`slide` or `press`). A `<Second X Y W H>` child gives its box in the second arrangement.
 
 Kinds and choices are words, so a word the store does not know drops one control or one choice, never the file. `TouchControllerPadRules.Clean` brings every pad inside the same limits on a save and on a load (`TouchControllerPads.Save` and `Load`), so a pad written by hand meets the rules of one made in Arrange: a name or label of at most 40 UTF-16 units, cut at a whole character, and at most 64 controls. At load, a pad with no control the rules keep is left out, one with more than 64 keeps its first 64, and one without an id the rules take, or with an id an earlier pad in the file has, gets a new id.
+
+### RemotePlayDeviceData
+
+**File:** `PadForge.App/Services/RemotePlay/RemotePlayData.cs`
+
+One device the user answered for in [Remote Play](../features/remote-play.md): a `<Device>` in `<RemotePlayDevices>`. `RemotePlayStore` keeps at most 32. A load drops an entry without an `Id`, one with the `Id` of an earlier entry, and one that has both a `KeyHash` and a `Peer` or neither.
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `Id` | `string` | | 12 random characters. They name the device's pad too, so a phone keeps its controller. |
+| `Name` | `string` | | The device's name as the PC shows it. |
+| `KeyHash` | `string` | `null` | A browser's key as a SHA-256 hash in lowercase hex. The key itself is never written. |
+| `Peer` | `string` | `null` | A paired PC's Remote Link fingerprint, in place of a key. |
+| `Permission` | `RemotePlayPermission` | `Ask` | **Permission to Watch**, by name: `Ask`, `Always` or `Never`. |
+| `Input` | `bool` | `false` | **Control This PC**. |
+| `Added` / `LastWatched` | `DateTime` | | When the device was added and when its picture last started, in UTC. |
+| `<View>` | `RemotePlayView` | | What the device picked in its own menu. |
+
+`<View>` has only attributes: `Quality` (`Balanced`, `Best` or `Fastest`), `Sound` (default `true`), `Display` (a Windows name like `\\.\DISPLAY2`, empty for the main display), `Pointer` (how many times its own size the pointer is drawn, 1 to 5), `Fit` (`Whole` or `Fill`), `Pad` (`standard`, `none`, or `custom:` and the id of a pad built in the browser), `PadOpacity` (0.1 to 1, default 0.6) and `PlayOnOpen` (default `true`). `Normalize()` brings a hand-edited value inside its range.
 
 ---
 
@@ -2480,7 +2510,7 @@ public class ProfileData
 | `EnableGameTelemetry` | `bool` | (#531) Game Telemetry state |
 | `GameTelemetryPort` / `GameTelemetryFormat` / `GameTelemetryCustomFormat` / `GameTelemetryForwardPort` / `GameTelemetryFullSpeed` | `int` / `GameTelemetryFormat` / `string` / `int` / `int` | (#531) The game, ports and Full Speed, applied before the switch. Out-of-range numbers leave the current values alone, and a custom format the list lacks reads as `Auto`. The custom formats themselves stay global |
 | `EnableWebController` | `bool` | Web controller state |
-| `WebControllerPort` | `int` | Web controller port (default: 8080) |
+| `WebControllerPort` | `int` | Web controller port (default: 8080). A profile applied while Remote Play is on leaves the port in use alone |
 | `EnableTouchpadOverlay` | `bool` | (v3.2) Touchpad overlay window enable state |
 | `EnableTouchController` / `TouchControllerPadId` | `bool` / `string` | (6.1.0, #599) Whether the Touch Controller shows its pad in this profile, and the store id of that pad, so a game's profile shows that game's pad. Off and empty in a profile from before them. The id is written only when a pad is chosen. |
 | `GameLook` | `ProfileGameLook` | (#591) The profile's game look, or null when it wears none: the game's Steam `AppId` and `Game` name, and the colors `Background`, `Accent`, `Secondary` and `Attention` as `#RRGGBB`, all attributes. The picture is kept in the GameLooks folder beside PadForge (`GameLookStore`), so the profile holds a few short values. Authored like the pictures: no state save copies it. |
@@ -2962,6 +2992,10 @@ LoadFromFile(filePath)
     |  which drops duplicate sources and every empty row except motion and
     |  NoInherit rows. A slot the file left empty is rebuilt from the
     |  legacy PadSetting fields
+    |
+    v  Step 4c: Remote Play's devices and the end of its pause, from the
+    |  file alone, so an undo never brings a device back, and before the
+    |  switch, so a blocked device is refused from the first moment
     |
     v  Step 5: LoadAppSettings(data.AppSettings) -- ORDER MATTERS
     |  a. Load scalar settings (AutoStartEngine, MinimizeToTray, etc.).
