@@ -98,7 +98,7 @@ A browser is known again by the cookie `PadForgePlay`. It holds 32 random bytes 
 | `LongestMessage` | 32 KB | The longest message. The longest in use is an offer. |
 | `Farewell` | 2 s | How long a page has to close after it heard the end. |
 
-`PageSocket` wraps every web socket of the listener, the web controller's too. The socket that .NET's `HttpListener` hands out works under locks of its own. A canceled token runs on the thread that cancels and wants those locks, while a send that fails at that moment holds them and waits for the cancel. Both threads then stand for good. So the socket inside never gets a token, and a cancel cuts the connection with `Abort`. New code opens its sockets with `PageSocket.AcceptAsync`.
+`PageSocket` wraps every web socket of the listener, the web controller's too. The socket that .NET's `HttpListener` hands out works under locks of its own. A canceled token runs on the thread that cancels and wants those locks, while a send that fails at that moment holds them and waits for the cancel. Both threads then wait forever. So the socket inside never gets a token, and a cancel cuts the connection with `Abort`. New code opens its sockets with `PageSocket.AcceptAsync`.
 
 ---
 
@@ -179,7 +179,7 @@ The waits are measured on a clock nobody can set. A pause alone ends at a time o
 
 The three permissions are `RemotePlayPermission.Ask`, `Always` and `Never`, which the interface calls **Ask Every Time**, **Always Allow** and **Never Allow**.
 
-**Allow** keeps the device as `Ask`, together with the choice in **Let It Control This PC Too**. With **Remember for This Device** ticked, **Allow** makes it `Always` and **Don’t Allow** makes it `Never`. A page over plain HTTP brings no key, so nothing of it is kept and its card has no such box.
+**Allow** keeps the device as `Ask`, together with the choice in **Let It Control This PC Too**. For a new device that box is ticked at first when its page came over HTTPS, and empty over plain HTTP. For a kept one it is as the user left it. With **Remember for This Device** ticked, **Allow** makes it `Always` and **Don’t Allow** makes it `Never`. A page over plain HTTP brings no key, so nothing of it is kept and its card has no such box.
 
 `RequestCard` comes up over whatever the user is doing, so a press on it counts only once the question has stood for the double-click time. While a dialog of PadForge is open the card stays hidden, and its time runs on.
 
@@ -191,7 +191,7 @@ The three permissions are `RemotePlayPermission.Ask`, `Always` and `Never`, whic
 
 `RemotePlayStore` holds at most 32 devices. When it is full, the `Ask` device that has not watched for the longest time makes room. When all 32 are `Always` or `Never`, a new device is allowed and not kept. A browser is found by its key's hash and a linked PC by its fingerprint. Each device has an ID of 12 characters, which is also the name of its pad.
 
-What the device picked in its menu is kept with it (`RemotePlayView`: quality, sound, display, pointer size, fit, pad, pad opacity, and whether a controller starts it). The PC keeps it because Safari deletes what a page stores after seven days without a visit and leaves the cookie. The names of the values are the same in `RemotePlayView` and in `play_client.js`, and a value of the wrong kind is ignored on both sides.
+What the device picked in its menu is kept with it (`RemotePlayView`: quality, sound, display, pointer size, fit, pad, pad opacity, and whether the picture starts as the page opens). The PC keeps it because Safari deletes what a page stores after seven days without a visit and leaves the cookie. The names of the values are the same in `RemotePlayView` and in `play_client.js`, and a value of the wrong kind is ignored on both sides.
 
 The settings are in [Settings and Serialization](settings-and-serialization.md): `EnableRemotePlay`, `RemotePlayNewController`, `RemotePlayDevices` and `RemotePlayPausedUntil`. They belong to the PC. No profile holds or changes them.
 
@@ -293,7 +293,7 @@ A gap of more than 30 ms is filled with silence. When the default output changes
 - A packet gets its number, its time and its place in the history when it leaves, not when it is made. Under AES-GCM two texts must never go out under one number.
 - `SendHistory` keeps the last 2,048 packets of the picture. One the browser asks for goes out again in two copies, since a repair can get lost as well. A second request within one round trip is passed over.
 - A key frame goes out at most every 300 ms, however many are asked for.
-- Sound passes the line by.
+- Sound does not wait in the line.
 
 `PacketLine` spaces the packets out at 1.25 times the measured speed, repairs first. Without it a large picture leaves as one burst, and a switch with a small buffer drops the end of it.
 

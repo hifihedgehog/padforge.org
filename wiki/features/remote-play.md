@@ -34,7 +34,7 @@ The card under the switch says how things stand:
 | **Watching now: Sam (iPhone).** | These devices are watching. |
 | **Paused until 10:30 PM.** | You [paused](#stop-pause-and-block) Remote Play. |
 
-Another line there names what is in the way, such as **Port 8080 in use**. [Troubleshooting](#troubleshooting) has the cures.
+Any other line there names what is in the way, such as **Port 8080 in use**. [Troubleshooting](#troubleshooting) says what to do about it.
 
 While the switch is on, Home shows a Remote Play tile with the same line. Its **Show QR** button opens this page.
 
@@ -108,7 +108,7 @@ When a device asks to watch, a card comes up at the bottom right of the screen t
 | **Don’t Allow** | Turns the device away. It sees nothing of the PC. |
 | **Allow** | Starts the picture on the device. |
 
-**Let It Control This PC Too** is ticked when a new device asks. For a device you answered before, it is as you left it. The card says what the right means: **With touch, mouse and keyboard it can do everything you can do here.**
+**Let It Control This PC Too** is ticked when a new device asks, and empty when its address starts with `http://`. For a device you answered before, it is as you left it. The card says what the right means: **With touch, mouse and keyboard it can do everything you can do here.**
 
 <!-- GAP: What a watching device with this right can do: touch, mouse and keyboard on the PC's own windows, and how to switch between them and the pad. -->
 
@@ -164,7 +164,7 @@ The small button at the middle of the screen's lower edge opens the menu. A tap 
 |---|---|---|
 | **Play** or **Stop** | Starts or stops the picture. The controller goes on working without it. | |
 | **Quality** | **Least Delay** sends a smaller picture that arrives sooner. **Best Picture** sends the sharpest one this device can show and needs the best network. **Balanced** lies between them. | **Balanced** |
-| **Display** | Which of the PC's displays you see. The list shows when the PC has more than one. | **Primary Display** |
+| **Display** | Which of the PC's displays you see. The list is there when the PC has more than one. | **Primary Display** |
 | **Picture** | **Whole** shows all of the PC's screen. **Fill Screen** makes it larger until no border is left, which cuts off two of its sides. | **Whole** |
 | **Sound** | The PC's sound on this device. | On |
 | **Pointer Size** | How large the PC's mouse pointer is in the picture, from 1.0× to 5.0×. | 1.0× |

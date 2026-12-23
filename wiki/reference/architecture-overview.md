@@ -872,7 +872,7 @@ Engine `Common/Tablets/` holds the pen tablet capture (`WindowsTabletDevice`, `T
 
 ### Remote Play
 
-This PC's picture and sound on another device, which plays from there. App `Services/RemotePlay/` holds who may watch (`RemotePlaySessions`, `RemotePlayStore`), the page's routes and its talk with the PC, the capture and the encoders (`Picture/`) and the sound (`Sound/`). Engine `RemotePlay/` holds what needs no desktop: packets, pacing and rate (`Media/`), PadForge's own WebRTC code (`Rtc/`) and the stream between two paired PCs (`Link/`). `Services/InputService.RemotePlay.cs`, `ViewModels/RemotePlayPage.cs` and `MainWindow.RemotePlay.cs` run it, and `Services/PageSocket.cs` is the web socket of every page. The page is `WebAssets/play.html` with `play_client.js` and `play_picture.js`. See [Remote Play Internals](remote-play-internals.md).
+This PC's picture and sound on another device, which plays from there. App `Services/RemotePlay/` holds who may watch (`RemotePlaySessions`, `RemotePlayStore`), the page's routes and its talk with the PC, the capture and the encoders (`Picture/`) and the sound (`Sound/`). Engine `RemotePlay/` holds what touches no display, no sound output and no window: packets, pacing and rate (`Media/`), PadForge's own WebRTC code (`Rtc/`) and the stream between two paired PCs (`Link/`). `Services/InputService.RemotePlay.cs`, `ViewModels/RemotePlayPage.cs` and `MainWindow.RemotePlay.cs` run it, and `Services/PageSocket.cs` is the web socket of every page. The page is `WebAssets/play.html` with `play_client.js` and `play_picture.js`. See [Remote Play Internals](remote-play-internals.md).
 
 ### PadForge.SteamWorkshop
 
