@@ -320,7 +320,6 @@ The Web Controller extra.
 | `WebControllerPlainHttpPort` | `int` | `8081` (`WebControllerServer.DefaultPlainPort`) | The plain address's port. Clamped to 1024–65535. |
 | `WebControllerPlainHttpLocalOnly` | `bool` | `false` | Admit only this PC on the plain address. |
 | `WebControllerAccessCode` | `string` | fresh code | The plain address's access code. Starts as a freshly generated code, and the setter ignores anything that is not a valid code, so it is never empty. |
-
 | `WebControllerPlainStatus` | `string` | `null` | Where the plain address runs, or why it does not. Null while stopped or off. |
 | `WebControllerPlainUrl` | `string` | `null` | The plain address with its `?code=`. Null when not served. |
 | `WebControllerPlainQr` / `HasWebControllerPlainQr` | `ImageSource` / `bool` | `null` / `false` | QR of the plain address. None in This PC Only mode. |
@@ -1643,7 +1642,6 @@ Each of these raises an event that `MainWindow` handles, from a button on the se
 | `RefreshSlotButtons()` | Rebuilds `ActiveSlotItems` from created slots and selected device assignments. |
 | `RefreshAllSlotBadges()` | Re-derives every row's `SlotBadges` after a slot set changes. |
 | `FindByGuid(Guid)` | Finds a `DeviceRowViewModel` by instance GUID. |
-
 | `NotifyDeviceHidingChanged(Guid)` | Raises `DeviceHidingChanged`. |
 
 ### Internal State
@@ -1872,7 +1870,6 @@ Battery indicator on the device row. Sourced from SDL by InputService's slow lan
 | `GunIsWiiRemote` | `bool` | `false` | The light gun is a Wii Remote, not a GunCon 2 (#485). Notifies `GunCalibrationStatus` and `GunCalibrateTooltip`. |
 | `GunConnectedHere` | `bool` | `false` | The gun's or remote's live device is this PC's own `SdlDeviceWrapper`. A relayed one is calibrated on its owner's PC. |
 | `CanCalibrateGun` | `bool` | - | Computed: `GunConnectedHere && IsOnline`. Enables **Calibrate**. |
-
 | `GunCalibrationStatus` | `string` | - | Computed: the aim range, formatted with `Devices_GunWindowDefault` or `Devices_GunWindowCalibrated`. A Wii Remote's line says only whether a window is stored (`Devices_WiiAimCalibrated` or `Devices_WiiAimDefault`), since its pointer counts mean nothing to a reader. |
 | `GunCalibrateTooltip` | `string` | - | Computed: what **Calibrate** does for this gun, `Devices_WiiCalibrateTooltip` for a Wii Remote, else `Devices_GunCalibrateTooltip`. |
 | `ShowReadAsICade` | `bool` | `false` | A Bluetooth keyboard with IDs, not the ION iCade cabinet, whose pair `ICadePads` does not list (`ICadePads.CanMark`). |
@@ -1908,7 +1905,6 @@ Panel lines and gates for the optional device sources. Each line is empty for ev
 | `IsHeadsetMotionDevice` | `bool` | Computed: `DeviceTypeKey == "HeadsetMotion"`. True for Sony headset head trackers (#188). Collapses the raw Axes / Buttons preview, which a motion-only source has neither of, and gates the repair action. |
 | `IsHandheldDevice` | `bool` | Computed: `DeviceTypeKey == "HandheldButtons"`. The handheld hidden-buttons row (#343). |
 | `IsSystemMotionDevice` | `bool` | Computed: `DeviceTypeKey == "SystemMotion"`. The machine's own motion sensor row (#343). |
-
 | `ShowManageChatCommands` | `bool` | Computed: `DeviceTypeKey == "TwitchChat"` and the path is not `peer://` (#555). Shows **Manage Chat Commands** (`ChatCommandsDialog`) on the Twitch Chat row. The words are this PC's list, and a peer's shared copy is managed on its owner. See [Twitch Chat Internals](twitch-chat-internals.md). Raised when `DeviceTypeKey` or `DevicePath` changes. |
 | `ShowMapKeyLights` | `bool` | Computed (#557): shows **Map Key Lights** (`MapKeyLightsDialog`) when the row's lighting path knows its lights one by one with keys among them and a product name (`PeripheralLightMaps.ForRow(PeripheralOutputs.Links.For(InstanceGuid), out _)` is `{ HasKeys: true, Product: not null }`) and the path is not `peer://`. `RefreshKeyLights()` raises it when the device's lights became known, changed or went. See [MapKeyLightsViewModel](#mapkeylightsviewmodel-557). |
 | `ShowRawInputState` | `bool` | Computed: `DeviceTypeKey` is not `"PeripheralLighting"` or `"PeripheralHaptics"`. A lighting or rumble row (#494) reads no input, so it has no Raw Input State section. |
@@ -1948,7 +1944,6 @@ Panel lines and gates for the optional device sources. Each line is empty for ev
 | `HasGyro` | `bool` | Has gyroscope. |
 | `HasAccel` | `bool` | Has accelerometer. |
 | `HasTouchpad` | `bool` | Exposes a touchpad surface. |
-
 | `CapabilitiesSummary` | `string` | Computed: e.g., `"6 axes, 11 buttons, 1 POV, Rumble, Gyro"`, each count in its singular or plural form (`Devices_Caps_OneAxis` / `Devices_Caps_Axes_Format` and the button and POV pairs). A touchpad-type row skips the counts. |
 
 ### Slot Assignment
@@ -2040,7 +2035,6 @@ The controller page is a header and six sections: Buttons (`Section_Buttons`, na
 | `SlotLabel` | `string` | - | Display label (e.g., `"Virtual Controller 1"`). |
 | `OutputType` | `VirtualControllerType` | `Xbox` | Output type. Resets deadzones, rebuilds mappings/stick/trigger configs, syncs macro button style. A Home card's type chip and a sidebar pill's type chip open the type bar (`MainWindow.ShowTypeBar`), which changes it through `ChangeSlotType`. |
 | `TypeInstanceLabel` | `string` | `"1"` | Per-type instance label. Set by `RefreshNavControllerItems`. |
-
 | `OutputTypeDisplayName` | `string` | - | Computed: localized type name for the tier-1 header. Re-raised on `OutputType` and culture changes. |
 | `PresetDisplayName` | `string` | - | Computed: the name the slot's Preset chip shows on its controller page. The HIDMaestro profile's name for an Xbox, PlayStation, Nintendo or Extended slot (a null `ProfileId` falls back to `InputManager.GetDefaultProfileId(OutputType)`, as `CreateVirtualController` does), the surface mode's name for a Keyboard + Mouse slot (`KbmConfig.AvailableKbmSurfaces`), and the type name for MIDI and VR, which have no Preset. The sidebar entry and the Home card print it (discussion #543). Raised wherever an input changes: `ProfileId`, `OutputType`, the Keyboard + Mouse halves and the culture. The display lane reads it at 30 Hz, so the lookups are index loops that allocate nothing. `MainViewModel.OnPadPresetChanged` forwards it. |
 | `ConfigItemDirtyCallback` | `Action` | `null` | Called on config item change. Wired to `SettingsService.MarkDirty()`. |
@@ -2092,7 +2086,6 @@ Drives the Adaptive Triggers and Lighting groups. Keyed per physical device, so 
 | Method | Description |
 |--------|-------------|
 | `GetOrCreateDeviceConfig(Guid)` | Returns the per-device config, creating a fresh default entry if none exists. Empty Guid returns the anchor config. |
-
 | `EnsureDeviceSlotConfigsForMappedDevices()` | Adds a default config entry for every currently-mapped device. |
 
 Three lines name a DSX game mod (#529) while it holds something on the slot. `InputService.SetGameModPadLines` sets them, and each is empty otherwise:

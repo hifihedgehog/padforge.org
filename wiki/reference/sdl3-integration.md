@@ -408,7 +408,6 @@ Three fork HIDAPI hints are toggled at runtime by `InputService.RefreshSwitchNfc
 |------|----------|------------|
 | `SDL_HINT_JOYSTICK_HIDAPI_SWITCH_NFC` | An NFC tag registration capture is running, or a Bluetooth-linked reader-capable pad (right Joy-Con `0x2007`, combined pair `0x2008`, Pro Controller `0x2009`) is online and a configured NFC consumer (local or Remote Link peer) polled an NFC descriptor within the demand window | MCU powers down. `ReadNfcTag` reports "no tag" |
 | `SDL_HINT_JOYSTICK_HIDAPI_JOYCON_IR_SENSOR` | An "IR Brightness" consumer (`hifihedgehog/SDL#7`, #151: a right Joy-Con posts its NIR MCU average-intensity byte on joystick axis 6) polled within the demand window, no NFC registration capture is active, and an IR-capable Joy-Con is online (standalone right `0x2007`, or a combined gen-1 pair `0x2008` whose right half runs the same camera machine, fork SDL#26 / #275) | Camera stops, freeing the MCU for NFC |
-
 | `SDL_HINT_JOYSTICK_HIDAPI_JOYCON_RINGCON` (`hifihedgehog/SDL#33`) | A "Ring-Con Squeeze" or "Ring-Con Pull" read is fresh (`SourceCoercion.LastRingConReadRequestTick` within `McuDemandWindowMs`, locally or from a Remote Link peer's demand) and a right Joy-Con of this machine is online | The fork stops looking for a ring. Every look for a ring holds the MCU, which the camera and NFC get first, so the driver stops the ring while either wants it. `_ringConHintOn` latches only when `SDL_SetHint` accepts the value |
 
 How the latch works:
