@@ -165,10 +165,10 @@ The polling rate and the connected-device count are on `DashboardViewModel` (`Po
 
 ## DashboardViewModel
 
-**Files:** `DashboardViewModel.cs`, `DashboardViewModel.Home.cs`, `DashboardViewModel.Cards.cs`, `DashboardViewModel.FirstRun.cs`, `DashboardViewModel.Extras.cs`, `DashboardViewModel.Crosshairs.cs`
-**DataContext for:** Home (`Views/HomePage.xaml`), the Extras page and its fifteen extras' pages (`Views/ExtrasPage.xaml`), and the engine block at the sidebar's foot (`MainWindow.xaml`). The controller page's header reads `SelectedSlotSummary`.
+**Files:** `DashboardViewModel.cs`, `DashboardViewModel.Home.cs`, `DashboardViewModel.Cards.cs`, `DashboardViewModel.FirstRun.cs`, `DashboardViewModel.Extras.cs`, `DashboardViewModel.Crosshairs.cs`, `DashboardViewModel.RemotePlay.cs`
+**DataContext for:** Home (`Views/HomePage.xaml`), the Extras page and its sixteen extras' pages (`Views/ExtrasPage.xaml`), and the engine block at the sidebar's foot (`MainWindow.xaml`). The controller page's header reads `SelectedSlotSummary`.
 
-The class kept the name of the PadForge 5 Dashboard page that Home replaced (#574). It holds the controller cards, the engine's state, the device counts, and every extra's settings: Web Controller, Head Tracking, Game Telemetry, Twitch Chat, Remote Link, Motion Server (DSU), Game Mods, Overlays, Touchpad Overlay, Screen Overlay, Crosshair and Magnifier, in the catalog order of `ExtrasPage.Keys`.
+The class kept the name of the PadForge 5 Dashboard page that Home replaced (#574). It holds the controller cards, the engine's state, the device counts, and every extra's settings: Web Controller, Remote Play, Head Tracking, Game Telemetry, Twitch Chat, Remote Link, Motion Server (DSU), Game Mods, Overlays, Touchpad Overlay, Screen Overlay, Crosshair and Magnifier, in the catalog order of `ExtrasPage.Keys`.
 
 ### Slot Summaries
 
@@ -307,7 +307,7 @@ The Web Controller extra.
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `EnableWebController` | `bool` | `false` | Web controller server enabled. |
-| `WebControllerPort` | `int` | `8080` | HTTP/WebSocket port. Clamped to 1024–65535. |
+| `WebControllerPort` | `int` | `8080` | HTTP/WebSocket port, and Remote Play's. Clamped to 1024–65535. |
 | `WebControllerStatus` | `string` | `"Stopped"` | Web controller server status. |
 | `IsWebControllerRunning` | `bool` | `false` | Serving truth for the page's status flame (#175): actual server lifecycle, not the switch. Set by InputService alongside `WebControllerStatus`. |
 | `WebControllerClientCount` | `int` | `0` | Connected web controller clients. |
@@ -334,6 +334,17 @@ The Web Controller extra.
 | `CopyWebControllerPlainUrlCommand` | Copies `WebControllerPlainUrl` to the clipboard. No-op when empty. |
 
 `ResetSettingCommand` also resets `EnableWebControllerPlainHttp` and `WebControllerPlainHttpLocalOnly` to off.
+
+### Remote Play
+
+The Remote Play extra, in `DashboardViewModel.RemotePlay.cs`.
+
+| Member | Type | Default | Description |
+|--------|------|---------|-------------|
+| `EnableRemotePlay` | `bool` | `false` | Devices may ask to watch this PC. Machine setting, never in a profile. |
+| `RemotePlayNewController` | `bool` | `true` | **Automatic Virtual Controller**. Machine setting. |
+| `RemotePlay` | `RemotePlayPage` | | The extra's page. See [RemotePlayPage](#remoteplaypage). |
+| `Requests` | `ObservableCollection<RequestItem>` | | Internal. Every question that waits, a program's or a device's, in the order they came. The request card shows the oldest. |
 
 ### Remote Link (#138)
 
@@ -517,7 +528,7 @@ Automation is the one switch for every outside program: launchers, scripts and a
 | `AutomationStatus` / `IsAutomationRunning` | `string` / `bool` | The host's line (running, stopped, or why programs cannot connect, `Common_Stopped` for null), and whether the control pipe answers programs, whatever the switch says. |
 | `AutomationAssistantJson` / `AutomationAssistantMessage` | `string` | The settings block an assistant takes (this exe as the command, with `--mcp`), and a short message for any chat on how to connect and what to ask first. `CopyAutomationJsonCommand` and `CopyAutomationMessageCommand` copy them, and `AutomationCopyNote` / `HasAutomationCopyNote` say what came of the copy. |
 | `AssistantRows` | `ObservableCollection<AssistantRowItem>` | Each assistant program found on this PC whose maker documents its Windows setup. `RefreshAssistantRowsAsync()` runs one `--install assistant --check` and draws the rows from its report, each time the page shows and after each of a row's buttons. `ShowsNoAssistants` and `AssistantsCheckFailed` / `HasAssistantsCheckFailed` cover no program found and a check that failed. |
-| `AutomationRequests` / `HasAutomationRequests` | `ObservableCollection<AutomationRequestItem>` / `bool` | The questions programs put to the user, oldest first. The Waiting for You card lists them all, and the request card shows the first. |
+| `AutomationRequests` / `HasAutomationRequests` | `ObservableCollection<RequestItem>` / `bool` | The questions programs put to the user, oldest first. The page's Waiting for You card lists them all, and they join the ones of devices in `Requests` for the request card. |
 | `AllowedPrograms` / `HasAllowedPrograms` | `ObservableCollection<AllowedProgramItem>` / `bool` | The programs the user allowed at Read or above, from the consent store (`IAutomationConsent`), each with its reach and Remove. |
 | `AutomationActivity` / `HasAutomationActivity` | `ObservableCollection<AutomationActivityItem>` / `bool` | What programs asked, newest line first. A run of one program's identical calls that did nothing is one line that opens into them. |
 | `AutomationActivityDropped` / `HasAutomationActivityDropped` | `string` / `bool` | How many of the oldest calls went past the 100,000 the record keeps (`AutomationActivity.Capacity`), or null while none did. |
@@ -576,8 +587,8 @@ Home shows the engine block, the controller cards, an offer for a new device, an
 | `HomeOfferLead` / `HomeOfferName` / `HomeOfferTail` | `string` | The same sentence in three parts, so the page can set the name apart. A format with no `{0}` is all lead. |
 | `SetHomeOffer(Guid, string)` / `ClearHomeOffer()` | methods | Start and end the offer. An empty Guid clears it. |
 | `DismissHomeOfferCommand` | `RelayCommand` | Not Now: clears the offer and raises `HomeOfferDismissed` (`EventHandler<Guid>`), and `InputService` ends the offer for that device for good. Use It has no command here: the window opens Add a Controller for the device, and the offer stays until the device is on a virtual controller. |
-| `ExtrasCount` | `int` (internal const) | 15, the extras the Extras page lists. A test holds it to `ExtrasPage.Keys`. |
-| `ExtrasInUseCount` | `int` | Computed: how many of the fifteen extras are on, each read through the switch its tile shows. |
+| `ExtrasCount` | `int` (internal const) | 16, the extras the Extras page lists. A test holds it to `ExtrasPage.Keys`. |
+| `ExtrasInUseCount` | `int` | Computed: how many of the sixteen extras are on, each read through the switch its tile shows. |
 | `HasExtrasInUse` / `ShowsExtrasIntro` / `ShowsExtrasRestLine` | `bool` | Computed: Home's Extras in Use heading and rows show (some extra is on), Home introduces the Extras page in place of the list (none is on), and Home says where the other extras are (some are on and some are not). |
 | `ExtrasRestLead` / `ExtrasRestLink` / `ExtrasRestTail` | `string` | The line under the tiles that counts the other extras, in three parts around its bracketed link word (`BracketPart`). |
 | `ExtrasOnLead` / `ExtrasOnNumber` / `ExtrasOnTail` / `ExtrasOnSpoken` | `string` | The count at the end of the Extras page's head, `Extras_OnCount_Format` ("{0} of {1} on"), in three parts so the number draws large, and as one sentence for a screen reader. |
@@ -787,11 +798,11 @@ One row of the Pads card: `Id`, `Name` (a set renames the pad through the page),
 
 ## Automation Page Rows (#600)
 
-**Files:** `AutomationItems.cs`, `AutomationConsent.cs`, `AnswerAccessViewModel.cs` and `WebAccessViewModel.cs`. The Automation extra's page binds them through `DashboardViewModel`. Every control on that page is the user's alone: no program can press it.
+**Files:** `AutomationItems.cs`, `RequestItem.cs`, `AutomationConsent.cs`, `AnswerAccessViewModel.cs` and `WebAccessViewModel.cs`. The Automation extra's page binds them through `DashboardViewModel`. Every control on that page is the user's alone: no program can press it.
 
 | Class | What it is |
 |-------|------------|
-| `AutomationRequestItem` | A question a program's call put to the user, shown by both the page's Waiting for You card and the request card above other windows. An answer from either ends it for both (`AutomationApprovals.Answer`). `Id`, `Title` (the change in a few words), `From` (the program's image by full path and signer, and the name it gave itself), `Detail` (every line of the change), `CardDetail` / `CardDetailRest` (the lines the request card shows and how many it leaves out), `Code` / `CodeLead` / `CodeAfter` / `HasCode` (a web sign-in's code, two groups of three digits), `AllowWords` / `DenyWords` (Allow and Don’t Allow, or Show and Not Now for a show), `AllowCommand`, `DenyCommand` and their ids `Automation_Allow_<id>` and `Automation_Deny_<id>`. |
+| `RequestItem` | A question put to the user, shown by both the page's Waiting for You card and the request card above other windows. An answer from either ends it for both. A program's call has the ids `Automation_Allow_<id>` and `Automation_Deny_<id>` and is answered in `AutomationApprovals.Answer`. A device that asks to watch this PC has ids that begin with `RemotePlay_` and is answered in `RemotePlaySessions.Answer`. It adds two boxes: `Control` / `CanControl` (**Let It Control This PC Too**) and `Remember` / `CanRemember` (**Remember for This Device**, for a device PadForge can know again). `Id`, `Title` (the change in a few words), `From` (the program's image by full path and signer, and the name it gave itself), `Detail` (every line of the change), `CardDetail` / `CardDetailRest` (the lines the request card shows and how many it leaves out), `Code` / `CodeLead` / `CodeAfter` / `HasCode` (a web sign-in's code, two groups of three digits), `AllowWords` / `DenyWords` (Allow and Don’t Allow, or Show and Not Now for a show), `AllowCommand` and `DenyCommand`. |
 | `AutomationActivityItem` | One line of the Activity card: `Time`, `Program`, `ProgramImage` / `HasProgramImage`, `Asked` (in plain words, with a run's count) and `Result` (done, or why not, in the interface's words). A run of identical calls that did nothing is one line: `IsRun`, `IsOpen`, `OpenWords`, `OpenCommand`, and `CallTimes` (each call's time to the second while open). `CanUndo` / `UndoCommand` show on the newest line of the run while the host says the change can still be undone. |
 | `AssistantRowItem` | One assistant program on this PC on the Assistants card: `Key`, `Name`, `Icon` / `HasIcon` (read from the program's own file), `Line` (its state, or why the last try failed), `Button` (`AssistantRowButton`: `Add`, `Remove` or `Update`) with `ButtonWords`, `IsBusy` / `IsIdle` while an install runs, and its menu (`ShowMenuRemove`, `TakesUploadOnly` for Save the Skill as a ZIP…, `MenuName`). Commands: `PressCommand`, `RemoveCommand`, `SaveZipCommand`, `OpenSettingsCommand`. Add writes PadForge's entry and the skill into the program's settings and is the user's consent for that assistant. |
 | `AllowedProgramItem` | One program on the Allowed Programs card: `Name`, `Line` (who it is, its level and when it last connected), the reach (`ReachChoices`, `SelectedReach`: 0 for All of PadForge, 1 for Only Its Own Devices and These, `IsLimited`, and `PickCommand` for Pick Devices…) and `RemoveCommand`. `ReachWords.Choices` is the reach list. A kept row keeps a reach box the user is working in (`RowSync`). |
@@ -847,6 +858,28 @@ The Source picker's Preview: the demo of a mouse family, driven by the user's ow
 **File:** `WebControllerPhone.cs`
 
 A phone or browser connected to the web controller now, as the Web Controller page's Phones card lists it (#574). `Id` (the session device's `InstanceGuid`) and `Name` are public, and `ToString()` returns `Name` for a screen reader. It keeps the session's `WebControllerDevice` (internal `Device`), so the session that ends is the one that leaves the list.
+
+## RemotePlayPage
+
+**File:** `RemotePlayPage.cs`
+**DataContext for:** the Remote Play page in Extras.
+
+The page follows `RemotePlaySessions` and its store. `Attach` joins it to them once and takes the way to the interface's thread, since a change comes in on any thread. A row stays the same object while its device is there (`RowSync`), so a box the user has open stays open.
+
+| Member | Description |
+|--------|-------------|
+| `StatusLine` / `IsReady` | The status card's line, which the tile shows too, and whether a device can watch now. The line says the first of these that is so: the switch is off, the engine is stopped, there is no address and why, a pause and its end, the UDP port is held, who watches, nobody watches. |
+| `PauseCommand` / `CanPause` | Pauses for as many hours as its parameter says: 1, 4 or 24. |
+| `ResumeCommand` / `CanResume` | Ends a pause. |
+| `StopAllCommand` / `IsWatched` | Stops everyone who watches. |
+| `Waiting` / `HasWaiting` | The devices that ask, as `RequestItem`s, oldest first. |
+| `Watching` | A `RemotePlayWatcherItem` for each device that watches: `Name`, `Line` (its address and since when, and that its connection dropped), `StopCommand`, and `BlockCommand` with `CanBlock`, which is false for a device PadForge cannot know again. |
+| `Devices` / `HasDevices` | A `RemotePlayDeviceItem` for each device the user answered for: `Name`, `Line` (when it last watched), `Control`, `Choice` in `Choices` (Always Allow, Ask Every Time, Never Allow) and `RemoveCommand`. A change counts at once. |
+| `Address` / `HasAddress`, `Qr` / `HasQr`, `CopyAddressCommand` | What a device opens, its QR code and Copy. `ShowAddress` sets them, with the reason when there is no address. |
+| `IsWithoutHttps` | The address is plain HTTP, so PadForge cannot recognize a device. |
+| `ShowHeldPort` | Internal. Another program or Windows holds the UDP port. 0 clears it. |
+| `StartedWatching` | Internal. The names of devices that just started, for the note over a game. A device that comes back after a dropped connection is not in it. |
+| `CatalogItems()` | Internal. The rows' controls for Search and for programs: Stop is free, and Stop and Block, Control This PC, the permission and Remove are the user's own. |
 
 ## AddControllerViewModel
 
