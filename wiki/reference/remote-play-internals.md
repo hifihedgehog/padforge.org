@@ -8,7 +8,7 @@ This is the developer-side companion to [Remote Play](../features/remote-play.md
 
 ## Layout
 
-`PadForge.Engine/RemotePlay/` holds what needs no Windows: packets, pacing, WebRTC, and the stream and the talk over Remote Link. `PadForge.App/Services/RemotePlay/` holds capture, encoders, sound, the sessions and the page's routes.
+`PadForge.Engine/RemotePlay/` holds what touches no display, no sound output and no window: packets, pacing, WebRTC, and the stream and the talk over Remote Link. `PadForge.App/Services/RemotePlay/` holds capture, encoders, sound, the sessions and the page's routes.
 
 | Area | Files |
 |---|---|
@@ -31,8 +31,8 @@ PadForge has no WebRTC library. `Rtc/` is code of its own for one job: it sends 
 ## From the display to the browser
 
 1. The page at `/play` opens the web socket `/play/socket` and says `ask`.
-2. `RemotePlaySessions.Ask` finds out which device it is. A new one gets a card at the PC. One the user set to **Always** starts at once.
-3. The page makes a WebRTC offer that only receives. `RemotePlayHost.Answer` opens a UDP port on the address the page came in on, makes an `RtcPeer` from the offer and a `RemotePlayStream` on top of it. The answer goes back over the socket.
+2. `RemotePlaySessions.Ask` finds out which device it is. A new one gets a card at the PC. One the user set to **Always Allow** starts at once.
+3. The page makes a WebRTC offer that only receives. `RemotePlayHost.Answer` opens a UDP port on the address the page came in on, makes an `RtcPeer` from the offer and a `RemotePlayStream` on top of it. The answer goes back over the socket. The display and the encoder open now, while the browser still connects.
 4. `RtcPeer` goes through ICE and the DTLS handshake. Then `RemotePlayStream.Start` starts the `MediaSender` and, where the device wants it, the sound.
 5. `DisplayStream` captures the display the device picked. For each viewer `PictureWork` makes an NV12 picture of that viewer's size, on the graphics card.
 6. `StreamViewer` gives it to the viewer's own encoder.
@@ -67,7 +67,7 @@ Locks go in one order: the one of `RemotePlaySessions`, then a `RemotePlayStream
 
 ### The listener and its pages
 
-`InputService.ApplyWebPages` gives the web listener its pages as two flags: `ServedPages.Controls` for the web controller and `ServedPages.Play` for Remote Play. One listener has both, on `WebControllerPort`. `WebControllerServer.SetPages` changes them while it runs and ends only the connections of a page that is taken away.
+`InputService.ApplyWebPages` gives the web listener its pages as two flags: `ServedPages.Controls` for the web controller and `ServedPages.Play` for Remote Play. One listener has both, on `WebControllerPort`. `WebControllerServer.SetPages` changes them while it runs and ends only the connections of a page that is taken away. The plain address of **Also Serve Plain HTTP** belongs to the web controller. When it comes or goes with that, the listener starts again, and every page connects anew.
 
 With `Play` alone the listener has `/play` and its sockets, the files in `RemotePlayWeb.Files`, the style sheet and the mark every page has, and the assistant's answer page. The bare address leads to `/play` with a 302, and every page of the web controller answers 404. A file that `play.html` links has to be in `Files`, or the page works only while the web controller is on too. `RemotePlayWebTests.ARunForRemotePlayAlone_ServesItsPageAndTheFilesItLinks` checks that.
 
@@ -148,10 +148,10 @@ The first of these that fits is the answer:
 2. The ask brings the token of a session the user stopped: `Stopped`.
 3. The device has an allowed session: it goes on, on the new connection. A device with a key or a fingerprint is known by that. Any other has to bring its token, from the address it had and by the same way in.
 4. Remote Play is paused: `Paused`, with the time that is left.
-5. The device is blocked: `Blocked`.
+5. The device is set to **Never Allow**: `Blocked`.
 6. The device has a card: the card goes on with the time it has left.
 7. `MostWatching` devices watch: `Full`.
-8. The device is set to **Always**: it starts.
+8. The device is set to **Always Allow**: it starts.
 9. Its address heard a no a short while ago: `TooSoon`, with the time that is left.
 10. `MostQuestions` cards wait: `Busy`.
 11. A new card.
@@ -177,7 +177,11 @@ The waits are measured on a clock nobody can set. A pause alone ends at a time o
 
 ### Answers, stops and ends
 
-**Allow** keeps the device, with the permission **Ask Every Time** and its **Control This PC** choice. With **Remember** the permission is **Always**. **Don't Allow** with **Remember** is **Never**. A page over plain HTTP brings no key, so nothing of it is kept and its card has no **Remember**.
+The three permissions are `RemotePlayPermission.Ask`, `Always` and `Never`, which the interface calls **Ask Every Time**, **Always Allow** and **Never Allow**.
+
+**Allow** keeps the device as `Ask`, together with the choice in **Let It Control This PC Too**. With **Remember for This Device** ticked, **Allow** makes it `Always` and **Don’t Allow** makes it `Never`. A page over plain HTTP brings no key, so nothing of it is kept and its card has no such box.
+
+`RequestCard` comes up over whatever the user is doing, so a press on it counts only once the question has stood for the double-click time. While a dialog of PadForge is open the card stays hidden, and its time runs on.
 
 `Stop` ends one session and remembers its token, so a page that was away at that moment does not come back by itself. `Refused`, `Stopped` and `Blocked` end the device's pad with the picture. `StopPlain` ends every session that came by the plain address, for a new access code. `Pause` ends everything and refuses every device until its time is over.
 
@@ -185,7 +189,7 @@ The waits are measured on a clock nobody can set. A pause alone ends at a time o
 
 ### The devices that are kept
 
-`RemotePlayStore` holds at most 32 devices. When it is full, the oldest one set to **Ask Every Time** makes room. When all 32 are set to **Always** or **Never**, a new device is allowed and not kept. A browser is found by its key's hash and a linked PC by its fingerprint. Each device has an ID of 12 characters, which is also the name of its pad.
+`RemotePlayStore` holds at most 32 devices. When it is full, the `Ask` device that has not watched for the longest time makes room. When all 32 are `Always` or `Never`, a new device is allowed and not kept. A browser is found by its key's hash and a linked PC by its fingerprint. Each device has an ID of 12 characters, which is also the name of its pad.
 
 What the device picked in its menu is kept with it (`RemotePlayView`: quality, sound, display, pointer size, fit, pad, pad opacity, and whether a controller starts it). The PC keeps it because Safari deletes what a page stores after seven days without a visit and leaves the cookie. The names of the values are the same in `RemotePlayView` and in `play_client.js`, and a value of the wrong kind is ignored on both sides.
 
@@ -199,22 +203,22 @@ A device's pad is a `WebControllerDevice` like any pad of the web controller, wi
 
 `RemotePlaySessions.OpenPad` rules on it. A device with a key needs the key too. A device that is kept and not blocked has its pad also while it neither asks nor watches. A new one gets it with the picture. No pad opens while Remote Play is off or paused.
 
-`InputService.GiveWatchersControllers` is **Automatic Virtual Controller**. Each controller of a device that watches gets one turn for each session. When no virtual controller uses it, it gets a new Xbox one. A controller the user takes off its virtual controller stays off until its device starts to watch again. A full list of virtual controllers costs no turn: the controller waits for a free place. Everybody gets a new turn at the end of a profile switch and when the setting is turned on. Nothing takes such a virtual controller away again.
+`InputService.GiveWatchersControllers` is **Automatic Virtual Controller**. Each controller of a device that watches gets one turn for each session. When no virtual controller uses it, it gets a new Xbox 360 one. A controller the user takes off its virtual controller stays off until its device starts to watch again. A full list of virtual controllers costs no turn: the controller waits for a free place. Everybody gets a new turn at the end of a profile switch and when the setting is turned on. Nothing takes such a virtual controller away again.
 
 ---
 
 ## Capture
 
-`DisplayStream` runs one display. It looks for a new picture for up to 16 ms at a time, and for 4 ms while a viewer starts. While somebody looks it keeps the display on (`SetThreadExecutionState`) and asks for the graphics card's High scheduling class.
+`DisplayStream` runs one display. It looks for a new picture for up to 16 ms at a time, and for 4 ms while a viewer starts. While somebody looks, it switches the display on and keeps it on (`SetThreadExecutionState`), since Windows draws nothing for a display that is off. While its thread runs, PadForge's work on the graphics card has Windows' High scheduling class.
 
 `DisplayPictures` opens the display in one of two ways:
 
 - `DisplayDuplication` is Desktop Duplication, the first choice.
 - `DisplayGraphicsCapture` is Windows.Graphics.Capture. It is there for displays that Desktop Duplication does not open, as on some laptops with two graphics cards or while four other programs have it already. Its pictures come about 3 ms later.
 
-The capture has a Direct3D device of its own. The picture it keeps is shared with the encoders' device by a keyed mutex. With one device for both, the capture waited for the encoder's work and pictures came 16 to 98 ms late.
+The capture has a Direct3D device of its own. The picture it keeps is shared with the encoders' device by a keyed mutex. `AcquireNextFrame` holds its device's lock while it waits, and with one device for both an encoded picture came out 16 to 98 ms late.
 
-The lighting's screen capture needs the same duplication. While Remote Play runs, the lighting gets small pictures from here instead, at most 30 a second and after the viewers' ones. See [Screen Color Internals](screen-color-internals.md).
+The lighting's screen capture needs the same duplication. While Remote Play reads a display, the lighting gets small pictures of it from here instead, at most 30 a second and after the viewers' ones. See [Screen Color Internals](screen-color-internals.md#while-remote-play-reads-the-display).
 
 `PictureWork` is a set of shaders. They turn the picture of a rotated display, bring HDR down to SDR, shrink, draw the pointer at one to five times its size, and write NV12 in BT.709 with limited range.
 
@@ -227,7 +231,7 @@ What happens when there is no picture:
 | The display cannot be read for 8 seconds | `Failed`. |
 | Three failures in 10 seconds | `Failed`. |
 
-A capture that is lost is opened again after 20 ms, then after twice as long each time, up to 1 second.
+A capture that is lost is opened again at once. When that fails, the next try comes 20 ms later, and each one after it waits twice as long, up to 1 second.
 
 ---
 
@@ -235,17 +239,17 @@ A capture that is lost is opened again after 20 ms, then after twice as long eac
 
 `PictureRules.cs` holds the rules, and none of them needs a graphics card to test.
 
-| Quality | On the graphics card | On the processor |
-|---|---|---|
-| **Best** | The display's size, 120 a second, 50 Mbit/s | 1080 lines, 30 a second, 20 Mbit/s |
-| **Balanced** | 1080 lines, 60 a second, 20 Mbit/s | 720 lines, 60 a second, 10 Mbit/s |
-| **Fastest** | 720 lines, 120 a second, 10 Mbit/s | 720 lines, 60 a second, 10 Mbit/s |
+| `RemotePlayQuality` | On the page | On the graphics card | On the processor |
+|---|---|---|---|
+| `Best` | **Best Picture** | The display's size, 120 a second, 50 Mbit/s | 1080 lines, 30 a second, 20 Mbit/s |
+| `Balanced` | **Balanced** | 1080 lines, 60 a second, 20 Mbit/s | 720 lines, 60 a second, 10 Mbit/s |
+| `Fastest` | **Least Delay** | 720 lines, 120 a second, 10 Mbit/s | 720 lines, 60 a second, 10 Mbit/s |
 
 These are upper bounds. The picture is never larger than the display or than the device's screen, and no more pictures go out than the device can show.
 
 `PicturePace` decides when a picture goes. A change goes at once. A display that stands still gets repeats after 100 ms, until the picture is sharp or 2 seconds have passed. After that nothing is sent until something changes.
 
-`PictureLines` picks the size for the rate: 2160, 1440, 1080, 720, 540 or 360 lines, at 0.045 bit a pixel. Fewer lines come after one second of too little rate in motion, more after five seconds of enough. `PictureQp` bounds how coarse the encoder may get, and `PictureRate` corrects what the encoder is asked for by what came out of it.
+`PictureLines` picks the size for the rate: 2160, 1440, 1080, 720, 540 or 360 lines, at 0.045 bit a pixel. Fewer lines come after one second of too little rate in motion, more after five seconds of enough. `PictureRate` corrects what the encoder is asked for by what came out of it. `PictureQp` picks how coarse each picture of the software encoder is, since that one takes a number and follows no rate.
 
 ---
 
@@ -253,7 +257,7 @@ These are upper bounds. The picture is never larger than the display or than the
 
 Each viewer has an encoder of its own, so one slow device costs the others nothing. `StreamViewer` makes it on the pool, where opening one takes 50 to 150 ms, while the present one goes on.
 
-`HardwareEncoder` drives the H.264 encoder of the card the display is on, through Media Foundation's asynchronous transform. It asks for constant rate with a buffer of two pictures, no B pictures, no key frames but the wanted ones, and speed before quality. Each property that an encoder refuses is named in the diagnostic log with the encoder's own name. Encoders are opened under one lock, since NVIDIA's returns `E_UNEXPECTED` when two open at once. One that does not close within 6 seconds is left behind.
+`HardwareEncoder` drives the H.264 encoder of the card the display is on, through Media Foundation's asynchronous transform. It asks for constant rate with a buffer of two pictures, no B pictures, no key frames but the wanted ones, and speed before quality. Each property that an encoder refuses is named in the diagnostic log with the encoder's own name. Encoders are activated under one lock. When two threads loaded NVIDIA's for the first time at once, one of them got `E_UNEXPECTED` now and then. One that does not close within 6 seconds is left behind.
 
 `SoftwareEncoder` is Windows' own encoder on the processor. It is used when the card has none or keeps failing.
 
@@ -268,7 +272,7 @@ A key frame has to come within three pictures of the request, or the encoder cou
 
 `H264Headers` completes the parameter set the encoder writes: it says that no picture is reordered, so a player waits for none, and names the colors as BT.709.
 
-Windows N editions have no Media Foundation before the Media Feature Pack is installed. `MediaFoundation.cs` looks for its parts before it calls them, and the session ends with `Failed` without them.
+Windows N editions have no Media Foundation before the Media Feature Pack is installed. `MediaFoundation.IsHere` is false there, and the session ends with `Failed`.
 
 ---
 
@@ -276,7 +280,7 @@ Windows N editions have no Media Foundation before the Media Feature Pack is ins
 
 `PcSound` captures once and encodes once for everybody who listens. `SoundCapture` is a WASAPI loopback of the default output at 48 kHz in stereo, and a silent stream keeps it going while nothing plays. `RtpOpus` makes packets of 10 ms at 128 kbit/s.
 
-A loopback of an output is taken after that output's volume wherever the output has no volume control of its own. On such an output that is turned down or muted, `SoundCapture` takes the loopback of all programs instead, which Windows has since version 2004. That sound is at its full level, and it holds what plays on the PC's other outputs too.
+A loopback of an output is taken after that output's volume wherever the output has no volume control of its own. On such an output that is turned down or muted, `SoundCapture` takes the loopback of all programs instead, which Windows has since Windows 10 version 2004. That sound is at its full level, and it holds what plays on the PC's other outputs too.
 
 A gap of more than 30 ms is filled with silence. When the default output changes, the capture moves to the new one after 200 ms. With no output, or while one program keeps it for itself, it tries again each second.
 
@@ -287,17 +291,17 @@ A gap of more than 30 ms is filled with silence. When the default output changes
 `MediaSender` is one connection's sending end. It has a path (`IRtpPath`), which is an `RtcPeer` or a stream of Remote Link, and nothing in it knows which.
 
 - A packet gets its number, its time and its place in the history when it leaves, not when it is made. Under AES-GCM two texts must never go out under one number.
-- `SendHistory` keeps the last 2,048 packets. A lost one is sent again at most twice.
+- `SendHistory` keeps the last 2,048 packets of the picture. One the browser asks for goes out again in two copies, since a repair can get lost as well. A second request within one round trip is passed over.
 - A key frame goes out at most every 300 ms, however many are asked for.
 - Sound passes the line by.
 
-`PacketLine` spaces the packets out at 1.25 times the measured speed, repairs first. Without it a large picture leaves as one burst, and a router on the way drops the end of it.
+`PacketLine` spaces the packets out at 1.25 times the measured speed, repairs first. Without it a large picture leaves as one burst, and a switch with a small buffer drops the end of it.
 
 `RateControl` works from the browser's transport-wide feedback, a list of when each packet arrived. It starts at 8 Mbit/s and never goes under 300 kbit/s.
 
 - The queue on the way is the least wait of the last 35 ms, over the base delay of the last 10 to 20 seconds.
 - The rate falls when two lists in a row show a queue over 12 ms, when one shows three times that, or when more than 10 % of the packets are lost beyond the share the network always loses. It goes to 50 to 90 % of what arrived.
-- The rate rises up to twofold a second. After a fall it waits 1 to 8 seconds first.
+- The rate more than doubles in a second, up to what the network carried last. Beyond that it waits 1 second after a fall, and twice as long each time the network turns out to carry no more, up to 8 seconds.
 - When somebody else fills the line, sending less does not shorten the queue. The limit then rises, up to 400 ms.
 - Loss without a queue is tried out: the rate falls for a moment and comes back when that did not help. A radio that loses packets all the time keeps its rate.
 - A second without any feedback halves the rate.
@@ -315,7 +319,7 @@ A gap of more than 30 ms is filled with silence. When the default output changes
 | SRTP | `AEAD_AES_128_GCM` where the browser takes it, `AES128_CM_HMAC_SHA1_80` where it does not. |
 | SDP | `SdpOffer` reads the browser's lines and `SdpAnswer` picks from them: H.264 with packetization mode 1 in the best profile offered, Opus, `transport-cc` feedback, and retransmission (`rtx`) where it is offered. |
 
-A peer has 8 seconds to connect and ends after 10 seconds of silence. `RtcEnd.Unreachable` is the first case, and the page then says that the picture did not get through. It ends the session only when somebody looks at the page: a phone that is locked cannot finish a connection, and it makes a new offer when it is back.
+A peer has 8 seconds to connect and ends after 10 seconds of silence. When none of the browser's checks arrived in the 8 seconds, it ends with `RtcEnd.Unreachable`, and the page says that the picture did not get through. When they did and the handshake failed, that is `NotSecured`, and the session ends with `Failed`. Either one ends the session only when somebody looks at the page: a phone that is locked cannot finish a connection, and it makes a new offer when it is back.
 
 ---
 
@@ -331,7 +335,7 @@ It has the same JSON messages as the page's socket. `LinkTalks` carries them in 
 
 ### The stream between two PCs
 
-It has datagrams of a kind of its own, 13 (`LinkStream`, `LinkCarrier`). Each is sealed with ChaCha20-Poly1305 under a key that comes from the link's, with a 32-bit counter and a time, and a window of 1,024 numbers keeps out copies. Two seconds of silence end the stream.
+It has datagrams of a kind of its own, 13 (`LinkStream`, `LinkCarrier`). Each is sealed with ChaCha20-Poly1305 under a key that comes from the link's, with a 32-bit counter and a time, and a window of 1,024 numbers keeps out copies. The PC that sends waits 5 seconds for the first sign of the other one. After that, 2 seconds of silence end the stream and its talk. While a stream runs, the link's socket has larger buffers, 2 MB on the watching side and 1 MB on the other.
 
 It takes the direct way alone. A relay never carries a picture, because the picture would stand in front of the controllers and of the offers that end the relayed state.
 
@@ -360,7 +364,7 @@ A profile holds a web port. While Remote Play is on, a profile switch leaves the
 | The mark in the title bar, with the number of devices | `MainWindow.Automation.cs`. It is hidden on the pages that name the devices themselves. |
 | The red dot on the tray icon, its text, and **Stop Remote Play** in its menu | `MainWindow.RemotePlay.cs` |
 | The note `Watching this PC: {0}` over a game | `InputService.ShowWatchedOverlay`, drawn by `ProfileSwitchOverlay` for twice the notes' duration. No setting turns it off. |
-| **Watching Now** and **Requests** on the Remote Play page, and the card on every other page | `RemotePlayPage.cs`, `RequestItem.cs`, `RequestCard.xaml` |
+| **Watching Now** and **Waiting for You** on the Remote Play page, and the request card above all windows, whichever page is open | `RemotePlayPage.cs`, `RequestItem.cs`, `RequestCard.xaml` |
 
 ---
 
@@ -370,25 +374,25 @@ The switch asks the user first, as every setting of class Asks does. The address
 
 Two guards back that up. A control that gives a right carries `common:OwnOutputGuard.Refuses="True"`. `ProgramInputGate` then leaves out clicks and keys that PadForge itself makes, while a program drives PadForge, while a device that watches has a pad here or may control this PC, and for 3 seconds after PadForge's own touch. Without it, a phone's pad with a mouse mapping could press **Allow** for the next phone.
 
-An undo that would turn Remote Play on again asks too (`AssistantUndoStore`). See [Driving PadForge with a Program](../features/automation.md).
+A program that undoes its own changes cannot turn Remote Play on again that way: `AssistantUndoStore.UndoNewestOf` refuses the undo. **Undo** on the **Activity** card is the user's own press and puts everything back. See [Driving PadForge with a Program](../features/automation.md).
 
 ---
 
 ## Diagnostics
 
-Every part writes to `SdlDiagLog` under `REMOTE PLAY` and a word of its own:
+Every part writes to `SdlDiagLog` under `REMOTE PLAY` and a word of its own. [Logs and diagnostics](../troubleshooting.md#logs-and-diagnostics) says how to keep that log.
 
 | Line | From |
 |---|---|
 | `picture:` | Capture: which way opened a display, and what went wrong |
-| `encoder:` | The encoder's name, size, rate and profile, the properties it refused, and each change to another one |
-| `sound:` | Which output and which kind of loopback |
+| `encoder:` | The encoder's name, size, rate and profile, the properties it refused, and why one was given up |
+| `sound:` | Whether it hears the default output or all programs, and what failed |
 | `sending:` | The sending thread's errors |
 | `network:` | A port that did not open, a socket's errors |
-| `handshake:`, `closed:` | One browser's connection and how it ended |
-| `stream:`, `talk:`, `link:` | Remote Link's side |
+| `handshake:`, `closed:` | A fault in PadForge's own code there. A browser that does not connect or goes away writes nothing. |
+| `stream:`, `talk:`, `link:` | Faults on Remote Link's side |
 
-No name, address or key of a device is in a request's log. The Problem Recorder leaves device names and hashes out of a recording.
+None of these lines has a device's name, address or key. The web listener's own line about a pad that went silent, `WEBGP deadline`, has the pad's name, and that is the device's. The Problem Recorder leaves device names and hashes out of a recording.
 
 ---
 
