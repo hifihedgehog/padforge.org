@@ -439,7 +439,7 @@ Updates each Home card's `SlotSummary`: the mapped device roster (`MappedDevices
 
 #### Home's pictures and display mirrors
 
-A card's picture is a still of the controller's 3D model while the controller page shows the 3D view, and the 2D art while it shows the 2D view (`PicturesAreStills`, from `Use2DControllerView`). `PictureOf` returns the still with the `LiveModel` it was drawn from, or the 2D art with its `LiveArt` layers. A still not yet made is asked for (`WantStill`) and made one at a time on a worker at `ApplicationIdle` (`StagePictures.MakeStillOnAWorker`), and `RefreshPictures` then gives Home, the Devices page's panel and the Profiles page's cards their pictures again. `UpdateSelectedDevicePicture` and `RefreshProfilePictures` follow the same rule.
+A card's picture is a still of the controller's 3D model while the controller page shows the 3D view, and the 2D art while it shows the 2D view (`PicturesAreStills`, from `Use2DControllerView`). `PictureOf` returns the still with the `LiveModel` it was drawn from, or the 2D art with its `LiveArt` layers. A still not yet made is asked for (`WantStill`) and made one at a time on a worker at `ApplicationIdle` (`StagePictures.MakeStillOnAWorker`), with a [`SceneDevice`](3d-model-system.md#home-cards-the-still-and-the-live-model) from the first to the last of them. `RefreshPictures` then gives Home, the Devices page's panel and the Profiles page's cards their pictures again. `UpdateSelectedDevicePicture` and `RefreshProfilePictures` follow the same rule.
 
 `UpdateHomeHeld()` runs every UI tick while Home shows and the display mirrors run. For each card it calls `SlotSummary.ReadHeld` with the slot's `PadViewModel`. A card whose picture moves reads the pose (`ControllerPose`: stick tilt, trigger pull, held buttons) and raises `StagePose` only when a step changed. Any other card reads its marks' levels and raises `HeldLevels` only when one changed.
 
@@ -850,7 +850,7 @@ Unsubscribes from `StatusChanged`, disposes server, clears status and client cou
 
 ### Remote Play
 
-In `InputService.RemotePlay.cs`. Remote Play runs while its switch is on and an engine exists, since its controllers are the engine's devices. `LetWatch(on)` hands that to `RemotePlaySessions.Shared` and follows its `Changed`. Off ends every picture and every controller of a device.
+In `InputService.RemotePlay.cs`. Remote Play runs while its switch is on and an engine exists, since its controllers are the engine's devices. `LetWatch(on)` hands that to `RemotePlaySessions.Shared` and follows its `Changed`. Off ends every picture and every controller of a device. At a crash `EndWatchersNow` does the same and sends the ups of what the devices held. It has a thread of its own for that, and the crash waits for it half a second at most (`PlayCrashMs`).
 
 `Mute` is **Mute This PC While Streaming** (`PcMute`). `Follow` runs after each change of the sessions, when the setting changes and once at the app's start, where it turns on what a crash left muted. It runs off the UI thread. `End` gives the output its sound back when PadForge closes, when Windows ends the session (`EndMuteForSessionEnd`) and at a crash (`PanicQuiesceOutputs`).
 
@@ -1141,7 +1141,7 @@ The profile-switch flyout is gated differently: `ShowProfileSwitchOverlay` runs 
 | `StartExpressionVariableRecording` | `void StartExpressionVariableRecording(MacroExpressionVariable variable, int padIndex)` | Records one input binding for a macro custom-expression variable |
 | `StopExpressionVariableRecording` | `void StopExpressionVariableRecording()` | Stops a per-variable recording session |
 | `RefreshAvailableInputsForSlot` | `void RefreshAvailableInputsForSlot(PadViewModel padVm)` | Rebuilds a slot's mapping input choices after an assignment change |
-| `PanicQuiesceOutputs` | `void PanicQuiesceOutputs()` | On abnormal exit: zeros rumble, waits up to 250 ms for GG to stop a tactile Rival and for the Razer Sensa worker to render the zero, hands Logitech units lit over HID++ back to their own effect (#494), stops haptic tones, silences the Bass Shakers, and turns on the output that is muted for Remote Play |
+| `PanicQuiesceOutputs` | `void PanicQuiesceOutputs()` | On abnormal exit: zeros rumble, waits up to 250 ms for GG to stop a tactile Rival and for the Razer Sensa worker to render the zero, hands Logitech units lit over HID++ back to their own effect (#494), stops haptic tones, silences the Bass Shakers, lets go of the keys and buttons that a device holds through Remote Play, and turns on the output that is muted for it |
 | `PurgeStaleHidHideCloaks` | `void PurgeStaleHidHideCloaks()` | Clears every HidHide blacklist entry (Reset to Defaults) |
 | `ClearGyroAutoCalibLatch` | `void ClearGyroAutoCalibLatch(Guid instanceGuid, int slot)` | Re-arms auto-calibration for a (device, slot) pair, clearing both the dedup latch and the retry-attempts ledger under `UserDevices.SyncRoot` |
 | `IsHmVcAt` | `bool IsHmVcAt(int padIndex)` | Whether the slot currently has an HM virtual controller |
