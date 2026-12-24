@@ -536,8 +536,8 @@ A key belongs to the PC that got its press. One that was down when the capture b
 
 Two kinds of keys need more than that:
 
-- Windows never tells of the release of Hangul and Hanja on a Korean keyboard, or of Eisu, Hiragana and Zenkaku with Alt on a Japanese one. Each press of such a key goes over as a press and a release at once (`HasNoUp`).
-- A handheld's button that types the Windows key and a letter keeps the letter for itself once PadForge has learned it. The Windows key alone would open the Start menu of the PC that has it, so that PC gets a tap in between, the other one a tap of Ctrl (`Mask`). The same goes for Alt and a menu bar.
+- The release of some keys never comes, or only sometimes and as another key: Hangul and Hanja on a Korean keyboard, and Eisu, Hiragana and Zenkaku with Alt on a Japanese one. Each press of such a key goes over as a press and a release at once (`HasNoUp`).
+- A handheld's button that types the Windows key and a letter keeps the letter for itself once PadForge has learned it. The Windows key alone would open the Start menu of the PC that has it, so that PC gets a tap of another key in between. Here that is VK 0xFF (`InjectWinMask`), and on the other PC it is Ctrl (`InputCapture.Mask`). The same goes for Alt and a menu bar.
 
 | `WatchCaptureEnd` | What ended it |
 |---|---|
