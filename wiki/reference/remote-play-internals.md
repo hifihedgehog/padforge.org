@@ -365,14 +365,14 @@ A gap of more than 30 ms is filled with silence. When the default output changes
 
 ### The PC's own mute
 
-`PcMute` is **Mute This PC While Streaming** (`RemotePlayMute`). The PC is to be mute while the setting is on and any session is not `Waiting`, so also while a dropped connection may come back. Each piece of news brings a turn: a session, the setting, another default output, one that is back, or one whose sound was turned on. A turn looks at the outputs as they are now and makes them as they should be. The turns run one after the other and off the interface's thread. An output that refuses, as one that was just plugged in does for a moment, is asked five times, 200 ms apart.
+`PcMute` is **Mute This PC While Streaming** (`RemotePlayMute`). The PC is to be muted while the setting is on and any session is not `Waiting`, so also while a dropped connection may come back. Each piece of news brings a turn: a session, the setting, another default output, one that is back, or one whose sound was turned on. A turn looks at the outputs as they are now and makes them as they should be. The turns run one after the other and off the interface's thread. An output that refuses, as one that was just plugged in does for a moment, is asked five times, 200 ms apart.
 
 - It mutes the default output that Windows has for games and programs (`Role.Console`). When that changes, the new one is muted and the former has its sound again.
 - An output the user had muted stays theirs. One they turn on meanwhile stays on until nobody watches.
 - An output that was unplugged gets its sound back when it returns.
 - The loopback of an output without a volume control of its own is silent under its mute. `PcSound.PassMute` moves those who listen to the loopback of all programs first. Before Windows 10 version 2004 there is no such way, so that output stays on.
 
-`RemotePlayMutedOutput` in PadForge.xml has the Windows ID of each output PadForge muted, and the file is saved before the output is muted. So the next start turns on what a crash or a power cut left mute. `PcMute.End` runs when PadForge closes, when Windows ends the session and when PadForge crashes, and it waits 1.5 seconds at most.
+`RemotePlayMutedOutput` in PadForge.xml has the Windows ID of each output PadForge muted, and the file is saved before the output is muted. So the next start turns on what a crash or a power cut left muted. `PcMute.End` runs when PadForge closes, when Windows ends the session and when PadForge crashes, and it waits 1.5 seconds at most.
 
 ---
 
@@ -638,8 +638,6 @@ No harness in the repository drives a real browser.
 - A stream never takes a relay.
 - A profile leaves the port in use alone while Remote Play is on, and is still saved with its own.
 
-<!-- GAP: the "Last updated" line of this page. -->
-
 ---
 
 ## Related pages
@@ -650,3 +648,5 @@ No harness in the repository drives a real browser.
 - [Remote Link Internals](remote-link-internals.md): the link that a stream between two PCs runs beside.
 - [Screen Color Internals](screen-color-internals.md): the lighting's screen capture, which shares the display with Remote Play.
 - [Settings and Serialization](settings-and-serialization.md): the settings, the kept devices and the PCs that were watched.
+
+<!-- GAP: a rule and the "Last updated" line of this page. -->

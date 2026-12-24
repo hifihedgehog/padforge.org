@@ -1564,7 +1564,7 @@ Application-level settings stored as a single `<AppSettings>` element.
 | `EnableRemotePlay` | `bool` | `[XmlElement]` | `false` | Remote Play's switch: devices may ask to watch this PC. Machine-scoped, never in `ProfileData`, so no profile opens this PC's screen to others. See [Remote Play](../features/remote-play.md). |
 | `RemotePlayNewController` | `bool` | `[XmlElement]` | `true` | **Automatic Virtual Controller**: a controller of a device that watches gets a new Xbox 360 virtual controller, unless one uses it already. Machine-scoped. |
 | `RemotePlayMute` | `bool` | `[XmlElement]` | `false` | **Mute This PC While Streaming**. Machine-scoped. |
-| `RemotePlayMutedOutputs` | `string[]` | `[XmlElement("RemotePlayMutedOutput")]` | `null` | The Windows IDs of the outputs PadForge has muted for that, one element each, written only while there is one. The file has an output before it is mute, so the next start turns its sound on again after a crash. Resetting the setting leaves the list alone. |
+| `RemotePlayMutedOutputs` | `string[]` | `[XmlElement("RemotePlayMutedOutput")]` | `null` | The Windows IDs of the outputs PadForge has muted for that, one element each, written only while there is one. The file has an output before it is muted, so the next start turns its sound on again after a crash. Resetting the setting leaves the list alone. |
 | `RemotePlayDevices` | `RemotePlayDeviceData[]` | `[XmlArray("RemotePlayDevices")][XmlArrayItem("Device")]` | `null` | The devices Remote Play knows: the ones the user allowed and the ones turned away for good. Written only when the list holds one. See [RemotePlayDeviceData](#remoteplaydevicedata). |
 | `RemotePlayPausedUntil` | `DateTime` | `[XmlElement]` | unset | The end of Remote Play's pause in UTC, so a pause holds through a restart. Written only during one. |
 | `RemotePlayPcs` | `WatchData[]` | `[XmlArray("RemotePlayPcs")][XmlArrayItem("Pc")]` | `null` | The paired PCs that were watched in a window here. Written only when the list holds one. See [WatchData](#watchdata). |
@@ -3017,7 +3017,7 @@ LoadFromFile(filePath)
     |  legacy PadSetting fields
     |
     v  Step 4c: Remote Play's devices, the end of its pause, the PCs that
-    |  were watched from here and the outputs that are still mute, from the
+    |  were watched from here and the outputs that are still muted, from the
     |  file alone, so an undo never brings a device back, and before the
     |  switch, so a blocked device is refused from the first moment
     |

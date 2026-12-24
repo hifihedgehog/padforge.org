@@ -852,7 +852,7 @@ Unsubscribes from `StatusChanged`, disposes server, clears status and client cou
 
 In `InputService.RemotePlay.cs`. Remote Play runs while its switch is on and an engine exists, since its controllers are the engine's devices. `LetWatch(on)` hands that to `RemotePlaySessions.Shared` and follows its `Changed`. Off ends every picture and every controller of a device.
 
-`Mute` is **Mute This PC While Streaming** (`PcMute`). `Follow` runs after each change of the sessions, when the setting changes and once at the app's start, where it turns on what a crash left mute. It runs off the UI thread. `End` gives the output its sound back when PadForge closes, when Windows ends the session (`EndMuteForSessionEnd`) and at a crash (`PanicQuiesceOutputs`).
+`Mute` is **Mute This PC While Streaming** (`PcMute`). `Follow` runs after each change of the sessions, when the setting changes and once at the app's start, where it turns on what a crash left muted. It runs off the UI thread. `End` gives the output its sound back when PadForge closes, when Windows ends the session (`EndMuteForSessionEnd`) and at a crash (`PanicQuiesceOutputs`).
 
 `OpenPlayPort` writes the firewall rule `PadForge Remote Play` for UDP at the web port, one `netsh` run after the other and off the UI thread. `HearLinkedPcs` lets linked PCs ask, once for each Remote Link server. `Link` is that server for the windows that show another PC, and `HooksForCapture` gives such a window the input hooks. `RemotePlayHost.PortHeld` tells the page's status line that another program has the UDP port, and `ShowWhyNoPlayPage` that one has the TCP port.
 
@@ -1141,7 +1141,7 @@ The profile-switch flyout is gated differently: `ShowProfileSwitchOverlay` runs 
 | `StartExpressionVariableRecording` | `void StartExpressionVariableRecording(MacroExpressionVariable variable, int padIndex)` | Records one input binding for a macro custom-expression variable |
 | `StopExpressionVariableRecording` | `void StopExpressionVariableRecording()` | Stops a per-variable recording session |
 | `RefreshAvailableInputsForSlot` | `void RefreshAvailableInputsForSlot(PadViewModel padVm)` | Rebuilds a slot's mapping input choices after an assignment change |
-| `PanicQuiesceOutputs` | `void PanicQuiesceOutputs()` | On abnormal exit: zeros rumble, waits up to 250 ms for GG to stop a tactile Rival and for the Razer Sensa worker to render the zero, hands Logitech units lit over HID++ back to their own effect (#494), stops haptic tones, silences the Bass Shakers, and gives a PC its sound back that is mute for Remote Play |
+| `PanicQuiesceOutputs` | `void PanicQuiesceOutputs()` | On abnormal exit: zeros rumble, waits up to 250 ms for GG to stop a tactile Rival and for the Razer Sensa worker to render the zero, hands Logitech units lit over HID++ back to their own effect (#494), stops haptic tones, silences the Bass Shakers, and turns on the output that is muted for Remote Play |
 | `PurgeStaleHidHideCloaks` | `void PurgeStaleHidHideCloaks()` | Clears every HidHide blacklist entry (Reset to Defaults) |
 | `ClearGyroAutoCalibLatch` | `void ClearGyroAutoCalibLatch(Guid instanceGuid, int slot)` | Re-arms auto-calibration for a (device, slot) pair, clearing both the dedup latch and the retry-attempts ledger under `UserDevices.SyncRoot` |
 | `IsHmVcAt` | `bool IsHmVcAt(int padIndex)` | Whether the slot currently has an HM virtual controller |

@@ -2,7 +2,7 @@
 
 *See and hear this PC on a phone, a tablet or another computer, and play from there.*
 
-Remote Play shows your PC's screen in the web browser of another device and plays the PC's sound there. A controller lies over the picture. Where you allow it, a finger, a mouse and a keyboard on that device work on the PC too. The game runs on the PC. The other device shows it and sends back what you press. You install nothing on that device.
+Remote Play shows your PC's screen in the web browser of another device and plays the PC's sound there. A controller lies over the picture. Where you allow it, a finger, a mouse and a keyboard on that device work on the PC too. The game runs on the PC. The other device shows it and sends back what you press. At home you install nothing on that device.
 
 <!-- SCREENSHOT: remote-play-phone (a phone held sideways: a game from the PC, the Standard pad over the picture and the three small buttons at the middle of the lower edge) -->
 
@@ -34,7 +34,7 @@ The card under the switch says how things stand:
 
 Any other line there names what is in the way, such as another program that holds the port. [Troubleshooting](#troubleshooting) says what to do about it.
 
-While the switch is on, Home shows a Remote Play tile with the same line. Its **Show QR** button opens this page.
+While the switch is on, Home shows a Remote Play tile with the same line. Its **Show QR** button opens the Remote Play page.
 
 <!-- SCREENSHOT: extras-remote-play (the Remote Play page turned on: the card with its line, Connect a Phone, Tablet or PC with the QR code, and Devices) -->
 
@@ -105,7 +105,7 @@ The choice is there while the PC is in a ZeroTier network. If it is in several, 
 
 A browser knows your PC by its address. At the ZeroTier address it warns once more, the PC asks once more, and the device gets a second row under [Devices](#your-devices). Keep both rows, one for home and one for away.
 
-Away from home the picture goes out through your home's internet connection. PadForge sends up to 10 Mbit/s of it with **Least Delay**, up to 20 with **Balanced** and up to 50 with **Best Picture**, and less where the connection cannot carry that.
+Away from home the picture goes out through your home's internet connection. PadForge sends up to 10 Mbit/s with **Least Delay**, up to 20 with **Balanced** and up to 50 with **Best Picture**, and less where the connection cannot carry that.
 
 ---
 
@@ -140,7 +140,7 @@ The name on the card is the device's model or its kind, such as iPhone. If you t
 
 Tap or click the picture once when it starts. A browser plays no sound before you touch the page, click it or press a key. While no pad is on the screen, the page says **Tap the picture for sound** or **Click the picture for sound**. On a device that may [control the PC](#touch-mouse-and-keyboard), that first tap or click counts on the PC as well.
 
-The PC's own screen goes on when a device starts to watch. It stays on, and the PC stays awake, until nobody looks anymore. What you play can be seen there too.
+The PC's own screen turns on when a device starts to watch. It stays on, and the PC stays awake, until nobody looks anymore. What you play can be seen there too.
 
 ### The pad on the screen
 
@@ -160,7 +160,7 @@ Rumble plays on the connected controller where the browser can reach its motors.
 
 ### The controller on the PC
 
-When a device starts to watch with the pad on its screen or a controller connected, it gets a new Xbox 360 controller on the PC. It gets none if one of your virtual controllers uses it already. Games see the new controller at once. A computer that shows the picture alone gets one when you show the pad there or press a button on its controller.
+When a device starts to watch with the pad on its screen or a controller connected, it gets a new Xbox 360 controller on the PC. If it plays on one of your virtual controllers already, it gets none. Games see the new controller at once. A computer that shows the picture alone gets one when you show the pad there or press a button on its controller.
 
 The device also has a row on the [Devices](devices.md) page, named **Remote Play: Sam (iPhone)**. There you can put it on another virtual controller, and you can map it like any pad.
 
@@ -172,9 +172,9 @@ To assign devices yourself, open **More** on the Remote Play page and turn off *
 
 The PC plays its sound too while a device watches. To keep the room quiet, open **More** on the Remote Play page and turn on **Mute This PC While Streaming**. It is off by default.
 
-The PC's default output is mute from then on while a device watches, and the device still hears everything. If you change to another output meanwhile, that one is mute and the first has its sound again. When nobody watches anymore, the sound is back as it was. An output you muted yourself stays mute, and one you turn on while a device watches stays on.
+The PC's default output is muted from then on while a device watches, and the device still hears everything. If you change to another output meanwhile, that one is muted and the first has its sound again. When nobody watches anymore, the sound is back as it was. An output you muted yourself stays muted, and one you turn on while a device watches stays on.
 
-- After a dropped connection the PC stays mute for the two minutes in which the device can come back.
+- After a dropped connection the PC stays muted for the two minutes in which the device can come back.
 - When you close PadForge, the sound comes back first. After a crash or a power cut it comes back when PadForge starts again.
 - On Windows 10 before version 2004, HDMI and many USB outputs keep playing.
 
@@ -193,7 +193,7 @@ The right is called **Control This PC**. You give it at the PC, in one of two pl
 - On the [card that asks](#the-card-that-asks), with the box **Let It Control This PC Too**.
 - On the Remote Play page, under **Devices**, with **Control This PC** on the device's row. It counts at once, also while the device watches.
 
-To take it back, turn **Control This PC** off there. What the device holds down goes up, and its picture and its controller go on.
+To take it back, turn **Control This PC** off there. What the device holds down is let go, and its picture and its controller keep working.
 
 A device with this right can do everything you can do at the PC. It cannot give the right to another device, because PadForge takes no press for that from a device that watches.
 
@@ -242,7 +242,7 @@ Above the keyboard is a row with the keys a phone lacks: **Esc**, **Tab**, the W
 
 On a computer there is nothing to open. The mouse points and clicks in the picture, and the keyboard types on the PC. A mouse or a keyboard connected to a tablet or a phone works too. The PC's own keyboard layout decides which letter a key types. On a Mac, Cmd is the PC's Windows key and Ctrl stays Ctrl. The volume keys stay with the device.
 
-The browser keeps a few keys for itself, such as Ctrl+W, Ctrl+T and Ctrl+N, and the device keeps Alt+Tab and the Windows key. In full screen, Chrome and Edge give them all to the PC, and Firefox gives it those of the browser. Hold Esc to leave full screen then.
+The browser keeps a few keys for itself, such as Ctrl+W, Ctrl+T and Ctrl+N, and the device keeps Alt+Tab and the Windows key. In full screen, Chrome and Edge send all of them to the PC, and Firefox sends the browser's own. Hold Esc to leave full screen then.
 
 Ctrl+Alt+Shift+Z opens the page's menu, or Ctrl+Option+Shift+Z on a Mac. That works in full screen too, where the small buttons go away when they would lie on the picture.
 
@@ -442,7 +442,7 @@ Remote Play belongs to the PC and not to a [profile](../guides/profiles.md). Its
 - PadForge saves nothing of the picture or the sound.
 - PadForge's settings file keeps this for each device on the **Devices** card: its name, your answer, when it came on the list and when it last watched, what was picked in its menu, and a fingerprint of the key its browser holds. The fingerprint cannot be turned back into the key.
 - For each PC you watched in [PadForge's own window](#in-padforges-own-window) the file keeps that PC's fingerprint, your picks, the sound and the window's place.
-- While PadForge keeps an output of this PC mute, the file also holds which one, so that the sound comes back after a crash.
+- While PadForge keeps an output of this PC muted, the file also holds which one, so that the sound comes back after a crash.
 - The browser keeps its key in a cookie for up to 400 days, and beside it the PC's name and the picks of the menu.
 - [Problem recordings](problem-recorder.md) leave out the names of the devices and all these fingerprints.
 
@@ -578,4 +578,4 @@ They work on the other PC, the one in the window. Press **Ctrl+Alt+Shift+Z** to 
 - [Remote Link](../guides/remote-link.md): how to pair two PCs, and controllers of one PC on another.
 - [Remote Play Internals](../reference/remote-play-internals.md): how it works inside, for developers.
 
-<!-- GAP: the "Last updated" line of this page. -->
+<!-- GAP: a rule and the "Last updated" line of this page. -->
