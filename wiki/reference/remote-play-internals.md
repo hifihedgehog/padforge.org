@@ -65,7 +65,7 @@ A controller's input takes another way, the web socket `/play/pad`. It works bef
 | `Remote Play speaker` | One for each of those windows | Normal | `WatchSound.cs` |
 | `Remote Play keyboard and mouse` | One for each of those windows, from the first click into its picture on | Above normal | `WatchCapture.cs` |
 
-Each begins with its first user and ends with its last, so none of them runs while nobody watches. `PadForge.TouchOutput` alone stays, and it sleeps while no finger is down. The sessions have no thread. Their waits are one-shot timers of a `TimeProvider`, which the tests replace.
+Each begins with its first user and ends with its last, so none of them runs while nobody watches. `PadForge.TouchOutput` alone stays, and it sleeps while no finger is down. A window's sound is played on a thread of NAudio's, which `Speaker.cs` raises to Highest. The sessions have no thread. Their waits are one-shot timers of a `TimeProvider`, which the tests replace.
 
 Locks go in one order: the one of `RemotePlaySessions`, then a `RemotePlayStream`'s, then the one of `RemotePlayHost` or `PcSound`. The members of `IRemotePlayStream` are called with the sessions' lock held, so none of them may wait. The host never calls the sessions with its own lock held. `MediaSender` has an order of its own: the sender, the line, the rate.
 
@@ -192,7 +192,7 @@ The waits are measured on a clock nobody can set. A pause alone ends at a time o
 
 The three permissions are `RemotePlayPermission.Ask`, `Always` and `Never`, which the interface calls **Ask Every Time**, **Always Allow** and **Never Allow**.
 
-**Allow** keeps the device as `Ask`, together with the choice in **Let It Control This PC Too**. For a new device that box is ticked at first when its page came over HTTPS. It is empty over plain HTTP and for a linked PC, since neither brings a key. For a kept one it is as the user left it. With **Remember for This Device** ticked, **Allow** makes it `Always` and **Don’t Allow** makes it `Never`. A page over plain HTTP brings no key, so nothing of it is kept and its card has no such box.
+**Allow** keeps the device as `Ask`, together with the choice in **Let It Control This PC Too**. For a new device that box is ticked at first when its page came over HTTPS. It is empty over plain HTTP and for a linked PC, since neither brings a key. For a kept one it is as the user left it. **Gamepad Only** of the pairing (`PeerTrust.GamepadOnly`) limits the controllers of Remote Link and says nothing about this box. With **Remember for This Device** ticked, **Allow** makes it `Always` and **Don’t Allow** makes it `Never`. A page over plain HTTP brings no key, so nothing of it is kept and its card has no such box.
 
 `RequestCard` comes up over whatever the user is doing, so a press on it counts only once the question has stood for the double-click time. While a dialog of PadForge is open the card stays hidden, and its time runs on.
 
@@ -253,7 +253,7 @@ In the browser `play_input.js` reads the fingers and zooms the picture, `play_to
 
 ### Letting go
 
-Nothing a device holds may stay down when it is gone. A page that holds something sends `hold`. After one second without a word (`Silence`) everything goes up, and so it does when the right is taken, when the page rests, when the picture ends, when the device picks another display, and with `letGo`. Where the device was stopped or fell silent, `InputManager.TakeBack` also drops what it said and Windows has not got yet.
+Nothing a device holds may stay down when it is gone. A page that holds something sends `hold`. After one second without a word (`Silence`) everything goes up. The same happens when the right is taken, when the page rests, when the picture ends, when the device picks another display, and with `letGo`. Where the device was stopped or fell silent, `InputManager.TakeBack` also drops what it said and Windows has not got yet.
 
 Fingers end as canceled, so nothing is tapped. While Alt or the Windows key is held, a tap on Ctrl comes first, since either one alone opens a menu as it goes up.
 
@@ -522,7 +522,7 @@ Its limits:
 - `Network` is for devices in the same network: the IPv4 address of an Ethernet or Wi-Fi card that has a router (`PcCard.HasRouter`, by IPv4 or by IPv6) and is not ZeroTier's. Where there are several, the one the way to the internet uses comes first. So a VPN on the PC does not put its own address there. Without such a card, as on a mobile connection, it is the address the way to the internet uses, and `localhost` without any network.
 - `ZeroTier` is the address of the first ZeroTier card, or null.
 
-`WebControllerServer` reads them as it starts, once more half a second later, since a network that came up meanwhile was told to nobody, and again half a second after Windows' last word of a change (`FollowAddresses`). Its listener takes every address all the time. The Connect card shows `Url`, and with a ZeroTier address it has a choice above its steps (`HasZeroTier`, `IsAway`), which nothing saves.
+`WebControllerServer` reads them as it starts and again half a second after Windows' last word of a change (`FollowAddresses`). One more read follows half a second after the start, since nobody hears of a network that came up in between. Its listener takes every address all the time. The Connect card shows `Url`, and with a ZeroTier address it has a choice above its steps (`HasZeroTier`, `IsAway`), which nothing saves.
 
 Nothing else differs for a device that comes through ZeroTier. The picture goes to the address its page came in on, inside that network. A browser has a cookie for each address, so the same phone has a key and a row on the **Devices** card for each of the two.
 
@@ -551,9 +551,9 @@ A profile holds a web port too. `DashboardViewModel.TakeProfileWebPort` takes it
 
 The switch asks the user first when a program turns it on. Turning it off asks nothing, and neither does a new **Web Controller Port**: a control whose reason is the network asks only when it is turned on (`AssistantCatalog.AskFor`). The address, **Automatic Virtual Controller**, **Mute This PC While Streaming**, **Pause**, **Stop All** and each **Stop** are free. What gives a right belongs to the user: the answers on a card, **Resume**, **Stop and Block** and everything on the **Devices** card. `PadForge.Tests/ReachSnapshot.json` lists the class of each control.
 
-A program may press **Watch** for a paired PC, and **Watch Again** in its window, after the user said yes. The click into the picture, which gives this PC's keyboard and mouse to the other one, is the user's alone (`Watch_Picture`). The sound, the picture's settings, full screen and **Stop** are free.
+A program may press **Watch** for a paired PC after the user said yes, and so it may press **Ask Again**, **Try Again** or **Watch Again** in the window, which are one button (`Watch_Again`). The click into the picture, which gives this PC's keyboard and mouse to the other one, is the user's alone (`Watch_Picture`). The sound, the picture's settings, full screen and **Stop** are free.
 
-Two guards back that up. A control that gives a right carries `common:OwnOutputGuard.Refuses="True"`. `ProgramInputGate.RefusesOwnOutputNow` then leaves out each click, key and turn of the wheel that PadForge itself makes, while a program drives PadForge and while a device of Remote Play has a pad here or may control this PC, and for 3 seconds after that. A touch of PadForge's own is left out as long. A typed character carries no stamp, so in that time none counts at such a control, whoever typed it (`RefusesTextNow`). Without this a phone could press **Allow** for the next phone.
+Two guards back that up. A control that gives a right carries `common:OwnOutputGuard.Refuses="True"`. `ProgramInputGate.RefusesOwnOutputNow` then leaves out each click, key and turn of the wheel that PadForge itself makes. It does so while a program drives PadForge, while a device of Remote Play has a pad here or may control this PC, and for 3 seconds after that. A touch of PadForge's own is left out as long. A typed character carries no stamp, so in that time none counts at such a control, whoever typed it (`RefusesTextNow`). Without this a phone could press **Allow** for the next phone.
 
 A program that undoes its own changes cannot turn Remote Play on again that way: `AssistantUndo.UndoNewestOf` refuses the undo. **Undo** on the **Activity** card is the user's own press and puts everything back. See [Driving PadForge with a Program](../features/automation.md).
 
@@ -566,7 +566,7 @@ Every part writes to `SdlDiagLog` under `REMOTE PLAY` and a word of its own. [Lo
 | Line | From |
 |---|---|
 | `picture:` | Capture: which way opened a display, and what went wrong |
-| `encoder:` | The encoder's name, size, rate and profile, the properties it refused, and why one was given up |
+| `encoder:` | The encoder's name, size, rate and profile, how long its first picture took, the properties it refused, and why one was given up |
 | `sound:` | Whether it hears the default output or all programs, and what failed |
 | `mute:` | An output that could not be muted or turned on |
 | `touch:` | The error with which Windows refused a touch, once for several in a row |

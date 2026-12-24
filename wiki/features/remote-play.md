@@ -160,7 +160,7 @@ Rumble plays on the connected controller where the browser can reach its motors.
 
 ### The controller on the PC
 
-A device with the pad on its screen or a controller connected gets a new Xbox 360 controller on the PC when it starts to watch, unless one of your virtual controllers uses it already. Games see that controller at once. A computer that shows the picture alone gets one when you show the pad there or press a button on its controller.
+When a device starts to watch with the pad on its screen or a controller connected, it gets a new Xbox 360 controller on the PC. It gets none if one of your virtual controllers uses it already. Games see the new controller at once. A computer that shows the picture alone gets one when you show the pad there or press a button on its controller.
 
 The device also has a row on the [Devices](devices.md) page, named **Remote Play: Sam (iPhone)**. There you can put it on another virtual controller, and you can map it like any pad.
 
@@ -168,7 +168,7 @@ The new virtual controller stays when the device leaves, ready for the next visi
 
 To assign devices yourself, open **More** on the Remote Play page and turn off **Automatic Virtual Controller**. It is on by default.
 
-### Mute the PC meanwhile
+### Mute the PC while you play
 
 The PC plays its sound too while a device watches. To keep the room quiet, open **More** on the Remote Play page and turn on **Mute This PC While Streaming**. It is off by default.
 
@@ -457,7 +457,7 @@ Remote Play belongs to the PC and not to a [profile](../guides/profiles.md). Its
 | Sound that a program keeps for itself | A music or video player can be set to take the sound output for itself alone. The device does not hear it. |
 | Sound on another output | The device hears the PC's default output, and not what a program sends to a second one. |
 
-The last row has an exception. On HDMI and many USB outputs Windows does the volume itself. While such an output is turned down or muted, by you or by **Mute This PC While Streaming**, PadForge takes the sound of all programs at full strength. The device then also hears what plays on another output, for example the voices in your headset.
+The last row has an exception. On HDMI and many USB outputs Windows sets the volume itself. While such an output is turned down or muted, by you or by **Mute This PC While Streaming**, PadForge takes the sound of all programs at full strength. The device then also hears what plays on another output, for example the voices in your headset.
 
 The limits of touch, mouse and keyboard are under [What it does not do](#what-it-does-not-do).
 
