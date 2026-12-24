@@ -895,14 +895,17 @@ One paired PC that is watched from here: how far the request is, the words and t
 |--------|-------------|
 | `Name` | The paired PC's name. |
 | `Panel` / `PanelCommand` | What stands in place of the picture, a `WatchPanel`: a title, a line, a button, whether PadForge goes on by itself (`Busy`), whether the button asks anew (`Again`) or closes the window, and whether it can be pressed yet. Null while the picture shows. |
-| `Note` | The line about the keyboard and the mouse: click to use them there, how to get them back, or where to allow it. Null while the panel shows. |
+| `Note` | The line about the keyboard and the mouse: click to use them there, how to get them back, where to allow it, or that Windows kept them here. Null while the panel shows. |
 | `CanControl` | A click into the picture gives this PC's keyboard and mouse to the other one: the picture shows, and the other PC allows it. |
 | `Quality`, `Fit`, `Pointer`, `Display` in `Displays`, `HasDisplays`, `Sound` | What the user picked for the picture. The other PC hears of a change at once. |
+| `LessNote` / `Most` | The line below Quality while the other PC sends less, because this one could not keep up, or null. `Most` is internal: the size and the pictures a second this PC takes at most. A quality the user picks clears both, the same one again too. |
 | `Volume` | How loud the other PC is here, 0 to 100. |
 | `LeaveCommand` | Closes the window. |
 | `Begin()` / `End()` | Internal. Asks the other PC, the first time and after each end. The window closes. |
 | `Follow` / `Hear` | Internal. The watch is in another state. The other PC said something. |
-| `PictureShows()` / `PictureFails()` | Internal. The player has drawn the first picture, or found nothing here that decodes it. |
+| `PictureShows()` / `PictureFails(why)` | Internal. The player has drawn the first picture, or there will be none: nothing here decodes it (`WatchPlayer.NoDecoder`), or the graphics card failed again and again (`NoGraphics`). |
+| `PictureLags(less)` | Internal. The player found that this PC is slower than the stream. |
+| `Clicked(captured)` | Internal. The user clicked into the picture. When that took nothing, `Note` says so until a click works. |
 | `Picked` | Internal event. PadForge.xml keeps what the user picked (`WatchStore`). |
 
 `Ends` makes a title, a line and a button of the reason the other PC gave (`RemotePlayEnd`). One it does not know reads **The Picture Has Ended**. [Remote Play Internals](remote-play-internals.md#the-window-that-shows-another-pc) has the window's other parts.

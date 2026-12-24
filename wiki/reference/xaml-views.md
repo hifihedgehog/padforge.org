@@ -1431,7 +1431,7 @@ The picture is a window too, and Windows draws it over everything WPF draws here
 |------|-----------|
 | `Head` | The title bar, and under it `Strip`, a `WatchBar`. Full screen has neither |
 | `Screen` | Holds the player's element (`WatchPlayer.Element`). While the panel shows it is hidden and not collapsed, so the first frame is drawn at its size before anybody sees it |
-| `Picture` | `Watch_Picture`, a button without a look over the picture, whose window takes no mouse. Its click starts the capture. It is there while the picture shows, `CanControl` enables it, and its class is `UsersOwn`, so no program can press it |
+| `Picture` | `Watch_Picture`, a button without a look over all of the picture, whose window takes no mouse. Its click, or Enter, starts the capture. While the keyboard is on it, a line lies above the picture, since the picture's window would cover a ring. It is there while the picture shows, `CanControl` enables it, and its class is `UsersOwn`, so no program can press it |
 | `Cover` | The panel in place of the picture (`Panel`): the last picture, blurred (`Behind`), `Watch_Title`, `Watch_Line`, a ring while it is `Busy`, and one button on `PanelCommand`: `Watch_Again` (class `Asks`) or `Watch_Close` |
 | `FullScreenBar` | A `Popup` at the top of the display with a second `WatchBar` (`InFullScreen`), at most 980 wide |
 
@@ -1439,12 +1439,14 @@ The picture is a window too, and Windows draws it over everything WPF draws here
 
 | Row | AutomationIds |
 |-----|---------------|
-| Quality | `Watch_Quality_LeastDelay`, `Watch_Quality_Balanced`, `Watch_Quality_Best` |
+| Quality | `Watch_Quality_LeastDelay`, `Watch_Quality_Balanced`, `Watch_Quality_Best`, and `Watch_Quality_Note` below them while the other PC sends less (`LessNote`). A click on any of the three asks for the full picture (`Quality_Click`) |
 | Display | `Watch_Display`, while the other PC has more than one (`HasDisplays`) |
 | Picture | `Watch_Fit_Whole`, `Watch_Fit_Fill` |
 | Pointer Size | `Watch_Pointer`, 1.0 to 5.0. The other PC hears of a new size once the slider has rested for 250 ms |
 
-`Press` has the window's own keys while this PC has its keyboard. F11 and Alt+Enter go in and out of full screen. In full screen Tab goes to the bar, Escape puts the bar away while the keyboard is at it, and Escape leaves full screen otherwise. The pointer brings the bar at the display's top edge (`TopEdge`, 2 DIPs). Once the pointer has rested for 3 seconds, the bar and the pointer go, unless the user is at the bar (`Rests`, `InUse`). `LieOnDisplay` lays the picture on the display's own pixels. While the picture shows, the window answers no when Windows wants to start the screen saver (`HoldsOff`).
+`Press` has the window's own keys while this PC has its keyboard. F11 and Alt+Enter go in and out of full screen. In full screen Tab goes to the bar, Escape puts the bar away while the keyboard is at it, and Escape leaves full screen otherwise. The pointer brings the bar at the display's top edge (`TopEdge`, 2 DIPs). So does each click on the picture, and a press that takes nothing: by a finger, by a pen, or without the right to control the other PC (`PressPicture`). Once the pointer has rested for 3 seconds, the bar and the pointer go, unless the user is at the bar (`Rests`, `InUse`). `LieOnDisplay` lays the picture on the display's own pixels. While the picture shows, the window answers no when Windows wants to start the screen saver (`HoldsOff`).
+
+`TellRoom` says the picture's size and its display's refresh rate to the other PC, both cut to what this PC keeps up with (`Most`). While the window is minimized it says nothing, and it says the size again when the window is back.
 
 `OffLimitsForTest` keeps a test from showing the window, its popups and a real player. How the request, the picture and the capture work: [Remote Play Internals](remote-play-internals.md#the-window-that-shows-another-pc).
 

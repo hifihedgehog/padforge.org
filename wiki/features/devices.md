@@ -419,7 +419,7 @@ A phone that opens the web controller's [Web Menus](../guides/web-controller.md#
 
 ## Remote Play devices
 
-A phone, tablet or computer that plays through [Remote Play](remote-play.md) shows up as a row typed **Gamepad**, named **Remote Play:** and the device's name, as in **Remote Play: Sam (iPhone)**. The row carries the pad on its screen or the controller connected to it, whichever plays. A computer that shows the picture alone has no row until you show the pad there or press a button on its controller. What the device does with touch, mouse and keyboard goes to Windows and is not on the row. A device that starts to watch gets a new Xbox 360 controller, unless one of your virtual controllers uses it already or **Automatic Virtual Controller** is off on the Remote Play page.
+A phone, tablet or computer that plays through [Remote Play](remote-play.md) shows up as a row typed **Gamepad**, named **Remote Play:** and the device's name, as in **Remote Play: Sam (iPhone)**. The row carries the pad on its screen or the controller connected to it, whichever plays. A computer that shows the picture alone has no row until you show the pad there or press a button on its controller. What the device does with touch, mouse and keyboard goes to Windows and is not on the row. When it plays with the pad on its screen or a controller connected to it, PadForge adds an Xbox 360 controller for it, unless one of your virtual controllers uses it already or **Automatic Virtual Controller** is off on the Remote Play page.
 
 ---
 
