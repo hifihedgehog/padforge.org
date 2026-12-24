@@ -60,7 +60,19 @@ Demand latches are machine-local. `SourceCoercion` stamps them where the mapping
 
 The third byte of the capabilities is the version of Remote Play a PC knows, 1 today. A PC whose peer has no such byte sends it nothing of Remote Play.
 
-`RemotePlay`, kind 10, is sealed by `LinkSession` like the other kinds and goes over a relay too. `Stream`, kind 13, has the same 14-byte header and the same cipher, but `LinkCarrier` seals it under a key, a counter and a replay window of its own. A picture of thousands of packets a second in the session's window of 64 would push late input and rumble out of it. A stream takes the direct path or none.
+`RemotePlay`, kind 10, is sealed by `LinkSession` like the other kinds and goes over a relay too. It carries the talks, one for each request to watch (`LinkTalks`):
+
+| Bytes | What they are |
+|---|---|
+| 0 | The version, 1 |
+| 1 | 1 a message, 2 a message was heard, 3 this end of the talk is gone, 4 touch, mouse and keyboard, 5 a piece of a message |
+| 2 to 17 | The talk's number, 16 random bytes of the PC that began it |
+| 18 to 21 | The message's number in this direction, little-endian, from 1. 0 for touch, mouse and keyboard |
+| 22 on | The message, JSON in UTF-8, 32 KB at most, or one packet of `PlayInputWire` |
+
+What would be longer than 1,200 bytes goes in pieces, each a datagram of its own. The network would cut up a larger datagram, and some routers and VPNs pass no part of such a one on. A piece says in bytes 22 and 23 which one it is and how many there are, 28 at most, and has 1,176 bytes of the message behind that, the last one what is left. The other PC keeps the pieces that came, so when the message goes out again only the lost ones have to get through. It answers once it has them all (`LinkTalks.Send`, `LinkTalk.OnPiece`).
+
+`Stream`, kind 13, has the same 14-byte header and the same cipher, but `LinkCarrier` seals it under a key, a counter and a replay window of its own. A picture of thousands of packets a second in the session's window of 64 would push late input and rumble out of it. A stream takes the direct path or none.
 
 The receive loop hands a `Stream` datagram on before everything else. While this PC watches another one, all other datagrams wait in a queue of 256 for a task of their own, because one rumble write to a Bluetooth pad can take 16 ms.
 
@@ -266,7 +278,7 @@ The auto-reconnect dial runs when a peer is discovered. It requires a trusted en
 - [Wheel Force Feedback Internals](wheel-ffb-internals.md): the owner re-encodes a relayed wheel frame with the vendor writers.
 - [Controller Audio Internals](controller-audio-internals.md): the relayed speaker audio path.
 - [Services Layer](services-layer.md): `InputService` wiring and the auto-reconnect dial.
-- [Remote Play Internals](remote-play-internals.md): the picture and the sound of a PC over the same link.
+- [Remote Play Internals](remote-play-internals.md): the picture and the sound of a PC over the same link, and the window that shows them.
 - [Settings and Serialization](settings-and-serialization.md): the persisted Remote Link fields.
 
 ---

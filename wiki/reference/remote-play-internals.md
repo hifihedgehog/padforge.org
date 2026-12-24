@@ -423,6 +423,8 @@ Both PCs have to know Remote Play. A PC says so in the third byte of its Remote 
 
 It has the same JSON messages as the page's socket. `LinkTalks` carries them in Remote Link's message kind 10, one at a time. Each is sent again every 500 ms until the other PC has heard it, and the talk ends when that takes 5 seconds. A talk also goes over a relay.
 
+A message longer than 1,200 bytes, as a browser's offer is, goes in pieces of 1,176 bytes. Some routers and VPNs drop a datagram that the network has cut up, and such a message would never arrive there. The other PC keeps the pieces it has, so a repeat only has to bring the lost ones. [Remote Link Internals](remote-link-internals.md#remote-plays-messages-and-datagrams) has the bytes.
+
 ### The stream between two PCs
 
 It has datagrams of a kind of its own, 13 (`LinkStream`, `LinkCarrier`). Each is sealed with ChaCha20-Poly1305 under a key that comes from the link's, with a 32-bit counter and a time, and a window of 1,024 numbers keeps out copies. The PC that sends waits 5 seconds for the first sign of the other one. After that, 2 seconds of silence end the stream and its talk. While a stream runs, the link's socket has larger buffers, 2 MB on the watching side and 1 MB on the other.
