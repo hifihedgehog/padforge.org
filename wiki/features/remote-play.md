@@ -361,7 +361,7 @@ If the two PCs are paired in [Remote Link](../guides/remote-link.md), a controll
 
 From here on, *your PC* is the one you sit at, and *the other PC* is the one you watch. The window needs this:
 
-- PadForge runs on both PCs, and they are paired in [Remote Link](../guides/remote-link.md).
+- PadForge and its [engine](dashboard.md) run on both PCs, and the two are paired in [Remote Link](../guides/remote-link.md).
 - On the other PC, **Enable Remote Play** is on. On your PC it may be off.
 - The two have a direct connection. In the same home they do. From farther away, join both to one [ZeroTier](#away-from-home) network.
 
@@ -390,6 +390,7 @@ You also get them back when another window comes to the front on your PC, when t
 - Num Lock changes on both PCs.
 - Windows on your PC still counts five taps of Shift and may offer Sticky Keys.
 - A finger or a pen on your PC's screen stays on your PC.
+- Your PC's engine has to run. When it stops, or when **Hide Devices from Games** is turned off in your PC's [Settings](settings.md), you get the keyboard and the mouse back.
 
 ### Full screen
 
@@ -418,7 +419,7 @@ Most of its words mean the same as [on a device](#what-the-words-on-the-device-m
 
 | The window says | What to do |
 |---|---|
-| **Looking for GAMING-PC** | Your PC has no connection to the other one. Check that PadForge runs there and that Remote Link is on in both. |
+| **Looking for GAMING-PC** | Your PC has no connection to the other one. Check that PadForge and its engine run on both, and that Remote Link is on in both. |
 | **GAMING-PC Needs a Newer PadForge** | Update PadForge on the other PC. |
 | **No Direct Connection** | The two PCs reach each other only through a relay, and a relay does not carry the picture. Put both on one network, or join both to one ZeroTier network. PadForge goes on by itself. |
 | **Stopped on GAMING-PC** | Somebody ended the picture there. **Watch Again** asks again. |

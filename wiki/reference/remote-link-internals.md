@@ -70,7 +70,7 @@ The third byte of the capabilities is the version of Remote Play a PC knows, 1 t
 | 18 to 21 | The message's number in this direction, little-endian, from 1. 0 for touch, mouse and keyboard |
 | 22 on | The message, JSON in UTF-8, 32 KB at most, or one packet of `PlayInputWire` |
 
-What would be longer than 1,200 bytes goes in pieces, each a datagram of its own. The network would cut up a larger datagram, and some routers and VPNs pass no part of such a one on. A piece says in bytes 22 and 23 which one it is and how many there are, 28 at most, and has 1,176 bytes of the message behind that, the last one what is left. The other PC keeps the pieces that came, so when the message goes out again only the lost ones have to get through. It answers once it has them all (`LinkTalks.Send`, `LinkTalk.OnPiece`).
+Such a packet has 1,200 bytes at most, the first 22 among them. A longer message goes in pieces, each a packet of its own. The network would cut up a larger datagram, and some routers and VPNs pass no part of such a one on. A piece says in bytes 22 and 23 which one it is and how many there are, 28 at most, and has 1,176 bytes of the message behind that, the last one what is left. The other PC keeps the pieces that came, so when the message goes out again only the lost ones have to get through. It answers once it has them all (`LinkTalks.Send`, `LinkTalk.OnPiece`).
 
 `Stream`, kind 13, has the same 14-byte header and the same cipher, but `LinkCarrier` seals it under a key, a counter and a replay window of its own. A picture of thousands of packets a second in the session's window of 64 would push late input and rumble out of it. A stream takes the direct path or none.
 
