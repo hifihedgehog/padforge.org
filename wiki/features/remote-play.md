@@ -2,9 +2,9 @@
 
 *See and hear this PC on a phone, a tablet or another computer, and play from there.*
 
-Remote Play shows your PC's screen in the web browser of another device and plays the PC's sound there. A controller lies over the picture. The game runs on the PC. The other device shows it and sends back what you press. You install nothing on that device.
+Remote Play shows your PC's screen in the web browser of another device and plays the PC's sound there. A controller lies over the picture. Where you allow it, a finger, a mouse and a keyboard on that device work on the PC too. The game runs on the PC. The other device shows it and sends back what you press. You install nothing on that device.
 
-<!-- SCREENSHOT: remote-play-phone (a phone held sideways: a game from the PC, the Standard pad over the picture and the menu button at the middle of the lower edge) -->
+<!-- SCREENSHOT: remote-play-phone (a phone held sideways: a game from the PC, the Standard pad over the picture and the three small buttons at the middle of the lower edge) -->
 
 You need three things:
 
@@ -12,7 +12,7 @@ You need three things:
 - A phone, a tablet or another computer on the same network as the PC, the same Wi-Fi for example.
 - A browser that can show the picture: Safari from version 15.4, Chrome or Edge from version 87, or Firefox from version 132.
 
-Up to four devices can watch at the same time. Each one plays with a controller of its own.
+Up to four devices can watch at the same time. Each one that plays has a controller of its own on the PC.
 
 <!-- GAP: Play from outside the home network. Until that is written, this page promises the same network only. -->
 
@@ -51,7 +51,7 @@ The **Connect a Phone, Tablet or PC** card on the Remote Play page has a QR code
 3. The browser shows a warning the first time. [The warning in your browser](#the-warning-in-your-browser) says what to press.
 4. The page asks the PC by itself. It says **Allow It on GAMING-PC**, with your PC's name.
 5. On the PC, press **Allow** on the [card that asks](#the-card-that-asks).
-6. The picture comes up on the device. Tap it once to hear the sound.
+6. The picture comes up on the device. Tap or click it once to hear the sound.
 
 ### The warning in your browser
 
@@ -110,9 +110,9 @@ When a device asks to watch, a card comes up at the bottom right of the screen t
 
 **Let It Control This PC Too** is ticked when a new device asks, and empty when its address starts with `http://`. For a device you allowed before, it is as you left it. The card says what the right means: **With touch, mouse and keyboard it can do everything you can do here.**
 
-<!-- GAP: What a watching device with this right can do: touch, mouse and keyboard on the PC's own windows, and how to switch between them and the pad. -->
+[Touch, mouse and keyboard](#touch-mouse-and-keyboard) explains what a device does with it.
 
-The card waits one minute, and no answer counts as no. It takes no keys from your game. For the first moment it ignores clicks, so a click you meant for the game does not answer it. The Remote Play page lists the same question under **Waiting for You**, where you can answer it with the keyboard or a screen reader.
+The card waits one minute, and no answer counts as no. It takes no keys from your game. For the first moment it ignores clicks, so a click you meant for the game does not answer it. A press that comes from a watching device never answers it. The Remote Play page lists the same question under **Waiting for You**, where you can answer it with the keyboard or a screen reader.
 
 Up to three devices can wait at once. The card then says which one you see, such as **1 of 3**.
 
@@ -124,7 +124,7 @@ The name on the card is the device's model or its kind, such as iPhone. If you t
 
 ## Watch and play
 
-Tap the picture once when it starts. A browser plays no sound before you touch the page, click it or press a key.
+Tap or click the picture once when it starts. A browser plays no sound before you touch the page, click it or press a key. While no pad is on the screen, the page says **Tap the picture for sound** or **Click the picture for sound**. On a device that may [control the PC](#touch-mouse-and-keyboard), that first tap or click counts on the PC as well.
 
 The PC's own screen goes on when a device starts to watch. It stays on, and the PC stays awake, until nobody looks anymore. What you play can be seen there too.
 
@@ -134,17 +134,19 @@ The page draws a standard pad: two sticks, the D-pad, A, B, X and Y, the bumpers
 
 Hold the phone sideways, and the picture fills the screen with the pad over its two sides. Hold it upright, and the picture is at the top with the pad below it. The pad is gray while it has no connection to the PC.
 
+The small button with a controller on it hides the pad and brings it back. On a phone held upright it is in the menu, as **Hide Pad**. A computer without a touch screen starts with the pad hidden.
+
 To use another pad, open the [menu](#the-menu-on-the-device) and pick one under **Pad**. The list has **Standard**, each pad you made with [Build Your Own](../guides/web-controller.md#build-your-own-layout) in the Web Controller, and **None** for a picture with nothing over it.
 
 ### A controller connected to the device
 
-Connect a controller to the phone, the tablet or the computer and press one of its buttons. The first press only tells the browser that the controller is there. From then on it plays, and the pad on the screen goes away until you touch the screen. The PC sees one controller, whichever of the two you use.
+Connect a controller to the phone, the tablet or the computer and press one of its buttons. The first press only tells the browser that the controller is there. From then on it plays, and the pad on the screen goes away until you touch the screen. Where a touch counts on the PC, the pad's button brings the pad back instead. The PC sees one controller, whichever of the two you use.
 
 Rumble plays on the connected controller where the browser can reach its motors. Where it cannot, the phone vibrates if its browser lets it. On an iPhone or iPad the browser can do neither.
 
 ### The controller on the PC
 
-A device that starts to watch gets a new Xbox 360 controller on the PC, unless one of your virtual controllers uses it already. Games see that controller at once.
+A device with the pad on its screen or a controller connected gets a new Xbox 360 controller on the PC when it starts to watch, unless one of your virtual controllers uses it already. Games see that controller at once. A computer that shows the picture alone gets one when you show the pad there or press a button on its controller.
 
 The device also has a row on the [Devices](devices.md) page, named **Remote Play: Sam (iPhone)**. There you can put it on another virtual controller, and you can map it like any pad.
 
@@ -154,15 +156,96 @@ To assign devices yourself, open **More** on the Remote Play page and turn off *
 
 ---
 
+## Touch, mouse and keyboard
+
+A device can also work on the PC itself, on its desktop, its windows and its games, with fingers, a mouse or a keyboard. That happens in the picture while it plays, and only on a device you let control the PC.
+
+### Give the right and take it back
+
+The right is called **Control This PC**. You give it at the PC, in one of two places:
+
+- On the [card that asks](#the-card-that-asks), with the box **Let It Control This PC Too**.
+- On the Remote Play page, under **Devices**, with **Control This PC** on the device's row. It counts at once, also while the device watches.
+
+To take it back, turn **Control This PC** off there. What the device holds down goes up, and its picture and its controller go on.
+
+A device with this right can do everything you can do at the PC. It cannot give the right to another device, because PadForge takes no press for that from a device that watches.
+
+A device without the right says where to turn it on. The line comes up for a few seconds at the first tap or click on the picture, and it stands in the menu under **Touch** or **Mouse and Keyboard**.
+
+### Fingers on the picture
+
+**Touch** in the [menu](#the-menu-on-the-device) says what a finger on the picture does:
+
+| **Touch** | What a finger does |
+|---|---|
+| **Touchscreen** | It touches the PC's screen at that place. Every device starts with this. |
+| **Touchpad** | It moves the PC's mouse pointer, as on a laptop's touchpad. Use it for small buttons and for games that want a mouse. |
+| **Off** | Nothing on the PC. Fingers play the pad alone. |
+
+| You do this | With **Touchscreen** | With **Touchpad** |
+|---|---|---|
+| Tap | Clicks where you tap | Clicks where the pointer is |
+| Slide one finger | Scrolls, as on any touch screen | Moves the pointer |
+| Press for a moment | Right click | Right click, once you lift the finger |
+| Tap, then slide at once | A tap and a slide | Drags, as with the left button held |
+| Tap with two fingers | Nothing | Right click |
+| Tap with three fingers | Nothing | Middle click |
+| Slide two fingers | Moves a zoomed picture | Scrolls |
+| Spread or close two fingers | Zooms the picture | Zooms the picture |
+
+Zooming makes the picture up to five times larger on the device alone. It works with all three settings, and also without the right. With **Touchpad** a zoomed picture follows the pointer. A new pick under **Picture** or **Display** shows all of the picture again.
+
+The pad comes before the picture. A touch on the picture does nothing on the PC while another finger is on the pad, or when it lands close to one of the pad's controls. Hide the pad to work on the desktop.
+
+Windows shows no pointer on a PC that has no mouse. Use **Touchscreen** there.
+
+### The phone's keyboard
+
+The small button with a keyboard on it opens the device's own keyboard. What you type is on the PC at once, and suggestions and dictation work. On a phone held upright with the pad on the screen, the button is in the menu, as **Keyboard**. The pad is away while you type. Press the button again or close the keyboard, and the pad is back.
+
+<!-- SCREENSHOT: remote-play-keyboard (a phone held upright: the PC's desktop at the top, the row of keys and the phone's own keyboard under it) -->
+
+Above the keyboard is a row with the keys a phone lacks: **Esc**, **Tab**, the Windows key, **Ctrl**, **Alt**, **Shift**, **Delete**, the arrows, **Home**, **End**, **Page Up**, **Page Down** and **F1** to **F12**. Slide it sideways to reach them all.
+
+- Tap **Ctrl**, **Alt** or **Shift** once, and it counts for the next key. For Ctrl+C, tap **Ctrl** and type c. Tap it twice, and it stays down until you tap it a third time.
+- A tap on the Windows key opens the Start menu. Hold the key for a moment, and it counts for the next key, as in Windows+D.
+- An arrow and **Delete** repeat while you hold them.
+
+### A mouse and a keyboard
+
+On a computer there is nothing to open. The mouse points and clicks in the picture, and the keyboard types on the PC. A mouse or a keyboard connected to a tablet or a phone works too. The PC's own keyboard layout decides which letter a key types. On a Mac, Cmd is the PC's Windows key and Ctrl stays Ctrl. The volume keys stay with the device.
+
+The browser keeps a few keys for itself, such as Ctrl+W, Ctrl+T and Ctrl+N, and the device keeps Alt+Tab and the Windows key. In full screen, Chrome and Edge give them all to the PC, and Firefox gives it those of the browser. Hold Esc to leave full screen then.
+
+Ctrl+Alt+Shift+Z opens the page's menu, or Ctrl+Option+Shift+Z on a Mac. That works in full screen too, where the small buttons go away when they would lie on the picture.
+
+When a game hides the PC's pointer, click into the picture once. The browser then holds your mouse, and moving it turns the view in the game. Press Esc to get the mouse back. The game gets that Esc too, which opens the menu of most games. In full screen, hold Esc instead.
+
+The browser on an iPad cannot hold the mouse. There the view turns only until the pointer is at the edge of the screen. On an iPhone or iPad, letters from a connected keyboard also arrive as text while the row of keys is open. Close the row to play.
+
+### What it does not do
+
+- Touches, clicks and keys from a device go to Windows and the programs on the PC, and not into PadForge's own mappings. The pad and a connected controller do go through them.
+- Security prompts and the lock screen take nothing from a device. Answer them at the PC.
+- Ctrl+Alt+Del works only on the PC's own keyboard.
+- Text from a phone's keyboard reaches the PC as characters. A game that reads only keys does not see it. The row of keys and a real keyboard work there.
+- A pen tablet works like a finger and not like a mouse. In a game that hides the pointer it moves nothing.
+
+---
+
 ## The menu on the device
 
-The small button at the middle of the screen's lower edge opens the menu. A tap beside the menu closes it.
+The small button with two sliders on it opens the menu. With the pad on the screen it is at the middle of the lower edge, and without the pad it is under the picture or at the right. A tap beside the menu closes it.
 
 <!-- SCREENSHOT: remote-play-menu (the open menu on a phone held sideways, from the PC's name down to Fullscreen) -->
 
 | In the menu | What it does | Default |
 |---|---|---|
 | **Play** or **Stop** | Starts or stops the picture. The controller goes on working without it. | |
+| **Hide Pad** or **Show Pad** | Takes the pad off the screen or brings it back. | |
+| **Keyboard** | Opens the [keyboard](#the-phones-keyboard) for the PC. The button is there on a device that may control the PC. | |
+| **Touch** | What a finger on the picture does: **Touchscreen**, **Touchpad** or **Off**. [Fingers on the picture](#fingers-on-the-picture) explains them. On a computer without a touch screen the row is **Mouse and Keyboard**, with one line about them. | **Touchscreen** |
 | **Quality** | **Least Delay** sends a smaller picture that arrives sooner. **Best Picture** sends the sharpest one this device can show and needs the best network. **Balanced** lies between them. | **Balanced** |
 | **Display** | Which of the PC's displays you see. The list is there when the PC has more than one. | **Primary Display** |
 | **Picture** | **Whole** shows all of the PC's screen. **Fill Screen** makes it larger until no border is left, which cuts off two of its sides. | **Whole** |
@@ -179,7 +262,7 @@ Each device keeps its own picks for the next visit.
 
 ## When the phone locks or loses the network
 
-Lock the phone or open another app, and the page lets go of every button and the PC stops sending. Open the page again soon and the picture comes back by itself. After some minutes away the page asks the PC anew.
+Lock the phone or open another app, and the page lets go of every button and key, and the PC stops sending. Open the page again soon and the picture comes back by itself. After some minutes away the page asks the PC anew.
 
 When the connection drops, the page says **Reconnecting** and keeps trying for two minutes. The PC keeps the device's place for those two minutes, so the picture goes on without another question. After that the page says **Connection Lost**, and **Try Again** asks the PC anew.
 
@@ -200,7 +283,7 @@ While somebody watches, the PC shows it. No setting turns these signs off.
 | PadForge's title bar | A mark with the number of devices. Point at it to read their names, and click it to open the Remote Play page. Home and the Remote Play page name the devices themselves, so the mark is not there. |
 | PadForge's icon in the system tray | A red dot. Point at the icon to read the names. |
 | A note over the game | **Watching this PC: Sam (iPhone)**, for a few seconds when a device starts. |
-| The Remote Play page | The line on the first card, and **Watching Now** with each device, its address and the time it came. |
+| The Remote Play page | The line on the first card, and **Watching Now** with each device, its address and the time it came. For a device that may control the PC the line ends with **It can control this PC.** |
 
 The tray icon is there while PadForge is in the tray, or always with **Always Show in System Tray** on in [Settings](settings.md). [Connection Overlays](connection-overlays.md) sets how long the note stays and which overlay draws it.
 
@@ -226,7 +309,7 @@ The **Devices** card lists the devices you allowed and the ones you turned away 
 
 | On its row | What it does |
 |---|---|
-| **Control This PC** | The same right as **Let It Control This PC Too** on the card. A change counts at once. |
+| **Control This PC** | Lets the device use [touch, mouse and keyboard](#touch-mouse-and-keyboard) on the PC. It is the right that **Let It Control This PC Too** gives on the card. A change counts at once. |
 | The dropdown beside it | **Always Allow**: it watches without asking. **Ask Every Time**: the card comes up each time. **Never Allow**: it is turned away, and a picture it has ends. |
 | **Remove** | Forgets the device and ends its picture. The next time, it asks as a new device. |
 
