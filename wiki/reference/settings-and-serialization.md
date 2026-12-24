@@ -352,11 +352,17 @@ public class SettingsFileData
     <EnableAutoProfileSwitching>false</EnableAutoProfileSwitching>
     <EnableRemotePlay>true</EnableRemotePlay>
     <RemotePlayNewController>true</RemotePlayNewController>
+    <RemotePlayMute>false</RemotePlayMute>
     <RemotePlayDevices>
       <Device Id="q7Yd0w3KfL2x" Name="Phone" KeyHash="9f2c41d0a7..." Permission="Always" Input="false" Added="2026-10-02T18:20:05Z" LastWatched="2026-10-09T19:41:30Z">
-        <View Quality="Balanced" Sound="true" Display="" Pointer="1" Fit="Whole" Pad="standard" PadOpacity="0.6" PlayOnOpen="true" />
+        <View Quality="Balanced" Sound="true" Display="" Pointer="1" Fit="Whole" Touch="Screen" Pad="standard" PadOpacity="0.6" PlayOnOpen="true" />
       </Device>
     </RemotePlayDevices>
+    <RemotePlayPcs>
+      <Pc Peer="4b81f0c2e6..." Volume="80" Left="240" Top="120" Width="1600" Height="940" Maximized="false">
+        <View Quality="Best" Sound="true" Display="" Pointer="1" Fit="Whole" Touch="Screen" Pad="standard" PadOpacity="0.6" PlayOnOpen="true" />
+      </Pc>
+    </RemotePlayPcs>
     <ActiveProfileId />
     <SlotControllerTypes>
       <Type>0</Type>    <!-- VirtualControllerType enum: 0=Xbox (XmlEnum="Microsoft" on disk), 1=PlayStation (XmlEnum="Sony"), 2=Extended, 3=Midi, 4=KeyboardMouse, 5=Nintendo, 6=Vr -->
@@ -1557,8 +1563,11 @@ Application-level settings stored as a single `<AppSettings>` element.
 | `AnswerDevices` | `AnswerDeviceData[]` | `[XmlArray("AnswerDevices")][XmlArrayItem("Device")]` | `null` | (6.1.0, #600) The devices paired to answer PadForge's questions, each with its key as a SHA-256 hash only. Written only when the list holds one. |
 | `EnableRemotePlay` | `bool` | `[XmlElement]` | `false` | Remote Play's switch: devices may ask to watch this PC. Machine-scoped, never in `ProfileData`, so no profile opens this PC's screen to others. See [Remote Play](../features/remote-play.md). |
 | `RemotePlayNewController` | `bool` | `[XmlElement]` | `true` | **Automatic Virtual Controller**: a controller of a device that watches gets a new Xbox 360 virtual controller, unless one uses it already. Machine-scoped. |
+| `RemotePlayMute` | `bool` | `[XmlElement]` | `false` | **Mute This PC While Streaming**. Machine-scoped. |
+| `RemotePlayMutedOutputs` | `string[]` | `[XmlElement("RemotePlayMutedOutput")]` | `null` | The Windows IDs of the outputs PadForge has muted for that, one element each, written only while there is one. The file has an output before it is mute, so the next start turns its sound on again after a crash. Resetting the setting leaves the list alone. |
 | `RemotePlayDevices` | `RemotePlayDeviceData[]` | `[XmlArray("RemotePlayDevices")][XmlArrayItem("Device")]` | `null` | The devices Remote Play knows: the ones the user allowed and the ones turned away for good. Written only when the list holds one. See [RemotePlayDeviceData](#remoteplaydevicedata). |
 | `RemotePlayPausedUntil` | `DateTime` | `[XmlElement]` | unset | The end of Remote Play's pause in UTC, so a pause holds through a restart. Written only during one. |
+| `RemotePlayPcs` | `WatchData[]` | `[XmlArray("RemotePlayPcs")][XmlArrayItem("Pc")]` | `null` | The paired PCs that were watched in a window here. Written only when the list holds one. See [WatchData](#watchdata). |
 | `EnablePlugins` | `bool` | `[XmlElement]` | `false` | (6.1.0, #600) The Plugins extra's switch: PadForge runs the plugins the user approved. See [Plugins](../features/plugins.md). |
 | `Plugins` | `PluginData[]` | `[XmlArray("Plugins")][XmlArrayItem("Plugin")]` | `null` | (6.1.0, #600) The plugins the user added, in the order added: each one's file, the name its devices' identity is made from, the name it gave, the SHA-256 the user approved, and its switch. Written only when the list holds one. |
 | `TestControllerOn` / `TestControllerValues` | `bool` / `PluginValueData[]` | `[XmlElement]` / `[XmlArray("TestControllerValues")][XmlArrayItem("Value")]` | `false` / `null` | (6.1.0, #600) The built-in Test Controller's switch, and its settings that differ from their defaults, kept as a plugin's are. Each written only when it holds something. |
@@ -1946,11 +1955,25 @@ One device the user allowed or turned away for good in [Remote Play](../features
 | `KeyHash` | `string` | `null` | A browser's key as a SHA-256 hash in lowercase hex. The key itself is never written. |
 | `Peer` | `string` | `null` | A paired PC's Remote Link fingerprint, in place of a key. |
 | `Permission` | `RemotePlayPermission` | `Ask` | **Permission to Watch**, by name: `Ask`, `Always` or `Never`. |
-| `Input` | `bool` | `false` | **Control This PC**. |
+| `Input` | `bool` | `false` | **Control This PC**: touch, mouse and keyboard work here. |
 | `Added` / `LastWatched` | `DateTime` | | When the device was added and when its picture last started, in UTC. |
 | `<View>` | `RemotePlayView` | | What the device picked in its own menu. |
 
-`<View>` has only attributes: `Quality` (`Balanced`, `Best` or `Fastest`), `Sound` (default `true`), `Display` (a Windows name like `\\.\DISPLAY2`, empty for the main display), `Pointer` (how many times its own size the pointer is drawn, 1 to 5), `Fit` (`Whole` or `Fill`), `Pad` (`standard`, `none`, or `custom:` and the id of a pad built in the browser), `PadOpacity` (0.1 to 1, default 0.6) and `PlayOnOpen` (default `true`). `Normalize()` brings a hand-edited value inside its range.
+`<View>` has only attributes: `Quality` (`Balanced`, `Best` or `Fastest`), `Sound` (default `true`), `Display` (a Windows name like `\\.\DISPLAY2`, empty for the main display), `Pointer` (how many times its own size the pointer is drawn, 1 to 5), `Fit` (`Whole` or `Fill`), `Touch` (what a finger on the picture does: `Screen`, the default, `Touchpad` or `Off`), `Pad` (`standard`, `none`, or `custom:` and the id of a pad built in the browser), `PadOpacity` (0.1 to 1, default 0.6) and `PlayOnOpen` (default `true`). `Normalize()` brings a hand-edited value inside its range.
+
+### WatchData
+
+**File:** `PadForge.App/Services/RemotePlay/Watch/WatchStore.cs`
+
+One paired PC that was watched in [a window of PadForge](../features/remote-play.md#another-pc): a `<Pc>` in `<RemotePlayPcs>`. `WatchStore` keeps at most 32, the one watched last at the end. When a new one is too many, the first goes. A load drops an entry without a `Peer`, and one with the `Peer` of an earlier entry.
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `Peer` | `string` | | The other PC's Remote Link fingerprint. |
+| `Volume` | `int` | `100` | How loud that PC is here, 0 to 100. |
+| `Left` / `Top` / `Width` / `Height` | `int` | `0` | Where its window stood. Without a width and a height there is no place yet. |
+| `Maximized` | `bool` | `false` | The window was maximized. |
+| `<View>` | `RemotePlayView` | | What was picked for its picture and sound, with the attributes above. `Touch`, `Pad`, `PadOpacity` and `PlayOnOpen` are for a browser and do nothing in the window. |
 
 ---
 
@@ -2993,7 +3016,8 @@ LoadFromFile(filePath)
     |  NoInherit rows. A slot the file left empty is rebuilt from the
     |  legacy PadSetting fields
     |
-    v  Step 4c: Remote Play's devices and the end of its pause, from the
+    v  Step 4c: Remote Play's devices, the end of its pause, the PCs that
+    |  were watched from here and the outputs that are still mute, from the
     |  file alone, so an undo never brings a device back, and before the
     |  switch, so a blocked device is refused from the first moment
     |

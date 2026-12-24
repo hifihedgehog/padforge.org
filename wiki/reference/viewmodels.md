@@ -338,12 +338,13 @@ The Web Controller extra.
 
 ### Remote Play
 
-The Remote Play extra. Its two settings are in `DashboardViewModel.cs`, its page and the questions that wait are in `DashboardViewModel.RemotePlay.cs`.
+The Remote Play extra. Its three settings are in `DashboardViewModel.cs`, its page and the questions that wait are in `DashboardViewModel.RemotePlay.cs`.
 
 | Member | Type | Default | Description |
 |--------|------|---------|-------------|
 | `EnableRemotePlay` | `bool` | `false` | Devices may ask to watch this PC. Machine setting, never in a profile. |
 | `RemotePlayNewController` | `bool` | `true` | **Automatic Virtual Controller**. Machine setting. |
+| `RemotePlayMute` | `bool` | `false` | **Mute This PC While Streaming**. Machine setting. `InputService` follows it at once, also while a device watches. |
 | `RemotePlay` | `RemotePlayPage` | | The extra's page. See [RemotePlayPage](#remoteplaypage). |
 | `Requests` | `ObservableCollection<RequestItem>` | | Internal. Every question that waits, a program's or a device's, in the order they came. The request card shows the oldest. |
 
@@ -803,7 +804,7 @@ One row of the Pads card: `Id`, `Name` (a set renames the pad through the page),
 
 | Class | What it is |
 |-------|------------|
-| `RequestItem` | A question put to the user, shown by both the page's Waiting for You card and the request card above other windows. An answer from either ends it for both. A program's call has the ids `Automation_Allow_<id>` and `Automation_Deny_<id>` and is answered in `AutomationApprovals.Answer`. A device that asks to watch this PC has ids that begin with `RemotePlay_` and is answered in `RemotePlaySessions.Answer`. It adds two boxes: `Control` / `CanControl` (**Let It Control This PC Too**) and `Remember` / `CanRemember` (**Remember for This Device**, for a device PadForge can know again). `Id`, `Title` (the change in a few words), `From` (the program's image by full path and signer, and the name it gave itself), `Detail` (every line of the change), `CardDetail` / `CardDetailRest` (the lines the request card shows and how many it leaves out), `Code` / `CodeLead` / `CodeAfter` / `HasCode` (a web sign-in's code, two groups of three digits), `AllowWords` / `DenyWords` (Allow and Don’t Allow, or Show and Not Now for a show), `AllowCommand` and `DenyCommand`. |
+| `RequestItem` | A question put to the user, shown by both the page's Waiting for You card and the request card above other windows. An answer from either ends it for both. A program's call has the ids `Automation_Allow_<id>` and `Automation_Deny_<id>` and is answered in `AutomationApprovals.Answer`. A device that asks to watch this PC has ids that begin with `RemotePlay_` and is answered in `RemotePlaySessions.Answer`. It adds two boxes: `Control` / `CanControl` (**Let It Control This PC Too**) and `Remember` / `CanRemember` (**Remember for This Device**, for a device PadForge can know again). `Control` starts as the device had it last. For a new device it is on when its page came over HTTPS, and off for a paired PC. `Id`, `Title` (the change in a few words), `From` (the program's image by full path and signer, and the name it gave itself), `Detail` (every line of the change), `CardDetail` / `CardDetailRest` (the lines the request card shows and how many it leaves out), `Code` / `CodeLead` / `CodeAfter` / `HasCode` (a web sign-in's code, two groups of three digits), `AllowWords` / `DenyWords` (Allow and Don’t Allow, or Show and Not Now for a show), `AllowCommand` and `DenyCommand`. |
 | `AutomationActivityItem` | One line of the Activity card: `Time`, `Program`, `ProgramImage` / `HasProgramImage`, `Asked` (in plain words, with a run's count) and `Result` (done, or why not, in the interface's words). A run of identical calls that did nothing is one line: `IsRun`, `IsOpen`, `OpenWords`, `OpenCommand`, and `CallTimes` (each call's time to the second while open). `CanUndo` / `UndoCommand` show on the newest line of the run while the host says the change can still be undone. |
 | `AssistantRowItem` | One assistant program on this PC on the Assistants card: `Key`, `Name`, `Icon` / `HasIcon` (read from the program's own file), `Line` (its state, or why the last try failed), `Button` (`AssistantRowButton`: `Add`, `Remove` or `Update`) with `ButtonWords`, `IsBusy` / `IsIdle` while an install runs, and its menu (`ShowMenuRemove`, `TakesUploadOnly` for Save the Skill as a ZIP…, `MenuName`). Commands: `PressCommand`, `RemoveCommand`, `SaveZipCommand`, `OpenSettingsCommand`. Add writes PadForge's entry and the skill into the program's settings and is the user's consent for that assistant. |
 | `AllowedProgramItem` | One program on the Allowed Programs card: `Name`, `Line` (who it is, its level and when it last connected), the reach (`ReachChoices`, `SelectedReach`: 0 for All of PadForge, 1 for Only Its Own Devices and These, `IsLimited`, and `PickCommand` for Pick Devices…) and `RemoveCommand`. `ReachWords.Choices` is the reach list. A kept row keeps a reach box the user is working in (`RowSync`). |
@@ -874,13 +875,37 @@ The page follows `RemotePlaySessions` and its store. `Attach` joins it to them o
 | `ResumeCommand` / `CanResume` | Ends a pause. |
 | `StopAllCommand` / `IsWatched` | Stops everyone who watches. |
 | `Waiting` / `HasWaiting` | The devices that ask, as `RequestItem`s, oldest first. |
-| `Watching` | A `RemotePlayWatcherItem` for each device that watches: `Name`, `Line` (its address and since when, and that its connection dropped), `StopCommand`, and `BlockCommand` with `CanBlock`, which is false for a device PadForge cannot know again. |
-| `Devices` / `HasDevices` | A `RemotePlayDeviceItem` for each device the store keeps: `Name`, `Line` (that it watches now, or when it last did), `Control`, `Choice` in `Choices` (Always Allow, Ask Every Time, Never Allow) and `RemoveCommand`. A change counts at once. |
-| `Address` / `HasAddress`, `Qr` / `HasQr`, `CopyAddressCommand` | What a device opens, its QR code and Copy. `ShowAddress` sets them, with the reason when there is no address. |
-| `IsWithoutHttps` | The address is plain HTTP, so PadForge cannot recognize a device. |
+| `Watching` | A `RemotePlayWatcherItem` for each device that watches: `Name`, `Line` (its address and since when, that its connection dropped, and that it can control this PC), `StopCommand`, and `BlockCommand` with `CanBlock`, which is false for a device PadForge cannot know again. |
+| `Devices` / `HasDevices` | A `RemotePlayDeviceItem` for each device the store keeps: `Name`, `Line` (that it is a paired PC, and that it watches now or when it last did), `Control` (**Control This PC**), `Choice` in `Choices` (Always Allow, Ask Every Time, Never Allow) and `RemoveCommand`. A change counts at once. |
+| `Address` / `HasAddress`, `Qr` / `HasQr`, `CopyAddressCommand` | What a device opens, its QR code and Copy. `ShowAddress(url, why, https, zeroTier)` sets them, with the reason when there is no address. |
+| `HasZeroTier`, `IsAway` / `IsAtHome` | This PC has an address in a ZeroTier network, and which of the two addresses shows: **ZeroTier** or **Same Network**. The choice is the page's own and is not saved. Without a ZeroTier address `IsAway` is false. |
+| `IsWithoutHttps` / `BrowserWarns` | The address is plain HTTP, so PadForge cannot recognize a device. Or it is HTTPS with PadForge's own certificate, which a browser warns about. |
 | `ShowHeldPort` | Internal. Another program or Windows holds the UDP port. 0 clears it. |
 | `StartedWatching` | Internal. The names of devices that just started, for the note over a game. A device that comes back after a dropped connection is not in it. |
-| `CatalogItems()` | Internal. The rows' controls for Search and for programs: Stop is free, and Stop and Block, Control This PC, the permission and Remove are the user's own. |
+| `CatalogItems()` | Internal. The rows' controls for Search and for programs: Stop is free, Watch of a paired PC asks the user first, and Stop and Block, Control This PC, the permission and Remove are the user's own. |
+
+## WatchSession
+
+**File:** `PadForge.App/Services/RemotePlay/Watch/WatchSession.cs`
+**DataContext for:** `Views/WatchWindow.xaml`, the window that shows a paired PC, and its bar.
+
+One paired PC that is watched from here: how far the request is, the words and the button for that, and what the user picked for the picture. It knows no window, so a test runs it alone. Everything runs on the interface's thread. A `LinkWatch` speaks on others, and what it says is posted.
+
+| Member | Description |
+|--------|-------------|
+| `Name` | The paired PC's name. |
+| `Panel` / `PanelCommand` | What stands in place of the picture, a `WatchPanel`: a title, a line, a button, whether PadForge goes on by itself (`Busy`), whether the button asks anew (`Again`) or closes the window, and whether it can be pressed yet. Null while the picture shows. |
+| `Note` | The line about the keyboard and the mouse: click to use them there, how to get them back, or where to allow it. Null while the panel shows. |
+| `CanControl` | A click into the picture gives this PC's keyboard and mouse to the other one: the picture shows, and the other PC allows it. |
+| `Quality`, `Fit`, `Pointer`, `Display` in `Displays`, `HasDisplays`, `Sound` | What the user picked for the picture. The other PC hears of a change at once. |
+| `Volume` | How loud the other PC is here, 0 to 100. |
+| `LeaveCommand` | Closes the window. |
+| `Begin()` / `End()` | Internal. Asks the other PC, the first time and after each end. The window closes. |
+| `Follow` / `Hear` | Internal. The watch is in another state. The other PC said something. |
+| `PictureShows()` / `PictureFails()` | Internal. The player has drawn the first picture, or found nothing here that decodes it. |
+| `Picked` | Internal event. PadForge.xml keeps what the user picked (`WatchStore`). |
+
+`Ends` makes a title, a line and a button of the reason the other PC gave (`RemotePlayEnd`). One it does not know reads **The Picture Has Ended**. [Remote Play Internals](remote-play-internals.md#the-window-that-shows-another-pc) has the window's other parts.
 
 ## AddControllerViewModel
 
@@ -1274,6 +1299,8 @@ The trusted-peer list and identity-protection mode live here. The Remote Link ex
 | `TrustedPeers` | `ObservableCollection<RemoteLinkTrustedPeer>` | Trusted paired PCs, listed under Paired PCs on the Remote Link page. |
 | `NearbyUnpaired` | `ObservableCollection<RemoteLinkNearbyPeer>` | PadForge PCs discovered on the LAN that aren't paired yet. |
 | `HasNearbyUnpaired` | `bool` | Computed: `NearbyUnpaired.Count > 0`. |
+| `CanWatchAny` | `bool` | One of the paired PCs is connected and can show its screen here (Remote Play). |
+| `KnowsRemotePlay` | `Func<string, bool>` | Internal. Set by MainWindow: whether the connected PC with that fingerprint knows Remote Play. |
 | `IdentityProtectionModes` | `IReadOnlyList<GyroLabeledOption>` | Dropdown options in index order: 0 Secure, 1 password-portable, 2 open-portable. |
 | `IdentityProtectionModeIndex` | `int` | Selected protection mode (0/1/2). User changes raise `IdentityProtectionModeChangeRequested`. Programmatic reverts use `SetIdentityProtectionModeSilently` so no event re-fires. Notifies `IdentityProtectionHint`. |
 | `IdentityProtectionHint` | `string` | Computed: one-line guidance under the dropdown for the selected mode. |
@@ -1290,12 +1317,13 @@ The trusted-peer list and identity-protection mode live here. The Remote Link ex
 | `PeerConnectRequested` | `string` | Connect to a paired-but-offline peer (host:port). |
 | `PeerAssignmentPermissionChanged` | `string, bool` | A peer's Allow Remote Assignment Changes switch changed (fingerprint, allowed). `InputService` writes it to the trust store. |
 | `PeerAssignmentsRequested` | `string` | Assign Shared Devices was clicked for a peer (fingerprint). `InputService` opens `RemoteAssignmentsDialog` over that peer's assignment channel. |
+| `PeerWatchRequested` | `string, string` | Watch was clicked for a paired PC (fingerprint, name). MainWindow opens its window (`WatchWindows.Show`). |
 | `IdentityProtectionModeChangeRequested` | `int` | User picked a different protection mode (new index). |
 
 | Method | Description |
 |--------|-------------|
 | `RefreshTrustedPeers(IEnumerable<PeerTrust>, IReadOnlyCollection<string> connectedFingerprints = null)` | Rebuilds `TrustedPeers` from the trust store. Called on pair / revoke / rename, not for online refresh. |
-| `UpdatePeerOnlineStatus(IReadOnlyCollection<string>)` | Updates each peer's online dot in place from the live connection set. |
+| `UpdatePeerOnlineStatus(IReadOnlyCollection<string>)` | Updates each peer's online dot in place from the live connection set, and with it each `CanWatch` and `CanWatchAny`. |
 | `UpdatePeerReachability(IReadOnlyDictionary<string,string>)` | Updates each paired peer's reachable host:port in place from LAN discovery. |
 | `SetNearbyUnpaired(IEnumerable<RemoteLinkNearbyPeer>)` | Replaces the nearby-unpaired list. |
 | `SetIdentityProtectionModeSilently(int)` | Sets the mode without raising the change request (init from settings, or revert a canceled switch). |
@@ -6148,9 +6176,12 @@ One trusted peer in the Paired PCs list on the Remote Link page (#138), held by 
 | `PairedUtc` | `string` | Pairing timestamp. |
 | `GamepadOnly` | `bool` | Whether the peer is restricted to gamepad input. |
 | `AllowRemoteAssignments` | `bool` | Allow Remote Assignment Changes: this peer may assign the devices it shares to this PC's existing virtual controllers. A change raises the permission callback (`SettingsViewModel.PeerAssignmentPermissionChanged`). Turning it off keeps existing assignments. |
+| `ShortId` | `string` | The first 8 characters of its fingerprint, for the IDs of its Watch buttons. |
+| `CanWatch` | `bool` | It is connected and can show its screen here (Remote Play). Its Watch buttons show only then. |
 
 | Command | Description |
 |---------|-------------|
+| `WatchCommand` | Shows its screen in a window here (`SettingsViewModel.PeerWatchRequested`). |
 | `ConnectCommand` | Reconnect to this known peer (no SAS prompt). |
 | `RevokeCommand` | Revoke trust (raises the revoke callback with the fingerprint). |
 | `AssignmentsCommand` | Assign Shared Devices, shown while the peer is online. Raises the assignments callback with the fingerprint (`SettingsViewModel.PeerAssignmentsRequested`). |
