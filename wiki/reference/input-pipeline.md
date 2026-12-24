@@ -2696,6 +2696,39 @@ The low-level keyboard and mouse hooks (`InputHookManager`) swallow the keys and
 
 `PublishLayerGatedHookKeys(evaluating)` runs after the macro pass and again on the idle, focus-suspended and exit paths. With `evaluating` true, it hands the hooks the trigger inputs of the layer macros whose gate is open now (`MacroLayerGateOpen`) and the inputs of the rows the engine evaluates now (`RowReadsUnder`, which follows the engaged layer, that layer's rows with sources and the Base rows it lets through), through `InputHookManager.SetLayerGatedSuppression`. It publishes only when something changed, so a tick with nothing new allocates nothing. With `evaluating` false no slot's macros or rows run, so `InputHookManager.ConsumePaused` is set and the hooks eat no consume set at all, the static one included. The hooks decide a key's down and up as a pair (`_passedKeyDown` and `_passedMouseDown` for a down let through, `_hookedKeyState` for a swallowed one): the repeats and the up go the way the down went, whatever the set says by then. A set that changes under a held key therefore never leaves a key down in Windows or sends an up with no down.
 
+### The order in the hooks
+
+Both hooks run on the thread `InputHookManager`. It has the highest priority, because every key and every move of the mouse waits for it. An event goes through its list from the top, and the first step that takes it decides. One that nobody takes goes on to Windows.
+
+A key (`HandleKeyboardEvent`):
+
+1. PadForge's own `SendInput` output (`OutputTag`) goes on to Windows.
+2. So does a key of its own virtual HID keyboard (`OwnHidOutput.IsOwnKey`).
+3. The last key of Ctrl+Alt+Shift+Z ends a capture, and no PC gets it (`InputCapture.Shortcut`). A key that the chord engine sends again was asked about before and skips this step.
+4. The chord engine may hold a key for a chord of a handheld PC (`ChordSwallows`).
+5. While a capture runs, the key goes to the other PC and not to Windows (`InputCapture.Key`). Num Lock goes to both.
+6. `ConsumeKey` swallows a mapped key.
+
+A mouse button (`HandleMouseButton`):
+
+1. PadForge's own `SendInput` output goes on to Windows.
+2. So does a click of its own virtual HID mouse (`OwnHidOutput.IsOwnButton`).
+3. So does a click that Windows made of a touch by a device that watches this PC (`OwnTouch.Made`).
+4. The chord engine.
+5. `InputCapture.Button`. A click made by a finger or a pen on this PC's own screen skips this step.
+6. A mapped button is swallowed.
+
+A move or a turn of a wheel (`HandleMouseMotion`). The hook reads these only while a capture runs, or while **Consume Mapped Inputs (Hooks)** covers a mouse whose movement or wheel is mapped:
+
+1. While a capture runs, what PadForge's own virtual HID mouse moves and turns goes on to Windows (`MouseMotionConsume.IsOwnMove`, `IsOwnWheel`), and `InputCapture.Move` and `InputCapture.Wheel` take the rest. `SendInput` output, fingers and pens skip this step.
+2. `MouseMotionConsume` holds back mapped movement and mapped turns of a wheel.
+
+A capture gives this PC's keyboard and mouse to another PC that is watched in one of PadForge's windows. There is one `InputCapture` in the process, `InputHookManager.Capture`. It stands ahead of the mapped keys, so a key that works on the other PC does nothing in a mapping here. It stands behind the chords, so the buttons of a handheld PC go on working here.
+
+What reads the same hardware without the hooks rests as well while a capture runs. `RawInputListener` hands the mouse's motion to the capture (`Moved`), takes only the ups of buttons for this PC's own states, and no press of a key. An analog keyboard reads as released, and a touchpad that moves Windows' pointer shows no finger. Controllers go on.
+
+The hooks come in for a capture when nothing else needs them (`InputService.HooksForCapture`). They stay until every key that the capture took is up (`InputCapture.NeedsHooks`). How a capture starts and ends is on [Remote Play Internals](remote-play-internals.md#this-pcs-keyboard-and-mouse-there).
+
 ### SendInput Helpers
 
 ```csharp
@@ -2705,7 +2738,9 @@ private static void SendMouseButtonInput(MacroMouseButton button, bool down)
 private static void SendMouseScrollInput(int amount)
 ```
 
-`SendKeyInput` and `SendMouseButtonInput` build `INPUT_KEYBOARD` and `INPUT_MOUSE` events and put them in the ordered output queue. They do not call `SendInput` on the poll thread: `SendInput` waits on every program's low-level hook for each event it injects, so a key sent on the poll thread would hold the loop as long as the slowest hook ran. Every key and button event PadForge injects (the macros, the Keyboard + Mouse virtual controller, the On-Screen Keyboard through `QueueKeyboardOutput`, `QueueKeyboardOutputs` and `QueueMouseButtonOutput`) enters one ring of `INPUT` structs under `_injectQueueLock`, each producer's batch as one entry. The injector thread drains it in order (`FlushPendingInput`), one `SendInput` call per entry, and a queued key or button ends the injector's 2 ms wait at once (`MouseWorkSignal`). `SendMouseMoveInput` and `SendMouseScrollInput` still only add to pending deltas with `Interlocked.Add`, and the same drain sends one `SendInput` per lane (move, wheel, horizontal wheel). Every event carries `InputHookManager.OutputTag` in `dwExtraInfo`, so PadForge's own hooks and Raw Input reader pass it by. All four return without sending while `_currentMacroSlotRestricted` is set (#138). VK mapped to scan code via `MapVirtualKey(MAPVK_VK_TO_VSC)`, with `KEYEVENTF_EXTENDEDKEY` added for the E0 keys (`InputHookManager.IsExtendedKey`). Multi-key sequences press forward, release in reverse.
+`SendKeyInput` and `SendMouseButtonInput` build `INPUT_KEYBOARD` and `INPUT_MOUSE` events and put them in the ordered output queue. They do not call `SendInput` on the poll thread: `SendInput` waits on every program's low-level hook for each event it injects, so a key sent on the poll thread would hold the loop as long as the slowest hook ran. Every key and button event PadForge injects (the macros, the Keyboard + Mouse virtual controller, and the On-Screen Keyboard and the devices that watch this PC through `QueueKeyboardOutput`, `QueueKeyboardOutputs` and `QueueMouseButtonOutput`) enters one ring of `INPUT` structs under `_injectQueueLock`, each producer's batch as one entry. The injector thread drains it in order (`FlushPendingInput`), one `SendInput` call per entry, and a queued key or button ends the injector's 2 ms wait at once (`MouseWorkSignal`). `SendMouseMoveInput` and `SendMouseScrollInput` still only add to pending deltas with `Interlocked.Add`, and the same drain sends one `SendInput` per lane (move, wheel, horizontal wheel). Every event carries `InputHookManager.OutputTag` in `dwExtraInfo`, so PadForge's own hooks and Raw Input reader pass it by. All four return without sending while `_currentMacroSlotRestricted` is set (#138). VK mapped to scan code via `MapVirtualKey(MAPVK_VK_TO_VSC)`, with `KEYEVENTF_EXTENDEDKEY` added for the E0 keys (`InputHookManager.IsExtendedKey`). Multi-key sequences press forward, release in reverse.
+
+A device that watches this PC over [Remote Play](remote-play-internals.md#on-the-pc) has the same queue, from the thread its connection is heard on. `QueueMouseMoveTo` puts the pointer on a pixel in order with the clicks. While such a place still waits, the next one takes its spot. Each entry carries the device's cause, `OutputCause.Watching`, and when the device is stopped or falls silent, `TakeBack` drops what still waits of it, all but the releases.
 
 ### Global Macro Evaluation (Profile Shortcuts)
 
@@ -3075,7 +3110,9 @@ Main threads that share pipeline state:
 | **HIDMaestro submit lanes** (`PadForge HIDMaestro submit {profile}`, AboveNormal, one per controller whose profile has a protocol host) | Send the frames Step 5 hands over | Nothing in the pipeline. The lane keeps the newest frame waiting and sends it to the `HMController` | The frame Step 5 handed over, under the lane's lock |
 | **Peripheral host** (`PeripheralLink`, `PeripheralHidpp`, `PeripheralGameSense` and `SensaHaptics` threads, Chroma and LED SDK tasks, #494) | Link device rows to vendor paths, play levels, paint colors | The link table (swapped whole), backend states, `UserDevice.PeripheralOutputs` | Haptic levels from Step 2, lighting claims from the effects dispatchers, Set Chroma Color assertions from Step 4b |
 
-A `PadForge.MouseInjector` thread (AboveNormal) sends the ordered key and button queue and the accumulated mouse deltas through SendInput (`FlushPendingInput`).
+A `PadForge.MouseInjector` thread (AboveNormal) sends the ordered key and button queue and the accumulated mouse deltas through SendInput (`FlushPendingInput`). The devices that watch this PC fill that queue from the threads they are heard on.
+
+The hooks' thread `InputHookManager` (Highest) runs while a consumed input, a chord or a capture needs it.
 
 **Synchronization mechanisms:**
 - `SyncRoot` locks on `UserDevices`/`UserSettings` for collection access
@@ -3085,6 +3122,7 @@ A `PadForge.MouseInjector` thread (AboveNormal) sends the ordered key and button
 - `volatile` on `_running`/`_idle` for cross-thread visibility
 - The On-Screen Keyboard (#566) runs on the poll thread. The window posts clicks through a `ConcurrentQueue` (`_oskCommands`), hands in its layout through a volatile field, and reads the published `OskView` and the hold-to-move delta (`_oskMoveLock`) back. The menu keyboards' create and dispose workers publish under `_vcLifecycleLock`
 - `_suppressionLock` in `InputHookManager` keeps the static and the layer-gated parts of the consume sets apart. The hook thread reads the joined set through a volatile reference
+- `InputCapture` has one lock, `_gate`. The hooks' thread, the UI, two timers and the thread that speaks to the other PC take it, so nothing under it may wait. Raw Input's thread does without it, since `Runs` and `Moved` read one volatile field
 - Atomic reference swaps for `ud.InputState` and `MacroSnapshots[i]`
 - Struct value copies for `Gamepad` and other small value types. A single aligned field read or write is atomic on x64, but a whole `Gamepad` copy (20 bytes) is not, so the UI can read one frame that mixes two polls' fields
 
@@ -3300,6 +3338,7 @@ The concrete device identity (Xbox 360 Wired, DualSense, Logitech G920, ...) is 
 - [Settings and Serialization](settings-and-serialization.md): `SettingsManager` slot arrays, `PadSetting` mapping descriptors
 - [DSU Protocol Implementation](dsu-protocol.md): `DsuMotionServer` broadcast called after Step 2
 - [Peripheral Outputs Internals](peripheral-outputs-internals.md): The workers behind Step 2's haptic peripherals, the dispatcher's peripheral lighting and Set Chroma Color
+- [Remote Play Internals](remote-play-internals.md): What a watching device does with the output queue, and the capture in the hooks
 
 ---
 

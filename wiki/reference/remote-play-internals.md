@@ -627,7 +627,7 @@ No harness in the repository drives a real browser.
 - The checks of `Host` and `Origin` in `Judge`.
 - Whatever a device or a watching PC holds goes up when it stops, rests or falls silent.
 - PadForge's own keys, clicks and touches pass its hooks. A new output needs the stamp or a sign of its own.
-- Nothing in `InputCapture` calls Windows or waits, since the hook's thread runs through it.
+- Nothing under the lock of `InputCapture` may wait, since the hook's thread runs through it.
 - A key the capture took stays away from this PC until it is up.
 - An output is muted only after `RemotePlayMutedOutput` with its ID is on the disk.
 - Each control that gives a right refuses PadForge's own output and belongs to the user in the reach catalog.

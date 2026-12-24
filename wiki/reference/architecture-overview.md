@@ -1168,11 +1168,12 @@ Per-device state is held in `PtpDeviceState` keyed by `RAWINPUTHEADER.hDevice`. 
 _hookThread = new Thread(() => HookThreadProc(ready))
 {
     Name = "InputHookManager",
-    IsBackground = true
+    IsBackground = true,
+    Priority = ThreadPriority.Highest
 };
 ```
 
-Created when a device has **Consume Mapped Inputs (Hooks)** enabled. Installs `WH_KEYBOARD_LL` / `WH_MOUSE_LL` hooks and runs a `GetMessageW` pump. Suppression sets update via volatile reference swap from the UI thread. Stopped when the engine stops or hiding is disabled.
+Created when a mapped input has to be held back (**Consume Mapped Inputs (Hooks)**), when a handheld chord needs it, and when a window that shows another PC takes the keyboard and the mouse (`InputService.HooksForCapture`). Installs `WH_KEYBOARD_LL` / `WH_MOUSE_LL` hooks and runs a `GetMessageW` pump. Suppression sets update via volatile reference swap from the UI thread. Stopped when none of them needs it any more, when the engine stops and when hiding is turned off. [Input Pipeline](input-pipeline.md#the-order-in-the-hooks) has the order in which the hooks ask.
 
 ### 8. Web Controller Server Thread
 

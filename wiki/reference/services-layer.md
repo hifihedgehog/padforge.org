@@ -908,7 +908,7 @@ Only acts if `EnableInputHiding` is on. A call that arrives while an apply runs 
 
 **Input hooks (keyboard/mouse):**
 1. For each device with `ConsumeInputEnabled` and a slot assignment: parses "Button {index}" descriptors to collect VKey codes or mouse button IDs.
-2. Creates/updates `InputHookManager` if inputs need suppressing. Otherwise stops and disposes it.
+2. Creates/updates `InputHookManager` if inputs need suppressing or a handheld chord needs the hooks. Otherwise stops and disposes it, unless `InputCapture.NeedsHooks` says that a window which shows another PC still has the keyboard and the mouse. That window takes the hooks through `HooksForCapture`, and `OnHooksFree` lets them go.
 
 #### `RemoveDeviceHiding(bool keepCloaks = false)` (public)
 

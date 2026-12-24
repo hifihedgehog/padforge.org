@@ -74,14 +74,14 @@ graph TB
 |-----------|----------|
 | `PadForge.Engine` | Output state types, device wrappers (`TouchControllerDevice`, the Touch Controller's device, #599, among them), force-feedback types, common interfaces, `PrecisionTouchpadReader`, and the identity helpers `XInputSlotIdentity` (#583, XInput pads that share an ID) and `SInputControllerIdentity` (#584) |
 | `PadForge.Engine.Data` | XML-persisted data models (PadSetting, UserSetting, UserDevice, MappingSet, etc.), and the text forms `GyroActivation` (+ `GyroActivationEntry`) and `LayerFlyout` |
-| `PadForge.Engine.Common` | `InputHookManager` (LL hook host), (v3.6) `ConsumerUsageTable`, `IdleInputDetector`, `LfeOutputState` (#234), `RelativeVelocityWindow`, `ShiftCycleStepper`, (v4.4) `HeadPose` (#355 head-tracking wire decode), `MachineIdentity` (#343 SMBIOS identity), `VendorReportLearner` (+ `VendorButtonDefinition` / `VendorButtonCandidate` / `VendorButtonKind`, #343), `HandheldChords` (`HandheldChordDefinition`, `ChordDecision`, `HandheldChordEngine`, #343), (v4.5) `OpenXrHeadPose` (#403 headset pose into the Head Tracker convention), (v5.0) `MotionRowsModel` + `MotionRowValues` (#475) |
+| `PadForge.Engine.Common` | `InputHookManager` (LL hook host), `InputCapture` (gives the keyboard and the mouse to a PC that is watched), `OwnTouch`, `MouseMotionConsume`, (v3.6) `ConsumerUsageTable`, `IdleInputDetector`, `LfeOutputState` (#234), `RelativeVelocityWindow`, `ShiftCycleStepper`, (v4.4) `HeadPose` (#355 head-tracking wire decode), `MachineIdentity` (#343 SMBIOS identity), `VendorReportLearner` (+ `VendorButtonDefinition` / `VendorButtonCandidate` / `VendorButtonKind`, #343), `HandheldChords` (`HandheldChordDefinition`, `ChordDecision`, `HandheldChordEngine`, #343), (v4.5) `OpenXrHeadPose` (#403 headset pose into the Head Tracker convention), (v5.0) `MotionRowsModel` + `MotionRowValues` (#475) |
 | `PadForge.Engine.Common.Mapping` | (v3.2) Multi-source mapping helpers: `CombineHelper`, `SourceEvaluator`, `SourceCoercion`, `SourceKindRuntime`, `TargetKind`, `MappingExpression` |
 | `PadForge.Engine.Haptics` | (v3.6) HD haptic tone path (#147): `HapticToneEncoder` (per-family wire bytes), `HapticToneReducer` (PCM to tone), `WiiSpeakerAdpcm` (Yamaha 4-bit ADPCM, off the live path). (v4.4) `TritonPcmEncoder` (Steam Controller 2026 PCM stream reports, #381) |
 | `PadForge.Engine.Touchpad` | (v3.3) Touchpad gesture pipeline: `GestureRecognizer` (Tier 1/2/3 detector), `ShapeRecognizer` (canonical $Q point-cloud matcher), `ShapeTemplate`, `AngularMarginRecognizer`, `InBoxShapeTemplates`, `TouchpadCustomGesture`, `TouchpadGestureContext`, `TouchpadGestureSettings`, `TouchpadSettingsEntry`, `TouchpadGestureAutoArm`, (v4.1) `SwipeHapticsEvaluator` (swipe-haptic distance detents, #219), `ClickHapticsEvaluator` (the click-haptics debounce, #622) |
 | `PadForge.Engine.Mouse` | (v4) Mouse-gesture pipeline (#200): `MouseGestureRecognizer` (per-button flick classifier), `MouseGestureContext`, `MouseGestureSettings`, `MouseGestureSettingsEntry` |
 | `PadForge.Engine.Menus` | (v4.1) Radial / touch menus (#9 B-17): `MenuDefinitionEntry` (+ `MenuItemDefinition` and enums `MenuKind` / `MenuFireType` in the same file), `MenuSelectionMath`, `MenuEvaluator`, `MenuRuntimeState`. (5.3.0) `MenuHotbar` (the Hotbar style) and `KeyboardMenu.cs` (the On-Screen Keyboard's menu types, #566). (6.1.0) `MenuOpener` (+ `MenuOpenerState`, Opens With on a ring or grid, #603) and `MenuClock` |
 | `PadForge.Engine.RemoteLink` | (v4) Device sharing between PCs (#138): `LinkDiscovery`, `LinkServer`, `LinkConnection` (+ `ILinkControlChannel`), `LinkSession`, `LinkHandshake`, `PeerCrypto`, `PeerIdentity`, `IdentityProtector`, `PeerTrust` / `PeerTrustStore`, `RemotePeerDevice`, `CustomInputStateCodec`, `OutputEffectCodec`, `AntiReplayWindow`, `TcpControlChannel`, and the (#294 internet) lane: `LinkCode`, `IrohRelayClient`, `StunClient`, `NatProfile`, `PortPredictor`, `HolePuncher`, `PunchedConnection`, `UdpControlChannel`, plus the `Dht/` folder. `LinkAdmissionCoordinator.cs`, `LinkAssignments.cs` (`LinkAssignmentCodec`, `LinkAssignmentContext`, `LinkAssignmentChannel`), `LinkConnectionLifetime.cs` (`LinkConnectionLifetime`, `LinkDeviceInventory`) and `OwnedLinkCallbacks.cs` sit beside them. See [Remote Link Internals](remote-link-internals.md) |
-| `PadForge.Engine.RemotePlay.Media`, `.Rtc`, `.Link` | (`RemotePlay/`) The parts of Remote Play that touch no display, no sound output and no window. `Media`: packets, pace and rate, with `MediaSender`, `PacketLine`, `RateControl`, `RtpH264`, `RtpOpus`, `SendHistory` and `TransportFeedback` among them. `Rtc`: the WebRTC connection to a browser, with `RtcPeer`, `RtcSocket`, `SdpOffer`, `SdpAnswer`, `DtlsSrtpServer` and `SrtpContext`. `Link`: the talk and the stream between paired PCs, with `LinkTalk`, `LinkTalks`, `LinkStream`, `LinkCarrier`, `LinkWatch` and `StreamReceiver`. See [Remote Play Internals](remote-play-internals.md) |
+| `PadForge.Engine.RemotePlay`, `.Media`, `.Rtc`, `.Link` | (`RemotePlay/`) The parts of Remote Play that touch no display, no sound output and no window. `RemotePlay` itself: what a device does on the picture, with `PlayPageInput`, `PlayTouch` and `PlayKeyPlaces`. `Media`: packets, pace and rate, with `MediaSender`, `PacketLine`, `RateControl`, `RtpH264`, `RtpOpus`, `SendHistory` and `TransportFeedback` among them. `Rtc`: the WebRTC connection to a browser, with `RtcPeer`, `RtcSocket`, `SdpOffer`, `SdpAnswer`, `DtlsSrtpServer` and `SrtpContext`. `Link`: the talk and the stream between paired PCs, with `LinkTalk`, `LinkTalks`, `LinkStream`, `LinkCarrier`, `LinkWatch`, `StreamReceiver`, `SoundQueue` and the keyboard and mouse of the PC that watches, `PlayInputSender` and `PlayInputReceiver`. See [Remote Play Internals](remote-play-internals.md) |
 | `PadForge.Engine.Common.OpenXr` | (v4.5) OpenXR headset and motion controller input (#403): `OpenXrSession`, `OpenXrInterop` (structs, constants and the negotiation entry point), `OpenXrActions` (action set and suggested bindings), `OpenXrHeadPoseSource`, `OpenXrRuntimeCatalog`, `OpenXrHandState` (+ `OpenXrHand`). PadForge talks to the runtime directly rather than through the Khronos loader. See [OpenXR Input Internals](openxr-input-internals.md) |
 | `PadForge.Engine.Common.Logitech` | (v4.5) Logitech G-key input (#454): `LogitechGKeyInterop` (the packed event word), `LogitechGKeyMap` (the fixed 102-button layout), `LogitechGKeyCatalog` (library search), `LogitechGKeySource` (load, callback, teardown). See [Logitech G-Keys Internals](logitech-g-keys-internals.md) |
 | `PadForge.Engine.Tablets` | Windows pen and drawing tablet input: `WindowsTabletDevice`, an Engine-side `ISdlInputDevice` implementer, and its reader |
@@ -121,6 +121,9 @@ graph TB
 - [Vibration](#vibration) (ForceFeedbackState.cs)
 - [ConditionAxisData](#conditionaxisdata) (ForceFeedbackState.cs)
 - [InputHookManager](#inputhookmanager) (InputHookManager.cs)
+- [OwnHidOutput](#ownhidoutput) (OwnHidOutput.cs)
+- [OwnTouch](#owntouch) (OwnTouch.cs)
+- [InputCapture](#inputcapture) (InputCapture.cs)
 - [RawInputListener](#rawinputlistener) (RawInputListener.cs)
 - [IdleInputDetector](#idleinputdetector) (IdleInputDetector.cs)
 - [PrecisionTouchpadReader](#precisiontouchpadreader) (PrecisionTouchpadReader.cs)
@@ -1584,7 +1587,7 @@ public struct ConditionAxisData
 **File:** `PadForge.Engine/Common/InputHookManager.cs`
 **Namespace:** `PadForge.Engine.Common`
 
-Manages `WH_KEYBOARD_LL` and `WH_MOUSE_LL` low-level hooks to suppress mapped keyboard/mouse inputs. A key or button PadForge's own virtual HID keyboard or mouse pressed is never consumed or read as a physical press: the hooks ask [OwnHidOutput](#ownhidoutput) first, since such a device carries no output tag. `IsExtendedKey` also covers the browser, volume, media and launch keys (VK 0xA6 to 0xB7), whose scan codes carry the E0 prefix. Only suppresses inputs in the active suppression sets. The same hooks feed the handheld chord engine (#343). The keyboard hook decides through `ConsumeKey`, which numbers the event with `RawInputListener.KeyIndex` from its `vkCode`, `scanCode` and `LLKHF_EXTENDED`. Numpad Enter reaches the hook as VK_RETURN with `LLKHF_EXTENDED` and a mapping names it 0x88, so the hook used to miss a consumed Numpad Enter and swallow Numpad Enter with a consumed Enter (#486).
+Manages `WH_KEYBOARD_LL` and `WH_MOUSE_LL` low-level hooks to suppress mapped keyboard/mouse inputs. A key or button PadForge's own virtual HID keyboard or mouse pressed is never consumed or read as a physical press: the hooks ask [OwnHidOutput](#ownhidoutput) first, since such a device carries no output tag. `IsExtendedKey` also covers the browser, volume, media and launch keys (VK 0xA6 to 0xB7), whose scan codes carry the E0 prefix. Only suppresses inputs in the active suppression sets. The same hooks feed the handheld chord engine (#343), and [InputCapture](#inputcapture), which sends the keyboard and the mouse to a PC that is watched. [Input Pipeline](input-pipeline.md#the-order-in-the-hooks) has the order in which they are asked. The keyboard hook decides through `ConsumeKey`, which numbers the event with `RawInputListener.KeyIndex` from its `vkCode`, `scanCode` and `LLKHF_EXTENDED`. Numpad Enter reaches the hook as VK_RETURN with `LLKHF_EXTENDED` and a mapping names it 0x88, so the hook used to miss a consumed Numpad Enter and swallow Numpad Enter with a consumed Enter (#486).
 
 Every key and mouse event PadForge sends through `SendInput` as output, from the Keyboard + Mouse virtual controller and the macro emitters, carries `OutputTag`, 0x50464F55 ("PFOU"), in `dwExtraInfo`. Absolute cursor positioning uses `SetCursorPos`, outside this `SendInput` tagging path. `HandleKeyboardEvent` and `HandleMouseButton`, the hooks' whole decision split from the callbacks, pass a tagged event before anything counts it as physical: no chords or consumption. Consuming a key used to swallow PadForge's own output of that key. A `ReplayTag` event is a physical key replayed, and it still takes consumption.
 
@@ -1596,7 +1599,10 @@ public class InputHookManager : IDisposable
     void SetSuppressedKeys(HashSet<int> vkCodes);
     void SetSuppressedMouseButtons(HashSet<int> buttons);
     bool HasAnySuppression { get; }
+    bool IsWhole { get; }
 
+    static InputCapture Capture { get; }
+    static void Reached(bool keyboard, uint time);
     static void MergeHookedKeyState(bool[] dest, int count);
     static void MergeHookedMouseState(bool[] dest, int count);
     static void SetLayerGatedSuppression(HashSet<int> keys, HashSet<int> mouseButtons);
@@ -1619,11 +1625,14 @@ public class InputHookManager : IDisposable
 
 | Method | Signature | Description |
 |--------|-----------|-------------|
-| `Start` | `void Start()` | Creates background thread with `GetMessage` loop, installs both hooks. Blocks until installed (5s timeout). |
-| `Stop` | `void Stop()` | Posts `WM_QUIT` to hook thread, joins (2s timeout), clears state. |
-| `SetSuppressedKeys` | `void SetSuppressedKeys(HashSet<int> vkCodes)` | Updates the keys to suppress, as keyboard state indices (`RawInputListener.KeyIndex`), the numbers a keyboard mapping's `Button N` carries. Clears state for removed keys. Volatile reference swap. |
-| `SetSuppressedMouseButtons` | `void SetSuppressedMouseButtons(HashSet<int> buttons)` | Updates mouse button IDs to suppress (0=L, 1=M, 2=R, 3=X1, 4=X2). Clears state for removed buttons. Volatile reference swap. |
+| `Start` | `void Start()` | Creates a background thread of the highest priority with a `GetMessage` loop and installs both hooks. Blocks until installed (5s timeout). The keys that are down already are noted, so their ups go to Windows. |
+| `Stop` | `void Stop()` | Ends a capture, posts `WM_QUIT` to hook thread, joins (2s timeout), clears state. |
+| `SetSuppressedKeys` | `void SetSuppressedKeys(HashSet<int> vkCodes)` | Updates the keys to suppress, as keyboard state indices (`RawInputListener.KeyIndex`), the numbers a keyboard mapping's `Button N` carries. A key that is held keeps its state until its up. Volatile reference swap. |
+| `SetSuppressedMouseButtons` | `void SetSuppressedMouseButtons(HashSet<int> buttons)` | Updates mouse button IDs to suppress (0=L, 1=M, 2=R, 3=X1, 4=X2). A button that is held keeps its state until its up. Volatile reference swap. |
 | `HasAnySuppression` | `bool` (property) | `true` if any keys or mouse buttons suppressed. |
+| `IsWhole` | `bool` (property) | Whether both hooks are in. Windows says nothing when it takes one away, so this stays true until `Reached` has noticed. |
+| `Capture` | `static InputCapture` (property) | The one capture of the process. |
+| `Reached` | `static void Reached(bool keyboard, uint time)` | A key or a click has reached a PadForge window while a capture runs. When its time is more than 100 ms after the last event that the hook saw, Windows has taken the hook away, and the capture ends. |
 | `MergeHookedKeyState` | `static void MergeHookedKeyState(bool[] dest, int count)` | Merges suppressed-key state into dest (hook state is authoritative). Called by `SdlKeyboardWrapper`. |
 | `MergeHookedMouseState` | `static void MergeHookedMouseState(bool[] dest, int count)` | Same for mouse buttons. Called by `SdlMouseWrapper`. |
 | `SetLayerGatedSuppression` | `static void SetLayerGatedSuppression(HashSet<int> keys, HashSet<int> mouseButtons)` | The keys and buttons of the layer macros whose layer gate is open now and of the layer rows the engine evaluates now. The poll thread publishes them when they change, and the hooks suppress them beside the static sets until the next publish. |
@@ -1634,8 +1643,10 @@ public class InputHookManager : IDisposable
 
 ### Hook Callbacks
 
-- **Keyboard:** Intercepts `WM_KEYDOWN/UP`, `WM_SYSKEYDOWN/UP` and hands each to `HandleKeyboardEvent`, which passes an `OutputTag` event at once, and a key PadForge's own virtual HID keyboard sends (`OwnHidOutput.IsOwnKey`). It then offers the key to the chord engine, which can swallow it, and decides consumption in `ConsumeKey`. A key's repeats and its up go the way its down went. Returns `(IntPtr)1` to suppress, `CallNextHookEx` to pass through. Captures state into `_hookedKeyState[]` before suppressing (LL hook runs before `WM_INPUT`).
-- **Mouse:** Intercepts button messages (`WM_[LR/M/X]BUTTONDOWN/UP`). Converts via `MouseMessageToButtonId()` and hands each to `HandleMouseButton`, which passes an `OutputTag` event at once. Offers the button to the chord engine when one is set, then captures suppressed buttons into `_hookedMouseState[]`.
+- **Keyboard:** Intercepts `WM_KEYDOWN/UP`, `WM_SYSKEYDOWN/UP` and hands each to `HandleKeyboardEvent`, which passes an `OutputTag` event at once, and a key PadForge's own virtual HID keyboard sends (`OwnHidOutput.IsOwnKey`). Ctrl+Alt+Shift+Z ends a capture next. The key then goes to the chord engine, which can swallow it, to the capture, and to `ConsumeKey`, which decides consumption. A key's repeats and its up go the way its down went. Returns `(IntPtr)1` to suppress, `CallNextHookEx` to pass through. Captures state into `_hookedKeyState[]` before suppressing (LL hook runs before `WM_INPUT`).
+- **Mouse buttons:** Intercepts button messages (`WM_[LR/M/X]BUTTONDOWN/UP`). Converts via `MouseMessageToButtonId()` and hands each to `HandleMouseButton`, which passes an `OutputTag` event at once, and a click made of a touch of PadForge's own (`OwnTouch.Made`). Offers the button to the chord engine when one is set, then to the capture, then records suppressed buttons in `_hookedMouseState[]`.
+- **Moves and wheels:** `WM_MOUSEMOVE`, `WM_MOUSEWHEEL` and `WM_MOUSEHWHEEL` go to `HandleMouseMotion` while a capture runs or `MouseMotionConsume.Mice` has a mouse whose movement or wheel is mapped. At any other time they pass at once.
+- **Another desktop:** At the lock screen or a security prompt the hooks see nothing. `OnDesktopSwitch` ends a capture, forgets what was held and notes the keys that are down now.
 - Events injected by other software (`LLKHF_INJECTED` / `LLMHF_INJECTED`) and PadForge's own `ReplayTag` events skip the chord engine.
 
 ### Button ID Mapping
@@ -1647,7 +1658,7 @@ public class InputHookManager : IDisposable
 | `WM_RBUTTONDOWN/UP` | 2 (Right) |
 | `WM_XBUTTONDOWN/UP` (XBUTTON1) | 3 |
 | `WM_XBUTTONDOWN/UP` (XBUTTON2) | 4 |
-| Other (move, wheel) | -1 (pass through) |
+| Other (move, wheel) | -1 (`HandleMouseMotion`) |
 
 ### P/Invoke
 
@@ -1662,6 +1673,9 @@ public class InputHookManager : IDisposable
 | `GetCurrentThreadId` | kernel32.dll | Get hook thread ID |
 | `SendInput` | user32.dll | Inject chord replays and the Win mask |
 | `MapVirtualKeyW` | user32.dll | Scan code for an injected key |
+| `SetWinEventHook` / `UnhookWinEvent` | user32.dll | Hear that Windows shows another desktop |
+| `GetAsyncKeyState` | user32.dll | The keys that are down when the hooks go in |
+| `GetTickCount` | kernel32.dll | The time a capture starts, for `Reached` |
 
 ---
 
@@ -1674,6 +1688,50 @@ What PadForge's own virtual HID keyboards and mice hold, so the low-level hooks 
 
 A key matches by the hook's key index (`RawInputListener.KeyIndex`) or by its scan code and E0 flag, whichever the event agrees with: with Num Lock off Windows reads a keypad key as an arrow or Home, which changes the code and keeps the scan code. A key down counts as PadForge's from the press until Windows delivers the release, which covers the repeats Windows makes for a held HID key, including one that lands while the release is on its way. A key up is PadForge's once for each release a sender sent. A release Windows has not delivered in two seconds (`PendingWindowMs`) is dropped, so it cannot later take a physical release for PadForge's. While nothing is recorded, a hook event costs no lock (`s_any`). A sender whose report the device refused takes its record back (`ForgetKeyDown`, `ForgetKeyUp`, `ForgetButton`), so the key's next press and release count alone, and `NoteKeyUp` and `NoteButton` return false when they recorded nothing. `HoldsButton` says whether a virtual HID mouse holds a button now, which the Raw Input listener's resume seed leaves out.
 
+While a consumed mouse could have its movement held, and while a capture runs, a virtual mouse's movement and wheel turns are recorded too (`NoteMotion`). Windows makes an event of each report, so each event uses up the oldest record that fits it (`IsOwnMove`, `IsOwnWheel`). A record with no event lapses after 100 ms.
+
+---
+
+## OwnTouch
+
+**File:** `PadForge.Engine/Common/OwnTouch.cs`
+**Namespace:** `PadForge.Engine.Common`
+
+Tells PadForge's own touches from a finger on this PC's screen. PadForge touches the screen for a device that watches this PC ([Remote Play Internals](remote-play-internals.md#on-the-pc)), and Windows makes mouse events of a touch for programs that know the mouse alone. Such an event has no room for `OutputTag`, so the time decides.
+
+| Method | Description |
+|--------|-------------|
+| `Down()` | A touch goes down or goes on. `TouchOutput` says it before Windows gets the touch, since a hook can hear of it before the call returns. |
+| `Up()` | None is down any more. |
+| `Within(long milliseconds)` | Whether one is down, or went up at most that long ago. |
+| `IsTouch(long extraInformation)` | Whether Windows made a mouse event of any touch, a finger's or a pen's on this PC included. It reads the signature 0xFF515700 in the extra information. |
+| `Made(long extraInformation)` | `IsTouch`, and one of PadForge's own is down or went up at most 150 ms ago. |
+
+---
+
+## InputCapture
+
+**File:** `PadForge.Engine/Common/InputCapture.cs`
+**Namespace:** `PadForge.Engine.Common`
+
+Gives this PC's keyboard and mouse to another PC that is watched in one of PadForge's windows. It decides for each event of the hooks whether this PC gets it (`CaptureVerdict`: `NotMine`, `Swallow`, `Pass`) and says to its `IInputCaptureSink` what the other PC hears. The sink is `WatchCapture` in the app. Windows is asked for nothing here, so a test runs a recorded sequence of events through it. Two things come in from outside: `InputHookManager` tells `RawInputListener` when the mice are needed, and the window that watches says whether it is in front.
+
+| Member | Description |
+|--------|-------------|
+| `Start(IInputCaptureSink sink, Func<bool> inFront)` | From now on the keyboard and the mouse work on the other PC. A capture that runs already ends with `OtherCapture`. |
+| `End(IInputCaptureSink sink, WatchCaptureEnd why)` | Gives everything back, if the capture is this sink's. |
+| `Look()` | Asks whether the window is still in front, and ends the capture if not. Each event does so too. |
+| `Runs`, `RunsFor(IInputCaptureSink sink)` | Whether a capture runs, or this one. |
+| `NeedsHooks`, `HooksFree` | True while a capture runs or a key it took is still down. The event says that it is over. |
+| `Shortcut`, `Key`, `Button`, `Wheel`, `Move` | What the hooks ask with each event. |
+| `Moved(int x, int y)` | Raw Input's thread hands over the mouse's own counts. |
+| `NoteHeld(Func<int, bool> isHeld)` | The keys that are down before the hooks see anything. They stay this PC's. |
+| `Lose(WatchCaptureEnd why)` | The hooks did not see everything, so the capture ends and nothing more is kept from this PC. |
+
+A key is known by its scan code, because another layout or Shift can change its virtual key while it is down. The left Ctrl that Windows makes up for AltGr (scan code 0x21D) is not said, since the other PC's Windows makes its own. Text that a program types without a key (`VK_PACKET`) goes over as a character. The first step of a wheel goes at once, and those that follow are added up for 8 ms. The reasons a capture ends with, and its limits, are on [Remote Play Internals](remote-play-internals.md#this-pcs-keyboard-and-mouse-there).
+
+---
+
 ## RawInputListener
 
 **File:** `PadForge.Engine/Common/RawInputListener.cs`
@@ -1681,7 +1739,7 @@ A key matches by the hook's key index (`RawInputListener.KeyIndex`) or by its sc
 
 Receives keyboard and mouse input via Windows Raw Input API, even when unfocused (`RIDEV_INPUTSINK`). Creates a hidden message-only window (`HWND_MESSAGE`) on a background thread. State tracked per-device via `RAWINPUT.header.hDevice` for multi-device isolation.
 
-While nothing reads a mouse, the engine stops listening to the mice (`SetMouseListening(false)`, decided by `InputManager.ReadGate`): the mouse usage alone is taken away from Windows with `RIDEV_REMOVE`, so a moving mouse no longer wakes the listener's thread. The keyboard and HID usages stay registered. The mice are still listed from `GetRawInputDeviceList`, so the device lists see them come and go. Either change lets go of every mouse's buttons, since a button released while the mice were not listened to sent no release. On a resume the buttons held at that moment are read once with `GetAsyncKeyState` after the registration, leaving out the buttons PadForge's own `SendInput` output (`NoteOwnButton`) and its virtual HID mice (`OwnHidOutput.HoldsButton`) hold. The merged mouse takes them, and so does the mouse itself when Raw Input lists one mouse. With two or more mice no single mouse is given them: a button held on one reads up on that mouse until it is pressed again. A record that presses or releases the button ends the seed. A change Windows refused is asked for again by the next call. `Stop` resets listening to on.
+While nothing reads a mouse, the engine stops listening to the mice (`SetMouseListening(false)`, decided by `InputManager.ReadGate`), unless a capture needs them (`ListenForCapture`): the mouse usage alone is taken away from Windows with `RIDEV_REMOVE`, so a moving mouse no longer wakes the listener's thread. The keyboard and HID usages stay registered. The mice are still listed from `GetRawInputDeviceList`, so the device lists see them come and go. Either change lets go of every mouse's buttons, since a button released while the mice were not listened to sent no release. On a resume the buttons held at that moment are read once with `GetAsyncKeyState` after the registration, leaving out the buttons PadForge's own `SendInput` output (`NoteOwnButton`) and its virtual HID mice (`OwnHidOutput.HoldsButton`) hold. The merged mouse takes them, and so does the mouse itself when Raw Input lists one mouse. With two or more mice no single mouse is given them: a button held on one reads up on that mouse until it is pressed again. A record that presses or releases the button ends the seed. A change Windows refused is asked for again by the next call. `Stop` resets listening to on.
 
 ### DeviceInfo Struct
 
@@ -1732,7 +1790,7 @@ public struct DeviceInfo
 ### Input Processing
 
 - **Keyboard** (`RIM_TYPEKEYBOARD`): Reads `RAWKEYBOARD.VKey` and stores each key at `RawInputListener.KeyIndex`: a modifier reported neutral at its left or right code (Shift by scan code 0x2A or 0x36, Ctrl and Alt by `RI_KEY_E0`), Numpad Enter (VK_RETURN with `RI_KEY_E0`) at `NumpadEnterKey`, 0x88, apart from Enter, and every other key at its own code. The low-level hook numbers what it swallows through the same table (#486). Per-device state in `ConcurrentDictionary<IntPtr, bool[]>`. A record that is no key changes nothing: PadForge's own output (`ExtraInformation` equal to `InputHookManager.OutputTagValue`), an overrun (`MakeCode` 0xFF), and a record with no VKey (0xFF), half of an escaped sequence such as the fake Shift around PrintScreen. The make code loses its break bit before `KeyIndex`, since the On-Screen Keyboard can set it. RawInputDemo's keyboard handler does both (`RawInputDeviceKeyboard.cpp` lines 228-244). The iCade driver still sees every record first.
-- **Mouse** (`RIM_TYPEMOUSE`): Accumulates `lLastX`/`lLastY` deltas. Tracks buttons via `usButtonFlags`. Scroll via `RI_MOUSE_WHEEL`. A record whose `ulExtraInformation` is `OutputTagValue` is PadForge's own output and changes nothing (`ApplyMouseRecord`). Raw Input reports a `SendInput` event's `dwExtraInfo` there, with device handle 0.
+- **Mouse** (`RIM_TYPEMOUSE`): Accumulates `lLastX`/`lLastY` deltas. Tracks buttons via `usButtonFlags`. Scroll via `RI_MOUSE_WHEEL`. A record whose `ulExtraInformation` is `OutputTagValue` is PadForge's own output and changes nothing (`ApplyMouseRecord`). Neither does one that Windows made of a touch of PadForge's own (`OwnTouch.Made`). While [InputCapture](#inputcapture) runs, the motion goes to the other PC and only the ups of buttons count here. A mouse that reports places, as a pen tablet or a remote control program does, moves the other PC's by the way between two places in this screen's pixels. Raw Input reports a `SendInput` event's `dwExtraInfo` there, with device handle 0.
 - **Scroll:** `usButtonData` is a signed `short`, the delta of whichever wheel the record flags: `RI_MOUSE_WHEEL` or the sideways `RI_MOUSE_HWHEEL` (right positive). A fine-scrolling wheel's steps smaller than a notch's 120 are kept whole. Accumulated per-device, consumed by `ConsumeMouseScroll` and `ConsumeMouseScrollH`, and added to the `MouseTotals` running totals.
 - **PadForge's own virtual devices:** `IsOwnVirtualDevicePath`, which the app sets to HidHide's HIDMaestro test, marks a device PadForge made through HIDMaestro, such as a Keyboard + Mouse slot's virtual keyboard or mouse. Its records reach no keyboard, mouse or consumer state, merged or not, so a slot fed by All Keyboards cannot type into itself. The answer is cached per device handle, and a listing drops the handles it no longer has, so a handle Windows reuses is asked again. `SetOwnVirtualDeviceForTests` sets an answer for a test.
 - **Absolute-mode skip:** when `RAWMOUSE.usFlags` has `MOUSE_MOVE_ABSOLUTE` (bit 0) set, `lLastX`/`lLastY` are absolute coordinates in 0..65535 over the active region, not deltas. RDP virtual mice, Wacom tablets in absolute mode, and some KVMs send these. Treating them as deltas would inject 0..65535-magnitude jumps into the gamepad-mapping aim and scroll paths, so the reader drops the delta for absolute events and still records the same report's buttons and wheel.
