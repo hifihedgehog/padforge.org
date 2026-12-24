@@ -60,7 +60,7 @@ A controller's input takes another way, the web socket `/play/pad`. It works bef
 | `Remote Play network` | One for each address of the PC a browser came in on | Above normal | `RtcSocket.cs` |
 | `Remote Play handshake` | One for each browser, until the handshake is over | Normal | `RtcPeer.cs` |
 | `PadForge.TouchOutput` | One for all devices, from the first touch on | Above normal | `TouchOutput.cs` |
-| `Remote Play watch` | One for each window that shows another PC | Highest | `WatchPlayer.cs` |
+| `Remote Play watch` | One for each window that shows another PC | Highest, and time critical while a decoder starts | `WatchPlayer.cs` |
 | `Remote Play refresh` | One for each of those windows, a new one on another display | Highest | `WatchDisplay.cs` |
 | `Remote Play speaker` | One for each of those windows | Normal | `WatchSound.cs` |
 | `Remote Play keyboard and mouse` | One for each of those windows, from the first click into its picture on | Above normal | `WatchCapture.cs` |
@@ -380,6 +380,8 @@ Windows N editions have no Media Foundation before the Media Feature Pack is ins
 
 `PcSound` captures once and encodes once for everybody who listens. `SoundCapture` is a WASAPI loopback of the default output at 48 kHz in stereo, and a silent stream keeps it going while nothing plays. `RtpOpus` makes packets of 10 ms at 128 kbit/s.
 
+Each packet goes out with the time at which its sound was heard. `PcSound.Turn` counts the sound's length back from the moment right before the capture took it (`ISoundCapture.TakenAt`), and no packet begins before the last one ended. The clock after `Read` would not do. When the thread stands still in between, as on a busy PC, the packet would get a time that is too late, and the next one would go back. The RTP timestamps count samples, and they follow a packet's time when it is more than 20 ms off (`MediaSender.SendAudio`). A browser places the sound by them. PadForge's own window goes by the packets' numbers (`SoundQueue`).
+
 A loopback of an output is taken after that output's volume wherever the output has no volume control of its own. On such an output that is turned down or muted, `SoundCapture` takes the loopback of all programs instead, which Windows has since Windows 10 version 2004. That sound is at its full level, and it holds what plays on the PC's other outputs too.
 
 Two PCs that watch each other would send the same sound round and round. So while a window here plays another PC's sound (`PlayedHere`) and a linked PC's window listens to this one, the capture is the loopback of all programs but PadForge and those PadForge started (`SoundCapture.OpenWithoutPadForge`). It hears past a mute, and a change of the output does not concern it. `PcSound.Swap` brings it on a thread of its own, and the present capture goes on until the new one has heard for 200 ms. When either side ends, the usual one comes back the same way.
@@ -500,7 +502,7 @@ The watched PC lets go of everything after half a second of silence. A key that 
 The thread of `WatchPlayer` calls `LinkWatch.Tick`, decodes and shows. The interface's thread draws none of it. `WatchHost` is a child window of its own, and `WatchCard` presents into it through a swap chain of the flip model without an interval, so no call waits for the display.
 
 1. A picture waits a quarter of a second for the decoder at most (`MostWait`). When one has waited longer as another comes, all that wait are thrown away and a key frame is asked for. The picture then jumps to what the other PC shows now.
-2. `WindowsDecoder` is the H.264 decoder that comes with Windows, on the graphics card of the display the window is on. Each picture is copied out of the decoder at once, because some drivers show wrong colors when a shader reads the decoder's own textures.
+2. `WindowsDecoder` is the H.264 decoder that comes with Windows, on the graphics card of the display the window is on. Each picture is copied out of the decoder at once, because some drivers show wrong colors when a shader reads the decoder's own textures. The first decoder of a process moves the thread that starts it to every processor, one after another. While another program keeps one of them busy at a higher priority, as a remote desktop server does at times, that took up to six seconds. So `WindowsDecoder.Ahead` makes the thread time critical for the call that starts a decoder and gives it its own priority back afterwards, also when the start fails. Beside such a server the start took 720 ms on the graphics card and 4,207 ms on the processor without this, and takes 41 and 24 ms with it (medians of twelve starts).
 3. `WatchPace` shows a picture at once when none has gone for the coming refresh. Otherwise it waits for that refresh, and a newer one takes its place. After 600 in a row with more than 2 ms to spare one is left out, so the picture is a refresh earlier from then on.
 
 `WatchDecoder` leaves the card for the processor when the card has no decoder for that size, or after two failures within a minute. More than five pictures in a row that bring nothing count as a failure. What fails because the card's driver started again does not (`StreamGpu.Ended`), so the card decodes again once its driver is back. A fault anywhere else in the picture's thread makes the card anew after a second.
