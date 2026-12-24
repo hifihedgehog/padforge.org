@@ -9,12 +9,10 @@ Remote Play shows your PC's screen in the web browser of another device and play
 You need three things:
 
 - The PC, with PadForge open and its [engine](dashboard.md) running.
-- A phone, a tablet or another computer on the same network as the PC, the same Wi-Fi for example.
+- A phone, a tablet or another computer on the same network as the PC, the same Wi-Fi for example. [Away from home](#away-from-home) it takes ZeroTier on both.
 - A browser that can show the picture: Safari from version 15.4, Chrome or Edge from version 87, or Firefox from version 132.
 
 Up to four devices can watch at the same time. Each one that plays has a controller of its own on the PC.
-
-<!-- GAP: Play from outside the home network. Until that is written, this page promises the same network only. -->
 
 ---
 
@@ -44,7 +42,7 @@ While the switch is on, Home shows a Remote Play tile with the same line. Its **
 
 ## Connect a device
 
-The **Connect a Phone, Tablet or PC** card on the Remote Play page has a QR code and an address, for example `https://192.168.1.100:8080/play`.
+The **Connect a Phone, Tablet or PC** card on the Remote Play page has a QR code and an address, for example `https://192.168.1.100:8080/play`. It is the PC's address in your home network, also while a VPN is on, and it changes by itself when the PC moves to another network.
 
 1. Put the device on the same network as the PC.
 2. Scan the QR code with the device's camera and open the link. On a computer, type the address into the browser, with `https://` and all the rest. **Copy Address** copies it on the PC.
@@ -92,6 +90,22 @@ In Firefox:
 | Safari on a Mac | **This Connection Is Not Private** | **Show Details**, then **visit this website**, then **Visit Website**. The Mac may ask for your password. |
 
 The warning can come back. Chrome forgets your answer after a week, and every browser warns again when your PC gets a new address.
+
+### Away from home
+
+With [ZeroTier](https://www.zerotier.com/) a device can watch from anywhere with an internet connection. ZeroTier puts your PC and your devices into one private network, wherever they are, and the PC has an address of its own in it.
+
+1. Make a network at ZeroTier. Install its app on the PC and on the device, and join both to that network. [ZeroTier's guide](https://docs.zerotier.com/start/) shows how.
+2. The **Connect a Phone, Tablet or PC** card now has a choice above its steps, **Same Network** or **ZeroTier**. Pick **ZeroTier**.
+3. Scan the QR code or type the address, as you do at home.
+
+<!-- SCREENSHOT: extras-remote-play-zerotier (the Connect card with ZeroTier picked: its QR code, the address and the first step) -->
+
+The choice is there while the PC is in a ZeroTier network. If it is in several, the card shows the address in the first one, and the page opens at the other addresses too.
+
+A browser knows your PC by its address. At the ZeroTier address it warns once more, the PC asks once more, and the device gets a second row under [Devices](#your-devices). Keep both rows, one for home and one for away.
+
+Away from home the picture goes out through your home's internet connection. PadForge sends up to 10 Mbit/s of it with **Least Delay**, up to 20 with **Balanced** and up to 50 with **Best Picture**, and less where the connection cannot carry that.
 
 ---
 
@@ -258,6 +272,8 @@ The small button with two sliders on it opens the menu. With the pad on the scre
 
 Each device keeps its own picks for the next visit.
 
+A device that is too slow for the picture gets fewer pictures a second or a smaller picture. The menu then says under **Quality**: **This device could not keep up, so the PC sends it less. Pick a quality to try the full picture again.** The same quality counts too, and so does loading the page again.
+
 ---
 
 ## When the phone locks or loses the network
@@ -315,7 +331,7 @@ The **Devices** card lists the devices you allowed and the ones you turned away 
 
 **Ask Every Time** is about the picture only. A device on this list plays as a controller on your PC as soon as its page is open, even before you answer the card. After a **Don’t Allow** or a stop the controller stays away until you press **Allow** again or change the dropdown. **Never Allow** and **Remove** end it at once.
 
-PadForge knows a device by its browser. Another browser on the same phone, a private window or cleared browser data makes it a new device, and so does a new address of your PC. It then asks again and gets a second row. Remove the old one.
+PadForge knows a device by its browser. Another browser on the same phone, a private window or cleared browser data makes it a new device, and so does another address of your PC. It then asks again and gets a second row. Remove the row you no longer need.
 
 ---
 
@@ -339,8 +355,9 @@ Remote Play belongs to the PC and not to a [profile](../guides/profiles.md). Its
 
 ## Privacy
 
-- Nobody sees anything before you press **Allow**, unless you gave the device **Always Allow**. The page itself opens for anyone on your network.
+- Nobody sees anything before you press **Allow**, unless you gave the device **Always Allow**. The page itself opens for anyone on your network and in your ZeroTier network.
 - The picture, the sound and what you press go straight between the PC and the device, encrypted. Nothing goes through a server on the internet, and there is no account. There is one exception: at an address that starts with `http://`, what you press is not encrypted.
+- [Away from home](#away-from-home) ZeroTier carries all of that. Where it finds no direct way between the two, its servers pass the data on, encrypted so that they cannot read it.
 - PadForge saves nothing of the picture or the sound.
 - PadForge's settings file keeps this for each device on the **Devices** card: its name, your answer, when it came on the list and when it last watched, what was picked in its menu, and a fingerprint of the key its browser holds. The fingerprint cannot be turned back into the key.
 - The browser keeps that key in a cookie for up to 400 days, and beside it the PC's name and the picks of the menu.
@@ -369,7 +386,7 @@ The last row has an exception. On HDMI and many USB outputs Windows does the vol
 
 1. Check that the PC is on and not asleep. The page cannot wake it.
 2. Look at the first card on the Remote Play page. It has to say **Ready. Nobody is watching.** or name a device that is watching.
-3. Check that the device is on the same network as the PC. A phone on mobile data is not, and a guest Wi-Fi often keeps devices apart. Turn off a VPN on either one.
+3. Check that the device is on the same network as the PC. A phone on mobile data is not, and a guest Wi-Fi often keeps devices apart. Turn off a VPN on either one. [Away from home](#away-from-home), check that ZeroTier runs on both and that the address is the one the card shows for **ZeroTier**.
 4. Compare the address, with `https://` at its start and the port after the colon.
 5. If you use a firewall other than Windows Firewall, allow TCP and UDP on that port.
 
@@ -390,7 +407,7 @@ The page says **Allow It on GAMING-PC**, and you see nothing on the PC.
 
 ### It asks again although you ticked Remember for This Device
 
-The device came as a new one. That happens with another browser, a private window, cleared browser data or a new address of the PC. To keep the address, give the PC a fixed one in your router.
+The device came as a new one. That happens with another browser, a private window, cleared browser data or another address of the PC. The PC's address in a ZeroTier network is another one too. To keep the address at home, give the PC a fixed one in your router.
 
 If the Remote Play page says **HTTPS could not be set up, so PadForge cannot recognize a device and asks about it every time.**, the address starts with `http://` and the card has no **Remember for This Device** box. The [Web Controller](../guides/web-controller.md) page shows the reason.
 
@@ -409,11 +426,11 @@ If the Remote Play page says **HTTPS could not be set up, so PadForge cannot rec
 
 ### The picture stutters or looks coarse
 
-PadForge lowers the quality by itself when the network cannot carry it, and raises it again when it can.
+PadForge lowers the quality by itself when the network cannot carry it, and raises it again when it can. When the device is the slow one, it gets a smaller picture and [its menu says so](#the-menu-on-the-device).
 
 1. Connect the PC to the router with a cable.
 2. Take the phone closer to the router, and use its 5 GHz network.
-3. Set **Quality** to **Least Delay** in the menu on the device.
+3. Set **Quality** to **Least Delay** in the menu on the device. That also helps when the picture comes later and later.
 4. Let fewer devices watch at once.
 
 ### There is no sound
