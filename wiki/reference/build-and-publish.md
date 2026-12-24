@@ -26,7 +26,7 @@ PadForge.sln
 │   ├── Services/             InputService, SettingsService, DeviceService, etc., and the
 │   │                         Automation/, Plugins/, Install/, Catalog/ and TouchController/ folders
 │   ├── Themes/               WPF resource dictionaries
-│   ├── WebAssets/             HTML/CSS/JS for browser virtual controller
+│   ├── WebAssets/             HTML/CSS/JS for the web controller and Remote Play
 │   ├── VoiceModels/          Embedded Vosk model zip for voice macros
 │   ├── ThirdParty/           OpenVR C# binding (openvr_api.cs)
 │   ├── Models3D/             3D model classes (Base, DS3, DS4, DualSense, DualSenseEdge,
@@ -191,13 +191,13 @@ The refusals matter most in a mutation run, which builds the code with one check
 | A Bluetooth link dropped, a controller powered off, a device paired or rebound | `BluetoothLinkHelper` | `TestHostFenceTests` |
 | A virtual controller device, the HIDMaestro context, the sweep of the PC's virtual controllers | `HMaestroVirtualController` | `TestHostFenceTests` |
 | The FreeTrack memory and mutex every tracker shares | `FreeTrackReader` | `TestHostFenceTests` |
-| Injected keys, buttons and cursor moves, and low-level hooks | `InputHookManager` | `TestHostFenceTests` |
+| Injected keys, buttons, cursor moves and touches, and low-level hooks | `InputHookManager` | `TestHostFenceTests` |
 | The logon task | `StartupHelper` | `TestHostFenceTests` |
 | The DualShock 3 drivers and their certificate, the radio cycle, the pairing records | `Ds3DriverInstaller` | `TestHostFenceTests` |
 | The web controller's certificate, its http.sys binding and its firewall rules | `WebControllerTls` | `TestHostFenceTests` |
 | The mutexes other analog keyboard programs share | `AnalogKeyboardNamedMutex` | `TestHostFenceTests` |
 | A tablet collection captured or restarted | `TabletNative` | `TestHostFenceTests` |
-| Sound played on an audio endpoint, the master volume, a program's volume in the mixer, an endpoint switched on, the default output | `AudioEndpointAccess` | `TestHostFenceTests` |
+| Sound played on an audio endpoint, an output's mute, the master volume, a program's volume in the mixer, an endpoint switched on, the default output | `AudioEndpointAccess` | `TestHostFenceTests` |
 | Razer's Chroma server and Sensa runtime, SteelSeries GG, Logitech's LED engine and G-key library | `VendorProgramGate` | `TestHostFenceTests` |
 | A call, a datagram, a web request or a name lookup beyond loopback | `OutboundNetworkGate` | `TestHostFenceTests` |
 | A request to Steam, and the Steam client's connect | `SteamHttp` | `TestHostFenceTests`, `SteamOffLimitsTests` |
@@ -206,7 +206,7 @@ The refusals matter most in a mutation run, which builds the code with one check
 | A game mod server on the port every DSX mod sends to, and the port files the mods read | `GameModServer`, `GameModPortFiles` | `TestHostFenceTests` |
 | A telemetry row bound to a game's port, and Assetto Corsa's shared memory | `GameTelemetryDevice`, `KunosSharedMemory` | `TestHostFenceTests` |
 | The start of a display capture, Remote Play's included | `ScreenColorSource` | `TestHostFenceTests` |
-| Windows' video encoders looked for or opened | `MediaFoundation` | `TestHostFenceTests` |
+| Windows' video encoders and decoders looked for or opened | `MediaFoundation` | `TestHostFenceTests` |
 | A give-back task registered or deleted in Task Scheduler | `GiveBackTask` | `TestHostFenceTests` |
 | A laptop's lighting set through its ACPI device or WMI method, a serial port opened, the mainboard name read through WMI | `OwnLightingChannels`, `AsusAuraCoreLighting` | `TestHostFenceTests` |
 | A connection to an OpenRGB SDK server, OpenRGB's process opened for its command line, its settings file read | `OpenRgbTcpLink`, `OpenRgbServerPort` | `TestHostFenceTests` |
@@ -226,6 +226,7 @@ The refusals matter most in a mutation run, which builds the code with one check
 | A controller read through XInput, a force-feedback device asked through DirectInput, a game controller looked up in Raw Input, while a test records (#600) | `XInputReadBack`, `ForceActuators`, `RecorderReaders` | `TestHostFenceTests` |
 | A dialog placed on a monitor, where the desktop's clicks would reach it | `DialogWindow` | `TestHostFenceTests`, `DialogFrameTests` |
 | The Touch Controller's Arrange surface and touch windows placed on a monitor (#599) | `TouchControllerArrangeWindow`, `TouchControllerOverlay` | `TestHostFenceTests` |
+| A window that shows another PC put on the desktop, with its bar, its flyout and its player | `WatchWindow` | `TestHostFenceTests` |
 | A Raw Input usage registered or taken away by the precision touchpad reader or the Raw Input listener | `PrecisionTouchpadReader`, `RawInputListener` | `TestHostFenceTests`, `RawInputMousePauseTests` |
 
 `TestHostFenceTests` also lists every call of a kind that reaches the machine: process starts, clipboard writes, input imports, `CreateFile` imports, pipes, sound outputs, libraries loaded by path, and network clients. `TestHostListenerTests` lists every socket. A new call of one of those kinds fails its list until it is read and either given a refusal or entered as one that needs none.
@@ -649,10 +650,12 @@ HTML/CSS/JS for the browser-based virtual controller and for Remote Play's page.
 | `WebAssets/js/display_client.js` | The controller picture page's client: it lights the drawing from the slot's live output and shows who plays through Twitch chat. It sends nothing |
 | `WebAssets/js/play_client.js` | Remote Play's client: the talk with the PC, the menu, the pad and what it sends |
 | `WebAssets/js/play_picture.js` | Remote Play's picture and sound: one WebRTC connection that only receives |
+| `WebAssets/js/play_input.js` | Fingers on Remote Play's picture: a touch on the PC, and two fingers that zoom |
+| `WebAssets/js/play_touchpad.js` | The same picture as a laptop's touchpad, for small things and for games that take a mouse and no touches |
+| `WebAssets/js/play_mouse.js` | A computer's mouse on the picture, and its lock for a game that hides the pointer |
+| `WebAssets/js/play_keys.js` | The phone's own keyboard, the row of keys it lacks, and a keyboard that is attached |
 | `WebAssets/js/fullscreen.js` | Fullscreen toggle for the web controller pages and Remote Play's, added where the browser supports element fullscreen |
 | `WebAssets/js/nipplejs.min.js` | Virtual joystick library |
-
-<!-- GAP: a row for WebAssets/js/play_input.js, which is in the exe and which no page links yet. -->
 
 ### Page Markup for Search (EmbeddedResource)
 

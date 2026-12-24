@@ -16,7 +16,7 @@ graph TB
         SS[SettingsService<br/>XML load/save . auto-save . profiles]
         DS[DeviceService<br/>Device list sync . HidHide]
         GMS[GameModServer #529<br/>DSX game mod UDP . loopback]
-        RPL[Remote Play<br/>Sessions . capture . encoders . sound]
+        RPL[Remote Play<br/>Sessions . capture . encoders . sound . watch windows]
         RS[RecorderService<br/>Input mapping recorder]
         FMS[ForegroundMonitorService<br/>Per-app profile switching]
     end
@@ -872,7 +872,7 @@ Engine `Common/Tablets/` holds the pen tablet capture (`WindowsTabletDevice`, `T
 
 ### Remote Play
 
-This PC's picture and sound on another device, which plays from there. App `Services/RemotePlay/` holds who may watch (`RemotePlaySessions`, `RemotePlayStore`), the page's routes and its talk with the PC, the capture and the encoders (`Picture/`) and the sound (`Sound/`). Engine `RemotePlay/` holds what touches no display, no sound output and no window: packets, pacing and rate (`Media/`), PadForge's own WebRTC code (`Rtc/`) and the stream between two paired PCs (`Link/`). `Services/InputService.RemotePlay.cs`, `ViewModels/RemotePlayPage.cs` and `MainWindow.RemotePlay.cs` run it, and `Services/PageSocket.cs` is the web socket of every page. The page is `WebAssets/play.html` with `play_client.js` and `play_picture.js`. See [Remote Play Internals](remote-play-internals.md).
+This PC's picture and sound on another device, which plays from there, and another PC's picture and sound in a window here. App `Services/RemotePlay/` holds who may watch (`RemotePlaySessions`, `RemotePlayStore`), the page's routes and its talk with the PC, what a device's touches, keys and clicks do (`RemotePlayInput`), the capture and the encoders (`Picture/`), the sound and the PC's mute (`Sound/`), and the window's side: its decoder, its sound and the capture of this PC's keyboard and mouse (`Watch/`). Engine `RemotePlay/` holds what touches no display, no sound output and no window: the messages of touch, mouse and keyboard, packets, pacing and rate (`Media/`), PadForge's own WebRTC code (`Rtc/`) and the stream between two paired PCs (`Link/`). `Services/InputService.RemotePlay.cs`, `ViewModels/RemotePlayPage.cs`, `Views/WatchWindow.xaml` and `MainWindow.RemotePlay.cs` run it, and `Services/PageSocket.cs` is the web socket of every page. The page is `WebAssets/play.html` with `play_client.js`, `play_picture.js`, and a script each for touch, the touchpad, the mouse and the keys (`play_input.js`, `play_touchpad.js`, `play_mouse.js`, `play_keys.js`). See [Remote Play Internals](remote-play-internals.md).
 
 ### PadForge.SteamWorkshop
 
@@ -1185,7 +1185,7 @@ var acceptThread = new Thread(() => AcceptLoop(ownedListener, token, generation,
 };
 ```
 
-Runs while the web controller or Remote Play is on, and while the page that answers an assistant's questions is needed. It is an `HttpListener` accept loop, one loop for the main address and the optional plain HTTP address, and rules on each plain-address request's access code before dispatching it. WebSocket connections spawn async tasks per client. Each browser client creates a `WebControllerDevice` (implements `ISdlInputDevice`) visible in Step 1 enumeration. Also serves static assets and the `/api/layout` and `/api/info` JSON.
+Runs while the web controller or Remote Play is on, and while the page that answers an assistant's questions is needed. It is an `HttpListener` accept loop, one loop for the main address and the optional plain HTTP address, and rules on each plain-address request's access code before dispatching it. A request that a page of another site makes to the main address is refused. WebSocket connections spawn async tasks per client. Each browser client creates a `WebControllerDevice` (implements `ISdlInputDevice`) visible in Step 1 enumeration. Also serves static assets and the `/api/layout` and `/api/info` JSON.
 
 ### 9. Mouse Injector Thread (InputManager, ~500 Hz)
 
@@ -1236,7 +1236,7 @@ Each display a Screen Color lighting mode reads (#559) gets a background thread 
 
 ### 18. Remote Play (on demand)
 
-Remote Play has threads only while a device watches: one for each display it captures, one or two for each encoder, one for the PC's sound, one for each connection that sends, one for each address of the PC in use, and one for each handshake. Each ends with its last user. [Remote Play Internals](remote-play-internals.md#threads-and-locks) has their names and priorities.
+Remote Play has threads only while a device watches: one for each display it captures, one or two for each encoder, one for the PC's sound, one for each connection that sends, one for each address of the PC in use, and one for each handshake. Each ends with its last user. The one that repeats held touches (`PadForge.TouchOutput`) begins with the first touch and sleeps while no finger is down. A window that shows another PC has a thread for the picture, one for its display's refresh, one for the sound and, from the first click into the picture on, one for the keyboard and the mouse. [Remote Play Internals](remote-play-internals.md#threads-and-locks) has their names and priorities.
 
 ### Thread Safety Summary
 
@@ -1554,6 +1554,7 @@ Each row of the language picker declares its own language through `CultureLangua
 | `SettingsService` | `Services/SettingsService.cs` | Singleton | XML persistence, auto-save, profile CRUD, ViewModel sync |
 | `DeviceService` | `Services/DeviceService.cs` | Singleton | Device list sync, HidHide whitelist management |
 | `RemotePlaySessions` | `Services/RemotePlay/RemotePlaySessions.cs` | Singleton (`Shared`) | Who may watch this PC, who does, and the devices that are kept |
+| `WatchStore` | `Services/RemotePlay/Watch/WatchStore.cs` | Singleton (`Shared`) | What is remembered of each PC watched from here: the picks, the volume and the window's place |
 | `PeripheralOutputs` | `Common/Input/Peripherals/PeripheralOutputs.cs` | Static | Peripheral output hub (#494): link table, haptic levels, lighting claims, Set Chroma Color, backend states |
 
 ---
@@ -1618,7 +1619,7 @@ Pad indices are data identity. A pad's mappings, profile, devices, and settings 
 - [SDL3 Integration](sdl3-integration.md): SDL3 P/Invoke, device enumeration, state reading, haptic
 - [Build and Publish](build-and-publish.md): Build commands, publish configuration, CI/CD
 - [Peripheral Outputs Internals](peripheral-outputs-internals.md): Mice, keyboards and vendor rows as output devices of a virtual controller
-- [Remote Play Internals](remote-play-internals.md): the picture, the sound and the input of a device that watches this PC
+- [Remote Play Internals](remote-play-internals.md): the picture, the sound and the input of a device that watches this PC, and the window that shows another PC
 
 ---
 

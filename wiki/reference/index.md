@@ -36,7 +36,7 @@ Nothing here is required reading for using the app.
 | [Game Mods Internals](game-mods-internals.md) | The DSX game mod packets, the trigger encodings, which controller each mod reaches, and when its effects end |
 | [Game Telemetry Internals](game-telemetry-internals.md) | The telemetry decoders, Auto-Detect, the Game Telemetry row, the wheel lights' hand-off and the Adaptive Trigger Effect action |
 | [Remote Link Internals](remote-link-internals.md) | Cross-PC device sharing on the wire |
-| [Remote Play Internals](remote-play-internals.md) | How the PC's picture and sound reach a browser: sessions, capture, encoders, pacing and WebRTC |
+| [Remote Play Internals](remote-play-internals.md) | How the PC's picture and sound reach another device, and its touches, keys and clicks the PC: sessions, capture, encoders, pacing, WebRTC, and the window that shows another PC |
 | [External Control Internals](external-control-internals.md) | The control pipe, who it admits, its command grammar, and the held-profile state |
 | [Command Line](command-line.md) | Every switch, the exit codes, the `PadForge.Control` pipe's commands and a PowerShell function for it |
 | [Steam Workshop Import Internals](steam-workshop-import-internals.md) | The VDF parser and config translator |
