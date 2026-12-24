@@ -246,7 +246,7 @@ The browser keeps a few keys for itself, such as Ctrl+W, Ctrl+T and Ctrl+N, and 
 
 Ctrl+Alt+Shift+Z opens the page's menu, or Ctrl+Option+Shift+Z on a Mac. That works in full screen too, where the small buttons go away when they would lie on the picture. The menu itself names these keys only on a device without a touch screen.
 
-When a game hides the PC's pointer, click into the picture once. The browser then holds your mouse, and moving it turns the view in the game. Press Esc to get the mouse back. The game gets that Esc too, which opens the menu of most games. In full screen, hold Esc instead.
+When a game hides the PC's pointer, click into the picture once. The browser then holds your mouse, and moving it turns the view in the game. Press Esc to get the mouse back. The game gets that Esc too, which opens the menu of most games. In full screen, hold Esc instead. At an address that starts with `http://`, Safari on a Mac tells the page only a part of each movement, so the view turns less there.
 
 The browser on an iPad cannot hold the mouse. There the view turns only until the pointer is at the edge of the screen. On an iPhone or iPad, letters from a connected keyboard also arrive as text while the row of keys is open. Close the row to play.
 
@@ -258,7 +258,7 @@ The browser on an iPad cannot hold the mouse. There the view turns only until th
 - Text from a phone's keyboard reaches the PC as characters. A game that reads only keys does not see it. The row of keys and a real keyboard work there.
 - Some programs on the PC complete text by themselves, such as Word or a browser's address bar. A correction that the phone makes later can delete the wrong letters there.
 - In some text boxes on the PC, one Backspace on the phone leaves a part of an emoji.
-- A pen tablet works like a finger and not like a mouse. In a game that hides the pointer it moves nothing.
+- A pen works like a finger and not like a mouse, so in a game that hides the pointer it moves nothing. On a Mac, and in Firefox on Linux, it works like a mouse.
 
 ---
 
@@ -570,12 +570,12 @@ They work on the other PC, the one in the window. Press **Ctrl+Alt+Shift+Z** to 
 | **No Answer** | Nobody pressed a button on the card within a minute. | Press **Ask Again**. |
 | **Not Allowed**, **The answer on GAMING-PC was Don’t Allow.** | Somebody said no. | Wait for the countdown and press **Ask Again**. |
 | **Not Allowed**, **GAMING-PC does not show its screen to this device. Its Remote Play page can change that.** | The device has **Never Allow**. | Change it under **Devices** on the PC, or press **Remove** there. |
-| **Not Yet**, **GAMING-PC did not allow this device a moment ago.** | The device asked too soon after a no, or after two cards nobody answered. | Wait for the countdown. |
+| **Not Yet**, **GAMING-PC takes no new request from this address yet.** | This device, or another one behind the same address, asked too soon after a no or after two cards nobody answered. | Wait for the countdown. |
 | **Other Devices Are Asking** | Three questions wait on the PC. | Answer those first. |
 | **Four Devices Are Watching** | No place is free. | Stop one of them. |
 | **Remote Play Is Paused** | You paused it. The page says until when. | Press **Resume** on the PC. |
-| **Remote Play Is Off** | The switch is off, or the engine stopped. | Turn it on again on the PC. |
-| **Stopped on the PC**, **PadForge on GAMING-PC ended the picture here.** | Somebody pressed **Stop**, **Stop All** or **Remove** there. | Press **Play Again**. |
+| **Remote Play Is Not Running** | The switch is off, the engine stopped, or PadForge closed. | Open PadForge on the PC, start its engine and turn Remote Play on. |
+| **Stopped on the PC**, **PadForge on GAMING-PC ended the picture here.** | Somebody pressed **Stop**, **Stop All** or **Remove** there. At an address with an access code it may also be that **New Code** was pressed. | Press **Play Again**. If the code is new, the page then says to use the full address from the PC. |
 | **Playing on Another Page** | The same device plays in another tab. | Press **Play Here** to bring it over. |
 | **Connection Lost** | The PC did not come back within two minutes. | Press **Try Again**. |
 

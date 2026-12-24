@@ -199,7 +199,7 @@ The three permissions are `RemotePlayPermission.Ask`, `Always` and `Never`, whic
 
 `RequestCard` comes up over whatever the user is doing, so a press on it counts only once the question has stood for the double-click time. While a dialog of PadForge is open the card stays hidden, and its time runs on.
 
-`Stop` ends one session and remembers its token, so a page that was away at that moment does not come back by itself. `Refused`, `Stopped` and `Blocked` end the device's pad with the picture. A kept browser's pad then stays shut (`_shut`, `PadShut`), however often its page is loaded, until the user's next yes or a change of its dropdown. `StopAll` also shuts the pads of kept devices that only play. `StopPlain` ends every session that came by the plain address. That happens for a new access code, and when the listener starts without that address or with one that only this PC can open. `Pause` ends everything and refuses every device until its time is over.
+`Stop` ends one session and remembers its token, so a page that was away at that moment does not come back by itself. `Refused`, `Stopped` and `Blocked` end the device's pad with the picture. A kept browser's pad then stays shut (`_shut`, `PadShut`), however often its page is loaded, until the user's next yes or a change of its dropdown. `StopAll` also shuts the pads of kept devices that only play. `StopPlain` ends every session that came by the plain address. That happens for a new access code, and when the listener starts without that address or with one that only this PC can open. After a new code a page that watches or waits still hears that it was stopped, and its line has 2 seconds to close (`Farewell`). The old code counts for nothing from the moment it is replaced: a page that has not asked yet is cut at once, and an ask that comes in at that moment is stopped. `StopPeer` ends every session of a linked PC that the user removed, and a request of it that is read afterward is refused. `Pause` ends everything and refuses every device until its time is over.
 
 `Changed` and `PauseChanged` are raised on the thread that made the change. The interface goes over to its own thread before it reads `Entries`.
 
@@ -272,7 +272,7 @@ Windows tells a browser of Print Screen only when the key comes up. The page the
 
 ### Letting go
 
-Nothing a device holds may stay down when it is gone. A page that holds something sends `hold`. After one second without a word (`Silence`) everything goes up. The same happens when the right is taken, when the page rests, when the picture ends, when the device picks another display, and with `letGo`. Where the device was stopped or fell silent, `InputManager.TakeBack` also drops what it said and Windows has not got yet.
+Nothing a device holds may stay down when it is gone. A page that holds something sends `hold`. After one second without a word (`Silence`) everything goes up. The same happens when the right is taken, when the page rests, when the picture ends, when the device picks another display, and with `letGo`. Text that is still on its way goes on when the page is only left, since a phone's keyboard hands over the last word in the moment it closes. Where the user stopped the device, its session ended or it fell silent, `InputManager.TakeBack` also drops what it said and Windows has not got yet (`RemotePlayInput.Revoke`). All connections of a session share one mark for that (`RemotePlaySession.Cause`), so it reaches the text of an earlier one too.
 
 After a silence the page hears `released` and lets go as well (`letGo` in `play_client.js`): the row of keys, the attached keyboard, the fingers, and the mouse with its lock. A key that is still down there only repeats, and a repeat of a key that the page does not hold counts for nothing. So it takes a new press, and one click into the picture locks the mouse again.
 
@@ -292,7 +292,7 @@ Security prompts, the lock screen and Ctrl+Alt+Del are out of reach. Windows tak
 
 ## Capture
 
-`DisplayStream` runs one display. It looks for a new picture for up to 16 ms at a time, and for 4 ms while a viewer starts. While somebody looks, it switches the display on and keeps the display and the PC awake (`KeepAwake`). Windows draws nothing for a display that is off, and Windows 10 can put a PC to sleep whose display is only kept on, so `SetThreadExecutionState` asks for both. While its thread runs, PadForge's work on the graphics card has Windows' High scheduling class.
+`DisplayStream` runs one display. It looks for a new picture for up to 16 ms at a time, and for 4 ms while a viewer starts. While somebody looks, it switches the display on and keeps the display and the PC awake (`KeepAwake`). Windows draws nothing for a display that is off, and Windows 10 can put a PC to sleep whose display is only kept on, so `SetThreadExecutionState` asks for both. For that time PadForge's work on the graphics card also has Windows' High scheduling class.
 
 `DisplayPictures` opens the display in one of two ways:
 
@@ -310,7 +310,7 @@ What happens when there is no picture:
 | Case | What follows |
 |---|---|
 | Windows keeps the desktop to itself for 1 second (a security prompt, the lock screen) | `Held`. The device hears `held`, and the last picture stands. |
-| The PC has no display for 8 seconds | The session ends with `NoScreen`. |
+| The PC has no display for 8 seconds, counted from the moment somebody looks | The session ends with `NoScreen`. |
 | The display cannot be read for 8 seconds | `Failed`. |
 | Three failures in 10 seconds | `Failed`. |
 
@@ -339,7 +339,7 @@ The most bits a second follow the picture's size too (`QualityLimits.RateOf`): 0
 
 `PicturePace` decides when a picture goes. A change goes at once. A display that stands still gets repeats after 100 ms, until the picture is sharp or 2 seconds have passed. After that nothing is sent until something changes.
 
-`PictureLines` picks the size for the rate: 2160, 1440, 1080, 720, 540 or 360 lines, at 0.045 bit a pixel. Fewer lines come after one second of too little rate in motion, more after five seconds of enough. `PictureRate` corrects what the encoder is asked for by what came out of it. `PictureQp` picks how coarse each picture of the software encoder is, since that one takes a number and follows no rate.
+`PictureLines` picks the size for the rate: 2160, 1440, 1080, 720, 540 or 360 lines, at 0.045 bit a pixel. Fewer lines come after one second of too little rate in motion, more after five seconds of enough. The rate is counted for the pictures that come (`PictureRate.Often`), at 60 a second or more and never above the plan's number. So a game at 30 keeps its lines on a viewer that takes 120. `PictureRate` corrects what the encoder is asked for by what came out of it. `PictureQp` picks how coarse each picture of the software encoder is, since that one takes a number and follows no rate.
 
 ### A device that cannot keep up
 
@@ -359,7 +359,7 @@ The page never climbs back by itself. Picking a quality, also the same one again
 
 Each viewer has an encoder of its own, so one slow device costs the others nothing. `StreamViewer` makes it on the pool, where opening one takes 50 to 150 ms, while the present one goes on.
 
-`HardwareEncoder` drives the H.264 encoder of the card the display is on, through Media Foundation's asynchronous transform. It asks for constant rate with a buffer of two pictures, no B pictures, no key frames but the wanted ones, and speed before quality. Each property that an encoder refuses is named in the diagnostic log with the encoder's own name. Encoders are activated under one lock. When two threads loaded NVIDIA's for the first time at once, one of them got `E_UNEXPECTED` now and then. One that does not close within 6 seconds is left behind.
+`HardwareEncoder` drives the H.264 encoder of the card the display is on, through Media Foundation's asynchronous transform. It asks for constant rate, a buffer that holds the largest picture it is ever asked for (`Buffer`: two pictures' share of the rate, or four under a plan of 120), no B pictures, no key frames but the wanted ones, and speed before quality. An encoder that refuses constrained high (257) or constrained baseline (256) is asked for high (100) or baseline (66), which the same browsers decode. Each property that an encoder refuses is named in the diagnostic log with the encoder's own name. Encoders are activated under one lock. When two threads loaded NVIDIA's for the first time at once, one of them got `E_UNEXPECTED` now and then. One that does not close within 6 seconds is left behind.
 
 `SoftwareEncoder` is Windows' own encoder on the processor. It is used when the card has none or keeps failing.
 
@@ -398,12 +398,12 @@ A gap of more than 30 ms is filled with silence. When the default output changes
 
 ### The PC's own mute
 
-`PcMute` is **Mute This PC While Streaming** (`RemotePlayMute`). The PC is to be muted while the setting is on and any session is not `Waiting`, so also while a dropped connection may come back. Each piece of news brings a turn: a session, the setting, another default output, one that is back, or one whose sound was turned on. A turn looks at the outputs as they are now and makes them as they should be. The turns run one after the other and off the interface's thread. An output that refuses, as one that was just plugged in does for a moment, is asked five times, 200 ms apart.
+`PcMute` is **Mute This PC While Streaming** (`RemotePlayMute`). The PC is to be muted while the setting is on and any session is not `Waiting`, so also while a dropped connection may come back. Each piece of news brings a turn: a session, the setting, another default output, one that is back, or one whose sound was turned on. A turn looks at the outputs as they are now and makes them as they should be. The turns run one after the other and off the interface's thread. An output that refuses, as one that was just plugged in does for a moment, is asked five times, 200 ms apart. One that goes while its mute is looked at is asked again when it is back.
 
 - It mutes the default output that Windows has for games and programs (`Role.Console`). When that changes, the new one is muted and the former has its sound again.
 - An output the user had muted stays theirs. One they turn on meanwhile stays on until nobody watches.
 - An output that was unplugged gets its sound back when it returns.
-- The loopback of an output without a volume control of its own is silent under its mute. `PcSound.PassMute` moves those who listen to the loopback of all programs first, unless they have the one without PadForge already. Before Windows 10 version 2004 there is no such way, so that output stays on.
+- The loopback of an output without a volume control of its own is silent under its mute. `PcSound.PassMute` moves those who listen to the loopback of all programs first, unless they have the one without PadForge already. Before Windows 10 version 2004 there is no such way, so that output stays on. A move that Windows only made late, or that broke, is tried again like an output that refuses.
 
 `RemotePlayMutedOutput` in PadForge.xml has the Windows ID of each output PadForge muted, and the file is saved before the output is muted. So the next start turns on what a crash or a power cut left muted. `PcMute.End` runs when PadForge closes, when Windows ends the session and when PadForge crashes, there after the devices have [let go](#letting-go). It waits 1.5 seconds at most.
 
@@ -424,6 +424,7 @@ A gap of more than 30 ms is filled with silence. When the default output changes
 
 - The queue on the way is the least wait of the last 35 ms, over the base delay of the last 10 to 20 seconds.
 - The rate falls when two lists in a row show a queue over 12 ms, when one shows three times that, or when more than 10 % of the packets are lost beyond the share the network always loses. It goes to 50 to 90 % of what arrived.
+- The rate rises only while the picture uses more than 70 % of its part of it. The sound's part is left out, because Firefox does not number the sound. A picture after a pause may have what the network carries in a thirtieth of a second (`PictureRate.MostShares`), so a game at 30 pictures a second uses the whole rate on a faster display too.
 - The rate more than doubles in a second, up to what the network carried last. Beyond that it waits 1 second after a fall, and twice as long each time the network turns out to carry no more, up to 8 seconds.
 - When somebody else fills the line, sending less does not shorten the queue. The limit then rises, up to 400 ms.
 - Loss without a queue is tried out: the rate falls for a moment and comes back when that did not help. A radio that loses packets all the time keeps its rate.
@@ -483,7 +484,7 @@ A linked PC that shows the picture itself gets a stream. One that passes on the 
 | `Interrupted` | Nothing came for a second. After another one it asks again, for two minutes. |
 | `Ended` | It is over. `Why` has the other PC's word, or `lost` or `failed`. |
 
-`StreamReceiver` does a browser's part for `MediaSender`: it puts the packets in order, asks for those that are missing, and sends the lists that `RateControl` works from. `SoundQueue` stands between the network and the speaker. It takes one sample more or less of each 480 as the packets come early or late, so the delay stays short and the two PCs' clocks may differ.
+`StreamReceiver` does a browser's part for `MediaSender`: it puts the packets in order, asks for those that are missing, and sends the lists that `RateControl` works from. `SoundQueue` stands between the network and the speaker. Each stream numbers its sound from a random start, so the first packet of a stream begins the queue anew (`LinkSound.IsFirst`). It takes one sample more or less of each 480 as the packets come early or late, so the delay stays short and the two PCs' clocks may differ.
 
 ### Touch, mouse and keyboard between two PCs
 
