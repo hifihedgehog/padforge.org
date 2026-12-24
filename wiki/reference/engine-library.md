@@ -3580,7 +3580,7 @@ All fields are `[XmlAttribute]` except `Items` and `KeyboardControls`:
 | `ShowOnWebController` | `false` | (#471) Offer this Touch Grid menu to Web Menus phones on the slot, one page per menu. Ignored on a radial menu. Carried by `Clone`. |
 | `Items` | empty list | `[XmlElement("Item")]` list of `MenuItemDefinition`. |
 | `KeyboardLayout` | `Grid` | (5.3.0, #566) Keyboard menus: `Grid`, `Split` or `Wheel`. |
-| `OpenDescriptor` / `OpenDeviceGuid` | `""` | Opens With, in the descriptor form a keyboard control takes, and the device it reads (`""` every device that drives the menu). On a hotbar it is Show or Hide. Empty: a Radial Ring or Touch Grid opens with its Steer With input (`HostDescriptor`), as before #603, and a keyboard menu opens with no input. |
+| `OpenDescriptor` / `OpenDeviceGuid` | `""` | Opens With, in the descriptor form a keyboard control takes, and the device it reads (`""` every device that drives the menu). On a hotbar it is Show or Hide. Empty: a Radial Ring or Touch Grid opens with its Steer With input (`HostDescriptor`), as before #603, unless an enabled menu with the same Steer With leads to it by Open Menu cells (`MenuLinks.WaitsFor`), and a keyboard menu opens with no input of its own. |
 | `OpenAndDescriptor` / `OpenAndDeviceGuid` | `""` | A second input held with Opens With, which makes it a combination. |
 | `OpenThreshold` | `0` | Opens With's press point in percent, for an analog input. 0 takes `KeyboardInput.DefaultThreshold` (50). |
 | `OpenPress` | `Press` | Opens On: the `KeyboardOpenPress` that opens and closes the menu, `Press` (0), `Hold` (1), `DoublePress` (2), `Release` (3), `WhileHeld` (4), `ShortPress` (5), `TriplePress` (6) or `SinglePress` (7). |
@@ -3602,7 +3602,7 @@ Every keyboard and hotbar member has a `ShouldSerialize*` method that writes it 
 
 ### MenuItemDefinition
 
-One cell of a menu, declared in the same file. All eight properties are `[XmlAttribute]`:
+One cell of a menu, declared in the same file. All nine properties are `[XmlAttribute]`:
 
 | Property | Purpose |
 |---|---|
@@ -3612,6 +3612,7 @@ One cell of a menu, declared in the same file. All eight properties are `[XmlAtt
 | `XboxButtons` | Direct virtual-controller binding: Xbox button bitmask (`Gamepad.*` constants), 0 = none. |
 | `ExtendedButton` | Direct binding for Extended slots: 1-based raw button number in the slot's custom layout, 0 = none. Extended output is raw HID up to 128 buttons, where an Xbox mask has no meaning. |
 | `MacroName` | (4.4.0, #390) Macro cell: the name of a saved macro on the same slot, triggered while the cell fires. The cell is an additional trigger source, so the macro's own trigger mode keeps its semantics. A While Held macro runs while a Click cell is held, and the one-shot fire types present their commit pulse as one clean edge. A name the slot no longer declares is an inert no-op, the #377 stale-mask convention. Renames retag through the macro name-change hook. Schema append-only, absent in older files = empty. |
+| `OpenMenuId` | Open Menu cell: the `MenuId` of the menu on the same slot that the cell opens in place of its own menu, 0 = none. It is a number, so a rename needs no retag, and a number the slot no longer has opens nothing. Written only when set. |
 | `Icon` | (4.4.0, #390) Cell icon reference in one of four forms. An emoji or any other single character (#471) is the character itself, one text element under `StringInfo` (`MenuIconResolver.IsGlyph`), and draws as text. The three picture forms resolve through the App-side `MenuIconResolver` in this order: a `pficon://Package/entry` icon-pack reference, a loose image file path (exe-relative preferred), or a bare Steam binding-icon file name (the binding string's third comma field, `"ghost_050_menu_0030.png"`) resolved against the local Steam client's `tenfoot\resource\images\library\controller\binding_icons`. The overlay falls back to the text label when nothing resolves. `IsValidIconName` gates only the Workshop translator's carry, which stores bare `*.png` names of at most 128 characters with no separators or drive colons and only letters, digits, `_`, `-`, and `.`. |
 | `IconScalePercent` | (4.5.0, #413) Icon size as percent of the menu's normal icon box, default 100. The editor and the overlay clamp it to 25..200, and clearing the icon resets it to 100. Absent in older files = 100. |
 

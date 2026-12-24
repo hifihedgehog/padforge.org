@@ -34,17 +34,19 @@ Each slot has its own menu list. Open a controller, go to its **Macros & Menus**
 
 ## Opens With
 
-A **Radial Ring** or a **Touch Grid** opens with **Opens With**: any input on the controllers assigned to the slot, or two held together, picked from its list or recorded with its Record button. It is the row a [Keyboard](../features/on-screen-keyboard.md) menu opens with. **Opens On** then sets the press that opens and closes the menu: **On Press** (the default), **On Release**, **While Held**, **On Long Press**, **On Short Press**, **On Double Press**, **On Triple Press** or **On Single Press**. **While Held** shows the menu while the input is held and closes it on release. Every other choice opens the menu on one press and closes it on the next. **Opens On** appears once **Opens With** is set. **On Long Press** and **On Short Press** add a **Hold Time** (500 ms unless set), and the three counted presses add a **Press Window** (442 ms unless set), each from 50 to 10,000 ms.
+A **Radial Ring** or a **Touch Grid** opens with **Opens With**: any input on the controllers assigned to the slot, a touchpad gesture or a menu cell included, or two held together, picked from its list or recorded with its Record button. It is the row a [Keyboard](../features/on-screen-keyboard.md) menu opens with. **Opens On** then sets the press that opens and closes the menu: **On Press** (the default), **On Release**, **While Held**, **On Long Press**, **On Short Press**, **On Double Press**, **On Triple Press** or **On Single Press**. **While Held** shows the menu while the input is held and closes it on release. Every other choice opens the menu on one press and closes it on the next. **Opens On** appears once **Opens With** is set. **On Long Press** and **On Short Press** add a **Hold Time** (500 ms unless set), and the three counted presses add a **Press Window** (442 ms unless set), each from 50 to 10,000 ms.
 
 **Opens With** and **Opens On** are saved with the menu in every style. An input picked on **(Any Device)** is one input for the whole slot: a press on one of the slot's controllers opens the menu, and a press on another closes it.
 
 With **Opens With** set, **Steer With** only moves the highlight, so a stick that turns the camera never opens the menu. The menu runs as one a layer holds open does (see [Menus and shift layers](#menus-and-shift-layers)): **On Touch Release** fires when the stick comes back inside the deadzone or the finger lifts, and the menu stays open. Closing the menu with the stick still pushed fires the highlighted cell. **Steer With** keeps its own mappings while the menu is open. A menu on a named layer opens only in that layer, and leaving the layer closes it.
 
-Left empty, **Opens With** leaves the opening to **Steer With**, and the line under the picker says how: pushing the stick, pressing the D-pad or the face buttons, or touching the touchpad.
+While **Opens With** is empty, the line under the picker says what opens the menu: pushing the stick, pressing the D-pad or the face buttons, or touching the touchpad. On a menu that a layer holds open, the line reads **Layer Holds the Menu Open**.
+
+The line can also name another menu, as in **A cell of Combat Wheel opens the menu**. That happens when both menus have the same **Steer With** and an [Open Menu](#open-menu-cells) cell of Combat Wheel leads to this one. This menu then waits for that cell, and its **Steer With** input no longer opens it.
 
 ### Steer With
 
-The **Steer With** picker sets the input that moves the highlight, and that opens the menu while **Opens With** is empty. It reads the physical controllers assigned to the slot, never the virtual controller's layout. The cell bindings below are what the menu outputs. A Record button next to the picker captures the host from a live input, and a reset restores the default (**Right Stick**). On a **Hotbar** this picker reads **Opens With**, since its four directions fill the bar's empty controls.
+The **Steer With** picker sets the input that moves the highlight. When the line under **Opens With** says so, that input opens the menu too. The picker reads the physical controllers assigned to the slot, never the virtual controller's layout. The cell bindings below are what the menu outputs. A Record button next to the picker captures the host from a live input, and a reset restores the default (**Right Stick**). On a **Hotbar** this picker reads **Opens With**, since its four directions fill the bar's empty controls.
 
 | Host | How it engages |
 |---|---|
@@ -94,7 +96,7 @@ The **Hotbar** style is a single row of cells, run by four controls.
 | **Face Buttons** | A, X, B and Y, by position. |
 | **Left Stick** / **Right Stick** | The stick pushed into the 90-degree span around each direction, past the **Engage Deadzone**. |
 | **Touchpad 1** / **Touchpad 2** | The finger in the same spans, past the **Engage Deadzone**, only while the pad is clicked. **Pad Half** narrows it to one half. |
-| **Custom Axes** | None. Empty controls show **(Not Set)** and read nothing, so record all four. |
+| **Custom Axes** | None. Empty controls show **(Not Set)** and read nothing, so record all four. When a cell of another menu opens the bar, an empty **Show or Hide** names that menu. |
 
 Switching a menu to **Hotbar** sets its **Engage Deadzone** to 61 when it still holds the ring default of 25. A stick or touchpad direction engages 1.25 points past the deadzone and lets go 1.25 points below it.
 
@@ -122,7 +124,7 @@ A hotbar has no **Click Input** or **Layer Holds the Menu Open** row. Its **Laye
 **Add Cell** under the cell list adds a cell, **Remove Last Cell** in the menu's **More** menu takes the last one off, and the reset beside **Add Cell** puts the count back. A menu carries 1 to 20 cells. For a radial menu that is the ring count, with the optional **Center Cell** on top. Each cell has:
 
 - A **Name**, shown on the overlay.
-- An **Action**: **None**, a **Keyboard Key**, a **Controller Button**, or a **Macro**.
+- An **Action**: **None**, a **Keyboard Key**, a **Controller Button**, a **Macro**, or **Open Menu**.
 - An optional icon, set with the icon button on the row. See [Cell icons](#cell-icons).
 
 **Controller Button** speaks the slot's own lettering: Xbox letters on an Xbox slot, DualShock symbols on a PlayStation slot, Nintendo letters on a Nintendo slot, and the custom layout's numbered buttons on an Extended slot. Keyboard + Mouse, MIDI, and VR slots have no controller buttons to press, so the choice is not offered there, and a button binding left behind by a slot-type switch shows as **Controller Button (not on this slot type)**.
@@ -136,6 +138,46 @@ A hotbar has no **Click Input** or **Layer Holds the Menu Open** row. Its **Laye
 The cell is an extra trigger for the macro rather than a copy of it, so the macro's own fire mode decides what happens: a **While Held** macro runs for as long as an On Click cell is held, and a one-shot mode sees the cell's fire as one press. The macro's **Layer** scope and the rest of its settings apply unchanged. A macro with no trigger of its own can be driven entirely from cells.
 
 Renaming the macro updates every cell that names it. A cell whose macro no longer exists shows as **`<name>` (no such macro)** in the picker and does nothing until you pick another. Macro names on a slot are not unique. When two share a name, the cell fires the first.
+
+### Open Menu cells
+
+**Open Menu** makes a cell open another menu of the slot in place of the one you are in. One ring on the right stick can lead to a ring of weapons, a ring of emotes and the [On-Screen Keyboard](../features/on-screen-keyboard.md).
+
+1. Make the menu to open. Click the **+** beside **Menus** (**New Menu**), give the menu a name and fill its cells.
+2. In the **Menus** list, pick the menu that should lead to it, and pick one of its cells.
+3. Set the cell's **Action** to **Open Menu**. The choice appears once the slot has a second menu.
+4. Pick the menu to open in the box beside **Action**.
+5. Give the cell a **Name**. The overlay shows this name, not the name of the menu.
+
+<!-- SCREENSHOT: menu-open-menu-cell (a cell of a ring with its Action on Open Menu and another menu of the slot picked in the box beside it) -->
+
+One stick can run both menus. Give them the same **Steer With** and leave **Opens With** empty on both. A push opens the first menu, and its cell opens the second, which stays on screen with nothing held. Your next push picks a cell there, and letting go closes the menu. With **Fire Mode** on **On Touch Release** in both rings, that takes two flicks of the stick. A second menu with a different **Steer With** also opens by that input, without the cell.
+
+The cell acts when the **Fire Mode** of its menu fires it, once per press. On **While Hovered** that is the moment the cell is highlighted. On a Touch Grid steered with the D-pad or the face buttons it is the step onto the cell, so put such a cell last. [Mapping rows and macro triggers](#cells-as-sources) that read the cell see the press as well.
+
+Whatever you hold when the new menu opens, a stick, a finger or a button, does nothing in that menu until you let it go.
+
+| The menu you opened | What closes it |
+|---|---|
+| A ring or a grid with an empty **Opens With** | Letting go after your next push, touch or press. |
+| A ring or a grid with **Opens With** set | **Opens With**, pressed the way **Opens On** says. Its cells fire and it stays open until then. For **While Held**, press that input and let it go. |
+| A ring or a grid with **Layer Holds the Menu Open** on | The end of its layer, whatever its **Opens With** is. |
+| A **Hotbar** | **Show or Hide**, or **Fire** while **Hide After Firing** is on. The bar shows on the controller whose cell fired. |
+| A **Keyboard** | What closes the On-Screen Keyboard any other time. See [Opening and closing](../features/on-screen-keyboard.md#opening-and-closing). |
+
+A ring, a grid or a hotbar on a named **Layer** also closes when that layer ends. A Touch Grid steered with the D-pad or the face buttons closes after one step when **Open Menu** opened it. Set its **Opens With** to keep it open for more steps.
+
+Menus do not stack. **Open Menu** closes every other menu that is open on the slot, and PadForge does not remember which one you came from. For a way back, give the second menu an **Open Menu** cell that opens the first. When two menus with the same **Steer With** lead to each other, that input opens the one that stands first in the **Menus** list.
+
+The cell opens nothing, and the menu you are in goes on as after any other cell, when:
+
+- the other menu was removed. The box then reads, for example, **Menu 3 (no such menu)**.
+- its **Enabled** switch is off.
+- it is on a named **Layer** that is not active.
+- no connected controller on the slot has the stick, touchpad or buttons it is steered with. A Keyboard needs none.
+- it is a Keyboard, and a [Remote Link](remote-link.md) peer whose devices are restricted feeds the slot.
+
+Renaming a menu updates every cell that opens it. A macro can open a menu too, with the [Open Menu](macros.md#open-menu) action.
 
 ### Cells as sources
 
@@ -190,13 +232,13 @@ While a menu is engaged, a click-through overlay draws the ring or grid at the c
 
 Per-menu appearance controls: **Show Labels**, **Screen Position** (X and Y percent, default centered), **Size** (10–400%), and **Opacity** (5–100%, default 90).
 
-The overlay itself is optional. The **Overlays** page under **Extras** carries a **Menu Overlay** switch, on by default. Turn it off and menus still hover and fire, just without the picture, which suits layouts you know by muscle memory. One menu shows at a time: the first one engaged wins until it disengages.
+The overlay itself is optional. The **Overlays** page under **Extras** carries a **Menu Overlay** switch, on by default. Turn it off and menus still hover and fire, just without the picture, which suits layouts you know by muscle memory. One menu shows at a time: the first one engaged wins until it disengages. A menu that [Open Menu](#open-menu-cells) opens takes over at once from the one it replaces. A menu open on another slot keeps the screen until it closes.
 
 ---
 
 ## On a phone
 
-A Touch Grid menu can also appear on a phone. Turn on **Show on Web Controller** (tooltip: **Shows this menu as a page of the web controller’s Web Menus layout, where a tap on a tile fires its cell.**) and the menu becomes a page of tiles on every phone that runs the web controller's [Web Menus](web-controller.md#web-menus) layout and is assigned to this slot. A tap fires the cell the way the overlay does, mapping rows, macro triggers, and shift layers that read the cell included, and the overlay stays hidden for it.
+A Touch Grid menu can also appear on a phone. Turn on **Show on Web Controller** (tooltip: **Shows this menu as a page of the web controller’s Web Menus layout, where a tap on a tile fires its cell.**) and the menu becomes a page of tiles on every phone that runs the web controller's [Web Menus](web-controller.md#web-menus) layout and is assigned to this slot. A tap fires the cell the way the overlay does, mapping rows, macro triggers, and shift layers that read the cell included, and the overlay stays hidden for it. A tile whose cell is set to **Open Menu** turns the phone to the other menu's page when the phone shows that menu, and opens any other menu on the PC.
 
 The switch appears on Touch Grid menus. A menu switched to Radial Ring keeps showing it while it is on, so it can be turned off there or by its reset. The menu's **Layer** and device scope apply on the phone too: a menu scoped to another controller, or to a shift layer that is not active, stays off the phone.
 
@@ -206,11 +248,13 @@ The switch appears on Touch Grid menus. A menu switched to Radial Ring keeps sho
 
 Each menu carries a **Layer** picker naming the [shift layer](shift-layers.md) that permits it. **Any Layer** is the default and the menu is always available. **Base** also allows the menu under other active layers. A named layer permits the menu only while that layer is the active one.
 
-**Layer Holds the Menu Open** changes how the menu opens. Without it, a menu opens by its [Opens With](#opens-with) input, or, while that is empty, by its **Steer With** input. With this on, the named layer opens it: the menu appears the moment the layer goes active and stays up for as long as it is held, and **Steer With** moves the highlight while it is open. That input is read from the controllers assigned to the slot, and what each cell fires still comes from the cell's own binding. **Any Layer** and **Base** open the menu the way its [Opens With](#opens-with) rows set, so the toggle only does something on a named layer.
+**Layer Holds the Menu Open** changes how the menu opens. Without it, a menu opens by its [Opens With](#opens-with) input, or, while that is empty, the way the line under it says. With this on, the named layer opens it: the menu appears the moment the layer goes active and stays up for as long as it is held, and **Steer With** moves the highlight while it is open. That input is read from the controllers assigned to the slot, and what each cell fires still comes from the cell's own binding. **Any Layer** and **Base** open the menu the way its [Opens With](#opens-with) rows set, so the toggle only does something on a named layer.
+
+An [Open Menu](#open-menu-cells) cell or macro action can put another menu in the place of the one the layer holds open. The closed menu stays closed until you enter the layer again, or until a cell or a macro opens it.
 
 The fire modes read a little differently in this mode. **On Click** holds the highlighted cell's binding while the click input is held, and a highlighted radial center can fire with the stick at rest. **On Click Release** fires once when the click input releases, falling back to the previous selection if the surface releases in the same instant. **On Touch Release** fires when you lift off or return inside the engage deadzone while the menu stays open, and leaving the layer also commits a selection still being steered.
 
-A menu imported from a Steam config that lived on an action layer engages only while that layer is held. Releasing the layer counts as letting go, so an On Touch Release menu commits its hovered cell right there.
+A menu imported from a Steam config that lived on an action layer engages only while that layer is held. Releasing the layer counts as letting go, so an On Touch Release menu commits its hovered cell right there. If that is an [Open Menu](#open-menu-cells) cell, it opens a menu on **Any Layer** or **Base**, but not one on the layer that ended.
 
 The row reset restores **Any Layer** and turns layer-held opening off.
 
@@ -228,7 +272,7 @@ Every setting row of a menu carries a per-field reset, and the overlay settings 
 - [Steam Workshop Config Import](steam-workshop-import.md): imported radial menus, touch menus and hotbars land here.
 - [Shift Layers](shift-layers.md): layer-scoped menus and what layer cells become.
 - [Button and Axis Mappings](../features/mappings.md): menu cells as mapping sources.
-- [Macros](macros.md): a cell can name a macro directly, and any cell can trigger one as a source.
+- [Macros](macros.md): a cell can name a macro directly, any cell can trigger one as a source, and a macro can open a menu.
 - [Profiles](profiles.md): exported profiles carry the icon packages their menus use.
 - [Touchpad](../features/touchpad.md): the other things a touchpad surface can do.
 - [Web Controller](web-controller.md#web-menus): the phone page that shows marked Touch Grid menus as tiles.

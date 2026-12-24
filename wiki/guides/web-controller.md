@@ -203,7 +203,7 @@ Pick **Web Menus** on the home page and the phone shows a slot's [Touch Grid men
 2. Assign it to the slot whose menus you want, the same way as any controller. Until then the page says **Not on a slot**. The phone has no buttons or sticks of its own, so assigning it beside the slot's controller adds nothing but its tiles.
 3. In that controller's **Macros & Menus** section, select each Touch Grid menu the phone should show and turn on **Show on Web Controller**, under the menu's **More** fold. The switch appears on Touch Grid menus, and on a Radial Ring menu only while it is still on from the menu's time as a Touch Grid, so it can be turned off. Until one is on, the page says **No menus to show**.
 
-Each marked menu is one page, and a tab strip across the top switches between them. A phone assigned to several slots shows the pages of every slot, and each tab then names its slot.
+Each marked menu is one page, and a tab strip across the top switches between them. A tile set to [Open Menu](#what-a-tap-does) switches pages too. A phone assigned to several slots shows the pages of every slot, and each tab then names its slot.
 
 ### What a tap does
 
@@ -213,7 +213,9 @@ A tile held through a profile switch stops firing until it is tapped again, so t
 
 A tile whose cell names a **Toggle** macro lights while that macro is on, whether the tile turned it on or the macro's own trigger did.
 
-The PC's menu overlay stays hidden for phone taps. A tap presses a cell without hovering it, so nothing appears over the game.
+A tile whose cell has the [Open Menu](menus.md#open-menu-cells) action turns the phone to the other menu's page as you touch it, when that menu is one of the phone's pages. Nothing opens on the PC then. Any other menu of the slot opens on the PC, where the slot's controllers steer it. A tile can bring up the [On-Screen Keyboard](../features/on-screen-keyboard.md) this way.
+
+The PC's menu overlay stays hidden for phone taps. A tap presses a cell without hovering it, so nothing appears over the game unless the tile opens a menu on the PC.
 
 ### Which menus show
 

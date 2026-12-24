@@ -241,7 +241,7 @@ Click **Add Action** to add a Button Press step, then pick its kind from the **T
 | **Lightbar & LEDs** | Set Lightbar Color, Clear Lightbar Override, Set Lightbar Mode, Cycle Lightbar Modes, Set Guide LED Brightness, Set Chroma Color, Set Key Colors, Clear Key Colors, Show Dreamcast Screen, Show Keyboard Screen, Keyboard Screen Mode, Stopwatch, Pan Keyboard Screen Picture |
 | **Sound & Volume** | Play Sound, Stop Sounds, System Volume, App Volume, Raise Headphone Volume, Lower Headphone Volume |
 | **Motion & Pointer** | Set Gyro Engaged, Gyro Recenter, Set Pointer Mode, Cycle Pointer Modes |
-| **Layers & Overlays** | Switch Layer, Toggle Touchpad Overlay, Toggle Screen Overlay, Toggle Crosshair, Toggle Magnifier, Magnifier (While Held), Toggle Touch Controller, Show Touch Controller Pad, Touch Controller (While Held) |
+| **Layers & Overlays** | Switch Layer, Open Menu, Toggle Touchpad Overlay, Toggle Screen Overlay, Toggle Crosshair, Toggle Magnifier, Magnifier (While Held), Toggle Touch Controller, Show Touch Controller Pad, Touch Controller (While Held) |
 | **System & Apps** | Profile Shortcut, Problem Recording, Run Program, Voice Listen (While Held), Disconnect Controller |
 
 ### Button Press / Button Release
@@ -670,6 +670,19 @@ Jumps the slot to a chosen [shift layer](shift-layers.md) in one fire. The dropd
 - Renaming a layer updates the action. An action that names a deleted layer does nothing.
 - Scope the macro to a layer with the **Layer** dropdown to make one button jump somewhere different on each layer. The activator dialog's **Only While in Layer** setting does the same for activators without a macro.
 
+### Open Menu
+
+Opens one of the slot's [menus](menus.md). Pick it under **Menu**. A new step starts on **None** and opens nothing.
+
+<!-- SCREENSHOT: macro-open-menu (the Open Menu action with its Menu list open on the slot's menus) -->
+
+- The menu opens as if its **Opens With** had been pressed, and any other menu open on the slot closes without firing. The table under [Open Menu cells](menus.md#open-menu-cells) says what closes the new one.
+- The action only opens. A menu that is open already stays as it is.
+- After a **Switch Layer** action, it can open a menu of the new layer.
+- A **Hotbar** shows on every controller that can use it, and the first one you use keeps it.
+- Nothing opens when the menu was removed, is switched off or is on a layer that is not active, or when no connected controller on the slot has the stick, touchpad or buttons it is steered with. A **Keyboard** menu needs no controller, but a slot fed by a [Remote Link](remote-link.md) peer whose devices are restricted cannot open one.
+- Renaming the menu updates the action. The action holds the menu's number, so after you copy a macro to another controller, check its **Menu**. It opens the menu with that number there.
+
 ### Set Gyro Engaged
 
 Drives the slot's macro gyro-engage bit, OR-combined with the [Gyro](gyro.md) card's **Aim Engage Button** at the evaluator. Three modes:
@@ -798,7 +811,7 @@ Consume works for virtual controller buttons, raw device buttons, and touchpad o
 
 | Type | Actions | Behavior |
 |---|---|---|
-| Sequential | Button Press / Release, Key Press / Release, Mouse Button Press / Release, Mouse Wheel Tick, Nudge Cursor, Move Mouse to Position, Delay, Set Axis, Switch Layer, and every other action not in the next two rows | One at a time, top to bottom. |
+| Sequential | Button Press / Release, Key Press / Release, Mouse Button Press / Release, Mouse Wheel Tick, Nudge Cursor, Move Mouse to Position, Delay, Set Axis, Switch Layer, Open Menu, and every other action not in the next two rows | One at a time, top to bottom. |
 | Continuous | System Volume, App Volume, Mouse Move, Mouse Scroll, Repeat Key While Held, Repeat Button While Held, Repeat Axis While Held, Voice Listen (While Held), Magnifier (While Held), Touch Controller (While Held) | Every frame, all in parallel. |
 | Latched | Toggle Button, Toggle Key, Toggle Mouse Button, Toggle Axis, Toggle Wheel Scroll, Set Axis (Latched) | Fire in sequence, then the latched output persists until the next fire or a release. |
 
@@ -909,7 +922,7 @@ An Extended slot carries up to 128 buttons, set in its **Buttons** field with **
 - [Controller Audio](../features/controller-audio.md): the Play Sound action, how sounds route to the selected controller, and sound packages.
 - [Devices](../features/devices.md): pick the physical device for Assigned Devices triggers.
 - [Shift Layers](shift-layers.md): the layers the macro **Layer** dropdown scopes to and the Switch Layer action jumps to.
-- [Menus](menus.md): a menu cell can name a macro and fire it.
+- [Menus](menus.md): a menu cell can name a macro and fire it, and the Open Menu action opens a menu.
 - [Force Feedback](../features/force-feedback.md): rumble and vibration settings the macro layers over.
 - [Profiles](profiles.md): Macros save per profile, so each game can have its own set.
 - [Steam Workshop Config Import](steam-workshop-import.md): imported community configs arrive with cursor-warp, autofire, toggle, and long-press macros pre-built.

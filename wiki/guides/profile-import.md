@@ -98,7 +98,7 @@ Import adds a new profile and does not load it. Your active profile stays as it 
 | Do Not Inherit | The layer stops reading Base for those controls. |
 | Unlock shifts | The layer hands the keyboard, the mouse or both back to Windows. |
 | Unmaps | Requests for **Consume Mapped Inputs (Hooks)** on the device. A key that no row reads gets an empty macro that holds it back. |
-| Radial menus | Radial [menus](menus.md) on the layer that opens them. A sub-menu's sectors join the main ring. |
+| Radial menus | Radial [menus](menus.md) on the layer that opens them. A sub-menu becomes a menu of its own on the same layer, and the cell it hung on opens it when you let the stick go there ([Open Menu](menus.md#open-menu-cells)). A button on reWASD's Back opens the main ring again, as a macro with the [Open Menu](macros.md#open-menu) action. |
 | Mouse regions | A **Limit Mouse Region** macro held while the button is down. |
 | Program and power commands | **Run Program**, named in the preview. |
 | Other commands | Toggle virtual controllers, toggle the window, disconnect, gyro on, off and toggle, gyro recenter, Win + Print Screen, Alt + F4. Crosshair commands 1 to 10 (types 101 to 110) become **Toggle Crosshair** on crosshairs 1 to 10, and the command for every crosshair (type 120) becomes **Toggle Crosshair** on **Every Crosshair** ([Crosshair](../features/crosshair.md)). |
@@ -158,7 +158,7 @@ The reasons below are condensed from the preview's text, which names the control
 | Partial | This file keeps two controllers apart. In PadForge, any controller on the slot fires these mappings. | Use one controller per slot. |
 | Partial | reWASD sent this controller to another device through an adapter. | PadForge plays it on this PC. Remote Link sends it to another PC running PadForge. |
 | Partial | Nothing in this file opens this layer. Under Mappings, right-click the layer and pick Configure Activator. | Give the layer a button with **Configure Activator…** in the layer's right-click menu, in the controller page's **Mappings** section. |
-| Partial | Its sub-menus became more slots on one ring. | None. Every action is still on the ring. |
+| Partial | Its sub-menus became menus of their own. Each opens when you let the stick go on its slot. | None. Push the stick again to pick in the sub-menu. |
 | Partial | Commits when the stick re-centers or the layer ends. reWASD’s Apply button is not used. | None. The line sits under the radial menu. |
 | Partial | reWASD keeps its crosshairs in its own settings, not in the config. Set yours up on the Crosshair page. | The button toggles a PadForge crosshair. Set its look on the **Crosshair** page under Extras. |
 | Partial | The movement speed or flick did not come across. | Set the speed on the slot. |

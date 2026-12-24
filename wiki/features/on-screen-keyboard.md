@@ -1,6 +1,6 @@
 # On-Screen Keyboard
 
-*Type into any Windows program from a controller: a keyboard of the Windows layout in use, laid out as a grid, two split halves or a daisy wheel, opened by any input you pick.*
+*Type into any Windows program from a controller: a keyboard of the Windows layout in use, laid out as a grid, two split halves or a daisy wheel, opened by any input you pick, by a cell of another menu or by a macro.*
 
 The On-Screen Keyboard is a menu style. The **Menus** list in a controller's **Macros & Menus** section holds it beside the Radial Ring, Touch Grid and Hotbar menus, and it takes the same **Layer** and **Menu Overlay** settings they do. Instead of cells it has keys: the keys of the keyboard layout of the window you are typing into, so a French AZERTY window gets AZERTY keys and a German window gets QWERTZ.
 
@@ -16,9 +16,9 @@ The keyboard window never takes focus, so the program you type into keeps it. It
 1. Open a controller from the sidebar and click **Macros & Menus**.
 2. Click the plus button beside **Menus** (**New Menu**), then in the **Opens** block set **Style** to **Keyboard**.
 3. Pick a **Layout**.
-4. Set **Opens With** to the input that opens it, or turn on **Open for Text Boxes**.
+4. Set **Opens With** to the input that opens it, turn on **Open for Text Boxes**, or open it [from a menu cell or a macro](#from-a-menu-cell-or-a-macro).
 
-A new keyboard has no **Opens With** input, so nothing opens it until you set one. Switching a menu to **Keyboard** moves its **Screen Position** to the bottom of the screen (Y 100) and its **Engage Deadzone** to 50, when those still hold a ring's defaults (Y 50, deadzone 25). Switching back restores the ring's defaults the same way. Values you set yourself stay.
+A new keyboard has no **Opens With** input and **Open for Text Boxes** is off, so nothing opens it until you take step 4. Switching a menu to **Keyboard** moves its **Screen Position** to the bottom of the screen (Y 100) and its **Engage Deadzone** to 50, when those still hold a ring's defaults (Y 50, deadzone 25). Switching back restores the ring's defaults the same way. Values you set yourself stay.
 
 ---
 
@@ -65,20 +65,29 @@ With **Open for Text Boxes** on, the keyboard opens when focus moves into a text
 
 It is off by default. PadForge learns where focus is through UI Automation, and a focus watcher makes every program that answers UI Automation report each focus change. That costs the browser CPU on every focus change, and Firefox answers through a slow proxy (Mozilla bug 1777875). PadForge listens only while at least one enabled keyboard menu has this on.
 
-Games draw their own text boxes, which UI Automation cannot see. In a game, open the keyboard with **Opens With**, or with its layer when **Layer Holds the Menu Open** is on.
+Games draw their own text boxes, which UI Automation cannot see. In a game, open the keyboard with **Opens With**, [from a menu cell or a macro](#from-a-menu-cell-or-a-macro), or with its layer when **Layer Holds the Menu Open** is on.
 
 When several menus ask for text boxes, the first enabled one in slot order, and in each slot's menu order, whose layer is open takes it.
 
 ### Layer and Layer Holds the Menu Open
 
-The **Layer** picker works as it does on every [menu](../guides/menus.md#menus-and-shift-layers). **Opens With** and text-box opening act only while the menu's layer is open.
+The **Layer** picker works as it does on every [menu](../guides/menus.md#menus-and-shift-layers). **Opens With**, text-box opening and **Open Menu** act only while the menu's layer is open.
 
 With **Layer Holds the Menu Open** on and a named layer picked, entering the layer opens the keyboard and leaving it closes the keyboard. The keyboard holds its controllers at rest the moment it opens (see below), which ends a layer held by a button on one of them. A layer that ends within 100 ms of the opening is that, not you leaving it, so the keyboard stays open until it is closed another way.
+
+### From a menu cell or a macro
+
+A cell of another menu on the slot opens the keyboard when its **Action** is **Open Menu** and the box beside it names the keyboard. [Open Menu cells](../guides/menus.md#open-menu-cells) has the steps. In a macro, the [Open Menu](../guides/macros.md#open-menu) action does the same. The menu you were in closes as the keyboard opens.
+
+The keyboard needs no **Opens With** for this. While that is empty, the line under it names the menu whose cell opens the keyboard, as in **A cell of Combat Wheel opens the menu**.
+
+Close the keyboard with the **Close** control, the close button, or **Opens With** if you set one. When **Opens On** is **While Held**, press that input and let it go.
 
 ### Other ways it closes
 
 - The **Close** control, or the close button on the window.
-- **Opens With** on another keyboard menu takes the keyboard over for that menu.
+- **Opens With** on another keyboard menu takes the keyboard over for that menu, and so does a cell or a macro that opens it with **Open Menu**.
+- An **Open Menu** cell, macro action or phone tile opens another menu on the same slot.
 - The last controller the keyboard holds goes offline.
 - The menu is turned off, removed, or switched to another style.
 - A [Remote Link](../guides/remote-link.md) peer whose devices are restricted starts feeding the slot. A slot such a peer feeds cannot open the keyboard, because the keyboard types on this PC.
@@ -222,7 +231,7 @@ A [Steam Workshop](../guides/steam-workshop-import.md) config's Show Keyboard bi
 - [Menus](../guides/menus.md): the other menu styles and the settings all menus share.
 - [On-Screen Keyboard Internals](../reference/on-screen-keyboard-internals.md): how the code does it.
 - [Shift Layers](../guides/shift-layers.md): layers that gate or hold the keyboard open.
-- [Macros](../guides/macros.md): the press modes **Opens On** borrows.
+- [Macros](../guides/macros.md): the press modes **Opens On** borrows, and the Open Menu action.
 - [Steam Workshop Config Import](../guides/steam-workshop-import.md)
 - [Starter Profiles](../guides/starter-profiles.md)
 
