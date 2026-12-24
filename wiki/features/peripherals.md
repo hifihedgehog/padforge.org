@@ -73,7 +73,7 @@ The Lighting card's mode rows are the ones a DualSense gets, without the lightba
 On a virtual DualSense, DualSense Edge or DualShock 4, a game that writes the lightbar takes over every device the virtual controller lights, the way it does on a DualSense:
 
 - For 1.5 seconds after each write, the game's color shows over the card's mode and over a macro's lightbar color.
-- A device left at Player Number, with the Input Reactive overlay off and no macro color running, then keeps the game's last color until 15 seconds pass with no output from the game. Then the player color returns.
+- A device left at Player Number, with the Input Reactive overlay off and no macro color running, then keeps the game's last color for as long as [Keep the Game’s Color](lighting.md#keep-the-games-color) on its Lighting card says. The time counts from the game's last output of any kind, and 15 seconds is the default. Then the player color returns.
 - A device set to any other mode goes back to it 1.5 seconds after the last write.
 
 No game writes a lightbar to the other virtual controller types, so there the card's own settings set the color. A light given its own color on the Key Colors card keeps it over the game's color.

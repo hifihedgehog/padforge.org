@@ -367,6 +367,8 @@ Turning the toggle off keeps every setting. If the selected output device disapp
 |---|---|---|---|
 | Channel Mode | Mono (All Channels) / Controller Stereo | Mono (All Channels) | Mono plays every voice on all speaker channels. Controller Stereo splits them like the controller: low motor and left trigger on the left channel, high motor and right trigger on the right. |
 | Master Gain | 0–100% | 50% | Overall loudness applied after each voice’s own gain. Keep headroom so the four voices do not clip when they play together. |
+| Minimum Output | 0–50% | 0% | The strength every voice starts at as soon as its motor gets any rumble. Raise it until weak rumble moves the shaker. **Test** plays the weakest rumble. |
+| Response Curve | 0.20–1.00 | 1.00 | How a voice grows from the weakest rumble to the strongest. Lower values make weak and medium rumble stronger. Full rumble stays as it is. |
 
 ### Voices
 
@@ -381,7 +383,7 @@ Four voices, one per feedback channel. Each row has an enable checkbox, a tone f
 
 The default frequencies are starting points, not measured shaker frequencies. Shaker and amp response varies, so click **Frequency Sweep** to sweep a tone from 20 to 120 Hz over eight seconds on the low motor routing, note where your shaker responds strongest, and set the voice frequencies there. **Stop** ends the test tone or sweep.
 
-**Reset All** on the card restores the output device to system default, Channel Mode to Mono (All Channels), Master Gain to 50%, and every voice to enabled, 100% gain, and its default frequency.
+**Reset All** on the card restores the output device to system default, Channel Mode to Mono (All Channels), Master Gain to 50%, Minimum Output to 0%, Response Curve to 1.00, and every voice to enabled, 100% gain, and its default frequency.
 
 ---
 
@@ -409,6 +411,7 @@ The default frequencies are starting points, not measured shaker frequencies. Sh
 | Audio rumble not working | Confirm audio plays through your default output. Check the Level meter. Raise sensitivity if it barely moves. |
 | Audio rumble too aggressive | Lower sensitivity or drop the bass cutoff. |
 | No sound from bass shakers | Check the routing toggle, the status line under the Output Device picker, Master Gain, and each voice's enable. Confirm the game rumbles at all on the Motor Activity bars. |
+| Weak rumble does not move the shaker | Raise **Minimum Output** on the Bass Shakers card until its **Test** moves the shaker. If medium rumble is still faint, lower **Response Curve**. |
 | Haptic mouse or Sensa device stays still | Read the line above its Force Feedback card. It says when the mouse is asleep, when its haptic feedback is off in Logi Options+, and when SteelSeries GG or Razer Synapse does not answer. |
 | Wheel FFB feels wrong | Use an Extended output slot, not Xbox or PlayStation. |
 | Condition effects feel weak | Raise Overall Gain. Condition effects scale with it. |

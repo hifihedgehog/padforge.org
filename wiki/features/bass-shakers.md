@@ -32,6 +32,15 @@ games reach the shaker too.
 | **Output Device** | The playback device that receives the rumble tones. System Default follows the Windows default playback device. If the selected device disappears, audio stays off until it returns. |
 | **Channel Mode** | **Mono (All Channels)** plays every voice on both channels of the stereo stream. **Controller Stereo** splits them like the controller: low motor and left trigger on the left channel, high motor and right trigger on the right. |
 | **Master Gain** | Overall loudness applied after each voice’s own gain. Keep headroom so the four voices do not clip when they play together. |
+| **Minimum Output** | The strength every voice starts at as soon as its motor gets any rumble, 0–50%. Weak rumble moves a gamepad's light motors but not the weight in a shaker. Raise this until weak rumble moves your shaker. **Test** plays the weakest rumble on the low motor's voice for 1.5 seconds, so you can find the value with no game running. No voice plays louder than the gains you set, so full rumble stays as it is. With Master Gain at 30%, raising the minimum past 30% changes nothing. 0% is off. |
+| **Response Curve** | How a voice grows from the weakest rumble to the strongest, 0.20–1.00. 1.00 is a straight line. Lower values make weak and medium rumble stronger and leave full rumble as it is. At 0.50, 10% rumble plays as strong as 32% does on the straight line. |
+
+A minimum plays for as long as the game sends any rumble at all, and silence
+stays silent. On a virtual wheel the game's steering force counts as rumble,
+and so do its spring, damper, inertia and friction effects. The shaker keeps
+playing while the game runs one, even with the wheel at rest. The haptics a
+game sends as DualSense sound fade out over up to 0.17 seconds, and the
+minimum lasts as long.
 
 A status line under the Output Device picker reads "Audio output is not running." while
 the routing is off, "Playing to {device}." while it runs, and warns when
@@ -69,11 +78,11 @@ the voice frequencies there. **Stop** ends a running test or sweep.
 
 ## Reset controls
 
-The enable, output device, channel mode, and master gain rows each carry a
-reset button, and each voice row carries one that restores that voice to
+The enable, output device, channel mode, master gain, minimum output and
+response curve rows each carry a reset button, and each voice row carries one that restores that voice to
 enabled, 100% gain, and its default frequency. The card's
 header carries a **Reset All** (**Reset Rumble to Audio**) that returns the output device, channel mode,
-master gain, and all four voices to their defaults. It leaves the routing
+master gain, minimum output, response curve and all four voices to their defaults. It leaves the routing
 toggle as you set it, since the enable row has its own reset.
 
 ---

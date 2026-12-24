@@ -65,7 +65,7 @@ A single dropdown selects the active base mode. Fifteen entries. Player Number i
 
 | Mode | What it does |
 |---|---|
-| Player Number (Default) | The lightbar idles showing the virtual controller's player identity. The Sony player color is 1 blue, 2 red, 3 green, 4 pink, with matching pips on a DualSense. A game that writes lighting through a virtual DualSense takes over. A DualSense keeps the game's last color until 15 seconds pass with no output from the game, and then the player color returns. A DualShock 4 shows the game's color only within 1.5 seconds of each game write. |
+| Player Number (Default) | The lightbar idles showing the virtual controller's player identity. The Sony player color is 1 blue, 2 red, 3 green, 4 pink, with matching pips on a DualSense. A game that writes lighting through a virtual DualSense takes over. A DualSense or DualShock 4 keeps the game's last color for as long as **Keep the Game’s Color** says, counted from the game's last output, and then the player color returns. |
 | Off | Paints the lightbar fully dark whenever no game is driving it. A deliberate hard-off with no idle color, and a game's color goes dark again once the game stops writing it. The Input Reactive overlay can still flash on the black base. |
 | Static Color | Solid color from the configured RGB. |
 | Breathing (Single Color Fades) | One color fades in and out at the configured period. |
@@ -82,6 +82,20 @@ A single dropdown selects the active base mode. Fifteen entries. Player Number i
 | Audio Bands: Three Colors, Crossfade at Boundaries | Same three colors with a configurable crossfade width at each threshold. |
 
 Sub-sections below the picker show only the controls the active mode needs (period, palette, audio bands, and so on).
+
+### Keep the Game’s Color
+
+How long a device keeps the lighting a game set, counted from the game's last output of any kind, rumble included. The row is on the Lighting card while Lighting Mode is Player Number and Input Reactive is off, for a DualSense, DualSense Edge or DualShock 4 on a DualSense virtual controller, and for a lit mouse, keyboard or lighting device on any PlayStation virtual controller. Each device on each virtual controller has its own time.
+
+The choices are 1, 2, 5, 10, 15 and 30 seconds, 1, 2, 5, 10, 15, 30 and 60 minutes, and **Until the Game Closes**. 15 seconds is the default.
+
+- The first silence of that length after the game's last color ends it, and only a new color starts another.
+- The game's player lights last as long as its color. Triggers, rumble, the mute light and the light brightness let go after 15 seconds whatever the choice is.
+- When a macro's or a game mod's color ends during that time, or the controller drops off Bluetooth and comes back, PadForge puts the game's color back. A controller that stays away longer than the **Inactivity Timeout** in Settings gets its own color, since its virtual controller has closed by then.
+- When the virtual controller is turned off or changes its type, the device gets its own lights back.
+- **Until the Game Closes** takes the program that is in front during most of the game's output for the game. If that is a launcher, the game it starts takes its place. When the game exits, the color ends once 15 seconds have passed since the game's last output. The same 15 seconds apply when PadForge cannot tell which program the game is.
+
+The choice is saved per profile. With **Switch Profiles by Game** on, an alt-tab can load another profile, so make the same choice in that one too.
 
 ---
 
@@ -196,7 +210,7 @@ Each dropdown on this line has a one-click reset button, and **Reset All** on th
 
 The DS4 lightbar sits above the touchpad as a single LED strip. The same RGB PadForge writes is the color of the touchpad-area light.
 
-DS4 supports all fifteen base modes (Player Number, Off, Static, Breathing, Rainbow, Color Cycle, the three Audio Pulse variants, the three Audio Bands variants, Battery, Screen Color, Strobe) and the Input Reactive overlay. In Player Number mode the DS4 lightbar idles on the player color. PadForge computes the DS4 lightbar colors with the same mode code it uses for the DualSense. The DS4 packet always carries the lightbar, so a game's color shows on a DS4 only within 1.5 seconds of each game write, and then the configured mode or the player color returns.
+DS4 supports all fifteen base modes (Player Number, Off, Static, Breathing, Rainbow, Color Cycle, the three Audio Pulse variants, the three Audio Bands variants, Battery, Screen Color, Strobe) and the Input Reactive overlay. In Player Number mode the DS4 lightbar idles on the player color. PadForge computes the DS4 lightbar colors with the same mode code it uses for the DualSense. The DS4 packet always carries the lightbar, so PadForge repeats the game's last color in it for as long as **Keep the Game’s Color** says. In every other mode the configured lighting returns 1.5 seconds after the game's last write.
 
 The DualSense-only fields (player-indicator row, mute LED, adaptive triggers) are dropped when the assigned device is a DS4. Those controls stay hidden on the card.
 
@@ -250,7 +264,7 @@ The card carries the same mode rows, with every base mode and the Input Reactive
 
 **Control This Device’s Lighting** is the switch on the **Lighting Control** line, in the card's tray below the mode rows, and is off by default, so assigning a keyboard for its keys never repaints it. Off, this virtual controller leaves the device alone. A vendor row, or another device of its kind lit through the same software, can still set its color, and a [Set Chroma Color](../guides/macros.md#set-chroma-color) macro on this virtual controller still paints a Razer device. The vendor rows and the rows of lit devices with no inputs have no such line, since lighting is all they carry.
 
-On a DualShock 4 or DualSense virtual controller, the game's lightbar wins for 1.5 seconds after each write. A device left at Player Number with the overlay off keeps the game's last color until 15 seconds pass with no output from the game, and then the player color returns. When two virtual controllers light one device, the one with the smaller player number sets its color.
+On a DualShock 4 or DualSense virtual controller, the game's lightbar wins for 1.5 seconds after each write. A device left at Player Number with the overlay off keeps the game's last color for as long as **Keep the Game’s Color** says, and then the player color returns. When two virtual controllers light one device, the one with the smaller player number sets its color.
 
 Battery mode reads a Logitech device's charge over HID++, whichever path lights it. Every other device and the vendor rows report no charge to PadForge, so Battery holds them at the Full Battery color.
 
