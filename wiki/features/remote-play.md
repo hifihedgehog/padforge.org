@@ -122,7 +122,7 @@ When a device asks to watch, a card comes up at the bottom right of the screen t
 | **Don’t Allow** | Turns the device away. It sees nothing of the PC. |
 | **Allow** | Starts the picture on the device. |
 
-**Let It Control This PC Too** is ticked when a new device asks, and empty when its address starts with `http://`. For a device you allowed before, it is as you left it. The card says what the right means: **With touch, mouse and keyboard it can do everything you can do here.**
+**Let It Control This PC Too** is ticked when a new device asks from its browser. It is empty when a paired PC asks, or a browser whose address starts with `http://`. For a device you allowed before, it is as you left it. The card says what the right means: **With touch, mouse and keyboard it can do everything you can do here.**
 
 [Touch, mouse and keyboard](#touch-mouse-and-keyboard) explains what a device does with it.
 
@@ -349,11 +349,80 @@ PadForge knows a device by its browser. Another browser on the same phone, a pri
 
 ## Another PC
 
-Another computer connects as a phone does: open the address in its browser. A controller connected to that computer plays through the page.
+You can watch a PC from another PC in two ways. A browser works on any computer. When PadForge runs on both PCs and they are paired, PadForge shows the other one in a window of its own.
+
+### In a browser
+
+The computer connects as a phone does: open the address in its browser. A controller connected to that computer plays through the page.
 
 If the two PCs are paired in [Remote Link](../guides/remote-link.md), a controller there can reach this PC twice, once through Remote Link and once through the page. Games then see two controllers that move together. Open the [Devices](devices.md) page on this PC and take one of the two rows off its virtual controller.
 
-<!-- GAP: The window that shows another PC's screen in PadForge itself, and how a paired PC asks for it. -->
+### In PadForge's own window
+
+From here on, *your PC* is the one you sit at, and *the other PC* is the one you watch. The window needs this:
+
+- PadForge runs on both PCs, and they are paired in [Remote Link](../guides/remote-link.md).
+- On the other PC, **Enable Remote Play** is on. On your PC it may be off.
+- The two have a direct connection. In the same home they do. From farther away, join both to one [ZeroTier](#away-from-home) network.
+
+1. On your PC, press **Watch** beside the other PC. The button is on the Remote Link page under **Paired PCs**, and on the Remote Play page on the **Watch Another PC** card. It shows while the other PC is connected and its PadForge has Remote Play.
+2. A window opens and says **Allow It on GAMING-PC**, with the other PC's name.
+3. On the other PC, press **Allow** on the [card that asks](#the-card-that-asks). Tick **Remember for This Device** there, and it does not ask about your PC again.
+4. The other PC's picture and sound come up in the window.
+
+<!-- SCREENSHOT: remote-play-watch-card (the Watch Another PC card on the Remote Play page, with a paired PC and its Watch button) -->
+
+<!-- SCREENSHOT: remote-play-watch-window (the window with the other PC's desktop, and over it the bar with the sound, the line about keyboard and mouse, Picture Settings, Full Screen and Stop) -->
+
+The controllers that your PC shares over Remote Link play on the other PC. Each one gets a new Xbox 360 controller there, unless one of its virtual controllers uses it already.
+
+Each PC you watch has a window of its own. When it is open already, **Watch** brings it to the front. Close the window or press **Stop** in it to end the picture. While the window is minimized, the other PC sends nothing, and while the picture shows, your PC's screen saver waits.
+
+### Your keyboard and mouse on the other PC
+
+The other PC has to allow that. Tick **Let It Control This PC Too** on its card, or turn on **Control This PC** later on its Remote Play page, on the row of your PC under **Devices**.
+
+Then click into the picture. From that click on, your keyboard and mouse work on the other PC, with Alt+Tab, the Windows key and the volume keys, and your own pointer is hidden. Press **Ctrl+Alt+Shift+Z** to get them back. The bar over the picture says how it stands, for example **Press Ctrl+Alt+Shift+Z to get your keyboard and mouse back from GAMING-PC.** In a browser the same keys open the page's menu instead.
+
+You also get them back when another window comes to the front on your PC, when the picture stops, and when Windows shows the lock screen or a security prompt on your PC.
+
+- Ctrl+Alt+Del and Windows+L act on your PC and give you the keyboard and the mouse back. Ctrl+Shift+Esc opens the Task Manager of the other PC.
+- Num Lock changes on both PCs.
+- Windows on your PC still counts five taps of Shift and may offer Sticky Keys.
+- A finger or a pen on your PC's screen stays on your PC.
+
+### Full screen
+
+Press F11 or Alt+Enter, or the **Full Screen** button, to see the picture alone. Move the pointer to the top edge for the bar, which goes away again after three seconds. Tab brings it too, and so does a tap with a finger. F11, Alt+Enter, Esc and **Leave Full Screen** in the bar lead back to the window.
+
+While your keyboard and mouse work on the other PC, these keys go there. Press Ctrl+Alt+Shift+Z first.
+
+<!-- SCREENSHOT: remote-play-watch-fullscreen (the other PC's game in full screen with the bar at the top edge) -->
+
+### Sound and picture
+
+The speaker button in the bar turns the other PC's sound on and off, and the slider beside it is its volume on your PC. The button with the gear opens **Picture Settings**:
+
+| **Picture Settings** | What it does | Default |
+|---|---|---|
+| **Quality** | **Least Delay**, **Balanced** or **Best Picture**, as in [the menu on a device](#the-menu-on-the-device). The window does not notice when your PC is too slow for the picture. Pick **Least Delay** then. | **Balanced** |
+| **Display** | Which of the other PC's displays you see. The list is there when it has more than one. | **Primary Display** |
+| **Picture** | **Whole** shows all of the other PC's screen. **Fill the Window** makes it larger until no border is left, which cuts off two of its sides. | **Whole** |
+| **Pointer Size** | How large the other PC's mouse pointer is in the picture, from 1.0× to 5.0×. | 1.0× |
+
+PadForge remembers these picks, the sound and the window's place for each PC you watch. It keeps the last 32 PCs.
+
+### What the window says
+
+Most of its words mean the same as [on a device](#what-the-words-on-the-device-mean). These are its own:
+
+| The window says | What to do |
+|---|---|
+| **Looking for GAMING-PC** | Your PC has no connection to the other one. Check that PadForge runs there and that Remote Link is on in both. |
+| **GAMING-PC Needs a Newer PadForge** | Update PadForge on the other PC. |
+| **No Direct Connection** | The two PCs reach each other only through a relay, and a relay does not carry the picture. Put both on one network, or join both to one ZeroTier network. PadForge goes on by itself. |
+| **Stopped on GAMING-PC** | Somebody ended the picture there. **Watch Again** asks again. |
+| **This PC Cannot Show It** | Windows' own video decoder does not work on your PC. An N edition of Windows needs Microsoft's Media Feature Pack to show another PC. |
 
 ---
 
