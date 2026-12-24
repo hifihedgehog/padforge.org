@@ -122,7 +122,7 @@ The device says:
 |---|---|---|
 | `ask` | `name`, `resume`, `pad`, `view`, `viewer`, `controllers` | The first message. `resume` is the token of a session that dropped. `pad` is the name a page without a key gave its pad. `viewer` and `controllers` come from a linked PC alone. |
 | `offer` | `turn`, `sdp`, `width`, `height`, `fps` | A WebRTC offer, the screen in its own pixels, and the most pictures a second it can show. |
-| `view` | `view`, `stream` | `view` is what the user of the device picked in its menu. `stream` has the `width` and `height` the picture has room for now and the most pictures a second, its `rate`. A page sends it when the device [cannot keep up](#size-rate-and-pace), a linked PC when its window has another size. |
+| `view` | `view`, `stream` | `view` is what the user of the device picked in its menu. `stream` has the `width` and `height` the picture has room for now and the most pictures a second, its `rate`. A page sends it when the device [cannot keep up](#a-device-that-cannot-keep-up). A linked PC does so as well, and also when its window has another size or is on a display with another refresh rate. |
 | `rest` | `on` | Nobody looks at the page now, or somebody does again. |
 | `pointer` | | The page asks whether the PC shows its pointer. |
 | `touch`, `mouse`, `button`, `wheel`, `key`, `text`, `hold`, `letGo` | | [Touch, mouse and keyboard](#touch-mouse-and-keyboard) has them. |
@@ -139,6 +139,7 @@ The PC says:
 | `held` | `on` | Windows keeps the desktop to itself, or no longer. |
 | `input` | `on` | The user changed whether the device may control this PC. |
 | `pointer` | `shown`, `x`, `y` | Whether the PC shows its pointer, and where in the picture it is. It comes when the page asks, and once when a program hides the pointer or shows it again. |
+| `released` | | The PC heard nothing of the device for a second and let go of everything it held. [Letting go](#letting-go) says what the page does. |
 | `ended` | `why`, `seconds` | It is over, and how long to wait before the next ask. |
 
 `why` is a `RemotePlayEnd` in camel case. `ENDS` in `play_client.js` has the words for each of them, and `RemotePlayPageTests.EveryEnd_HasItsWords` fails when one is missing.
@@ -178,7 +179,7 @@ A device is its key's hash, a linked PC's fingerprint with the place that asks t
 | `MostWatching` | 4 | Devices that watch at once. |
 | `MostQuestions` | 3 | Cards that wait at once. |
 | `QuestionLife` | 60 s | How long a card waits. |
-| `QuestionGrace` | 10 s | How long a card stays after its page went away. |
+| `QuestionGrace` | 10 s | How long a card stays after its page went away, and an allowed session after the PC slept. |
 | `Grace` | 2 min | How long an allowed session waits for its connection. |
 | `FirstWait` | 30 s | The wait after a first no. It doubles up to six times, to 32 minutes. |
 | `NoLife` | 1 h | How long an address keeps its count of noes. |
@@ -187,6 +188,8 @@ A device is its key's hash, a linked PC's fingerprint with the place that asks t
 A no counts against the address, so a browser that drops its cookie is still the same asker. A linked PC counts by its fingerprint. The first card nobody answers costs no wait, and from the second one on it counts as a no does.
 
 The waits are measured on a clock nobody can set. A pause alone ends at a time of day, because it holds through a restart of PadForge.
+
+A PC that sleeps does not hear that a device goes away. So `App.OnPowerModeChanged` calls `RemotePlaySessions.Asleep` and `Awake`, and `Awake` drops every connection from before the sleep. Each of those sessions has `QuestionGrace` to come back, or less if less was left. The page's socket is cut and a linked PC's talk ends, so both ask again by themselves if they are still there. A device can also wake the PC over the network and watch before anybody sits down at it. Windows reports the wake only when somebody does, so a session that connected during the sleep goes on.
 
 ### Answers, stops and ends
 
@@ -237,7 +240,21 @@ What somebody does on the picture comes as messages of the talk. Places run from
 
 `PlayPageInput.Give` reads them and drops what cannot be. `PlayKeyPlaces` has the scan code of each `code`, without Power, Sleep and WakeUp.
 
-In the browser `play_input.js` reads the fingers and zooms the picture, `play_touchpad.js` makes a mouse of them, `play_mouse.js` reads a real one, and `play_keys.js` has the keyboards and the row of keys. `play_client.js` tells them whether the right is given (`given`) and whether a touch was meant for the pad (`missed`).
+### In the browser
+
+`play_input.js` reads the fingers and zooms the picture, `play_touchpad.js` makes a mouse of them, `play_mouse.js` reads a real one, and `play_keys.js` has the keyboards and the row of keys. `play_client.js` tells them whether the right is given (`given`) and whether a touch was meant for the pad (`missed`).
+
+While the page says **Tap the picture for sound** or **Click the picture for sound**, the next press starts the sound and the PC hears nothing of it (`forSound`). That goes for one tap or one click of the left button, also when the browser gives no sound for it, as an iPhone does after a slide. Keys and the right button always go to the PC.
+
+A phone's keyboard writes into a text field that nobody sees, and `read` in `play_keys.js` sends what changed there: Backspaces from the PC's caret back to the change, then the new text. Backspace on a phone needs something to delete, so the field begins with a filler the PC never got. Only a Backspace that takes the filler alone counts. An emoji with its skin tone and all that is joined to it, a flag and a keycap each cost one Backspace, as in Chrome and Edge. Three cases stay wrong:
+
+- A text box of Windows or WPF takes some emoji apart. One Backspace leaves a rest there, and the next one takes that.
+- A program that completes text by itself, such as an address bar or Word, has other letters before its caret than the page knows of. A later correction deletes the wrong ones.
+- An Android keyboard's suggestion that only shortens an older word looks like a Backspace, so it takes letters at the PC's caret.
+
+Windows tells a browser of Print Screen only when the key comes up. The page then presses and releases it on the PC, once. With the Windows key held it stays on the watching computer, until the browser's keyboard lock gives the page both in full screen.
+
+`placeBar` counts the room for the small buttons without what a phone's notch and its bottom line take. On an iPhone with a notch that opened the page from its Home Screen and lies sideways without the pad, too little is left beside the picture. The buttons then cover a narrow strip at the picture's right edge.
 
 ### On the PC
 
@@ -255,7 +272,11 @@ In the browser `play_input.js` reads the fingers and zooms the picture, `play_to
 
 Nothing a device holds may stay down when it is gone. A page that holds something sends `hold`. After one second without a word (`Silence`) everything goes up. The same happens when the right is taken, when the page rests, when the picture ends, when the device picks another display, and with `letGo`. Where the device was stopped or fell silent, `InputManager.TakeBack` also drops what it said and Windows has not got yet.
 
+After a silence the page hears `released` and lets go as well (`letGo` in `play_client.js`): the row of keys, the attached keyboard, the fingers, and the mouse with its lock. A key that is still down there only repeats, and a repeat of a key that the page does not hold counts for nothing. So it takes a new press, and one click into the picture locks the mouse again.
+
 Fingers end as canceled, so nothing is tapped. While Alt or the Windows key is held, a tap on Ctrl comes first, since either one alone opens a menu as it goes up.
+
+A crash of PadForge lets go too, and so does an end without closing its window. `InputService.PanicQuiesceOutputs` calls `EndWatchersNow`, which ends every session and sends what waits in the output queue, before the PC gets its sound back. That runs on a thread of its own, and the crash waits half a second for it at most, because a lock it needs may be held for good. What a macro or a Keyboard + Mouse virtual controller holds is not part of it.
 
 ### PadForge knows its own output
 
@@ -263,7 +284,7 @@ The keys and the clicks carry PadForge's stamp (`InputHookManager.OutputTag`), s
 
 A touch has no room for a stamp. `OwnTouch` tells it by the time: a mouse event that Windows made of a touch counts as PadForge's while a finger of PadForge's is down, and for 150 ms after the last one went up. [What a program may do](#what-a-program-may-do) says which controls take none of this.
 
-Security prompts, the lock screen and Ctrl+Alt+Del are out of reach. Windows takes no key or click from a program there.
+Security prompts, the lock screen and Ctrl+Alt+Del are out of reach. Windows takes no key or click from a program there. A key or button that goes up meanwhile waits in the output queue and comes up once Windows takes input again. [Input Pipeline](input-pipeline.md#sendinput-helpers) has the rule, which covers all of PadForge's output.
 
 ---
 
@@ -328,7 +349,7 @@ The page never climbs back by itself. Picking a quality, also the same one again
 
 - A decoder that is less than 5 % too slow is not noticed. `Fastest` helps there.
 - A browser whose `getStats` has no `framesReceived` never steps down.
-- The window that shows another PC has no such step.
+- The window that shows another PC has the same rule (`WatchLoad.cs`), and [one more reason to count a second](#the-picture).
 
 ---
 
@@ -361,6 +382,14 @@ Windows N editions have no Media Foundation before the Media Feature Pack is ins
 
 A loopback of an output is taken after that output's volume wherever the output has no volume control of its own. On such an output that is turned down or muted, `SoundCapture` takes the loopback of all programs instead, which Windows has since Windows 10 version 2004. That sound is at its full level, and it holds what plays on the PC's other outputs too.
 
+Two PCs that watch each other would send the same sound round and round. So while a window here plays another PC's sound (`PlayedHere`) and a linked PC's window listens to this one, the capture is the loopback of all programs but PadForge and those PadForge started (`SoundCapture.OpenWithoutPadForge`). It hears past a mute, and a change of the output does not concern it. `PcSound.Swap` brings it on a thread of its own, and the present capture goes on until the new one has heard for 200 ms. When either side ends, the usual one comes back the same way.
+
+- The change repeats or skips a few tens of milliseconds.
+- When the window comes second, about a quarter of a second goes round once.
+- For as long as both last, everybody who listens hears every output of this PC, without what PadForge's windows and the programs it started play.
+- A browser does not count as a linked PC's window, so a circle through one stays.
+- Windows 10 before version 2004 cannot leave a program out. The usual capture then goes on with the circle in it (`Refuse`). A newer Windows on one of the two PCs is enough to end the circle.
+
 A gap of more than 30 ms is filled with silence. When the default output changes, the capture moves to the new one after 200 ms. With no output, or while one program keeps it for itself, it tries again each second.
 
 ### The PC's own mute
@@ -370,9 +399,9 @@ A gap of more than 30 ms is filled with silence. When the default output changes
 - It mutes the default output that Windows has for games and programs (`Role.Console`). When that changes, the new one is muted and the former has its sound again.
 - An output the user had muted stays theirs. One they turn on meanwhile stays on until nobody watches.
 - An output that was unplugged gets its sound back when it returns.
-- The loopback of an output without a volume control of its own is silent under its mute. `PcSound.PassMute` moves those who listen to the loopback of all programs first. Before Windows 10 version 2004 there is no such way, so that output stays on.
+- The loopback of an output without a volume control of its own is silent under its mute. `PcSound.PassMute` moves those who listen to the loopback of all programs first, unless they have the one without PadForge already. Before Windows 10 version 2004 there is no such way, so that output stays on.
 
-`RemotePlayMutedOutput` in PadForge.xml has the Windows ID of each output PadForge muted, and the file is saved before the output is muted. So the next start turns on what a crash or a power cut left muted. `PcMute.End` runs when PadForge closes, when Windows ends the session and when PadForge crashes, and it waits 1.5 seconds at most.
+`RemotePlayMutedOutput` in PadForge.xml has the Windows ID of each output PadForge muted, and the file is saved before the output is muted. So the next start turns on what a crash or a power cut left muted. `PcMute.End` runs when PadForge closes, when Windows ends the session and when PadForge crashes, there after the devices have [let go](#letting-go). It waits 1.5 seconds at most.
 
 ---
 
@@ -435,7 +464,7 @@ A linked PC that shows the picture itself gets a stream. One that passes on the 
 
 ### The PC that watches
 
-`LinkWatch` is one request, from the first `ask` to its end. It has no thread: whoever shows the picture calls `Tick` every 5 ms. It looks for the other PC every 100 ms while no request runs, and asks again after a connection was lost, with the `resume` token it has.
+`LinkWatch` is one request, from the first `ask` to its end. It has no thread: whoever shows the picture calls `Tick`, every 5 ms while a stream runs and [less often in the other states](#the-picture). It looks for the other PC every 100 ms while no request runs, and asks again after a connection was lost, with the `resume` token it has.
 
 | `LinkWatchState` | Meaning |
 |---|---|
@@ -470,29 +499,51 @@ The watched PC lets go of everything after half a second of silence. A key that 
 
 The thread of `WatchPlayer` calls `LinkWatch.Tick`, decodes and shows. The interface's thread draws none of it. `WatchHost` is a child window of its own, and `WatchCard` presents into it through a swap chain of the flip model without an interval, so no call waits for the display.
 
-1. Up to 64 pictures wait for the decoder. When there is no room, the picture is dropped and a key frame is asked for.
+1. A picture waits a quarter of a second for the decoder at most (`MostWait`). When one has waited longer as another comes, all that wait are thrown away and a key frame is asked for. The picture then jumps to what the other PC shows now.
 2. `WindowsDecoder` is the H.264 decoder that comes with Windows, on the graphics card of the display the window is on. Each picture is copied out of the decoder at once, because some drivers show wrong colors when a shader reads the decoder's own textures.
 3. `WatchPace` shows a picture at once when none has gone for the coming refresh. Otherwise it waits for that refresh, and a newer one takes its place. After 600 in a row with more than 2 ms to spare one is left out, so the picture is a refresh earlier from then on.
 
-`WatchDecoder` leaves the card for the processor when the card has no decoder for that size, or after two failures within a minute. Two more there, and the window says **This PC Cannot Show It**. More than five pictures in a row that bring nothing count as a failure. A fault anywhere else in the picture's thread makes the card anew after a second, ten times in a row at most.
+`WatchDecoder` leaves the card for the processor when the card has no decoder for that size, or after two failures within a minute. More than five pictures in a row that bring nothing count as a failure. What fails because the card's driver started again does not (`StreamGpu.Ended`), so the card decodes again once its driver is back. A fault anywhere else in the picture's thread makes the card anew after a second.
+
+Two ends have the title **This PC Cannot Show It** and words of their own below it. `NoDecoder` comes when the processor failed twice as well, and names Windows' decoder and the Media Feature Pack. `NoGraphics` comes after ten faults of the card in a row, names its driver, and offers **Try Again**.
+
+`WatchLoad` finds out that this PC is slower than the stream, by the rule of [a device that cannot keep up](#a-device-that-cannot-keep-up). A second in which the waiting pictures were thrown away counts as slow too, since what follows up to the next key frame reaches no decoder and is not among the pictures that came. `WatchSession.Most` has what this PC takes from then on, over another request too, until the user picks a quality. PadForge.xml does not keep it.
 
 `WatchSound` opens the PC's default output while sound comes, follows a change of it, and closes it after 2 seconds without a packet. The volume is the window's own, and Windows' mixer stays as it is.
 
-While the window is minimized the other PC hears `rest`, and only `Tick` goes on, 20 times a second. `Resize` tells the other PC of another size half a second after the last change.
+The thread sleeps until something is due (`WatchPlayer.Beat`):
+
+| While | `Tick` comes every |
+|---|---|
+| A stream runs, and in a minimized window until the other PC has heard that the last key is up | 5 ms |
+| The other PC is looked for or asked | 100 ms |
+| Its user is asked, or the window is minimized | 250 ms |
+| It is over | Once an hour, or when something wakes the thread |
+
+A word of the other PC wakes it at once, and so does the window when it is made, minimized or brought back (`LookNow`).
+
+While the window is minimized the other PC hears `rest`. A minimized window names no size, so the picture keeps the one it had. `LinkWatch.Resize` takes the size and the refresh rate of the display under the picture, and the other PC hears of a change half a second after the last one. `WatchPlayer.Moves` says that the picture is on another display.
 
 ### This PC's keyboard and mouse there
 
-`WatchCapture.Start` runs when the left button comes up in the picture. It needs the right on the other PC (`WatchSession.CanControl`), a stream that shows pictures, the window in front, and both hooks (`InputService.HooksForCapture`), which are to be had while the engine runs. From then on `InputCapture` decides about each event of the hooks. [Input Pipeline](input-pipeline.md#the-order-in-the-hooks) has its place among the others that hold keys.
+`WatchCapture.Start` runs when the left button comes up anywhere in the picture, or with Enter when the keyboard is on it. A line above the picture shows that, since the picture's own window covers all that WPF draws on it. In full screen Tab goes to the bar instead. `Start` needs the right on the other PC (`WatchSession.CanControl`), a stream that shows pictures, the window in front, and both hooks (`InputService.HooksForCapture`), which are to be had while the engine runs. When it takes nothing, `WatchSession.Clicked` puts **Windows kept your keyboard and mouse on this PC. Click the picture again.** in the bar. In full screen each click brings the bar with its note, also one without the right to control the other PC, and so does a press by a finger or a pen (`WatchWindow.PressPicture`).
+
+From then on `InputCapture` decides about each event of the hooks. [Input Pipeline](input-pipeline.md#the-order-in-the-hooks) has its place among the others that hold keys.
 
 Windows takes away a hook that waits. So the hook only puts a word into a queue of 64, and the thread `Remote Play keyboard and mouse` says it to the other PC. The mouse's motion comes from Raw Input, in the mouse's own counts, while the hook swallows the pointer's move. The pointer stands still for that reason alone, and PadForge's window hides its shape. When PadForge hangs or crashes there is no lock to undo.
 
-A key belongs to the PC that got its press. One that was down when the capture began comes up here. One that the capture took stays away from this PC until it is up, also when the capture ends before that, and the hooks stay in for it (`NeedsHooks`). A key is known by its place on the keyboard, because another layout or Shift can give it another virtual key before it comes up.
+A key belongs to the PC that got its press. One that was down when the capture began comes up here. One that the capture took stays away from this PC until it is up, also when the capture ends before that, and the hooks stay in for it (`NeedsHooks`). A key is known by its place on the keyboard, because another layout or Shift can give it another virtual key before it comes up. Print Screen has a second place while Alt is held, and Pause while Ctrl is, and each of them counts as one key.
+
+Two kinds of keys need more than that:
+
+- Windows never tells of the release of Hangul and Hanja on a Korean keyboard, or of Eisu, Hiragana and Zenkaku with Alt on a Japanese one. Each press of such a key goes over as a press and a release at once (`HasNoUp`).
+- A handheld's button that types the Windows key and a letter keeps the letter for itself once PadForge has learned it. The Windows key alone would open the Start menu of the PC that has it, so that PC gets a tap in between, the other one a tap of Ctrl (`Mask`). The same goes for Alt and a menu bar.
 
 | `WatchCaptureEnd` | What ended it |
 |---|---|
 | `Shortcut` | Ctrl+Alt+Shift+Z, in any order. The last of the four goes to neither PC. |
 | `OtherWindow` | Another window is in front. |
-| `OtherDesktop` | Windows shows the lock screen, a security prompt or the screen of Ctrl+Alt+Del. |
+| `OtherDesktop` | Windows shows the lock screen, a security prompt or the screen of Ctrl+Alt+Del. The hooks see nothing there, so they forget what was held and look again at what the user holds. |
 | `StreamOver` | The stream is over or stands still. |
 | `NotHeard` | Too much of it did not arrive. |
 | `HookGone` | The hooks are out, because Windows took one away, **Hide Devices from Games** was turned off in Settings or the engine stopped. |
@@ -565,18 +616,18 @@ Every part writes to `SdlDiagLog` under `REMOTE PLAY` and a word of its own. [Lo
 
 | Line | From |
 |---|---|
-| `picture:` | Capture: which way opened a display, and what went wrong |
+| `picture:` | Capture: which way opened a display, what went wrong, and why a display gives no picture |
 | `encoder:` | The encoder's name, size, rate and profile, how long its first picture took, the properties it refused, and why one was given up |
-| `sound:` | Whether it hears the default output or all programs, and what failed |
+| `sound:` | Whether it hears the default output, all programs or all but PadForge, and what failed |
 | `mute:` | An output that could not be muted or turned on |
 | `touch:` | The error with which Windows refused a touch, once for several in a row |
 | `sending:` | The sending thread's errors |
 | `network:` | A port that did not open, a socket's errors |
 | `handshake:`, `closed:` | A fault in PadForge's own code there. A browser that does not connect or goes away writes nothing. |
 | `stream:`, `talk:`, `link:`, `input:` | Faults on Remote Link's side |
-| `watching another PC:` | Each state of a window's request, and the reason of its end |
+| `watching another PC:` | Each state of a window's request, the reason of its end, and what a PC that is too slow takes from then on |
 | `decoder:` | Which decoder a window has, and why one was given up |
-| `watch:`, `speaker:` | Faults of a window's picture and sound, and at the end how many pictures it showed |
+| `watch:`, `speaker:` | Faults of a window's picture and sound. At the end `watch:` has how many pictures were shown and left out, how often waiting ones were thrown away, and how often the thread woke. |
 
 None of these lines has a device's name, address or key. The web listener's line about a pad that went silent says `WEBGP deadline Remote Play` for one of these. The engine's line about any device that goes, `DEV -`, has the pad's name, and that is the watching device's. The Problem Recorder leaves device names and hashes out of a recording.
 
@@ -600,11 +651,13 @@ The tests are in `PadForge.Tests`. None of them opens a real browser, plays or r
 | `RemotePlayMediaTests` | A made-up path that keeps every packet |
 | `RemotePlayPictureTests`, `RemotePlayViewerTests` | Windows' software renderer, made-up encoders and a made-up display |
 | `RemotePlaySoundTests` | A made-up sound |
+| `RemotePlaySoundCircleTests` | Two and three made-up PCs that watch each other in a ring |
 | `RemotePlayMuteTests`, `RemotePlayMuteWiringTests` | Made-up outputs. The second one has a real settings file. |
 | `PcAddressesTests` | Lists of made-up network cards |
 | `RemotePlayHostTests` | Made-up displays, and UDP ports on the loopback address |
 | `RemotePlayLink*Tests`, `LinkServerRemotePlayTests`, `LinkServerLinkedPcTests`, `LinkServerWatchSessionTests` | Two ends in one process, over simulated networks or loopback sockets |
 | `RemotePlayWatchPictureTests`, `RemotePlayWatchPlayerTests`, `RemotePlayWatchSoundTests` | Windows' software renderer, its encoder and its decoder on the processor, a window that is never shown, and a made-up speaker |
+| `RemotePlayWatchLoadTests` | A stream's made-up counts, with the seconds of the page's own test |
 | `WatchSessionTests`, `WatchStoreTests` | The window's words and what is remembered, without a window |
 | `WatchWindowTests`, `WatchWindowsTests`, `WatchWindowPlayerTests` | The window itself, made and never shown |
 | `InputCaptureTests`, `InputCaptureHookTests`, `WatchCaptureTests` | Sequences of the hooks' events, with no hook installed |
@@ -627,7 +680,8 @@ No harness in the repository drives a real browser.
 - One viewer's encoder trouble stays that viewer's.
 - The browser's key travels over HTTPS alone and is kept as a hash. Nothing a page sends goes into a log line of Remote Play.
 - The checks of `Host` and `Origin` in `Judge`.
-- Whatever a device or a watching PC holds goes up when it stops, rests or falls silent.
+- Whatever a device or a watching PC holds goes up when it stops, rests or falls silent, and when PadForge crashes.
+- A linked PC's window never gets back what PadForge's own windows play here.
 - PadForge's own keys, clicks and touches pass its hooks. A new output needs the stamp or a sign of its own.
 - Nothing under the lock of `InputCapture` may wait, since the hook's thread runs through it.
 - A key the capture took stays away from this PC until it is up.
