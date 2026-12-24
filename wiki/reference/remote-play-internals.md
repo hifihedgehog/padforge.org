@@ -1,6 +1,6 @@
 # Remote Play Internals
 
-*How the PC's picture and sound reach a browser and a controller's input comes back: the page and its sockets, the sessions that decide who may watch, capture, encoders, sound, pacing, PadForge's own WebRTC code, and the same stream over Remote Link.*
+*How the PC's picture and sound reach a browser or another PC, and how controllers, fingers, a mouse and a keyboard act on the PC from there: the page and its sockets, the sessions that decide who may watch, capture, encoders, sound, pacing, PadForge's own WebRTC code, the same stream over Remote Link, and the window that shows it.*
 
 This is the developer-side companion to [Remote Play](../features/remote-play.md) (the user guide).
 
@@ -8,20 +8,23 @@ This is the developer-side companion to [Remote Play](../features/remote-play.md
 
 ## Layout
 
-`PadForge.Engine/RemotePlay/` holds what touches no display, no sound output and no window: packets, pacing, WebRTC, and the stream and the talk over Remote Link. `PadForge.App/Services/RemotePlay/` holds capture, encoders, sound, the sessions and the page's routes.
+`PadForge.Engine/RemotePlay/` holds what touches no display, no sound output and no window: packets, pacing, WebRTC, the messages for touch, mouse and keyboard, and the stream and the talk over Remote Link. `PadForge.App/Services/RemotePlay/` holds capture, encoders, sound, the sessions and the page's routes. Its folder `Watch` is the other side, a window that shows another PC.
 
 | Area | Files |
 |---|---|
 | Who may watch | `RemotePlaySessions.cs`, `RemotePlayStore.cs`, `RemotePlayData.cs` |
 | The page on the PC's side | `RemotePlayWeb.cs`, `RemotePlayTalk.cs`, `PageSocket.cs`, `WebControllerServer.cs` (`ServePlayAsync`, `TalkAsync`) |
-| The page in the browser | `WebAssets/play.html`, `WebAssets/js/play_client.js`, `play_picture.js`, `pad_widgets.js`, `pad_fit.js`, `gamepad_map.js`, `fullscreen.js`, `WebAssets/css/pad_widgets.css` |
+| The page in the browser | `WebAssets/play.html`, `WebAssets/js/play_client.js`, `play_picture.js`, `play_input.js`, `play_touchpad.js`, `play_mouse.js`, `play_keys.js`, `pad_widgets.js`, `pad_fit.js`, `gamepad_map.js`, `fullscreen.js`, `WebAssets/css/pad_widgets.css` |
 | Each viewer's stream | `RemotePlayHost.cs`, `RemotePlayStream.cs`, `Picture/StreamViewer.cs`, `Picture/PictureRules.cs` |
 | Capture | `Picture/DisplayStream.cs`, `DisplayPictures.cs`, `DisplayDuplication.cs`, `DisplayGraphicsCapture.cs`, `PictureWork.cs`, `CursorShape.cs`, `StreamGpu.cs` |
 | Encoders | `Picture/HardwareEncoder.cs`, `PictureFeed.cs`, `SoftwareEncoder.cs`, `MediaFoundation.cs`, `H264Headers.cs` |
-| Sound | `Sound/PcSound.cs`, `Sound/SoundCapture.cs` |
+| Sound and the PC's mute | `Sound/PcSound.cs`, `Sound/SoundCapture.cs`, `Sound/PcMute.cs`, `Sound/PcOutputs.cs` |
+| Touch, mouse and keyboard of a device | `RemotePlayInput.cs`, `RemotePlayDesktop.cs`, `Common/Input/TouchOutput.cs`, `PadForge.Engine/RemotePlay/PlayPageInput.cs`, `PlayKeyPlaces.cs`, `PlayTouch.cs`, `PadForge.Engine/Common/OwnTouch.cs` |
 | Packets and pace | `PadForge.Engine/RemotePlay/Media/` |
 | WebRTC | `PadForge.Engine/RemotePlay/Rtc/` |
 | Over Remote Link | `RemotePlayLink.cs`, `PadForge.Engine/RemotePlay/Link/`, `PadForge.Engine/RemoteLink/LinkServer.RemotePlay.cs` |
+| The window that shows another PC | `Watch/`, `Views/WatchWindow.xaml`, `Views/WatchBar.xaml`, `Views/WatchPictureSettings.xaml`, `PadForge.Engine/Common/InputCapture.cs` |
+| The addresses a device opens | `Services/PcAddresses.cs` |
 | Wiring and screens | `InputService.RemotePlay.cs`, `ViewModels/RemotePlayPage.cs`, `ViewModels/RequestItem.cs`, `ViewModels/DashboardViewModel.RemotePlay.cs`, `MainWindow.RemotePlay.cs`, `Views/ExtrasPage.xaml`, `Views/RequestCard.xaml` |
 
 PadForge has no WebRTC library. `Rtc/` is code of its own for one job: it sends one picture and one sound to a browser that came in over the web port. Three packages do the rest. BouncyCastle has the DTLS handshake and the cipher of the link's stream, Concentus has Opus, and NAudio reaches the PC's sound.
@@ -40,7 +43,7 @@ PadForge has no WebRTC library. `Rtc/` is code of its own for one job: it sends 
 8. `RtcPeer` seals each packet and `RtcSocket` sends it.
 9. The browser's reports come back on the same port. They change the rate, and the rate changes the size and the quality of the next pictures.
 
-A controller's input takes another way, the web socket `/play/pad`. It works before the picture starts and after it stops.
+A controller's input takes another way, the web socket `/play/pad`. It works before the picture starts and after it stops. What fingers, a mouse and a keyboard do on the picture comes with the talk, on `/play/socket`.
 
 ---
 
@@ -56,10 +59,17 @@ A controller's input takes another way, the web socket `/play/pad`. It works bef
 | `Remote Play sending` | One for each connection | Above normal | `MediaSender.cs` |
 | `Remote Play network` | One for each address of the PC a browser came in on | Above normal | `RtcSocket.cs` |
 | `Remote Play handshake` | One for each browser, until the handshake is over | Normal | `RtcPeer.cs` |
+| `PadForge.TouchOutput` | One for all devices, from the first touch on | Above normal | `TouchOutput.cs` |
+| `Remote Play watch` | One for each window that shows another PC | Highest | `WatchPlayer.cs` |
+| `Remote Play refresh` | One for each of those windows, a new one on another display | Highest | `WatchDisplay.cs` |
+| `Remote Play speaker` | One for each of those windows | Normal | `WatchSound.cs` |
+| `Remote Play keyboard and mouse` | One for each of those windows, from the first click into its picture on | Above normal | `WatchCapture.cs` |
 
-Each begins with its first user and ends with its last, so none of them runs while nobody watches. The sessions have no thread. Their waits are one-shot timers of a `TimeProvider`, which the tests replace.
+Each begins with its first user and ends with its last, so none of them runs while nobody watches. `PadForge.TouchOutput` alone stays, and it sleeps while no finger is down. The sessions have no thread. Their waits are one-shot timers of a `TimeProvider`, which the tests replace.
 
 Locks go in one order: the one of `RemotePlaySessions`, then a `RemotePlayStream`'s, then the one of `RemotePlayHost` or `PcSound`. The members of `IRemotePlayStream` are called with the sessions' lock held, so none of them may wait. The host never calls the sessions with its own lock held. `MediaSender` has an order of its own: the sender, the line, the rate.
+
+The lock of a `RemotePlayInput` comes after those of the sessions and the stream. Under it only `TouchOutput` and PadForge's output queue are called, and neither waits. On the watching PC the hook's thread takes the lock of `InputCapture` and then the one of `WatchCapture`, which only puts a word into a queue.
 
 ---
 
@@ -112,20 +122,23 @@ The device says:
 |---|---|---|
 | `ask` | `name`, `resume`, `pad`, `view`, `viewer`, `controllers` | The first message. `resume` is the token of a session that dropped. `pad` is the name a page without a key gave its pad. `viewer` and `controllers` come from a linked PC alone. |
 | `offer` | `turn`, `sdp`, `width`, `height`, `fps` | A WebRTC offer, the screen in its own pixels, and the most pictures a second it can show. |
-| `view` | `view` | What the user of the device picked in its menu. |
+| `view` | `view`, `stream` | `view` is what the user of the device picked in its menu. `stream` has the `width` and `height` the picture has room for now and the most pictures a second, its `rate`. A page sends it when the device [cannot keep up](#size-rate-and-pace), a linked PC when its window has another size. |
 | `rest` | `on` | Nobody looks at the page now, or somebody does again. |
+| `pointer` | | The page asks whether the PC shows its pointer. |
+| `touch`, `mouse`, `button`, `wheel`, `key`, `text`, `hold`, `letGo` | | [Touch, mouse and keyboard](#touch-mouse-and-keyboard) has them. |
 | `leave` | | The device stopped. |
 
 The PC says:
 
 | `type` | Fields | Meaning |
 |---|---|---|
-| `waiting` | `pc`, `seconds`, `resume`, `pad`, `view` | A card is up, for that many more seconds. |
+| `waiting` | `pc`, `seconds`, `resume`, `pad`, `view`, `kept` | A card is up, for that many more seconds. `kept` says whether the device is on the PC's list, so the page can say where **Control This PC** is. |
 | `allowed` | The same, with `input` and `displays` | The device may watch. `displays` has an `id`, `width`, `height` and `main` for each display. |
 | `choices` | `pads` | The pads built on this PC. It comes once, after the first message that names a pad. |
 | `answer` | `turn`, `sdp` | The answer to the offer of that number. A page that has made another offer since drops it. |
 | `held` | `on` | Windows keeps the desktop to itself, or no longer. |
 | `input` | `on` | The user changed whether the device may control this PC. |
+| `pointer` | `shown`, `x`, `y` | Whether the PC shows its pointer, and where in the picture it is. It comes when the page asks, and once when a program hides the pointer or shows it again. |
 | `ended` | `why`, `seconds` | It is over, and how long to wait before the next ask. |
 
 `why` is a `RemotePlayEnd` in camel case. `ENDS` in `play_client.js` has the words for each of them, and `RemotePlayPageTests.EveryEnd_HasItsWords` fails when one is missing.
@@ -179,7 +192,7 @@ The waits are measured on a clock nobody can set. A pause alone ends at a time o
 
 The three permissions are `RemotePlayPermission.Ask`, `Always` and `Never`, which the interface calls **Ask Every Time**, **Always Allow** and **Never Allow**.
 
-**Allow** keeps the device as `Ask`, together with the choice in **Let It Control This PC Too**. For a new device that box is ticked at first when its page came over HTTPS, and empty over plain HTTP. For a kept one it is as the user left it. With **Remember for This Device** ticked, **Allow** makes it `Always` and **Don’t Allow** makes it `Never`. A page over plain HTTP brings no key, so nothing of it is kept and its card has no such box.
+**Allow** keeps the device as `Ask`, together with the choice in **Let It Control This PC Too**. For a new device that box is ticked at first when its page came over HTTPS. It is empty over plain HTTP and for a linked PC, since neither brings a key. For a kept one it is as the user left it. With **Remember for This Device** ticked, **Allow** makes it `Always` and **Don’t Allow** makes it `Never`. A page over plain HTTP brings no key, so nothing of it is kept and its card has no such box.
 
 `RequestCard` comes up over whatever the user is doing, so a press on it counts only once the question has stood for the double-click time. While a dialog of PadForge is open the card stays hidden, and its time runs on.
 
@@ -191,9 +204,9 @@ The three permissions are `RemotePlayPermission.Ask`, `Always` and `Never`, whic
 
 `RemotePlayStore` holds at most 32 devices. When it is full, the `Ask` device that has not watched for the longest time makes room. When all 32 are `Always` or `Never`, a new device is allowed and not kept. A browser is found by its key's hash and a linked PC by its fingerprint. Each device has an ID of 12 characters, which is also the name of its pad.
 
-What the device picked in its menu is kept with it (`RemotePlayView`: quality, sound, display, pointer size, fit, pad, pad opacity, and whether the picture starts as the page opens). The PC keeps it because Safari deletes what a page stores after seven days without a visit and leaves the cookie. The names of the values are the same in `RemotePlayView` and in `play_client.js`, and a value of the wrong kind is ignored on both sides.
+What the device picked in its menu is kept with it (`RemotePlayView`: quality, sound, display, pointer size, fit, what a finger does, pad, pad opacity, and whether the picture starts as the page opens). The PC keeps it because Safari deletes what a page stores after seven days without a visit and leaves the cookie. The names of the values are the same in `RemotePlayView` and in `play_client.js`, and a value of the wrong kind is ignored on both sides.
 
-The settings are in [Settings and Serialization](settings-and-serialization.md): `EnableRemotePlay`, `RemotePlayNewController`, `RemotePlayDevices` and `RemotePlayPausedUntil`. They belong to the PC. No profile holds or changes them.
+The settings are in [Settings and Serialization](settings-and-serialization.md): `EnableRemotePlay`, `RemotePlayNewController`, `RemotePlayMute`, `RemotePlayDevices` and `RemotePlayPausedUntil`, and with them two lists PadForge keeps for itself, `RemotePlayMutedOutput` and `RemotePlayPcs`. They belong to the PC. No profile holds or changes them.
 
 ---
 
@@ -204,6 +217,53 @@ A device's pad is a `WebControllerDevice` like any pad of the web controller, wi
 `RemotePlaySessions.OpenPad` rules on it. A device with a key needs the key too. A device that is kept and not blocked has its pad also while it neither asks nor watches, unless the user's last word on it was a no or a stop. A new one gets it with the picture. No pad opens while Remote Play is off or paused.
 
 `InputService.GiveWatchersControllers` is **Automatic Virtual Controller**. Each controller of a device that watches gets one turn for each session. When no virtual controller uses it, it gets a new Xbox 360 one. A controller the user takes off its virtual controller stays off until its device starts to watch again. A full list of virtual controllers costs no turn: the controller waits for a free place. Everybody gets a new turn at the end of a profile switch and when the setting is turned on. Nothing takes such a virtual controller away again.
+
+---
+
+## Touch, mouse and keyboard
+
+What somebody does on the picture comes as messages of the talk. Places run from 0 to 65,535 across the picture and down it, so nobody needs the other side's resolution.
+
+| `type` | Fields | Meaning |
+|---|---|---|
+| `touch` | `at` | What fingers did at one moment, each as `[finger, phase, x, y]`. A finger has a number from 0 to 9. The phase is 0 for down, 1 for a move, 2 for up and 3 for canceled. |
+| `mouse` | `x`, `y` or `dx`, `dy` | The pointer goes to a place, or moves by the mouse's own counts. |
+| `button` | `button`, `on` | The browser's numbers: 0 left, 1 middle, 2 right, 3 back, 4 forward. |
+| `wheel` | `x`, `y` | 120 to a notch, above 0 to the right and away from the user. |
+| `key` | `code`, `on` | A key by its place on the keyboard, the browser's `KeyboardEvent.code`. |
+| `text` | `text` | Characters without a key, as a phone's keyboard gives them. |
+| `hold` | | Something is still down. It comes every 250 ms while that is so. |
+| `letGo` | | The page was left, so everything goes up. |
+
+`PlayPageInput.Give` reads them and drops what cannot be. `PlayKeyPlaces` has the scan code of each `code`, without Power, Sleep and WakeUp.
+
+In the browser `play_input.js` reads the fingers and zooms the picture, `play_touchpad.js` makes a mouse of them, `play_mouse.js` reads a real one, and `play_keys.js` has the keyboards and the row of keys. `play_client.js` tells them whether the right is given (`given`) and whether a touch was meant for the pad (`missed`).
+
+### On the PC
+
+`RemotePlayInput` does what they say, on the display the device sees. Each connection has one (`RemotePlayStream.Input`). It counts while `On`: the user lets the device control this PC, its connection is there, and somebody looks at the page (`RemotePlaySessions.Reach`).
+
+- Fingers go to `TouchOutput`. Windows takes a touch in frames, and each one holds every finger that is down. All devices share the ten fingers that one program has. A finger that keeps still is said again every 100 ms, or Windows ends its touch. While 32 frames wait, no further finger goes down.
+- The mouse, keys and text go into the queue that all of PadForge's keys and clicks wait in, so their order is kept. While 262,144 events wait there, a device adds none but ups.
+- A key goes by its scan code, and Windows finds what the layout of the window in front has at that place. A few places are another key to Windows when a program names them, the right Shift and Num Lock for example. Those go by their virtual keys.
+- A character goes as itself. While the device holds Ctrl, Alt or the Windows key it goes as its key, because a program takes Ctrl+C from two keys only.
+- While a program hides the pointer, a place does nothing, since a game would turn its view by the way to that place. The page hears of it (`pointer`). A click then locks the mouse in the browser, and the page sends `dx` and `dy`.
+
+`RemotePlayDesktop` is what Windows says of the desktop: where a display is, whether the pointer shows, and the layout. A test has one of its own.
+
+### Letting go
+
+Nothing a device holds may stay down when it is gone. A page that holds something sends `hold`. After one second without a word (`Silence`) everything goes up, and so it does when the right is taken, when the page rests, when the picture ends, when the device picks another display, and with `letGo`. Where the device was stopped or fell silent, `InputManager.TakeBack` also drops what it said and Windows has not got yet.
+
+Fingers end as canceled, so nothing is tapped. While Alt or the Windows key is held, a tap on Ctrl comes first, since either one alone opens a menu as it goes up.
+
+### PadForge knows its own output
+
+The keys and the clicks carry PadForge's stamp (`InputHookManager.OutputTag`), so its hooks pass them, and they never come back as input of a mapping. Their cause is `OutputCause.Watching`, which counts as the user's own, so they also reach a program that runs as administrator.
+
+A touch has no room for a stamp. `OwnTouch` tells it by the time: a mouse event that Windows made of a touch counts as PadForge's while a finger of PadForge's is down, and for 150 ms after the last one went up. [What a program may do](#what-a-program-may-do) says which controls take none of this.
+
+Security prompts, the lock screen and Ctrl+Alt+Del are out of reach. Windows takes no key or click from a program there.
 
 ---
 
@@ -247,9 +307,28 @@ A capture that is lost is opened again at once. When that fails, the next try co
 
 These are upper bounds. The picture is never larger than the display or than the device's screen, and no more pictures go out than the device can show.
 
+The most bits a second follow the picture's size too (`QualityLimits.RateOf`): 0.2 bits for each pixel of each picture, 0.4 for `Best`, at least 1 Mbit/s and never more than in the table above. At 60 pictures a second that is:
+
+| The picture | `Fastest` | `Balanced` | `Best` |
+|---|---|---|---|
+| 1280x720 | 10 Mbit/s | 11.1 Mbit/s | 22.1 Mbit/s |
+| 1920x1080 | Not sent | 20 Mbit/s | 49.8 Mbit/s |
+
 `PicturePace` decides when a picture goes. A change goes at once. A display that stands still gets repeats after 100 ms, until the picture is sharp or 2 seconds have passed. After that nothing is sent until something changes.
 
 `PictureLines` picks the size for the rate: 2160, 1440, 1080, 720, 540 or 360 lines, at 0.045 bit a pixel. Fewer lines come after one second of too little rate in motion, more after five seconds of enough. `PictureRate` corrects what the encoder is asked for by what came out of it. `PictureQp` picks how coarse each picture of the software encoder is, since that one takes a number and follows no rate.
+
+### A device that cannot keep up
+
+The network can be fine while the device's decoder is too slow, and then the picture comes later and later. The browser alone sees that. `look` in `play_picture.js` compares once a second how many pictures came with how many were decoded. A second counts when more than 20 came, fewer than 95 % of them were decoded, and nothing was lost on the way.
+
+After three such seconds in a row the page asks for less: 60 pictures a second where more than 75 came, else the next smaller picture of 1440, 1080, 720 or 540 lines, on the shorter side. A new size has three seconds before the count begins again. The PC hears it as the `stream` of a `view` message, and `RemotePlayStream.Fit` changes what the viewer gets.
+
+The page never climbs back by itself. Picking a quality, also the same one again, asks for the full picture (`pick` in `play_client.js`). Nothing of it is saved, so a page that is loaded again starts with the full picture as well.
+
+- A decoder that is less than 5 % too slow is not noticed. `Fastest` helps there.
+- A browser whose `getStats` has no `framesReceived` never steps down.
+- The window that shows another PC has no such step.
 
 ---
 
@@ -283,6 +362,17 @@ Windows N editions have no Media Foundation before the Media Feature Pack is ins
 A loopback of an output is taken after that output's volume wherever the output has no volume control of its own. On such an output that is turned down or muted, `SoundCapture` takes the loopback of all programs instead, which Windows has since Windows 10 version 2004. That sound is at its full level, and it holds what plays on the PC's other outputs too.
 
 A gap of more than 30 ms is filled with silence. When the default output changes, the capture moves to the new one after 200 ms. With no output, or while one program keeps it for itself, it tries again each second.
+
+### The PC's own mute
+
+`PcMute` is **Mute This PC While Streaming** (`RemotePlayMute`). The PC is to be mute while the setting is on and any session is not `Waiting`, so also while a dropped connection may come back. Each piece of news brings a turn: a session, the setting, another default output, one that is back, or one whose sound was turned on. A turn looks at the outputs as they are now and makes them as they should be. The turns run one after the other and off the interface's thread. An output that refuses, as one that was just plugged in does for a moment, is asked five times, 200 ms apart.
+
+- It mutes the default output that Windows has for games and programs (`Role.Console`). When that changes, the new one is muted and the former has its sound again.
+- An output the user had muted stays theirs. One they turn on meanwhile stays on until nobody watches.
+- An output that was unplugged gets its sound back when it returns.
+- The loopback of an output without a volume control of its own is silent under its mute. `PcSound.PassMute` moves those who listen to the loopback of all programs first. Before Windows 10 version 2004 there is no such way, so that output stays on.
+
+`RemotePlayMutedOutput` in PadForge.xml has the Windows ID of each output PadForge muted, and the file is saved before the output is muted. So the next start turns on what a crash or a power cut left mute. `PcMute.End` runs when PadForge closes, when Windows ends the session and when PadForge crashes, and it waits 1.5 seconds at most.
 
 ---
 
@@ -325,7 +415,7 @@ A peer has 8 seconds to connect and ends after 10 seconds of silence. When none 
 
 ## Over Remote Link
 
-Two paired PCs can carry the same stream without a browser. The code answers such a request on the PC that is watched. No part of the app makes one: nothing calls `LinkServer.OpenTalk`.
+Two paired PCs carry the same stream without a browser. `LinkWatch` asks on the PC that watches, and `RemotePlayLink` answers on the one that is watched.
 
 Both PCs have to know Remote Play. A PC says so in the third byte of its Remote Link capabilities, and an older one is never sent anything of it.
 
@@ -339,13 +429,100 @@ It has datagrams of a kind of its own, 13 (`LinkStream`, `LinkCarrier`). Each is
 
 It takes the direct way alone. A relay never carries a picture, because the picture would stand in front of the controllers and of the offers that end the relayed state.
 
-`RemotePlayLink` answers on the PC that is watched. A linked PC that shows the picture itself gets a stream. One that passes on the page of a browser behind it gets the talk alone, and that browser connects to this PC directly.
+A linked PC that shows the picture itself gets a stream. One that passes on the page of a browser behind it gets the talk alone, and that browser connects to the watched PC directly. PadForge's own window asks for the stream. The app itself passes no page on.
 
-<!-- GAP: the window that watches another PC. What goes here: who opens the talk (LinkServer.OpenTalk), LinkWatch and its states, StreamReceiver, SoundQueue, the window's threads, its decoder and its fallbacks. -->
+### The PC that watches
+
+`LinkWatch` is one request, from the first `ask` to its end. It has no thread: whoever shows the picture calls `Tick` every 5 ms. It looks for the other PC every 100 ms while no request runs, and asks again after a connection was lost, with the `resume` token it has.
+
+| `LinkWatchState` | Meaning |
+|---|---|
+| `Unlinked` | There is no connection with that PC now. It goes on when there is one. |
+| `Unsupported` | That PC's PadForge does not know Remote Play. |
+| `Searching` | Only a relay reaches that PC. A direct way is asked for at once and looked for. |
+| `NoPath` | The same after 10 seconds. The search goes on. |
+| `Asking` | The request is on its way. An answer has to come within 10 seconds. |
+| `Waiting` | A card is up on the other PC. |
+| `Starting` | Allowed, and no picture is there yet. |
+| `Watching` | Pictures come. |
+| `Interrupted` | Nothing came for a second. After another one it asks again, for two minutes. |
+| `Ended` | It is over. `Why` has the other PC's word, or `lost` or `failed`. |
+
+`StreamReceiver` does a browser's part for `MediaSender`: it puts the packets in order, asks for those that are missing, and sends the lists that `RateControl` works from. `SoundQueue` stands between the network and the speaker. It takes one sample more or less of each 480 as the packets come early or late, so the delay stays short and the two PCs' clocks may differ.
+
+### Touch, mouse and keyboard between two PCs
+
+A PC that shows the picture itself sends them in the stream's own datagrams (`PlayInputSender`, `PlayInputReceiver`), where nothing stands in front of them. For a page that is passed on they go beside the talk's messages (`LinkTalkInput`). Both ways end in the `RemotePlayInput` of the device.
+
+A message has up to 64 events, all motion of the mouse so far, and where each finger is. It carries every event that the other PC has not heard yet, so the next one that arrives makes up for all that were lost. What is new goes out again after 10, 20 and 40 ms. Motion goes every 4 ms at most, and while something is held a sign of life goes every 100 ms.
+
+The watched PC lets go of everything after half a second of silence. A key that is still held when the other PC is back goes down again, and a finger does not, since it would touch a second time. When 63 events wait to be heard, the watching PC ends the capture.
 
 ---
 
-## The port and the firewall
+## The window that shows another PC
+
+`WatchWindows` has one `WatchWindow` for each PC. The **Watch** buttons open it (`MainWindow.RemotePlay.cs`), and they are there while the other PC is connected and `LinkServer.KnowsRemotePlay` says yes. `WatchSession` is the window without a window: where the request stands, the words for that, and what the user picked. All of it runs on the interface's thread, so a test needs no window. PadForge closes its windows before its last save.
+
+### The picture
+
+The thread of `WatchPlayer` calls `LinkWatch.Tick`, decodes and shows. The interface's thread draws none of it. `WatchHost` is a child window of its own, and `WatchCard` presents into it through a swap chain of the flip model without an interval, so no call waits for the display.
+
+1. Up to 64 pictures wait for the decoder. When there is no room, the picture is dropped and a key frame is asked for.
+2. `WindowsDecoder` is the H.264 decoder that comes with Windows, on the graphics card of the display the window is on. Each picture is copied out of the decoder at once, because some drivers show wrong colors when a shader reads the decoder's own textures.
+3. `WatchPace` shows a picture at once when none has gone for the coming refresh. Otherwise it waits for that refresh, and a newer one takes its place. After 600 in a row with more than 2 ms to spare one is left out, so the picture is a refresh earlier from then on.
+
+`WatchDecoder` leaves the card for the processor when the card has no decoder for that size, or after two failures within a minute. Two more there, and the window says **This PC Cannot Show It**. More than five pictures in a row that bring nothing count as a failure. A fault anywhere else in the picture's thread makes the card anew after a second, ten times in a row at most.
+
+`WatchSound` opens the PC's default output while sound comes, follows a change of it, and closes it after 2 seconds without a packet. The volume is the window's own, and Windows' mixer stays as it is.
+
+While the window is minimized the other PC hears `rest`, and only `Tick` goes on, 20 times a second. `Resize` tells the other PC of another size half a second after the last change.
+
+### This PC's keyboard and mouse there
+
+`WatchCapture.Start` runs when the left button comes up in the picture. It needs the right on the other PC (`WatchSession.CanControl`), a stream that shows pictures, the window in front, and both hooks (`InputService.HooksForCapture`), which are to be had while the engine runs. From then on `InputCapture` decides about each event of the hooks. [Input Pipeline](input-pipeline.md#the-order-in-the-hooks) has its place among the others that hold keys.
+
+Windows takes away a hook that waits. So the hook only puts a word into a queue of 64, and the thread `Remote Play keyboard and mouse` says it to the other PC. The mouse's motion comes from Raw Input, in the mouse's own counts, while the hook swallows the pointer's move. The pointer stands still for that reason alone, and PadForge's window hides its shape. When PadForge hangs or crashes there is no lock to undo.
+
+A key belongs to the PC that got its press. One that was down when the capture began comes up here. One that the capture took stays away from this PC until it is up, also when the capture ends before that, and the hooks stay in for it (`NeedsHooks`). A key is known by its place on the keyboard, because another layout or Shift can give it another virtual key before it comes up.
+
+| `WatchCaptureEnd` | What ended it |
+|---|---|
+| `Shortcut` | Ctrl+Alt+Shift+Z, in any order. The last of the four goes to neither PC. |
+| `OtherWindow` | Another window is in front. |
+| `OtherDesktop` | Windows shows the lock screen, a security prompt or the screen of Ctrl+Alt+Del. |
+| `StreamOver` | The stream is over or stands still. |
+| `NotHeard` | Too much of it did not arrive. |
+| `HookGone` | The hooks are out, because Windows took one away, **Hide Devices from Games** was turned off in Settings or the engine stopped. |
+| `OtherCapture` | Another of PadForge's windows took them. |
+| `Asked` | The window closes, loses the focus or shows words in place of the picture, or the other PC took the right back. |
+
+Its limits:
+
+- Ctrl+Alt+Del and Windows+L act on this PC and end the capture. Ctrl+Shift+Esc opens the Task Manager of the other one.
+- A key whose keyboard is unplugged while it is down keeps the hooks in until its next press.
+- Windows still counts five taps of Shift here and may offer Sticky Keys.
+- Num Lock acts on both PCs, because this PC's Num Lock decides what the keys of its number pad are.
+- A Z with Ctrl or Alt held waits 40 ms for the rest of the shortcut.
+- What a controller types through its mapping goes on working here, since PadForge's own output passes.
+- An N edition of Windows shows no other PC before the Media Feature Pack is installed.
+
+### What is remembered
+
+`WatchStore` keeps the picks, the volume and the window's place for each PC, by its fingerprint and without its name. PadForge.xml has them as `RemotePlayPcs`. It holds 32 PCs, and a new one past that takes the place of the one that was watched the longest ago. Problem recordings leave the fingerprints out.
+
+---
+
+## The address, the port and the firewall
+
+`PcAddresses.Read` finds the two addresses that PadForge shows.
+
+- `Network` is for devices in the same network: the address of an Ethernet or Wi-Fi card that has a router and is not ZeroTier's. Where there are several, the one the way to the internet uses comes first. So a VPN on the PC does not put its own address there.
+- `ZeroTier` is the address of the first ZeroTier card, or null.
+
+`WebControllerServer` reads them when it starts, and again half a second after Windows' last word of a change (`FollowAddresses`). Its listener takes every address all the time. The Connect card shows `Url`, and with a ZeroTier address it has a choice above its steps (`HasZeroTier`, `IsAway`), which nothing saves.
+
+Nothing else differs for a device that comes through ZeroTier. The picture goes to the address its page came in on, inside that network. A browser has a cookie for each address, so the same phone has a key and a row on the **Devices** card for each of the two.
 
 The picture leaves from the web port's number on UDP, on the address the page came in on. The page itself has the same number on TCP.
 
@@ -370,9 +547,11 @@ A profile holds a web port too. `DashboardViewModel.TakeProfileWebPort` takes it
 
 ## What a program may do
 
-The switch asks the user first when a program turns it on. Turning it off asks nothing, and neither does a new **Web Controller Port**: a control whose reason is the network asks only when it is turned on (`AssistantCatalog.AskFor`). The address, **Automatic Virtual Controller**, **Pause**, **Stop All** and each **Stop** are free. What gives a right belongs to the user: the answers on a card, **Resume**, **Stop and Block** and everything on the **Devices** card. `PadForge.Tests/ReachSnapshot.json` lists the class of each control.
+The switch asks the user first when a program turns it on. Turning it off asks nothing, and neither does a new **Web Controller Port**: a control whose reason is the network asks only when it is turned on (`AssistantCatalog.AskFor`). The address, **Automatic Virtual Controller**, **Mute This PC While Streaming**, **Pause**, **Stop All** and each **Stop** are free. What gives a right belongs to the user: the answers on a card, **Resume**, **Stop and Block** and everything on the **Devices** card. `PadForge.Tests/ReachSnapshot.json` lists the class of each control.
 
-Two guards back that up. A control that gives a right carries `common:OwnOutputGuard.Refuses="True"`. `ProgramInputGate` then leaves out clicks and keys that PadForge itself makes, while a program drives PadForge, while a device of Remote Play has a pad here, while one that watches may control this PC, and for 3 seconds after PadForge's own touch. Without it, a phone's pad with a mouse mapping could press **Allow** for the next phone.
+A program may press **Watch** for a paired PC, and **Watch Again** in its window, after the user said yes. The click into the picture, which gives this PC's keyboard and mouse to the other one, is the user's alone (`Watch_Picture`). The sound, the picture's settings, full screen and **Stop** are free.
+
+Two guards back that up. A control that gives a right carries `common:OwnOutputGuard.Refuses="True"`. `ProgramInputGate.RefusesOwnOutputNow` then leaves out each click, key and turn of the wheel that PadForge itself makes, while a program drives PadForge and while a device of Remote Play has a pad here or may control this PC, and for 3 seconds after that. A touch of PadForge's own is left out as long. A typed character carries no stamp, so in that time none counts at such a control, whoever typed it (`RefusesTextNow`). Without this a phone could press **Allow** for the next phone.
 
 A program that undoes its own changes cannot turn Remote Play on again that way: `AssistantUndo.UndoNewestOf` refuses the undo. **Undo** on the **Activity** card is the user's own press and puts everything back. See [Driving PadForge with a Program](../features/automation.md).
 
@@ -387,10 +566,15 @@ Every part writes to `SdlDiagLog` under `REMOTE PLAY` and a word of its own. [Lo
 | `picture:` | Capture: which way opened a display, and what went wrong |
 | `encoder:` | The encoder's name, size, rate and profile, the properties it refused, and why one was given up |
 | `sound:` | Whether it hears the default output or all programs, and what failed |
+| `mute:` | An output that could not be muted or turned on |
+| `touch:` | The error with which Windows refused a touch, once for several in a row |
 | `sending:` | The sending thread's errors |
 | `network:` | A port that did not open, a socket's errors |
 | `handshake:`, `closed:` | A fault in PadForge's own code there. A browser that does not connect or goes away writes nothing. |
-| `stream:`, `talk:`, `link:` | Faults on Remote Link's side |
+| `stream:`, `talk:`, `link:`, `input:` | Faults on Remote Link's side |
+| `watching another PC:` | Each state of a window's request, and the reason of its end |
+| `decoder:` | Which decoder a window has, and why one was given up |
+| `watch:`, `speaker:` | Faults of a window's picture and sound, and at the end how many pictures it showed |
 
 None of these lines has a device's name, address or key. The web listener's line about a pad that went silent says `WEBGP deadline Remote Play` for one of these. The engine's line about any device that goes, `DEV -`, has the pad's name, and that is the watching device's. The Problem Recorder leaves device names and hashes out of a recording.
 
@@ -398,7 +582,7 @@ None of these lines has a device's name, address or key. The web listener's line
 
 ## Tests
 
-The tests are in `PadForge.Tests`. None of them opens a real browser, plays or records a sound, or touches the desktop. The table names files. Two of them hold a part of a class with another name, which matters for a test filter: `RemotePlayControllerTests.cs` is `RemotePlayWiringTests`, and `LinkServerRemotePlayTests.cs` is `LinkServerTests`.
+The tests are in `PadForge.Tests`. None of them opens a real browser, plays or records a sound, or touches the desktop. The table names files. Some of them hold a part of a class with another name, which matters for a test filter. `RemotePlayControllerTests.cs`, `RemotePlayMuteWiringTests.cs` and `RemotePlayWatchWiringTests.cs` are `RemotePlayWiringTests`. `LinkServerRemotePlayTests.cs`, `LinkServerLinkedPcTests.cs` and `LinkServerWatchSessionTests.cs` are `LinkServerTests`.
 
 | File | What it runs on |
 |---|---|
@@ -406,18 +590,27 @@ The tests are in `PadForge.Tests`. None of them opens a real browser, plays or r
 | `RemotePlayWebTests` | The real listener on the loopback address |
 | `PageSocketTests` | A made-up socket that behaves as `HttpListener`'s does, and real ones on the loopback address |
 | `RemotePlayPageTests` | The page's own scripts in the Jint interpreter, with made-up elements, sockets, video, clock and storage |
+| `PlayPageTouchTests`, `PlayPageTouchpadTests`, `PlayPageMouseTests`, `PlayPageKeysTests` | One script each in Jint, on the elements and events of `PageScript` |
+| `PlayPageInputTests` | The page's messages as text |
+| `RemotePlayInputTests`, `TouchOutputTests` | A made-up desktop and a made-up screen, which write down what they get |
 | `RemotePlayRtcTests` | The RFCs' test vectors, and a whole connection on loopback |
 | `RemotePlayRateTests` | Simulated networks and time |
 | `RemotePlayMediaTests` | A made-up path that keeps every packet |
 | `RemotePlayPictureTests`, `RemotePlayViewerTests` | Windows' software renderer, made-up encoders and a made-up display |
 | `RemotePlaySoundTests` | A made-up sound |
+| `RemotePlayMuteTests`, `RemotePlayMuteWiringTests` | Made-up outputs. The second one has a real settings file. |
+| `PcAddressesTests` | Lists of made-up network cards |
 | `RemotePlayHostTests` | Made-up displays, and UDP ports on the loopback address |
-| `RemotePlayLink*Tests`, `LinkServerRemotePlayTests` | Two ends in one process, over simulated networks or loopback sockets |
+| `RemotePlayLink*Tests`, `LinkServerRemotePlayTests`, `LinkServerLinkedPcTests`, `LinkServerWatchSessionTests` | Two ends in one process, over simulated networks or loopback sockets |
+| `RemotePlayWatchPictureTests`, `RemotePlayWatchPlayerTests`, `RemotePlayWatchSoundTests` | Windows' software renderer, its encoder and its decoder on the processor, a window that is never shown, and a made-up speaker |
+| `WatchSessionTests`, `WatchStoreTests` | The window's words and what is remembered, without a window |
+| `WatchWindowTests`, `WatchWindowsTests`, `WatchWindowPlayerTests` | The window itself, made and never shown |
+| `InputCaptureTests`, `InputCaptureHookTests`, `WatchCaptureTests` | Sequences of the hooks' events, with no hook installed |
 | `RemotePlayWiringTests`, `RemotePlayControllerTests` | `InputService` with stand-ins |
 | `RemotePlaySettingsPageTests`, `RequestCardTests` | The page's view model and the request card, with real sessions on a clock the test turns |
 | `RemotePlaySignsTests` | The title bar's mark, the tray icon and its menu, and the note over a game on a display far off the real ones |
 
-`TestHostFences.cs` closes what a test must not reach: the desktop's input, the screen, Media Foundation, the sound devices, the firewall and the network outside the PC. A part that is new needs its own seam or fence. What exists: the constructor of `RemotePlayHost` takes the displays, the viewer's way to a display and the sound, `StreamViewer.EncoderMaker` makes the encoders, `RemotePlaySessions` takes a `TimeProvider`, and `InputService` has `PlaySessions` and `PlayFirewall`.
+`TestHostFences.cs` closes what a test must not reach: the desktop's input, the screen, Media Foundation, the sound devices, the firewall and the network outside the PC. A part that is new needs its own seam or fence. What exists: the constructor of `RemotePlayHost` takes the displays, the viewer's way to a display, the sound, the touches and the desktop, `EncoderMaker` makes the encoders and `DecoderMaker` the window's decoders, `RemotePlaySessions` takes a `TimeProvider`, `InputService` has `PlaySessions`, `PlayFirewall` and `PlayOutputs`, and `WebControllerServer` has `Addresses`.
 
 No harness in the repository drives a real browser.
 
@@ -425,24 +618,23 @@ No harness in the repository drives a real browser.
 
 ## What must not break
 
-- While nobody watches there is no thread of Remote Play, no capture, no encoder and no open UDP port. All that may run is a one-shot timer, a card's or a pause's for example.
+- While nobody watches there is no capture, no encoder, no open UDP port and no thread of Remote Play but the one for touches, which sleeps. All that may run is a one-shot timer, a card's or a pause's for example.
 - The lock order, and no waiting in a member of `IRemotePlayStream`.
 - No token goes to the socket inside a `PageSocket`.
 - The capture keeps a device of its own.
 - One viewer's encoder trouble stays that viewer's.
 - The browser's key travels over HTTPS alone and is kept as a hash. Nothing a page sends goes into a log line of Remote Play.
 - The checks of `Host` and `Origin` in `Judge`.
+- Whatever a device or a watching PC holds goes up when it stops, rests or falls silent.
+- PadForge's own keys, clicks and touches pass its hooks. A new output needs the stamp or a sign of its own.
+- Nothing in `InputCapture` calls Windows or waits, since the hook's thread runs through it.
+- A key the capture took stays away from this PC until it is up.
+- An output is muted only after `RemotePlayMutedOutput` with its ID is on the disk.
 - Each control that gives a right refuses PadForge's own output and belongs to the user in the reach catalog.
-- `RemotePlayWeb.Files` follows what `play.html` links, `ENDS` follows `RemotePlayEnd`, and `play_client.js` has the names of `RemotePlayView`.
+- `RemotePlayWeb.Files` follows what `play.html` links, `ENDS` and `WatchSession.Ends` follow `RemotePlayEnd`, and `play_client.js` has the names of `RemotePlayView`.
 - No packet number goes out with two texts under one SRTP key.
 - A stream never takes a relay.
 - A profile leaves the port in use alone while Remote Play is on, and is still saved with its own.
-
-<!-- GAP: touch, mouse and keyboard from a watching device. What goes here: the messages behind the input flag (PlayPageInput, play_input.js), RemotePlayInput, TouchOutput and its thread, the release of what is held down when a device goes away, and Consume Mapped Inputs. Their tests go into the table above: PlayPageTouchTests with PageScript.cs, RemotePlayInputTests, RemotePlayLinkInputTests, TouchOutputTests. -->
-
-<!-- GAP: the mute of this PC while somebody watches. What goes here: which outputs are muted, who sets them back, and what follows a crash. -->
-
-<!-- GAP: play from outside the home network. What goes here: how a device finds the PC and which way the picture takes. -->
 
 <!-- GAP: the "Last updated" line of this page. -->
 
@@ -452,6 +644,7 @@ No harness in the repository drives a real browser.
 
 - [Remote Play](../features/remote-play.md): the user guide for this feature.
 - [Services Layer](services-layer.md): `InputService` and the web listener.
+- [Input Pipeline](input-pipeline.md): the hooks and the queue that the keys and clicks of a watching device go through.
 - [Remote Link Internals](remote-link-internals.md): the link that a stream between two PCs runs beside.
 - [Screen Color Internals](screen-color-internals.md): the lighting's screen capture, which shares the display with Remote Play.
-- [Settings and Serialization](settings-and-serialization.md): the four settings and the kept devices.
+- [Settings and Serialization](settings-and-serialization.md): the settings, the kept devices and the PCs that were watched.
