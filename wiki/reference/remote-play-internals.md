@@ -207,6 +207,8 @@ The three permissions are `RemotePlayPermission.Ask`, `Always` and `Never`, whic
 
 `RemotePlayStore` holds at most 32 devices. When it is full, the `Ask` device that has not watched for the longest time makes room. When all 32 are `Always` or `Never`, a new device is allowed and not kept. A browser is found by its key's hash and a linked PC by its fingerprint. Each device has an ID of 12 characters, which is also the name of its pad.
 
+The page says a name each time it asks, and a kept browser takes it (`RemotePlaySessions.NameOf`). It keeps the one it has when the page gives none, or gives only the kind of device that already stands behind a person's name, since Safari forgets the name typed on the page. A blocked browser and a linked PC keep theirs. An iPad and an iPhone that asks for desktop websites both say that they are a Mac. `deviceName` in `js/play_client.js` tells them apart by the shape of the screen.
+
 What the device picked in its menu is kept with it (`RemotePlayView`: quality, sound, display, pointer size, fit, what a finger does, pad, pad opacity, and whether the picture starts as the page opens). The PC keeps it because Safari deletes what a page stores after seven days without a visit and leaves the cookie. The names of the values are the same in `RemotePlayView` and in `play_client.js`, and a value of the wrong kind is ignored on both sides.
 
 The settings are in [Settings and Serialization](settings-and-serialization.md): `EnableRemotePlay`, `RemotePlayNewController`, `RemotePlayMute`, `RemotePlayDevices` and `RemotePlayPausedUntil`, and with them two lists PadForge keeps for itself, `RemotePlayMutedOutput` and `RemotePlayPcs`. They belong to the PC. No profile holds or changes them.

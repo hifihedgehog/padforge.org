@@ -132,7 +132,7 @@ Up to three devices can wait at once. The card then says which one you see, such
 
 After **Don’t Allow** the device has to wait before it can ask again, 30 seconds at first and twice as long after each further no. Its button counts down: **Ask Again in 0:30**.
 
-The name on the card is the device's model or its kind, such as iPhone. If you typed a name under **Your Name** on the [Web Controller](../guides/web-controller.md)'s page in the same browser, that name comes first. A device on the list of [your devices](#your-devices) keeps the name it came with the first time.
+The name on the card is the device's model or its kind, such as iPhone. If you typed a name under **Your Name** on the [Web Controller](../guides/web-controller.md)'s page in the same browser, that name comes first. A device that comes back under another name gets that name on the list of [your devices](#your-devices) too.
 
 ---
 
