@@ -517,10 +517,10 @@ Its limits:
 
 `PcAddresses.Read` finds the two addresses that PadForge shows.
 
-- `Network` is for devices in the same network: the address of an Ethernet or Wi-Fi card that has a router and is not ZeroTier's. Where there are several, the one the way to the internet uses comes first. So a VPN on the PC does not put its own address there.
+- `Network` is for devices in the same network: the IPv4 address of an Ethernet or Wi-Fi card that has a router (`PcCard.HasRouter`, by IPv4 or by IPv6) and is not ZeroTier's. Where there are several, the one the way to the internet uses comes first. So a VPN on the PC does not put its own address there. Without such a card, as on a mobile connection, it is the address the way to the internet uses, and `localhost` without any network.
 - `ZeroTier` is the address of the first ZeroTier card, or null.
 
-`WebControllerServer` reads them when it starts, and again half a second after Windows' last word of a change (`FollowAddresses`). Its listener takes every address all the time. The Connect card shows `Url`, and with a ZeroTier address it has a choice above its steps (`HasZeroTier`, `IsAway`), which nothing saves.
+`WebControllerServer` reads them as it starts, once more half a second later, since a network that came up meanwhile was told to nobody, and again half a second after Windows' last word of a change (`FollowAddresses`). Its listener takes every address all the time. The Connect card shows `Url`, and with a ZeroTier address it has a choice above its steps (`HasZeroTier`, `IsAway`), which nothing saves.
 
 Nothing else differs for a device that comes through ZeroTier. The picture goes to the address its page came in on, inside that network. A browser has a cookie for each address, so the same phone has a key and a row on the **Devices** card for each of the two.
 

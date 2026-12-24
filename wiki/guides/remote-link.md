@@ -145,7 +145,7 @@ Where a direct path cannot exist, the link falls back to the free public relays 
 
 After the first pairing, codes are done. Each PC publishes its current endpoints under its long-term identity key, so a paired PC that moves to a new network is found and reconnects on its own.
 
-Some networks cannot be punched at all. On a mobile hotspot or carrier-grade NAT, the **Pair Another PC** card says so under the code before you try, and names a VPN like Tailscale as the way around it. The relay still carries the link where the punch fails.
+Some networks cannot be punched at all. On a mobile hotspot or carrier-grade NAT, the **Pair Another PC** card says so under the code before you try. The link then runs through the relay, which adds delay. A VPN like ZeroTier with both PCs in one network, or home broadband, can avoid that.
 
 ---
 
