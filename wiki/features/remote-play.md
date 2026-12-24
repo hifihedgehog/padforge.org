@@ -138,7 +138,7 @@ The name on the card is the device's model or its kind, such as iPhone. If you t
 
 ## Watch and play
 
-Tap or click the picture once when it starts. A browser plays no sound before you touch the page, click it or press a key. While no pad is on the screen, the page says **Tap the picture for sound** or **Click the picture for sound**. On a device that may [control the PC](#touch-mouse-and-keyboard), that first tap or click counts on the PC as well.
+Tap or click the picture once when it starts. A browser plays no sound before you touch the page, click it or press a key. While no pad is on the screen, the page says **Tap the picture for sound** or **Click the picture for sound**. That tap or click only starts the sound. On a device that may [control the PC](#touch-mouse-and-keyboard), the next one counts on the PC.
 
 The PC's own screen turns on when a device starts to watch. It stays on, and the PC stays awake, until nobody looks anymore. What you play can be seen there too.
 
@@ -175,7 +175,7 @@ The PC plays its sound too while a device watches. To keep the room quiet, open 
 The PC's default output is muted from then on while a device watches, and the device still hears everything. If you change to another output meanwhile, that one is muted and the first has its sound again. When nobody watches anymore, the sound is back as it was. An output you muted yourself stays muted, and one you turn on while a device watches stays on.
 
 - After a dropped connection the PC stays muted for the two minutes in which the device can come back.
-- When you close PadForge, the sound comes back first. After a crash or a power cut it comes back when PadForge starts again.
+- When you close PadForge, the sound comes back first. After a crash or a power cut it comes back when PadForge starts again, if not before.
 - On Windows 10 before version 2004, HDMI and many USB outputs keep playing.
 
 <!-- SCREENSHOT: extras-remote-play-more (More opened: Automatic Virtual Controller, Mute This PC While Streaming and Web Controller Port) -->
@@ -207,7 +207,7 @@ A device without the right says where to turn it on. The line comes up for a few
 |---|---|
 | **Touchscreen** | It touches the PC's screen at that place. Every device starts with this. |
 | **Touchpad** | It moves the PC's mouse pointer, as on a laptop's touchpad. Use it for small buttons and for games that want a mouse. |
-| **Off** | Nothing on the PC. Fingers play the pad alone. |
+| **Off** | Nothing on the PC. Fingers play the pad, and two fingers zoom the picture. |
 
 | You do this | With **Touchscreen** | With **Touchpad** |
 |---|---|---|
@@ -228,7 +228,7 @@ Windows shows no pointer on a PC that has no mouse. Use **Touchscreen** there.
 
 ### The phone's keyboard
 
-The small button with a keyboard on it opens the device's own keyboard. What you type is on the PC at once, and suggestions and dictation work. On a phone held upright with the pad on the screen, the button is in the menu, as **Keyboard**. The pad is away while you type. Press the button again or close the keyboard, and the pad is back.
+The small button with a keyboard on it opens the device's own keyboard. What you type is on the PC at once. Suggestions, corrections and dictation work too. On a phone held upright with the pad on the screen, the button is in the menu, as **Keyboard**. The pad is away while you type. Press the button again or close the keyboard, and the pad is back.
 
 <!-- SCREENSHOT: remote-play-keyboard (a phone held upright: the PC's desktop at the top, the row of keys and the phone's own keyboard under it) -->
 
@@ -244,7 +244,7 @@ On a computer there is nothing to open. The mouse points and clicks in the pictu
 
 The browser keeps a few keys for itself, such as Ctrl+W, Ctrl+T and Ctrl+N, and the device keeps Alt+Tab and the Windows key. In full screen, Chrome and Edge send all of them to the PC, and Firefox sends the browser's own. Hold Esc to leave full screen then.
 
-Ctrl+Alt+Shift+Z opens the page's menu, or Ctrl+Option+Shift+Z on a Mac. That works in full screen too, where the small buttons go away when they would lie on the picture.
+Ctrl+Alt+Shift+Z opens the page's menu, or Ctrl+Option+Shift+Z on a Mac. That works in full screen too, where the small buttons go away when they would lie on the picture. The menu itself names these keys only on a device without a touch screen.
 
 When a game hides the PC's pointer, click into the picture once. The browser then holds your mouse, and moving it turns the view in the game. Press Esc to get the mouse back. The game gets that Esc too, which opens the menu of most games. In full screen, hold Esc instead.
 
@@ -253,16 +253,18 @@ The browser on an iPad cannot hold the mouse. There the view turns only until th
 ### What it does not do
 
 - Touches, clicks and keys from a device go to Windows and the programs on the PC, and not into PadForge's own mappings. The pad and a connected controller do go through them.
-- Security prompts and the lock screen take nothing from a device. Answer them at the PC.
+- Security prompts and the lock screen take nothing from a device. Answer them at the PC. A key or button that you let go of meanwhile comes up on the PC right after.
 - Ctrl+Alt+Del works only on the PC's own keyboard.
 - Text from a phone's keyboard reaches the PC as characters. A game that reads only keys does not see it. The row of keys and a real keyboard work there.
+- Some programs on the PC complete text by themselves, such as Word or a browser's address bar. A correction that the phone makes later can delete the wrong letters there.
+- In some text boxes on the PC, one Backspace on the phone leaves a part of an emoji.
 - A pen tablet works like a finger and not like a mouse. In a game that hides the pointer it moves nothing.
 
 ---
 
 ## The menu on the device
 
-The small button with two sliders on it opens the menu. With the pad on the screen it is at the middle of the lower edge, and without the pad it is under the picture or at the right. A tap beside the menu closes it.
+The small button with two sliders on it opens the menu. With the pad on the screen it is at the middle of the lower edge. Without the pad it is under the picture, beside it, or over the picture's right edge. A tap beside the menu closes it.
 
 <!-- SCREENSHOT: remote-play-menu (the open menu on a phone held sideways, from the PC's name down to Fullscreen) -->
 
@@ -292,7 +294,11 @@ A device that is too slow for the picture gets fewer pictures a second or a smal
 
 Lock the phone or open another app, and the page lets go of every button and key, and the PC stops sending. Open the page again soon and the picture comes back by itself. After some minutes away the page asks the PC anew.
 
+When the network stands still for a second, the PC lets go of every key, button and finger of the device. If you still hold a key, let it go and press it again. If a game had your mouse, click into the picture again.
+
 When the connection drops, the page says **Reconnecting** and keeps trying for two minutes. The PC keeps the device's place for those two minutes, so the picture goes on without another question. After that the page says **Connection Lost**, and **Try Again** asks the PC anew.
+
+When the PC wakes from sleep, a device that watched before has ten seconds to come back by itself. Later it has to ask anew.
 
 A device with **Always Allow** starts at once when it asks anew. For any other the card comes up on the PC again.
 
@@ -382,7 +388,9 @@ Each PC you watch has a window of its own. When it is open already, **Watch** br
 
 The other PC has to allow that. Tick **Let It Control This PC Too** on its card, or turn on **Control This PC** later on its Remote Play page, on the row of your PC under **Devices**.
 
-Then click into the picture. From that click on, your keyboard and mouse work on the other PC, with Alt+Tab, the Windows key and the volume keys, and your own pointer is hidden. Press **Ctrl+Alt+Shift+Z** to get them back. The bar over the picture says how it stands, for example **Press Ctrl+Alt+Shift+Z to get your keyboard and mouse back from GAMING-PC.** In a browser the same keys open the page's menu instead.
+Then click anywhere in the picture. From that click on, your keyboard and mouse work on the other PC, with Alt+Tab, the Windows key and the volume keys, and your own pointer is hidden. Press **Ctrl+Alt+Shift+Z** to get them back. The bar over the picture says how it stands, for example **Press Ctrl+Alt+Shift+Z to get your keyboard and mouse back from GAMING-PC.** In a browser the same keys open the page's menu instead.
+
+Without a mouse, press Tab until a line comes up above the picture, and then Enter. In full screen Tab opens the bar instead.
 
 You also get them back when another window comes to the front on your PC, when the picture stops, and when Windows shows the lock screen or a security prompt on your PC.
 
@@ -406,12 +414,14 @@ The speaker button in the bar turns the other PC's sound on and off, and the sli
 
 | **Picture Settings** | What it does | Default |
 |---|---|---|
-| **Quality** | **Least Delay**, **Balanced** or **Best Picture**, as in [the menu on a device](#the-menu-on-the-device). The window does not notice when your PC is too slow for the picture. Pick **Least Delay** then. | **Balanced** |
+| **Quality** | **Least Delay**, **Balanced** or **Best Picture**, as in [the menu on a device](#the-menu-on-the-device). When your PC is too slow for the picture, the other PC sends it less, and a line below says so. Pick a quality, or the same one again, to try the full picture. | **Balanced** |
 | **Display** | Which of the other PC's displays you see. The list is there when it has more than one. | **Primary Display** |
 | **Picture** | **Whole** shows all of the other PC's screen. **Fill the Window** makes it larger until no border is left, which cuts off two of its sides. | **Whole** |
 | **Pointer Size** | How large the other PC's mouse pointer is in the picture, from 1.0× to 5.0×. | 1.0× |
 
 PadForge remembers these picks, the sound and the window's place for each PC you watch. It keeps the last 32 PCs.
+
+Two PCs can watch each other, each in a window of its own. Each one then sends its sound without what its own PadForge plays, or it would go round in a circle. A game that PadForge started is left out as well. When one of the two watches in a browser, or when both have Windows 10 before version 2004, the sound does go round. Turn it off on one side then.
 
 ### What the window says
 
@@ -423,7 +433,8 @@ Most of its words mean the same as [on a device](#what-the-words-on-the-device-m
 | **GAMING-PC Needs a Newer PadForge** | Update PadForge on the other PC. |
 | **No Direct Connection** | The two PCs reach each other only through a relay, and a relay does not carry the picture. Put both on one network, or join both to one ZeroTier network. PadForge goes on by itself. |
 | **Stopped on GAMING-PC** | Somebody ended the picture there. **Watch Again** asks again. |
-| **This PC Cannot Show It** | Windows' own video decoder does not work on your PC. An N edition of Windows needs Microsoft's Media Feature Pack to show another PC. |
+| **This PC Cannot Show It**, **Windows’ own decoder for H.264 video does not work here. On an N edition of Windows, install the Media Feature Pack.** | An N edition of Windows comes without the decoder. Microsoft's Media Feature Pack adds it. |
+| **This PC Cannot Show It**, **The graphics card here failed again and again. Updating its driver can help.** | Update the driver of your PC's graphics card and press **Try Again**. |
 
 ---
 
@@ -501,7 +512,7 @@ If the Remote Play page says **HTTPS could not be set up, so PadForge cannot rec
 |---|---|
 | On the device: **No Picture**, **The picture does not get here from GAMING-PC.** | The page came through and the picture did not. Allow UDP on the same port in your firewall. Leave a guest Wi-Fi, and turn off a VPN. |
 | On the PC: **Another program or Windows holds UDP port 8080, so no picture can be sent. Choose another port under More.** | Change **Web Controller Port** under **More** and scan the new QR code. |
-| On the device: **No Picture**, **GAMING-PC could not make the picture.** | Press **Try Again**. If it comes back, restart PadForge and update the driver of the graphics card. On an N edition of Windows, install Microsoft's Media Feature Pack on the PC. |
+| On the device: **No Picture**, **GAMING-PC could not make the picture. If it has an N edition of Windows, install the Media Feature Pack there.** | Press **Try Again**. If that does not help and the PC has no N edition, restart PadForge there and update the driver of its graphics card. |
 | On the device: **No Display** | The PC has no screen connected. Connect one. |
 | On the device: **This Browser Cannot Show It** | Update the browser or use another one. On an iPhone, Lockdown Mode turns the picture off. |
 | On the device: **Tap to Play** or **Click to Play** | The browser plays nothing by itself, for example on a phone that saves power. Press **Play**. |
@@ -545,7 +556,7 @@ If two controllers move together, see [Another PC](#another-pc).
 4. Look at the PC. While a security prompt or the lock screen is up, it takes nothing from a device.
 5. Some games know no touch. Set **Touch** to **Touchpad** there, and your finger moves a mouse.
 
-In the [window that shows another PC](#in-padforges-own-window), click into the picture first. The bar over it says when the other PC does not allow your keyboard and mouse yet.
+In the [window that shows another PC](#in-padforges-own-window), click into the picture first. The bar over it says when the other PC does not allow your keyboard and mouse yet. If it says **Windows kept your keyboard and mouse on this PC. Click the picture again.**, click once more.
 
 ### Your keyboard and mouse do nothing on your own PC
 
