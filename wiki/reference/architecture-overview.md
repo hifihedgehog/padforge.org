@@ -161,6 +161,7 @@ PadForge.App/
     HidHideController.cs              # HidHide IOCTL API: blacklist/whitelist/cloaking via \\.\HidHide
     MappingDisplayResolver.cs         # Descriptor → grid display label, including the contextual aux-motion labels
     ProfileTransfer.cs                # Profile export / import payloads
+    SceneDevice.cs                    # Has WPF make its software 3D device on its drawing thread before a controller's still is drawn
     SoundPackageManager.cs            # Sound package install, listing, and lookup for macro sound actions
     SetupApiInterop.cs                # SetupAPI P/Invoke shared by the device-ancestry walks
     SettingsManager.cs                # Slot arrays, profiles, PadSetting defaults, partial class (see below)
@@ -520,6 +521,7 @@ PadForge.Engine/
     LinkConnection.cs           # ILinkControlChannel: transport-agnostic duplex control channel
     LinkHandshake.cs            # SAS pairing handshake, yields the 32-byte session key + trust material
     LinkSession.cs              # AEAD seal/open of datagrams on the input/feedback channel
+    DeviceListPieces.cs         # A device list that one packet does not hold, cut into pieces and joined again
     TcpControlChannel.cs        # ILinkControlChannel over TCP: u32-length-prefixed framing with a size cap
     UdpControlChannel.cs        # ILinkControlChannel over a punched UDP path, same framing contract (#294)
     CustomInputStateCodec.cs    # Compact absolute-frame codec for CustomInputState datagrams
@@ -1198,7 +1200,7 @@ _mouseInjectorThread = new Thread(() => MouseInjectorLoop(generation, pollThread
 };
 ```
 
-Started in `Start()` right after the polling thread, so it runs whenever the engine runs. The poll thread and the KBM virtual controller accumulate macro mouse-move deltas with `Interlocked.Add` into `_pendingMouseDx` / `_pendingMouseDy` (scroll into `_pendingScroll` / `_pendingScrollH`). Keys, buttons and Text Blocks the poll thread queues go out through the same thread, in order (`FlushPendingInput`). This thread drains the deltas with `Interlocked.Exchange`, issues `SendInput`, then waits 2 ms on `MouseWorkSignal` while input keeps arriving (~500 Hz cap for moves, held near 2 ms by the poll loop's `timeBeginPeriod(1)`). A queued key or button ends that wait at once. With nothing pending it parks on the same signal until the poll thread queues something.
+Started in `Start()` right after the polling thread, so it runs whenever the engine runs. The poll thread and the KBM virtual controller accumulate macro mouse-move deltas with `Interlocked.Add` into `_pendingMouseDx` / `_pendingMouseDy` (scroll into `_pendingScroll` / `_pendingScrollH`). Keys, buttons and Text Blocks the poll thread queues go out through the same thread, in order (`FlushPendingInput`). This thread drains the deltas with `Interlocked.Exchange`, issues `SendInput`, then waits 2 ms on `MouseWorkSignal` while input keeps arriving (~500 Hz cap for moves, held near 2 ms by the poll loop's `timeBeginPeriod(1)`). A queued key or button ends that wait at once. With nothing pending it parks on the same signal until something is queued. While Windows refuses to let a key or a button go, at a security prompt or the lock screen, it wakes ten times a second and tries again.
 
 Injected input is processed synchronously: it traverses every process's low-level hook chain. A `SendInput` on the poll thread itself could collapse a 1000 Hz poll rate to ~200 Hz, which is why the syscall is offloaded here. Accumulated delta is batched, never dropped. On shutdown the loop waits for the poll thread to end, then sends everything queued before the stop.
 

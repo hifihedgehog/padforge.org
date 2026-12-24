@@ -1625,7 +1625,7 @@ public class InputHookManager : IDisposable
 
 | Method | Signature | Description |
 |--------|-----------|-------------|
-| `Start` | `void Start()` | Creates a background thread of the highest priority with a `GetMessage` loop and installs both hooks. Blocks until installed (5s timeout). The keys that are down already are noted, so their ups go to Windows. |
+| `Start` | `void Start()` | Creates a background thread of the highest priority with a `GetMessage` loop and installs both hooks. Blocks until installed (5s timeout). The keys and mouse buttons that are down already are noted, so their ups go to Windows. |
 | `Stop` | `void Stop()` | Ends a capture, posts `WM_QUIT` to hook thread, joins (2s timeout), clears state. |
 | `SetSuppressedKeys` | `void SetSuppressedKeys(HashSet<int> vkCodes)` | Updates the keys to suppress, as keyboard state indices (`RawInputListener.KeyIndex`), the numbers a keyboard mapping's `Button N` carries. A key that is held keeps its state until its up. Volatile reference swap. |
 | `SetSuppressedMouseButtons` | `void SetSuppressedMouseButtons(HashSet<int> buttons)` | Updates mouse button IDs to suppress (0=L, 1=M, 2=R, 3=X1, 4=X2). A button that is held keeps its state until its up. Volatile reference swap. |
@@ -1638,15 +1638,16 @@ public class InputHookManager : IDisposable
 | `SetLayerGatedSuppression` | `static void SetLayerGatedSuppression(HashSet<int> keys, HashSet<int> mouseButtons)` | The keys and buttons of the layer macros whose layer gate is open now and of the layer rows the engine evaluates now. The poll thread publishes them when they change, and the hooks suppress them beside the static sets until the next publish. |
 | `ConsumePaused` | `static bool` (property) | True while the engine evaluates nothing. The hooks then eat none of the consume sets, static or layer-gated, and a key or button already held goes on the way its down went. Chord swallows and PadForge's own output are unaffected. Set by the poll thread. |
 | `DesktopInputOffLimits` | `static bool` (property) | True in the test host and nowhere else. The App's own `SendInput` and `SetCursorPos` calls ask it. |
-| `InjectReplay` / `InjectWinMask` | `static void InjectReplay(int code, bool down, int ident = 0)` / `static void InjectWinMask()` | `SendInput` a key or mouse button stamped with `ReplayTag` in `dwExtraInfo`, so the hook skips the chord engine for it and sends it down the normal consumption path, where a mapped key is still swallowed. `InjectWinMask` taps VK 0xFF so releasing a swallowed chord's Win key does not open Start. Called from the hook callback for a replay an event ends, which must land before that event goes on, and from the replay worker for the timed ones. `ident` is the physical key the hook saw, its scan code with 0x100 for `LLKHF_EXTENDED` (`ReplayIdentity`), and `ReplayKey` builds `wScan` and `KEYEVENTF_EXTENDEDKEY` from it. Numpad Enter and Enter share VK_RETURN, so a held Numpad Enter used to replay as Enter. |
+| `InjectReplay` / `InjectWinMask` | `static void InjectReplay(int code, bool down, int ident = 0)` / `static void InjectWinMask()` | `SendInput` a key or mouse button stamped with `ReplayTag` in `dwExtraInfo`, so the hook skips the chord engine for it and sends it down the normal consumption path, where a mapped key is still swallowed. `InjectWinMask` taps VK 0xFF so releasing a swallowed chord's Win key does not open Start. When that key works on a PC that is watched, `InputCapture.Mask` keeps the menu shut over there instead. Called from the hook callback for a replay an event ends, which must land before that event goes on, and from the replay worker for the timed ones. `ident` is the physical key the hook saw, its scan code with 0x100 for `LLKHF_EXTENDED` (`ReplayIdentity`), and `ReplayKey` builds `wScan` and `KEYEVENTF_EXTENDEDKEY` from it. Numpad Enter and Enter share VK_RETURN, so a held Numpad Enter used to replay as Enter. |
 | `OutputKey` | `static (ushort Vk, bool Extended) OutputKey(int index)` | The key an authored output index sends: the index as its own VK with the extended-key table, except Numpad Enter's 0x88, which goes out as VK_RETURN with the extended flag. The Keyboard + Mouse virtual controller and the macro key emitter both send through it. |
 
 ### Hook Callbacks
 
-- **Keyboard:** Intercepts `WM_KEYDOWN/UP`, `WM_SYSKEYDOWN/UP` and hands each to `HandleKeyboardEvent`, which passes an `OutputTag` event at once, and a key PadForge's own virtual HID keyboard sends (`OwnHidOutput.IsOwnKey`). Ctrl+Alt+Shift+Z ends a capture next. The key then goes to the chord engine, which can swallow it, to the capture, and to `ConsumeKey`, which decides consumption. A key's repeats and its up go the way its down went. Returns `(IntPtr)1` to suppress, `CallNextHookEx` to pass through. Captures state into `_hookedKeyState[]` before suppressing (LL hook runs before `WM_INPUT`).
+- **Keyboard:** Intercepts `WM_KEYDOWN/UP`, `WM_SYSKEYDOWN/UP` and hands each to `HandleKeyboardEvent`, which passes an `OutputTag` event at once, and a key PadForge's own virtual HID keyboard sends (`OwnHidOutput.IsOwnKey`). Ctrl+Alt+Shift+Z ends a capture next. The key then goes to the chord engine, which can swallow it, to the capture, and to `ConsumeKey`, which decides consumption. A key's repeats and its up go the way its down went, and an up that the chord engine swallows still reaches whoever got the down. Returns `(IntPtr)1` to suppress, `CallNextHookEx` to pass through. Captures state into `_hookedKeyState[]` before suppressing (LL hook runs before `WM_INPUT`).
 - **Mouse buttons:** Intercepts button messages (`WM_[LR/M/X]BUTTONDOWN/UP`). Converts via `MouseMessageToButtonId()` and hands each to `HandleMouseButton`, which passes an `OutputTag` event at once, and a click made of a touch of PadForge's own (`OwnTouch.Made`). Offers the button to the chord engine when one is set, then to the capture, then records suppressed buttons in `_hookedMouseState[]`.
 - **Moves and wheels:** `WM_MOUSEMOVE`, `WM_MOUSEWHEEL` and `WM_MOUSEHWHEEL` go to `HandleMouseMotion` while a capture runs or `MouseMotionConsume.Mice` has a mouse whose movement or wheel is mapped. At any other time they pass at once.
-- **Another desktop:** At the lock screen or a security prompt the hooks see nothing. `OnDesktopSwitch` ends a capture, forgets what was held and notes the keys that are down now.
+- **Another desktop:** At the lock screen or a security prompt the hooks see nothing. `OnDesktopSwitch` ends a capture, forgets what was held and notes the keys and mouse buttons that are down now. It resets the chord engine too, unless a button is being learned.
+- **Held before the hooks:** `NoteHeldKeys` asks Windows what is down when the hooks go in and after another desktop. Windows also calls keys held that the user does not hold, and the next press of such a key would then reach the game although it is mapped. `NotHeld` takes the note of a key back when PadForge's own output lets that key go, when the other one of the two Enter keys turns out to be the held one, and when the key goes down more than three seconds after the look, because a held key repeats sooner. A mouse button that PadForge's own output holds is not noted at all (`RawInputListener.IsButtonHeld`).
 - Events injected by other software (`LLKHF_INJECTED` / `LLMHF_INJECTED`) and PadForge's own `ReplayTag` events skip the chord engine.
 
 ### Button ID Mapping
@@ -1674,7 +1675,7 @@ public class InputHookManager : IDisposable
 | `SendInput` | user32.dll | Inject chord replays and the Win mask |
 | `MapVirtualKeyW` | user32.dll | Scan code for an injected key |
 | `SetWinEventHook` / `UnhookWinEvent` | user32.dll | Hear that Windows shows another desktop |
-| `GetAsyncKeyState` | user32.dll | The keys that are down when the hooks go in |
+| `GetAsyncKeyState` | user32.dll | The keys and mouse buttons that are down when the hooks go in and after another desktop |
 | `GetTickCount` | kernel32.dll | The time a capture starts, for `Reached` |
 
 ---
@@ -1725,10 +1726,12 @@ Gives this PC's keyboard and mouse to another PC that is watched in one of PadFo
 | `NeedsHooks`, `HooksFree` | True while a capture runs or a key it took is still down. The event says that it is over. |
 | `Shortcut`, `Key`, `Button`, `Wheel`, `Move` | What the hooks ask with each event. |
 | `Moved(int x, int y)` | Raw Input's thread hands over the mouse's own counts. |
+| `Mask()` | A handheld's button took the key that came with the Windows key or Alt. When the other PC has that one, it gets a tap of Ctrl, so that no menu opens there. False when this PC has it. |
 | `NoteHeld(Func<int, bool> isHeld)` | The keys that are down before the hooks see anything. They stay this PC's. |
+| `NotHeld(int key)` | One of those is not held by the user after all. |
 | `Lose(WatchCaptureEnd why)` | The hooks did not see everything, so the capture ends and nothing more is kept from this PC. |
 
-A key is known by its scan code, because another layout or Shift can change its virtual key while it is down. The left Ctrl that Windows makes up for AltGr (scan code 0x21D) is not said, since the other PC's Windows makes its own. Text that a program types without a key (`VK_PACKET`) goes over as a character. The first step of a wheel goes at once, and those that follow are added up for 8 ms. The reasons a capture ends with, and its limits, are on [Remote Play Internals](remote-play-internals.md#this-pcs-keyboard-and-mouse-there).
+A key is known by its scan code, because another layout or Shift can change its virtual key while it is down. Print Screen has a second scan code while Alt is held, and Pause while Ctrl is, and each of them counts as one key. A few keys of Korean and Japanese keyboards never tell of their release, so each press of one goes over as a press and a release at once (`HasNoUp`). The left Ctrl that Windows makes up for AltGr (scan code 0x21D) is not said, since the other PC's Windows makes its own. Text that a program types without a key (`VK_PACKET`) goes over as a character. The first step of a wheel goes at once, and those that follow are added up for 8 ms. The reasons a capture ends with, and its limits, are on [Remote Play Internals](remote-play-internals.md#this-pcs-keyboard-and-mouse-there).
 
 ---
 

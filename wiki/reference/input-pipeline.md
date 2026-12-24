@@ -2705,9 +2705,11 @@ A key (`HandleKeyboardEvent`):
 1. PadForge's own `SendInput` output (`OutputTag`) goes on to Windows.
 2. So does a key of its own virtual HID keyboard (`OwnHidOutput.IsOwnKey`).
 3. The last key of Ctrl+Alt+Shift+Z ends a capture, and no PC gets it (`InputCapture.Shortcut`). A key that the chord engine sends again was asked about before and skips this step.
-4. The chord engine may hold a key for a chord of a handheld PC (`ChordSwallows`).
+4. The chord engine may hold a key for a chord of a handheld PC (`ChordSwallows`). An up that it swallows still goes to whoever got the key's press: a capture, a mapping or Windows.
 5. While a capture runs, the key goes to the other PC and not to Windows (`InputCapture.Key`). Num Lock goes to both.
 6. `ConsumeKey` swallows a mapped key.
+
+A key that was down before the hooks saw it belongs to Windows until it is up, and so does a mouse button. `NoteHeldKeys` notes them when the hooks go in and after the lock screen or a security prompt. [Engine Library](engine-library.md#hook-callbacks) says when such a note is taken back.
 
 A mouse button (`HandleMouseButton`):
 
@@ -2739,6 +2741,8 @@ private static void SendMouseScrollInput(int amount)
 ```
 
 `SendKeyInput` and `SendMouseButtonInput` build `INPUT_KEYBOARD` and `INPUT_MOUSE` events and put them in the ordered output queue. They do not call `SendInput` on the poll thread: `SendInput` waits on every program's low-level hook for each event it injects, so a key sent on the poll thread would hold the loop as long as the slowest hook ran. Every key and button event PadForge injects (the macros, the Keyboard + Mouse virtual controller, and the On-Screen Keyboard and the devices that watch this PC through `QueueKeyboardOutput`, `QueueKeyboardOutputs` and `QueueMouseButtonOutput`) enters one ring of `INPUT` structs under `_injectQueueLock`, each producer's batch as one entry. The injector thread drains it in order (`FlushPendingInput`), one `SendInput` call per entry, and a queued key or button ends the injector's 2 ms wait at once (`MouseWorkSignal`). `SendMouseMoveInput` and `SendMouseScrollInput` still only add to pending deltas with `Interlocked.Add`, and the same drain sends one `SendInput` per lane (move, wheel, horizontal wheel). Every event carries `InputHookManager.OutputTag` in `dwExtraInfo`, so PadForge's own hooks and Raw Input reader pass it by. All four return without sending while `_currentMacroSlotRestricted` is set (#138). VK mapped to scan code via `MapVirtualKey(MAPVK_VK_TO_VSC)`, with `KEYEVENTF_EXTENDEDKEY` added for the E0 keys (`InputHookManager.IsExtendedKey`). Multi-key sequences press forward, release in reverse.
+
+While a security prompt or the lock screen has the display, Windows takes no input of a program. `SendInput` answers how many events it took, and an up that it refused waits (`NoteRefused`), whoever queued it. `GiveUpsAgain` tries it again before each entry, and ten times a second while the injector is parked (`InjectorParkMs`), until Windows takes it or the key is pressed again. A tap of Ctrl comes before a late up of Alt or the Windows key, which would open a menu alone. Downs, motion, turns of the wheel and text are not tried again. A click that Windows refused whole leaves no up behind either. When PadForge closes before Windows takes an up, that key or button stays down until its next press.
 
 A device that watches this PC over [Remote Play](remote-play-internals.md#on-the-pc) has the same queue, from the thread its connection is heard on. `QueueMouseMoveTo` puts the pointer on a pixel in order with the clicks. While such a place still waits, the next one takes its spot. Each entry carries the device's cause, `OutputCause.Watching`, and when the device is stopped or falls silent, `TakeBack` drops what still waits of it, all but the releases.
 
