@@ -171,7 +171,7 @@ The page's switch is **Enable Web Controller Server**. **Connect a Phone** shows
 
 ### Remote Play
 
-The page's switch is **Enable Remote Play**. The status card says whether a device can watch and who does, with **Pause**, **Resume** and **Stop All**. **Connect a Phone, Tablet or PC** shows the QR code and the address with **Copy Address**. **Waiting for You** holds the devices that ask, while one does, and **Watching Now** the ones that watch, each with **Stop** and **Stop and Block**. **Devices** lists the ones you allowed or turned away for good, each with **Control This PC**, its permission and **Remove**. **More** holds **Automatic Virtual Controller** and **Web Controller Port**, the same setting as on the Web Controller's page. See [Remote Play](remote-play.md).
+The page's switch is **Enable Remote Play**. The status card says whether a device can watch and who does, with **Pause**, **Resume** and **Stop All**. **Waiting for You** holds the devices that ask, while one does, and **Watching Now** the ones that watch, each with **Stop** and **Stop and Block**. **Connect a Phone, Tablet or PC** shows the QR code and the address with **Copy Address**. While this PC is in a ZeroTier network, you pick **Same Network** or **ZeroTier** there. **Watch Another PC** lists the paired PCs you can see and play from here, each with **Watch**. **Devices** lists the ones you allowed or turned away for good, each with **Control This PC**, its permission and **Remove**. **More** holds **Automatic Virtual Controller**, **Mute This PC While Streaming** and **Web Controller Port**, the same setting as on the Web Controller's page. See [Remote Play](remote-play.md).
 
 ### Head Tracking
 
@@ -187,7 +187,7 @@ The page's switch is **Read Twitch Chat**. It reads only while the engine runs. 
 
 ### Remote Link
 
-The page's switch is **Enable Remote Link Server**. **Paired PCs** lists your pairings, each with **Pair / Connect**, **Assign Shared Devices**, **Rename**, **Revoke** and **Allow Remote Assignment Changes**, plus **Revoke All**. **Pair Another PC** lists unpaired PCs nearby and shows **This PC’s Code** with **Copy**. **More** holds **Auto-Reconnect**, **Remote Link Port** (default `27500`), **Pairing Identity** (Secure: This PC Only, Portable: Password Protected, Portable: No Password) and **Connect by Address**. See [Remote Link](../guides/remote-link.md).
+The page's switch is **Enable Remote Link Server**. **Paired PCs** lists your pairings, each with **Pair / Connect**, **Watch**, **Assign Shared Devices**, **Rename**, **Revoke** and **Allow Remote Assignment Changes**, plus **Revoke All**. **Pair Another PC** lists unpaired PCs nearby and shows **This PC’s Code** with **Copy**. **More** holds **Auto-Reconnect**, **Remote Link Port** (default `27500`), **Pairing Identity** (Secure: This PC Only, Portable: Password Protected, Portable: No Password) and **Connect by Address**. See [Remote Link](../guides/remote-link.md).
 
 ### Motion Server
 
@@ -213,7 +213,7 @@ The on-screen indicators PadForge shows while you play. Turning one off never ch
 
 The page's own switch, **Overlays**, is on while any of the seven is on. Turned off, it remembers which were on, and turned on again it brings those back. **Reset All** on the card puts every row back to its default.
 
-The **Duration and Output** card sets how long the profile, controller and device overlays stay, 1 to 10 seconds (2 by default, a disconnect twice as long), and where they show: **PadForge’s Window**, **RivaTuner** or **Both**. RivaTuner Statistics Server draws the overlays inside a game, exclusive fullscreen included. The Menu Overlay always shows in PadForge’s window. Every setting on the page is saved in the profile.
+The **Duration and Output** card sets how long the profile, controller and device overlays stay, 1 to 10 seconds (2 by default), and where they show: **PadForge’s Window**, **RivaTuner** or **Both**. RivaTuner Statistics Server draws the overlays inside a game, exclusive fullscreen included. The Menu Overlay always shows in PadForge’s window. A disconnect, and the note that a device watches this PC, stay twice as long. Every setting on the page is saved in the profile.
 
 ### Touchpad Overlay
 

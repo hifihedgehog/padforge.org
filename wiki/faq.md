@@ -286,7 +286,11 @@ The card, in the **Rumble & Haptics** section, also drives the physical device a
 
 ### Can I see and play this PC's games on my phone?
 
-Yes, with [Remote Play](features/remote-play.md) on the same network. The phone's browser shows the PC's screen and plays its sound, with a controller over the picture. Nothing is installed on the phone, and you allow each device on the PC. The [Web Controller](guides/web-controller.md) is the controller alone, without the picture.
+Yes, with [Remote Play](features/remote-play.md). The phone's browser shows the PC's screen and plays its sound, with a controller over the picture, and where you allow it, your finger works on the PC as on a touch screen. You allow each device on the PC. At home nothing is installed on the phone. [Away from home](features/remote-play.md#away-from-home) both need ZeroTier. The [Web Controller](guides/web-controller.md) is the controller alone, without the picture.
+
+### Can I play one PC's games on another PC?
+
+Yes. Pair the two PCs in [Remote Link](guides/remote-link.md) and turn on [Remote Play](features/remote-play.md) on the PC with the games. On the other one press **Watch** beside it. Its screen opens in a window with its sound, and your controllers play there. A PC without PadForge opens the same page in its browser as a phone does. More: [Another PC](features/remote-play.md#another-pc).
 
 ### Are Browser Gamepad, phone motion and Web Menus the same thing?
 

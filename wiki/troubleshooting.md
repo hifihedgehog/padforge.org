@@ -334,7 +334,7 @@ Where Windows MIDI Services does not run (Windows 10, Windows 11 before 24H2, Le
 **The browser shows "Disconnected" or cannot reach the web controller URL.**
 
 1. On the Extras page, open **Web Controller** and turn it on. Its status should read "Running on" followed by the address.
-2. Both devices must be on the same Wi-Fi or LAN network.
+2. Both devices must be on the same Wi-Fi or LAN network. When the PC moves to another network the address changes, so scan the QR code again.
 3. PadForge creates a firewall rule automatically.
 4. "Port 8080 in use" means another app occupies that port. Change the port under **More** on the Web Controller page in Extras.
 5. "Access denied for port 8080 (run as admin)" means Windows reserved it or another service holds it. Change the web controller port to a free one.
@@ -860,6 +860,9 @@ If PadForge has not crashed there is no `crash.log`, and that is normal.
 | Web controller disconnected | Same network, check firewall, change the port on the Web Controller page |
 | iOS Safari drops the web controller | Keep Safari in the foreground or install the page as a PWA |
 | Remote Play opens and shows no picture | Allow UDP on the web port in your firewall, leave a guest Wi-Fi, turn off a VPN. See [Remote Play](features/remote-play.md#troubleshooting) |
+| Remote Play takes no touch, mouse or keys | Turn on **Control This PC** for the device on the Remote Play page. See [Touches, clicks or keys do nothing on the PC](features/remote-play.md#touches-clicks-or-keys-do-nothing-on-the-pc) |
+| Your keyboard and mouse do nothing on your own PC while you watch another one | Press **Ctrl+Alt+Shift+Z** |
+| The PC is silent while a device watches it | Turn off **Mute This PC While Streaming** under **More** on the Remote Play page |
 | Remote Link PC not appearing | Same network, enable on both, allow firewall, or connect by address |
 | Remote Link pairing fails | Codes must match on both screens, then retry the handshake |
 | Remote Link device missing after pairing | Check the pairing is active, assign the shared device to a controller |

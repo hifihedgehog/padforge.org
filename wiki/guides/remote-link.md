@@ -8,6 +8,8 @@ Remote Link connects two PadForge PCs, on the same network or on opposite sides 
 
 It works both ways at once, and across more than two PCs. Each PC can share its own devices and use the others' at the same time, and one shared controller can drive games on several PCs at once. Pairing is done a pair at a time, but a PC can be linked to many others.
 
+The same pairing lets you see and hear one PC in a window on the other. That is [Remote Play](../features/remote-play.md#in-padforges-own-window).
+
 ---
 
 ## What comes back
@@ -95,7 +97,7 @@ Trust is tied to each PC's cryptographic identity, not its name. Renaming a PC d
 
 Discovery on the local network broadcasts this PC's name, its identity fingerprint, the protocol version and the link port to the subnet, and appearing in that list grants nothing. Paired PCs exchange device names, ids, types and capabilities alongside the input, rumble and audio they carry. Over the internet, PadForge asks public STUN servers for its outside address, uses the public BitTorrent DHT to meet a PC by code and to find paired PCs that moved, and falls back to n0's free iroh relays when no direct path exists. The DHT record carries the public signing key, and a relay sees public keys, nonces and signatures before the encrypted session starts. [Remote Link Internals](../reference/remote-link-internals.md) names every server.
 
-Each paired PC's line in the **Paired PCs** card has a flame that burns while it is connected, its name over its state, **Pair / Connect** while it is on this network and not connected, **Rename**, which puts the cursor in its name to type over it, and **Revoke**. Pointing at the name shows the PC's machine name and its key's fingerprint. An emptied name goes back to the PC's own.
+Each paired PC's line in the **Paired PCs** card has a flame that burns while it is connected, its name over its state, **Pair / Connect** while it is on this network and not connected, **Watch** while it is connected and its PadForge has Remote Play, **Rename**, which puts the cursor in its name to type over it, and **Revoke**. **Watch** opens that PC's screen in a window here, with its sound. Pointing at the name shows the PC's machine name and its key's fingerprint. An emptied name goes back to the PC's own.
 
 To end a pairing, click **Revoke** on its line. **Revoke All**, at the card's head, drops every trusted PC at once. A revoked PC cannot reconnect until it pairs again.
 
@@ -106,6 +108,8 @@ To end a pairing, click **Revoke** on its line. **Revoke All**, at the card's he
 A paired PC can drive this one's gamepad output. Whether it can also send keyboard, mouse, and scroll input here, directly or through macros, is your choice. The pairing dialog has a **Gamepad Only** checkbox. It starts off, so check it when you pair a PC you do not fully control. A PC paired that way says *gamepad only* in its state line. To change the setting for a PC you already paired, revoke it and pair again.
 
 With gamepad-only on, a shared device cannot type, click, or scroll on this PC. A Keyboard + Mouse or VR controller it feeds sends nothing, and macros it triggers, or macros on a slot it feeds, skip their keyboard, mouse, scroll, and cursor actions. Their other actions still run, Run Program included, and a MIDI controller it feeds still plays.
+
+Gamepad-only does not cover [Remote Play](../features/remote-play.md), which has a permission of its own. A paired PC that wants to watch this one asks on a card here first. It gets this PC's mouse and keyboard only if you tick **Let It Control This PC Too** on that card, or turn on **Control This PC** for it on the Remote Play page. For a paired PC the box starts empty.
 
 ---
 
@@ -130,7 +134,7 @@ Remote Link finds other PCs on your **local network** automatically. Discovery i
 | Requirement | Details |
 |---|---|
 | Discovery | UDP broadcast on port 27501 (same subnet only) |
-| Connection | Direct PC-to-PC on port 27500 by default, encrypted end to end. The port carries both a TCP listener (the handshake when you dial an address) and a UDP socket (the input and feedback stream, and hole punching). |
+| Connection | Direct PC-to-PC on port 27500 by default, encrypted end to end. The port carries both a TCP listener (the handshake when you dial an address) and a UDP socket (the input and feedback stream, Remote Play's picture and sound, and hole punching). |
 | Listening port | 27500 by default. Change it per PC as **Remote Link Port**, under the Remote Link page's **More** fold (any port from 1024 to 65535). The reset button next to the field restores 27500. |
 | Internet reach | Outbound only. The public-address probe and the relay fallback both dial out, so no inbound rule and no port forward. |
 | Firewall | Allow PadForge through the firewall on each PC |
@@ -141,7 +145,7 @@ If you write per-port firewall rules instead of allowing the whole app, open UDP
 
 PadForge probes its own public address, folds it into the code, and punches a direct UDP path to the PC whose code you pasted. Both sides punch, which is why both people paste and both click **Pair / Connect**.
 
-Where a direct path cannot exist, the link falls back to the free public relays run by n0.computer, reached over an outbound WebSocket. The relay forwards bytes without reading them. The handshake and session encryption are unchanged: the relay operator sees the handshake's public keys, nonces, and signatures, and ciphertext after that.
+Where a direct path cannot exist, the link falls back to the free public relays run by n0.computer, reached over an outbound WebSocket. The relay forwards bytes without reading them. The handshake and session encryption are unchanged: the relay operator sees the handshake's public keys, nonces, and signatures, and ciphertext after that. A relay does not carry [Remote Play](../features/remote-play.md): its picture and sound need a direct path.
 
 After the first pairing, codes are done. Each PC publishes its current endpoints under its long-term identity key, so a paired PC that moves to a new network is found and reconnects on its own.
 
@@ -175,6 +179,7 @@ Pairing runs a fresh key exchange and signs the whole exchange with each PC's lo
 - [Lighting](../features/lighting.md): the lightbar, player LEDs, and Guide button LED that return over the link.
 - [Controller Audio](../features/controller-audio.md): the speaker audio that returns over the link.
 - [NFC Tags](../features/nfc-tags.md): the tag triggers a shared Switch controller or reader fires over the link.
+- [Remote Play](../features/remote-play.md): one PC's screen and sound in a window on the other.
 - [Troubleshooting](../troubleshooting.md): help when a PC does not appear or pairing fails.
 
 ---

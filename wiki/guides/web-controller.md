@@ -26,7 +26,7 @@ Useful for an extra controller, a phone as a second pad, or touchscreen play on 
 
 1. Open **Extras** in the sidebar and click the **Web Controller** tile, in the **More Ways to Play** group.
 2. Turn on **Enable Web Controller Server** at the top of the page, or the switch on the tile.
-3. The **Connect a Phone** card shows a QR code, three steps and the address, for example `https://192.168.1.100:8080`, with **Copy Address** beside it. When the certificate cannot be bound the address starts with `http://` instead, and a line under it says why. While the server does not serve, the address's place says why, such as a port in use.
+3. The **Connect a Phone** card shows a QR code, three steps and the address, for example `https://192.168.1.100:8080`, with **Copy Address** beside it. It is the PC's address in your home network, also while a VPN is on, and it changes by itself when the PC moves to another network. When the certificate cannot be bound the address starts with `http://` instead, and a line under it says why. While the server does not serve, the address's place says why, such as a port in use.
 4. The **Phones** card beside it names each phone connected now. With none it reads *No phones connected.*
 
 While the server is on, [Home](../features/dashboard.md) shows a Web Controller tile whose **Show QR** button opens this page.
@@ -74,6 +74,7 @@ The web controller is built into PadForge. Nothing extra to install. The phone o
 **Can't reach the URL?**
 
 - Confirm both devices share the same Wi-Fi network
+- Scan the QR code again if the PC moved to another network, since its address changed
 - Confirm the firewall allows port 8080
 - Try a different port if 8080 is already in use. While the switch is on and the engine runs, PadForge checks the port again every 3 seconds and starts the controller once the other program lets it go
 
@@ -163,7 +164,7 @@ A control keeps its shape on any screen. Its size is measured against the screen
 
 A pad can be played held sideways or upright. It keeps one arrangement for each way of holding the screen. The first edit made on a screen held the other way gives the pad its own arrangement for it, and **Auto-fit**, shown while the pad has both, gives that arrangement up and fits the other one again. A pad saved before PadForge 6.0.0 has no screen shape stored, and the page works one out from its round controls.
 
-Saved pads live in PadForge's own settings file beside the executable, machine-wide rather than inside a profile, and each one gets its own tile under **More Layouts** on the home page. A saved pad shows up on the [Devices](../features/devices.md) page under its own name, and its shape follows its widgets: a pad built from two buttons and a stick offers exactly that in the mapping picker.
+Saved pads live in PadForge's own settings file beside the executable, machine-wide rather than inside a profile, and each one gets its own tile under **More Layouts** on the home page. PadForge keeps 64 pads at most. Past that the builder says **No room for another pad. Delete one first**. A saved pad shows up on the [Devices](../features/devices.md) page under its own name, and its shape follows its widgets: a pad built from two buttons and a stick offers exactly that in the mapping picker.
 
 ![The custom controller builder](../images/web-custom.png)
 
@@ -250,6 +251,8 @@ The **QR code** on the Connect a Phone card gets the phone to the right address 
 ## Plain HTTP address
 
 Some browsers refuse PadForge's self-signed certificate outright, and a tunnel or reverse proxy that reaches the PC from outside brings a certificate of its own. For both, the Web Controller page can serve a second address over plain HTTP, on its own port, beside the main one. The main address does not change.
+
+A tunnel or proxy belongs on the plain address. The main one asks for no code, so it refuses a page of another website that tries to save a pad or play through your browser. A proxy in front of it counts as another website, unless it passes on the browser's `Host` or sends it as `X-Forwarded-Host`.
 
 Turn on **Also Serve Plain HTTP** on the Web Controller page, under **More**. The plain address uses port `8081` unless you set another as **Plain HTTP Port**, and it cannot share the main address's port. While the server runs, the **Plain HTTP Address** row under it shows the address with **Copy Address** and its own QR code, or why the address is not served.
 
