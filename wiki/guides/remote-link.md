@@ -165,6 +165,7 @@ Pairing runs a fresh key exchange and signs the whole exchange with each PC's lo
 - **A code is not a password.** It authenticates nobody. The six-digit pairing check and the mutual key exchange are what gate trust, so a code someone else gets hold of still cannot pair with you.
 - **Input devices only.** Remote Link shares the input devices PadForge reads (controllers, wheels, HOTAS, keyboards, mice, MIDI, NFC readers), including ones hidden from the [Devices](../features/devices.md) page, not arbitrary USB hardware. A device another PC shares with this one is not passed on.
 - **Every PC runs PadForge.** Remote Link is PadForge-to-PadForge.
+- **A long device list needs a current PadForge on both PCs.** The list of about ten shared devices or more does not fit one network packet. PadForge sends it in pieces, but an older one sends and gets it whole, and some routers drop that. Then the two PCs do not link over the internet, or one goes on showing the devices the other had before.
 - **The internet path was not run across a real NAT with this build.** The hole punch and the relay fallback rest on their references and the tests.
 
 ---
