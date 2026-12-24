@@ -8,7 +8,7 @@ Remote Play shows your PC's screen in the web browser of another device and play
 
 You need three things:
 
-- The PC, with PadForge open and its [engine](dashboard.md) running.
+- The PC, with PadForge open and its [engine](dashboard.md) running. An N edition of Windows also needs Microsoft's Media Feature Pack.
 - A phone, a tablet or another computer on the same network as the PC, the same Wi-Fi for example. [Away from home](#away-from-home) it takes ZeroTier on both.
 - A browser that can show the picture: Safari from version 15.4, Chrome or Edge from version 87, or Firefox from version 132.
 
@@ -441,8 +441,10 @@ Remote Play belongs to the PC and not to a [profile](../guides/profiles.md). Its
 - [Away from home](#away-from-home) ZeroTier carries all of that. Where it finds no direct way between the two, its servers pass the data on, encrypted so that they cannot read it.
 - PadForge saves nothing of the picture or the sound.
 - PadForge's settings file keeps this for each device on the **Devices** card: its name, your answer, when it came on the list and when it last watched, what was picked in its menu, and a fingerprint of the key its browser holds. The fingerprint cannot be turned back into the key.
-- The browser keeps that key in a cookie for up to 400 days, and beside it the PC's name and the picks of the menu.
-- [Problem recordings](problem-recorder.md) leave out the names and the fingerprints of the devices.
+- For each PC you watched in [PadForge's own window](#in-padforges-own-window) the file keeps that PC's fingerprint, your picks, the sound and the window's place.
+- While PadForge keeps an output of this PC mute, the file also holds which one, so that the sound comes back after a crash.
+- The browser keeps its key in a cookie for up to 400 days, and beside it the PC's name and the picks of the menu.
+- [Problem recordings](problem-recorder.md) leave out the names of the devices and all these fingerprints.
 
 ---
 
@@ -456,6 +458,8 @@ Remote Play belongs to the PC and not to a [profile](../guides/profiles.md). Its
 | Sound on another output | The device hears the PC's default output, and not what a program sends to a second one. |
 
 The last row has an exception. On HDMI and many USB outputs Windows does the volume itself. While such an output is turned down or muted, by you or by **Mute This PC While Streaming**, PadForge takes the sound of all programs at full strength. The device then also hears what plays on another output, for example the voices in your headset.
+
+The limits of touch, mouse and keyboard are under [What it does not do](#what-it-does-not-do).
 
 ---
 
@@ -496,7 +500,7 @@ If the Remote Play page says **HTTPS could not be set up, so PadForge cannot rec
 |---|---|
 | On the device: **No Picture**, **The picture does not get here from GAMING-PC.** | The page came through and the picture did not. Allow UDP on the same port in your firewall. Leave a guest Wi-Fi, and turn off a VPN. |
 | On the PC: **Another program or Windows holds UDP port 8080, so no picture can be sent. Choose another port under More.** | Change **Web Controller Port** under **More** and scan the new QR code. |
-| On the device: **No Picture**, **GAMING-PC could not make the picture.** | Press **Try Again**. If it comes back, restart PadForge and update the driver of the graphics card. |
+| On the device: **No Picture**, **GAMING-PC could not make the picture.** | Press **Try Again**. If it comes back, restart PadForge and update the driver of the graphics card. On an N edition of Windows, install Microsoft's Media Feature Pack on the PC. |
 | On the device: **No Display** | The PC has no screen connected. Connect one. |
 | On the device: **This Browser Cannot Show It** | Update the browser or use another one. On an iPhone, Lockdown Mode turns the picture off. |
 | On the device: **Tap to Play** or **Click to Play** | The browser plays nothing by itself, for example on a phone that saves power. Press **Play**. |
@@ -532,6 +536,20 @@ PadForge lowers the quality by itself when the network cannot carry it, and rais
 
 If two controllers move together, see [Another PC](#another-pc).
 
+### Touches, clicks or keys do nothing on the PC
+
+1. Open the menu on the device and read the line under **Touch** or **Mouse and Keyboard**. If it names **Control This PC**, the device may not control the PC yet. [Give it the right](#give-the-right-and-take-it-back).
+2. Check that **Touch** is not **Off**.
+3. Take your other fingers off the pad and tap farther from its controls, or hide the pad.
+4. Look at the PC. While a security prompt or the lock screen is up, it takes nothing from a device.
+5. Some games know no touch. Set **Touch** to **Touchpad** there, and your finger moves a mouse.
+
+In the [window that shows another PC](#in-padforges-own-window), click into the picture first. The bar over it says when the other PC does not allow your keyboard and mouse yet.
+
+### Your keyboard and mouse do nothing on your own PC
+
+They work on the other PC, the one in the window. Press **Ctrl+Alt+Shift+Z** to get them back.
+
 ### What the words on the device mean
 
 | The device says | What happened | What to do |
@@ -557,7 +575,7 @@ If two controllers move together, see [Another PC](#another-pc).
 - [Devices](devices.md): the rows of the devices that play, and how to assign them.
 - [Connection Overlays](connection-overlays.md): how long the note about a watching device stays, and where it shows.
 - [Automation](automation.md): what other programs may do with Remote Play.
-- [Remote Link](../guides/remote-link.md): controllers of one PC on another.
+- [Remote Link](../guides/remote-link.md): how to pair two PCs, and controllers of one PC on another.
 - [Remote Play Internals](../reference/remote-play-internals.md): how it works inside, for developers.
 
 <!-- GAP: the "Last updated" line of this page. -->
