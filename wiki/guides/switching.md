@@ -61,7 +61,7 @@ Start the game with the old tool stopped and only PadForge's output on. Otherwis
 3. Hide the pad before the game starts. A program that already has the pad open keeps it until the pad reconnects.
 4. Leave the old tool's drivers installed during the trial. Closing a program, turning off a mapping and uninstalling a driver are different things, and uninstalling is not an easy way back.
 
-To remap a few keys without hiding a whole keyboard, use **Consume Mapped Inputs (Hooks)**. It swallows only the mapped keys and mouse buttons, on every keyboard and mouse at once, since Windows does not say which device a key came from. More: [Input hiding](../features/devices.md#input-hiding).
+To remap a few keys without hiding a whole keyboard, use **Consume Mapped Inputs (Hooks)**. It swallows only the inputs you mapped. A mapped key or mouse button is swallowed on every keyboard and mouse at once, since Windows does not say which device it came from. More: [Input hiding](../features/devices.md#input-hiding).
 
 ## Rebuild in layers
 

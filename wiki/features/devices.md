@@ -515,11 +515,15 @@ You can whitelist more apps in [Settings](settings.md) so they can still see hid
 
 ### Consume Mapped Inputs (Hooks)
 
-Suppresses only the specific keys or mouse buttons [mapped](mappings.md) to a virtual controller output. Unmapped keys still type. The cursor still moves. No driver needed. Windows low-level input hooks handle it. The switch shows only for keyboards and mice.
+Keeps only the inputs you [mapped](mappings.md) to a virtual controller away from other programs: keys, mouse buttons, the mouse's movement and its wheel. Everything else passes through, so unmapped keys still type. No driver needed. Windows low-level input hooks handle it. The switch shows only for keyboards and mice.
+
+A mouse whose movement you mapped no longer moves the pointer. With one axis mapped, the pointer still moves along the other. A wheel is held back in the direction you mapped. While a window of PadForge's is in front, movement and wheel go to Windows, so you can turn the switch off with that mouse.
+
+A game that reads the mouse directly still gets its movement, wheel and clicks. A USB mouse can be taken away from Windows with [Use Only in PadForge](#use-only-in-padforge). A consumed key reaches no program.
 
 A mapped Numpad Enter is consumed like any other key. Earlier builds let it through to other programs, and consuming the main Enter key swallowed Numpad Enter as well.
 
-Windows' low-level hooks do not say which keyboard or mouse sent an event. Consuming a key consumes it on every keyboard connected to this PC, and a consumed key reads as pressed on every keyboard's row, whichever keyboard pressed it. Mouse buttons work the same way across mice.
+Windows' low-level hooks do not say which keyboard or mouse sent an event. Consuming a key consumes it on every keyboard connected to this PC, and a consumed key reads as pressed on every keyboard's row, whichever keyboard pressed it. Mouse buttons work the same way across mice. Movement and the wheel are held back on the mapped mouse alone. When another mouse moves at the same moment, both move the pointer.
 
 An Up, Down or modifier key counts as mapped on the keyboard or mouse it was picked or recorded from.
 
@@ -557,6 +561,7 @@ Hardware status: the switch, the Keep prompt and the restore have run on one key
 | Racing wheel or flight stick | Hide from Games |
 | Keyboard with a few keys mapped | Consume Mapped Inputs |
 | Mouse with side buttons mapped | Consume Mapped Inputs |
+| Mouse that moves a stick | Consume Mapped Inputs, or Use Only in PadForge where a game reads the mouse directly |
 | Keep a USB keyboard or mouse from Windows entirely | Use Only in PadForge |
 | Keep a precision touchpad from Windows while PadForge runs | Use Only in PadForge |
 

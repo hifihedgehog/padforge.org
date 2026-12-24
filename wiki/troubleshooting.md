@@ -514,7 +514,7 @@ SDL3's gamepad mapping does not match the device's HID report layout (common wit
 1. Mouse buttons map like any other input. In the controller's Mappings section, click the control on the picture, or **Record** on an open row of the list, and press the mouse button.
 2. Mouse axes show relative deltas, not absolute positions. Fast movements produce larger values.
 3. When recording a mouse axis mapping, move the mouse in the desired direction. Detection is instant.
-4. PadForge does not consume mouse or keyboard inputs on its own. Turn on **Consume Mapped Inputs (Hooks)** if mapped keys or buttons should not also reach other programs (a warning appears first). **Hide from Games (HidHide)** does not stop Windows from reading a keyboard or mouse.
+4. PadForge does not consume mouse or keyboard inputs on its own. Turn on **Consume Mapped Inputs (Hooks)** if the inputs you mapped should not also reach other programs (a warning appears first). A mouse whose movement you mapped then no longer moves the pointer. **Hide from Games (HidHide)** does not stop Windows from reading a keyboard or mouse.
 5. To take a USB keyboard or mouse away from Windows entirely, use **Use Only in PadForge** in the device's **Settings** card on the [Devices](features/devices.md) page. See the next entry.
 
 ---

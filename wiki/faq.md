@@ -82,7 +82,7 @@ Hiding applies when a program opens a device, so a program that already had the 
 
 ### Do I have to hide a whole keyboard to remap a few keys?
 
-No. **Consume Mapped Inputs (Hooks)** swallows only the keys and mouse buttons you mapped and leaves the rest working. Windows does not say which keyboard a key came from, so consuming a key consumes it on every keyboard. PadForge's own output is never consumed. More: [Input hiding](features/devices.md#input-hiding).
+No. **Consume Mapped Inputs (Hooks)** swallows only the inputs you mapped and leaves the rest working. Windows does not say which keyboard a key came from, so consuming a key consumes it on every keyboard. PadForge's own output is never consumed. More: [Input hiding](features/devices.md#input-hiding).
 
 ### Does picking a preset unlock every control on my controller?
 
