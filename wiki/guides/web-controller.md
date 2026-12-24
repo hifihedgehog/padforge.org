@@ -67,7 +67,7 @@ The web controller is built into PadForge. Nothing extra to install. The phone o
 
 | Requirement | Details |
 |-------------|---------|
-| **Port** | TCP 8080 (default), set as **Web Controller Port** on the Web Controller page, under **More**. 1024 to 65535. [Remote Play](../features/remote-play.md) uses the same port and has the setting on its page too. While Remote Play is on, a profile switch leaves the port as it is. |
+| **Port** | TCP 8080 (default), set as **Web Controller Port** on the Web Controller page, under **More**. 1024 to 65535. [Remote Play](../features/remote-play.md) uses the same port and has the setting on its page too. While Remote Play is on, a profile switch leaves the port in use as it is, and the profile keeps its own for later. |
 | **Firewall** | Every time the server starts, PadForge rewrites its "PadForge Web Controller" inbound rule to allow the port in use. The [plain HTTP address](#plain-http-address) gets a rule of its own, "PadForge Web Controller (HTTP)", which PadForge removes when that address stops or is set to This PC Only. Remote Play's picture goes out on UDP at the main port's number and has a third rule, "PadForge Remote Play". Third-party firewalls may need a manual TCP allow rule for each port. |
 | **Max clients** | 16 browser tabs at once, the controllers of Remote Play included |
 

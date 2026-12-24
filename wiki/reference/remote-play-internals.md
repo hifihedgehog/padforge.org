@@ -71,14 +71,14 @@ Locks go in one order: the one of `RemotePlaySessions`, then a `RemotePlayStream
 
 With `Play` alone the listener has `/play` and its sockets, the files in `RemotePlayWeb.Files`, the style sheet and the mark every page has, and the assistant's answer page. The bare address leads to `/play` with a 302, and every page of the web controller answers 404. A file that `play.html` links has to be in `Files`, or the page works only while the web controller is on too. `RemotePlayWebTests.ARunForRemotePlayAlone_ServesItsPageAndTheFilesItLinks` checks that.
 
-`RemotePlayWeb.Judge` rules on each request under `/play`:
+`RemotePlayWeb.Judge` rules on each request under `/play`. `/play/` alone is not refused: it leads to `/play` with a 302.
 
 | Reply | When |
 |---|---|
 | 404 | The path is not `/play`, `/play/socket` or `/play/pad`. |
 | 405 | The method is not GET. |
 | 400 | A socket asks for the page, or a plain request for a socket's path. |
-| 403 | The `Host` is not this PC's. Any address is, and so are `localhost` and the PC's name, alone or in a domain. |
+| 403 | The `Host` is not this PC's (`NamesThisPc`). Any address is, and so are `localhost` and the PC's names, alone or in a domain. There are two of them, since `Environment.MachineName` ends after 15 characters and the DNS host name does not. |
 | 403 | The `Origin` of a socket is not the page's own. |
 
 The `Host` rule keeps out a page on another site whose name was pointed at this PC. On the plain address of **Also Serve Plain HTTP** the last two rules do not apply: a tunnel brings a name of its own, and the request has passed the access code already.
@@ -183,7 +183,7 @@ The three permissions are `RemotePlayPermission.Ask`, `Always` and `Never`, whic
 
 `RequestCard` comes up over whatever the user is doing, so a press on it counts only once the question has stood for the double-click time. While a dialog of PadForge is open the card stays hidden, and its time runs on.
 
-`Stop` ends one session and remembers its token, so a page that was away at that moment does not come back by itself. `Refused`, `Stopped` and `Blocked` end the device's pad with the picture. `StopPlain` ends every session that came by the plain address. That happens for a new access code, and when the listener starts without that address or with one that only this PC can open. `Pause` ends everything and refuses every device until its time is over.
+`Stop` ends one session and remembers its token, so a page that was away at that moment does not come back by itself. `Refused`, `Stopped` and `Blocked` end the device's pad with the picture. A kept browser's pad then stays shut (`_shut`, `PadShut`), however often its page is loaded, until the user's next yes or a change of its dropdown. `StopAll` also shuts the pads of kept devices that only play. `StopPlain` ends every session that came by the plain address. That happens for a new access code, and when the listener starts without that address or with one that only this PC can open. `Pause` ends everything and refuses every device until its time is over.
 
 `Changed` and `PauseChanged` are raised on the thread that made the change. The interface goes over to its own thread before it reads `Entries`.
 
@@ -201,7 +201,7 @@ The settings are in [Settings and Serialization](settings-and-serialization.md):
 
 A device's pad is a `WebControllerDevice` like any pad of the web controller, with the web controller's messages on `/play/pad`. Its name is `Remote Play: ` and the device's name, and its path is `web://play:` and the pad's name. It takes one of the listener's 16 client places (`WebControllerServer.MaxClients`), and the web controller's own count of clients leaves it out.
 
-`RemotePlaySessions.OpenPad` rules on it. A device with a key needs the key too. A device that is kept and not blocked has its pad also while it neither asks nor watches. A new one gets it with the picture. No pad opens while Remote Play is off or paused.
+`RemotePlaySessions.OpenPad` rules on it. A device with a key needs the key too. A device that is kept and not blocked has its pad also while it neither asks nor watches, unless the user's last word on it was a no or a stop. A new one gets it with the picture. No pad opens while Remote Play is off or paused.
 
 `InputService.GiveWatchersControllers` is **Automatic Virtual Controller**. Each controller of a device that watches gets one turn for each session. When no virtual controller uses it, it gets a new Xbox 360 one. A controller the user takes off its virtual controller stays off until its device starts to watch again. A full list of virtual controllers costs no turn: the controller waits for a free place. Everybody gets a new turn at the end of a profile switch and when the setting is turned on. Nothing takes such a virtual controller away again.
 
@@ -209,7 +209,7 @@ A device's pad is a `WebControllerDevice` like any pad of the web controller, wi
 
 ## Capture
 
-`DisplayStream` runs one display. It looks for a new picture for up to 16 ms at a time, and for 4 ms while a viewer starts. While somebody looks, it switches the display on and keeps it on (`SetThreadExecutionState`), since Windows draws nothing for a display that is off. While its thread runs, PadForge's work on the graphics card has Windows' High scheduling class.
+`DisplayStream` runs one display. It looks for a new picture for up to 16 ms at a time, and for 4 ms while a viewer starts. While somebody looks, it switches the display on and keeps the display and the PC awake (`KeepAwake`). Windows draws nothing for a display that is off, and Windows 10 can put a PC to sleep whose display is only kept on, so `SetThreadExecutionState` asks for both. While its thread runs, PadForge's work on the graphics card has Windows' High scheduling class.
 
 `DisplayPictures` opens the display in one of two ways:
 
@@ -351,9 +351,9 @@ The picture leaves from the web port's number on UDP, on the address the page ca
 
 `InputService.OpenPlayPort` writes the inbound firewall rule `PadForge Remote Play` for UDP at that port. It is written again for a new port and never taken away. The web controller's own rule covers TCP.
 
-`RemotePlayHost.PortHeld` tells the interface when another program or Windows has the port. The listener has a line of its own for TCP, and it tries again while its port is taken.
+`RemotePlayHost.PortHeld` tells the interface when another program or Windows has the port. For TCP the reason comes with the listener's status (`ShowPlayAddress`). While its port is taken, the listener tries again every 3 seconds, and `ShowWhyNoPlayPage` keeps the reason on the page.
 
-A profile holds a web port. While Remote Play is on, a profile switch leaves the port where it is, since a phone keeps the address it knows.
+A profile holds a web port too. `DashboardViewModel.TakeProfileWebPort` takes it at a switch. While Remote Play is on, the port in use stays, since a phone keeps the address it knows, and the profile's own waits in `ProfileWebPort`. The profile is saved with that one, and it counts the next time the profile is applied without Remote Play. A port the user sets is both.
 
 ---
 
@@ -392,7 +392,7 @@ Every part writes to `SdlDiagLog` under `REMOTE PLAY` and a word of its own. [Lo
 | `handshake:`, `closed:` | A fault in PadForge's own code there. A browser that does not connect or goes away writes nothing. |
 | `stream:`, `talk:`, `link:` | Faults on Remote Link's side |
 
-None of these lines has a device's name, address or key. The web listener's own line about a pad that went silent, `WEBGP deadline`, has the pad's name, and that is the device's. The Problem Recorder leaves device names and hashes out of a recording.
+None of these lines has a device's name, address or key. The web listener's line about a pad that went silent says `WEBGP deadline Remote Play` for one of these. The engine's line about any device that goes, `DEV -`, has the pad's name, and that is the watching device's. The Problem Recorder leaves device names and hashes out of a recording.
 
 ---
 
@@ -430,13 +430,13 @@ No harness in the repository drives a real browser.
 - No token goes to the socket inside a `PageSocket`.
 - The capture keeps a device of its own.
 - One viewer's encoder trouble stays that viewer's.
-- The browser's key travels over HTTPS alone and is kept as a hash. Of all that a page sends, only its pad's name may reach the log.
+- The browser's key travels over HTTPS alone and is kept as a hash. Nothing a page sends goes into a log line of Remote Play.
 - The checks of `Host` and `Origin` in `Judge`.
 - Each control that gives a right refuses PadForge's own output and belongs to the user in the reach catalog.
 - `RemotePlayWeb.Files` follows what `play.html` links, `ENDS` follows `RemotePlayEnd`, and `play_client.js` has the names of `RemotePlayView`.
 - No packet number goes out with two texts under one SRTP key.
 - A stream never takes a relay.
-- A profile leaves the web port alone while Remote Play is on.
+- A profile leaves the port in use alone while Remote Play is on, and is still saved with its own.
 
 <!-- GAP: touch, mouse and keyboard from a watching device. What goes here: the messages behind the input flag (PlayPageInput, play_input.js), RemotePlayInput, TouchOutput and its thread, the release of what is held down when a device goes away, and Consume Mapped Inputs. Their tests go into the table above: PlayPageTouchTests with PageScript.cs, RemotePlayInputTests, RemotePlayLinkInputTests, TouchOutputTests. -->
 

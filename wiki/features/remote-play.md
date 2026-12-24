@@ -34,7 +34,7 @@ The card under the switch says how things stand:
 | **Watching now: Sam (iPhone).** | These devices are watching. |
 | **Paused until 10:30 PM.** | You [paused](#stop-pause-and-block) Remote Play. |
 
-Any other line there names what is in the way, such as **Port 8080 in use**. [Troubleshooting](#troubleshooting) says what to do about it.
+Any other line there names what is in the way, such as another program that holds the port. [Troubleshooting](#troubleshooting) says what to do about it.
 
 While the switch is on, Home shows a Remote Play tile with the same line. Its **Show QR** button opens this page.
 
@@ -126,7 +126,7 @@ The name on the card is the device's model or its kind, such as iPhone. If you t
 
 Tap the picture once when it starts. A browser plays no sound before you touch the page, click it or press a key.
 
-The PC's own screen goes on when a device starts to watch, and it stays on until nobody looks any more. What you play can be seen there too.
+The PC's own screen goes on when a device starts to watch. It stays on, and the PC stays awake, until nobody looks anymore. What you play can be seen there too.
 
 ### The pad on the screen
 
@@ -216,7 +216,7 @@ The tray icon is there while PadForge is in the tray, or always with **Always Sh
 | **Pause** | The first card | Stops everything and lets nobody watch for **1 Hour**, **4 Hours** or **1 Day**. A restart of the PC does not end the pause. **Resume** does. |
 | **Stop Remote Play** | The menu of the tray icon, while somebody watches | The same as **Stop All**. |
 
-**Stop** does not keep a device out. One with **Always Allow** starts again as soon as somebody presses **Play Again** on it. The controller of a device on the list of [your devices](#your-devices) comes back when its page is loaded again, and PadForge does not ask about that. Use **Pause**, **Stop and Block** or the page's switch to keep it out.
+**Stop** does not keep a device out. One with **Always Allow** starts again as soon as somebody presses **Play Again** on it. Any other has to ask again, and its controller stays away until you press **Allow**. To keep a device out, use **Pause**, **Stop and Block** or the page's switch.
 
 ---
 
@@ -230,7 +230,7 @@ The **Devices** card lists the devices you allowed and the ones you turned away 
 | The dropdown beside it | **Always Allow**: it watches without asking. **Ask Every Time**: the card comes up each time. **Never Allow**: it is turned away, and a picture it has ends. |
 | **Remove** | Forgets the device and ends its picture. The next time, it asks as a new device. |
 
-**Ask Every Time** is about the picture only. A device on this list is a controller on your PC as soon as its page is open, even before you answer the card. **Never Allow** and **Remove** end that.
+**Ask Every Time** is about the picture only. A device on this list plays as a controller on your PC as soon as its page is open, even before you answer the card. After a **Don’t Allow** or a stop the controller stays away until you press **Allow** again or change the dropdown. **Never Allow** and **Remove** end it at once.
 
 PadForge knows a device by its browser. Another browser on the same phone, a private window or cleared browser data makes it a new device, and so does a new address of your PC. It then asks again and gets a second row. Remove the old one.
 
@@ -250,7 +250,7 @@ If the two PCs are paired in [Remote Link](../guides/remote-link.md), a controll
 
 Remote Play uses the address and the port of the [Web Controller](../guides/web-controller.md), 8080 unless you change it. Either one works without the other. The setting is **Web Controller Port** under **More**, on both pages. PadForge opens the port in Windows Firewall by itself, TCP for the page and UDP for the picture and the sound. A firewall from another maker needs both opened by hand.
 
-Remote Play belongs to the PC and not to a [profile](../guides/profiles.md). Its switch, its devices and a pause stay the same when the profile changes. While Remote Play is on, a profile does not change the web port either, so a game that brings its own profile does not cut the picture.
+Remote Play belongs to the PC and not to a [profile](../guides/profiles.md). Its switch, its devices and a pause stay the same when the profile changes. While Remote Play is on, a profile does not change the port in use either, so a game that brings its own profile does not cut the picture. The profile keeps its own port and uses it the next time you switch to it while Remote Play is off. A port you set yourself is the active profile's too.
 
 ---
 
@@ -290,7 +290,7 @@ The last row has an exception. On HDMI and many USB outputs Windows does the vol
 4. Compare the address, with `https://` at its start and the port after the colon.
 5. If you use a firewall other than Windows Firewall, allow TCP and UDP on that port.
 
-If the card says **Port 8080 in use**, another program has the port. PadForge tries again every few seconds. To use another port, open **More**, change **Web Controller Port** and scan the new QR code.
+The card may say **Another program or Windows holds port 8080, so no device can open the page. Choose another port under More.** Open **More**, change **Web Controller Port** and scan the new QR code. If you close the other program instead, PadForge takes the port again within a few seconds. **Access denied for port 8080 (run as admin)** has the same cure: choose another port.
 
 ### The browser says the connection is not private
 
@@ -320,7 +320,7 @@ If the Remote Play page says **HTTPS could not be set up, so PadForge cannot rec
 | On the device: **No Picture**, **GAMING-PC could not make the picture.** | Press **Try Again**. If it comes back, restart PadForge and update the driver of the graphics card. |
 | On the device: **No Display** | The PC has no screen connected. Connect one. |
 | On the device: **This Browser Cannot Show It** | Update the browser or use another one. On an iPhone, Lockdown Mode turns the picture off. |
-| On the device: **Tap to Play** | The phone saves power and plays nothing by itself. Press **Play**. |
+| On the device: **Tap to Play** or **Click to Play** | The browser plays nothing by itself, for example on a phone that saves power. Press **Play**. |
 | On the device: **Waiting for Windows** | A security prompt or the lock screen is up on the PC. Answer it there. |
 | A black picture with sound | The video is protected. |
 
@@ -356,13 +356,13 @@ If two controllers move together, see [Another PC](#another-pc).
 | **No Answer Yet** | The PC does not answer. | Check that PadForge runs and Remote Play is on. The page keeps trying. |
 | **No Answer** | Nobody pressed a button on the card within a minute. | Press **Ask Again**. |
 | **Not Allowed**, **The answer on GAMING-PC was Don’t Allow.** | Somebody said no. | Wait for the countdown and press **Ask Again**. |
-| **Not Allowed**, **GAMING-PC does not show its screen to this device.** | The device has **Never Allow**. | Change it under **Devices** on the PC, or press **Remove** there. |
-| **Not Yet** | The device asked too soon after a no, or after two cards nobody answered. | Wait for the countdown. |
+| **Not Allowed**, **GAMING-PC does not show its screen to this device. Its Remote Play page can change that.** | The device has **Never Allow**. | Change it under **Devices** on the PC, or press **Remove** there. |
+| **Not Yet**, **GAMING-PC did not allow this device a moment ago.** | The device asked too soon after a no, or after two cards nobody answered. | Wait for the countdown. |
 | **Other Devices Are Asking** | Three questions wait on the PC. | Answer those first. |
 | **Four Devices Are Watching** | No place is free. | Stop one of them. |
 | **Remote Play Is Paused** | You paused it. The page says until when. | Press **Resume** on the PC. |
 | **Remote Play Is Off** | The switch is off, or the engine stopped. | Turn it on again on the PC. |
-| **Stopped on the PC** | Somebody pressed **Stop**, **Stop All** or **Remove** there. | Press **Play Again**. |
+| **Stopped on the PC**, **PadForge on GAMING-PC ended the picture here.** | Somebody pressed **Stop**, **Stop All** or **Remove** there. | Press **Play Again**. |
 | **Playing on Another Page** | The same device plays in another tab. | Press **Play Here** to bring it over. |
 | **Connection Lost** | The PC did not come back within two minutes. | Press **Try Again**. |
 

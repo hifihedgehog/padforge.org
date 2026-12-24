@@ -307,7 +307,9 @@ The Web Controller extra.
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `EnableWebController` | `bool` | `false` | Web controller server enabled. |
-| `WebControllerPort` | `int` | `8080` | HTTP/WebSocket port, and Remote Play's. Clamped to 1024–65535. |
+| `WebControllerPort` | `int` | `8080` | HTTP/WebSocket port, and Remote Play's. Clamped to 1024–65535. One the user sets is the profile's too. |
+| `ProfileWebPort` | `int` | the port in use | Internal. The port the active profile is saved with. It is another one than `WebControllerPort` while Remote Play keeps its address and the profile brought a port of its own. |
+| `TakeProfileWebPort(int)` | method | | Internal. A profile brings its port. It becomes the port in use while Remote Play is off, and waits in `ProfileWebPort` while it is on. A port outside 1024–65535 counts as the one in use. |
 | `WebControllerStatus` | `string` | `"Stopped"` | Web controller server status. |
 | `IsWebControllerRunning` | `bool` | `false` | Serving truth for the page's status flame (#175): actual server lifecycle, not the switch. Set by InputService alongside `WebControllerStatus`. |
 | `WebControllerClientCount` | `int` | `0` | Connected web controller clients. |

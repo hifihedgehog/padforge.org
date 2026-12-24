@@ -2510,7 +2510,7 @@ public class ProfileData
 | `EnableGameTelemetry` | `bool` | (#531) Game Telemetry state |
 | `GameTelemetryPort` / `GameTelemetryFormat` / `GameTelemetryCustomFormat` / `GameTelemetryForwardPort` / `GameTelemetryFullSpeed` | `int` / `GameTelemetryFormat` / `string` / `int` / `int` | (#531) The game, ports and Full Speed, applied before the switch. Out-of-range numbers leave the current values alone, and a custom format the list lacks reads as `Auto`. The custom formats themselves stay global |
 | `EnableWebController` | `bool` | Web controller state |
-| `WebControllerPort` | `int` | Web controller port (default: 8080). A profile applied while Remote Play is on leaves the port in use alone |
+| `WebControllerPort` | `int` | Web controller port (default: 8080). A profile applied while Remote Play is on leaves the port in use alone and is still saved with its own (`ProfileWebPort`) |
 | `EnableTouchpadOverlay` | `bool` | (v3.2) Touchpad overlay window enable state |
 | `EnableTouchController` / `TouchControllerPadId` | `bool` / `string` | (6.1.0, #599) Whether the Touch Controller shows its pad in this profile, and the store id of that pad, so a game's profile shows that game's pad. Off and empty in a profile from before them. The id is written only when a pad is chosen. |
 | `GameLook` | `ProfileGameLook` | (#591) The profile's game look, or null when it wears none: the game's Steam `AppId` and `Game` name, and the colors `Background`, `Accent`, `Secondary` and `Attention` as `#RRGGBB`, all attributes. The picture is kept in the GameLooks folder beside PadForge (`GameLookStore`), so the profile holds a few short values. Authored like the pictures: no state save copies it. |
