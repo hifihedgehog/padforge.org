@@ -168,6 +168,18 @@ The new virtual controller stays when the device leaves, ready for the next visi
 
 To assign devices yourself, open **More** on the Remote Play page and turn off **Automatic Virtual Controller**. It is on by default.
 
+### Mute the PC meanwhile
+
+The PC plays its sound too while a device watches. To keep the room quiet, open **More** on the Remote Play page and turn on **Mute This PC While Streaming**. It is off by default.
+
+The PC's default output is mute from then on while a device watches, and the device still hears everything. If you change to another output meanwhile, that one is mute and the first has its sound again. When nobody watches anymore, the sound is back as it was. An output you muted yourself stays mute, and one you turn on while a device watches stays on.
+
+- After a dropped connection the PC stays mute for the two minutes in which the device can come back.
+- When you close PadForge, the sound comes back first. After a crash or a power cut it comes back when PadForge starts again.
+- On Windows 10 before version 2004, HDMI and many USB outputs keep playing.
+
+<!-- SCREENSHOT: extras-remote-play-more (More opened: Automatic Virtual Controller, Mute This PC While Streaming and Web Controller Port) -->
+
 ---
 
 ## Touch, mouse and keyboard
@@ -374,9 +386,7 @@ Remote Play belongs to the PC and not to a [profile](../guides/profiles.md). Its
 | Sound that a program keeps for itself | A music or video player can be set to take the sound output for itself alone. The device does not hear it. |
 | Sound on another output | The device hears the PC's default output, and not what a program sends to a second one. |
 
-The last row has an exception. On HDMI and many USB outputs Windows does the volume itself. While such an output is turned down or muted, PadForge takes the sound of all programs at full strength. The device then also hears what plays on another output, for example the voices in your headset.
-
-<!-- GAP: Muting this PC while a device plays its sound. -->
+The last row has an exception. On HDMI and many USB outputs Windows does the volume itself. While such an output is turned down or muted, by you or by **Mute This PC While Streaming**, PadForge takes the sound of all programs at full strength. The device then also hears what plays on another output, for example the voices in your headset.
 
 ---
 
@@ -439,6 +449,10 @@ PadForge lowers the quality by itself when the network cannot carry it, and rais
 2. Check **Sound** in the menu on the device, and the device's own volume.
 3. Check that the PC plays the sound on its default output. Remote Play sends that one.
 4. A player that keeps the sound output for itself cannot be heard. Turn off its exclusive mode.
+
+### The PC itself is silent
+
+**Mute This PC While Streaming** is on, and a device watches or lost its connection less than two minutes ago. Turn the setting off under **More** on the Remote Play page, or turn the sound on in Windows for this one time. If PadForge ended without warning meanwhile, start it again. It turns the sound on by itself.
 
 ### The game does not react
 
