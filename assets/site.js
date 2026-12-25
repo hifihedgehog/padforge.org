@@ -165,23 +165,39 @@
          leave   called with the film when it has to go: whoever takes over
                  its last picture there gets a cut that nobody sees, and the
                  film goes on from that picture when it is wanted again
+         beside  another loop that shows the same moment: this one keeps to
+                 its time
          wait    true: nothing happens before the first want(true) */
     var held = false;
     var KINDS = [[".webm", 'video/webm; codecs="av01.0.08M.10"'], ["-hevc.mp4", 'video/mp4; codecs="hvc1.2.4.L123.B0"'], [".mp4", "video/mp4"]];
     function loop(box, opt) {
         opt = opt || {};
         var name = opt.name || (box && box.getAttribute("data-loop")), saves = navigator.connection && navigator.connection.saveData;
-        if (!name || !moves || saves) return { want: function () {} };
-        var v = document.createElement("video"), wanted = !opt.wait, seen = false, there = false, ready = document.readyState === "complete";
+        var v = document.createElement("video");
+        if (!name || !moves || saves) return { film: v, want: function () {} };
+        var wanted = !opt.wait, seen = false, there = false, ready = document.readyState === "complete";
         v.muted = v.loop = v.playsInline = true;
         v.setAttribute("aria-hidden", "true");
         v.tabIndex = -1;
+        var asked = false, other = opt.beside && opt.beside.film;
         function next() {
+            if (asked) return;
+            asked = true;
             if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(show); else requestAnimationFrame(show);
         }
-        function show() { opt.paint(v); if (!v.paused) next(); }
+        function show() {
+            asked = false;
+            if (other && !other.paused) {
+                /* A little faster or slower until both show the same moment. */
+                var gap = other.currentTime - v.currentTime;
+                if (Math.abs(gap) > v.duration / 2) gap = 0;
+                v.playbackRate = Math.abs(gap) < 0.02 ? 1 : 1 + clamp(gap, -0.25, 0.25);
+            }
+            opt.paint(v);
+            if (!v.paused) next();
+        }
         v.addEventListener("playing", function () { if (opt.paint) next(); else v.classList.toggle("on", wanted); });
-        if (opt.from) v.addEventListener("loadedmetadata", function () { v.currentTime = opt.from; }, { once: true });
+        if (opt.from) v.addEventListener("loadedmetadata", function () { v.currentTime = other && !other.paused ? other.currentTime : opt.from; }, { once: true });
         function fetchIt() {
             var small = opt.small && innerWidth * Math.min(2, devicePixelRatio || 1) < opt.small[1] ? "-" + opt.small[0] : "";
             there = true;
@@ -206,6 +222,7 @@
         addEventListener("pf-hold", run);
         holdable();
         return {
+            film: v,
             want: function (on) {
                 if (on === wanted) return;
                 wanted = on;

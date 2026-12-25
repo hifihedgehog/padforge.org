@@ -16,6 +16,7 @@
        the top. With the first scroll each half takes its side of the
        picture the loop shows at that moment, and the two part. */
     var film = document.querySelector(".film"), hero = film.querySelector(".hero"), play = film.querySelector(".play");
+    var heroCopy = hero.querySelector(".film-copy"), playCopy = play.querySelector(".film-copy");
     var halves = all(".half", hero), cuts = null, now = { turn: 1, more: 1 };
     var loop = PF.loop($("heroArt"), { small: [1280, 1500], leave: function (v) {
         var w = v.videoWidth / 2, h = v.videoHeight;
@@ -30,26 +31,31 @@
 
     /* ── The four screens ─────────────────────────────────────────
        One race plays, and every screen copies its picture, so all of them
-       show the same moment. Without the film each keeps the still, which is
-       the race at its fourth second. The stick on the phone follows the road:
-       its place four times a second, in fortieths, over one lap of 20 s. */
+       show the same moment. The phone on its side has a cut of its own, whose
+       display leaves room for the pad. Without the film each keeps the still,
+       which is the race at its fourth second. The stick on the phone follows
+       the road: its place four times a second, in fortieths, over one lap of
+       20 s. */
     var ROAD = [13, 6, -2, -9, -13, -14, -12, -7, 1, 10, 19, 26, 30, 32, 32, 31, 27, 20, 12, 2, -9, -17, -24, -29, -31, -32, -32, -31, -28, -24, -20, -15, -10, -7, -3, 1, 5, 11, 17, 24,
                 29, 33, 35, 36, 36, 34, 31, 25, 17, 8, -2, -12, -20, -27, -32, -35, -36, -37, -36, -35, -31, -26, -19, -12, -6, -2, 0, 1, 1, 1, 2, 3, 5, 8, 12, 16, 19, 20, 20, 18];
-    var art = play.querySelector(".play-art"), cap = $("padCap"), pens = null;
+    var art = play.querySelector(".play-art"), cap = $("padCap"), pens = null, side = null;
     function copyOver(img) {
-        var c = document.createElement("canvas"), alone = !!img.closest(".game");
-        c.width = alone || img.closest(".tv") ? 960 : 640;
+        var c = document.createElement("canvas"), small = !img.closest(".tv, .game");
+        c.width = small ? 640 : 960;
         c.height = c.width * 9 / 16;
         img.after(c);
-        return { on: c.getContext("2d", { alpha: false }), w: c.width, h: c.height, upright: !!img.closest(".upright"), alone: alone };
+        return { on: c.getContext("2d", { alpha: false }), w: c.width, h: c.height, upright: !!img.closest(".upright") };
+    }
+    function copy(v, p, seen) {
+        if (seen || !p.used) p.on.drawImage(v, 0, 0, p.w, p.h);
+        p.used = true;
     }
     var race = PF.loop(art, { small: [640, 1100], from: 4, wait: true, paint: function (v) {
         pens = pens || all('img[src$="/play/game.jpg"]', art).map(copyOver);
-        pens.forEach(function (p) {
-            var seen = p.upright ? now.turn < 1 : p.alone ? now.turn > 0 : now.more > 0;
-            if (seen || !p.used) p.on.drawImage(v, 0, 0, p.w, p.h);
-            p.used = true;
-        });
+        pens.forEach(function (p) { copy(v, p, p.upright ? now.turn < 1 : now.more > 0); });
+    } });
+    var padRace = PF.loop(art, { name: "/assets/play/game-pad-loop", small: [640, 1100], from: 4, wait: true, beside: race, paint: function (v) {
+        copy(v, side = side || copyOver(play.querySelector(".game img")), now.turn > 0);
         var x = v.currentTime * 4, i = Math.floor(x), k = x - i;
         cap.style.setProperty("--a", ((ROAD[i % 80] * (1 - k) + ROAD[(i + 1) % 80] * k) / 40).toFixed(3));
     } });
@@ -60,9 +66,18 @@
         play.classList.toggle("film-off", now.part <= 0 && now.say <= 0);
         loop.want(at < 0.012);
         race.want(at > 0.03);
-        /* Nothing in the hidden half of the shot takes the keyboard. */
-        hero.querySelector(".film-copy").inert = now.copy > 0.6;
-        play.querySelector(".film-copy").inert = now.say < 0.4;
+        padRace.want(at > 0.25);
+        /* Words that do not show take no click. */
+        heroCopy.style.pointerEvents = now.copy > 0.6 ? "none" : "";
+        playCopy.style.pointerEvents = now.say < 0.4 ? "none" : "";
+    });
+    /* The Tab key reaches the words of both halves, and the shot goes to
+       where they show. */
+    if (PF.moves) film.addEventListener("focusin", function (e) {
+        var live = film.classList.contains("live"), to = -1;
+        if (heroCopy.contains(e.target) && live && now.copy > 0.1) to = 0;
+        if (playCopy.contains(e.target) && !(live && now.say > 0.9)) to = 0.5;
+        if (to >= 0) scrollTo({ top: film.offsetTop + (film.offsetHeight - innerHeight) * to });
     });
 
     /* ── The line between two controllers ─────────────────────── */

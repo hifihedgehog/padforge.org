@@ -184,6 +184,8 @@ main { display: block; }
 .hero .film-copy { opacity: calc(1 - var(--copy)); transform: translateY(calc(var(--copy) * -46px)); }
 .play .film-copy { opacity: var(--say); transform: translateY(calc((1 - var(--say)) * 46px)); }
 .film-off, .turns .play { visibility: hidden; }
+.film-off .film-copy, .turns .play .film-copy:focus-within { visibility: visible; }
+.turns .play .film-copy:not(:focus-within) { visibility: hidden; }
 
 /* The two halves. The frame's middle is where they join. */
 .film-art {

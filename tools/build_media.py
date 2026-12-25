@@ -58,6 +58,7 @@ PICTURES = {
     "chapters/aim":        ((1600, 900), 1600, 62),
     "chapters/light":      ((2560, 1600, 900), 1600, 62),
     "play/game":           ((1600, 960, 480), 960, 60),
+    "play/game-pad":       ((1600, 960, 480), 960, 60),
     "play/page-open":      ((824, 520), 824, 62),
     "play/page-pressed":   ((824, 520), 824, 62),
     "play/page-up":        ((824, 520), 824, 62),
@@ -227,11 +228,12 @@ LOOPS = {
     "hero/seam-loop":     ((2560, 35, 24, 21), (1280, 34, 24, 21)),
     "embedded/hero-loop": ((2560, 35, 24, 21), (1280, 34, 24, 21)),
     "play/game-loop":     ((960, 49, 32, 29), (640, 48, 31, 28)),
+    "play/game-pad-loop": ((960, 49, 32, 29), (640, 48, 31, 28)),
     "embedded/page-phone-loop": ((860, 38, 27, 24),),
     "embedded/page-start-loop": ((860, 38, 27, 24),),
 }
 # Where a loop's film has another name than its files here.
-FILMS = {"play/game-loop": "game"}
+FILMS = {"play/game-loop": "game", "play/game-pad-loop": "game-pad"}
 
 
 def main():
