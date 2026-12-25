@@ -176,6 +176,7 @@ main { display: block; }
     gap: 24px 48px;
     align-items: end;
 }
+.play-copy { grid-template-columns: max-content minmax(0, 30rem); justify-content: space-between; }
 .film-copy .t-hero { font-size: var(--h); }
 .film-copy .t-hero span { display: block; }
 .film-side { display: grid; gap: 20px; justify-items: start; }
@@ -246,6 +247,10 @@ html:not(.move) .half-l { clip-path: none; }
 .tv     { --x: 0;    --y: -8;  --w: 134; --at: 0; }
 .laptop { --x: -94;  --y: 21;  --w: 80;  --at: 0.18; }
 .tablet { --x: 97;   --y: 23;  --w: 62;  --at: 0.34; }
+
+/* On a narrow window the two at the sides stay inside it. */
+.laptop { left: max(calc(50% + var(--x) * var(--u)), calc(var(--w) / 2 * var(--u) + 1.6vw)); }
+.tablet { left: min(calc(50% + var(--x) * var(--u)), calc(100% - var(--w) / 2 * var(--u) - 1.6vw)); }
 
 .tv, .laptop, .tablet {
     --go: clamp(0, (var(--more) - var(--at)) * 1.6, 1);
@@ -784,7 +789,7 @@ html:not(.move) .upright { display: none; }
     color: var(--text-1);
     font-variant-numeric: lining-nums;
 }
-.numbers dt { margin-top: 12px; font-size: clamp(1rem, 1.3vw, 1.25rem); color: var(--text-2); }
+.numbers dt { margin-top: clamp(14px, 1.45vw, 28px); text-wrap: balance; font-size: clamp(1rem, 1.3vw, 1.25rem); color: var(--text-2); }
 .nu-a { grid-column: 1 / 8; }
 .nu-b { grid-column: 8 / -1; }
 .nu-c { grid-column: 1 / 5; }
@@ -917,7 +922,6 @@ dialog { color: var(--text-sub); }
 .xmas-line { display: none; }
 .christmas .xmas-line {
     display: block;
-    margin-bottom: 14px;
     font-family: var(--font-display);
     font-size: clamp(1.125rem, 1.7vw, 1.625rem);
     font-weight: 600;

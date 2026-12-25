@@ -34,7 +34,6 @@
 }
 .eh-side { display: grid; gap: 20px; justify-items: start; max-width: 30rem; }
 .eh-side .t-lede { max-width: 21.5em; }
-.eh-side .xmas-line { margin: 0; }
 @media (max-width: 900px) {
     .eh { min-height: 640px; }
     .eh-art {

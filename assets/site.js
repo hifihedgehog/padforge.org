@@ -179,25 +179,29 @@
         v.muted = v.loop = v.playsInline = true;
         v.setAttribute("aria-hidden", "true");
         v.tabIndex = -1;
-        var asked = false, other = opt.beside && opt.beside.film;
+        var asked = false, other = opt.beside && opt.beside.film, jumped = 0;
+        /* The time of the other film, once it has one. */
+        function theirs() { return other && !other.paused && !other.seeking && other.readyState > 1 ? other.currentTime : -1; }
         function next() {
             if (asked) return;
             asked = true;
             if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(show); else requestAnimationFrame(show);
         }
-        function show() {
+        function show(now) {
             asked = false;
-            if (other && !other.paused) {
-                /* A little faster or slower until both show the same moment. */
-                var gap = other.currentTime - v.currentTime;
-                if (Math.abs(gap) > v.duration / 2) gap = 0;
+            if (theirs() >= 0 && !v.seeking) {
+                /* A little faster or slower until both show the same moment,
+                   and a jump when they are far apart. */
+                var gap = theirs() - v.currentTime;
+                if (Math.abs(gap) > v.duration - 1) gap = 0;
+                if (Math.abs(gap) > 1 && now > jumped) { jumped = now + 5000; v.currentTime = theirs(); }
                 v.playbackRate = Math.abs(gap) < 0.02 ? 1 : 1 + clamp(gap, -0.25, 0.25);
             }
             opt.paint(v);
             if (!v.paused) next();
         }
         v.addEventListener("playing", function () { if (opt.paint) next(); else v.classList.toggle("on", wanted); });
-        if (opt.from) v.addEventListener("loadedmetadata", function () { v.currentTime = other && !other.paused ? other.currentTime : opt.from; }, { once: true });
+        if (opt.from) v.addEventListener("loadedmetadata", function () { v.currentTime = theirs() >= 0 ? theirs() : opt.from; }, { once: true });
         function fetchIt() {
             var small = opt.small && innerWidth * Math.min(2, devicePixelRatio || 1) < opt.small[1] ? "-" + opt.small[0] : "";
             there = true;

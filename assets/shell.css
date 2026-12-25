@@ -232,10 +232,10 @@
 .sf-in { width: min(100% - 2 * var(--gutter), 1440px); margin-inline: auto; }
 .sf a { color: inherit; text-decoration: none; }
 .sf a:hover { color: var(--sf-text); text-decoration: underline; text-underline-offset: 3px; }
-.sf-cols { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 32px; }
+.sf-cols { display: grid; grid-template-columns: minmax(max-content, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 32px; }
 .sf-brand { display: flex; align-items: flex-start; gap: 12px; color: var(--sf-text); }
 .sf-brand img { display: block; width: 32px; height: 32px; }
-.sf-brand p { margin: 0; font: 600 17px/1.35 var(--font); letter-spacing: -0.01em; }
+.sf-brand p { margin: 0; font: 600 17px/1.35 var(--font); letter-spacing: -0.01em; white-space: nowrap; }
 .sf-cols h2 { margin: 0 0 10px; font: 600 13px/1.4 var(--font); color: var(--sf-text); letter-spacing: 0; }
 .sf-cols ul { margin: 0; padding: 0; list-style: none; }
 .sf-cols li { margin: 0; }
