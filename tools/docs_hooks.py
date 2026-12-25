@@ -68,6 +68,7 @@ import docs_trees
 import yaml
 from bs4 import BeautifulSoup, Comment, NavigableString
 from mkdocs.exceptions import PluginError
+from mkdocs.plugins import CombinedEvent, event_priority
 from mkdocs.structure.files import File, Files, InclusionLevel
 from PIL import Image
 
@@ -193,7 +194,7 @@ def on_config(config):
 
     other = "embedded" if product == "windows" else "windows"
     nav = yaml.safe_load((ROOT / CONFIG[other]).read_text(encoding="utf-8"))["nav"]
-    _state.update(product=product, other=other, other_pages=set(_nav_pages(nav)), pictures={}, new_files={}, maps={})
+    _state.update(product=product, other=other, other_pages=set(_nav_pages(nav)), pictures={}, new_files={}, maps={}, drawn={}, searched={})
 
     # A changed style sheet or script gets a new address, so a reader never
     # sees a new page in an old style.
@@ -328,6 +329,7 @@ def on_page_markdown(markdown, page, config, files):
         if not (DIAGRAMS / (key + ".svg")).is_file():
             log.warning("%s: a diagram has no drawing (%s). Run: python tools/render_diagrams.py", page.file.src_uri, key)
             return match.group(0)
+        _state["drawn"][key] = match.group(2)
         return '%s<div class="pf-diagram" data-key="%s"></div>' % (match.group(1), key)
 
     return MERMAID.sub(drawing, markdown)
@@ -343,6 +345,7 @@ def on_page_content(html, page, config, files):
     _callouts(soup)
     _cards(soup, page, files)
     _figures(soup, page, files)
+    _facts(soup)
     _diagrams(soup)
     _maps(soup)
     _text_diagrams(soup)
@@ -353,9 +356,13 @@ def on_page_content(html, page, config, files):
     _tables(soup)
     _long_names(soup)
     _long_labels(page)
-    _less_to_search(soup, page)
-    html = soup.decode(formatter="minimal")
-    return DRAWING.sub(lambda match: (DIAGRAMS / (match.group(1) + ".svg")).read_text(encoding="utf-8").strip(), html)
+    html = MARKED.sub("", soup.decode(formatter="minimal"))
+    _state["searched"][page.file.src_uri] = _for_the_search(soup, page)
+
+    def drawing(match):
+        svg = (DIAGRAMS / (match.group(1) + ".svg")).read_text(encoding="utf-8").strip()
+        return svg.replace('role="img"', 'role="img" aria-label="%s"' % escape(diagram_words(_state["drawn"][match.group(1)])), 1)
+    return DRAWING.sub(drawing, html)
 
 
 def _text(node) -> str:
@@ -554,6 +561,65 @@ LONG_VALUE = 56
 PLAIN = {"description", "what it does", "what it means", "meaning"}
 
 
+# Lines such as "**File:** `x`" that follow one another say where a part stands
+# and what it is. One alone is one of these, or a line of text. A search reads
+# the files, not the namespace that half the reference shares.
+FACTS_ALONE, FACTS_UNREAD = {"File", "Files", "Namespace"}, {"Namespace", "Visibility"}
+
+
+def _facts(soup):
+    for paragraph in soup.find_all("p", class_=False):
+        if getattr(next(paragraph.children, None), "name", None) != "strong":
+            continue
+        lines = [[]]
+        for child in paragraph.children:
+            if isinstance(child, NavigableString):
+                first, *rest = str(child).split("\n")
+                lines[-1].append(NavigableString(first))
+                lines += [[NavigableString(text)] for text in rest]
+            elif child.name != "br":
+                lines[-1].append(child)
+        rows, named = [], 0
+        for line in lines:
+            line = [part for part in line if str(part)]
+            strong = bool(line) and getattr(line[0], "name", None) == "strong"
+            name = _text(line[0]) if strong else ""
+            if strong and not name.endswith(":") and len(line) > 1 and str(line[1]).startswith(":"):
+                line[1] = NavigableString(line[1][1:])
+                name += ":"
+            if name.endswith(":"):
+                rows.append((name[:-1], line[1:]))
+                named += 1
+            elif strong:
+                rows.append((None, line))
+            elif rows and line:
+                rows[-1][1].extend([NavigableString(" "), *line])
+        if named < 2 and not (named == len(lines) == 1 and rows[0][0] in FACTS_ALONE):
+            continue
+        if not all("".join(part if isinstance(part, str) else part.get_text() for part in value).strip() for _, value in rows):
+            continue
+        facts, inner = soup.new_tag("div", attrs={"class": "pf-facts"}), None
+        for name, value in rows:
+            if name is None:
+                place, inner = soup.new_tag("p"), None
+                facts.append(place)
+            else:
+                if inner is None:
+                    inner = soup.new_tag("dl")
+                    facts.append(inner)
+                row, term, place = soup.new_tag("div"), soup.new_tag("dt"), soup.new_tag("dd")
+                term.string = name
+                term["data-search-exclude"] = "true"
+                if name in FACTS_UNREAD:
+                    place["data-search-exclude"] = "true"
+                row.extend([term, place])
+                inner.append(row)
+            if isinstance(value[0], NavigableString):
+                value[0] = NavigableString(value[0].lstrip())
+            place.extend(value)
+        paragraph.replace_with(facts)
+
+
 def _tables(soup):
     for table in soup.find_all("table"):
         if table.get("class"):
@@ -649,13 +715,62 @@ def _long_labels(page):
 THEME_WORKER = re.compile(r'("search": "[^"]*assets/javascripts/)(workers/search\.[0-9a-f]+\.min\.js)"')
 
 
-def _less_to_search(soup, page):
-    """The reference of the Windows site is three quarters of its text. Of its
-    tables a search reads the names, of its code nothing: the pages say in words
-    what both hold. The search plugin takes the mark out again."""
+# What the reader sees and the search passes over has this mark.
+MARKED = re.compile(' data-search-exclude="[^"]*"')
+
+
+def _for_the_search(soup, page):
+    """The page as the search reads it. Not in it: what is marked, the words
+    under a picture, which would be the first line of a result, and three
+    quarters of the Windows site's text, its reference. Of the reference's
+    tables the search reads the names, of its code nothing: the pages say in
+    words what both hold. A row of a table is a point of a list here, so that a
+    result shows the row with the word and not the first ones."""
+    parts = ["[data-search-exclude]", "figcaption", "thead"]
     if _state["product"] == "windows" and page.file.src_uri.startswith("reference/"):
-        for part in soup.select("td:not(:first-child), div.highlight, .pf-tree__row > span"):
-            part["data-search-exclude"] = "true"
+        parts += ["td:not(:first-child)", "div.highlight", ".pf-tree__row > span"]
+    for part in soup.select(", ".join(parts)):
+        if not part.decomposed:
+            part.decompose()
+    for table in soup.find_all("table"):
+        rows = soup.new_tag("ul")
+        for row in table.find_all("tr"):
+            point = soup.new_tag("li")
+            for cell in row.find_all(["td", "th"], recursive=False):
+                if not _text(cell):
+                    continue
+                for block in cell.find_all(["p", "ul", "ol", "li"]):
+                    block.insert_after(" ")
+                    block.unwrap()
+                if point.contents:
+                    point.append(" \u00b7 ")
+                for part in list(cell.contents):
+                    point.append(part.extract())
+            if point.contents:
+                rows.append(point)
+        table.replace_with(rows)
+    for facts in soup.select(".pf-facts > dl"):
+        for value in facts.find_all("dd"):
+            value.unwrap()
+        for row in facts.find_all("div", recursive=False):
+            row.name = "li"
+        facts.name = "ul"
+    return soup.decode(formatter="minimal")
+
+
+# The theme's search reads a page here. It gets the one above, and the reader's
+# page comes back behind it.
+@event_priority(100)
+def _page_for_the_search(context, page, config, nav):
+    _state["page"], page.content = page.content, _state["searched"].pop(page.file.src_uri, page.content)
+
+
+@event_priority(-100)
+def _page_for_the_reader(context, page, config, nav):
+    page.content = _state.pop("page")
+
+
+on_page_context = CombinedEvent(_page_for_the_search, _page_for_the_reader)
 
 
 def _own_worker(output):
@@ -689,7 +804,10 @@ DRAWING = re.compile("@@diagram:([0-9a-f]+)@@")
 def _diagrams(soup):
     for place in soup.select("div.pf-diagram[data-key]"):
         key = place["data-key"]
-        place.string = "@@diagram:%s@@" % key
+        room = soup.new_tag("div")  # which scrolls, inside the card
+        room["class"] = "pf-diagram__room"
+        room.string = "@@diagram:%s@@" % key
+        place.append(room)
         del place["data-key"]
         size = re.match(r'<svg width="(\d+)"', (DIAGRAMS / (key + ".svg")).read_text(encoding="utf-8"))
         if size:
@@ -703,20 +821,22 @@ def _diagrams(soup):
 # than so many of its parts follow one another in a group.
 MAP_GROUPS, MAP_PARTS, MAP_CHAIN = 3, 12, 4
 SHAPES = {"([": "])", "[(": ")]", "((": "))", "[[": "]]", "[": "]", "(": ")", "{": "}"}
-LINK = re.compile(r'\s*(?:-->|-\.->|==>|---)\s*(?:\|\s*(?:"([^"]*)"|([^|]*?))\s*\|)?')
+LINK = re.compile(r'\s*(<?)(?:-->|-\.->|==>|---|~~~|(?:--|-\.|==)\s+(?:"([^"]*)"|(\w[^|"]*?))\s+(?:-->|\.->|==>))'
+                  r'\s*(?:\|\s*(?:"([^"]*)"|([^|]*?))\s*\|)?')
 PART = re.compile(r"\s*([A-Za-z_]\w*)")
 
 
-def diagram_map(source: str):
-    """The groups and parts of a flowchart, or None where a drawing serves better.
+def flowchart(source: str):
+    """The groups and parts of a flowchart, or None if it is none.
 
-    Groups are (title, [part ids]), parts are {id: (lines, [(id, words)])}.
+    Groups are (title, [part ids]), the last one, without a title, holds the
+    parts of no group. Parts are {id: (lines, [(id, words, goes both ways)])}.
     """
     lines = [line.strip() for line in source.replace("\r\n", "\n").split("\n")]
     lines = [line for line in lines if line and not line.startswith("%%")]
     if not lines or not re.match(r"(?:graph|flowchart)\b", lines[0]):
         return None
-    groups, parts, inside, loose = [], {}, [], []
+    groups, parts, inside, loose, titles = [], {}, [], [], {}
 
     def part(text, at):
         match = PART.match(text, at)
@@ -753,10 +873,11 @@ def diagram_map(source: str):
     for line in lines[1:]:
         if re.match(r"(?:style|classDef|class|linkStyle|direction)\b", line):
             continue
-        title = re.match(r'subgraph\s+(?:\w+\s*\[)?"?([^"\]]+)"?\]?$', line)
+        title = re.match(r'subgraph\s+(?:(\w+)\s*\[)?"?([^"\]]+)"?\]?$', line)
         if title:
-            inside.append((title.group(1).strip(), []))
+            inside.append((title.group(2).strip(), []))
             groups.append(inside[-1])
+            titles[title.group(1)] = title.group(2).strip()
         elif line == "end":
             inside.pop()
         else:
@@ -768,26 +889,70 @@ def diagram_map(source: str):
                 targets, at = row(line, link.end())
                 if targets is None:
                     return None
-                for name in names:
-                    parts[name][1].extend((target, link.group(1) or link.group(2) or "") for target in targets)
+                if "~~~" not in link.group(0):  # which only sets their places
+                    for name in names:
+                        words = next((words for words in link.groups()[1:] if words), "")
+                        parts[name][1].extend((target, words, bool(link.group(1))) for target in targets)
                 names = targets
             if not names:
                 return None
+    for name in parts.keys() & titles.keys():  # a link to a whole group
+        parts[name][0][:] = [titles[name]]
+    return groups + ([("", loose)] if loose else []), parts
+
+
+def diagram_map(source: str):
+    """The groups and parts of a flowchart that is better shown as a map, or
+    None where a drawing serves better."""
+    chart = flowchart(source)
+    if chart is None:
+        return None
+    groups, parts = chart
+    groups = [group for group in groups if group[0]]
     if len(groups) < MAP_GROUPS or len(parts) < MAP_PARTS:
         return None
     # A long chain of steps inside one group is a flow: drawn.
     def chain(name, names, seen):
-        return 1 + max((chain(target, names, seen | {target}) for target, _ in parts[name][1]
+        return 1 + max((chain(target, names, seen | {target}) for target, *_ in parts[name][1]
                         if target in names and target not in seen), default=0)
     if any(chain(name, names, {name}) > MAP_CHAIN for _, names in groups for name in names):
         return None
-    return groups + ([("", loose)] if loose else []), parts
+    return chart
+
+
+MESSAGE = re.compile(r"(\w+)\s*--?>>?\s*(\w+)\s*:\s*(.*)")
+
+
+def diagram_words(source: str) -> str:
+    """A drawing in words, for somebody who hears the page: each part and where
+    it leads, or who tells whom what."""
+    rows, names = [], {}
+    chart = flowchart(source)
+    if chart:
+        for lines, links in chart[1].values():
+            if links:
+                ways = [(_words(chart[1][target][0][0]) if chart[1][target][0] else target) + (" and back" if both else "")
+                        + (" (%s)" % _words(words) if words else "") for target, words, both in links]
+                rows.append("%s, to %s." % (", ".join(_words(line).rstrip(",") for line in lines), ", ".join(ways)))
+    else:
+        for line in map(str.strip, source.split("\n")):
+            told = MESSAGE.match(line)
+            if line.startswith("participant"):
+                name, _, title = line[len("participant"):].strip().partition(" as ")
+                names[name] = title or name
+            elif told:
+                rows.append("%s to %s: %s." % (names.get(told.group(1), told.group(1)), names.get(told.group(2), told.group(2)), _words(told.group(3))))
+            elif line.startswith("Note"):
+                rows.append(_words(line.partition(":")[2]).rstrip(".") + ".")
+            elif line.startswith("loop"):
+                rows.append(_words(line[len("loop"):]) + ":")
+    return "Diagram. " + " ".join(rows)
 
 
 def _words(text: str) -> str:
     """A label as plain text: its tags gone, its marks set as in print."""
     text = unescape(re.sub(r"<[^>]+>", " ", text))
-    text = re.sub(r"\s\.\s", " \u00b7 ", text).replace("->", "\u2192").replace("...", "\u2026")
+    text = re.sub(r"\s\.\s", " \u00b7 ", text).replace("->", "\u2192").replace("...", "\u2026").replace("\\\\", "\\")
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -821,7 +986,7 @@ def _maps(soup):
                     add(card, "span", line)
                 if links:
                     way = add(card, "p")
-                    for at, (target, words) in enumerate(links):
+                    for at, (target, words, _) in enumerate(links):
                         if at:
                             way.append(", ")
                         add(way, "a", _words((parts[target][0] or [target])[0]), href="#" + ids[target])

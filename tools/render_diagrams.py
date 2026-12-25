@@ -199,7 +199,9 @@ def tokens(svg: str, key: str) -> str:
     width, height = (round(float(n)) for n in box.group(3, 4))
     svg = re.sub(r'(<svg[^>]*?)\s(?:width|height)="[^"]*"', r"\1", svg)
     svg = re.sub(r'(<svg[^>]*?)\s(?:width|height)="[^"]*"', r"\1", svg)
-    svg = re.sub(r'(<svg[^>]*?)\sstyle="[^"]*"', r"\1", svg)
+    svg = re.sub(r'(<svg[^>]*?)\s(?:style|role|aria-roledescription)="[^"]*"', r"\1", svg)
+    svg = re.sub(r'(<svg[^>]*?)\s(?:style|role|aria-roledescription)="[^"]*"', r"\1", svg)
+    svg = re.sub(r'(<svg[^>]*?)\s(?:style|role|aria-roledescription)="[^"]*"', r"\1", svg)
     return svg.replace("<svg", '<svg width="%d" height="%d" role="img"' % (width, height), 1).replace("\n", " ").strip() + "\n"
 
 

@@ -15,7 +15,11 @@
     [/\bwi[- ]fi\b/gi, "wifi"], [/\busb[- ]c\b/gi, "usbc"], [/\bjoy[- ]con/gi, "joycon"],
     [/\bring[- ]con/gi, "ringcon"], [/\bbliss[- ]box/gi, "blissbox"], [/\bd[- ]pad/gi, "dpad"],
     [/\b(?:micro ?)?sd[- ]?card/gi, "microsd card"], [/\bdual sense/gi, "dualsense"],
-    [/\bdual shock/gi, "dualshock"], [/\bplay station/gi, "playstation"]
+    [/\bdual shock/gi, "dualshock"], [/\bplay station/gi, "playstation"],
+    [/\bps5 (?:controller|pad)/gi, "dualsense"], [/\bps([34]) (?:controller|pad)/gi, "dualshock $1"],
+    /* The name of a source file without its ending, which half the reference
+       has in common. */
+    [/\b(\w{3,}(?:\.\w+)*?)(?:\.xaml)?\.cs\b/gi, "$1"]
   ];
   function joined(name) { return name.replace("-", "") + MARK; }
   function shut(text) {
