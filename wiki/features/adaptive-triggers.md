@@ -77,7 +77,7 @@ Each trigger's three sliders sit under its row while it has an effect. They hide
 
 A dual-thumb slider from 0% to 100%, with a box for each end. 0% is fully released. 100% is fully pressed. Start sets where the effect begins. End sets where it stops.
 
-Some modes use only the start thumb. Feedback uses start. Vibration uses start. The preview shows which thumb is active.
+Some modes use only the start thumb. Feedback uses start. Vibration uses start. The preview draws both from the start to the end of the pull.
 
 ### Strength
 

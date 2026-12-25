@@ -76,7 +76,7 @@ FalconJoyForce reads rumble as packets from its Pico. PadForge has the slot's mo
 
 ### A game's effects
 
-A constant, ramp or periodic effect's direction names where the force comes from, as SDL's haptic API and USB force feedback devices define it, and as PadForge's HID decoder reads it. The force pushes the other way, `toward = from + π`, with Y = magnitude × sin(toward) and Z = magnitude × cos(toward), so an effect from the east pushes the handle left. Periodic shapes are sampled as the wheel path samples them.
+A constant, ramp or periodic effect's direction names where the force comes from, as SDL's haptic API and USB force feedback devices define it, and as PadForge's HID decoder reads it. The force pushes the other way, `toward = from + π`, with Y = magnitude × sin(toward) and Z = magnitude × cos(toward), so an effect from the east pushes the handle left. Periodic shapes are sampled as the wheel path samples them, from the game's start, at its phase and around its offset, and the sum stays within a full force. The start's time does not cross Remote Link, so a Falcon on another PC runs a wave by that PC's clock.
 
 A spring, damper, friction or inertia acts on Left/Right with condition axis 0 and on Up/Down with axis 1, whose DirectInput Y grows toward the player, so it reads the handle's up/down reversed. A single axis acts on both. A full damper is 20 N per meter per second, CHAI3D's maximum linear damping for the Falcon, full inertia is 0.2 kg on the acceleration low-passed at 30 Hz, and friction ramps to zero below 5 mm/s so a still handle does not chatter. Each side's saturation holds the result, as on the SDL path. A game's spring takes the Joystick spring's place while it plays.
 

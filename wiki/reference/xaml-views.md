@@ -507,8 +507,8 @@ A row's sources stand in `SourceLine` templates (`SourceLinePanel`). Under each 
 | Curve | `Mapping_SourceCurve` | `ParamCurveExponent` (0 to 5, step 0.05), `ResetParamCurveExponentCommand` | `IsShapingShown` |
 | Outer Range | `Mapping_SourceOuterRange` | `ParamRangeOuterPercent` | `IsShapingShown` |
 | Anti-Deadzone | `Mapping_SourceAntiDeadzone` | `ParamAntiDeadzonePercent` | `IsShapingShown` |
-| Deadzone Shape | `Mapping_SourceDeadZoneShape` | `ParamStickDeadZoneShape` | `IsShapingShown` |
-| Inner Deadzone | `Mapping_SourceInnerDeadzone` | `ParamStickDeadZoneInnerPercent` | `IsShapingShown` |
+| Deadzone Shape | `Mapping_SourceDeadZoneShape` | `ParamStickDeadZoneShape` | `IsDeadZoneShapingShown` |
+| Inner Deadzone | `Mapping_SourceInnerDeadzone` | `ParamStickDeadZoneInnerPercent` | `IsDeadZoneShapingShown` |
 
 A mouse source holding a position (#600) shows its Mouse Travel rows only where they apply (`IsMouseTravelSource`): Steer, the Steer Input and Smoothing, Travel to Full Lock in counts along a scale that multiplies, centering, Return Time and Lock at Speed, each with its reset (`Reset_MappingItem_ParamTravel*`). The template's data is the source's `ShapingHolder`: the row or an added source, or the row's mode holder when the first source reads keys. The values are `MappingSource.ParamCurveExponent`, `ParamRangeOuter`, `ParamAntiDeadzone`, `ParamStickDeadZoneShape`, `ParamStickDeadZoneInner`, `GateDescriptor` and `Gate2Descriptor`.
 
@@ -872,14 +872,14 @@ A read-only mouse in the Devices page's Test Inputs for a mouse. `BuildMouse()` 
 ```
 ScrollViewer
 └─ PageColumn (StackPanel, Margin 36,26,36,36, MaxWidth 1040, HorizontalAlignment Left)
-    ├─ SettingsTitle (heading 1) + SettingsSearchBox (Settings_Search, SettingsSearchText)
+    ├─ SettingsHead: SettingsTitle (heading 1) + SettingsSearchBox (Settings_Search, SettingsSearchText)
     └─ Grid: GroupList (190) | gap | GroupsHost (822)
         ├─ GroupList: GroupGeneral, GroupInput, GroupHardware, GroupDrivers, GroupData
         └─ GroupsHost: GeneralGroup, InputGroup, HardwareGroup, DriversGroup, DataGroup,
              SearchNoneLine (Settings_SearchNone)
 ```
 
-The page reads in one column of 1040 at the page's start, a `StackPanel` with `MaxWidth` rather than a capped star column, which takes a device pixel past its cap under layout rounding. The group list's five buttons (AutomationIds `Settings_Group_General`, `_Input`, `_Hardware`, `_Drivers`, `_Data`) each carry an icon through the attached `SettingsPage.GroupIcon` (`NavSettingsGeometry`, `NavDevicesGeometry`, `ChipLineGeometry`, `DownloadLineGeometry`, `ShieldLineGeometry`) and the sidebar's ember pick bar. `Group_Checked` shows one group, and `SyncGroupButtons` keeps the buttons in step.
+The page reads in one column of 1040 at the page's start, a `StackPanel` with `MaxWidth` rather than a capped star column, which takes a device pixel past its cap under layout rounding. The search box ends where the cards do. While a theme's picture lies behind the page's top, `PlaceSearchBox` moves it to the page's end, where the other pages have their buttons, so that on a wide window it leaves the picture's logo free. The group list's five buttons (AutomationIds `Settings_Group_General`, `_Input`, `_Hardware`, `_Drivers`, `_Data`) each carry an icon through the attached `SettingsPage.GroupIcon` (`NavSettingsGeometry`, `NavDevicesGeometry`, `ChipLineGeometry`, `DownloadLineGeometry`, `ShieldLineGeometry`) and the sidebar's ember pick bar. `Group_Checked` shows one group, and `SyncGroupButtons` keeps the buttons in step.
 
 | Group | Panel | Cards |
 |-------|-------|-------|

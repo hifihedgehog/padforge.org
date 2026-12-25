@@ -17,7 +17,7 @@ Phrases follow the microphone that hears them.
 | Bluetooth DualSense | No system microphone exists, so PadForge opens the controller's mic itself and the phrases ride the pad directly |
 | Bluetooth DualShock 4 | A headset plugged into the controller's jack. PadForge reads its microphone from the controller and keeps it switched on, whether or not the pad drives a virtual controller, so the phrases ride the pad directly |
 
-Every microphone row exposes **Any Phrase** plus one button per registered phrase. A DualSense, or a Bluetooth DualShock 4, also offers **Any Voice Phrase** and one **Voice Phrase** source per phrase among its mapping sources, beside its sticks and buttons. A Bluetooth DualShock 4 shared over [Remote Link](../guides/remote-link.md) offers the same sources on the other PC when both PCs run 5.2.0 or later.
+Every microphone row exposes **Any Phrase** plus one button per registered phrase. Any Phrase presses when you say one of the phrases whole. A DualSense, or a Bluetooth DualShock 4, also offers **Any Voice Phrase** and one **Voice Phrase** source per phrase among its mapping sources, beside its sticks and buttons. A Bluetooth DualShock 4 shared over [Remote Link](../guides/remote-link.md) offers the same sources on the other PC when both PCs run 5.2.0 or later.
 
 ---
 

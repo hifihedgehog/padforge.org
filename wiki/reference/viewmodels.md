@@ -160,7 +160,7 @@ The polling rate and the connected-device count are on `DashboardViewModel` (`Po
 | `RefreshNavControllerItems()` | Rebuilds sidebar entries from `SettingsManager.SlotCreated[]`, in each group's order (`VirtualControllerGroups.InOrder`, `SettingsManager.SlotOrders`). Computes per-type instance numbers and updates each pad's `Title`, `SlotLabel`, `TypeInstanceLabel`. Raises `NavControllerItemsRefreshed` only when the active-slot set changed (add / remove / reorder). Property-only changes (icon, label, enabled) update in place without the event. |
 | `RefreshEngineStatus()` | Notifies `EngineStatusText`. Runs when the engine's state, the slot count or the language changes. |
 | `SetStatus(string, bool persist = false)` | Writes the message line with an explicit class. `persist: true` (failures, prompts a later write always terminates) exempts the message from the decay sweep until the next write. |
-| `ClearMenuRecordings()` | Runs on `RecorderService.RecordingCanceled`. Clears `HostRecording`, `RecordingKeyboardRow` and `KeyboardMapAllActive` on every menu of every pad, because a cancel drops the callback that would have cleared them (#566). |
+| `ClearRecordButtons()` | Runs on `RecorderService.RecordingCanceled`. Leaves the Recording state of every Record button that is no mapping row's: the ones beside a picker (gyro activation, trigger routes, mouse gestures, the audio mirror), and `HostRecording`, `RecordingKeyboardRow` and `KeyboardMapAllActive` on every menu of every pad. A cancel drops the callback that would have cleared them (#566). |
 | `ClearDecayedStatus()` | Clears a decayed info message. Re-checks `IsStatusDecayDue` first, so a write that lands mid-sweep wins. Called from MainWindow's 5 s driver-status timer. |
 
 ---
@@ -1491,7 +1491,7 @@ Ctrl+click and Shift+click pick several rows, across the main list and its folds
 | `BatchNames` / `HasBatchMore` / `BatchMore` | list / `bool` / `string` | The first four picked devices (`BatchNamesShown`), which the panel names, and `Devices_SelectedMore_Format` ("and {0} more") for the rest. |
 | `BatchStack` | `IReadOnlyList<PickedTile>` | Up to three picked devices' tiles stacked on the stage: the first in front at the lower left, each next one 16 to the right and 12 up behind it, the stack centered. `PickedTile` carries `Row`, `X`, `Y`, `Z` and `IsFront`. |
 | `BatchSlotItems` / `HasBatchSlots` | `ObservableCollection<SlotButtonItem>` / `bool` | The Used By chips for several devices, one per controller: `IsAssigned` while every picked device is on it, `IsPartly` while some are. With no controller the panel leaves Used By out, since New Controller takes one device. `RefreshBatchSlots()` (internal) keeps the chips of the same controllers and changes only their states, so a chip pressed from the keyboard keeps the focus. |
-| `BatchToggleSlotCommand` | `RelayCommand<int>` | A batch chip: every picked device onto the controller, or, while all of them are on it, all of them off. Raises `BatchSlotRequested` with the slot, assign or unassign, and the devices' GUIDs, and `DeviceService` does it for each device. Enabled only while several are picked. |
+| `BatchToggleSlotCommand` | `RelayCommand<int>` | A batch chip: every picked device onto the controller, or, while all of them are on it, all of them off. Raises `BatchSlotRequested` with the slot, assign or unassign, and the devices' GUIDs, and `DeviceService` does it for each device. Taking them off asks `ConfirmUnassign` first. Enabled only while several are picked. |
 | `CanHidePicked` / `CanShowPicked` | `bool` | A picked device stands in the lists, so Hide from List has one to move, or stands in the Hidden fold, so Show in List has one. |
 | `HideFromListCommand` / `ShowInListCommand` | `RelayCommand` | Hide from List and Show in List, through `SetHiddenFromList(rows, hidden)` (internal): the rows that change take `IsHiddenFromList`, `ListHidingRequested` carries their GUIDs and the new state to `DeviceService`, which saves it on each device's record, and the pick is let go. The device keeps working: the Devices page and the Unmapped Device Overlay are the flag's only readers. |
 
@@ -1650,7 +1650,7 @@ Each of these raises an event that `MainWindow` handles, from a button on the se
 |---------|-----------|-------------|
 | `RefreshCommand` | always | Raises `RefreshRequested`. Force-refreshes device list. |
 | `PairCommand` | always | Raises `PairRequested`. Opens the Bluetooth pairing flow for controllers that need an in-app pairing ceremony (Wii controllers, #116). |
-| `ToggleSlotCommand` | `HasSelectedDevice` | `RelayCommand<int>`. Raises `ToggleSlotRequested` with the slot index, then `RefreshSlotButtons()`. |
+| `ToggleSlotCommand` | `HasSelectedDevice` | `RelayCommand<int>`. Raises `ToggleSlotRequested` with the slot index, then `RefreshSlotButtons()`. A chip of a controller the device is on asks `ConfirmUnassign` first, which the page sets to the question of the controller page's X (`DevicesPage.AskToUnassign`, `PadPage.ConfirmUnassign`), and on no the chip reads its state again (`RaiseAssigned`). |
 | `RemoveDeviceCommand` | `HasSelectedDevice` | Runs `RemoveDevice(SelectedDevice)`. |
 | `RemoveDevice(DeviceRowViewModel)` | method | Removes one device's row, record and settings: the selected device's from the Details card, or any row's from the X at the row's end. Removes the row from `Devices`, clears `SelectedDevice` only when it was the device removed, raises `RemoveDeviceRequested`, then `RefreshCounts()`. |
 | `ClearModEffects()` | method | Ends what DSX game mods hold on every virtual controller the selected device feeds (`GameModEffects.ClearDevice`, #529) and clears its `GameModLine`. Called by **Clear Mod Effects** on the panel. |
@@ -3206,9 +3206,10 @@ The Gyro card's activation rows: Layer (`Pad_GyroActivation_Layer`), Gyro On (`P
 | `GyroRealWorldCalibration` | `double` | - | Real-world calibration factor for the sensitivity. Clamped to 0 to 2. |
 | `GyroInvertPitch` | `bool` | - | Inverts the gyro's pitch. |
 | `GyroCompassYaw` | `bool` | - | Compass-anchored yaw (#271 item 5, Switch 2 magnetometer devices). Requires a stored magnetometer calibration to take effect. |
-| `MagCalibrating` | `bool` | - | True while the figure-8 magnetometer capture runs (drives the Calibrate button's label swap). |
-| `MagCalibrationToggle` | `Func<Guid, bool>` (static) | - | Wired by InputService: toggles the magnetometer calibration capture for a device GUID, returns true while capturing. |
-| `MagCalibrateCommand` | `RelayCommand` | - | Starts or stops the magnetometer capture for `SelectedMappedDevice` through `MagCalibrationToggle`, and sets `MagCalibrating` from the answer. |
+| `MagCalibrating` | `bool` | - | Read-only. True while the figure-8 magnetometer capture runs for the selected device (drives the Calibrate button's label swap). |
+| `MagCalibrationLabel` | `string` | - | How the selected device's capture ended: when its calibration was stored, or that it was not done. Empty while one runs and until one ends. |
+| `MagCalibrationToggle` | `Func<Guid, bool?>` (static) | - | Wired by InputService: toggles the magnetometer calibration capture for a device GUID. Null while the capture goes on, and at its end whether a calibration was stored. |
+| `MagCalibrateCommand` | `RelayCommand` | - | Starts or stops the magnetometer capture for `SelectedMappedDevice` through `MagCalibrationToggle`, and sets `MagCalibrating` and `MagCalibrationLabel` from the answer. |
 | `GyroInvertYaw` | `bool` | - | Inverts the gyro's yaw. |
 | `GyroInvertRoll` | `bool` | - | Inverts the gyro's roll. |
 | `GyroApplyTuningToPassthrough` | `bool` | `false` | Motion Passthrough reads the tuned motion (Tuned) instead of the calibrated motion (Raw). See `GyroPassthroughRaw`. |
@@ -3656,10 +3657,12 @@ Two internal static helpers on `MappingItem` hold the button-read rules so other
 | `IsInverted` | `bool` | `false` | Axis inverted. Calls `RebuildDescriptor()` to toggle `"I"` prefix. |
 | `IsHalfAxis` | `bool` | `false` | Upper half of axis range only. Calls `RebuildDescriptor()` to toggle `"H"` prefix. |
 | `IsBidirectional` | `bool` | `false` | With `IsHalfAxis`, fires on absolute deflection past the deadzone, either side of center. Persisted through `PadSetting.MappingBidirectional`, not a descriptor prefix, because the I/H prefixes are already spoken for. |
-| `IsInvertApplicable` | `bool` | - | Computed: `IsPrimaryDescriptor && !(IsHalfAxis && IsBidirectional)`. Mirroring around center already covers both directions, and a primary of a key kind (Incremental, Ramp, Invert on Hold) saves its own holder and leaves the row's flag out. |
+| `IsInvertApplicable` | `bool` | - | Computed: `IsPrimaryDescriptor && !(IsBidirectional && IsBidirectionalApplicable)`. Mirroring around center already covers both directions, and a primary of a key kind (Incremental, Ramp, Invert on Hold) saves its own holder and leaves the row's flag out. |
 | `InvertOutput` | `bool` | `false` | Flip Output: invert what the row writes, for the half-axis reads where `Invert` is consumed as the half selector. Round-trips to `MappingSource.InvertOutput`. |
-| `IsInvertOutputApplicable` | `bool` | - | Computed by the engine's own `InvertConsumedByHalfAxisRead` predicate against the prefix-stripped primary. Gates the **Flip Output** switch. |
-| `ParamAccel` | `double` | `0` | Per-row acceleration exponent, clamped 0.0–5.0. Has `ResetParamAccelCommand`. Gated by `IsParamAccelApplicable`, which excludes the gravity-tilt family, position reads whose engine path applies only the curve / range channel (#292), and a Mouse Travel primary, whose wheel takes none (#600). |
+| `IsInvertOutputApplicable` | `bool` | - | Computed by the engine's own answer (`SourceSwitches.ReadsInvertOutput`) for the prefix-stripped primary on this row. Gates the **Flip Output** switch. |
+| `IsBidirectionalApplicable` | `bool` | - | `SourceSwitches.ReadsBidirectional`: **Half** is on and the row reads both. |
+| `Reads` | `RowRead` (internal) | - | What the row makes of its sources, the question every one of these switches is asked with: `Press` for a button, a direction, a key or a note, `Pull` for a trigger, a grip or a button's pressure, `Axis` for everything else. |
+| `ParamAccel` | `double` | `0` | Per-row acceleration exponent, clamped 0.0–5.0. Has `ResetParamAccelCommand`. Gated by `IsParamAccelApplicable`: a continuous source on a row that reads it (`SourceSwitches.ReadsAcceleration`). The gravity-tilt family, position reads whose engine path applies only the curve / range channel (#292), and a Mouse Travel primary, whose wheel takes none (#600), never have it. |
 | `GyroSensitivity` | `double` | `1.0` | Primary-source gyro multiplier, clamped 0.1–10. Gated by `IsGyroSource`, which excludes the gravity-tilt family. |
 | `IsGyroLeanSource` | `bool` | - | Computed: the primary is a gravity-lean read (`"Gyro Lean X"` / `"Gyro Lean Y"`, #292). Gates the lean row's dial, which binds `Sensitivity`. |
 | `MouseCursorSensitivity` | `double` | `1.0` | Primary-source cursor sensitivity, clamped 0.1–5. Gated by `IsMouseCursorSource`. |
@@ -3768,7 +3771,7 @@ The five settings reset through `ResetSettingCommand` with their property names.
 | `ApplyScrollUpAuthoringDefault` | method | - | E7 authoring default (2026-07-14 audit, closed 2026-07-18), the ONE seam shared by the dropdown pick and the recorder: the wire contract makes an un-inverted press on the vertical scroll target read DOWN (Step 3's documented negation, which the Workshop translator compensates for with SCROLL_UP => Invert). A user attaching a plain press expects scroll UP, so direction-free press-class sources (buttons, POV directions, touchpad clicks / finger downs) get Invert stamped as the authoring default. Hydration and existing rows are untouched (no migration), the user can turn Invert off for scroll down, and KbmScrollNeg (the explicit down leg) plus horizontal scroll are never stamped. |
 | `PromoteNegDescriptorToExtraSource` | method | - | Issue #61: promotes the legacy `NegSourceDescriptor` into a visible `ExtraSources` entry with Invert flipped. Called by the recording pipeline so the user sees both directions immediately after a two-phase recording, instead of having to toggle the Device dropdown to trigger a load- time migration. The new ExtraSource inherits its device origin from `PrimarySourceDeviceGuid`, which `RecorderService.CompleteRecording` reliably stamps with the device that physically fired. Does nothing when the Neg is empty or when an equivalent extra already exists on the row. |
 | `IsMouseMotionSource` | `bool` | - | True for a "Mouse Motion X/Y" primary source (#154). Mirrors `IsMouseMotionSource` so the per-source sensitivity slider's visibility binding resolves on the legacy-row template too (a missing property leaves the failed binding at Visibility's default, which is Visible on EVERY row). |
-| `IsHalfAxisApplicable` | `bool` | - | True when the **Half** switch (and the dependent **Bidirectional**) is meaningful for this row's source. Half-axis only applies to continuous-range sources: Axis, Slider, Touchpad X/Y/Pressure, and Gyro Pitch/Yaw/Roll. Discrete sources (Button, POV direction, Touchpad Click / Finger Down) have no upper or lower half to pick. |
+| `IsHalfAxisApplicable` | `bool` | - | True when the **Half** switch (and the dependent **Bidirectional**) is meaningful for this row's source: a continuous one, on a row that reads its Half (`SourceSwitches.ReadsHalf`). Discrete sources (Button, POV direction, Touchpad Click / Finger Down) have no upper or lower half to pick. |
 | `Cleared` | `EventHandler` | - | Raised when Clear empties this row, a row that held nothing included, which changes no property. |
 | `CombineModeDisplayName` | `string` | - | The current combine mode's layman label ("Strongest" / "Combined"…) for the collapsed row's chip (#292 discoverability: the chip used to show the raw engine token, "MAXABS" to a user who never opened the detail strip). Falls back to the raw value for a mode the option list doesn't carry. |
 | `AvailableCombineModes` | `IReadOnlyList<CombineModeOption>` | - | Motion rows use axis combine modes. StickTrim is available on trigger rows. |
@@ -3851,7 +3854,7 @@ The line under a source (#574) carries its shaping and its gates, each with a re
 | `ParamStickDeadZoneInner` | `double` | - | The inner deadzone of the shape, as a fraction. Clamped to 0.0 to 0.99. |
 | `ParamStickDeadZoneInnerPercent` | `double` | - | `ParamStickDeadZoneInner` in percent. Clamped to 0.0 to 99.0. |
 | `HasShaping` | `bool` | - | True when any of the five holds a value the engine applies. |
-| `IsShapingShown` | `bool` | - | The five shaping dials show where the source holds a value, and on a continuous source or a Mouse Travel source (#600) of a row whose output has no device card (a mouse axis, a raw axis), where they are the only shaping there is. A stick or trigger output's shaping lives on the device's own card, which takes an import's at assignment. |
+| `IsShapingShown` | `bool` | - | The shaping dials show where the row reads them (`SourceSwitches.ReadsCurve`) and the source holds a value, and on a continuous source or a Mouse Travel source (#600) of a row whose output has no device card (a mouse axis, a raw axis), where they are the only shaping there is. A stick or trigger output's shaping lives on the device's own card, which takes an import's at assignment. `IsDeadZoneShapingShown` asks the same for Deadzone Shape and Inner Deadzone (`SourceSwitches.ReadsDeadZoneShape`). |
 | `GateDescriptor` | `string` | `string.Empty` | The input this source waits on: it counts only while this also reads as pressed on the same controller. Empty for none. |
 | `Gate2Descriptor` | `string` | `string.Empty` | A second input the source waits on, beside `GateDescriptor`. Empty for none. |
 | `HasGate` | `bool` | - | Computed: `GateDescriptor` is not empty (`HasGate2`: `Gate2Descriptor`). |
@@ -3946,7 +3949,7 @@ One source row within a multi-source `MappingItem` (#61). Represents a single `E
 | `SelectedInput` | `InputChoice` | `null` | Cross-device picker selection. Setting it writes `DeviceGuid`, `DeviceLabel`, and `Descriptor` in one shot. |
 | `IsGyroSource` / `IsMouseCursorSource` / `IsIrPointerSource` / `IsMouseMotionSource` | `bool` | - | Computed from the descriptor prefix. Gate the matching per-source sensitivity sliders. `IsGyroSource` excludes the gravity-tilt family (#292). |
 | `IsGyroLeanSource` | `bool` | - | Computed: the gravity-lean pair (`"Gyro Lean X"` / `"Gyro Lean Y"`, #292). Gates the lean row's dial, which binds `Sensitivity`, the field `ReadGyroLean` scales by. |
-| `IsParamAccelApplicable` | `bool` | - | Computed: gates the per-source Acceleration slider. The continuous-source family minus the gravity-tilt pairs, whose engine path never applies `ParamAccel` (#292), and minus a Mouse Travel source (#600). |
+| `IsParamAccelApplicable` | `bool` | - | Computed: gates the per-source Acceleration slider. The continuous-source family minus the gravity-tilt pairs, whose engine path never applies `ParamAccel` (#292), and minus a Mouse Travel source (#600), on a row that reads it (`SourceSwitches.ReadsAcceleration`). |
 | `IsButtonClassDescriptor` | `bool` | - | Computed: the descriptor yields a bool. Gamepad aliases resolve first, then button, POV, touchpad-click, NFC tag (#241), and voice phrase (#317). |
 | `DirectionBadge` | `string` | - | Computed: `"→ +"` / `"← −"` for button-class sources, per `Invert`. Empty otherwise. |
 
@@ -3956,7 +3959,7 @@ One source row within a multi-source `MappingItem` (#61). Represents a single `E
 |----------|------|---------|-------------|
 | `Invert` | `bool` | `false` | Axis / direction inverted. |
 | `HalfAxis` | `bool` | `false` | Upper half of the range only. |
-| `IsHalfAxisApplicable` | `bool` | - | Computed: Half applies to continuous-range sources (Axis, Slider, Touchpad X/Y/Pressure, Gyro, Mouse Motion). |
+| `IsHalfAxisApplicable` | `bool` | - | Computed: a continuous source on a row that reads its Half (`SourceSwitches.ReadsHalf`). `IsBidirectionalApplicable` asks for Half on as well. |
 | `Bidirectional` | `bool` | `false` | With `HalfAxis`, fires on absolute deflection past the deadzone (either side of center). |
 | `DeadZone` | `int` | `50` | Per-source axis-to-button threshold. Clamped 1–100 (0 is disallowed because it read as "unset"). |
 | `IsDeadZoneApplicable` | `bool` | - | Computed: the source is an axis/slider (or an engine-owned continuous family) AND the parent target is a discrete output, or a gamepad trigger row with this source in Rapid Trigger (#482). |
@@ -3983,7 +3986,7 @@ One source row within a multi-source `MappingItem` (#61). Represents a single `E
 | `IrPointerSensitivity` | `double` | `1.0` | Per-source Wii IR-pointer sensitivity (#146). Clamped 0.1–5. |
 | `Sensitivity` | `double` | `1.0` | Per-source multiplier the Gyro Lean dial binds (`ReadGyroLean` scales by it). Clamped 0.001–5, the same importer floor as `MappingItem.Sensitivity`. |
 | `ParamAccel` | `double` | `0` | Per-source acceleration exponent, clamped 0.0–5.0. Gated by `IsParamAccelApplicable`. |
-| `InvertOutput` | `bool` | `false` | Flip Output: invert what this source writes. Gated by `IsInvertOutputApplicable`, the engine's `InvertConsumedByHalfAxisRead` predicate. |
+| `InvertOutput` | `bool` | `false` | Flip Output: invert what this source writes. Gated by `IsInvertOutputApplicable`, the engine's own answer (`SourceSwitches.ReadsInvertOutput`). |
 
 ### Per-source recording
 
@@ -4028,7 +4031,7 @@ One source row within a multi-source `MappingItem` (#61). Represents a single `E
 | `ParamModifierReadDevice` | `string` | - | See `ParamUpReadDevice`. |
 | `ResetSettingCommand` | `RelayCommand<string>` | - | Resets setting to its default. |
 | `CanResetSetting` | method (internal, static) | - | The names `ResetSettingCommand` accepts on this class. |
-| `IsInvertApplicable` | `bool` | - | Whether the **Invert** switch actually does anything in the current combination: with **Half** and **Bidirectional** both on, the engine reads absolute deflection and Invert is documented inert. Mirrors MappingItem.IsInvertApplicable on the grid-row twin. |
+| `IsInvertApplicable` | `bool` | - | Whether the **Invert** switch actually does anything in the current combination: with **Half** and **Bidirectional** both on and read by the row, the engine reads absolute deflection and Invert is documented inert. Mirrors MappingItem.IsInvertApplicable on the grid-row twin. |
 | `ParamRecordEventArgs` | type | - | The `StartParamRecordingRequested` event's argument: its `Target` (`ParamRecordTarget`) names which key records. |
 
 ### The Source's Line (#574)
@@ -4088,7 +4091,7 @@ The same members as [the row's](#source-shaping-and-gates-574), for an added sou
 | `ParamStickDeadZoneInner` | `double` | - | The inner deadzone of the shape, as a fraction. Clamped to 0.0 to 0.99. |
 | `ParamStickDeadZoneInnerPercent` | `double` | - | `ParamStickDeadZoneInner` in percent. Clamped to 0.0 to 99.0. |
 | `HasShaping` | `bool` | - | True when any of the five holds a value the engine applies. |
-| `IsShapingShown` | `bool` | - | The five shaping dials show where the source holds a value, and on a continuous source or a Mouse Travel source (#600) of a row whose output has no device card (a mouse axis, a raw axis), where they are the only shaping there is. A stick or trigger output's shaping lives on the device's own card, which takes an import's at assignment. |
+| `IsShapingShown` | `bool` | - | The shaping dials show where the row reads them (`SourceSwitches.ReadsCurve`) and the source holds a value, and on a continuous source or a Mouse Travel source (#600) of a row whose output has no device card (a mouse axis, a raw axis), where they are the only shaping there is. A stick or trigger output's shaping lives on the device's own card, which takes an import's at assignment. `IsDeadZoneShapingShown` asks the same for Deadzone Shape and Inner Deadzone (`SourceSwitches.ReadsDeadZoneShape`). |
 | `GateDescriptor` | `string` | `string.Empty` | The input this source waits on: it counts only while this also reads as pressed on the same controller. Empty for none. |
 | `Gate2Descriptor` | `string` | `string.Empty` | A second input the source waits on, beside `GateDescriptor`. Empty for none. |
 | `HasGate` | `bool` | - | Computed: `GateDescriptor` is not empty (`HasGate2`: `Gate2Descriptor`). |
@@ -5101,7 +5104,7 @@ The On-Screen Keyboard as a menu. It has no cells (`RebuildCells` returns early,
 | `KeyboardControlRows` / `KeyboardControlsSummary` | One `KeyboardInputRow` per control of the layout, in `KeyboardMenuDefaults.Actions(layout)` order (`KeyboardControlAction`: typing, editing, shift and symbol pages, cursor moves, suggestions, steering, picks and pointer X, Y, touch and click, by layout). `ControlName(layout, action)` gives the row's label from the `Osk_Control_*` strings, with the left-hand and right-hand wrappers on the Split layout. The summary is `Menu_Keyboard_Controls_Summary_Format`. `ResetKeyboardControlsCommand` clears the saved controls of the current layout only. |
 | `SetKeyboardInput(row, input)` | Writes one control, or Opens With, and refreshes the row. A write that changes nothing raises nothing. |
 | `TryApplyKeyboardPress(row, press)` / `TryApplyKeyboardAxis(row, descriptor, deviceGuid)` | Fold a recorded press, combination (an AND leg), or axis onto a row. Both refuse an input the row does not `Accept`. |
-| `RecordingKeyboardRow`, `KeyboardMapAllActive`, `MapAllText` | The row that is recording, and the Map All run that steps through every row. `MainViewModel.ClearMenuRecordings` clears them on a recording cancel. |
+| `RecordingKeyboardRow`, `KeyboardMapAllActive`, `MapAllText` | The row that is recording, and the Map All run that steps through every row. `MainViewModel.ClearRecordButtons` clears them on a recording cancel. |
 
 `KeyboardInputRow` (`MenuEditorItem.Keyboard.cs`) is one input row: `Action` (null for Opens With), `Layout`, `Label`, `Input` (`KeyboardMenuDefaults.Effective`), `Default`, `ChoicesView` (inputs on the slot's devices that the row accepts, grouped by device, with half-axis entries for a centered axis), `SelectedKey`, `Subtitle`, `ResetTip`, `RecordIcon` / `RecordText`, `ResetInputCommand`, and `AutomationId` (`MenuKeyboard_<Action>` or `MenuKeyboard_OpensWith`). `Accepts(descriptor)` encodes what each row reads: a pointer's X and Y take an input with a place (`IsPositionDescriptor`), a steering row takes any input and reads its depth, and every other row presses through the button read, so none takes a touchpad finger's place (`MappingItem.ButtonReadPressesNothing`). Controls other than Opens With refuse slot events and `Menu` cells. The press point (`ShowsThreshold`, `ThresholdPercent`, 1-99, default `KeyboardInput.DefaultThreshold` 50, `ResetThresholdCommand`) shows where `MappingItem.ButtonReadThresholds` says a Mappings row with a button target would show its deadzone. A pointer's X and Y have none, and a steering row has one only on a combination's second input.
 
@@ -5213,7 +5216,7 @@ One row of the Keyboard Controls card, the Opens With row or one control.
 | `CanResetSetting` | method (internal, static) | - | The names `ResetSettingCommand` accepts on this class. |
 | `RefreshInputChoices` | method (internal) | - | Re-raises the three input dropdowns after the slot's picker list repopulates (device assignment changes) or the culture moves. Labels come from the live picker, so both events can relabel every entry. |
 | `BeginRecord` | method (internal) | - | Arms a record target (`PendingRecordTarget`, `RecordingTarget`). `BeginRecordAfterStart` is the guarded form the record buttons use. |
-| `BeginRecordAfterStart` | method (internal) | - | Runs `start`, which starts the recorder and says whether it runs, and arms `target` only then. The start cancels any recording another record button left running, and that cancel clears every menu's Recording state (MainViewModel.ClearMenuRecordings), so the state is set after it. With no device to record from, nothing is armed. |
+| `BeginRecordAfterStart` | method (internal) | - | Runs `start`, which starts the recorder and says whether it runs, and arms `target` only then. The start cancels any recording another record button left running, and that cancel clears every such button's Recording state (MainViewModel.ClearRecordButtons), so the state is set after it. With no device to record from, nothing is armed. |
 | `StopGlyph` | `string` (internal, static) | - | Segoe MDL2's Stop and Record glyphs, which every record button in the Menus part shows (#566's rows share them). |
 | `RecordGlyph` | `string` (internal, static) | - | See `StopGlyph`. |
 | `HostRecordText` | `string` | - | The record buttons' names for screen readers, "Record" or "Recording" as the glyph shows, the text the Aim Engage record button's tooltip gives. |

@@ -253,7 +253,7 @@ Record a controller button combo and have it switch profiles, show or hide the w
 4. Pick a device after **on**. One specific controller, or **Any Connected Device**. A shortcut you record on a gamepad then fires from every gamepad.
 5. Click the record button and press your combo within 5 seconds. The seconds count down while it records. Click the button again to stop sooner. That click is not part of the combo.
 
-Each button of the combo shows as a key. The clear button empties the combo, and **Delete** at the row's end removes the shortcut. **Reset All** on the card puts each shortcut's mode, profile, and device back to their defaults and keeps the recorded buttons.
+Each button of the combo shows as a key. The clear button empties the combo, and **Delete** at the row's end removes the shortcut. **Reset All** on the card puts each shortcut's mode, profile, and device back to their defaults and keeps the recorded buttons. A shortcut whose profile was deleted does nothing until you pick another.
 
 ### Recording details
 

@@ -152,7 +152,7 @@ The mapping grid uses Valve's names. Buttons are A, B, X, Y, L1, R1, L3, Steam, 
 | Right stick | Real stick | The right trackpad, ridden as a stick | Real stick |
 | Touch sensors | Left Stick Touch, Right Stick Touch | None | Left Stick Touch, Right Stick Touch, Left Grip Touch, Right Grip Touch |
 
-Every profile carries Left Stick X / Y, Right Stick X / Y, Left Trigger, Right Trigger, both trackpads as Left Pad X, Left Pad Y, Left Pad Touch, Right Pad X, Right Pad Y, Right Pad Touch, the Motion Gyro and Motion Accelerometer rows, and the Motion Pitch, Motion Yaw, and Motion Roll rows. The virtual pad carries one finger per trackpad, so the left pad follows the slot's first touch finger and the right pad the second.
+Every profile but the plain **Steam Deck Controller** carries both trackpads, as Left Pad X, Left Pad Y, Left Pad Touch, Right Pad X, Right Pad Y and Right Pad Touch. The plain one has no place for them in its report. Every profile carries Left Stick X / Y, Right Stick X / Y, Left Trigger, Right Trigger, the Motion Gyro and Motion Accelerometer rows, and the Motion Pitch, Motion Yaw, and Motion Roll rows. The virtual pad carries one finger per trackpad, so the left pad follows the slot's first touch finger and the right pad the second.
 
 Assign a Steam Deck, a Steam Controller, or any other gamepad and the slot auto-maps it: the face buttons, bumpers, sticks, triggers, View / Menu, Steam, and Quick Access from the pad's buttons, the rear buttons from SDL's four paddle positions (the two grips on the 2015 wire), the D-Pad from the device's hat, each trackpad from the device's matching touchpad (a one-pad device lands on the left pad), the pad clicks from the click buttons the device advertises, gyro and accelerometer from the device's sensors, and the stick and grip touch sensors from the ones the pad has. A Steam Deck lists its two stick tops and a 2026 Steam Controller its stick tops and grips under the pad's own name in the source picker. Over the preview, a row of capsules shows each sensor the slot's pad carries: a capsule lights while its output is on, and a click on it records its row.
 
@@ -303,7 +303,7 @@ The Windows **XInput API** only exposes **4 Xbox-type controllers**. This is a W
 
 ### DSU/Cemuhook 4-slot limit
 
-The [DSU/Cemuhook motion protocol](../reference/dsu-motion-server.md) supports a maximum of **4 slots**. Only the first 4 broadcast motion data. Slots 5 to 16 work normally for gamepad output but skip DSU. This is a protocol limit.
+The [DSU/Cemuhook motion protocol](../reference/dsu-motion-server.md) supports a maximum of **4 slots**. Only the first 4 virtual controllers you added broadcast motion data, whatever numbers Home gives them. The others work normally for gamepad output but skip DSU. This is a protocol limit.
 
 ---
 
@@ -312,6 +312,8 @@ The [DSU/Cemuhook motion protocol](../reference/dsu-motion-server.md) supports a
 ### Enable and disable
 
 Click the power flame on a controller's sidebar pill, or the state pill on its [Home](dashboard.md#controller-state) card, to turn it on or off. The page header's power button does the same, with the state word beside it. The flame's fill and glow show the controller's state.
+
+A controller that is turned off sends nothing. Its [macros](../guides/macros.md) and the keys of its [menus](../guides/menus.md) rest with it, also while another controller is on. A macro with a **Profile Shortcut** step goes on, so that it can turn the controllers on again.
 
 | Flame | Meaning |
 |-------|---------|
@@ -423,7 +425,7 @@ One physical controller can feed several virtual controllers at once.
 
 ### How to assign
 
-1. **[Devices](devices.md) page.** A device's panel lists a chip for each controller under **Used By**. Click a chip to assign or unassign.
+1. **[Devices](devices.md) page.** A device's panel lists a chip for each controller under **Used By**. Click a chip to assign or unassign. Unassigning asks first.
 2. **Sidebar.** Drag a device's row onto a controller's pill.
 3. **The offer band.** With [Assignment Prompts](settings.md#assignment-prompts) on, a controller's page shows a band under **Driven by** when a game-input device is online and not yet on that controller: "*Device name* just connected. Assign it to this virtual controller?" with **Assign** and **Not Now**. Two settings decide who is offered, both on by default. **Offer New Devices to the Open Virtual Controller** covers devices PadForge has never seen before. **Offer Any Connecting Device When the Open Virtual Controller Has No Devices** covers any device, new or known, while the open controller has nothing assigned. The band is a standing condition, not a one-shot event: it appears whether the device connected before or after you opened the page, and it stays until you assign the device, click Not Now (which dismisses that device for that controller for the rest of the session), or the device goes offline. Keyboards, mice, touchpads and media-key devices are never offered, and nothing is offered on the first device walk after the engine starts.
 

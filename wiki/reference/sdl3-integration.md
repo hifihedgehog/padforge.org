@@ -685,7 +685,7 @@ Decision tree determining whether a device uses simple rumble (`SDL_RumbleJoysti
 | 2 | `SDL_HAPTIC_SINE` | `HapticEffectStrategy.Sine` | Racing wheels, flight sticks |
 | 3 | `SDL_HAPTIC_CONSTANT` | `HapticEffectStrategy.Constant` | Older FFB devices |
 
-`ForceFeedbackState` reads `NumHapticAxes` for directional effects. On a single-axis device (a wheel), constant and periodic forces use the steering axis (`SDL_HAPTIC_STEERING_AXIS`), with a constant force scaled by the X component of the game's direction. A device with two or more axes gets a polar direction. Condition effects (Spring, Damper, Friction, Inertia) take their axis count from the game's Set Condition reports instead (`ConditionAxisCount`, at most 2).
+`ForceFeedbackState` reads `NumHapticAxes` for directional effects. On a single-axis device (a wheel), constant and periodic forces use the steering axis (`SDL_HAPTIC_STEERING_AXIS`), with a constant force and a wave's offset scaled by the X component of the game's direction. A wave from the other side begins half a turn later. A device with two or more axes gets a polar direction. Condition effects (Spring, Damper, Friction, Inertia) take their axis count from the game's Set Condition reports instead (`ConditionAxisCount`, at most 2).
 
 ---
 
@@ -1191,6 +1191,7 @@ public interface ISdlInputDevice : IDisposable
     int[] TouchpadFingerCounts { get; }    // per-pad simultaneous-finger count
     int CapSenseChannelMask => 0;          // capacitive sensor channels, bits over SDL_GAMEPAD_CAPSENSE_*
     bool? OwnerHasVoicePhrases => null;    // voice phrases as the owning PC answers (Remote Link)
+    string BalanceCalibration => null;     // a Wii Balance Board's corners at 0, 17 and 34 kg (#146)
     bool? TouchpadPressureSupported => null; // null = unknown
     bool? TouchpadClickSupported => null;    // null = unknown
     HapticEffectStrategy HapticStrategy { get; }
@@ -1217,7 +1218,7 @@ public interface ISdlInputDevice : IDisposable
 }
 ```
 
-`RawAxisCount`, `HasExtraGenericAxes`, `SupportedAxisIndices`, `HasAccelAux`, `HasGyroAux`, `NumTouchpads`, `TouchpadFingerCounts`, `CapSenseChannelMask`, `OwnerHasVoicePhrases`, `TouchpadPressureSupported`, `TouchpadClickSupported`, `SetTriggerRumble` and `RenewHeldRumble` have default interface implementations. Keyboard and mouse wrappers inherit those defaults. `SdlDeviceWrapper` overrides the first seven, `CapSenseChannelMask` and both rumble members with live per-device values and leaves both touchpad capability flags unknown. The Remote Link peer (`RemotePeerDevice`) mirrors the first eleven from the owner's device list, `OwnerHasVoicePhrases` and both touchpad flags included, so a shared Nunchuk's "Motion Accel L" source, a shared pair's "Motion Gyro L" source, and a shared touchpad stay pickable on the consumer (#199, #252). `WindowsTabletDevice` reads pressure support from its tablet descriptor and reports no click. `ReadsSidewaysWheel` is true by default, and `TouchpadMouseDevice` and `TouchSenseMouseDevice` say false, since each hands one wheel only, so Wheel Travel Sideways is not offered for their rows (#600).
+`RawAxisCount`, `HasExtraGenericAxes`, `SupportedAxisIndices`, `HasAccelAux`, `HasGyroAux`, `NumTouchpads`, `TouchpadFingerCounts`, `CapSenseChannelMask`, `OwnerHasVoicePhrases`, `BalanceCalibration`, `TouchpadPressureSupported`, `TouchpadClickSupported`, `SetTriggerRumble` and `RenewHeldRumble` have default interface implementations. Keyboard and mouse wrappers inherit those defaults. `SdlDeviceWrapper` overrides the first seven, `CapSenseChannelMask`, `BalanceCalibration` and both rumble members with live per-device values and leaves both touchpad capability flags unknown. The Remote Link peer (`RemotePeerDevice`) mirrors the first twelve from the owner's device list, `OwnerHasVoicePhrases` and both touchpad flags included, so a shared Nunchuk's "Motion Accel L" source, a shared pair's "Motion Gyro L" source, and a shared touchpad stay pickable on the consumer (#199, #252). `WindowsTabletDevice` reads pressure support from its tablet descriptor and reports no click. `ReadsSidewaysWheel` is true by default, and `TouchpadMouseDevice` and `TouchSenseMouseDevice` say false, since each hands one wheel only, so Wheel Travel Sideways is not offered for their rows (#600).
 
 ### Implementations
 

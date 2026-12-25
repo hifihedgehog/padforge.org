@@ -127,7 +127,7 @@ For anything the preview marks **Skipped**, or a profile you build from scratch,
 
 Rebuild buttons and sticks first, then the touchpad, then gyro, then shift modifiers, and special actions as macros. A gyro engage only opens the gate. The gyro still needs somewhere to go, such as **Mouse X** and **Y** or the aiming stick. More: [Output routing](gyro.md#output-routing).
 
-For an emulator that reads motion over DSU, turn on the DSU server and keep the emulator's host, port, slot and sensor settings. PadForge serves slots 1 to 4 while the engine runs, whatever the slot's preset. More: [DSU Motion Server](../reference/dsu-motion-server.md).
+For an emulator that reads motion over DSU, turn on the DSU server and keep the emulator's host, port, slot and sensor settings. PadForge serves the first four virtual controllers you added while the engine runs, whatever their preset. More: [DSU Motion Server](../reference/dsu-motion-server.md).
 
 | DS4Windows | In PadForge | Watch for |
 |---|---|---|
@@ -250,7 +250,7 @@ Check ordinary rumble, Xbox trigger motors, DualSense trigger resistance, speake
 
 Export the finished profile and check what travels with it. The sound and icon packages its macros and menus use go along. Loose images, programs and executable paths do not. Import adds the profile without loading it, and adds a number if the name is taken.
 
-Before loading it on the other PC, install what it needs and reconnect the controllers, then check the assignments, audio outputs and game paths. Remote Link identity travels separately: a copied identity can move a pairing, but two PCs running the same identity at once cannot see each other. More: [Identity protection](remote-link.md#identity-protection).
+Before loading it on the other PC, install what it needs and connect the controllers. A controller of the same model takes the place the profile gives it, even one that was never assigned on that PC. One that connects for the first time after the profile was loaded takes its place then. A single keyboard, mouse or touchpad is not matched this way, so assign it yourself. Then check the audio outputs and game paths. Remote Link identity travels separately: a copied identity can move a pairing, but two PCs running the same identity at once cannot see each other. More: [Identity protection](remote-link.md#identity-protection).
 
 Keep a copy of the profile before opening it in an older PadForge. An older build that does not know a newer mode, such as Rapid Trigger or Toggle, can lose that row's input when it saves.
 

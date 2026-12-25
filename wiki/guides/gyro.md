@@ -139,7 +139,7 @@ Top-level scaling and axis inversion. **Horizontal Sensitivity** and **Vertical 
 
 ### Units
 
-The **Units** dropdown offers **Multiplier** (the default) and **Degrees per Screen Turn**. It is a saved preference only: neither choice changes how the sliders read. Both sensitivity sliders always take a multiplier, and **More** shows each one's Steam-style equivalent at all times, as "≈ N° per turn". 1.0× reads ≈ 360° per turn, 2.5× reads ≈ 144° per turn.
+The **Units** dropdown offers **Multiplier** (the default) and **Degrees per Screen Turn**. With **Degrees per Screen Turn** the box beside each sensitivity slider shows and takes the degrees the controller turns for one full turn, 36 to 3600. The sliders always move a multiplier, and **More** shows each one's Steam-style equivalent at all times, as "≈ N° per turn". 1.0× reads ≈ 360° per turn, 2.5× reads ≈ 144° per turn.
 
 ### Horizontal and Vertical
 
@@ -183,7 +183,7 @@ In 4.5.3 and earlier, Player and World space turned the camera the opposite way 
 A **Compass** line appears at the foot of the Gyro card, and only on a controller that carries a magnetometer. Anchoring yaw to magnetic north removes the slow horizontal drift gyro aiming accumulates.
 
 - **Anchor Yaw to Compass.** Off by default. Turn it on after calibrating.
-- **Calibrate Magnetometer.** Press it, rotate the controller through every orientation in a figure-8 for a few seconds, then press again. The button reads **Finish Calibration** while the sweep runs.
+- **Calibrate Magnetometer.** Press it, rotate the controller through every orientation in a figure-8 for a few seconds, then press again. The button reads **Finish Calibration** while the sweep runs. A line beside it then says when the calibration was stored, or **Not done** when too little came in from the magnetometer. The calibration before it stays then.
 
 The correction is measured on the body's yaw axis, so it applies only while [Held As](#grip) leaves yaw on the yaw lane (Pointing or Sideways, Face Up). Wii Wheel and Upright feed yaw from another body axis and skip it.
 
@@ -257,7 +257,7 @@ The threshold reads the stick's raw deflection, before the stick's own deadzone.
 
 A virtual controller without that stick (Keyboard + Mouse, MIDI, or an Extended controller with fewer sticks) goes by the stick of the gamepad you hold. When no assigned gamepad has the stick either, the gate stays open.
 
-The stick is read after the mappings, so a gyro mapped to the same stick counts as deflection too and holds its own gate open until the turn slows down. For a clean stop, set **Engage Stick** to the other stick, or use the **Aim Engage Button**.
+The stick is read after the mappings, and a gyro mapped to the same stick does not count as a push, so the aim ends when you let go of the stick. A lean or a tilt mapped to that stick does count.
 
 ### Engage Stick / Engage Direction
 
@@ -320,7 +320,7 @@ Toggle state resets to off on a profile switch or app restart. It isn't saved be
 | Gyro On | When the gyro works on that layer. Base offers **Always On** (the default), **While Held**, **While Not Held** and **Toggle on Each Press**. A shift layer adds **Same as Base**, its default, which follows Base. |
 | Gyro On Buttons | Shown for While Held, While Not Held and Toggle on Each Press. A list of buttons, each with a check box. The checked buttons are read on any controller of the slot. |
 | Needs | Shown with Gyro On Buttons. **Any Button** (the default) turns the gyro on with one checked button held, **Every Button** only with all of them held. |
-| Re-Center When Gyro Turns On | Off by default. Takes the controller's pose as the resting point of Gyro Lean and Gyro Tilt each time the gyro turns on. The center of Motion Lean and the turn of the Motion Pitch, Yaw and Roll rows stay. The [Gyro Recenter](macros.md#gyro-recenter) macro action resets those too. |
+| Re-Center When Gyro Turns On | Off by default. Takes the controller's pose as the resting point of Gyro Lean, Gyro Tilt and Motion Lean each time the gyro turns on. The turn of the Motion Pitch, Yaw and Roll rows stays. The [Gyro Recenter](macros.md#gyro-recenter) macro action resets that too. |
 
 The engaged layer's Gyro On applies, else Base's. A layer on Always On, or with no button checked, keeps the gyro on. Each layer keeps its own Toggle state. **While Not Held** is Steam's ratchet: hold the button to lift the gyro, the way you lift a mouse to bring it back to the middle of the pad.
 
@@ -334,7 +334,7 @@ A [Steam Workshop import](steam-workshop-import.md) fills these rows: its gyro a
 
 Two actions in the [macro editor](macros.md) drive gyro directly.
 
-- **Set Gyro Engaged** sets the slot's engage state, with a Toggle / On / Off mode. It OR-combines with the Aim Engage button at the evaluator, so either source can engage and both must release to disengage. Without an Aim Engage Button the gyro counts as engaged all the time, so the action changes nothing. Gyro On applies on top of both. Details on [Set Gyro Engaged](macros.md#set-gyro-engaged).
+- **Set Gyro Engaged** sets the slot's engage state, with a Toggle / On / Off mode. It OR-combines with the Aim Engage button at the evaluator, so either source can engage and both must release to disengage. Without an Aim Engage Button the gyro is on until the action first runs, and from then on the action decides. Gyro On applies on top of both. Details on [Set Gyro Engaged](macros.md#set-gyro-engaged).
 - **Gyro Recenter** (new in 4.1.0) zeroes the pad's accumulated gyro aim references on press. Smoothing history clears, the Motion Lean neutral re-captures, the gravity estimate re-seeds from the controller's current pose, and the turn the [Motion Pitch, Yaw and Roll](../features/mappings.md#motion-pitch-yaw-and-roll) rows built levels. Details on [Gyro Recenter](macros.md#gyro-recenter).
 
 ---
@@ -413,7 +413,7 @@ Every mapping row whose source is a Gyro axis carries its own **Sensitivity** di
 
 Use the per-row dial when one mapping needs to feel different from the rest. A camera bind at 1.0× alongside a steering bind at 0.3× lets you keep the camera fast while taming the wheel.
 
-Since 4.1.0, rows with a continuous source also carry an **Acceleration** control (0–5). Fast motion on that row's input is amplified, slow motion passes through unchanged, and 0 keeps the response flat. On a gyro row it applies after this card's Acceleration, so the two compose. On a **Mouse X** or **Mouse Y** row any value above 0 also caps the pointer at the speed of a 500°/s turn at 1.0×, where a row at 0 has no cap. Steam Workshop imports carry Steam's mouse acceleration here on stick-hosted rows.
+Since 4.1.0, rows with a continuous source also carry an **Acceleration** control (0–5). Fast motion on that row's input is amplified, slow motion passes through unchanged, and 0 keeps the response flat. On a gyro row it applies after this card's Acceleration, so the two compose. On a **Mouse X** or **Mouse Y** row the pointer has no full speed to end at, so a faster turn always moves it faster, with an Acceleration or an **Anti-Deadzone** as well. An **Outer Range** on such a row is where the pointer reaches its full speed, that of a 500°/s turn at 1.0×. Steam Workshop imports carry Steam's mouse acceleration here on stick-hosted rows.
 
 ---
 

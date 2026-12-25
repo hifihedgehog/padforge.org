@@ -75,7 +75,7 @@ graph TB
 | `PadForge.Engine` | Output state types, device wrappers (`TouchControllerDevice`, the Touch Controller's device, #599, among them), force-feedback types, common interfaces, `PrecisionTouchpadReader`, and the identity helpers `XInputSlotIdentity` (#583, XInput pads that share an ID) and `SInputControllerIdentity` (#584) |
 | `PadForge.Engine.Data` | XML-persisted data models (PadSetting, UserSetting, UserDevice, MappingSet, etc.), and the text forms `GyroActivation` (+ `GyroActivationEntry`) and `LayerFlyout` |
 | `PadForge.Engine.Common` | `InputHookManager` (LL hook host), `InputCapture` (gives the keyboard and the mouse to a PC that is watched), `OwnTouch`, `MouseMotionConsume`, `MergedInput`, `HeldKeys`, `NumberPad`, (v3.6) `ConsumerUsageTable`, `IdleInputDetector`, `LfeOutputState` (#234), `RelativeVelocityWindow`, `ShiftCycleStepper`, (v4.4) `HeadPose` (#355 head-tracking wire decode), `MachineIdentity` (#343 SMBIOS identity), `VendorReportLearner` (+ `VendorButtonDefinition` / `VendorButtonCandidate` / `VendorButtonKind`, #343), `HandheldChords` (`HandheldChordDefinition`, `ChordDecision`, `HandheldChordEngine`, #343), (v4.5) `OpenXrHeadPose` (#403 headset pose into the Head Tracker convention), (v5.0) `MotionRowsModel` + `MotionRowValues` (#475) |
-| `PadForge.Engine.Common.Mapping` | (v3.2) Multi-source mapping helpers: `CombineHelper`, `SourceEvaluator`, `SourceCoercion`, `SourceKindRuntime`, `TargetKind`, `MappingExpression` |
+| `PadForge.Engine.Common.Mapping` | (v3.2) Multi-source mapping helpers: `CombineHelper`, `SourceEvaluator`, `SourceCoercion`, `SourceKindRuntime`, `TargetKind`, `MappingExpression`. (7.0.0) `SourceSwitches` says which settings of a source the row it stands on reads (`ReadsHalf`, `ReadsBidirectional`, `ReadsInvertOutput`, `ReadsAcceleration`, `ReadsCurve`, `ReadsDeadZoneShape`), and a page shows no other. `RowRead` is what the row makes of its sources: `Press`, `Axis` or `Pull` |
 | `PadForge.Engine.Haptics` | (v3.6) HD haptic tone path (#147): `HapticToneEncoder` (per-family wire bytes), `HapticToneReducer` (PCM to tone), `WiiSpeakerAdpcm` (Yamaha 4-bit ADPCM, off the live path). (v4.4) `TritonPcmEncoder` (Steam Controller 2026 PCM stream reports, #381) |
 | `PadForge.Engine.Touchpad` | (v3.3) Touchpad gesture pipeline: `GestureRecognizer` (Tier 1/2/3 detector), `ShapeRecognizer` (canonical $Q point-cloud matcher), `ShapeTemplate`, `AngularMarginRecognizer`, `InBoxShapeTemplates`, `TouchpadCustomGesture`, `TouchpadGestureContext`, `TouchpadGestureSettings`, `TouchpadSettingsEntry`, `TouchpadGestureAutoArm`, (v4.1) `SwipeHapticsEvaluator` (swipe-haptic distance detents, #219), `ClickHapticsEvaluator` (the click-haptics debounce, #622) |
 | `PadForge.Engine.Mouse` | (v4) Mouse-gesture pipeline (#200): `MouseGestureRecognizer` (per-button flick classifier), `MouseGestureContext`, `MouseGestureSettings`, `MouseGestureSettingsEntry` |
@@ -700,6 +700,7 @@ public interface ISdlInputDevice : IDisposable
     int[] TouchpadFingerCounts => Array.Empty<int>();   // per-pad finger counts
     int CapSenseChannelMask => 0;                       // SDL_GAMEPAD_CAPSENSE_* bits
     bool? OwnerHasVoicePhrases => null;                 // Remote Link owner's answer
+    string BalanceCalibration => null;                  // a Wii Balance Board's corners at 0, 17 and 34 kg (#146)
     bool? TouchpadPressureSupported => null;            // null = unknown
     bool? TouchpadClickSupported => null;               // null = unknown
     bool IsAttached { get; }
@@ -758,6 +759,7 @@ public interface ISdlInputDevice : IDisposable
 | `TouchpadFingerCounts` | `int[]` | Per-touchpad finger count from `SDL_GetNumGamepadTouchpadFingers`. Default-interface member returning empty. The SDL wrapper overrides |
 | `CapSenseChannelMask` | `int` | Capacitive sensor channels as a bitmask over the `SDL_GAMEPAD_CAPSENSE_*` indices. Default-interface member returning 0. Only the SDL wrapper reads them |
 | `OwnerHasVoicePhrases` | `bool?` | Whether the pad carries voice phrases, as the PC that owns it answers over Remote Link. Default-interface member returning `null`, which leaves the device's own record (`UserDevice.HasVoicePhrases`) to decide |
+| `BalanceCalibration` | `string` | (7.0.0) A Wii Balance Board's own calibration in 48 hex digits: what each corner counts at 0, 17 and 34 kg. Default-interface member returning `null`, which also means that the driver has not read it yet. The SDL wrapper reads it from the joystick's property, and a peer's copy has its owner's |
 | `TouchpadPressureSupported` / `TouchpadClickSupported` | `bool?` | Whether the touch surface reports pressure and a click. Default-interface members returning `null` (unknown). `WindowsTabletDevice` overrides both, and `UserDevice` stores them as `CapTouchpadPressure` / `CapTouchpadClick` |
 | `IsAttached` | `bool` | Handle still valid and connected |
 | `HapticStrategy` | `HapticEffectStrategy` | Best haptic strategy chosen at open time |
@@ -1131,7 +1133,7 @@ Creates a web controller. `clientId` is a unique browser localStorage identifier
 | `LightbarIsDs4` | `bool` | The drawn pad is a DualShock 4, whose bar the Lights & Sound section previews with its own art. |
 | `HasIndicatorLeds` | `bool` | The player row and mic LED, the DualSense family only. |
 | `AxesCenterAtRest` | `bool` | (#402) A raw forwarded pad: each axis rests where `SetRawAxisRest(int axis, int value)` put it, center until told otherwise. The stock shape and a built pad rest their trigger axes at zero. |
-| `SetLed` / `SetPlayerNumber` / `ResendIdentity` | methods | Raise `LedChanged` and `PlayerIndexChanged` (below). |
+| `SetLed` / `SetPlayerNumber` / `SetIndicatorLeds` / `ResendIdentity` | methods | Raise `LedChanged`, `PlayerIndexChanged` and `IndicatorLedsChanged` (below). |
 
 ### Events
 
@@ -1140,7 +1142,8 @@ Creates a web controller. `clientId` is a unique browser localStorage identifier
 | `RumbleRequested` | `Action<ushort, ushort>` | Fired on `SetRumble`. Parameters: (lowFreq, highFreq), 0–65535. |
 | `CapabilitiesChanged` | `Action` | Fired when a capability flips after connect: motion on the first motion message, a touch surface on the first touch message, or the client reporting no rumble. The connect-time `UserDevice` snapshot needs the re-sync. |
 | `LedChanged` | `Action<byte, byte, byte>` | Lightbar color for the browser to draw (#296), change-detected in `SetLed`. |
-| `PlayerIndexChanged` | `Action<int>` | 1-based player number for the browser's player pips (#296), change-detected in `SetPlayerNumber`. `ResendIdentity` re-emits both after a reconnect. |
+| `PlayerIndexChanged` | `Action<int>` | 1-based player number for the browser's player pips (#296), change-detected in `SetPlayerNumber`. |
+| `IndicatorLedsChanged` | `Action<byte, byte, byte>` | The player light row, its brightness and the microphone light of a DualSense family pad, change-detected in `SetIndicatorLeds`. `ShowsIndicatorLeds` is true while any of them is lit. `ResendIdentity` re-emits all three events after a reconnect. |
 | `MenusFeedChanged` | `Action<string>` | A Web Menus snapshot to send (#471), raised by `SetMenusFeed` only when the JSON changed. |
 | `ProfileRequested` | `Action<string>` | A Web Menus phone asked for a profile id (#471), raised by `RequestProfile`. |
 
@@ -1432,7 +1435,7 @@ A haptic device gets an effect for each of three things: the main one for the ga
 | `_main` / `_condition` / `_spring` | `EffectSlot` | The main effect (game force, Constant Force, rumble), the game's condition effect and the auto-center spring's own effect. Each holds an SDL effect ID (&minus;1 = none) and whether it was created |
 | `_centerForce` / `_centerSpring` / `_centerDamper` / `_centerFriction` | `EffectSlot` | Vehicle mode's centering (#588): its constant force, and the spring, damper and friction the wheel runs itself |
 | `_room` / `_roomHandle` | `EffectRoom` / `IntPtr` | What the device turned out to hold (`Unknown`, `One`, `Enough`) and the haptic handle that was learned on. A reopened device starts over |
-| `_cachedDirectional` | `DirectionalSnapshot?` | Last directional or condition effect delivered: effect type, signed magnitude, direction, period, device and overall gain, both motor speeds, a copy of up to two condition axes, and the force beside them. Cached only after a successful write |
+| `_cachedDirectional` | `DirectionalSnapshot?` | Last directional or condition effect delivered: effect type, signed magnitude, direction, period, the wave's phase, device and overall gain, both motor speeds, a copy of up to two condition axes, and the force beside them. Cached only after a successful write |
 | `_forceSent` / `_conditionAsked` | `DirectionalSnapshot?` | The force the main effect was last given, and the condition effect the device was last asked for, taken or not. Each of the two is written only when it changed |
 | `_forceRefused` | `bool` | The device refused the force with no condition effect in its way, so none is let go for it again |
 | `_lastEmitFailed` / `_lastDirFailed` | `bool` | Throttle the `HAPTICDIAG` failure lines to one per failure run |
@@ -1453,14 +1456,14 @@ A haptic device gets an effect for each of three things: the main one for the ga
 | `TryRecordMotorSnapshot` | `bool TryRecordMotorSnapshot(ushort leftMotor, ushort rightMotor)` | Two-motor form for direct writers without trigger motors (the Padix PSX converter). Triggers record as zero. |
 | `MarkDirectWriteFailed` | `void MarkDirectWriteFailed()` | Marks the snapshot just recorded as undelivered, so the next call returns `true` at the same values. |
 
-Static helpers for the native wheel writers: `ComputeWheelSteeringLevel` (gain-scaled magnitude projected onto the steering axis, sampled through the periodic waveform), `ComputeWheelSteeringPeak` (the same projection without the waveform, for firmware periodic effects), `ComputeWheelRumbleLevel` (rumble turned into a steering-axis buzz, 120 ms period for the heavy channel and 40 ms for the light one), `IsPeriodicEffect`, `IsGenericWheelSpringCapable` (haptic handle, spring support, and `InputDeviceType.Driving`, shared with the Centering card's gate), `IsGenericWheelVehicleCapable` (haptic handle, constant-force support, and `InputDeviceType.Driving`: a wheel routed through SDL that can run Vehicle mode), and `FoldTriggersForDirectWriter` (max-folds the trigger levels into the body motors for a direct writer without trigger motors, the Padix converter or a Bliss-Box port, when `TriggerRumbleFold` is on). `CenteringLevelStep` (8) is the least change in the centering force's level that is written, a 4000th of the range.
+Static helpers for the native wheel writers: `ComputeWheelSteeringLevel` (gain-scaled magnitude projected onto the steering axis, sampled through the periodic waveform, with the wave's offset on top), `ComputeWheelSteeringPeak` (the same projection without the waveform, for firmware periodic effects), `ComputeWheelSteeringOffset` (a wave's offset on the same axis), `ComputeWheelRumbleLevel` (rumble turned into a steering-axis buzz, 120 ms period for the heavy channel and 40 ms for the light one), `IsPeriodicEffect`, `IsGenericWheelSpringCapable` (haptic handle, spring support, and `InputDeviceType.Driving`, shared with the Centering card's gate), `IsGenericWheelVehicleCapable` (haptic handle, constant-force support, and `InputDeviceType.Driving`: a wheel routed through SDL that can run Vehicle mode), and `FoldTriggersForDirectWriter` (max-folds the trigger levels into the body motors for a direct writer without trigger motors, the Padix converter or a Bliss-Box port, when `TriggerRumbleFold` is on). `CenteringLevelStep` (8) is the least change in the centering force's level that is written, a 4000th of the range.
 
 ### Private Methods
 
 | Method | Description |
 |--------|-------------|
 | `SetForceAndCondition(device, v, overallGain)` | The game's force in the main effect and its condition effect in one of its own, each written when it changed. The one the device refuses beside the other is tried alone, once per device, to learn whether it holds a single effect. The force goes first there. A condition effect the device does not list leaves the force, or rumble where there is none. |
-| `SetDirectionalHapticForces(device, v, overallGain)` | Directional constant/periodic force. Single-axis (wheels): projects via `sin(angle)`. Multi-axis: full 2D polar. Falls back to scalar if unsupported. |
+| `SetDirectionalHapticForces(device, v, overallGain)` | Directional constant/periodic force. Single-axis (wheels): projects via `sin(angle)`. Multi-axis: full 2D polar. Falls back to scalar if unsupported. A wave is told its phase and its offset. |
 | `SetConditionHapticForces(device, v, overallGain)` | Condition effects (spring/damper/friction/inertia) with per-axis coefficients. Scales HID (&minus;10000..+10000) to SDL (&minus;32767..+32767). |
 | `AutoCenterCoefficient(device, ps)` | The spring coefficient for a generic SDL wheel, from `AutoCenterStrength` (0–100 to 0–32767). 0 for a device that takes no software spring, and 0 while Vehicle mode is on (`CenteringMode` "1") on a wheel that can run it. Logitech, Fanatec and Thrustmaster wheels get theirs from their native writers. |
 | `HoldsOnlyTheSpring(device, coeff)` / `ApplyAutoCenterSpring(device, coeff)` | Hold the spring in its own effect, or let it go at a coefficient of 0 so the wheel goes slack. Runs only when the game sends no directional or condition effect. A spring refused beside the main effect is tried alone, once per device, to learn whether the device holds one effect. |
@@ -1529,6 +1532,7 @@ public class Vibration
     public short SignedMagnitude { get; set; }        // -10000 to +10000
     public ushort Direction { get; set; }             // Polar 0-32767 (0=North)
     public uint Period { get; set; }                  // ms, for periodic effects
+    public WavePlacement WavePlacement { get; set; }  // a wave's phase, start and offset
     public byte DeviceGain { get; set; } = 255;       // 0-255, device-level gain
 
     // Condition effect fields (spring/damper/friction/inertia)
@@ -1560,6 +1564,7 @@ public class Vibration
 | `SignedMagnitude` | `short` | 0 | &minus;10000 to +10000. Negative = opposite direction. |
 | `Direction` | `ushort` | 0 | Polar HID units 0–32767 (0=N, ~8192=E, ~16384=S, ~24576=W) |
 | `Period` | `uint` | 0 | Period in ms (periodic effects) |
+| `WavePlacement` | `WavePlacement` | default | Where a periodic effect's wave lies. `Phase` is where in its cycle it begins, in hundredths of a degree (0 to 35999). `At` is the `Environment.TickCount64` of its start, after the effect's delay. `Offset` is the steady force it swings around, in the units of `SignedMagnitude`. A device that runs the wave itself takes the phase and the offset, and a wave that PadForge samples needs all three. `At` is 0 where nothing tells it, as in a linked PC's frame, and the wave then runs by the clock |
 | `DeviceGain` | `byte` | 255 | Device-level gain 0–255, on top of per-effect gain |
 | `HasConditionData` | `bool` | `false` | Per-axis condition data available |
 | `ConditionAxes` | `ConditionAxisData[]` | `null` | Per-axis coefficients (0=X, 1=Y) |
@@ -1590,7 +1595,7 @@ public record struct ConditionAxisData
 }
 ```
 
-`Vibration.Beside` is made of three small types in the same file. `WheelEffects` names the kind of the effect in `ConditionAxes` and holds a `ConditionSet` and a `ForceEffect`. `ConditionSet` is the steering axis of one spring, one damper and one friction effect, with inertia in the damper's place where no damper plays, since a Logitech and a Thrustmaster wheel take it as one. `ForceEffect` is the strongest constant, ramp or periodic effect: its type, signed magnitude, direction and period.
+`Vibration.Beside` is made of three small types in the same file. `WheelEffects` names the kind of the effect in `ConditionAxes` and holds a `ConditionSet` and a `ForceEffect`. `ConditionSet` is the steering axis of one spring, one damper and one friction effect, with inertia in the damper's place where no damper plays, since a Logitech and a Thrustmaster wheel take it as one. `ForceEffect` is the strongest constant, ramp or periodic effect: its type, signed magnitude, direction, period and, for a wave, its `WavePlacement`.
 
 ---
 
@@ -2713,7 +2718,7 @@ Links a physical device to a virtual controller slot and mapping. One per device
 | `IsEnabled` | `bool` | `[XmlElement]` | `true` | Whether this mapping is enabled. Disabled = skipped in pipeline. |
 | `DateCreated` | `DateTime` | `[XmlElement]` | `DateTime.Now` | Creation timestamp |
 | `DateUpdated` | `DateTime` | `[XmlElement]` | `DateTime.Now` | Last modification timestamp |
-| `BlissBoxOwed` | `BlissBoxOwedMapping` | `[XmlElement]` `[DefaultValue(None)]` | `None` | What a Bliss-Box port still owes this slot (#469): `Default` (1), the port's default mapping, owed by an assignment or a live profile change's fill, and `Pressure` (2), the ten button pressure rows of a change to DualShock 3 (SIXAXIS): Full. Flags, filled where the slot's fields are empty once the port can be placed (`DeviceService.AutoMapIdentifiedPort`). Clear All, a paste, Copy From and Force Raw Joystick Mode drop it |
+| `BlissBoxOwed` | `BlissBoxOwedMapping` | `[XmlElement]` `[DefaultValue(None)]` | `None` | What a Bliss-Box port still owes this slot (#469): `Default` (1), the port's default mapping, owed by an assignment or a live profile change's fill, and `Pressure` (2), the ten button pressure rows of a change to DualShock 3 (SIXAXIS): Full. A Wii Remote assigned with nothing plugged in owes `Default` the same way, for the rows its first extension adds (`BlissBoxRuntime.ExtensionOwed`). Flags, filled where the slot's fields are empty once the port can be placed (`DeviceService.AutoMapIdentifiedPort`). Clear All, a paste, Copy From and Force Raw Joystick Mode drop it |
 | `BlissBoxKeptTargets` | `string[]` | `[XmlArray] [XmlArrayItem("Target")]` | `null` | The slot's targets the user bound while `BlissBoxOwed` was pending, which its completion leaves as the user left them |
 
 ### Runtime-Only Fields (Not Serialized)
@@ -3462,7 +3467,7 @@ Per-`(slot, deviceGuid, padIdx)` toggles and thresholds. Stored as a nested XML 
 
 `MouseSensitivityX`, `MouseSensitivityY`, `MouseInvertX`, `MouseInvertY`. Per-axis multiplier (both default `1.0`, where a sweep across the whole pad sends 960 mouse counts, `TouchCountsPerPadWidth`) and per-axis invert. The Touchpad card's slider, in the Motion & Touch section, spans 0.05 to 10. Applied when a touchpad-finger source is bound to a KBM virtual controller mouse axis.
 
-The same class carries the rest of the touchpad-to-pointer lane: the trackball momentum family (`MouseMomentum`, `MouseMomentumDecay` `0.90`, `MouseMomentumMaxSpeed`, `MouseMomentumMinLift` `0.286`, `MouseMomentumFlingGain` `1.0`, `MouseMomentumStacking`), `MouseJitterReduction` (default `true`), `MouseAcceleration`, the pointer-response block (`PointerResponse` default `"Simple"`, `TrackpadThresholdMmPerSec` `130`, `TrackpadPadWidthMm` `69`), the pointer-region block (`PointerRegionSizeX/Y` `1.0`, `PointerRegionCenterX/Y` `0.5`, `PointerRegionAuthored`, `RegionSchema`, `PointerStretchX/Y`), the swipe-haptics pair (`EnableSwipeHaptics`, `SwipeHapticsIntensity` `0.5`), and the click-haptics pair (#622, `EnableClickHaptics` `false`, `ClickHapticsIntensity` `0.5`). On the Steam Controller 2026 a click intensity of 1.0 plays the pad's own lizard-mode click level and 0.5 plays 0 dB (`HapticToneEncoder.TritonGainDb`). `Clone` carries both pairs.
+The same class carries the rest of the touchpad-to-pointer lane: the trackball momentum family (`MouseMomentum`, `MouseMomentumDecay` `0.90`, `MouseMomentumMaxSpeed`, `MouseMomentumMinLift` `0.286`, `MouseMomentumFlingGain` `1.0`, `MouseMomentumStacking`), `MouseJitterReduction` (default `true`), `MouseAcceleration` with `AccelerationSchema` (0 in a file from before 7.0.0, whose acceleration is read on the old scale, 1 once it is on the new one), the pointer-response block (`PointerResponse` default `"Simple"`, `TrackpadThresholdMmPerSec` `130`, `TrackpadPadWidthMm` `69`), the pointer-region block (`PointerRegionSizeX/Y` `1.0`, `PointerRegionCenterX/Y` `0.5`, `PointerRegionAuthored`, `RegionSchema`, `PointerStretchX/Y`), the swipe-haptics pair (`EnableSwipeHaptics`, `SwipeHapticsIntensity` `0.5`), and the click-haptics pair (#622, `EnableClickHaptics` `false`, `ClickHapticsIntensity` `0.5`). On the Steam Controller 2026 a click intensity of 1.0 plays the pad's own lizard-mode click level and 0.5 plays 0 dB (`HapticToneEncoder.TritonGainDb`). `Clone` carries both pairs.
 
 ### Per-pad resolution
 

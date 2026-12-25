@@ -130,7 +130,7 @@ On a wheel driven through the generic path, Spring mode's centering spring has a
 
 ## Over Remote Link
 
-A supported wheel plugged into another PC and shared over [Remote Link](../guides/remote-link.md) keeps the whole native pipeline. The PC running the game decodes the game's force-feedback effects exactly as it does for a local wheel. Instead of writing to the wheel, it ships the steering parameters across the link: constant force, the condition effects, the periodic waveform, rotation range, auto centering, Vehicle mode's centering, and the RPM LED state. The wheel's PC re-encodes them with its own vendor writer, so the wheel gets its own native commands, as a local wheel does.
+A supported wheel plugged into another PC and shared over [Remote Link](../guides/remote-link.md) keeps the whole native pipeline. The PC running the game decodes the game's force-feedback effects exactly as it does for a local wheel. Instead of writing to the wheel, it ships the steering parameters across the link: constant force, the condition effects, the periodic waveform with its phase and offset, rotation range, auto centering, Vehicle mode's centering, and the RPM LED state. The wheel's PC re-encodes them with its own vendor writer, so the wheel gets its own native commands, as a local wheel does.
 
 - The Wheel and Centering cards appear on the PC running the game, as they do for a local wheel, and their settings apply across the link.
 - Telemetry for the RPM shift LEDs and for Vehicle mode is read on the game PC, where the sim runs. Only the resolved LED pattern and the centering frame cross the link.

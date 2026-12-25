@@ -37,7 +37,9 @@ PadForge reads all four forms. Each maps as a normal pad in the **Mappings** sec
 | **Classic Controller** | Standard gamepad layout. |
 | **Wii U Pro Controller** | Standard gamepad layout. |
 
-Attach or detach a Nunchuk while the remote stays connected and PadForge re-identifies the controller without a restart. The mappings stay as they are, though. Plug the Nunchuk in before you assign the remote, or map its stick, C and Z yourself afterward.
+Attach or detach a Nunchuk while the remote stays connected and PadForge re-identifies the controller without a restart. The first Nunchuk or Classic Controller you plug into a remote that is on a virtual controller already is mapped then: its sticks, shoulder buttons and triggers. What you mapped or cleared yourself stays. A remote that was mapped with one of the two keeps those rows when the other one takes its place. Take the remote off the virtual controller and assign it again to map the new one.
+
+With a Classic Controller, a guitar or another extension in it, the remote's own buttons stay usable as extra buttons. A, B, 1, 2, +, - and Home are **Button 32** to **Button 38** in that order, and the remote's D-pad is **Button 22** to **Button 25** for up, down, left and right. A Nunchuk changes nothing: the remote's buttons keep their places beside it.
 
 ### Guitars, drums and other extensions
 
@@ -169,12 +171,14 @@ For a light-gun game that aims with a stick:
 The Wii Balance Board pairs the same way as any other Wii controller and exposes three sources:
 
 - **Balance Total Weight**: the weight on the board, computed in real kilograms and scaled across a 0 to 150 kg range.
-- **Balance Lean X**: the left-right weight shift, as a ratio. No calibration needed.
-- **Balance Lean Y**: the front-back weight shift, as a ratio. No calibration needed.
+- **Balance Lean X**: the left-right weight shift, as a ratio.
+- **Balance Lean Y**: the front-back weight shift, as a ratio.
 
-The board's factory calibration is read automatically, so weight reads in real kilograms without setup. The weight zero-point (tare) is not adjustable in the app yet, so **Balance Total Weight** reads without a tare offset.
+Both leans rest in the middle while the board carries 5 kg or less, and they reach their end when all the weight is on one side.
 
-Assigning the board also puts its four corner sensors on the two sticks, because it counts as a gamepad with stick axes. Clear the four stick rows, or give them the sources above. Otherwise both sticks move with your weight.
+The board's factory calibration is read automatically, so weight reads in real kilograms without setup. A board shared over [Remote Link](../guides/remote-link.md) sends its calibration along and reads the same on the other PC, when both PCs run PadForge 7. The weight zero-point (tare) is not adjustable in the app yet, so **Balance Total Weight** reads without a tare offset.
+
+Assigning the board maps nothing by itself. Give a stick, a trigger or a button one of the three sources above. On a MIDI controller its four corner sensors have a control change each: 0, 1, 3 and 4.
 
 ![Balance Board sources in the mapping picker](../images/wii-balance-sources.png)
 
@@ -213,7 +217,7 @@ The two hands read independently, so the left half can drive the cursor while th
 
 A Joy-Con set shows up as three separate devices over its lifetime: the combined pair, the left half alone, and the right half alone. Assignments are per device and persist while a device is offline, so you can assign all three to the same virtual controller slot, each with mappings that fit its grip (sideways single, upright pair). Whichever identity is currently connected feeds the slot. Splitting the pair or rejoining it switches mapping sets on its own, with nothing to reconfigure.
 
-For a sideways single Joy-Con, build the half's mapping set with the grip rotated in mind. On a sideways left Joy-Con, stick up points right, so map the stick's physical Y axis to the virtual left stick's X and the physical X axis to Y (invert to taste with each row's **Invert** toggle), put SL and SR on the bumpers, and use the face of the D-pad as the four action buttons. The right half mirrors this with the opposite rotation. Save each grip as its own [profile](../guides/profiles.md), or put the alternate grip behind a [shift layer](../guides/shift-layers.md) to switch hold modes live without touching the device list.
+A single Joy-Con held sideways needs no rows of its own for that grip. PadForge reads a half as a small gamepad on its side: its stick already counts in the turned grip, SL and SR are the bumpers, and its four buttons are the action buttons. For another layout, save each grip as its own [profile](../guides/profiles.md), or put the alternate grip behind a [shift layer](../guides/shift-layers.md) to switch hold modes live without touching the device list.
 
 ---
 

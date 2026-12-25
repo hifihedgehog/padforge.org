@@ -143,7 +143,7 @@ While neither Razer Synapse nor Razer Central runs, PadForge lights a Razer mous
 
 - PadForge never changes a device's brightness. A device whose own brightness is 0 shows no color while PadForge lights it.
 - Every color goes out with the report's no-store setting where the report has one, which asks the device not to save it.
-- The Orochi (wired), the Tartarus and the products that fall back to the same report are painted by a report with no such setting. They take a color only once it has held for a second, so a color that keeps moving writes nothing to them, and a **Set Chroma Color** press shorter than a second shows nothing on them.
+- The Orochi (wired), the Tartarus and the products that fall back to the same report are painted by a report with no such setting. They take a color only once it has held for a second, so a color that keeps moving writes nothing to them, and a **Set Chroma Color** press shorter than a second shows nothing on them. The Lighting group of such a device says that changing colors do not reach it.
 - While PadForge lights a Razer laptop's keyboard, it reads the keyboard every 2.5 seconds of quiet, which keeps the keyboard from falling back to its own lighting.
 - A lighting zone that a device names itself and then refuses a color for is left on the device's own lighting.
 - A Mouse Dock Pro or Mouse Dock V2 Pro with a mouse paired lights the mouse through its own rows, and the dock's own lights get a row of their own. No Mouse Dock V2 Pro was run with this build.

@@ -67,7 +67,7 @@ It is off by default. PadForge learns where focus is through UI Automation, and 
 
 Games draw their own text boxes, which UI Automation cannot see. In a game, open the keyboard with **Opens With**, [from a menu cell or a macro](#from-a-menu-cell-or-a-macro), or with its layer when **Layer Holds the Menu Open** is on.
 
-When several menus ask for text boxes, the first enabled one in slot order, and in each slot's menu order, whose layer is open takes it.
+When several menus ask for text boxes, the first enabled one on a controller that is on, in slot order and in each slot's menu order, whose layer is open takes it.
 
 ### Layer and Layer Holds the Menu Open
 
@@ -91,6 +91,8 @@ Close the keyboard with the **Close** control, the close button, or **Opens With
 - The last controller the keyboard holds goes offline.
 - The menu is turned off, removed, or switched to another style.
 - A [Remote Link](../guides/remote-link.md) peer whose devices are restricted starts feeding the slot. A slot such a peer feeds cannot open the keyboard, because the keyboard types on this PC.
+
+A controller that is turned off cannot open the keyboard. A keyboard that is open when you turn its controller off stays open.
 
 ---
 

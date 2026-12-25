@@ -982,7 +982,7 @@ private void UpdateInputStates()
 
 **Thread safety:** Snapshots online devices under `SyncRoot`, then iterates without the lock. `ud.InputState` is swapped via atomic reference assignment.
 
-**Error handling:** Per-device try/catch. An exception raises an error (`RaiseDeviceError`) and the loop moves to the next device. A null state from the reader, or a device with no handle, marks the device offline. SDL returning null is treated as disconnection.
+**Error handling:** Per-device try/catch. An exception raises an error (`RaiseDeviceError`) and the loop moves to the next device. A null state from the reader, or a device with no handle, marks the device offline. SDL returning null is treated as disconnection. A linked PC's device and a Sony headset read nothing once their reports stop for seconds, though they are still connected, so such a device also lets go of what it held in its controllers (`NeutralizeOutputStates`) and is back with its next report.
 
 ### Algorithm
 
@@ -1001,9 +1001,9 @@ Once per tick, before the device loop: `BeginTravelReadPass` opens the pass's fr
        _pausedMice.Clear();
        for (int i = 0; i < devices.Count; i++)
        {
-           // Online devices, plus an attached Remote Link peer that can recover
-           if (devices[i].IsOnline
-               || devices[i].Device is RemotePeerDevice { IsAttached: true })
+           // Online devices, plus one that answers again after a silence:
+           // an attached Remote Link peer or a Sony headset
+           if (devices[i].IsOnline || AnswersAfterSilence(devices[i].Device))
            {
                online++;
                if (!ReadPaused(devices[i]))
