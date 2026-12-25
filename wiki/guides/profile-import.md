@@ -208,4 +208,4 @@ The reasons below are condensed from the preview's text, which names the control
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

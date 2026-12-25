@@ -219,4 +219,4 @@ The device keeps its key in a secure cookie for 400 days, and PadForge keeps onl
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

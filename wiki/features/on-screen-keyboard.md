@@ -18,7 +18,7 @@ The keyboard window never takes focus, so the program you type into keeps it. It
 3. Pick a **Layout**.
 4. Set **Opens With** to the input that opens it, turn on **Open for Text Boxes**, or open it [from a menu cell or a macro](#from-a-menu-cell-or-a-macro).
 
-A new keyboard has no **Opens With** input and **Open for Text Boxes** is off, so nothing opens it until you take step 4. Switching a menu to **Keyboard** moves its **Screen Position** to the bottom of the screen (Y 100) and its **Engage Deadzone** to 50, when those still hold a ring's defaults (Y 50, deadzone 25). Switching back restores the ring's defaults the same way. Values you set yourself stay.
+A new keyboard has no **Opens With** input and **Open for Text Boxes** is off, so nothing opens it until you take step 4. Switching a menu to **Keyboard** moves its **Screen Position Y** to 100, the bottom of the screen, and its **Engage Deadzone** to 50, when those still hold a ring's defaults (50 and 25). Switching back restores the ring's defaults the same way. Values you set yourself stay.
 
 ---
 
@@ -237,4 +237,4 @@ A [Steam Workshop](../guides/steam-workshop-import.md) config's Show Keyboard bi
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

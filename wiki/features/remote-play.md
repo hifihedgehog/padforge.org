@@ -302,7 +302,7 @@ While somebody watches, the PC shows it. No setting turns these signs off.
 
 | Where | What you see |
 |---|---|
-| PadForge's title bar | A mark with the number of devices. Point at it to read their names, and click it to open the Remote Play page. Home and the Remote Play page name the devices themselves, so the mark is not there. |
+| PadForge's title bar | A mark with the number of devices. Point at it to read their names, and click it to open the Remote Play page. The Remote Play page names the devices itself, and so does Home once it shows cards, so the mark is not there. |
 | PadForge's icon in the system tray | A red dot. Point at the icon to read the names. |
 | A note over the game | **Watching this PC: Sam (iPhone)**, for a few seconds when a device starts. |
 | The Remote Play page | The line on the first card, and **Watching Now** with each device, its address and the time it came. For a device that may control the PC the line ends with **It can control this PC.** |

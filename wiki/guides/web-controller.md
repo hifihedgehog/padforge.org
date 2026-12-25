@@ -201,9 +201,9 @@ Pick **Web Menus** on the home page and the phone shows a slot's [Touch Grid men
 
 1. Open **Web Menus** on the phone. It shows up on the [Devices](../features/devices.md) page as **Web Menus 1**.
 2. Assign it to the slot whose menus you want, the same way as any controller. Until then the page says **Not on a slot**. The phone has no buttons or sticks of its own, so assigning it beside the slot's controller adds nothing but its tiles.
-3. In that controller's **Macros & Menus** section, select each Touch Grid menu the phone should show and turn on **Show on Web Controller**, under the menu's **More** fold. The switch appears on Touch Grid menus, and on a Radial Ring menu only while it is still on from the menu's time as a Touch Grid, so it can be turned off. Until one is on, the page says **No menus to show**.
+3. In that controller's **Macros & Menus** section, select each Touch Grid menu the phone should show and turn on **Show on Web Controller**, under the menu's **More** fold. The switch appears on Touch Grid menus, and on a Radial Ring menu only while it is still on from the menu's time as a Touch Grid, so it can be turned off. Until one is on, the page says **No menus to show** and where the switch is.
 
-Each marked menu is one page, and a tab strip across the top switches between them. A tile set to [Open Menu](#what-a-tap-does) switches pages too. A phone assigned to several slots shows the pages of every slot, and each tab then names its slot.
+Each marked menu is one page, and a tab strip across the top switches between them. A tile set to [Open Menu](#what-a-tap-does) switches pages too. A phone assigned to several slots shows the pages of every slot, and each tab then names its slot by the number PadForge shows for it.
 
 ### What a tap does
 
@@ -311,7 +311,7 @@ The web controller stays connected for instant input. Updates send the moment yo
 
 **Latency:** a Wi-Fi hop costs more than a wired controller does. Fine for casual, puzzle, and platform games. Fast competitive play may feel a touch less responsive.
 
-**Reconnection:** each browser tab keeps a persistent pad ID. A brief disconnect (phone screen lock) does not change the device identity or slot assignment. No reassignment needed.
+**Reconnection:** each browser tab keeps a persistent pad ID. A brief disconnect (phone screen lock) does not change the device identity or slot assignment. No reassignment needed. Of the web controllers that are offline and that you never named, set up or assigned, PadForge keeps the 64 seen last on the Devices page.
 
 ---
 
@@ -354,4 +354,4 @@ The refresh works around an iOS Safari bug. On iOS, the connection fails on the 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

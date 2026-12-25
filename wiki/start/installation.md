@@ -3,14 +3,13 @@
 *Install PadForge, run it the first time, and set up the optional drivers.*
 
 Prefer to watch? [Your First Controller](first-controller.md) opens with a
-video of the install and a first virtual controller, recorded live in
-PadForge 5.2.0.
+short video of a first virtual controller.
 
 ![Add a Controller: pick what games should see](../images/add-controller-popup.png)
 
 ## Quick start (2 minutes)
 
-1. Download the `win-x64` zip from the [latest release](https://github.com/hifihedgehog/PadForge/releases/latest), for example `PadForge-v6.1.0-win-x64.zip`. It holds `PadForge.exe` and nothing else. On Windows on ARM, take the `win-arm64` zip ([Windows on ARM](#windows-on-arm)).
+1. Download the `win-x64` zip from the [latest release](https://github.com/hifihedgehog/PadForge/releases/latest), for example `PadForge-v7.0.0-win-x64.zip`. It holds `PadForge.exe` and nothing else. On Windows on ARM, take the `win-arm64` zip ([Windows on ARM](#windows-on-arm)).
 2. Extract the zip to any folder (e.g. `C:\PadForge\`).
 3. Run `PadForge.exe`.
 4. Approve the one UAC prompt at startup. PadForge needs administrator rights to run.
@@ -49,7 +48,7 @@ The ARM64 build never adds the Razer Sensa row to the Devices page.
 
 On Windows on ARM every virtual controller runs as a USB device on usbip-win2's virtual USB host controller, which HIDMaestro installs in place of its own driver.
 
-Until 6.0 the ARM64 build's virtual controllers did not work with HIDMaestro. HIDMaestro 2.3.0 runs every one of its profiles on Windows 11 on ARM64, and PadForge 6.0 was tested on a Surface Pro with a Snapdragon X2 Plus: a DualSense over Bluetooth drove an Xbox virtual controller, and HidHide hid the DualSense from games. On a Surface Pro with Memory integrity on, PadForge 6.1 pairs a DualShock 3 by USB and connects it over Bluetooth through BthPS3. Vosk voice recognition and Xbox Elite paddles have not run on an ARM64 PC. When a PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, refuses PadForge's own USB driver package for the DualShock 3, PadForge binds the pad to Windows' own WinUSB driver instead ([DualShock 3 on a PC That Enforces Code Integrity](../troubleshooting.md#dualshock-3-on-a-pc-that-enforces-code-integrity)). If anything does not work on your ARM64 PC, tell us right away ([how](../troubleshooting.md)).
+Until 6.0 the ARM64 build's virtual controllers did not work with HIDMaestro. HIDMaestro 2.3.0 runs every one of its profiles on Windows 11 on ARM64, and PadForge 6.0 was tested on a Surface Pro with a Snapdragon X2 Plus: a DualSense over Bluetooth drove an Xbox virtual controller, and HidHide hid the DualSense from games. On a Surface Pro with Memory integrity on, PadForge 6.1 pairs a DualShock 3 by USB and connects it over Bluetooth through BthPS3. [Remote Play](../features/remote-play.md), Vosk voice recognition and Xbox Elite paddles have not run on an ARM64 PC. When a PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, refuses PadForge's own USB driver package for the DualShock 3, PadForge binds the pad to Windows' own WinUSB driver instead ([DualShock 3 on a PC That Enforces Code Integrity](../troubleshooting.md#dualshock-3-on-a-pc-that-enforces-code-integrity)). If anything does not work on your ARM64 PC, tell us right away ([how](../troubleshooting.md)).
 
 ---
 
@@ -172,4 +171,4 @@ If you previously had ViGEmBus or vJoy installed from PadForge v2, the legacy dr
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

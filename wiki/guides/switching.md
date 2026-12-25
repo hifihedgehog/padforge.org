@@ -271,4 +271,4 @@ Mark a check "not tested" when you lack the hardware or the game. When a require
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

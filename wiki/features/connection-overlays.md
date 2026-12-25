@@ -104,4 +104,4 @@ An expression that reads a connection stays false until PadForge has listed the 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

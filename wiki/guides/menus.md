@@ -115,7 +115,7 @@ Switching a menu to **Hotbar** sets its **Engage Deadzone** to 61 when it still 
 | **On Touch Release** | A cell fires once, as a short tap, when **Fire** hides the bar with **Hide After Firing** on. With **Re-Center Each Time** on, the middle cell is the one that fires. Hiding the bar with **Show or Hide** fires nothing. |
 | **While Hovered** | The selected cell is held the whole time the bar is shown. Stepping lets go of one cell and holds the next, 1/30 of a second later. |
 
-A hotbar has no **Click Input** or **Layer Holds the Menu Open** row. Its **Layer** still applies: while the layer is closed the bar is hidden and fires nothing, and it starts over hidden when the layer opens again. The overlay draws the bar as one row at the menu's **Screen Position**, with the selected cell highlighted. A hotbar from a [Steam Workshop](steam-workshop-import.md) config imports as this style, with its cells, its three switches and its place near the bottom of the screen.
+A hotbar has no **Click Input** or **Layer Holds the Menu Open** row. Its **Layer** still applies: while the layer is closed the bar is hidden and fires nothing, and it starts over hidden when the layer opens again. The overlay draws the bar as one row at the menu's place on screen, with the selected cell highlighted. A hotbar from a [Steam Workshop](steam-workshop-import.md) config imports as this style, with its cells, its three switches and its place near the bottom of the screen.
 
 ---
 
@@ -230,7 +230,7 @@ Exporting a profile as a `.pfprofile` bundles every icon package its menus refer
 
 While a menu is engaged, a click-through overlay draws the ring or grid at the configured spot on the monitor of the window in front, the game's, with the hovered cell highlighted in PadForge's ember accent. It never steals focus from the game.
 
-Per-menu appearance controls: **Show Labels**, **Screen Position** (X and Y percent, default centered), **Size** (10–400%), and **Opacity** (5–100%, default 90).
+Per-menu appearance controls: **Show Labels**, **Screen Position X** and **Screen Position Y** (in percent, default centered), **Size** (10% to 400%), and **Opacity** (5% to 100%, default 90%).
 
 The overlay itself is optional. The **Overlays** page under **Extras** carries a **Menu Overlay** switch, on by default. Turn it off and menus still hover and fire, just without the picture, which suits layouts you know by muscle memory. One menu shows at a time: the first one engaged wins until it disengages. A menu that opens [in place of another](#open-menu-cells) takes over at once. A menu open on another slot keeps the screen until it closes.
 
@@ -279,4 +279,4 @@ Every setting row of a menu carries a per-field reset, and the overlay settings 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

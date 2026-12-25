@@ -28,14 +28,14 @@ Profiles can switch on their own when a game gains focus, from a controller-butt
 | Deadzones | Per-axis [Stick Deadzones](../features/stick-deadzones.md) and per-trigger [Trigger Deadzones](../features/trigger-deadzones.md). |
 | SOCD cleaning | Per-slot Simultaneous Opposite Cardinal Directions (SOCD) mode and button pairs, applied to the slot's final combined output. |
 | Force feedback | Per-slot [Force Feedback](../features/force-feedback.md) settings. |
-| Bass Shakers | Per-slot Rumble to Audio routing. Output device, gain, speaker placement, and the tone tuning for each of the four rumble voices. |
+| Bass Shakers | Per-slot [Bass Shakers](../features/bass-shakers.md) routing. Output device, gain, minimum output, response curve, speaker placement, and the tone tuning for each of the four rumble voices. |
 | Impulse triggers | Per-slot [Impulse Triggers](../features/impulse-triggers.md) gain, swap, Constant Trigger Force, and Audio Bass Trigger Rumble. |
 | Adaptive triggers | DualSense [Adaptive Triggers](../features/adaptive-triggers.md) modes and curves. |
-| Lighting | [Lighting](../features/lighting.md) modes for DualSense and DualShock 4 lightbars, plus Guide Button LED brightness for Xbox One and later controllers, Steam Controllers, Switch Pro Controllers, and right Joy-Cons. |
+| Lighting | [Lighting](../features/lighting.md) modes for DualSense and DualShock 4 lightbars, whether they keep the game's color, plus Guide Button LED brightness for Xbox One and later controllers, Steam Controllers, Switch Pro Controllers, and right Joy-Cons. |
 | Gyro | Per-pad-per-slot [Gyro](gyro.md) tuning. Reference frame, sensitivity, smoothing, real-world calibration, Aim Engage button. |
 | Flick Stick | Per-pad-per-slot [Flick Stick](../features/stick-deadzones.md#flick-stick) tuning. Dots per 360°, Flick Time, Flick Threshold, Snap Angle, Snap Strength, Front Angle Deadzone, Sweep Smoothing. |
 | Macros | All [Macros](macros.md). Triggers, actions, repeat modes. |
-| Menus | Per-slot radial and touch [Menus](menus.md): cells, host input, fire mode, and overlay placement. |
+| Menus | Per-slot [Menus](menus.md), the On-Screen Keyboard among them: cells, the inputs that open and steer them, fire mode, and overlay placement. |
 | Touchpad outputs and gestures | Per-slot [Touchpad](../features/touchpad.md) toggles (Stick / D-Pad, Mouse, absolute pointer, swipe haptics, click haptics, gesture detection) plus custom shape templates recorded with the recorder dialog. Different games can carry different gesture catalogs. |
 | Crosshairs, Magnifier and Screen Overlays | The [Crosshair](../features/crosshair.md), [Magnifier](../features/magnifier.md) and [Screen Overlay](../features/screen-overlay.md) settings from Extras. |
 | Overlays | Every setting on the **Overlays** page under Extras: which overlays show, the Unmapped Device Overlay's **Device Kinds**, **Duration** and **Output**. Each game's profile keeps its own. See [Connection Overlays](../features/connection-overlays.md). |
@@ -193,7 +193,7 @@ its target every cycle, so a new rate takes effect on the next tick.
 
 ## Share and back up profiles
 
-Export writes a profile to a `.pfprofile` file. That file is one archive holding the profile plus any sound packages its macros use, so a profile with custom macro sounds travels complete. A profile's [game look](../features/themes.md#a-steam-profiles-game-look) travels as its game and colors, without its picture. Send it to someone else, or keep it as a backup.
+Export writes a profile to a `.pfprofile` file. That file is one archive holding the profile plus any sound packages its macros use and any icon packages its menus and layers use, so a profile with sounds and icons of its own travels complete. A profile's [game look](../features/themes.md#a-steam-profiles-game-look) travels as its game and colors, without its picture. Send it to someone else, or keep it as a backup.
 
 1. Open the profile card's **More** menu.
 2. Click **Export…**.
@@ -205,9 +205,11 @@ Import reads a `.pfprofile` back in.
 
 1. Click **Get Profiles** and open **Import a File**, or click the drop tile after the last card.
 2. Click **Import…** and pick the `.pfprofile` file.
-3. The profile joins the cards, and any bundled sound packages install alongside it. If the name already exists, PadForge adds a number.
+3. The profile joins the cards, and any bundled sound and icon packages install alongside it. If the name already exists, PadForge adds a number.
 
 Import does not activate the profile. Load it, or let auto-switch pick it up.
+
+A package may unpack to 512 MB, and all packages of one file together to ten times the file's size, with room for 2 GB in any case. PadForge skips a package past that, and the profile still comes in.
 
 The same tab reads reWASD `.rewasd` configs, DS4Windows profile `.xml` files and DSX `.dsx` profiles. Those open a preview of what came across first, and **Import** there adds a new profile. See [Import from reWASD, DS4Windows and DSX](profile-import.md).
 
@@ -450,4 +452,4 @@ The **Overlays** page under Extras carries a **Profile Switch Overlay** switch, 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

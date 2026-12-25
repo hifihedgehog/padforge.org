@@ -138,7 +138,7 @@ The first time output is held during a program's session, **Activity** shows one
 
 ## The connected mark
 
-While any program other than a plugin is connected, a small mark in the title bar, between the profile switcher and the window buttons, shows how many. It shows a globe while one of them came from the web, and a network sign while one is an [assistant on this network](assistants.md#assistants-on-this-network). Hover it to see who is connected, and click it to open Automation. It is hidden on Home and on the Automation page, where a card already names who is connected.
+While any program other than a plugin is connected, a small mark in the title bar, between the profile switcher and the window buttons, shows how many. It shows a globe while one of them came from the web, and a network sign while one is an [assistant on this network](assistants.md#assistants-on-this-network). Hover it to see who is connected, and click it to open Automation. It is hidden on the Automation page and on Home, where a card already names who is connected. Home's [first page](dashboard.md#before-the-first-controller) has no such card, so the mark shows there.
 
 Devices that watch this PC through Remote Play have a mark of their own beside it. See [See who is watching](remote-play.md#see-who-is-watching).
 
@@ -167,5 +167,5 @@ No program needs administrator rights to connect. A launcher, a script or an ass
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
 
