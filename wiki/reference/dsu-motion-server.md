@@ -179,4 +179,4 @@ If a direction reads backward on your controller, say which one on the [issue tr
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
