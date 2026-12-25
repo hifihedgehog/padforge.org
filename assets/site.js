@@ -88,6 +88,19 @@
         }, { rootMargin: "25% 0px" }).observe(track);
     }
 
+    /* On paper a page is its own end state, as it is without motion, and
+       every question stands with its answer. */
+    var unfolded = [];
+    addEventListener("beforeprint", function () {
+        root.classList.remove("move");
+        unfolded = all("details.fold:not([open])");
+        unfolded.forEach(function (d) { d.open = true; });
+    });
+    addEventListener("afterprint", function () {
+        root.classList.toggle("move", moves);
+        unfolded.forEach(function (d) { d.open = false; });
+    });
+
     /* ── The season ───────────────────────────────────────────────
        December 24 through January 6 by the reader's own clock.
        ?season=christmas and ?season=none show either one at any time. */

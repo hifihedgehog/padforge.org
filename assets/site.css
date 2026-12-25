@@ -126,16 +126,6 @@ h3      { font-size: clamp(1.5rem, 2.2vw, 2.125rem); line-height: 1.12; letter-s
 .more a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .more a:hover svg { transform: translateX(3px); }
 
-/* ── A picture that comes up with the scroll ──────────────────────────
-   Tied to the scroll itself, so nothing waits for a clock. A browser
-   without scroll timelines shows the finished state. */
-@supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-        .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-    }
-}
-@keyframes rise { from { opacity: 0.15; transform: translateY(56px); } to { opacity: 1; transform: none; } }
-
 /* ── The opening shot ─────────────────────────────────────────────────
    --copy, --part, --say, --open, --press, --run, --turn and --more run from
    0 to 1 as the reader scrolls (assets/site.js reads them from data-scene). */
@@ -519,10 +509,10 @@ html:not(.move) .upright { display: none; }
 .pi-copy .actions { margin-top: 24px; }
 .pi-art { position: absolute; left: 50%; bottom: 0; width: max(100%, 1100px); aspect-ratio: 2 / 1; transform: translateX(-50%); }
 .pi-art picture, .pi-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* The cable goes from 35 to 67 percent of the picture. Its light runs along
+/* The cable goes from 29 to 66 percent of the picture. Its light runs along
    it, and then the screen at its end comes on. */
 .pi-on {
-    --e: calc(33% + var(--run) * 36%);
+    --e: calc(28.5% + var(--run) * 42%);
     --m: linear-gradient(90deg, #000 calc(var(--e) - 5%), transparent var(--e)), linear-gradient(90deg, transparent 66%, rgba(0, 0, 0, var(--lit)) 68.5%);
     -webkit-mask-image: var(--m);
     mask-image: var(--m);
@@ -601,6 +591,7 @@ html:not(.move) .upright { display: none; }
     .tile-remap .shot { margin: 26px 24px 28px; align-self: stretch; }
     .tile-light { min-height: 460px; }
     .tile-light .tile-art { bottom: 30%; }
+    .tile-light .tile-art img { object-position: 85% 50%; }
 }
 
 /* ── Works with what you own ──────────────────────────────────────── */
@@ -911,4 +902,40 @@ dialog { color: var(--text-sub); }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
+
+/* ── On paper ─────────────────────────────────────────────────────────
+   Dark words on white, every scene in its end state (assets/site.js takes
+   html.move away while the page prints) and nothing that needs a screen. */
+@media print {
+    :root {
+        --ground: #fff; --band: #fff; --card: #fff; --raised: #fff; --lift: #fff; --segment: #fff; --field: #fff;
+        --edge: #c4ccd6; --edge-top: #c4ccd6; --line: #c4ccd6; --line-soft: #dde2e8;
+        --text-1: #0a0e15; --text-sub: #1a222e; --text-2: #2c3644; --text-3: #4b5768;
+        --gutter: 0px;
+    }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .home main { margin-top: 0; }
+    .film, .pi, .pi-track { --copy: 1 !important; --part: 1 !important; --say: 1 !important; --open: 1 !important; --press: 1 !important; --run: 1 !important; --turn: 1 !important; --more: 1 !important; --lit: 1 !important; --pan: 0.5 !important; }
+    .snow, .snow-lies, .btn-hold, .swap-knob, .swap-range, .swap-sparks, .picks, .find, .found, .sf-cols, dialog { display: none !important; }
+    .christmas [data-snow] h1, .xmas-line { color: inherit; }
+    .hero, .play, .film-stage { height: auto; min-height: 0; overflow: visible; }
+    .film-stage { --room: 90mm; --u: 0.8mm; --mid: 44mm; }
+    .film-off { visibility: visible !important; }
+    .hero { padding-top: 59%; }
+    .play { margin-top: 14mm; padding-top: 112mm; break-inside: avoid; }
+    .film-copy { position: static; }
+    .film-art { top: 0; width: 100%; transform: translateX(-50%); }
+    .pi-stage { min-height: 0; }
+    .pi-art { position: relative; left: 0; bottom: 0; width: 100%; margin-top: 8mm; transform: none; }
+    .swap-stage { height: 90mm; margin-top: 12px; }
+    .wall-row { width: auto; flex-wrap: wrap; transform: none !important; }
+    .wall-row img { width: 22mm; }
+    .rail { flex-wrap: wrap; overflow: visible; padding-inline: 0; }
+    .tile .tile-art, .st .tile-art { position: static !important; margin: 0 !important; }
+    .tile .tile-copy { padding-bottom: 6mm; background: none; }
+    .tile { min-height: 0 !important; }
+    .phone-up, .phone-in, .phone-body, .screen, .tv-panel, .lid, .tablet { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .swap, .pi-art, .tile, .rail figure, .get-pair article, .numbers dl > div, figure, tr, h1, h2, h3 { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
 }

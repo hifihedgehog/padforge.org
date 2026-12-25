@@ -40,11 +40,10 @@ PICTURES = {
     "embedded/hero":       ((3200, 2200, 1400, 900), 1400, 62),
     "embedded/step-1":     ((1400, 700), 1400, 62),
     "embedded/step-3":     ((1400, 700), 1400, 62),
-    "embedded/step-4":     ((1400, 700), 1400, 62),
     "embedded/tv":         ((2880, 1800, 1000), 1800, 62),
     "embedded/page-phone": ((1000, 600), 860, 62),
     "embedded/page-mappings": ((2560, 1600, 1000), 2560, 62),
-    "embedded/page-networks": ((780, 400), 780, 62),
+    "embedded/page-start": ((1000, 600), 860, 62),
     "embedded/boards":     ((2400, 1500, 900), 1500, 62),
     "chapters/feel":       ((1600, 900), 1600, 62),
     "chapters/aim":        ((1600, 900), 1600, 62),
@@ -202,7 +201,7 @@ LOOPS = {
     "hero/seam-loop":     ((2560, 38, 25, 21), (1280, 38, 26, 22)),
     "embedded/hero-loop": ((2560, 38, 25, 21), (1280, 38, 26, 22)),
     "play/game-loop":     ((960, 49, 32, 29), (640, 48, 31, 28)),
-    "embedded/page-phone-loop": ((600, 40, 28, 26),),
+    "embedded/page-start-loop": ((600, 40, 28, 26),),
 }
 # Where a loop's film has another name than its files here.
 FILMS = {"play/game-loop": "game"}

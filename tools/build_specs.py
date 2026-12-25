@@ -124,7 +124,7 @@ def table(head, rows, columns):
 GLANCE = [
     ("Version", "{version}", "{embedded-version}"),
     ("Runs on", "Windows 10 and 11 on x64, Windows 11 on ARM64", "Raspberry Pi 4 Model B, 400, 5, 500 and 500+"),
-    ("The download", "One zip with PadForge.exe in it, {size}", "An image for a memory card, about 0.6 GB"),
+    ("The download", "One zip with PadForge.exe in it, {size}", "An image for a memory card, about {image-size}"),
     ("On the PC you play on", "PadForge and its driver", "Nothing to install. One USB-C cable reaches it"),
     ("Where you set it up", "In its window", "On a web page, from a phone or any computer"),
     ("Virtual controllers at once", "{slots}", "One Xbox controller, three DualSense controllers with sound, or seven others"),

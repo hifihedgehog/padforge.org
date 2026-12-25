@@ -12,7 +12,7 @@
     /* ── In and out ───────────────────────────────────────────────
        Both rows hold the same places. Left of the line the reader's own
        controllers show, right of it the one the PC finds. */
-    var IN = ["steamcontroller", "xbox-electricvolt", "ds4-magmared", "xbox360", "dualsense-cosmicred", "steamcontroller2026", "ds3", "dualsense-cobalt", "switch2pro"];
+    var IN = ["steamdeck", "xbox-electricvolt", "ds4-black", "xbox360", "dualsense-cosmicred", "steamcontroller2026", "ds3", "dualsense-cobalt", "switch2pro"];
     var stage = $("ioStage"), rows = [$("ioIn"), $("ioOut")], picks = PF.all("#ioPicks input");
 
     function pad(name, soon) {
