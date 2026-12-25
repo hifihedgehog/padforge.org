@@ -183,11 +183,13 @@
 04D8	EED3	massdrop_alt_default	Massdrop/Massdrop_ALT_QMK_Keyboard.js
 04D8	F372	Luxafor Flag	OpenRGB LuxaforController
 04D8	FD0A	Np93 ALPHA - Gaming Mouse	OpenRGB LexipMouseController
+04D9	0245	Ducky One Series RGB	OpenRGB DuckyKeyboardController
 04D9	0348	Ducky Shine 7/Ducky One 2 RGB	OpenRGB DuckyKeyboardController
 04D9	0356	Ducky One 2 RGB TKL	OpenRGB DuckyKeyboardController
 04D9	8008	Anne Pro 2	OpenRGB AnnePro2Controller
 04D9	8009	Anne Pro 2	OpenRGB AnnePro2Controller
 04D9	A070	Holtek USB Gaming Mouse	OpenRGB HoltekController
+04D9	A1E8	Motospeed V70	OpenRGB HoltekController
 04D9	A1FA	Holtek Mousemat	OpenRGB HoltekController
 04D9	A292	Anne Pro 2	OpenRGB AnnePro2Controller
 04D9	A293	Anne Pro 2	OpenRGB AnnePro2Controller
@@ -261,7 +263,7 @@
 0B05	1866	ASUS Aura Core	OpenRGB AsusAuraCoreController
 0B05	1867	ASUS Aura Addressable	OpenRGB AsusAuraUSBController
 0B05	1869	ASUS Aura Core	OpenRGB AsusAuraCoreController
-0B05	186E	ASUS PG27UQ	Asus/ASUS_Monitor_Controller.js
+0B05	186E	ASUS ROG Strix XG32VQ	OpenRGB AsusAuraUSBController
 0B05	1872	ASUS Aura Addressable	OpenRGB AsusAuraUSBController
 0B05	1875	ASUS ROG Strix Flare	OpenRGB AsusAuraUSBController
 0B05	1877	ASUS ROG Gladius II Origin	OpenRGB AsusAuraUSBController
@@ -366,7 +368,7 @@
 0B05	1ABE	ASUS ROG Ally	OpenRGB AsusAuraUSBController
 0B05	1AC5	ASUS PG248QP	Asus/ASUS_Monitor_Controller.js
 0B05	1AC8	Asus ROG Aura Monitor Light Bar	OpenRGB AsusMonitorController
-0B05	1ACE	ASUS Omni keyboard	Asus/Omni Controller/ASUS_Omni_Device.js
+0B05	1ACE	ASUS ROG Omni Receiver	OpenRGB AsusAuraUSBController
 0B05	1AD0	ASUS ROG Harpe II Ace	app/Peripherals/Mouse/Models/HarpeIIAce.cs
 0B05	1AD3	ASUS ROG Cetra SpeedNova	app/Peripherals/Headset/Models/CetraSpeedNova.cs
 0B05	1AFA	ASUS ROG Delta II	app/Peripherals/Headset/Models/DeltaII.cs
@@ -433,6 +435,7 @@
 0C45	8009	SONIX keyboard	Sonix/SONIX_Keyboard_Controller_2.js
 0C45	800A	SONIX keyboard	Sonix/SONIX_Keyboard_Controller_2.js
 0C45	80B1	SONIX keyboard	Sonix/SONIX_Keyboard_Controller_2.js
+0C45	8513	EVision Keyboard 0C45:8513	OpenRGB EVisionKeyboardController
 0C45	8520	EVision Keyboard 0C45:8520	OpenRGB EVisionKeyboardController
 0C45	8801	SONIX keyboard	Sonix/SONIX_Keyboard_Controller_2.js
 0CF2	5130	AcerNitroHidKeyboardController	OpenRGB AcerNitroHidKeyboardController
@@ -879,6 +882,7 @@
 187C	1010	Alienware Monitor Gen3 Controller	Alienware/Alienware_Monitor_Gen3_Controller.js
 187C	1013	Alienware AW3225QF	OpenRGB AlienwareMonitorController
 187C	1014	Alienware AW2725DF	Alienware/Alienware_Monitor_Gen2_Controller.js
+187C	1020	Alienware AW3226Q	OpenRGB AlienwareMonitorController
 195D	1016	ASUS ROG Strix Claw	OpenRGB AsusLegacyUSBController
 195D	2047	ASUS Cerberus Mech	OpenRGB AsusLegacyUSBController
 195D	2061	Dark Project KD3B V2	OpenRGB DarkProject
@@ -1022,7 +1026,7 @@
 1B1C	1BCF	Corsair K65 Mini	OpenRGB CorsairPeripheralV2Controller
 1B1C	1BD0	Corsair Voyager A1600	SignalRGB Corsair_Bragi_Device.js
 1B1C	1BD3	Corsair K70 PRO MINI WIRELESS White	OpenRGB CorsairPeripheralV2Controller
-1B1C	1BD4	Corsair K70 RGB PRO	SignalRGB Corsair_Bragi_Device.js
+1B1C	1BD4	Corsair K70 PRO OPX White	OpenRGB CorsairPeripheralV2Controller
 1B1C	1BD6	Corsair M65 Ultra Wireless	SignalRGB Corsair_Bragi_Device.js
 1B1C	1BD7	Corsair K65 Pro Mini	SignalRGB Corsair_Bragi_Device.js
 1B1C	1BDB	Corsair Scimitar Elite Wireless	SignalRGB Corsair_Bragi_Device.js
@@ -1075,6 +1079,7 @@
 1E7D	2CB6	Roccat Kone XP Air	Roccat/Roccat_Kone_XP_Air.js
 1E7D	2CB8	Roccat Kone XP Air Dock	Roccat/Roccat_Kone_XP_Air_Dock.js
 1E7D	2CEE	Roccat Kova	OpenRGB RoccatController
+1E7D	2CEF	Roccat Kova White	OpenRGB RoccatController
 1E7D	2CF1	Roccat Kova Aimo	Roccat/Roccat_Kova_Aimo_Mouse.js
 1E7D	2D00	Roccat Kain 100	Roccat/Roccat_Kain_100_Mouse.js
 1E7D	2D5C	Roccat Kain 120	Roccat/Roccat_Kain_120_Mouse.js
@@ -1141,6 +1146,7 @@
 2516	0149	Cooler Master SK622 Black	OpenRGB CoolerMasterController
 2516	014B	Cooler Master SK622 White	OpenRGB CoolerMasterController
 2516	014D	Cooler Master Radeon RX 6000 GPU	OpenRGB CoolerMasterController
+2516	014F	Cooler Master CK351	OpenRGB CoolerMasterController
 2516	0157	Cooler Master SK620 Black	OpenRGB CoolerMasterController
 2516	0159	Cooler Master SK620 White	OpenRGB CoolerMasterController
 2516	015B	Cooler Master Radeon RX 6900 GPU	OpenRGB CoolerMasterController
@@ -1217,7 +1223,7 @@
 28E9	30AD	B87 Keyboard	Yunzii/Yunzii_B87_QMK_ANSI_Keyboard.js
 28E9	30AF	Yunzii AL80 QMK Keyboard	Yunzii/Yunzii_AL80_QMK_ANSI_Keyboard.js
 28E9	3101	IF99 Keyboard	Yunzii/Yunzii_IF99_QMK_ANSI_Keyboard.js
-28E9	31C8	MK25047	Yunzii/Yunzii_MK25047_QMK_ANSI_Keyboard.js
+28E9	31C8	Yunzii B75 ProMax	Yunzii/Yunzii_B75_ProMax_QMK_ANSI_Keyboard.js
 2D99	A106	Edifier Halo Pixelbar	OpenRGB EdifierHaloController
 2E88	B30A	Xiaohua keyboard	Xiaohua/Xiaohua_Keyboard_Controller.js
 2E8A	0011	Raspberry Pi 500+	OpenRGB QMKController
@@ -1249,6 +1255,7 @@
 3151	4011	Epomaker TH80 Pro (USB Dongle)	OpenRGB RoyuanKeyboardController
 3151	4015	Attack Shark K86 (USB Cable)	OpenRGB RoyuanKeyboardController
 3151	5029	Skyloong GK68HE Pro	OpenRGB RoyuanKeyboardController
+31D6	006E	Marsback M1	OpenRGB MarsbackM1Controller
 31E3	1100	Wooting One	OpenRGB WootingKeyboardController
 31E3	1101	Wooting One	OpenRGB WootingKeyboardController
 31E3	1102	Wooting One	OpenRGB WootingKeyboardController
@@ -1290,13 +1297,14 @@
 320F	5045	GMMK 2 65% ANSI QMK Keyboard	GMMK/GMMK_2_65_ANSI_QMK_Keyboard.js
 320F	504A	GMMK 2 65% ISO QMK Keyboard	GMMK/GMMK_2_65_ISO_QMK_Keyboard.js
 320F	504B	GMMK 2 96% ANSI QMK Keyboard	GMMK/GMMK_2_96_ANSI_QMK_Keyboard.js
-320F	5055	EVision keyboard	EVision/EVision_Keyboard_Controller.js
+320F	5055	EVision Keyboard 320F:5055	OpenRGB EVisionKeyboardController
 320F	505A	GMMK 2 96% ISO QMK Keyboard	GMMK/GMMK_2_96_ISO_QMK_Keyboard.js
 320F	505B	EVision Keyboard 320F:505B	OpenRGB EVisionKeyboardController
 320F	5064	EVision Keyboard 320F:5064	OpenRGB EVisionKeyboardController
 320F	5078	EVision Keyboard 320F:5078	OpenRGB EVisionKeyboardController
 320F	5084	EVision Keyboard 320F:5084	OpenRGB EVisionKeyboardController
 320F	5088	GMMK Numpad	GMMK/GMMK_Numpad_QMK.js
+320F	50F6	KeebMonkey WK870	OpenRGB EVisionKeyboardController
 320F	511E	DesignedbyGG Ironclad V3 ISO QMK+VIA	DesignedbyGG/QMK_ISO_DbGG_IroncladV3_1.0_QMKVIA_Full.js
 3233	5319	ProjectD ProjectD 65% ANSI QMK Keyboard	_Random-Brands/projectd_projectd_65_ansi.js
 3282	0001	Mountain Everest	OpenRGB MountainKeyboardController
@@ -1463,11 +1471,14 @@
 362D	0510	Lemokey L1 HE	Lemokey/Lemokey_L1_HE_ANSI_Keyboard.js
 362D	0610	Lemokey P1 HE ANSI Keyboard	Lemokey/Lemokey_P1_HE_ANSI_Keyboard.js
 362D	0611	Lemokey P1 HE ISO Keyboard	Lemokey/Lemokey_P1_HE_ISO_Keyboard.js
+362D	1506	Keychron / Donkey J5 Wireless ANSI QMK Keyboard	Keychron/J Series/Keychron_J5_QMK_ANSI_Keyboard.js
 362D	1509	Keychron / Donkey J2 ANSI QMK Keyboard	Keychron/J Series/Keychron_J2_QMK_ANSI_Keyboard.js
 369B	0021	redragon k667 QMK Keyboard	Redragon/Redragon_k667_Keyboard_QMK.js
 36B0	305B	Epomaker TH85 QMK Keyboard	Epomaker/Epomaker_TH85_QMK.js
 36B0	3118	Cerakey Zen75 QMK ANSI Keyboard	Cerakey/Cerakey_Zen75_QMK_ANSI_Keyboard.js
 36B5	27D6	Meletrix Zoom98 QMK Keyboard	_Random-Brands/Meletrix_Zoom98_QMK_Keyboard.js
+36BC	0001	Fractal Design Scape	OpenRGB FractalDesignController
+36BC	2001	Fractal Design Scape (Wired)	OpenRGB FractalDesignController
 3710	2400	Pulsar XBOARD QS	Pulsar/pulsar_XBOARD QS_sRGB_240206.js
 372E	103E	BY Tech keyboard	BYTech/BYTech_Keyboard_Controller.js
 3794	A000	glorious model o eternal	libratbag glorious-model-o-eternal.device

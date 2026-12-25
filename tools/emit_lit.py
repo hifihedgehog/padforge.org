@@ -11,12 +11,14 @@ A few SignalRGB plugins carry one title for many models ("Logitech Modern Device
 name comes from the plugin's own product table in the plugin clones beside this repo, read at run
 time. RENAME fixes names that are a file or class name rather than a product's.
 """
-import collections, io, os, re
+import collections, io, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sources import repo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GITHUB = os.path.dirname(os.path.dirname(HERE))
 TSV = os.path.join(HERE, "data", "lit-devices.tsv")
-PLUGIN_ROOTS = [os.path.join(GITHUB, "signal-plugins-beta", "Plugins"), os.path.join(GITHUB, "signal-plugins", "Plugins")]
+PLUGIN_ROOTS = [os.path.join(repo(n), "Plugins") for n in ("signal-plugins-beta", "signal-plugins")]
 
 # Plugin titles that cover many models, with the vendor the model name takes.
 GENERIC = {
@@ -34,7 +36,6 @@ RENAME = {
     "massdrop_alt_default": "Massdrop ALT",
     "CNVS": "HYTE CNVS",
     "AcerNitroHidKeyboardController": "Acer Nitro keyboard",
-    "MK25047": "Yunzii MK25047",
     "AL68_Keyboard": "Yunzii AL68",
     "P SABRE L": "Corsair Sabre RGB Laser",
     "P KATAR": "Corsair Katar",
@@ -68,7 +69,7 @@ VENDORS = ["Cooler Master", "Das Keyboard", "Royal Kludge", "Red Square", "Lian 
            "Work Louder", "Rama Works", "Controller Works", "Mars Gaming", "Attack Shark", "Dark Project",
            "Magic Force", "Laser Ninja", "Synth Labs", "Alpaca Keyboards", "Designed by GG", "Dream Cheeky",
            "Mad Catz", "Turtle Beach", "BY Tech", "Anne Pro", "Sound BlasterX", "ASUS", "KBDfans", "MonsGeek",
-           "KBDCraft", "Thermaltake", "Yunzii", "Logitech", "Glorious", "Redragon", "ROCCAT", "Sinowealth",
+           "KBDCraft", "Thermaltake", "Fractal Design", "Yunzii", "Logitech", "Glorious", "Redragon", "ROCCAT", "Sinowealth",
            "SteelSeries", "HyperX", "Razer", "Corsair", "Keychron", "Lenovo", "Wooting", "Cherry"]
 VENDOR_OF = {"Sound BlasterX": "Creative", "Anne Pro": "Obinslab"}
 
@@ -139,7 +140,6 @@ LIT = _read()
 LIT_NAMES = sorted(set(LIT.values()), key=lambda s: (s.lower(), s))
 
 if __name__ == "__main__":
-    import sys
     sys.stdout.reconfigure(encoding="utf-8")
     print("identities", len(LIT), "names", len(LIT_NAMES))
     left = [n for n in LIT_NAMES if n in GENERIC]

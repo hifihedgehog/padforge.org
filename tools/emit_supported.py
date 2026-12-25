@@ -14,10 +14,13 @@ Prints the counts and the per-family and per-category name lists as JSON.
 emit_pages.py turns the same data into the two pages. Run this one to see
 what changed after an SDL rebase before deciding what to reconcile.
 """
-import collections, glob, io, os, re
+import collections, glob, io, os, re, sys
 
-SDL = r"C:\Users\sonic\OneDrive\Documents\GitHub\SDL3-build\SDL\src\joystick"
-SITE = r"C:\Users\sonic\OneDrive\Documents\GitHub\padforge.org"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sources import SITE, repo
+
+SDL = repo("SDL3-build") + r"\SDL\src\joystick"
+PADFORGE = repo("PadForge")
 
 read = lambda p: io.open(p, encoding="utf-8", errors="replace").read()
 CL = read(SDL + r"\controller_list.h")
@@ -193,7 +196,7 @@ mapped_community = mapped - mapped_sdl
 # Controller (#506). Names stay whole: display() would trim the "(DsHidMini
 # SDF and SXS)" that tells the first apart from the community database's
 # plain DualShock 3, a different device identity.
-PF_DB = (r"C:\Users\sonic\OneDrive\Documents\GitHub\PadForge\PadForge.App"
+PF_DB = (PADFORGE + r"\PadForge.App"
          r"\gamecontrollerdb_padforge.txt")
 mapped_padforge = set()
 for _l in read(PF_DB).splitlines():
@@ -375,7 +378,6 @@ union = union | drivers
 # Devices only PadForge's own code recognizes, each checked against the
 # source file that names it so a removal fails here instead of leaving the
 # page counting a device PadForge no longer drives.
-PADFORGE = r"C:\Users\sonic\OneDrive\Documents\GitHub\PadForge"
 NATIVE_SOURCES = {
     r"PadForge.App\Common\Input\LogitechRawHidWriter.cs": {(0x046D, 0xC293): "Logitech WingMan Formula Force GP"},
     r"PadForge.App\Common\Input\ThrustmasterRawHidWriter.cs": {(0x044F, 0xB689): "Thrustmaster TS-PC Racer"},
@@ -434,8 +436,6 @@ union = union | windows
 # The keyboards, mice, headsets and other devices PadForge lights directly, by
 # the same USB identity (emit_lit.py, from PadForge's own lighting tables). A
 # lit device that is also a controller above is counted once.
-import sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from emit_lit import LIT
 lit = set(LIT) - union
 union = union | lit
@@ -444,7 +444,7 @@ union = union | lit
 # embedded HIDMaestro.Profiles.<vendor>\<name>.json is one profile, and
 # HMContext.LoadDefaultProfiles loads all of them. Counting the manifest
 # rather than hardcoding a number means an SDK bump cannot rot it.
-HM_DLL = (r"C:\Users\sonic\OneDrive\Documents\GitHub\PadForge\PadForge.App"
+HM_DLL = (PADFORGE + r"\PadForge.App"
           r"\Resources\HIDMaestro\HIDMaestro.Core.dll")
 profiles = len(set(re.findall(rb"HIDMaestro\.Profiles\.[^\x00]*?\.json",
                               io.open(HM_DLL, "rb").read())))

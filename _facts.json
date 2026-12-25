@@ -1,0 +1,18 @@
+{
+    "version": "7.0.0",
+    "size": "280 MB",
+    "embedded-version": "7.0.0",
+    "devices": "2,736",
+    "rgb": "1,586",
+    "rgb-brands": "175",
+    "gamepads": "618",
+    "community-pads": "310",
+    "slots": "16",
+    "phones": "16",
+    "profiles": "344",
+    "offered-pads": "143",
+    "offered-keyboards": "51",
+    "offered-mice": "52",
+    "polling": "10,000",
+    "languages": "112"
+}
