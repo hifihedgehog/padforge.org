@@ -613,6 +613,9 @@ html:not(.move) .upright { display: none; }
     .pi-art { width: 190vw; bottom: 6svh; transform: translateX(calc((0.5 - var(--pan)) * 88vw - 50%)); }
     html:not(.move) .pi-art { position: relative; bottom: 0; margin-top: -6vw; }
 }
+/* Still, words and picture stand together in the middle of the way. */
+.move .pi-track:not(.live) .pi-stage { justify-content: center; }
+.move .pi-track:not(.live) .pi-art { flex: none; position: relative; bottom: 0; margin-top: max(-9vw, -140px); }
 
 /* ── Chapters ─────────────────────────────────────────────────────────
    The band is a step lighter than the ground and the tiles are the ground
