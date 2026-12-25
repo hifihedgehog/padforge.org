@@ -11,7 +11,7 @@ You need PadForge open on the PC and a phone on the same network, such as your h
 
 The first card says **Ready. Nobody is watching.** Under it, **Connect a Phone, Tablet or PC** shows a QR code.
 
-<!-- SCREENSHOT: extras-remote-play (the Remote Play page turned on: the card with its line, Connect a Phone, Tablet or PC with the QR code, and Devices) -->
+<!-- SCREENSHOT: extras-remote-play (The Remote Play page in PadForge with its switch turned on, a QR code, the address under it and a list of three devices) -->
 
 ## Connect the phone
 
@@ -21,7 +21,9 @@ The first card says **Ready. Nobody is watching.** Under it, **Connect a Phone, 
 4. Tick **Remember for This Device** on the card, so that the PC does not ask about this phone again.
 5. Press **Allow**.
 
-<!-- SCREENSHOT: remote-play-card (the card with its two boxes and the buttons Don't Allow and Allow) -->
+<!-- SCREENSHOT: remote-play-page-waiting (Remote Play's page on a phone while the PC asks. It says Allow It on STUDY-PC and has a Cancel button) -->
+
+<!-- SCREENSHOT: remote-play-card (A card on the PC that asks whether a phone may watch, with two boxes and the buttons Don't Allow and Allow) -->
 
 Your PC's screen is on the phone. Leave **Let It Control This PC Too** ticked on the card, and your fingers work on the PC as well. [The card that asks](../features/remote-play.md#the-card-that-asks) explains both boxes.
 
@@ -32,7 +34,7 @@ Your PC's screen is on the phone. Leave **Let It Control This PC Too** ticked on
 3. Start the game as on a touch screen. A tap is a click, a double tap opens an icon on the desktop.
 4. Press the same button again. The pad is back, and the game sees an Xbox 360 controller.
 
-<!-- SCREENSHOT: remote-play-phone (a phone held sideways: a game from the PC, the Standard pad over the picture and the three small buttons at the middle of the lower edge) -->
+<!-- SCREENSHOT: remote-play-phone (A phone held sideways that shows a game from the PC with a gamepad drawn over the picture) -->
 
 To play with a real controller, connect it to the phone, for example over Bluetooth, and press one of its buttons. The pad on the screen goes away by itself.
 

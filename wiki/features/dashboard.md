@@ -2,7 +2,7 @@
 
 *PadForge's first page. The engine, a card for each virtual controller, and the extras that are on.*
 
-<!-- SCREENSHOT: home -->
+<!-- SCREENSHOT: dashboard -->
 ![Home showing the engine card, the controller cards and Extras in Use](../images/dashboard.png)
 
 ---
@@ -70,7 +70,7 @@ The heading **Controllers** carries the number of controllers. At its right, **C
 
 ### Detailed card
 
-<!-- SCREENSHOT: home-slot-card -->
+<!-- SCREENSHOT: dashboard-slot-card -->
 ![A controller card on Home with its type tile, state pill, picture and Driven by list](../images/dashboard-slot-card.png)
 
 | Part | Location | Description |
@@ -140,7 +140,7 @@ While no extra is on, the heading reads **Extras** and the section holds one lin
 
 ## Extras
 
-![The Extras catalog: the tiles in four groups, each with its switch and its status line](../images/extras-catalog.png)
+![The Extras page with sixteen tiles in four groups, Remote Play among them](../images/extras-catalog.png)
 
 **Extras** is its own sidebar entry, after Profiles. Its catalog holds sixteen tiles in four groups, with a count such as "3 of 16 on" in its head. Each tile has a switch at its corner that turns the extra on or off without leaving the catalog. A click anywhere else on the tile opens the extra's page.
 

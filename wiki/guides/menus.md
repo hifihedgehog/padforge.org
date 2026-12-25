@@ -149,7 +149,7 @@ Renaming the macro updates every cell that names it. A cell whose macro no longe
 4. Pick the menu to open in the box beside **Action**.
 5. Give the cell a **Name**. The overlay shows this name, not the name of the menu.
 
-<!-- SCREENSHOT: menu-open-menu-cell (a cell of a ring with its Action on Open Menu and another menu of the slot picked in the box beside it) -->
+<!-- SCREENSHOT: menu-open-menu-cell (A menu's editor in PadForge with one cell set to Open Menu) -->
 
 One stick can run both menus. Give them the same **Steer With** and leave **Opens With** empty on both. A push opens the first menu, and its cell opens the second, which stays on screen with nothing held. Your next push picks a cell there, and letting go closes the menu. With **Fire Mode** on **On Touch Release** in both rings, that takes two flicks of the stick. A second menu with a different **Steer With** also opens by that input, without the cell. The first menu then stays open.
 
