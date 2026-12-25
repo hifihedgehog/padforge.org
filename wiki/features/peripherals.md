@@ -1,6 +1,6 @@
 # Mice, Keyboards and Vendor Rows
 
-*A mouse, keyboard or other lit device assigned to a virtual controller takes that controller's lighting and rumble on its own Lighting and Force Feedback cards, the way a DualSense does. PadForge lights 1,575 USB identities itself, across Logitech, Razer, SteelSeries and more than a hundred other families, and any HID LampArray device, while the maker's program is closed. While it runs, PadForge lights the device through that program or leaves it to it. Vendor rows reach the headsets, mousepads, speakers, PC parts and Razer Sensa HD gear that PadForge does not read.*
+*A mouse, keyboard or other lit device assigned to a virtual controller takes that controller's lighting and rumble on its own Lighting and Force Feedback cards, the way a DualSense does. PadForge lights 1,586 USB identities of 175 brands itself, Logitech, Razer and SteelSeries among them, and any HID LampArray device, while the maker's program is closed. While it runs, PadForge lights the device through that program or leaves it to it. Vendor rows reach the headsets, mousepads, speakers, PC parts and Razer Sensa HD gear that PadForge does not read.*
 
 ---
 
@@ -20,7 +20,7 @@ A lit device that no mouse or keyboard row stands for, such as a headset, a mous
 
 ## What PadForge lights
 
-PadForge lights these devices itself, with no maker's program running. The [supported devices](../devices/supported.md) page lists every one by name, 1,575 USB identities in all.
+PadForge lights these devices itself, with no maker's program running. The [supported devices](../devices/supported.md) page lists every one by name, 1,586 USB identities in all.
 
 | Family | How PadForge lights it |
 |---|---|
@@ -163,7 +163,7 @@ While SteelSeries GG is closed, PadForge lights a SteelSeries mouse, keyboard, h
 
 ### The other families
 
-Every other family lights through the reports its reference sends, ported from OpenRGB at commit 252dbed4, from SignalRGB's plugins, or from the project that drives it. PadForge opens the device's lighting collection, reads what the reference reads first, and sends each picture the way the reference does. A family that needs a keep-alive gets one at the reference's interval, and one whose reference reads the device again before each picture does too.
+Every other family lights through the reports its reference sends, ported from OpenRGB at commit a4d6ce27, from SignalRGB's plugins, or from the project that drives it. PadForge opens the device's lighting collection, reads what the reference reads first, and sends each picture the way the reference does. A family that needs a keep-alive gets one at the reference's interval, and one whose reference reads the device again before each picture does too.
 
 - A device that stores each picture in its own memory, such as a Lenovo Legion Gen 10 keyboard or a mouse lit through a stored Static mode, takes a picture only once it has held for a moment and no faster than its reference writes. A color that keeps changing, a color cycle or colors that follow sound, does not show on it, and the line above the Lighting card says so. On a few, the first picture writes over the effects stored on the device, and the tab says those do not come back.
 - A keyboard whose stored lighting PadForge writes over, such as a Lenovo Legion or Corsair keyboard, has that lighting read and saved in PadForge.xml first, and put back at the hand-back. A run that ends without one, as a forced kill does, puts it back at the next start.
