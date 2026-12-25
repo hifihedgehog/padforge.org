@@ -444,6 +444,8 @@ Most of its words mean the same as [on a device](#what-the-words-on-the-device-m
 
 The picture is HEVC video where the PC's graphics card can encode it and the device has hardware that plays it. Everywhere else it is H.264 video. PadForge picks by itself, so there is nothing to set. Safari has HEVC for this from version 18 and Chrome from version 136, and neither one has been tried with it. Firefox and Edge 159 have none for this and get H.264.
 
+So far Remote Play has been played from an iPhone, at home and over ZeroTier, with a PC on Windows 11 that has an NVIDIA graphics card. Nobody has tried Windows 10, Windows on ARM, a graphics card from AMD, Intel or Qualcomm, an HDR display, a display turned upright, an Android device or a second PC yet.
+
 Up to four devices can watch at the same time. Each one that plays has a controller of its own on the PC.
 
 ---

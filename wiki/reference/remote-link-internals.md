@@ -39,7 +39,7 @@ The same field also accepts a connection code, which is the internet lane (#294)
 
 ## Server, connection, and the sealed transport
 
-`LinkServer` runs a `TcpListener` for the pairing handshake and a UDP socket for data, both on the link port (default 27500). It runs at most 8 pending handshakes (`MaxPendingHandshakes`), 4 of them from one address (`MaxPendingFromOneAddress`), gives a PC that connected 10 seconds to exchange keys (`KeyExchangeTime`) and the whole handshake three minutes, sends keepalives, and reaps idle connections. A reconnecting peer replaces its prior connection.
+`LinkServer` runs a `TcpListener` for the pairing handshake and a UDP socket for data, both on the link port (default 27500). It runs at most 8 pending handshakes (`MaxPendingHandshakes`), 4 of them from one address (`MaxPendingFromOneAddress`), gives a PC that connected 10 seconds to exchange keys (`KeyExchangeTime`) and the whole handshake three minutes. Every three seconds it sends a keepalive and ends a connection that has brought nothing for 15 (`IdleDropTicks`), so a line that goes dead ends the link after 15 to 18 seconds. A reconnecting peer replaces its prior connection.
 
 It holds a `List<LinkPeerConnection>`, so one PC can be linked to many peers at once. The mesh is many-to-many: pairing is pairwise (one handshake and one six-digit code per pair), but `PushLocalFrame` fans a shared device's input out to every consuming peer, and `PushOutputEffect` and `PushAudio` send the reverse frame through the connection that advertised the device, checked against that device's link slot and id, so each device's feedback routes back to the right owner. There is no two-PC cap.
 
