@@ -1231,9 +1231,9 @@ Shortcut combo recording is implemented in `PadForge.App/Views/ProfilesPage.xaml
 **`RecordTimer_Tick(object sender, EventArgs e)`**. Fires at ~30 Hz during recording:
 1. Updates the countdown display via `RecordingCountdown`.
 2. Honors the row's `TriggerDeviceGuid` filter: with a filter set, every other device is skipped. With none set, merged `aggregate://` devices are skipped.
-3. Scans buttons, and scans axes through the device's sparse `CapAxisIndices` (falling back to `CapAxeCount`, then the array length) so a device that populates only specific slots does not surface phantom axes.
+3. Scans buttons and hats, and scans axes through the device's sparse `CapAxisIndices` (falling back to `CapAxeCount`, then the array length) so a device that populates only specific slots does not surface phantom axes.
 4. Detects an axis on a normalized delta of at least `AxisRecordDeltaThreshold` (0.25), then stores a per-entry `AxisThreshold` derived from the recorded position clamped away from center: `max(0.6, position - 0.05)` for a positive push, `min(0.4, position + 0.05)` for a negative one.
-5. Builds `TriggerButtonEntry[]` with per-button device tracking (`DeviceInstanceGuid`, `DeviceProductGuid`, `IsAxis`, `AxisIndex`, `AxisThreshold`, `AxisDirection`) and sets them on the ViewModel for live display.
+5. Builds `TriggerButtonEntry[]` with per-button device tracking (`DeviceInstanceGuid`, `DeviceProductGuid`, `IsAxis`, `AxisIndex`, `AxisThreshold`, `AxisDirection`, `PovIndex`, `PovAngle`) and sets them on the ViewModel for live display. `RecordedCombo` keeps what was held together: letting go one after another takes nothing out, and the first press after the last one is up starts anew. The macro recorder uses the same class.
 6. Auto-stops after `RecordTimeoutSeconds` (5 seconds).
 
 **`StopRecording()`**. Finalizes:

@@ -70,9 +70,9 @@ An Assigned Devices trigger does not have to name a specific device. Entries pic
 1. Click the record icon (tooltip **Record Trigger**).
 2. Push a stick or pull a trigger past the threshold if the combination needs one. It stays once it is listed.
 3. Hold the buttons and the D-pad direction you want, all at the same time.
-4. Keep holding them until recording stops, 5 seconds after it starts, or click the icon again (tooltip **Stop**) while they are held.
+4. Recording stops 5 seconds after it starts, or when you click the icon again (tooltip **Stop**).
 
-Buttons and D-pad directions count as they are held together. A button you let go of while something else is still held or listed drops out of the combination.
+Buttons and D-pad directions count as you held them together, however unevenly you let go. The first press after all of them are up starts a new combination.
 
 ### Trigger input types
 

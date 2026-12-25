@@ -957,7 +957,7 @@ The drop tile takes what is left of its row (`TileGridPanel.TakesRest`) and is a
 |------|--------------|---------|
 | Mode | `Shortcut_Mode` | `SwitchModes` |
 | Profile | `Shortcut_Profile` | `ProfileChoices` (`ProfileChoices_DropDownOpened` refreshes it) |
-| Combo | `Shortcut_Combo` | `ComboParts`, one key a button, a key naming its device only where the row's device does not |
+| Combo | `Shortcut_Combo` | `ComboParts`, one key a button. A key names its device only where the row's device does not and not every gamepad answers |
 | Record | `Shortcut_Record` | `ShortcutLearn_Click` |
 | Clear | `Shortcut_Clear` | `ClearCommand` |
 | Device | `Shortcut_Device` | `DeviceChoices` (`DeviceChoices_DropDownOpened`) |

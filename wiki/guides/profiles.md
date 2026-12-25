@@ -250,16 +250,17 @@ Record a controller button combo and have it switch profiles, show or hide the w
 1. Open the **Profiles** page. Click **Add Shortcut** on the **Shortcuts** card.
 2. A shortcut reads as a sentence: the mode, **when**, the buttons, **on**, the device. Pick a mode from the first dropdown.
 3. For **Specific Profile**, pick the target profile from the dropdown that appears after it.
-4. Pick a device after **on**. One specific controller, or **Any Connected Device** to fire from any pad.
+4. Pick a device after **on**. One specific controller, or **Any Connected Device**. A shortcut you record on a gamepad then fires from every gamepad.
 5. Click the record button and press your combo within 5 seconds. The seconds count down while it records.
 
 Each button of the combo shows as a key. The clear button empties the combo, and **Delete** at the row's end removes the shortcut. **Reset All** on the card puts each shortcut's mode, profile, and device back to their defaults and keeps the recorded buttons.
 
 ### Recording details
 
-- Buttons. Press one or more at the same time to make a combo. Hold them until the seconds run out, or let go of all of them at once. A button you let go of first drops out of the combo.
+- Buttons and the D-pad. Press one or more at the same time to make a combo. What you held together counts, however unevenly you let go.
 - Axes. Triggers and sticks count as inputs, with direction (left-stick-left can be Previous, left-stick-right can be Next).
-- Cross-device combos. Buttons from different controllers can combine into one shortcut.
+- Cross-device combos. With **Any Connected Device**, buttons from different controllers can combine into one shortcut. One recorded across two gamepads fires from those two.
+- Other devices. With **Any Connected Device**, a keyboard's shortcut fires from every keyboard and a mouse's from every mouse. A shortcut of any other device, such as a button box, fires from every one of the same model.
 
 ---
 

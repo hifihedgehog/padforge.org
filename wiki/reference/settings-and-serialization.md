@@ -2665,6 +2665,8 @@ public class TriggerButtonEntry
     [XmlElement] public int AxisIndex { get; set; }
     [XmlElement] public float AxisThreshold { get; set; } = 0.5f;
     [XmlElement] public AxisTriggerDirection AxisDirection { get; set; }
+    [XmlElement, DefaultValue(-1)] public int PovIndex { get; set; } = -1;
+    [XmlElement, DefaultValue(-1)] public int PovAngle { get; set; } = -1;
 }
 ```
 
@@ -2677,6 +2679,8 @@ public class TriggerButtonEntry
 | `AxisIndex` | `int` | Axis index on the source device (when `IsAxis = true`) |
 | `AxisThreshold` | `float` | Normalized threshold (0.0–1.0), default 0.5. The recorder stores the recorded position with a margin, so the value already encodes the direction |
 | `AxisDirection` | `AxisTriggerDirection` | Which direction the axis must deflect |
+| `PovIndex` | `int` | (7.0.0) The hat this entry reads, 0 for a gamepad's D-pad. `-1` for a button or an axis. An entry with a hat has no button |
+| `PovAngle` | `int` | (7.0.0) The hat's recorded direction in centidegrees, 0 up and 9000 right |
 
 ### AxisTriggerDirection
 

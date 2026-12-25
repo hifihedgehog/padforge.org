@@ -5374,7 +5374,7 @@ Name resolution helpers:
 
 | Member | Type | Default | Description |
 |--------|------|---------|-------------|
-| `ComboParts` | `IReadOnlyList<ShortcutKeyPart>` | - | The recorded button combination in parts, whether there is one, and the note beside it. |
+| `ComboParts` | `IReadOnlyList<ShortcutKeyPart>` | - | The recorded button combination in parts, whether there is one, and the note beside it. A key names its device where the row's device does not, unless every gamepad answers the shortcut (`AnswersAnyGamepad`). |
 | `HasCombo` | `bool` | - | See `ComboParts`. |
 | `ComboNote` | `string` | - | See `ComboParts`. |
 | `ResetSettingCommand` | `RelayCommand<string>` | - | The generic per-setting reset (see [Per-Setting Reset Commands](#per-setting-reset-commands)). |
