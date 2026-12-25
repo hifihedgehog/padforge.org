@@ -242,8 +242,8 @@ FILMS
 
 PadForge 7: 1 min 28 s, 1920 x 1080 MP4, with music and words on the screen and no voice.
   The Christmas cut has the same length.
-PadForge 7, narrated: 1920 x 1080 MP4 with a generated voice, English captions and a
-  transcript.
+PadForge 7, narrated: 2 min 24 s, 1920 x 1080 MP4 with a generated voice, English captions
+  and a transcript.
 Credits of the PadForge 7 films: The controllers are 3D models by hado and 3doverstock,
   bought on CGTrader under its Royalty Free License. The Xbox 360 is adapted from Handheld
   Companion and the Steam Controllers are meshed from Valve's published CAD, both under CC
@@ -253,8 +253,8 @@ Credits of the PadForge 7 films: The controllers are 3D models by hado and 3dove
   Mason.
 PadForge Embedded: 58 seconds, 1920 x 1080 MP4, with music and words on the screen and no
   voice. The Christmas cut has the same length.
-PadForge Embedded, narrated: 1920 x 1080 MP4 with a generated voice, English captions and
-  a transcript.
+PadForge Embedded, narrated: 1 min 34 s, 1920 x 1080 MP4 with a generated voice, English
+  captions and a transcript.
 Credits of the PadForge Embedded films: The controllers are 3D models by hado, bought on
   CGTrader under its Royalty Free License. The Christmas cut plays Shchedryk by Mykola
   Leontovych and Joy to the World by Lowell Mason.
