@@ -73,8 +73,9 @@
 
 </div>
 
-Every guide assumes an installed PadForge and a connected device. Remote Link
-also needs PadForge on the other PC.
+Every guide assumes an installed PadForge, and most assume a connected device.
+Remote Link also needs PadForge on the other PC. Remote Play needs only a browser
+on the other device.
 
 ---
 
