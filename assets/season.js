@@ -20,12 +20,16 @@
         var star = (host.getAttribute("data-star") || "").split(" ").map(Number);
         var heat = (host.getAttribute("data-heat") || "").split(" ").map(Number);
         var c = document.createElement("canvas"), pen = c.getContext("2d");
+        var pile = document.createElement("canvas"), pileAt = 0;
+        [c, pile].forEach(function (x) { x.setAttribute("aria-hidden", "true"); });
         c.className = "snow";
-        c.setAttribute("aria-hidden", "true");
         host.appendChild(c);
+        /* What lies on the letters is part of the headline, so it goes where
+           the headline goes. */
+        pile.className = "snow-lies";
 
         var W = 0, H = 0, scale = 1, flakes = [], lies = [], letter = 100, glow = null;
-        var frame = 0, before = 0, inView = true, held = false, melt = null, mouse = null, pile = document.createElement("canvas"), pileAt = 0;
+        var frame = 0, before = 0, inView = true, held = false, melt = null, mouse = null;
 
         /* ── The ground of the snow: the upper edge of every letter ── */
         function measure() {
@@ -38,7 +42,8 @@
             var style = getComputedStyle(words);
             letter = parseFloat(style.fontSize);
             lies = [];
-            [].forEach.call(words.children.length ? words.children : [words], function (line) {
+            var lines = [].filter.call(words.children, function (x) { return x !== pile; }), own = words.getBoundingClientRect(), rest = place(words);
+            (lines.length ? lines : [words]).forEach(function (line) {
                 var r = line.getBoundingClientRect(), w = Math.ceil(r.width) + 4, h = Math.ceil(letter * 1.5);
                 if (!w || w < 8) return;
                 /* Measured at twice the size, so that a curve has no steps. */
@@ -79,8 +84,15 @@
                 }
                 var deep = new Float32Array(n);
                 for (x = 0; x < n; x++) deep[x] = most[x] * (moves ? 0.6 : 1);
-                lies.push({ x0: x0of(r, box), y0: r.top - box.top - lift, n: n, edge: edge, over: over, most: most, deep: deep });
+                lies.push({ x0: rest.x + r.left - own.left, y0: rest.y + r.top - own.top - lift, n: n, edge: edge, over: over, most: most, deep: deep });
             });
+            if (pile.parentNode !== words) words.appendChild(pile);
+            var room = Math.ceil(letter * 0.4);
+            pile.left = rest.x - room;
+            pile.top = rest.y - room;
+            pile.style.cssText = "left:" + -room + "px;top:" + -room + "px;width:" + Math.ceil(own.width + 2 * room) + "px;height:" + Math.ceil(own.height + 2 * room) + "px";
+            pile.width = Math.ceil(own.width + 2 * room) * scale;
+            pile.height = Math.ceil(own.height + 2 * room) * scale;
             pileAt = 0;
             melt = null;
             if (hot && heat.length === 3) {
@@ -92,7 +104,11 @@
             while (flakes.length < many) flakes.push(flake(true));
             flakes.length = many;
         }
-        function x0of(r, box) { return r.left - box.left; }
+        /* Where the headline stands when nothing has moved it. */
+        function place(el) {
+            for (var x = 0, y = 0; el && el !== host; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
+            return { x: x, y: y };
+        }
         function blur(a, times) {
             while (times--) for (var x = 1, was = a[0], now; x < a.length - 1; x++) {
                 now = a[x];
@@ -120,20 +136,22 @@
             g.fillStyle = halo;
             g.fillRect(0, 0, size, size);
             g.globalCompositeOperation = "lighter";
-            [[0, 0.3], [Math.PI / 2, 0.94], [Math.PI / 4, 0.12], [-Math.PI / 4, 0.12]].forEach(function (ray) {
-                var len = m * ray[1];
+            /* Its rays: the angle and how far each end reaches. The long one points down. */
+            [[0, 0.3, 0.3], [Math.PI / 2, 0.4, 0.94], [Math.PI / 4, 0.12, 0.12], [-Math.PI / 4, 0.12, 0.12]].forEach(function (ray) {
+                var up = m * ray[1], down = m * ray[2];
                 g.save();
                 g.translate(m, m);
                 g.rotate(ray[0]);
-                var l = g.createLinearGradient(-len, 0, len, 0);
+                var l = g.createLinearGradient(-up, 0, down, 0);
                 l.addColorStop(0, "rgba(255,206,150,0)");
-                l.addColorStop(0.5, "rgba(255,240,220,.95)");
+                l.addColorStop(up / (up + down), "rgba(255,240,220,.95)");
                 l.addColorStop(1, "rgba(255,206,150,0)");
                 g.fillStyle = l;
                 g.beginPath();
-                g.moveTo(-len, 0);
-                g.quadraticCurveTo(0, -1.7, len, 0);
-                g.quadraticCurveTo(0, 1.7, -len, 0);
+                g.moveTo(-up, 0);
+                g.lineTo(0, -0.9);
+                g.lineTo(down, 0);
+                g.lineTo(0, 0.9);
                 g.fill();
                 g.restore();
             });
@@ -187,16 +205,15 @@
             if (flakes.length > 300) flakes = flakes.filter(function (f) { return !f.gone; });
             if (mouse) shake();
             if (!pileAt || time - pileAt > 500) { heap(pileAt ? (time - pileAt) / 1000 : 0); pileAt = time || 1; }
-            pen.drawImage(pile, 0, 0, W, H);
             mouse = null;
         }
 
         /* The snow on the letters, kept as a picture between two changes. */
         function heap(dt) {
             var g = pile.getContext("2d");
-            if (pile.width !== c.width || pile.height !== c.height) { pile.width = c.width; pile.height = c.height; }
-            g.setTransform(scale, 0, 0, scale, 0, 0);
-            g.clearRect(0, 0, W, H);
+            g.setTransform(1, 0, 0, 1, 0, 0);
+            g.clearRect(0, 0, pile.width, pile.height);
+            g.setTransform(scale, 0, 0, scale, -pile.left * scale, -pile.top * scale);
             lies.forEach(function (l) {
                 for (var x = 0; x < l.n; x++) if (l.deep[x] < l.most[x]) l.deep[x] = Math.min(l.most[x], l.deep[x] + dt * l.most[x] / FULL_IN);
                 [["#c3d2e3", 0], ["#fff", 0.42]].forEach(function (coat) {
