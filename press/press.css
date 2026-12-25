@@ -197,3 +197,50 @@ html:not(.js) .pr-take-text, html:not(.js) .pr-pick { display: none; }
     .pr-tables th { width: 7.4em; padding-right: 14px; }
     .pr-papers, .pr-marks { gap: 24px 16px; }
 }
+
+/* ── On paper ─────────────────────────────────────────────────────────
+   The news, the facts and the texts to quote. The pictures are a small
+   overview, and what only works on a screen stays away. */
+
+@media print {
+    .pr-folio nav, .pr-take .actions, .pr-take .fine, .pr-links, .pr-player, .pr-files, .pr-meta a, .pr-papers img, #brand { display: none; }
+    .press main { padding-bottom: 6mm; }
+    .press .t-1 { font-size: 18pt; }
+    .pr-folio { padding-top: 0; }
+    .pr-top { gap: 2mm; padding-top: 4mm; }
+    .pr-top h1 { font-size: 25pt; }
+    .pr-take { max-width: none; }
+    .pr-news { grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 5mm; }
+    .pr-half + .pr-half { margin-top: 0; }
+    .pr-half:first-child .pr-copy, .pr-half:last-child .pr-copy { padding: 4mm 0 0; }
+    .pr-copy h2 { font-size: 16pt; }
+    .pr-copy > p:not(.pr-links), .pr-reel-words p, .pr-tables h3 + p, .pr-desk p, .pr-about p, #about-text { margin-top: 2.5mm; font-size: 10pt; line-height: 1.5; }
+    .pr-films, .pr-facts, .pr-pictures, .pr-about { margin-top: 9mm; padding: 0; }
+    .pr-reel, .pr-reel + .pr-reel { display: grid; grid-template: auto 1fr / 1fr 1.6fr; gap: 0 8mm; margin-top: 5mm; break-inside: avoid; }
+    .pr-reel h3 { margin-bottom: 3mm; font-size: 13pt; }
+    .pr-reel-side { grid-area: 2 / 1; padding-top: 0; }
+    .pr-reel-words { grid-area: 2 / 2; padding-top: 0; }
+    .pr-reel-words p:first-child { margin-top: 0; }
+    .pr-pictures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm 6mm; }
+    .pr-pictures h2 { grid-column: 1 / -1; }
+    .pr-row { display: contents; }
+    .pr-tall { display: block; }
+    .pr-pic .pr-open { max-width: none; }
+    .pr-pic .pr-open img { height: 33mm; aspect-ratio: auto; border-radius: 0; object-fit: contain; object-position: 0 50%; }
+    .pr-pic h3, .pr-still h4 { font-size: 10pt; }
+    .pr-pic figcaption, .pr-still figcaption { padding-top: 2mm; }
+    .pr-pic figcaption p, .pr-still figcaption p, .pr-pic figcaption .pr-meta, .pr-still figcaption .pr-meta, .pr-reel-words .pr-credits { font-size: 8.5pt; line-height: 1.4; }
+    .pr-tables { gap: 9mm; margin-top: 4mm; }
+    .pr-tables table, .pr-tables td span:not([data-fact], .pr-nb) { font-size: 9.5pt; }
+    .pr-tables th, .pr-tables td { padding: 1.5mm 0; }
+    .pr-tables th { width: 32mm; }
+    .pr-tables h3 { margin-top: 5mm; }
+    .pr-review { margin-top: 9mm; padding: 0; break-inside: avoid; }
+    .pr-desk { display: block; padding-top: 9mm; }
+    .pr-papers { margin-top: 3mm; }
+    .pr-papers b { margin-top: 0; }
+    .pr-about-in { grid-template-columns: 1fr 1fr; gap: 8mm; padding-top: 6mm; break-inside: avoid; }
+    .pr-about h2:not(:first-child) { margin-top: 5mm; }
+    .press .sf, .press .sf-in, .press .sf-fine { margin: 0; padding: 0; border: 0; }
+    .press .sf-fine p { font-size: 8.5pt; }
+}
