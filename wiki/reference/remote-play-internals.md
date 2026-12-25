@@ -37,7 +37,7 @@ PadForge has no WebRTC library. `Rtc/` is code of its own for one job: it sends 
 2. `RemotePlaySessions.Ask` finds out which device it is. A new one gets a card at the PC. One the user set to **Always Allow** starts at once.
 3. The page makes a WebRTC offer that only receives. `RemotePlayHost.Answer` opens a UDP port on the address the page came in on, makes an `RtcPeer` from the offer and a `RemotePlayStream` on top of it. The answer goes back over the socket. The display and the encoder open now, while the browser still connects.
 4. `RtcPeer` goes through ICE and the DTLS handshake. Then `RemotePlayStream.Start` starts the `MediaSender` and, where the device wants it, the sound.
-5. `DisplayStream` captures the display the device picked. For each viewer `PictureWork` makes an NV12 picture of that viewer's size, on the graphics card.
+5. `DisplayStream` captures the display the device picked. For each viewer `PictureWork` shrinks the picture to that viewer's size, draws the pointer over it and writes it as NV12, on the graphics card.
 6. `StreamViewer` gives it to the viewer's own encoder.
 7. `MediaSender` cuts the picture into RTP packets, HEVC with `RtpH265` and H.264 with `RtpH264`, and `PacketLine` lets them go at the pace `RateControl` sets.
 8. `RtcPeer` seals each packet and `RtcSocket` sends it.
@@ -735,4 +735,6 @@ No harness in the repository drives a real browser.
 - [Screen Color Internals](screen-color-internals.md): the lighting's screen capture, which shares the display with Remote Play.
 - [Settings and Serialization](settings-and-serialization.md): the settings, the kept devices and the PCs that were watched.
 
-<!-- GAP: a rule and the "Last updated" line of this page. -->
+---
+
+*Last updated for PadForge 7.0.0.*
