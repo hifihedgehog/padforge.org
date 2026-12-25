@@ -72,7 +72,7 @@ family gets that family's layout and works everywhere that family does.
 | **Wooting** | Wooting Two |
 | **Xbox** | Xbox Airflo wired controller |
 
-### Xbox One and Series (84)
+### Xbox One and Series (85)
 
 | Vendor | Devices |
 | --- | --- |
@@ -89,6 +89,7 @@ family gets that family's layout and works everywhere that family does.
 | **GameSir** | GameSir G7 Pro |
 | **HP** | HP HyperX Clutch Gladiate |
 | **Mad Catz** | Mad Catz FightStick TE 2 |
+| **Retro Fighters** | Retro Fighters S4 Pro |
 | **Thrustmaster** | ThrustMaster eSwap PRO Controller Xbox |
 | **Xbox Series** | Xbox Series X Controller |
 
@@ -204,11 +205,11 @@ SDL's Flydigi driver claims these pads by USB identity, then names the model fro
 | **37D7:2502** | Second-generation Flydigi Apex 6 |
 | **37D7:2401** | Second-generation Flydigi Vader |
 
-Models the driver names from the device ID: Apex 2, Apex 3, Apex 4, Apex 5, Apex 6, Vader 2, Vader 2 Pro, Vader 3, Vader 3 Pro, Vader 4 Pro and Vader 5 Pro.
+Models the driver names from the device ID: Apex 2, Apex 3, Apex 4, Apex 5, Apex 6, Vader 2, Vader 2 Pro, Vader 3, Vader 3 Pro, Vader 4 Pro, Vader 5 Pro, Direwolf 3 and Direwolf 4. No Direwolf was tried with PadForge.
 
-The four rear paddles map as Right Paddle 1 and 2 and Left Paddle 1 and 2. The Vader series C and Z buttons and the Apex 5 and Apex 6 shoulder macro buttons map as Misc 2 and Misc 3, and the Vader 5 Pro's three extra buttons as Misc 4 to 6. The Apex 4, Apex 5, Apex 6, Vader 3, Vader 3 Pro, Vader 4 Pro and Vader 5 Pro report gyro and accelerometer. An Apex 4 sends motion only while its profile maps the gyro, which Flydigi Space Station sets and the pad keeps. With its gyro mapping off, it sends none.
+The four rear paddles of an Apex or a Vader map as Right Paddle 1 and 2 and Left Paddle 1 and 2, the two of a Direwolf as Right Paddle 1 and Left Paddle 1. The Vader series C and Z buttons and the Apex 5 and Apex 6 shoulder macro buttons map as Misc 2 and Misc 3, and the Vader 5 Pro's three extra buttons as Misc 4 to 6. The Apex 4, Apex 5, Apex 6, Vader 3, Vader 3 Pro, Vader 4 Pro, Vader 5 Pro and both Direwolf models report gyro and accelerometer. The Apex 3 and the Vader 2 Pro send theirs over the cable only. An Apex 4 sends motion only while its profile maps the gyro, which Flydigi Space Station sets and the pad keeps. With its gyro mapping off, it sends none.
 
-### Other SDL drivers (24 USB identities)
+### Other SDL drivers (26 USB identities)
 
 These pads are claimed by SDL's dedicated drivers by USB identity, not through its controller list, the way the Flydigi driver works. The names follow SDL's driver code and its USB ID list. SDL gives the 8BitDo Ultimate 3, the 8BitDo Ultimate 2C Wireless and the two EVOTOP DirectInput identities no name of its own, so they show the pad's USB product name.
 
@@ -216,6 +217,8 @@ These pads are claimed by SDL's dedicated drivers by USB identity, not through i
 | --- | --- | --- |
 | **2DC8:202F** | 8BitDo Ultimate 3, mode switch on BT | 8BitDo |
 | **2DC8:301B** | 8BitDo Ultimate 2C Wireless, mode switch on BT | 8BitDo |
+| **2DC8:2067** | 8BitDo Ultimate 3C+, mode switch on BT | 8BitDo |
+| **3537:1022** | GameSir G7 Pro over Bluetooth | GameSir |
 | **3537:10B8** | GameSir G7 Pro 8K, wired, 2.4 GHz or Bluetooth in 8K mode | GameSir |
 | **3537:103C** | GameSir Tarantula 8K, wired, 2.4 GHz or Bluetooth | GameSir |
 | **1949:0419** | Amazon Luna Controller over Bluetooth | Luna |
@@ -239,6 +242,8 @@ These pads are claimed by SDL's dedicated drivers by USB identity, not through i
 | **2E8A:10E5** | Void Gaming PS4 FireBird | SInput |
 | **38D2:1014** | Void Gaming Void GENESIS | SInput |
 
+The 8BitDo Ultimate 3C+ has four paddles, rumble and a battery reading, and no motion. The GameSir G7 Pro over Bluetooth has analog triggers. It has no rumble on Windows, because the pad does not tell Windows that it takes any, and Windows keeps its Guide button for itself. Neither pad was tried with PadForge.
+
 SDL's Wii driver recognizes a Wii U Pro Controller by the extension it reports, under either Wii identity.
 
 An SInput pad's player LED shows the player number of the PadForge slot it feeds. On a pad with two touchpads, PadForge reads the second touchpad's click from the misc button SDL's mapping binds it to, which is Misc 5 on an OpenPuck. Haptic tones reach an SInput pad as frequency and amplitude frames: HOJA firmware plays the pitch, OpenPuck firmware the strength alone. See [Haptic pad controls](../features/controller-audio.md#haptic-pad-controls).
@@ -251,17 +256,17 @@ An SInput pad's player LED shows the player number of the PadForge slot it feeds
 | **Steam** | Steam Virtual Gamepad |
 | **Streaming** | Streaming mobile touch virtual controls |
 
-### With a shipped mapping (482)
+### With a shipped mapping (483)
 
 Pads carrying a mapping in the database, so their buttons and axes land in the right places
-the moment they are plugged in. SDL's database holds 253 names in its Windows section, the
+the moment they are plugged in. SDL's database holds 254 names in its Windows section, the
 community SDL_GameControllerDB that PadForge's SDL3 build adds holds 227 more, and PadForge
 adds two of its own, for the DualShock 3 under DsHidMini and the PS VR Aim Controller.
 
 | Vendor | Devices |
 | --- | --- |
 | **8BitDo** | 8BitDo 2.4G Wireless Controller, 8BitDo 64 Bluetooth Controller, 8BitDo Adapter, 8BitDo Adapter 2, 8BitDo Dogbone, 8BitDo F30, 8BitDo F30 Arcade Joystick, 8BitDo F30 Arcade Stick, 8BitDo FC30 Pro, 8BitDo GameCube, 8BitDo Lite 2, 8BitDo Lite SE, 8BitDo M30, 8BitDo M30 2.4G Gamepad, 8BitDo M30 Gamepad, 8BitDo Micro Gamepad, 8BitDo N30, 8BitDo N30 Pro, 8BitDo N30 Pro 2, 8BitDo N64, 8BitDo NEOGEO, 8BitDo NES30, 8BitDo NES30 Gamepad, 8BitDo NES30 Pro, 8BitDo P30, 8BitDo Pro 2, 8BitDo Receiver, 8BitDo S30, 8BitDo SF30, 8BitDo SF30 Pro, 8BitDo SFC30, 8BitDo SFC30 Gamepad, 8BitDo SN30, 8BitDo SN30 Gamepad, 8BitDo SN30 Pro, 8BitDo SN30 Pro+, 8BitDo SNES30 Gamepad, 8BitDo Ultimate 2C Wired Controller, 8BitDo Ultimate 2C Wireless, 8BitDo Ultimate C, 8BitDo Ultimate Wired Controller, 8BitDo Ultimate Wireless Controller, 8BitDo Xbox One SN30 Pro, 8BitDo Zero 2, 8BitDo Zero Gamepad |
-| **HORI** | HORI Fighting Commander, Hori Fighting Commander 4 (PS3), Hori Fighting Commander 4 (PS4), Hori Fighting Stick Mini 3, HORI Fighting Stick mini 4 (PS3), HORI Fighting Stick mini 4 (PS4), Hori Pad 3, Hori Pad 3 Turbo, Hori Pad A, Hori Pokken Tournament DX Pro Pad, Horipad, HORIPAD 4 (PS3), HORIPAD 4 (PS4), HORIPAD mini4, REAL ARCADE PRO.3, Real Arcade Pro.4, REAL ARCADE PRO.4 VLX, REAL ARCADE Pro.V3, Real Arcade Pro.V4 |
+| **HORI** | HORI Fighting Commander, Hori Fighting Commander 4 (PS3), Hori Fighting Commander 4 (PS4), Hori Fighting Stick Mini 3, HORI Fighting Stick mini 4 (PS3), HORI Fighting Stick mini 4 (PS4), HORI Gem Pad 3, Hori Pad 3, Hori Pad 3 Turbo, Hori Pokken Tournament DX Pro Pad, Horipad, HORIPAD 4 (PS3), HORIPAD 4 (PS4), HORIPAD mini4, REAL ARCADE PRO.3, Real Arcade Pro.4, REAL ARCADE PRO.4 VLX, REAL ARCADE Pro.V3, Real Arcade Pro.V4 |
 | **Saitek** | Saitek Cyborg, Saitek Cyborg V.1 Game pad, Saitek Dual Analog Pad, Saitek P220, Saitek P2500 Force Rumble Pad, Saitek P2600, Saitek P2900, Saitek P3200, Saitek P480 Rumble Pad, Saitek P880, Saitek P990, Saitek P990 Dual Analog Pad, Saitek PS1000, Saitek PS2700, Saitek Rumble Pad |
 | **Mad Catz** | Mad Catz C.T.R.L.R, Mad Catz FightPad PRO (PS3), Mad Catz FightPad PRO (PS4), Mad Catz FightStick TE S+ (PS3), Mad Catz FightStick TE S+ (PS4), Mad Catz FightStick TE2+ PS3, Mad Catz FightStick TE2+ PS4, Mad Catz Micro C.T.R.L.R, Mad Catz TE2 PS3 Fightstick, Mad Catz TE2 PS4 Fightstick, Madcatz Arcade Fightstick TE S PS3, Madcatz Arcade Fightstick TE S+ PS3, MadCatz SFIV FightStick PS3 |
 | **Raphnet** | Raphnet 3DO Adapter, Raphnet Dreamcast Adapter, Raphnet GameCube Adapter, Raphnet GC and N64 Adapter, Raphnet Jaguar Adapter, Raphnet N64 Adapter, Raphnet NES Adapter, Raphnet PlayStation Adapter, Raphnet Saturn, Raphnet SNES Adapter, Raphnet Vectrex Adapter, Raphnet Wii Classic Adapter |
@@ -269,20 +274,20 @@ adds two of its own, for the DualShock 3 under DsHidMini and the PS VR Aim Contr
 | **Qanba** | Qanba 2, Qanba 2P, QanBa Arcade JoyStick 1008, QanBa Arcade JoyStick 4018, Qanba Dragon Arcade Joystick, Qanba Joystick, QanBa Joystick Plus, QanBa Joystick Q4RAF, Qanba Obsidian Arcade Joystick (PS3), Qanba Obsidian Arcade Joystick (PS4) |
 | **Mayflash** | Mayflash Arcade Stick, Mayflash F101, Mayflash F300 Elite Arcade Joystick, Mayflash Magic NS, Mayflash N64 Adapter, Mayflash N64 Controller Adapter, Mayflash USB Adapter for original Sega Saturn controller, Mayflash Wii Classic Controller, Mayflash WiiU Pro Game Controller Adapter (DInput) |
 | **Sanwa** | Sanwa 4Button, Sanwa Easy Grip, Sanwa Micro Grip P3, Sanwa Micro Grip Pro, Sanwa Online Grip, Sanwa PlayOnline Mobile, Sanwa PlayStation Adapter, Sanwa Smart Grip II, Sanwa Virtua Grip |
-| **GameSir** | GameSir, GameSir G3w, GameSir G4, GameSir G7 Pro, GameSir T4 Kaleid, GameSir T4 Pro, GameSir Tegenaria Lite, GameSir X5 Lite |
 | **Razer** | Razer Huntsman V3 Pro, Razer Hydra, Razer Kishi, Razer Panthera (PS3), Razer Panthera (PS4), Razer Raiju Mobile, Razer Raion Fightpad for PS4, Razer Serval |
 | **Sony** | Sony DualShock 2, Sony DualShock 3, Sony DualShock 3 (DsHidMini SDF and SXS), Sony PlayStation Adapter, Sony PlayStation Classic Controller, Sony PlayStation Portable, Sony PlayStation Vita, Sony PS VR Aim Controller |
+| **GameSir** | GameSir, GameSir G3w, GameSir G4, GameSir T4 Kaleid, GameSir T4 Pro, GameSir Tegenaria Lite, GameSir X5 Lite |
 | **PowerA** | PowerA Fusion Nintendo Switch Arcade Stick, PowerA Fusion Pro Nintendo Switch Controller, PowerA OPS v1 Wireless Controller, PowerA OPS v3 Pro Wireless Controller, PowerA Pro Ex, PowerA PS3 Controller, PowerA Wired GameCube Controller |
 | **Elecom** | Elecom DUX60 MMO, Elecom Gamepad, Elecom PlayStation Adapter, Elecom U1012, Elecom U3912T, Elecom U4113S |
 | **Hyperkin** | Hyperkin Admiral N64 Controller, Hyperkin N64 Adapter, Hyperkin RetroN Sq, Hyperkin Scout, Hyperkin Scout Premium SNES Controller, Hyperkin Trooper 2 |
 | **Thrustmaster** | Thrustmaster Dual Analog 4, Thrustmaster Dual Trigger 3-in-1, ThrustMaster eSwap PRO Controller, Thrustmaster Firestorm Dual Power, Thrustmaster Firestorm Dual Power 3, Thrustmaster Run N Drive PlayStation Controller |
 | **Dual** | Dual Box WII, Dual Plus PlayStation Adapter, Dual Power 3, Dual Trigger, Dual USB Vibration Joystick |
 | **InterAct** | InterAct ActionPad, InterAct AxisPad, InterAct Hammerhead, InterAct Hammerhead FX, InterAct ProPad |
+| **PDP** | Afterglow PS3 Controller, PDP Afterglow Wave Nintendo Switch Controller, PDP Versus Fighting Pad, Rock Candy PS3 Controller, Victrix Pro Fight Stick for PS4 |
 | **SteelSeries** | SteelSeries, SteelSeries Free, SteelSeries Nimbus Cloud, SteelSeries Stratus Duo, SteelSeries Stratus XL |
 | **Betop** | Betop 2126F, Betop BFM Gamepad, Betop Controller, Betop Gamepad |
 | **Genius** | Genius, Genius Maxfire Blaze 3, Genius Maxfire Grandias 12, Genius MaxFire Grandias 12V |
 | **Microsoft** | Microsoft Dual Strike, Microsoft SideWinder, Microsoft SideWinder Freestyle Pro, Microsoft SideWinder Plug and Play |
-| **PDP** | Afterglow PS3 Controller, PDP Versus Fighting Pad, Rock Candy PS3 Controller, Victrix Pro Fight Stick for PS4 |
 | **Trust** | Trust 850F, Trust Gamepad, Trust Predator GM1200, Trust Sight Fighter |
 | **USB** | USB 4-Axis 12-Button Gamepad, USB Controller, USB Gamepad, USB Vibration Joystick (BM) |
 | **Atari** | Atari CX Controller, Atari VCS Classic Controller, Atari VCS Modern Controller |
@@ -290,6 +295,7 @@ adds two of its own, for the DualShock 3 under DsHidMini and the PS VR Aim Contr
 | **Flydigi** | Flydigi Apex, Flydigi Vader 2, Flydigi Vader 5S Pro |
 | **GameStop** | GameStop, GameStop Gamepad, GameStop PS4 Fun Controller |
 | **Gioteck** | Gioteck, Gioteck PS3 Controller, Gioteck VX2 Controller |
+| **Retro** | Retro Bit Sega Genesis Adapter, Retro Fighters Brawler64 Pro, Retro Fighters D6 |
 | **Rockfire** | Rockfire CosmoVoyager, Rockfire MaxFire G08XU, Rockfire Space Ranger |
 | **ROG** | ROG Chakram, ROG Chakram Core, ROG Chakram X |
 | **Sega** | Sega Genesis Mini 3B Controller, Sega Multi Controller, Sega Saturn Controller |
@@ -311,7 +317,6 @@ adds two of its own, for the DualShock 3 under DsHidMini and the PS VR Aim Contr
 | **Pro** | Pro Elite PS3 Controller, Pro Ex mini PS3 Controller |
 | **PS** | PS Controller, PS to USB convert cable |
 | **PS3** | PS3 Controller, PS3 RF pad |
-| **Retro** | Retro Bit Sega Genesis Adapter, Retro Fighters D6 |
 | **Retrolink** | Retrolink Sega Saturn Classic Controller, Retrolink SNES Controller |
 | **RetroUSB.com** | RetroUSB.com RetroPad, RetroUSB.com Super RetroPort |
 | **Revolution** | Revolution Pro Controller, Revolution Pro Controller 3 |
@@ -319,6 +324,7 @@ adds two of its own, for the DualShock 3 under DsHidMini and the PS VR Aim Contr
 | **Taito** | Taito Egret II Mini Control Panel, Taito Egret II Mini Controller |
 | **TigerGame** | TigerGame PlayStation Adapter, TigerGame PS/PS2 Game Controller Adapter |
 | **Tomee** | Tomee NES Adapter, Tomee SNES Adapter |
+| **Twin** | Twin Shock, Twin USB PS2 Adapter |
 | **Xiaomi** | Xiaomi Black Shark (L), Xiaomi XMGP01YM |
 | **3** | 3 In 1 Conversion Box |
 | **3DRUDDER** | 3DRUDDER |
@@ -431,7 +437,7 @@ adds two of its own, for the DualShock 3 under DsHidMini and the PS VR Aim Contr
 | **P4** | P4 Wired Gamepad |
 | **Piranha** | Piranha xtreme |
 | **PlaySega** | PlaySega |
-| **PS1** | PS1 Controller |
+| **PlayStation** | PlayStation Controller |
 | **PS2** | PS2 Controller |
 | **PS360+** | PS360+ v1.66 |
 | **PS4** | PS4 Controller |
@@ -442,7 +448,6 @@ adds two of its own, for the DualShock 3 under DsHidMini and the PS VR Aim Contr
 | **RadioShack** | RadioShack |
 | **Ramox** | Ramox FPS Controller |
 | **Retrode** | Retrode Adapter |
-| **RetroFighters** | RetroFighters Brawler64 Pro |
 | **RetroUSB** | RetroUSB N64 RetroPort |
 | **Revenger** | Revenger |
 | **Rumble** | Rumble Force |
@@ -479,7 +484,6 @@ adds two of its own, for the DualShock 3 under DsHidMini and the PS VR Aim Contr
 | **Tournament** | Tournament PS3 Controller |
 | **Tronsmart** | Tronsmart |
 | **TWCS** | TWCS Throttle |
-| **Twin** | Twin Shock |
 | **TwinShock** | TwinShock PS2 |
 | **Uniplay** | Uniplay U6 |
 | **uRage** | uRage Gamepad |
@@ -583,7 +587,7 @@ controller together, so a button on the throttle chords with a button on the sti
 
 ---
 
-## GameCube adapters (8)
+## GameCube adapters (9)
 
 | Vendor | Devices |
 | --- | --- |
@@ -595,6 +599,7 @@ controller together, so a button on the throttle chords with a button on the sti
 | **Nintendo Switch** | Nintendo Switch 2 NSO GameCube Controller |
 | **PDP** | PDP Wired Fight Pad Pro for Nintendo Switch |
 | **PowerA** | PowerA Wired Controller Nintendo GameCube Style |
+| **Unlicensed** | Unlicensed GameCube Controller (0926:2526) |
 
 ---
 
