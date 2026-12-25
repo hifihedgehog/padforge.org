@@ -137,8 +137,15 @@ html:not(.js) .io-tag-out label:not(:has(:checked)) { display: none; }
     .st-1, .st-2, .st-3, .st-4 { grid-column: 1 / -1; grid-row: auto; }
     .st-2 .phone-up { --r: 34px; width: min(72%, 330px); margin: 32px auto 40px; }
     .st-1 .tile-art { margin-top: -5%; }
+    .st-4 { min-height: 0; }
+    .st-4 .tile-art { position: relative; order: 1; margin-top: -9%; }
+    .st-4 .tile-art img { height: auto; aspect-ratio: 2; }
+}
+/* A phone shows the end of the cable and the game. */
+@media (max-width: 560px) {
     .st-4 { min-height: 480px; }
-    .st-4 .tile-art img { object-position: 84% 100%; }
+    .st-4 .tile-art { position: absolute; margin: 0; }
+    .st-4 .tile-art img { height: 100%; aspect-ratio: auto; object-position: 90% 100%; }
 }
 
 /* ── What the PC finds ────────────────────────────────────────────── */
