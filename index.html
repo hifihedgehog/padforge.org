@@ -1,1322 +1,519 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PadForge: Make any input look like any controller</title>
-    <meta name="description" content="Free Windows app. Plug a steering wheel into a game that only takes Xbox pads. Use a DualSense in a game that ignores it. Map a phone over Wi-Fi. PadForge maps any input to any virtual controller games can use.">
-    <meta name="keywords" content="PadForge, controller mapper, gamepad mapper, virtual controller, Xbox emulator, DualSense PC, HIDMaestro, x360ce alternative, reWASD alternative, free controller remapper, racing wheel emulation, flight stick, MIDI controller, Remote Link, share controller between PCs, controller speaker audio, wheel force feedback, MIDI input, Steam Deck virtual controller, Steam Controller, head tracking, OpenTrack, OpenXR, VR controller input, Logitech G-keys, Razer Chroma, Logitech LIGHTSYNC, handheld PC buttons, Legion Go, ROG Ally, wheel centering, crosshair overlay, screen magnifier, Flydigi Apex, SInput, touch screen controller, RivaTuner overlay, custom themes, AutoHotkey, controller automation">
-    <meta property="og:title" content="PadForge: Make any input look like any controller">
-    <meta property="og:description" content="Free Windows app. Plug a steering wheel into a game that only takes Xbox pads. Use a DualSense in a game that ignores it. Map a phone over Wi-Fi. PadForge maps any input to any virtual controller games can use.">
-    <meta property="og:image" content="https://padforge.org/assets/logo.png">
-    <meta property="og:url" content="https://padforge.org">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="PadForge: Make any input look like any controller">
-    <meta name="twitter:description" content="Free Windows app. Plug a steering wheel into a game that only takes Xbox pads. Use a DualSense in a game that ignores it. Map a phone over Wi-Fi.">
-    <meta name="twitter:image" content="https://padforge.org/assets/logo.png">
-    <link rel="icon" type="image/png" href="assets/icon.png">
-    <link rel="stylesheet" href="style.css?v=v11">
-    <script>document.documentElement.classList.add('js');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PadForge 7: any input, any controller, any screen</title>
+<meta name="description" content="Use the controller you own as the one your game expects, then play that game on your phone, your tablet or another PC. Free for Windows 10 and 11.">
+<link rel="canonical" href="https://padforge.org/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/">
+<meta property="og:title" content="PadForge 7: any input, any controller, any screen">
+<meta property="og:description" content="Use the controller you own as the one your game expects, then play that game on your phone, your tablet or another PC. Free for Windows.">
+<meta property="og:image" content="https://padforge.org/assets/social/padforge.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Half a white DualSense and half a dark Xbox controller joined by a line of molten metal. Any input. Any controller. Any screen.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PadForge 7: any input, any controller, any screen">
+<meta name="twitter:description" content="Use the controller you own as the one your game expects, then play that game on your phone, your tablet or another PC. Free for Windows.">
+<meta name="twitter:image" content="https://padforge.org/assets/social/padforge.jpg">
+<meta name="twitter:image:alt" content="Half a white DualSense and half a dark Xbox controller joined by a line of molten metal. Any input. Any controller. Any screen.">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high"
+      imagesrcset="/assets/hero/seam-900.avif 900w, /assets/hero/seam-1400.avif 1400w, /assets/hero/seam-2200.avif 2200w, /assets/hero/seam-3200.avif 3200w"
+      imagesizes="(max-width: 900px) 128vw, 88vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<script>document.documentElement.classList.add("js", matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "move");</script>
+<script src="/assets/site.js?v=7" defer></script>
+<script src="/assets/home.js?v=7" defer></script>
 </head>
-<body>
+<body class="home">
 
-<!-- ═══════════════ NAV ═══════════════ -->
-<nav class="nav" id="nav">
-    <div class="container-wide nav-in">
-        <a class="nav-brand" href="#top"><img src="assets/icon.png" alt="" width="27" height="27">PadForge</a>
-        <div class="nav-links">
-            <a href="#controller">The controller</a>
-            <a href="#remap">Remap</a>
-            <a href="#feel">Feel</a>
-            <a href="#anywhere">Anywhere</a>
-            <a href="#compare">Compare</a>
-            <a href="specs.html">Specifications</a>
-            <a href="/docs/">Docs</a>
-        </div>
-        <a href="https://github.com/hifihedgehog/PadForge/releases/latest" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download</a>
-    </div>
-</nav>
+<!-- Figures that change with a release stand once each in _facts.json.
+     tools/stamp_facts.py writes them into every data-fact element. -->
 
-<!-- ═══════════════ HERO ═══════════════ -->
-<header class="hero" id="top">
-    <div class="hero-inner">
-        <h1 class="display-xl hero-title reveal">Any input.<br>Any <em>controller</em>.</h1>
-        <p class="lede lede-center hero-lede reveal" data-d="1">
-            PadForge maps supported hardware to the controller input your game expects.
-            Tune buttons, sticks, and gyro, or adapt a Steam community layout.
-            Free, with source code available.
-        </p>
-        <div class="hero-cta reveal" data-d="2">
-            <a href="https://github.com/hifihedgehog/PadForge/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">Download for Windows</a>
-            <a href="/docs/" class="btn btn-ghost">Read the docs</a>
-            <button type="button" class="btn btn-ghost btn-film" id="filmOpen" aria-haspopup="dialog" aria-controls="film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch the film<span class="btn-meta">2:32</span></button>
-        </div>
-    </div>
+<a class="sh-skip" href="#main">Skip to the content</a>
 
-    <div class="hero-stage stage reveal" data-d="3">
-        <div class="rig">
-            <div class="rig-in">
-                <img src="assets/screenshot-dashboard.jpg" width="2560" height="1528" alt="PadForge’s Home page: the engine’s card polling at 1000 Hz, a card for each of seven virtual controllers with a picture of its controller, and the extras in use under them" fetchpriority="high">
-            </div>
-        </div>
-    </div>
-
-    <div class="container reveal" data-d="4">
-        <div class="trust">
-            <div class="trust-item">
-                <img src="assets/softpedia-excellent-editors-review-award.png" width="265" height="175" alt="Softpedia Editor’s Pick">
-                <span><b>Editor’s Pick.</b> Rated 5/5.</span>
-            </div>
-            <div class="trust-item"><span><b>344</b> device profiles</span></div>
-            <div class="trust-item"><span><b>Source available.</b> No telemetry.</span></div>
-            <div class="trust-item"><span>Powered by <a href="https://hidmaestro.org" target="_blank" rel="noopener"><b>HIDMaestro</b></a></span></div>
-        </div>
-    </div>
-
+<header class="sh" data-clear>
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/" aria-current="page"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
 </header>
 
-<!-- ═══════════════ WINDOWS ON ARM ═══════════════ -->
-<section class="section-tight" id="arm">
-    <div class="container">
-        <div class="section-head section-head-c" style="margin-bottom:0">
-            <p class="kicker reveal">Since 6.0</p>
-            <h2 class="display-m reveal" data-d="1">Windows on ARM<br>works now.</h2>
-            <p class="lede lede-center reveal" data-d="2">Every Xbox, PlayStation, Nintendo and Extended virtual controller works on Windows 11 on ARM64 through HIDMaestro, and HidHide keeps your real controller out of the game. Tested on a Surface Pro with a Snapdragon X2 Plus.</p>
-            <p class="dc-foot reveal" data-d="3" style="margin-top:1.6rem"><a href="/docs/start/installation/#windows-on-arm">Windows on ARM in the docs</a></p>
+<main id="main">
+
+<!-- One shot from the two halves to the four screens. The seam between the
+     halves stays where they part, and it is the edge of the phone that turns
+     toward the reader. assets/site.js moves it with the scroll. Without the
+     script, or with reduced motion, it is two still pictures. -->
+<div class="film" id="top" data-scene="copy:.01-.13 part:.04-.34 say:.13-.27 open:.32-.48 turn:.5-.66 more:.7-.95">
+  <div class="film-stage">
+
+    <section class="hero" aria-labelledby="hero-h" data-snow data-star="87 17" data-heat="50 13 78">
+      <div class="film-art" id="heroArt" data-hot data-loop="">
+        <picture class="half half-l">
+          <source type="image/avif" srcset="/assets/hero/seam-900.avif 900w, /assets/hero/seam-1400.avif 1400w, /assets/hero/seam-2200.avif 2200w, /assets/hero/seam-3200.avif 3200w" sizes="(max-width: 900px) 128vw, 88vw">
+          <img src="/assets/hero/seam.jpg" width="1400" height="788" alt="The left half of a white DualSense and the right half of a dark steel Xbox controller, joined down the middle by a line of glowing molten metal" fetchpriority="high">
+        </picture>
+        <picture class="half half-r" aria-hidden="true">
+          <source type="image/avif" srcset="/assets/hero/seam-900.avif 900w, /assets/hero/seam-1400.avif 1400w, /assets/hero/seam-2200.avif 2200w, /assets/hero/seam-3200.avif 3200w" sizes="(max-width: 900px) 128vw, 88vw">
+          <img src="/assets/hero/seam.jpg" width="1400" height="788" alt="">
+        </picture>
+      </div>
+      <div class="film-copy" id="heroCopy">
+        <div class="film-head">
+          <p class="xmas-line" id="xmasLine" hidden>Merry Christmas. It’s free.</p>
+          <h1 class="t-hero" id="hero-h"><span>Any input.</span> <span>Any controller.</span> <span>Any screen.</span></h1>
         </div>
-    </div>
-</section>
-
-
-<!-- ═══════════════ THE MANIFEST ═══════════════
-     Sparse everywhere else, deliberately loaded here. The message of this
-     section is the length of the list: the scroll itself is the argument
-     that the app is not a two-trick remapper.                          -->
-<section class="section section-alt" id="manifest">
-    <div class="container-wide">
-        <div class="mf-layout">
-            <div class="mf-copy">
-                <p class="kicker reveal">What it does</p>
-                <h2 class="display-l reveal" data-d="1">There are remappers.<br>And there is <em>PadForge</em>.</h2>
-                <p class="lede reveal" data-d="2">
-                    One app between every device you own and every game that only
-                    speaks one language. No subscription, no device tier, no
-                    feature held back for a paid build.
-                </p>
-                <a href="specs.html" class="btn btn-ghost reveal" data-d="3" style="margin-top:2rem">See every capability</a>
-            </div>
-
-            <div class="manifest reveal" data-d="1">
-                <div class="mf"><b>Sixteen virtual controllers</b><span>Xbox, PlayStation, Nintendo, Steam, VR, MIDI, keyboard and mouse</span></div>
-                <div class="mf"><b>Polling up to 10,000 Hz</b><span>Levels from 125 Hz or a rate of your own from 60, picked for your PC the first time the engine runs, and per profile</span></div>
-                <div class="mf"><b>Native wheel force feedback</b><span>Logitech, Fanatec and Thrustmaster, in the wheel’s own protocol, centered the way a car’s steering is</span></div>
-                <div class="mf"><b>Gyro at Steam Input parity</b><span>Flick stick, dual threshold smoothing, real-world calibration</span></div>
-                <div class="mf"><b>Macros with action sequences</b><span>Record a trigger, fire on a condition, fine-tune the timing on screen</span></div>
-                <div class="mf"><b>Adaptive triggers and lightbar</b><span>DualSense effects in games that never shipped them</span></div>
-                <div class="mf"><b>Your phone as a controller</b><span>A browser on the Wi-Fi, sixteen of them at once, nothing to install. A pad paired to the phone, or a handheld’s own controls, forwarded too</span></div>
-                <div class="mf"><b>Remote Link across PCs</b><span>A controller on one machine, driving a game on another</span></div>
-                <div class="mf"><b>Audio through the controller</b><span>Speaker output, bass shakers, and rumble driven from the game’s sound</span></div>
-                <div class="mf"><b>344 device profiles</b><span>Wheels, pedals, HOTAS, flight sticks, arcade sticks, gamepads, keyboards and mice</span></div>
-                <div class="mf"><b>Shift layers and SOCD</b><span>One physical button carrying four jobs, cleanly</span></div>
-                <div class="mf"><b>Per-app profiles</b><span>Switched automatically when the game takes focus</span></div>
-                <div class="mf"><b>Your voice as a button</b><span>Registered phrases fire macros, recognized offline</span></div>
-                <div class="mf"><b>Anything with an axis is a source</b><span>PlayStation Move, SpaceMouse pucks, VR controllers, wheels, HOTAS</span></div>
-                <div class="mf"><b>Steam Deck and Steam Controller</b><span>Valve’s own USB identity, with both trackpads mapped</span></div>
-                <div class="mf"><b>Your head as six axes</b><span>OpenTrack, FreeTrack or a VR headset, bound like a stick</span></div>
-                <div class="mf"><b>Buttons your handheld hides</b><span>Press a rear paddle once and PadForge learns it</span></div>
-                <div class="mf"><b>Lights that follow the pad</b><span>Mice, keyboards, headsets and mousepads take their virtual controller’s lighting</span></div>
-                <div class="mf"><b>Crosshairs and a magnifier</b><span>Up to ten crosshairs over your game, and a lens like a sniper scope</span></div>
-                <div class="mf"><b>A pad on your touch screen</b><span>Buttons, sticks and a D-pad you place over the game, mapped like any controller</span></div>
-                <div class="mf"><b>Overlays while you play</b><span>Layers, profile switches and device connections, inside the game through RivaTuner when it runs</span></div>
-                <div class="mf"><b>Launchers, scripts and assistants</b><span>AutoHotkey, Python, PowerShell, plugins and assistant programs, each at a level you allow</span></div>
-                <div class="mf"><b>Your game’s colors</b><span>Starter themes, your own from a picture, or a Steam game’s look while its profile is active</span></div>
-                <div class="mf"><b>Flydigi Apex and SInput pads</b><span>Apex triggers, lights and screens, and Hand Held Legend’s SInput protocol in and out</span></div>
-                <div class="mf"><b>Rumble in your mouse</b><span>The MX Master 4 and the Rival 500, 700 and 710 take their virtual controller’s rumble</span></div>
-                <div class="mf"><b>112 languages</b><span>Arabic, Persian, Urdu and Central Kurdish laid out right to left</span></div>
-                <div class="mf"><b>Works with screen readers</b><span>Tested with NVDA. Every control the Tab key reaches has a name, and tiles, curves and dialogs work from the keyboard</span></div>
-            </div>
+        <div class="film-side">
+          <p class="t-lede">Use the controller you own as the one your game expects, then play that game on your phone, your tablet or another PC.</p>
+          <p class="actions">
+            <a class="btn btn-ember" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download for Windows</a>
+            <button type="button" class="btn btn-steel" data-film-open="filmBox"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l12-7.2a.8.8 0 0 0 0-1.4l-12-7.2A.8.8 0 0 0 7 4.8Z"/></svg>Watch the film</button>
+          </p>
+          <p class="fine">Version <span data-fact="version">7.0.0</span>, <span data-fact="size">280 MB</span>. Windows 10 and 11, x64 and ARM64. Free.</p>
         </div>
-    </div>
-</section>
+      </div>
+    </section>
 
-<div class="chapter chapter-ember">
-    <h2>MAP</h2>
-    <p>Any source to any output, in one table you can actually read.</p>
+    <section class="play" aria-labelledby="play-h">
+      <div class="play-art" aria-hidden="true">
+        <div class="film-line"></div>
+
+        <div class="dev tv">
+          <div class="tv-panel"><div class="screen"><img src="/assets/play/game.jpg" srcset="/assets/play/game-960.avif 960w, /assets/play/game-1600.avif 1600w" sizes="(max-width: 900px) 90vw, 700px" width="960" height="540" alt="" loading="lazy" id="gamePicture"></div></div>
+          <i class="tv-foot"></i><i class="tv-foot tv-foot-r"></i>
+        </div>
+        <div class="dev laptop">
+          <div class="lid"><div class="screen"><img src="/assets/play/game.jpg" srcset="/assets/play/game-480.avif 480w, /assets/play/game-960.avif 960w" sizes="380px" width="960" height="540" alt="" loading="lazy"></div></div>
+          <div class="deck"></div>
+        </div>
+        <div class="dev tablet"><div class="screen"><img src="/assets/play/game.jpg" srcset="/assets/play/game-480.avif 480w, /assets/play/game-960.avif 960w" sizes="290px" width="960" height="540" alt="" loading="lazy"></div></div>
+
+        <div class="phone-room">
+          <div class="dev phone">
+            <div class="phone-body">
+              <div class="screen">
+                <div class="ask">
+                  <p class="ask-bar">192.168.1.100:8080/play</p>
+                  <div class="ask-card">
+                    <span class="ask-mark"><img src="/assets/icon-64.png" width="30" height="30" alt=""></span>
+                    <b>Allow It on Your PC</b>
+                    <span class="ask-no">Cancel</span>
+                  </div>
+                </div>
+                <div class="game">
+                  <img src="/assets/play/game.jpg" srcset="/assets/play/game-480.avif 480w, /assets/play/game-960.avif 960w, /assets/play/game-1600.avif 1600w" sizes="(max-width: 900px) 90vw, 880px" width="960" height="540" alt="" loading="lazy">
+                  <!-- The Standard pad of Remote Play's page, at its own places
+                       (play_client.js, STANDARD): hundredths of the screen's
+                       shorter side, each hand at its own edge. -->
+                  <svg class="pad pad-l" viewBox="0 0 54 100" preserveAspectRatio="xMinYMid meet">
+                    <rect class="g" x="3" y="2" width="24" height="14" rx="4"/><text x="15" y="10.8">LT</text>
+                    <rect class="g" x="29" y="2" width="20" height="12" rx="6"/><text x="39" y="9.8">LB</text>
+                    <g transform="translate(5 20) scale(.34)"><path class="g" vector-effect="non-scaling-stroke" d="M36 4H64a4 4 0 0 1 4 4V32H92a4 4 0 0 1 4 4V64a4 4 0 0 1-4 4H68V92a4 4 0 0 1-4 4H36a4 4 0 0 1-4-4V68H8a4 4 0 0 1-4-4V36a4 4 0 0 1 4-4H32V8a4 4 0 0 1 4-4Z"/><path class="t" d="M50 12L58 24H42ZM88 50L76 58V42ZM50 88L42 76H58ZM12 50L24 42V58Z"/></g>
+                    <circle class="g" cx="22" cy="78" r="19"/><circle class="k k-l" cx="22" cy="78" r="8.4"/>
+                    <circle class="g" cx="47" cy="91" r="5.5"/><text class="s" x="47" y="92.5">LS</text>
+                  </svg>
+                  <svg class="pad pad-m" viewBox="0 0 76 16" preserveAspectRatio="xMidYMin meet">
+                    <circle class="g" cx="5" cy="8" r="5"/><circle class="g" cx="38" cy="8" r="5"/><circle class="g" cx="71" cy="8" r="5"/>
+                    <g class="n" transform="translate(2.3 5.3) scale(.225)"><rect x="4" y="4" width="11" height="11" rx="2.5"/><path d="M19 9v7.5a2.5 2.5 0 0 1-2.5 2.5H9"/></g>
+                    <g class="n" transform="translate(35.3 5.3) scale(.225)"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></g>
+                    <g class="n" transform="translate(68.3 5.3) scale(.225)"><path d="M5 7h14M5 12h14M5 17h14"/></g>
+                  </svg>
+                  <svg class="pad pad-r" viewBox="0 0 54 100" preserveAspectRatio="xMaxYMid meet">
+                    <rect class="g" x="5" y="2" width="20" height="12" rx="6"/><text x="15" y="9.8">RB</text>
+                    <rect class="g" x="27" y="2" width="24" height="14" rx="4"/><rect class="p" x="27.4" y="5.6" width="23.2" height="10" rx="3.6"/><text x="39" y="10.8">RT</text>
+                    <circle class="g" cx="32" cy="24.75" r="6.75"/><text x="32" y="26.5">Y</text>
+                    <circle class="g" cx="20.5" cy="36.25" r="6.75"/><text x="20.5" y="38">X</text>
+                    <circle class="g" cx="43.5" cy="36.25" r="6.75"/><text x="43.5" y="38">B</text>
+                    <circle class="g on" cx="32" cy="47.75" r="6.75"/><text class="ink" x="32" y="49.5">A</text>
+                    <circle class="g" cx="32" cy="78" r="19"/><circle class="k" cx="32" cy="78" r="8.4"/>
+                    <circle class="g" cx="7" cy="91" r="5.5"/><text class="s" x="7" y="92.5">RS</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="film-copy play-copy">
+        <h2 class="t-hero" id="play-h"><span>Open a browser.</span> <span>Play your PC.</span></h2>
+        <div class="film-side">
+          <p class="t-lede">Your PC runs the game. Its picture and sound go to the browser on your phone, and what you press there plays on the PC.</p>
+          <p class="more"><a href="/docs/features/remote-play/">How Remote Play works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+        </div>
+      </div>
+    </section>
+  </div>
 </div>
 
-<!-- ═══════════════ COLORWAY MORPH ═══════════════
-     Apple stages a phone and lets the color change under it. Same move:
-     one product, one position, the finish morphs. The renders are the
-     app's own 3D preview, lifted out of the window chrome.            -->
-<section class="section section-alt" id="finishes">
-    <div class="container-wide">
-        <div class="section-head section-head-c">
-            <p class="kicker reveal">Finishes</p>
-            <h2 class="display-l reveal" data-d="1">It looks like your controller.<br>Because it is yours.</h2>
-            <p class="lede lede-center reveal" data-d="2">
-                PadForge draws the real thing, down to the finish. Pick yours and the
-                preview, the button map and the annotations all follow it.
-            </p>
-        </div>
-
-        <div class="reveal stage fin-stage" data-d="1">
-            <div class="rig rig-r">
-                <div class="rig-in">
-                    <div class="morph-stage" id="morph">
-                        <img class="on" src="assets/screenshot-colorway-xbox-sonic.jpg" width="2560" height="1528" data-name="Sonic the Hedgehog" data-fam="Xbox Series" data-sw="#103ec7" alt="PadForge showing the Sonic the Hedgehog finish">
-                        <img src="assets/screenshot-colorway-dualsense-spiderman2.jpg" width="2560" height="1528" data-name="Spider-Man 2" data-fam="DualSense" data-sw="#c7263a" alt="PadForge showing the Spider-Man 2 finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-dualsense-cosmicred.jpg" width="2560" height="1528" data-name="Cosmic Red" data-fam="DualSense" data-sw="#b12355" alt="PadForge showing the Cosmic Red finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-dualsense-cobalt.jpg" width="2560" height="1528" data-name="Deep Earth Cobalt" data-fam="DualSense" data-sw="#373ec1" alt="PadForge showing the Deep Earth Cobalt finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-dualsense-novapink.jpg" width="2560" height="1528" data-name="Nova Pink" data-fam="DualSense" data-sw="#d34ba6" alt="PadForge showing the Nova Pink finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-dualsense-volcanic.jpg" width="2560" height="1528" data-name="Deep Earth Volcanic" data-fam="DualSense" data-sw="#be1637" alt="PadForge showing the Deep Earth Volcanic finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-dualsense-sterling.jpg" width="2560" height="1528" data-name="Deep Earth Sterling" data-fam="DualSense" data-sw="#92989f" alt="PadForge showing the Deep Earth Sterling finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-dualsense-graycamo.jpg" width="2560" height="1528" data-name="Gray Camouflage" data-fam="DualSense" data-sw="#6b6b74" alt="PadForge showing the Gray Camouflage finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-dualsense-ffxvi.jpg" width="2560" height="1528" data-name="Final Fantasy XVI" data-fam="DualSense" data-sw="#5e6066" alt="PadForge showing the Final Fantasy XVI finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-xbox-starfield.jpg" width="2560" height="1528" data-name="Starfield" data-fam="Xbox Series" data-sw="#f1edee" alt="PadForge showing the Starfield finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-xbox-stellarshift.jpg" width="2560" height="1528" data-name="Stellar Shift" data-fam="Xbox Series" data-sw="#7094db" alt="PadForge showing the Stellar Shift finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-xbox-velocitygreen.jpg" width="2560" height="1528" data-name="Velocity Green" data-fam="Xbox Series" data-sw="#53f06c" alt="PadForge showing the Velocity Green finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-xbox-porsche.jpg" width="2560" height="1528" data-name="Porsche 75th" data-fam="Xbox Series" data-sw="#d6811d" alt="PadForge showing the Porsche 75th finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-xbox-halo.jpg" width="2560" height="1528" data-name="Halo Infinite" data-fam="Xbox Series" data-sw="#8f8f93" alt="PadForge showing the Halo Infinite finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-xbox-remix.jpg" width="2560" height="1528" data-name="Remix" data-fam="Xbox Series" data-sw="#819d73" alt="PadForge showing the Remix finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-xbox-daystrike.jpg" width="2560" height="1528" data-name="Daystrike Camo" data-fam="Xbox Series" data-sw="#dc3f47" alt="PadForge showing the Daystrike Camo finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-xbox-razer.jpg" width="2560" height="1528" data-name="Razer" data-fam="Xbox Series" data-sw="#3ec710" alt="PadForge showing the Razer finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-xbox-captainamerica.jpg" width="2560" height="1528" data-name="Captain America" data-fam="Xbox Series" data-sw="#c70808" alt="PadForge showing the Captain America finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-xbox-bobafett.jpg" width="2560" height="1528" data-name="Boba Fett" data-fam="Xbox Series" data-sw="#8f9a45" alt="PadForge showing the Boba Fett finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-xbox-mandalorian.jpg" width="2560" height="1528" data-name="The Mandalorian" data-fam="Xbox Series" data-sw="#b4b0a8" alt="PadForge showing The Mandalorian finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-xbox-stormtrooper.jpg" width="2560" height="1528" data-name="Stormtrooper" data-fam="Xbox Series" data-sw="#d8dde1" alt="PadForge showing the Stormtrooper finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-xbox-darthvader.jpg" width="2560" height="1528" data-name="Darth Vader" data-fam="Xbox Series" data-sw="#c7aa1b" alt="PadForge showing the Darth Vader finish" loading="lazy">
-                        <img src="assets/screenshot-colorway-xbox-squadrons.jpg" width="2560" height="1528" data-name="Star Wars: Squadrons" data-fam="Xbox Series" data-sw="#c72e08" alt="PadForge showing the Star Wars: Squadrons finish" loading="lazy">
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="morph-meta">
-            <div class="morph-name" id="morphName">Sonic the Hedgehog</div>
-            <div class="morph-fam" id="morphFam">Xbox Series</div>
-        </div>
-        <div class="swatches" id="swatches" role="tablist" aria-label="Controller finishes"></div>
-        <div class="details reveal" data-d="2" style="max-width:760px; margin:3.2rem auto 0">
-            <details class="detail">
-                <summary>The whole app in your game’s colors</summary>
-                <div class="detail-body">The Appearance card in Settings picks the look: Dark, Light, System Default, a starter theme, or one of your own. <b>New Theme…</b> builds one from your own colors and a picture, from a Steam game or a file, and PadForge keeps every line of text readable on it. A theme is a .pftheme file. <b>Add Theme…</b> lists one where it is and copies nothing, and <b>Save a Copy…</b> writes the picked theme to a file you can change or share. Turn on <b>Wear the Game’s Look</b> on a game’s profile and PadForge shows that game’s picture and colors while the profile is active, with your theme back when another profile is. The game’s picture comes from Steam with Community Configs on. Windows high contrast overrides every theme.</div>
-            </details>
-        </div>
-    </div>
-</section>
-
-<!-- ═══════════════ THE ANNOTATED CONTROLLER ═══════════════
-     The centerpiece, and the answer to "show, don't tell". Every hotspot
-     is placed from the app's own generated overlay geometry, so the ring
-     sits exactly on the control it names.                              -->
-<section class="section" id="controller">
-    <div class="container-wide">
-        <div class="diagram-layout">
-            <div class="dg-col">
-                <p class="kicker reveal">Every control</p>
-                <h2 class="display-m reveal" data-d="1">Nothing on it is fixed.</h2>
-                <p class="lede reveal" data-d="2" style="margin-top:1.2rem">
-                    Every stick, trigger, pad and light is a surface PadForge can read,
-                    reshape, or drive. Walk the hardware.
-                </p>
-    <div class="dg-steps reveal" data-d="3" id="dgSteps">
-                    <button class="dg-step on" data-i="0">
-                        <h3>Sticks</h3>
-                        <p>Per-axis deadzones in six shapes, anti-deadzone, max range, and a drag-and-drop response curve. Every value saves per pad, per slot, so the same controller can feel two different ways in two games.</p>
-                    </button>
-                    <button class="dg-step" data-i="1">
-                        <h3>Triggers</h3>
-                        <p>Analog end to end, with adaptive trigger effects on a DualSense and a live preview of the resistance curve. A pad with only digital triggers gets an analog pull through Stick Trim.</p>
-                    </button>
-                    <button class="dg-step" data-i="2">
-                        <h3>Touchpad</h3>
-                        <p>A mouse, an analog stick, or a wedge-thresholded D-pad. Four-way and eight-way swipes, taps, long-press, pinch, rotate, and two- to five-finger gestures, each with its own per-pad tuning.</p>
-                    </button>
-                    <button class="dg-step" data-i="3">
-                        <h3>Face buttons</h3>
-                        <p>Any physical input maps to any virtual target, in any combination. Chords across devices, six combine modes, shift layers, turbo, and macros with recorded triggers.</p>
-                    </button>
-                    <button class="dg-step" data-i="4">
-                        <h3>Lightbar</h3>
-                        <p>Fifteen modes including audio-reactive, battery, player number, and the colors on your screen. Xbox, DualSense, DualShock 4, Switch Pro and Steam Controller lights all answer to the same Lighting card, and so does an RGB keyboard or mouse you assign.</p>
-                    </button>
-                    <button class="dg-step" data-i="5">
-                        <h3>Inside the shell</h3>
-                        <p>Gyro and accelerometer at Steam Input parity, rumble routed to trigger motors or a bass shaker, and the pad’s own speaker used as an output for game audio or your own sounds.</p>
-                    </button>
-                </div>
-            </div>
-
-            <div class="diagram-wrap reveal" data-d="2">
-    <div class="diagram" id="diagram">
-                        <img class="diagram-base" src="assets/render/dualsense-plate-dark.png" width="1467" height="816" alt="DualSense controller diagram">
-
-                        <button class="hot" data-i="0" style="left:33.6%; top:77.7%" aria-label="Sticks"></button>
-                        <button class="hot" data-i="1" style="left:18.4%; top:9.4%" aria-label="Triggers"></button>
-                        <button class="hot" data-i="2" style="left:50.1%; top:39.2%" aria-label="Touchpad"></button>
-                        <button class="hot" data-i="3" style="left:82.0%; top:63.7%" aria-label="Face buttons"></button>
-                        <button class="hot" data-i="4" style="left:29.3%; top:42.9%" aria-label="Lightbar"></button>
-                        <button class="hot" data-i="5" style="left:50.2%; top:70.2%" aria-label="Motion and audio"></button>
-
-                        <div class="callout" data-i="0" style="left:33.6%; top:77.7%">
-                            <div class="callout-line" style="width:54px"></div>
-                            <div class="callout-txt"><b>Deadzone, curve, response</b><span>Sticks</span></div>
-                        </div>
-                        <div class="callout" data-i="1" style="left:18.4%; top:9.4%">
-                            <div class="callout-line" style="width:54px"></div>
-                            <div class="callout-txt"><b>Analog all the way down</b><span>Triggers</span></div>
-                        </div>
-                        <div class="callout" data-i="2" style="left:50.1%; top:39.2%">
-                            <div class="callout-line" style="width:60px"></div>
-                            <div class="callout-txt"><b>A trackpad, or a D-pad</b><span>Touchpad</span></div>
-                        </div>
-                        <div class="callout rev" data-i="3" style="left:82.0%; top:63.7%">
-                            <div class="callout-txt"><b>Any button, any target</b><span>Face buttons</span></div>
-                            <div class="callout-line rev" style="width:52px"></div>
-                        </div>
-                        <div class="callout" data-i="4" style="left:29.3%; top:42.9%">
-                            <div class="callout-line" style="width:54px"></div>
-                            <div class="callout-txt"><b>Fifteen lighting modes</b><span>Lightbar</span></div>
-                        </div>
-                        <div class="callout" data-i="5" style="left:50.2%; top:70.2%">
-                            <div class="callout-line" style="width:60px"></div>
-                            <div class="callout-txt"><b>Motion, haptics, and a speaker</b><span>Inside the shell</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-</section>
-
-<!-- ═══════════════ STAT MOMENT ═══════════════ -->
-<section class="section-tight section-alt">
-    <div class="container">
-        <div class="stat-grid">
-            <div class="stat reveal"><div class="stat-n">16</div><div class="stat-l">Virtual controllers at once</div></div>
-            <div class="stat reveal" data-d="1"><div class="stat-n">2,721</div><div class="stat-l">Devices known by USB identity</div></div>
-            <div class="stat reveal" data-d="2"><div class="stat-n">344</div><div class="stat-l">Device profiles</div></div>
-            <div class="stat reveal" data-d="3"><div class="stat-n">10,000<em>Hz</em></div><div class="stat-l">Top polling rate</div></div>
-            <div class="stat reveal" data-d="4"><div class="stat-n">$0</div><div class="stat-l">Forever, no paywall</div></div>
-        </div>
-    </div>
-</section>
-
-<!-- ═══════════════ DEVICE CHECK ═══════════════ -->
-<section class="section-tight" id="devicecheck">
-    <div class="container">
-        <div class="section-head section-head-c">
-            <p class="kicker reveal">Compatibility</p>
-            <h2 class="display-m reveal" data-d="1">Will it work with yours?</h2>
-            <p class="lede lede-center reveal" data-d="2">Type a controller, wheel, stick, adapter, or an RGB keyboard or mouse. It searches every device PadForge knows by name.</p>
-        </div>
-        <div class="dc reveal" data-d="1">
-            <label class="dc-field">
-                <span class="visually-hidden">Search supported devices</span>
-                <svg class="dc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-                <input id="dcq" type="search" autocomplete="off" spellcheck="false" placeholder="G29, DualSense, Warthog, BlackWidow, Switch Pro&#8230;">
-            </label>
-            <div id="dcout" class="dc-out" role="status" aria-live="polite"></div>
-            <p class="dc-foot">Not finding it? It very likely still works. Anything Windows reads as an input device can be mapped, so this list is where the names, the correct layout and the extra capabilities come from rather than the limit of what PadForge accepts. <a href="/docs/devices/supported/">See the full list</a>.</p>
-        </div>
-        <div class="details reveal" data-d="2" style="max-width:760px; margin:3.2rem auto 0">
-            <details class="detail">
-                <summary>Buttons your handheld hides</summary>
-                <div class="detail-body">Handheld gaming PCs and gaming laptops carry rear paddles, menu keys, and wheels that Windows never presents as part of a controller. Turn on <b>Enable Handheld PC Buttons</b> in Settings, then press one when the Learn dialog asks for it. PadForge samples the idle state first, so a sensor byte that moves on its own can never be mistaken for a button. Then it watches the keyboard, every vendor HID report, and every system event for whatever your press changed. Name it and it binds like any other button. There is no table of models inside the app, so a handheld that ships tomorrow is learned the same way. One owner’s learned set exports to a file that seeds every machine of that model. The same toggle adds the machine’s own gyroscope as a motion device, for handhelds that keep the sensor in the tablet.</div>
-            </details>
-            <details class="detail">
-                <summary>Several devices at once, and a tidier list</summary>
-                <div class="detail-body">Ctrl+click or Shift+click picks several devices on the Devices page. Drag them onto a controller together, or use the one panel they share: <b>Used By</b> for all of them, <b>Hide from List</b>, <b>Copy Details</b> and <b>Remove Devices</b>. <b>Hide from List</b> moves a device to the <b>Hidden</b> fold at the end of the list and changes nothing else: a hidden device keeps working for its controllers, macros, scripts and recordings, and games still see it.</div>
-            </details>
-            <details class="detail">
-                <summary>G-keys that stay out of every other program</summary>
-                <div class="detail-body">A G-key on a Logitech keyboard sends nothing until you program it, and the usual workaround has it type a real key, which burns a keycode and fires in every program on the machine. Turn on <b>Read Logitech G-Keys</b> in Settings and PadForge reads them straight from the G-key SDK instead, as their own device row that binds and macros like any other. All 29 G-key slots in each of M1, M2 and M3, plus a Logitech mouse’s buttons 6 through 20. The SDK cannot say how many keys a board actually has, so every slot is listed and Record finds the one you pressed. The layout is fixed rather than probed, so a mapping keeps pointing at the same key when you swap keyboards, and a status line names which of six situations the machine is in when a key stays quiet.</div>
-            </details>
-            <details class="detail">
-                <summary>Charging over USB drops the Bluetooth link</summary>
-                <div class="detail-body">A Bluetooth pad you plug in to charge keeps its radio link up, and the radio keeps drawing from the battery you are trying to fill. Turn on <b>Disconnect Bluetooth When Plugged In over USB</b> in the device’s Settings card and PadForge drops that link the moment the pad reports it is charging, so the cable does the work. Any USB power source counts, a wall charger included. Turn the radio back on with the cable still in and PadForge leaves it alone until the next unplug. It covers any pad that reports its radio address as its serial. That takes in the DualSense, DualShock 4, DualShock 3, Switch 2, and Joy-Con pairs.</div>
-            </details>
-            <details class="detail">
-                <summary>Retro controllers through a Bliss-Box</summary>
-                <div class="detail-body">Turn on <b>Read Bliss-Box Adapters</b> and each port of a Bliss-Box adapter names the console controller in it and maps it the way SDL maps that console’s pad. A DualShock 2’s pressure-sensitive buttons read as analog, rumble reaches the pads with motors, a Dreamcast pad’s VMU shows your pictures, and an N64 Controller Pak backs up and restores.</div>
-            </details>
-            <details class="detail">
-                <summary>The screen on your keyboard, and the keys beside it</summary>
-                <div class="detail-body">Turn on <b>Drive Keyboard Screens</b> in Settings, and the screens on Logitech’s GamePanel devices, the G15, G19, G510 and G13 among them, the Mad Catz S.T.R.I.K.E. 7 and a phone running Logitech Arx Control show the profile, a clock, play time, a stopwatch, a picture or a PlayStation controller’s lightbar color. Each gets a row of its own, and the keys beside the screen map as buttons. A macro can play pictures on a screen, switch its mode and run its stopwatch. None of these screens has run against PadForge yet.</div>
-            </details>
-            <details class="detail">
-                <summary>A keyboard screen, without the keyboard</summary>
-                <div class="detail-body"><b>Screen Overlay</b>, on the Extras page, shows what a keyboard screen shows, a picture, a timer, the time or a lightbar’s color, in a window above your game. While PadForge is in front, drag it with the right mouse button and size it from its corner. While another program is in front, clicks pass through it. The macros that drive a keyboard screen drive an overlay too.</div>
-            </details>
-            <details class="detail">
-                <summary>A keyboard or mouse for PadForge alone</summary>
-                <div class="detail-body"><b>Use Only in PadForge</b> on a USB keyboard’s or mouse’s row moves it to Windows’ WinUSB driver, so it stops typing or moving the pointer in every other program and its keys and buttons reach only your mappings and macros: a second keyboard becomes a macro pad. A laptop’s precision touchpad works the same way while PadForge runs, through HidHide. A 15-second <b>Keep</b> prompt gives the device back to Windows unless you keep it, and its row restores the Windows driver at any time. The switch and its restore have run on one keyboard and one mouse, and no key or button read through PadForge has been confirmed yet.</div>
-            </details>
-            <details class="detail">
-                <summary>SInput pads, in and out</summary>
-                <div class="detail-body">SInput is Hand Held Legend’s HID gamepad protocol. A pad that speaks it arrives with its buttons, sticks, triggers, motion, touchpads, battery and rumble, its player light shows its PadForge slot, and its haptics play PadForge’s sounds. An Extended virtual controller can be an <b>SInput Gamepad</b> too, which SDL opens with its motion and both touchpads. No SInput pad has run against PadForge yet, and no game has run on the virtual one.</div>
-            </details>
-            <details class="detail">
-                <summary>Controllers Windows cannot read on its own</summary>
-                <div class="detail-body">Bluetooth LE pads, the iCade, serial I-Force wheels with their force feedback, DJI RC remotes, clone Xbox 360 receivers, the Ring-Con, light guns, train controllers and arcade I/O boards: PadForge’s SDL3 build reads them, and binds the driver most of them need on its own. 310 more pads get a named layout from the community SDL_GameControllerDB, and <b>Update Now</b> on the Controller Database card in Settings downloads the mappings that file gained since this version of PadForge. A new one is used at first only for a controller nothing else reads as a gamepad and no virtual controller uses yet.</div>
-            </details>
-        </div>
-    </div>
-</section>
-
-<!-- ═══════════════ MOMENT: IMPORT (flipped split) ═══════════════ -->
-<section class="section section-alt" id="import">
-    <div class="container-wide">
-        <div class="moment moment-split flip">
-            <div class="moment-copy">
-                <p class="kicker reveal">Switch</p>
-                <h2 class="display-m reveal" data-d="1">Your reWASD, DS4Windows and DSX profiles come with you.</h2>
-                <p class="lede reveal" data-d="2">
-                    Open a reWASD config, a DS4Windows profile or a DSX profile. PadForge lists every binding
-                    before it changes anything, each one Clean, Partial or Skipped with its
-                    reason, and one click makes it an ordinary PadForge profile.
-                </p>
-
-                <div class="details reveal" data-d="3">
-                    <details class="detail">
-                        <summary>Every binding, before anything changes</summary>
-                        <div class="detail-body">The preview lists each binding with its status. Clean came across with the same behavior. Partial came across with a stated difference, or with one step left for you, and the reason says which. Skipped did not come across, and the reason says why. Nothing runs and nothing changes until you click Import, and the profile you have loaded stays loaded.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Layers, presses, macros and the lightbar</summary>
-                        <div class="detail-body">reWASD’s shifts become shift layers under their own names. Single, double, triple and long presses become macros that keep the file’s wait times, turbo and toggles stay turbo and toggles, radial menus stay radial menus, and the lightbar plays its color or its pattern on each layer. A DS4Windows profile brings its shift modifiers, the special actions in its Actions.xml, its gyro and touchpad output modes, its lightbar, its adaptive trigger effects and its two-stage triggers. A DSX profile brings the controller DSX emulated, its dead zones, its adaptive trigger modes, its stick, motion and touchpad modes, its lightbar, player LEDs and mic LED, and its D-pad bindings.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Keyboard and mouse work on any PC</summary>
-                        <div class="detail-body">Keyboard and mouse inputs read the merged keyboard and mouse rows, so they work the moment the profile loads, on this PC or another. You assign the controller yourself on the Devices page, and the preview says so when a profile needs it.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Programs named before they run</summary>
-                        <div class="detail-body">A profile whose buttons run programs or power commands, or that starts a program when it loads, names every one of them in the preview, before you accept anything.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Where your files already are</summary>
-                        <div class="detail-body"><b>Import a File</b>, under <b>Get Profiles</b>, lists reWASD’s shared profile folder, DS4Windows’ own and DSX’s in each Steam library when this PC has them. A file dragged onto the Profiles page imports the same way, and several dropped files import in turn. <a href="/docs/guides/profile-import/">How the import reads each tool, row by row</a>.</div>
-                    </details>
-                </div>
-            </div>
-            <div class="moment-media stage reveal" data-d="2">
-                <div class="rig"><div class="rig-in">
-                    <img class="zoom" src="assets/screenshot-import-preview.jpg" width="2560" height="1528" alt="The Import Profile preview for a reWASD file: ten bindings Clean, none Partial, and one Skipped with its reason" loading="lazy">
-                </div>
-                <div class="rig-chip" style="right:-3%; bottom:18%"><b>Every binding,</b> <i>before it lands</i></div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ═══════════════ MOMENT: REMAP ═══════════════ -->
-<section class="section" id="remap">
-    <div class="container-wide">
-        <div class="moment moment-split">
-            <div class="moment-copy">
-                <p class="kicker reveal">Remap</p>
-                <h2 class="display-m reveal" data-d="1">That game that won’t read your wheel? It will now.</h2>
-                <p class="lede reveal" data-d="2">
-                    PadForge translates a DualSense into the Xbox pad a game expects. A G29
-                    wheel into a gamepad. A HOTAS into whatever the flight sim insists on.
-                    The game never knows the difference.
-                </p>
-
-                <div class="details reveal" data-d="3">
-                    <details class="detail">
-                        <summary>One row, many devices</summary>
-                        <div class="detail-body">One mapping row can read from any number of physical inputs across any number of physical devices. Six combine modes, Stick Trim, plus a drag-and-drop custom formula editor. Cross-device chords so a button on the wheel and a button on the shifter trigger one virtual press. A per-row Primary Mode picks how that source behaves: Direct, Incremental, Ramp, Toggle, Rapid Trigger, or Invert On Hold. Ramp turns an Up key and a Down key into a smooth stick axis, with its own attack, release, and autocenter timing.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Turbo that follows how hard you press</summary>
-                        <div class="detail-body">A repeat action’s rate can track an analog source, a trigger or a DualShock 3 pressure axis, so a light press repeats slowly and a full press repeats at the interval you set.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Trackball momentum</summary>
-                        <div class="detail-body">Flick a stick or a touchpad and the cursor keeps traveling, coasting to a stop. Momentum Glide sets how far it coasts on either surface, the touchpad adds fling controls for what a fast flick does, and moving the stick or touching the pad again catches it.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Shift layers</summary>
-                        <div class="detail-body">Each slot can carry extra mapping tables that turn on while a button, chord, or axis is held. Six activation modes: Hold, Toggle, Latch, Cycle, Sticky, and No Button. Cycle walks a queue of layers you choose, with a Previous button that can live on another device. Per-layer color and emoji icon. A Win11-style flyout confirms the active layer the moment it engages, and each layer sets how long it stays: while the layer is on, for 2 seconds, or never. An activator can be scoped to one layer, so a button that means nothing on the base layer becomes that layer’s exit. A Switch Layer macro action jumps the slot straight to a layer by name.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Thirteen starter profiles</summary>
-                        <div class="detail-body">Pick one, assign any controller, and play. They cover a kind of game rather than a single title: Desktop, WASD and Mouse, Point and Click, Strategy, Isometric RPG, Twin-Stick, Media Remote, Hotbar, Fighting Games, Emulation, Racing, Space Sim, and Gyro Aim. They never name hardware, so one profile drives a DualSense, an Xbox pad, and a Switch Pro Controller the same way. Hotbar puts thirty-two abilities behind two triggers. Fighting Games ships tournament-legal SOCD cleaning on both axes.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Virtual VR controllers</summary>
-                        <div class="detail-body">One slot presents a left and a right hand to SteamVR, so a gamepad, a flight stick, a keyboard, or a phone over Wi-Fi can drive them. Every stick, trigger, grip and button is a mapping target, triggers and grips stay genuinely analog, and when a game buzzes a hand the pulse comes back out through the device in your hands. PadForge installs the SteamVR runtime itself if you do not have it, with no Steam account and no Steam client.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Steam Deck and Steam Controller, as virtual pads</summary>
-                        <div class="detail-body">An Extended slot can present the Steam Deck, the 2015 Steam Controller, or the 2026 one, carrying Valve’s own USB identity down to the vendor and product strings. Steam and any SDL game read the real device and load its layout. Both trackpads come with it: Left and Right Pad X, Y, Touch and Click each get their own mapping row, and the grid names the controls the way Valve does instead of counting buttons. The two Steam Controller bodies in the 3D preview are meshed from Valve’s own published CAD.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>A virtual Switch Pro Controller</summary>
-                        <div class="detail-body">The Nintendo slot type creates a virtual Switch Pro Controller through HIDMaestro. Games and emulators that speak Switch see the real thing: the full button set, and gyro passed through from your physical pad.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Radial menus and hotbars, with your own icons</summary>
-                        <div class="detail-body">A radial or grid menu opens with <b>Opens With</b>: any input on a device assigned to the slot, a touchpad gesture or a menu cell included, or two inputs held together. <b>Opens On</b> decides how that press opens and closes the menu, and <b>Steer With</b> moves the highlight. While the menu is open, the Steer With input keeps its own mappings, so a stick that turns the camera still turns it. The cells fire a key, a controller button, or one of the slot’s macros by name. A hotbar is Steam Input’s: one row of cells that <b>Show or Hide</b> brings up, <b>Previous</b> and <b>Next</b> step through and <b>Fire</b> fires, and Show or Hide can be two inputs held together too. A macro cell is an extra trigger rather than a copy, so a While Held macro runs for as long as the cell is held and the macro’s own layer scope still applies. Every cell is also a mapping source in its own right, which means a cell with no binding of its own can still drive a row elsewhere. Icons come from a .pficons package, a zip of images PadForge reads without ever unpacking it. Add one someone made, or build one from loose files. An exported profile carries the packages its menus use.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>A keyboard you type on with the controller</summary>
-                        <div class="detail-body">Set a menu’s style to <b>Keyboard</b> and the controller types into any Windows program, in the keyboard layout of the window you type into: a <b>Grid</b> with one highlight, a <b>Split</b> keyboard with a half for each thumb, or a <b>Wheel</b> of eight letter groups. Any input you pick opens it, and <b>Open for Text Boxes</b> opens it when a text box takes focus. Word suggestions come from Windows’ own text prediction, and the keys can type through a virtual keyboard that programs take for hardware. The Desktop starter profile opens one on X, and a Steam config’s Show Keyboard imports as one.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>SOCD cleaning and mouse gestures</summary>
-                        <div class="detail-body">Press left and right together and something has to give. The Keyboard&nbsp;+&nbsp;Mouse controller cleans those opposing pairs across every key you map, and any slot can clean opposing virtual buttons the same way: last-wins (Snap Tap), first-wins, or neutral. Separately, hold any mouse button and flick the cursor: up, down, left, right, or a plain click while held, five gestures off one button, each firing its own action.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Analog keyboards, key by key</summary>
-                        <div class="detail-body">Turn on <b>Read Analog Keyboards</b> in Settings and a Hall effect or analog keyboard joins the Devices page as its own row, with how far each key is pressed: more than 370 models from 101 brands, Wooting, Razer, Keychron and NuPhy among them. Each key is a source at its depth, for a trigger, a stick axis or a button, and two macros on one key make a soft press and a full press. Windows keeps receiving your typing as usual, and a Set Chroma Color macro paints the Razer devices assigned to its virtual controller while it runs.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Rapid Trigger and Toggle</summary>
-                        <div class="detail-body">Rapid Trigger presses and releases on movement instead of at one fixed point: lift a little and it lets go, push a little and it presses again. It works on any input with depth, analog keys, triggers, sticks, MIDI controls and the Ring-Con among them. Toggle latches any button: one press holds the output on, the next releases it.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>A racing game’s telemetry, as inputs</summary>
-                        <div class="detail-body">Forza, F1, the Codemasters rally games, EA SPORTS WRC, BeamNG.drive, Live for Speed, Project CARS 2, Automobilista 2 and the truck simulators send their telemetry over the network, and Assetto Corsa and Assetto Corsa Competizione through shared memory. Turn on <b>Listen for Game Telemetry</b> on the Game Telemetry page in Extras, and speed, RPM, pedals, steering and gear arrive as a <b>Game Telemetry</b> row on the Devices page. Map them like any controller’s inputs, start a macro when the RPM passes a mark, or play an adaptive trigger effect near the limiter. <b>Custom Formats</b> reads a game PadForge does not know, and <b>Forward to Port</b> passes every packet on to a program such as SimHub.</div>
-                    </details>
-                </div>
-            </div>
-            <div class="moment-media stage reveal" data-d="2">
-                <div class="rig rig-r"><div class="rig-in">
-                    <img class="zoom" src="assets/screenshot-mappings.jpg" width="2560" height="1528" alt="An Xbox controller’s Mappings section in List view: each output in a row, with a column for each device that drives it" loading="lazy">
-                </div>
-                <div class="rig-chip" style="right:7%; bottom:16%"><b>Many sources,</b> <i>one target</i></div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<div class="chapter chapter-raised">
-    <h2>FEEL</h2>
-    <p>Force, resistance and sound, sent back to your hands.</p>
+<div class="facts wrap">
+  <div><h3>No app on the phone</h3><p>Scan the code PadForge shows, press Allow on the PC and play. A tablet or another computer does the same.</p></div>
+  <div><h3>Touch, or any controller</h3><p>A controller lies over the picture. Connect a real one to the phone and it plays instead. A mouse and a keyboard work too.</p></div>
+  <div><h3>Your own network, or ZeroTier</h3><p>At home the picture stays on your network. Away from home ZeroTier joins the two devices. PadForge has no server in between.</p></div>
 </div>
 
-<!-- ═══════════════ MOMENT: FEEL (full bleed) ═══════════════ -->
-<section class="section section-alt" id="feel">
-    <div class="container">
-        <div class="section-head section-head-c">
-            <p class="kicker reveal">Feel</p>
-            <h2 class="display-l reveal" data-d="1">Your wheel fights back.</h2>
-            <p class="lede lede-center reveal" data-d="2">
-                Plug a Logitech, Fanatec, or Thrustmaster wheel into a slot and PadForge
-                drives its force feedback in the wheel’s own native protocol, straight from
-                the game. Vehicle mode centers the wheel the way a car’s steering does, at
-                the speed your game reports.
-            </p>
-        </div>
-        <div class="shot-bleed stage reveal" data-d="1">
-            <div class="rig rig-soft"><div class="rig-in">
-                <img class="zoom" src="assets/screenshot-wheel-centering.jpg" width="2560" height="1528" alt="An Xbox controller’s Rumble &amp; Haptics section: the Centering card in Vehicle mode on a Sedan, its speed from the game, and the chart of steering torque against wheel angle with four measures of steering feel" loading="lazy">
-            </div>
-            </div>
-        </div>
-        <div class="figs reveal" data-d="1" style="max-width:900px; margin: 3.5rem auto 0">
-            <div>
-                <div class="fig-n">5<em>&#215;</em></div>
-                <div class="fig-l">Force effects, native protocol</div>
-            </div>
-            <div>
-                <div class="fig-n">7<em>&#215;</em></div>
-                <div class="fig-l">Adaptive trigger modes</div>
-            </div>
-            <div>
-                <div class="fig-n">15<em>&#215;</em></div>
-                <div class="fig-l">Lightbar modes, six audio-driven</div>
-            </div>
-        </div>
-
-        <div class="details reveal" data-d="2" style="max-width:760px; margin-inline:auto">
-            <details class="detail">
-                <summary>Steering that centers like a car’s</summary>
-                <div class="detail-body">The <b>Centering</b> card under the Wheel card keeps the plain spring as <b>Spring</b> mode and adds <b>Vehicle</b> mode: the torque a car’s steering puts on the rim at its speed and grip, from the steering feel model of Balachandran and Gerdes. Pick a Sedan, a Compact, a Van, a Race Car or the Stanford X1, take the speed <b>From the Game</b> through its telemetry or keep it <b>Fixed</b>, and set the <b>Steering Weight</b>. The card draws the torque at the rim against the wheel’s angle. <b>Release Test</b> measures the wheel with your hands off it and sets the least damping that brings it back without swinging past center. Rumble now plays on top of the centering spring. No wheel has run Vehicle mode or the Release Test yet: every stability and Release Test result comes from a simulated wheel. A wheel whose maker publishes no torque figure, Thrustmaster’s among them, feels weak until you enter its own <b>Wheel Torque</b>, and over Remote Link only a Logitech, Fanatec or Thrustmaster wheel gets centering.</div>
-            </details>
-            <details class="detail">
-                <summary>Trigger motors that feel the game</summary>
-                <div class="detail-body">PadForge passes Xbox impulse trigger data straight to the assigned physical Xbox One, Elite, or Series pad. The same data routes to DualSense as Adaptive Trigger Vibration, so a DualSense playing Forza buzzes the triggers in step with an Xbox pad doing the same. Plus audio-bass-driven trigger rumble, a constant trigger force, and a Trigger Routing card that feeds the main rumble motor into the trigger motors with per-trigger source, scale, and activator settings.</div>
-            </details>
-            <details class="detail">
-                <summary>Adaptive triggers and lightbar in any game</summary>
-                <div class="detail-body">Seven adaptive trigger modes with a live preview that draws the resistance curve as you drag. Fifteen lightbar modes, six of them driven by your system audio (three Audio Pulse variants and three that follow the level), and one that follows your screen. The lightbar and adaptive triggers work in games that have never heard of a DualSense.</div>
-            </details>
-            <details class="detail">
-                <summary>Game mods made for DSX, with no DSX</summary>
-                <div class="detail-body">Fan mods give the Grand Theft Auto games, Red Dead Redemption 2, Skyrim, Fallout 4 and others adaptive triggers, and they send their effects to a program named DSX. Turn on <b>Accept DSX Game Mods</b> on the Game Mods page in Extras and PadForge takes its place: a mod’s trigger effects, lightbar, player lights and mute light play on the DualSense and DualShock 4 controllers on your virtual controllers, with no DSX installed. Mods written for DualSenseY, DSZ or the DS4Windows fork that speaks the same protocol work too.</div>
-            </details>
-            <details class="detail">
-                <summary>Sound through the controller speaker</summary>
-                <div class="detail-body">The DualSense and DualShock 4 have a speaker built in, and PadForge can drive it. Mirror a Windows audio output to the pad, or send a slot’s macro sounds straight to it. DualSense over USB or Bluetooth, DualShock 4 over Bluetooth through its speaker or its headphone jack, with its headset microphone, and the second-model DualShock 4 through its headphone jack on a cable. Pads with haptic actuators instead of a speaker, like a Joy-Con, Switch Pro, Steam Controller, or Steam Deck, play the same sounds as a vibrating tone, and a combined Joy-Con pair plays it through the coil the game drives. A Wii Remote plays them through its own speaker.<br><br>The DualSense and DualShock 4 get a processing chain of their own: bs2b crossfeed for the headset jack with the classic presets, Jan Meier, and a custom cutoff and feed, a graphic parametric EQ you drag into shape or load from an AutoEq profile for your exact headphones, and a limiter so a boosted band never clips the pad’s encoder. Follow Headphone Jack switches the pad’s output the moment you plug in, with or without a virtual DualSense on the slot.</div>
-            </details>
-            <details class="detail">
-                <summary>Bass shakers and rumble-to-audio</summary>
-                <div class="detail-body">Route a slot’s rumble to any Windows audio device as a low-frequency channel, so a transducer under the seat moves with the game. Independent low and high motor routing, per-voice gain, and a carrier frequency from 20 to 120 Hz with a sweep to find where your shaker responds. The pad keeps its own rumble.</div>
-            </details>
-            <details class="detail">
-                <summary>DualSense haptics on every rumble pad</summary>
-                <div class="detail-body">Some games play a DualSense’s haptics as audio, which a plain rumble pad never felt. PadForge turns that haptic track into rumble for every rumble pad on the virtual controller, and Bass Shakers follow it too. A DualSense that plays the track itself keeps it.</div>
-            </details>
-            <details class="detail">
-                <summary>The rest of the desk follows the pad</summary>
-                <div class="detail-body">Assign a mouse or keyboard to a virtual controller, turn on <b>Control This Device’s Lighting</b> in its Lights &amp; Sound section, and it takes the controller’s lighting with the same modes a DualSense lightbar has. PadForge lights 1,575 RGB keyboards, mice, headsets and other devices over USB itself, in the protocols OpenRGB, OpenRazer, SignalRGB’s plugins and QMK document, and Windows Dynamic Lighting devices over HID LampArray. Where a device’s lights are known one by one, the <b>Key Colors</b> card paints them key by key on each shift layer, a <b>Set Key Colors</b> macro colors chosen keys for as long as you set, and <b>Map Key Lights</b> names a light by the key you press under it. While Razer Synapse, SteelSeries GG, Logitech G HUB or Logitech Gaming Software runs, that brand’s devices light through it, and the ASUS Aura, MSI Mystic Light and Corsair iCUE rows light through those makers’ SDKs. On a virtual DualSense, DualSense Edge or DualShock 4, a game that paints the lightbar paints every device the controller lights. This release adds the Gigabyte Aorus 16X’s keyboard and backlight and the Razer Mouse Dock V2 Pro, and neither has run against PadForge yet. <a href="/docs/devices/supported/#rgb-keyboards-mice-and-other-lit-devices">Every lit device, by name</a>.</div>
-            </details>
-            <details class="detail">
-                <summary>Lights that follow your screen</summary>
-                <div class="detail-body">Set a device’s lighting to <b>Screen Color</b> and it follows one display: the whole screen, one of its edges, corners or center, or an area you set, read as its most common color or its average, with saturation, brightness and smoothing of your own. A keyboard or mouse whose lights are known one by one spreads the screen across them, so each key takes the color of the screen at its own place. PadForge reads the finished picture Windows composes, keeps none of it, and changes nothing in any game.</div>
-            </details>
-            <details class="detail">
-                <summary>Rumble on a Razer Sensa HD device</summary>
-                <div class="detail-body">Sensa HD haptics sit in a headset, a seat cushion, or Razer’s own controller. In the x64 build, the Razer Sensa row on the Devices page plays rumble on gear like the Wolverine V3 Pro, the Kraken V4 Pro, and the Freyja. Assign it to a virtual controller and it takes that controller’s rumble on its Force Feedback card. What crosses is one strength, as one looping effect between 65 and 300 Hz, with no left and right split. It plays through the Interhaptics engine and its Razer provider, which ship inside PadForge, and needs Razer Synapse 4 with Sensa HD Haptics and the device’s Haptic Source set to Sensa HD Games. A Wolverine V3 Pro also has to be in PC mode.</div>
-            </details>
-            <details class="detail">
-                <summary>The 2026 Steam Controller’s own haptics</summary>
-                <div class="detail-body">A pad with haptic coils and no speaker normally gets a reduction. PadForge measures the loudest frequency in the sound each tick and plays that single tone, which lands beeps and cues and loses everything else. The 2026 Steam Controller does not need the reduction. Its four coils, two in the grips and two under the trackpads, take 8 kHz stereo audio over the pad’s own reports, and PadForge streams the mix into them. A low-pass cutoff, 250 Hz by default, keeps the coils vibrating instead of audibly playing the sound, and you can raise it for sharper detail. Wired and over the dongle. A Bluetooth link falls back to the tone. <b>Swipe Haptics</b> play the pad’s own tick on the trackpad you touch, and <b>Click Haptics</b> its own click when a trackpad is pressed in and let go, and at 100% each is as strong as the pad’s own. No 2026 Steam Controller has played those ticks or clicks from PadForge yet.</div>
-            </details>
-            <details class="detail">
-                <summary>Flydigi Apex triggers, lights and screens</summary>
-                <div class="detail-body">A Flydigi Apex 4 in DInput mode, an Apex 5 or an Apex 6 Pro gets what a DualSense or an Xbox pad gets on a virtual controller. Adaptive trigger effects, impulse triggers and a game’s trigger effects reach its triggers: resistance on the Apex 4 and Apex 5, vibration on the Apex 6 Pro’s trigger coils, whose grip coils can also play the DualSense haptic track. The <b>Lighting</b> card paints the pad’s own lights, and <b>Controller Screen…</b> on the Devices page sends a picture or a GIF to its screen, by cable. No Flydigi pad has run against PadForge yet. An Apex 4 needs every other Xbox 360 pad unplugged while a picture goes to its screen, and the plain Apex 6 is refused.</div>
-            </details>
-            <details class="detail">
-                <summary>A Novint Falcon that pushes back</summary>
-                <div class="detail-body">The Falcon’s handle moves in three dimensions and pushes back with three motors. Turn on <b>Drive Novint Falcon</b> in Settings, and through Force Dimension’s SDK the handle reads as a stick and the grip’s four buttons as buttons, while a game’s rumble and force feedback push back on the handle about a thousand times a second. The <b>Joystick</b> feel centers the handle like a stick, and the <b>Aim</b> feel aims like a mouse. No Falcon has run against PadForge yet.</div>
-            </details>
-            <details class="detail">
-                <summary>Which wheels, by name</summary>
-                <div class="detail-body"><b>Driven in the wheel’s own protocol.</b> Logitech G29, G923, G27, G25, Driving Force, Driving Force Pro, Driving Force GT, MOMO Force, MOMO Racing and WingMan Formula Force GP. Thrustmaster T300RS, T-GT II, T248, TX, TS-XW and TS-PC Racer. Fanatec CSL DD, GT DD Pro, CSL Elite, ClubSport V2 and V2.5, Podium DD1 and DD2, CSR Elite and the Porsche 911 GT3 RS. Rotation range, autocenter and the LED strip come with it on the wheels that have them, and Fanatec ClubSport V3, CSL Elite and CSL Loadcell pedals get their own rumble.<br><br><b>Recognized as wheels and mapped like one</b>, with force feedback through the standard path: Logitech G920, PRO Racing Wheel and RS50 (no RS50 has run against PadForge yet), Thrustmaster T500RS, Fanatec ClubSport V1, Moza R3, R5, R9, R12, R16 and R21, Simucube 1 and Simucube 2 Sport, Pro and Ultimate, Simagic M10, Alpha Mini, Alpha and Alpha U, Asetek Invicta, Forte, La Prima and Tony Kanaan, Cammus C5 and C12, VRS DirectForce Pro, PXN VD6 and V900, the Xbox 360 Wireless Racing Wheel and OpenFFBoard builds.</div>
-            </details>
-            <details class="detail">
-                <summary>Which flight gear, by name</summary>
-                <div class="detail-body">Sticks: Thrustmaster HOTAS Warthog and T.16000M, Logitech Extreme 3D, Saitek Pro Flight X-56 Rhino, VIRPIL VPC MongoosT-50CM3 in both hands, VKB Gunfighter Mk.III Space Combat Edition in both hands, Turtle Beach VelocityOne Flightstick and the Yawman Arrow. Throttles: HOTAS Warthog, X-56 Rhino, VelocityOne and the VIRPIL VPC VMAX Prime.<br><br>Each is read as its own device, so a stick, a throttle and a set of pedals can feed one virtual controller at once, and a button on the throttle can chord with a button on the stick.</div>
-            </details>
-        </div>
+<!-- The seam to drag. The left side of the line is the reader's controller,
+     the right side is what the game sees. -->
+<section class="swap" id="swap" aria-labelledby="swap-h">
+  <h2 class="swap-h" id="swap-h">
+    <span class="mine"><span>You hold</span> a DualSense.</span>
+    <span class="theirs"><span>Your game sees</span> <span id="swapName">an Xbox controller.</span></span>
+  </h2>
+  <div class="swap-stage" id="swapStage">
+    <div class="swap-under" id="swapUnder">
+      <picture data-pad="xbox" class="on">
+        <source type="image/avif" srcset="/assets/seam/xbox-900.avif 900w, /assets/seam/xbox-1500.avif 1500w, /assets/seam/xbox-2400.avif 2400w" sizes="(max-width: 900px) 150vw, 100vw">
+        <img src="/assets/seam/xbox.jpg" width="1500" height="844" alt="A black Xbox Series controller" loading="lazy">
+      </picture>
+      <picture data-pad="dualshock4">
+        <source type="image/avif" srcset="/assets/seam/dualshock4-900.avif 900w, /assets/seam/dualshock4-1500.avif 1500w, /assets/seam/dualshock4-2400.avif 2400w" sizes="(max-width: 900px) 150vw, 100vw">
+        <img src="/assets/seam/dualshock4.jpg" width="1500" height="844" alt="A black DualShock 4" loading="lazy">
+      </picture>
+      <picture data-pad="switchpro">
+        <source type="image/avif" srcset="/assets/seam/switchpro-900.avif 900w, /assets/seam/switchpro-1500.avif 1500w, /assets/seam/switchpro-2400.avif 2400w" sizes="(max-width: 900px) 150vw, 100vw">
+        <img src="/assets/seam/switchpro.jpg" width="1500" height="844" alt="A Switch Pro Controller" loading="lazy">
+      </picture>
+      <picture data-pad="steamcontroller">
+        <source type="image/avif" srcset="/assets/seam/steamcontroller-900.avif 900w, /assets/seam/steamcontroller-1500.avif 1500w, /assets/seam/steamcontroller-2400.avif 2400w" sizes="(max-width: 900px) 150vw, 100vw">
+        <img src="/assets/seam/steamcontroller.jpg" width="1500" height="844" alt="The Steam Controller of 2026" loading="lazy">
+      </picture>
+      <picture data-pad="xbox360">
+        <source type="image/avif" srcset="/assets/seam/xbox360-900.avif 900w, /assets/seam/xbox360-1500.avif 1500w, /assets/seam/xbox360-2400.avif 2400w" sizes="(max-width: 900px) 150vw, 100vw">
+        <img src="/assets/seam/xbox360.jpg" width="1500" height="844" alt="A white Xbox 360 controller" loading="lazy">
+      </picture>
     </div>
+    <picture class="swap-over">
+      <source type="image/avif" srcset="/assets/seam/dualsense-900.avif 900w, /assets/seam/dualsense-1500.avif 1500w, /assets/seam/dualsense-2400.avif 2400w" sizes="(max-width: 900px) 150vw, 100vw">
+      <img src="/assets/seam/dualsense.jpg" width="1500" height="844" alt="A white DualSense" loading="lazy">
+    </picture>
+    <canvas class="swap-sparks" id="swapSparks" aria-hidden="true"></canvas>
+    <input class="swap-range" id="swapRange" type="range" min="0" max="100" step="1" value="50" aria-label="The line between your controller and the one your game sees">
+    <div class="swap-line" aria-hidden="true"><span class="swap-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+  </div>
+  <fieldset class="picks" id="swapPicks">
+    <legend class="vh">What your game sees</legend>
+    <label><input type="radio" name="sees" value="xbox" data-name="an Xbox controller." checked><span>Xbox</span></label>
+    <label><input type="radio" name="sees" value="dualshock4" data-name="a DualShock 4."><span>DualShock 4</span></label>
+    <label><input type="radio" name="sees" value="switchpro" data-name="a Switch Pro Controller."><span>Switch Pro</span></label>
+    <label><input type="radio" name="sees" value="steamcontroller" data-name="a Steam Controller."><span>Steam Controller</span></label>
+    <label><input type="radio" name="sees" value="xbox360" data-name="an Xbox 360 controller."><span>Xbox 360</span></label>
+  </fieldset>
+  <p class="swap-note wrap" id="swapNote">PadForge makes the controller your game expects and plays it from the one you own.</p>
 </section>
 
-<div class="chapter chapter-steel">
-    <h2>MOVE</h2>
-    <p>The controller becomes the aim, the wheel, the pointer.</p>
-</div>
-
-<!-- ═══════════════ MOMENT: MOTION (flipped split) ═══════════════ -->
-<section class="section" id="motion">
-    <div class="container-wide">
-        <div class="moment moment-split flip">
-            <div class="moment-copy">
-                <p class="kicker reveal">Motion</p>
-                <h2 class="display-m reveal" data-d="1">Aim with the controller, not the stick.</h2>
-                <p class="lede reveal" data-d="2">
-                    Gyro at Steam Input parity. Reference frames, dual-threshold smoothing,
-                    real-world calibration, and a cross-device Aim Engage button so a paddle
-                    on the wheel wakes the gyro on your handheld.
-                </p>
-                <div class="details reveal" data-d="3">
-                    <details class="detail">
-                        <summary>Hold a tilt, hold the stick</summary>
-                        <div class="detail-body">Gyro Tilt is a degree-ranged mode beside the usual rate mode: hold the controller at an angle and the virtual stick holds its deflection, the way Steam’s Joystick Deflection behaves. Full Tilt Range sets the angle that reaches full deflection, and a Gyro Recenter action re-zeroes your resting grip. Yaw, turning the controller flat, is invisible to gravity and does not move it.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Turn your head to aim</summary>
-                        <div class="detail-body">Sony headphones that carry a head tracker become a motion source, confirmed on the WH-1000XM5 family. The whole gyro pipeline takes it: gyro-to-stick, gyro-to-mouse, aim engage, calibration, and the motion server. Discovery is by capability rather than a model list, so any headset exposing the same sensor collection is a candidate. It reports rotation, never position, and it pairs best with an engage button because head tracking that is always live is disorienting.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>OpenTrack, as six axes</summary>
-                        <div class="detail-body">Turn on Head Tracking in Extras and a Head Tracker device appears carrying six axes: yaw, pitch, roll, and the three translations. They bind anywhere an axis binds, with the same deadzone, curve, and inversion a stick gets, so head yaw can swing the camera while both thumbs stay on the buttons. PadForge reads OpenTrack’s UDP output and the FreeTrack 2.0 shared memory at the same time, so a game already reading FreeTrack keeps its pose and PadForge sees the same one. Anything else that speaks either format can point straight at it. After a second with no pose the axes return to center, so a camera that loses your face never leaves a stick pinned.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>A VR headset, without a VR game</summary>
-                        <div class="detail-body">OpenXR Headset Input reads a headset’s pose into the same six axes. A Quest on Link or Air Link has to go through SteamVR’s runtime, since Meta’s cannot run the background session PadForge needs. So far the input has run only against SteamVR’s runtime, with no headset attached. PadForge talks to the runtime directly rather than through the Khronos loader, which lets it pick a runtime for itself without touching the machine’s default and keeps other programs’ API layers out of its process. The session runs without drawing anything and submits no frames, so no VR game has to be open. Per-Axis Range pins one axis on its own when neck rotation and leaning cover very different distances, and Set Neutral makes your current position the zero.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Your VR controllers as gamepads</summary>
-                        <div class="detail-body">With the headset input on, each hand controller becomes its own device row: six pose axes in the same order the head uses, named Controller rather than Head, plus the thumbstick, the trigger, the grip, and four buttons. Wave a Touch controller to drive a stick, or squeeze the grip to pull a trigger, in a game that has never heard of VR. Oculus Touch, Valve Index, and the Khronos simple profile are all suggested, and the runtime picks whichever matches your hardware. Left and right are separate devices, so one going to sleep leaves the other’s mappings alone, and a controller set down returns its axes to rest after a second.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>How you are holding the Wii Remote</summary>
-                        <div class="detail-body">A Wii Remote aimed at the screen, turned sideways for the NES-style hold, or dropped into a Wii Wheel is one piece of hardware reporting three different worlds. Grip rotates the gyro, the accelerometer, and gravity together to match the hold: Pointing, Sideways Face Up, Wii Wheel Face Toward You, or Upright. It applies to your mappings and to the motion the virtual controller reports, and the D-pad follows the same frame, so Up is up in the hold you are actually using.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>A shake as a source</summary>
-                        <div class="detail-body">Motion Shake reads how far the accelerometer’s magnitude departs from one g, which means it answers to a shake and ignores a tilt. It arrives as an ordinary axis between zero and one, so it can cross a threshold as a button, pull a trigger, or scale anything else that takes an analog source. A Nunchuk and the left half of a Joy-Con pair each get their own.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Motion into emulators</summary>
-                        <div class="detail-body">The built-in DSU / Cemuhook server broadcasts gyroscope and accelerometer on UDP port 26760 so emulators can use real motion for Splatoon, Wii titles, 3DS games, and anything else that asks for it. Every motion source PadForge reads feeds it: DualSense, DualShock 4, Switch Pro, Joy-Con, 2026 Steam Controller, DualShock 3 sixaxis, and Wii Motion Plus.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Motion from a stick, a trigger or a key</summary>
-                        <div class="detail-body">Motion Pitch, Yaw and Roll rows give a PlayStation, Nintendo or Valve virtual controller motion from any input. Speed turns it for as long as the stick is held. Angle, on pitch and roll, leans it as far as the stick is pushed and levels it when you let go.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Steer with the mouse</summary>
-                        <div class="detail-body"><b>Mouse Travel X</b> and <b>Mouse Travel Y</b> turn mouse movement into a position, the way a wheel holds one: the axis moves with the mouse and stays where you leave it, reaching full lock after <b>Travel to Full Lock</b>. <b>Steer</b> lets the mouse steer all the time, or only while a <b>Steer Input</b> is held, then either brings the wheel back to center or leaves it where it is. A <b>Center Mouse Steering</b> macro puts every Mouse Travel wheel on the virtual controller back at center, and with the mouse’s DPI set on the Devices page the travel also shows in centimeters.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>A Wii Remote as a light gun</summary>
-                        <div class="detail-body">Calibrate a Wii Remote to your screen from its Light Gun section on the Devices page: four targets, a press of B on each. The crosshair lands where the remote points, corrected for twist, and holds through a moment out of the sensor bar’s sight. A Namco GunCon 2 calibrates the same way.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>A touchpad that is more than a touchpad</summary>
-                        <div class="detail-body">Map a finger to mouse X/Y with per-axis sensitivity, invert, and a Trackpad pointer response that moves the cursor the way a laptop touchpad does. Anchor a virtual analog stick where your finger lands. Drop a wedge-thresholded D-pad on top. Pressure-sensitive pads expose per-finger pressure as sources, and <b>Swipe Haptics</b> tick the pad as a finger travels. <b>Click Haptics</b> plays a click when a touchpad is pressed in and again when it is let go, on the Steam Controllers, the Steam Deck, the DualSense, the DualShock 4 and SInput pads, so a Steam Deck’s pad gets the click it does not give while PadForge reads it. On a 2026 Steam Controller it plays only on presses the pad counts as clicks.</div>
-                    </details>
-                </div>
-            </div>
-            <div class="moment-media stage reveal" data-d="2">
-                <div class="rig"><div class="rig-in">
-                    <img class="zoom" src="assets/screenshot-gyro.jpg" width="2560" height="1528" alt="A PlayStation controller’s Motion &amp; Touch section: the Gyro card with calibration and its live readout, beside the Touchpad card" loading="lazy">
-                </div>
-                <div class="rig-chip" style="right:-3%; bottom:18%"><b>Real-world</b> <i>calibration</i></div>
-                </div>
-            </div>
-        </div>
+<!-- PadForge Embedded. The light runs along the cable as the reader scrolls. -->
+<section class="pi" id="embedded" aria-labelledby="pi-h">
+  <div class="pi-track" data-scene="run:.08-.8 screen:.72-.92">
+    <div class="pi-stage">
+      <div class="pi-copy">
+        <h2 id="pi-h">PadForge Embedded</h2>
+        <p class="t-1">PadForge on a Pi. <span>Nothing on your PC.</span></p>
+        <p class="t-lede">Your controllers go in. One cable comes out.</p>
+        <p class="actions"><a class="btn btn-steel" href="/embedded/">Meet PadForge Embedded</a></p>
+      </div>
+      <div class="pi-art">
+        <picture>
+          <source type="image/avif" srcset="/assets/embedded/cable-off-1000.avif 1000w, /assets/embedded/cable-off-1800.avif 1800w, /assets/embedded/cable-off-2880.avif 2880w" sizes="(max-width: 900px) 190vw, 100vw">
+          <img src="/assets/embedded/cable-off.jpg" width="1800" height="900" alt="A Raspberry Pi with two controllers beside it on a dark desk. One cable runs from it to a laptop, and light runs along the cable to the game on the laptop’s screen" loading="lazy">
+        </picture>
+        <picture class="pi-on" aria-hidden="true">
+          <source type="image/avif" srcset="/assets/embedded/cable-on-1000.avif 1000w, /assets/embedded/cable-on-1800.avif 1800w, /assets/embedded/cable-on-2880.avif 2880w" sizes="(max-width: 900px) 190vw, 100vw">
+          <img src="/assets/embedded/cable-on.jpg" width="1800" height="900" alt="" loading="lazy">
+        </picture>
+      </div>
     </div>
+  </div>
 </section>
 
-<div class="chapter chapter-ember">
-    <h2>REACH</h2>
-    <p>Across the room, across the house, across the network.</p>
-</div>
+<section class="chapters" id="chapters" aria-labelledby="ch-h">
+  <div class="wrap">
+    <h2 class="t-1 rise" id="ch-h">Every press, pull and turn.</h2>
+    <div class="tiles">
 
-<!-- ═══════════════ MOMENT: ANYWHERE ═══════════════ -->
-<section class="section section-alt" id="anywhere">
-    <div class="container">
-        <div class="section-head section-head-c">
-            <p class="kicker reveal">Anywhere</p>
-            <h2 class="display-l reveal" data-d="1">Open a browser.<br>Press buttons.</h2>
-            <p class="lede lede-center reveal" data-d="2">
-                PadForge runs a tiny web server. Any device with a browser on your Wi-Fi
-                loads it, picks one of ten controller layouts, and plays. Up to sixteen
-                phones at once, each a separate virtual pad. No app to install. A controller
-                paired to the phone, or a gaming handheld’s built-in pad, comes along through
-                the same page.
-            </p>
+      <article class="tile tile-remap">
+        <div class="tile-copy">
+          <h3>Remap anything</h3>
+          <p>Point any button, stick, pedal, key or note at any control your game reads. Layers, macros and menus put more on a controller than it has buttons for.</p>
+          <p class="more"><a href="/docs/features/mappings/">Mappings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
         </div>
-        <div class="shot-bleed stage reveal" data-d="1">
-            <div class="rig rig-soft"><div class="rig-in">
-                <img class="zoom" src="assets/screenshot-web-controller.jpg" width="1262" height="711" alt="The web controller’s Xbox 360 layout in a browser: both sticks, the D-pad, the four face buttons, Back, Start and Guide, the bumpers and triggers, and the Fullscreen and Motion buttons" loading="lazy">
-            </div>
-            <div class="rig-chip" style="left:3%; top:9%"><b>Ten layouts,</b> <i>a touchpad, and a builder</i></div>
-            </div>
-        </div>
+        <button type="button" class="shot" data-zoom="/assets/screenshot-controller.jpg">
+          <img src="/assets/screenshot-controller.jpg" srcset="/assets/shots/controller-800.avif 800w, /assets/shots/controller-1280.avif 1280w, /assets/shots/controller-1920.avif 1920w" sizes="(max-width: 900px) 92vw, 1180px" width="2560" height="1528" alt="The Mappings section of an Xbox controller in PadForge, with the controller’s picture and the sources of the control that is picked" loading="lazy">
+        </button>
+      </article>
 
-        <div class="trio reveal" data-d="2">
-            <figure class="stage">
-                <div class="rig rig-flat"><div class="rig-in">
-                    <img class="zoom" src="assets/screenshot-web-dualsense.jpg" width="1262" height="711" alt="The DualSense web controller in a browser, its lightbar lit blue around the touchpad" loading="lazy">
-                </div></div>
-                <figcaption><b>DualSense</b>The lightbar, live on the page.</figcaption>
-            </figure>
-            <figure class="stage">
-                <div class="rig rig-flat"><div class="rig-in">
-                    <img class="zoom" src="assets/screenshot-web-steamdeck.jpg" width="1262" height="711" alt="The Steam Deck web layout with both trackpads and the rear paddles" loading="lazy">
-                </div></div>
-                <figcaption><b>Steam Deck</b>Both trackpads, and L4 through R5.</figcaption>
-            </figure>
-            <figure class="stage">
-                <div class="rig rig-flat"><div class="rig-in">
-                    <img class="zoom" src="assets/screenshot-web-custom.jpg" width="1262" height="711" alt="The custom controller builder, arranging widgets on a blank pad" loading="lazy">
-                </div></div>
-                <figcaption><b>Build your own</b>Drag the widgets where your thumbs are.</figcaption>
-            </figure>
+      <article class="tile tile-feel">
+        <div class="tile-copy">
+          <h3>Feel it</h3>
+          <p>Rumble, haptics and adaptive triggers play on the controller you hold, and a wheel pushes back. A bass shaker takes the low end through your chair.</p>
+          <p class="more"><a href="/docs/features/force-feedback/">Force feedback<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
         </div>
-        <div class="details reveal" data-d="2" style="max-width:760px; margin-inline:auto">
-            <details class="detail">
-                <summary>Your phone’s gyro, as a controller stick</summary>
-                <div class="detail-body">The page reads the phone’s own gyroscope and accelerometer and streams them as motion, so tilting the handset aims. Browsers only hand out sensor data over a secure connection, so PadForge binds a self-signed certificate and serves the controller over HTTPS whenever it can. A QR code on the Web Controller page in Extras gets the phone there without anyone typing an address.</div>
-            </details>
-            <details class="detail">
-                <summary>Build a layout that fits your hands</summary>
-                <div class="detail-body">The custom builder starts from a blank pad and lets you place sticks, buttons, triggers, D-pads and touch surfaces anywhere on it, then save it. Layouts are stored with your settings, so the phone loads yours the next time it connects.</div>
-            </details>
-            <details class="detail">
-                <summary>Plain HTTP, behind an access code</summary>
-                <div class="detail-body">Some browsers refuse a self-signed certificate, and a tunnel brings its own. <b>Also Serve Plain HTTP</b> adds a second address for both, on its own port and guarded by a ten-character access code that its link and QR code carry. <b>This PC Only</b> keeps it to a tunnel running on the same PC.</div>
-            </details>
-            <details class="detail">
-                <summary>Your menus on the phone</summary>
-                <div class="detail-body">Web Menus shows a slot’s Touch Grid menus on a phone as pages of tiles, with emoji and picture icons. A tap fires the cell the way the overlay would, and the overlay stays out of the way on the PC.</div>
-            </details>
-            <details class="detail">
-                <summary>A controller on your touch screen</summary>
-                <div class="detail-body"><b>Touch Controller</b>, on the Extras page, draws a pad you build over the game on a touch screen: buttons, sticks, a D-pad, triggers and touch areas, each where you put it. <b>New Pad</b> starts one from the Full Gamepad, Racing Pad or Handheld Pad starter and opens <b>Arrange</b> on the screen it plays on. A touch on the pad goes to PadForge, a touch anywhere else goes to the window below, and the game keeps the focus. The pad is the Touch Controller row on the Devices page, mapped like any controller, and each profile picks the pad it shows. It shows over windowed and borderless games. A game in exclusive full screen hides it.</div>
-            </details>
-            <details class="detail">
-                <summary>Your stream’s chat, at the controls</summary>
-                <div class="detail-body">Turn on Read Twitch Chat on the Twitch Chat page in Extras and a viewer’s !a presses whatever !a is mapped to on the Twitch Chat row of the Devices page. Assign that row to a slot like any controller, and add your own words beside the sixteen preset ones. Viewers take turns with !claim and skip a command with !skip, only the newest 20 commands wait in line, and the plain HTTP address gives OBS a picture of the controller for the broadcast. PadForge reads chat without signing in and never posts in it.</div>
-            </details>
-            <details class="detail">
-                <summary>Share controllers across your PCs</summary>
-                <div class="detail-body">Remote Link shares devices between PadForge PCs, on your network or across the internet. A controller, wheel, or HOTAS plugged into one PC drives a game on another, both directions at once, and the feedback comes home: rumble, force feedback, adaptive triggers, lightbar, player LEDs, and the controller speaker all play on the physical device wherever it lives. Pair once with a six-digit code on your network, or an eight-character single-use code over the internet. No VPN, no port forwarding. Trusted PCs reconnect on their own. A gamepad-only switch keeps a paired PC away from your keyboard, mouse, and macros.</div>
-            </details>
-            <details class="detail">
-                <summary>A MIDI keyboard as a controller</summary>
-                <div class="detail-body">PadForge reads MIDI input devices as mapping sources. Notes, Control Change knobs, pitch bend, and encoder dials from a MIDI keyboard or pad controller bind like any button or axis, so a piano key can press A and a mod wheel can pull a trigger. It rides the same MIDI API the MIDI virtual controller uses, with no bridge software.</div>
-            </details>
-            <details class="detail">
-                <summary>MIDI out, from a gamepad</summary>
-                <div class="detail-body">Map sticks to Control Change messages. Map buttons to Note On / Note Off. Set velocity per slot. Through Windows MIDI Services, PadForge creates a real Windows MIDI endpoint that DAWs (Ableton Live, FL Studio, Reaper), VJ tools, and stage lighting apps can subscribe to. No loopMIDI bridge. Where Windows MIDI Services does not run, PadForge uses the legacy MIDI API, which cannot create a port, so each slot sends to an existing port you pick on its page.</div>
-            </details>
-            <details class="detail">
-                <summary>Launchers, scripts and assistants</summary>
-                <div class="detail-body">Turn on <b>Allow Outside Programs</b> on the Automation page in Extras and other programs can work with PadForge, each up to the <b>Level</b> you set. <b>Commands</b> switches profiles, starts and stops the engine and turns virtual controllers on and off. <b>Read</b> adds devices, mappings, profiles and settings, and the inputs of every device as they happen, keys included. <b>Send Inputs</b> adds devices a program drives itself, and <b>Change Settings</b> adds what you can change on the pages. A program that wants more than Commands asks you once. Playnite, LaunchBox or a batch file switches a profile by running PadForge.exe with --profile and its name, and the profile holds until the program releases it or you switch yourself. The Scripts card installs PadForge’s library for AutoHotkey v2, Python or PowerShell, and the Assistants card adds PadForge, with its skill, to an assistant program on this PC. The Plugins page runs programs that add devices of their own, each shown with its signer and its SHA-256 before it runs with PadForge’s administrator rights, and its built-in Test Controller moves by itself so a mapping can be tried with no hardware. <b>Record a Problem</b>, on the Diagnostics card in Settings, records what PadForge sees while a problem happens, and you read the recording before you save it.</div>
-            </details>
-            <details class="detail">
-                <summary>A polling rate picked for your PC, and per game</summary>
-                <div class="detail-body">The polling rate is one of eight levels, from <b>Power saver</b> at 125 Hz to <b>Maximum</b> at 10,000 Hz, or a custom rate from 60 Hz up. The first time the engine runs, PadForge times its own passes on your PC and picks the fastest level up to <b>Responsive</b>, 1,000 Hz, whose passes take at most half a percent of the whole processor, and <b>Pick again</b> times it again. A profile can set a level or a rate of its own in its dialog, which applies while the profile is active, with every other profile falling back to the global value. Settings names the profile in charge under the rate. Windows wakes the engine about every half millisecond, so above 2,000 Hz several passes run at each wake, and the setting’s tooltip gives your PC’s own wake rate. Nothing restarts on a switch, because the loop recomputes its target every cycle.</div>
-            </details>
-            <details class="detail">
-                <summary>Less work while nothing moves</summary>
-                <div class="detail-body">While PadForge’s window is hidden, an Xbox virtual controller whose mappings read plain buttons and axes keeps its last result when none of them moved, instead of mapping the same input again, and Windows stops sending mouse input to PadForge while no mapping, macro, menu or program reads a mouse. The first input that changes runs the mappings again, and a mapping that starts to read a mouse brings mouse input back on that pass.</div>
-            </details>
-            <details class="detail">
-                <summary>Overlays while you play, through RivaTuner too</summary>
-                <div class="detail-body">The <b>Overlays</b> page in Extras shows a menu while it is open, a shift layer’s name, a profile change, the virtual controllers turning on or off, and a device’s name when it connects or disconnects. A connect names the virtual controllers the device drives, and the <b>Unmapped Device Overlay</b> names a device no virtual controller uses, for the <b>Device Kinds</b> you pick. <b>Duration and Output</b> sets how long they stay and where they draw: in <b>PadForge’s Window</b>, inside the game through <b>RivaTuner</b> Statistics Server, or <b>Both</b>. RivaTuner has to be running with its on-screen display on for the game, since PadForge does not start it, and the Menu Overlay always shows in PadForge’s window. The RivaTuner output has run in RivaTuner’s desktop overlay, and not yet in a game in exclusive full screen. Every setting on the page is saved in the profile.</div>
-            </details>
-            <details class="detail">
-                <summary>A crosshair and a scope over any game</summary>
-                <div class="detail-body"><b>Crosshair</b> and <b>Magnifier</b> are tiles on the Extras page. Crosshair shows up to ten crosshairs over your game, each a cross, a circle, a dot or a picture of your own, with its color, outline and rotation. Magnifier is a lens like a sniper scope, the whole display zoomed in, or a spotlight that darkens the rest, from 1.25 to 16 times. Macros show and hide either one, and <b>Magnifier (While Held)</b> shows the lens only while a button is held, for aiming down sights. A game in exclusive full screen hides the crosshairs, the lens and the spotlight, so run it windowed or borderless.</div>
-            </details>
-            <details class="detail">
-                <summary>Local co-op without limits</summary>
-                <div class="detail-body">Sixteen slots, and XInput’s four-pad ceiling stops being your ceiling: slots beyond four present as DirectInput or as other virtual shapes, so a room full of players all land in the same game. Every slot carries its own profile, its own layers, and its own feedback routing.</div>
-            </details>
+        <picture class="tile-art">
+          <source type="image/avif" srcset="/assets/chapters/feel-900.avif 900w, /assets/chapters/feel-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 660px">
+          <img src="/assets/chapters/feel.jpg" width="1600" height="1000" alt="A white DualSense from the front and left with its right trigger pulled half way" loading="lazy">
+        </picture>
+      </article>
+
+      <article class="tile tile-aim">
+        <div class="tile-copy">
+          <h3>Aim with motion</h3>
+          <p>Turn the controller and the view turns with it. Flick Stick takes the wide turns, and your hands do the fine ones.</p>
+          <p class="more"><a href="/docs/guides/gyro/">Gyro aiming<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
         </div>
+        <picture class="tile-art">
+          <source type="image/avif" srcset="/assets/chapters/aim-900.avif 900w, /assets/chapters/aim-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 660px">
+          <img src="/assets/chapters/aim.jpg" width="1600" height="1000" alt="A controller turning in the air, with two fainter pictures of itself behind it" loading="lazy">
+        </picture>
+      </article>
+
+      <article class="tile tile-light">
+        <picture class="tile-art">
+          <source type="image/avif" srcset="/assets/chapters/light-900.avif 900w, /assets/chapters/light-1600.avif 1600w, /assets/chapters/light-2560.avif 2560w" sizes="(max-width: 900px) 140vw, 1312px">
+          <img src="/assets/chapters/light.jpg" width="1600" height="750" alt="A keyboard, a mouse, a headset and a DualSense on a dark desk, all lit by one color that runs across them" loading="lazy">
+        </picture>
+        <div class="tile-copy">
+          <h3>Light that follows the game</h3>
+          <p>The color a game gives your controller lights your keyboard, mouse and headset too. PadForge drives <span data-fact="rgb">1,575</span> RGB devices by itself.</p>
+          <p class="more"><a href="/docs/features/lighting/">Lighting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+        </div>
+      </article>
+
+      <article class="tile tile-profile">
+        <div class="tile-copy">
+          <h3>One profile per game</h3>
+          <p>Bring a game to the front and its profile loads with it. Leave it and your usual setup is back.</p>
+          <p class="more"><a href="/docs/guides/profiles/">Profiles<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+        </div>
+        <button type="button" class="shot" data-zoom="/assets/screenshot-profiles.jpg">
+          <img src="/assets/screenshot-profiles.jpg" srcset="/assets/shots/profiles-800.avif 800w, /assets/shots/profiles-1280.avif 1280w, /assets/shots/profiles-1920.avif 1920w" sizes="(max-width: 900px) 92vw, 640px" width="2560" height="1528" alt="The Profiles page in PadForge: a card for each profile, starter profiles and automatic switching" loading="lazy">
+        </button>
+      </article>
+
+      <article class="tile tile-web">
+        <div class="tile-copy">
+          <h3>A phone is a controller too</h3>
+          <p>Open a page on a phone and it is a controller for your PC, and <span data-fact="phones">16</span> can play at once. Draw a layout of your own if you like.</p>
+          <p class="more"><a href="/docs/guides/web-controller/">Web Controller<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+        </div>
+        <button type="button" class="shot" data-zoom="/assets/screenshot-web-dualsense.jpg">
+          <img src="/assets/screenshot-web-dualsense.jpg" srcset="/assets/shots/web-dualsense-800.avif 800w, /assets/shots/web-dualsense-1280.avif 1280w, /assets/shots/web-dualsense-1920.avif 1920w" sizes="(max-width: 900px) 92vw, 640px" width="2560" height="1184" alt="The web controller’s DualSense layout, as a phone shows it" loading="lazy">
+        </button>
+      </article>
+
     </div>
+  </div>
 </section>
 
-<!-- ═══════════════ COMPARE ═══════════════ -->
-<section class="section" id="compare">
-    <div class="container">
-        <div class="section-head section-head-c">
-            <p class="kicker reveal">Compare</p>
-            <h2 class="display-l reveal" data-d="1">How PadForge stacks up.</h2>
-            <p class="lede lede-center reveal" data-d="2">
-                Against the tools people usually reach for. Every row is a capability you
-                can check yourself.
-            </p>
-        </div>
-        <div class="cmp-wrap reveal" data-d="1">
-            <div class="cmp-scroll">
-                <table class="cmp">
-                    <thead>
-                        <tr>
-                            <th scope="col">Capability</th>
-                            <th scope="col" class="us">PadForge</th>
-                            <th scope="col">reWASD</th>
-                            <th scope="col">DS4Windows</th>
-                            <th scope="col">Steam Input</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Price</td><td class="us">Free, no paywall</td><td>Paid, per-feature</td><td>Free</td><td>Free</td></tr>
-                        <tr><td>Virtual controllers at once</td><td class="us">16</td><td>4</td><td>4</td><td>1 per physical pad</td></tr>
-                        <tr><td>Virtual controller shapes</td><td class="us">Xbox, PlayStation, Nintendo, Steam, SInput, VR, MIDI, keyboard + mouse, custom HID</td><td>Xbox 360, Xbox One, DualShock 4, Switch Pro, DualShock 3</td><td>Xbox, DualShock 4</td><td>Xbox</td></tr>
-                        <tr><td>Wheel force feedback, native protocol</td><td class="us">Yes, with centering from a car’s steering</td><td>No</td><td>No</td><td>No</td></tr>
-                        <tr><td>Controller speaker as an audio output</td><td class="us">Yes</td><td>No</td><td>No</td><td>No</td></tr>
-                        <tr><td>Phone as a controller, no app</td><td class="us">Yes, 16 at once</td><td>No</td><td>No</td><td>No</td></tr>
-                        <tr><td>Share a controller between PCs</td><td class="us">Yes, with feedback</td><td>No</td><td>No</td><td>Remote Play only</td></tr>
-                        <tr><td>MIDI in and MIDI out</td><td class="us">Yes</td><td>No</td><td>No</td><td>No</td></tr>
-                        <tr><td>Buttons a handheld PC hides from Windows</td><td class="us">Learned by pressing them</td><td>Original ROG Ally paddles and some AYANEO 2S buttons unsupported</td><td>No</td><td>Unverified</td></tr>
-                        <tr><td>Gyro to mouse and stick</td><td class="us">Yes, Steam Input parity</td><td>Yes, since 5.3</td><td>Yes</td><td>Yes</td></tr>
-                        <tr><td>Works outside Steam</td><td class="us">Yes</td><td>Yes</td><td>Yes</td><td>Steam games only</td></tr>
-                        <tr><td>Source available</td><td class="us">Yes, CC BY-NC-SA</td><td>No</td><td>Yes</td><td>No</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        <div class="spec-cta reveal" data-d="2" style="margin-top:2.5rem">
-            <div>
-                <h3>The full specification</h3>
-                <p>Every capability PadForge ships, grouped and stated plainly, including the complete comparison table.</p>
-            </div>
-            <a href="specs.html" class="btn btn-ghost">View specifications</a>
-        </div>
+<section class="own" id="devicecheck" aria-labelledby="own-h">
+  <div class="wall" aria-hidden="true"><div class="wall-row" id="wallA"></div></div>
+  <div class="wrap own-mid">
+    <h2 class="t-1" id="own-h">Works with what you own.</h2>
+    <p class="t-lede">PadForge knows <span data-fact="devices">2,721</span> devices by name: pads, wheels, pedals, flight sticks, light guns and more. Type yours.</p>
+    <div class="find">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <label class="vh" for="dcq">Search for your device</label>
+      <input id="dcq" type="search" autocomplete="off" spellcheck="false" placeholder="G29, DualSense, Warthog…">
     </div>
+    <div id="dcout" class="found" role="status" aria-live="polite"></div>
+    <p class="more own-more"><a href="/docs/devices/supported/">The whole list<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+  </div>
+  <div class="wall" aria-hidden="true"><div class="wall-row wall-back" id="wallB"></div></div>
 </section>
 
-<!-- ═══════════════ GALLERY ═══════════════ -->
-<section class="section section-alt" id="screenshots">
-    <div class="container-wide">
-        <div class="section-head section-head-c">
-            <p class="kicker reveal">PadForge 6</p>
-            <h2 class="display-l reveal" data-d="1">Built to be lived in.</h2>
-            <p class="lede lede-center reveal" data-d="2">
-                PadForge 6 rebuilds every page around what you do first. Home replaces
-                the Dashboard, the services are tiles on Extras, a controller’s tabs become
-                six sections, and Ctrl+K finds any setting. No setting is removed.
-            </p>
-        </div>
-        <div class="gal">
-            <figure class="reveal"><img class="zoom" src="assets/screenshot-dashboard.jpg" width="2560" height="1528" alt="PadForge’s Home page: the engine’s card, a card for each virtual controller with a picture of its controller, and the extras in use" loading="lazy"><figcaption><b>Home</b>The engine, and a card for each controller.</figcaption></figure>
-            <figure class="reveal" data-d="1"><img class="zoom" src="assets/screenshot-home-first-run.jpg" width="2560" height="1528" alt="Home on a first run with no controller: the question What should games see?, with Xbox, PlayStation and Keyboard + Mouse to pick from" loading="lazy"><figcaption><b>First run</b>One click makes the first controller.</figcaption></figure>
-            <figure class="reveal" data-d="2"><img class="zoom" src="assets/screenshot-extras-catalog.jpg" width="2560" height="1528" alt="The Extras page: twelve tiles in three groups, More Ways to Play, Send It Elsewhere and On Screen, each with its switch" loading="lazy"><figcaption><b>Extras</b>Every optional feature, one tile each.</figcaption></figure>
-            <figure class="reveal"><img class="zoom" src="assets/screenshot-search.jpg" width="2560" height="1528" alt="Search open on the word trigger: settings, a page and actions, each with where it lives" loading="lazy"><figcaption><b>Search</b>Ctrl+K finds any setting, page or action.</figcaption></figure>
-            <figure class="reveal" data-d="1"><img class="zoom" src="assets/screenshot-crosshair.jpg" width="2560" height="1528" alt="The Crosshair page in Extras: Crosshair 1 with its preview, style, size, color, outline and rotation" loading="lazy"><figcaption><b>Crosshair</b>Up to ten, over any game.</figcaption></figure>
-            <figure class="reveal" data-d="2"><img class="zoom" src="assets/screenshot-magnifier.jpg" width="2560" height="1528" alt="The Magnifier page in Extras: the Lens mode with its zoom, shape, size and border" loading="lazy"><figcaption><b>Magnifier</b>A lens, a full-screen zoom or a spotlight.</figcaption></figure>
-            <figure class="reveal"><img class="zoom" src="assets/screenshot-macros.jpg" width="2560" height="1528" alt="An Xbox controller’s Macros &amp; Menus section: the Quick Combo macro with its When line and four numbered steps" loading="lazy"><figcaption><b>Macros</b>Record, edit, and fire on conditions.</figcaption></figure>
-            <figure class="reveal" data-d="1"><img class="zoom" src="assets/screenshot-lighting.jpg" width="2560" height="1528" alt="A PlayStation controller’s Lights &amp; Sound section: the Lighting card beside the Audio card with its crossfeed and parametric EQ" loading="lazy"><figcaption><b>Lighting</b>Fifteen modes, audio-reactive included.</figcaption></figure>
-            <figure class="reveal" data-d="2"><img class="zoom" src="assets/screenshot-devices.jpg" width="2560" height="1528" alt="The Devices page: devices listed by kind, with a DualSense picked and its panel of picture, link, Used By and Test Inputs" loading="lazy"><figcaption><b>Devices</b>Everything plugged in, identified.</figcaption></figure>
-            <figure class="reveal"><img class="zoom" src="assets/screenshot-profiles.jpg" width="2560" height="1528" alt="The Profiles page: a card for each profile, the drop tile, Starter Profiles, and the Automatic Switching, Shortcuts and External Control cards" loading="lazy"><figcaption><b>Profiles</b>Per game, switched automatically.</figcaption></figure>
-            <figure class="reveal" data-d="1"><img class="zoom" src="assets/screenshot-bass-shakers.jpg" width="2560" height="1528" alt="The Bass Shakers card with More open: output device, channels, gain, and a tone for each motor and trigger" loading="lazy"><figcaption><b>Bass shakers</b>Rumble you can sit on, a tone for each motor.</figcaption></figure>
-            <figure class="reveal" data-d="2"><img class="zoom" src="assets/screenshot-remote-link.jpg" width="2560" height="1528" alt="The Remote Link page in Extras, with More open on Auto-Reconnect, the port, Pairing Identity and Connect by Address" loading="lazy"><figcaption><b>Remote Link</b>A pad on one PC, a game on another.</figcaption></figure>
-            <figure class="reveal"><img class="zoom" src="assets/screenshot-lighting-peripheral.jpg" width="2560" height="1528" alt="An Xbox controller’s Lights &amp; Sound section with a Logitech G502 HERO picked: its Lighting card and Lighting Control" loading="lazy"><figcaption><b>Mice and keyboards</b>Lit by their virtual controller.</figcaption></figure>
-            <figure class="reveal" data-d="1"><img class="zoom" src="assets/screenshot-settings-handheld-buttons.jpg" width="2560" height="1528" alt="The Hardware Support card in Settings, with Enable Handheld PC Buttons among the hardware switches" loading="lazy"><figcaption><b>Handheld buttons</b>Learned once, then mapped.</figcaption></figure>
-            <figure class="reveal" data-d="2"><img class="zoom" src="assets/screenshot-profiles-external-control.jpg" width="2560" height="1528" alt="The Profiles page with the External Control card and its Allow External Control by Launchers and Scripts switch" loading="lazy"><figcaption><b>External control</b>A launcher switches the profile.</figcaption></figure>
-            <figure class="reveal"><img class="zoom" src="assets/screenshot-devices-quick-charge.jpg" width="2560" height="1528" alt="A DualSense picked on the Devices page: its Settings card with Hide from Games (HidHide), Idle Disconnect and Disconnect Bluetooth When Plugged In over USB" loading="lazy"><figcaption><b>Charging</b>The cable takes over from the radio.</figcaption></figure>
-            <figure class="reveal" data-d="1"><img class="zoom" src="assets/screenshot-pad-extended-steam-deck.jpg" width="2560" height="1528" alt="An Extended controller on the Steam Deck Controller (Composite) preset, with the Steam Deck in the 3D picture" loading="lazy"><figcaption><b>Steam Deck</b>Valve’s identity, and both trackpads.</figcaption></figure>
-            <figure class="reveal" data-d="2"><img class="zoom" src="assets/screenshot-pad-extended-steam-controller.jpg" width="2560" height="1528" alt="An Extended controller on the Steam Controller (2026) preset, with the 2026 Steam Controller in the 3D picture" loading="lazy"><figcaption><b>Steam Controller</b>Both generations, meshed from Valve’s CAD.</figcaption></figure>
-            <figure class="reveal"><img class="zoom" src="assets/screenshot-dashboard-head-tracking.jpg" width="2560" height="1528" alt="The Head Tracking page in Extras: its switch, the Sources and Range cards, and More open on the UDP port and Per-Axis Range" loading="lazy"><figcaption><b>Head tracking</b>OpenTrack, FreeTrack and OpenXR, as six axes.</figcaption></figure>
-            <figure class="reveal" data-d="1"><img class="zoom" src="assets/screenshot-pad-gyro-grip.jpg" width="2560" height="1528" alt="An Extended controller’s Motion &amp; Touch section with a Wii Remote: the Grip card on Pointing above the Engage card" loading="lazy"><figcaption><b>Grip</b>Four ways to hold a Wii Remote.</figcaption></figure>
-            <figure class="reveal" data-d="2"><img class="zoom" src="assets/screenshot-devices-analog-keyboard.jpg" width="2560" height="1528" alt="The Devices page with a Razer Huntsman V3 Pro picked: an analog keyboard and its Key Depth test" loading="lazy"><figcaption><b>Analog keyboards</b>Every key, with its depth.</figcaption></figure>
-            <figure class="reveal"><img class="zoom" src="assets/screenshot-mapping-rapid-trigger.jpg" width="2560" height="1528" alt="An Xbox controller’s Right Trigger row under the picture: a source with the Distance slider Rapid Trigger uses" loading="lazy"><figcaption><b>Rapid Trigger</b>Presses on movement, not at a fixed point.</figcaption></figure>
-            <figure class="reveal" data-d="1"><img class="zoom" src="assets/screenshot-mapping-motion-rows.jpg" width="2560" height="1528" alt="A PlayStation controller’s Motion Roll row under the picture: two shoulder sources on Speed, with Top Speed and Start Speed" loading="lazy"><figcaption><b>Motion rows</b>Turn or lean the pad from a stick.</figcaption></figure>
-            <figure class="reveal" data-d="2"><img class="zoom" src="assets/screenshot-devices-light-gun.jpg" width="2560" height="1528" alt="A Wii Remote picked on the Devices page: its Settings card with the Gun Calibration row" loading="lazy"><figcaption><b>Light gun</b>Aim where the Wii Remote points.</figcaption></figure>
-            <figure class="reveal"><img class="zoom" src="assets/screenshot-dashboard-web-plain.jpg" width="2560" height="1528" alt="The Web Controller page in Extras with More open: Also Serve Plain HTTP on, its port, the access code and the plain HTTP address with its QR code" loading="lazy"><figcaption><b>Plain HTTP</b>A second address, behind a code.</figcaption></figure>
-            <figure class="reveal" data-d="1"><img class="zoom" src="assets/screenshot-playstation-ds3.jpg" width="2560" height="1528" alt="A PlayStation controller on the DualShock 3 (SIXAXIS) preset, with the DualShock 3 in the 3D picture" loading="lazy"><figcaption><b>DualShock 3</b>Its own model, and its pressure.</figcaption></figure>
-        </div>
+<section class="import wrap" id="import" aria-labelledby="im-h">
+  <div class="import-copy">
+    <h2 class="t-1" id="im-h">Bring your profiles.</h2>
+    <p class="t-lede">PadForge reads reWASD, DS4Windows and DSX profiles, and the layouts of Steam’s community. You see every binding before anything changes.</p>
+    <p class="more"><a href="/docs/guides/profile-import/">How the import works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+  </div>
+  <button type="button" class="shot rise" data-zoom="/assets/screenshot-import-preview.jpg">
+    <img src="/assets/screenshot-import-preview.jpg" srcset="/assets/shots/import-preview-800.avif 800w, /assets/shots/import-preview-1280.avif 1280w, /assets/shots/import-preview-1920.avif 1920w" sizes="(max-width: 900px) 92vw, 780px" width="2560" height="1528" alt="The preview of an imported reWASD config in PadForge: every binding with its status, before the import" loading="lazy">
+  </button>
+  <details class="fold compare" id="compare">
+    <summary>PadForge beside reWASD, DS4Windows and Steam Input</summary>
+    <div class="cmp-scroll" tabindex="0" role="region" aria-label="Comparison table">
+      <table class="cmp">
+        <thead><tr><th scope="col">Capability</th><th scope="col" class="us">PadForge</th><th scope="col">reWASD</th><th scope="col">DS4Windows</th><th scope="col">Steam Input</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td class="us">Free, no paywall</td><td>Paid, per-feature</td><td>Free</td><td>Free</td></tr>
+          <tr><th scope="row">Virtual controllers at once</th><td class="us" data-fact="slots">16</td><td>4</td><td>4</td><td>1 per physical pad</td></tr>
+          <tr><th scope="row">Virtual controller shapes</th><td class="us">Xbox, PlayStation, Nintendo, Steam, SInput, VR, MIDI, keyboard + mouse, custom HID</td><td>Xbox 360, Xbox One, DualShock 4, Switch Pro, DualShock 3</td><td>Xbox, DualShock 4</td><td>Xbox</td></tr>
+          <tr><th scope="row">Wheel force feedback, native protocol</th><td class="us">Yes, with centering from a car’s steering</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><th scope="row">Controller speaker as an audio output</th><td class="us">Yes</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><th scope="row">Phone as a controller, no app</th><td class="us">Yes, 16 at once</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><th scope="row">Share a controller between PCs</th><td class="us">Yes, with feedback</td><td>No</td><td>No</td><td>Remote Play only</td></tr>
+          <tr><th scope="row">MIDI in and MIDI out</th><td class="us">Yes</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><th scope="row">Buttons a handheld PC hides from Windows</th><td class="us">Learned by pressing them</td><td>Original ROG Ally paddles and some AYANEO 2S buttons unsupported</td><td>No</td><td>Unverified</td></tr>
+          <tr><th scope="row">Gyro to mouse and stick</th><td class="us">Yes, Steam Input parity</td><td>Yes, since 5.3</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Works outside Steam</th><td class="us">Yes</td><td>Yes</td><td>Yes</td><td>Steam games only</td></tr>
+          <tr><th scope="row">Source available</th><td class="us">Yes, CC BY-NC-SA</td><td>No</td><td>Yes</td><td>No</td></tr>
+        </tbody>
+      </table>
     </div>
+    <p class="cmp-more"><a href="/specs.html#comparison">The full comparison is on the specifications page.</a></p>
+  </details>
 </section>
 
-<!-- ═══════════════ WHAT PEOPLE SAY ═══════════════ -->
-<section class="section" id="reviews">
-    <div class="container">
-        <div class="section-head section-head-c">
-            <p class="kicker reveal">Reviews</p>
-            <h2 class="display-l reveal" data-d="1">What people say.</h2>
-            <p class="lede lede-center reveal" data-d="2">Reviewers and players, in their own words.</p>
-        </div>
-        <div class="quotes reveal" data-d="1">
-            <figure class="quote">
-                <blockquote cite="https://www.softpedia.com/get/Gaming-Related/PadForge.shtml"><p>“[PadForge] shines best in its incredibly vast range of supported controller types. […] A masterclass in terms of input customization.”</p></blockquote>
-                <figcaption><img class="quote-badge" src="assets/softpedia-excellent-editors-review-award.png" width="265" height="175" alt=""><span><b>Roberto Zamfir</b>, Softpedia. Editor’s Pick, rated 5/5. <a href="https://www.softpedia.com/get/Gaming-Related/PadForge.shtml" target="_blank" rel="noopener">The editor’s review</a></span></figcaption>
-            </figure>
-            <figure class="quote">
-                <blockquote cite="https://www.neatnettricks.com/padforge-review/"><p>“PadForge is a strong free option when your controller and game expect different inputs. It combines remapping with feedback controls, per-game profiles and phone-based controllers.”</p></blockquote>
-                <figcaption><img src="assets/reviews/neatnettricks.png" width="192" height="192" alt=""><span><b>Mike Thaxton</b>, Neat Net Tricks. <a href="https://www.neatnettricks.com/padforge-review/" target="_blank" rel="noopener">The review</a></span></figcaption>
-            </figure>
-            <figure class="quote">
-                <blockquote cite="https://www.insertmorecoins.es/en/padforge-pc-controller-emulator/"><p>“PadForge fits perfectly into any modern or retro gaming setup, becoming an essential tool for solving controller compatibility problems in Windows.”</p></blockquote>
-                <figcaption><img src="assets/reviews/insertmorecoins.png" width="192" height="192" alt=""><span><b>InsertMoreCoins</b>. <a href="https://www.insertmorecoins.es/en/padforge-pc-controller-emulator/" target="_blank" rel="noopener">The guide</a></span></figcaption>
-            </figure>
-            <figure class="quote">
-                <blockquote cite="https://www.insertmorecoins.es/en/padforge-pc-controller-emulator/"><p>“Unlike older options that have become outdated, PadForge stands out by bringing everything together under a single interactive and feature-rich interface.”</p></blockquote>
-                <figcaption><img src="assets/reviews/insertmorecoins.png" width="192" height="192" alt=""><span><b>InsertMoreCoins</b>. <a href="https://www.insertmorecoins.es/en/padforge-pc-controller-emulator/" target="_blank" rel="noopener">The guide</a></span></figcaption>
-            </figure>
-            <figure class="quote">
-                <blockquote cite="https://github.com/hifihedgehog/PadForge/discussions/601"><p>“Congratulations on releasing the most comprehensive, detailed and polished controller manager out there.”</p></blockquote>
-                <figcaption><img class="quote-avatar" src="assets/reviews/gh-kidimbwi.png" width="96" height="96" alt=""><span><b>kidimbwi</b>, on GitHub. <a href="https://github.com/hifihedgehog/PadForge/discussions/601" target="_blank" rel="noopener">The discussion</a></span></figcaption>
-            </figure>
-            <figure class="quote">
-                <blockquote cite="https://github.com/hifihedgehog/PadForge/discussions/509#discussioncomment-18921528"><p>“The best remapper ever.”</p></blockquote>
-                <figcaption><img class="quote-avatar" src="assets/reviews/gh-evenent.png" width="96" height="96" alt=""><span><b>eVenent</b>, on GitHub. <a href="https://github.com/hifihedgehog/PadForge/discussions/509#discussioncomment-18921528" target="_blank" rel="noopener">The discussion</a></span></figcaption>
-            </figure>
-            <figure class="quote">
-                <blockquote cite="https://github.com/hifihedgehog/PadForge/discussions/509"><p>“Please, put this software on Microsoft Store or Steam, that would be amazing and I would pay for that for sure!”</p></blockquote>
-                <figcaption><img class="quote-avatar" src="assets/reviews/gh-cirozao.png" width="96" height="96" alt=""><span><b>cirozao</b>, on GitHub. <a href="https://github.com/hifihedgehog/PadForge/discussions/509" target="_blank" rel="noopener">The discussion</a></span></figcaption>
-            </figure>
-            <figure class="quote">
-                <blockquote cite="https://github.com/hifihedgehog/PadForge/discussions/507#discussioncomment-19173951"><p>“It works perfectly and finally gamepanels are useful again.”</p></blockquote>
-                <figcaption><img class="quote-avatar" src="assets/reviews/gh-evenent.png" width="96" height="96" alt=""><span><b>eVenent</b>, on the keyboard LCD panel support. <a href="https://github.com/hifihedgehog/PadForge/discussions/507#discussioncomment-19173951" target="_blank" rel="noopener">The discussion</a></span></figcaption>
-            </figure>
-            <figure class="quote">
-                <blockquote cite="https://github.com/hifihedgehog/PadForge/discussions/484#discussioncomment-18732134"><p>“Wow that was impressively fast, thanks for that huge work.”</p></blockquote>
-                <figcaption><img class="quote-avatar" src="assets/reviews/gh-aguxone.png" width="96" height="96" alt=""><span><b>aguxone</b>, on the Wii Remote light gun mapping. <a href="https://github.com/hifihedgehog/PadForge/discussions/484#discussioncomment-18732134" target="_blank" rel="noopener">The discussion</a></span></figcaption>
-            </figure>
-            <figure class="quote">
-                <blockquote cite="https://github.com/hifihedgehog/PadForge/discussions/593"><p>“Awesome .NET 10 + SDL3 work.”</p></blockquote>
-                <figcaption><img class="quote-avatar" src="assets/reviews/gh-amjadaayd.png" width="96" height="96" alt=""><span><b>AmjadAAYD</b>, a developer, on GitHub. <a href="https://github.com/hifihedgehog/PadForge/discussions/593" target="_blank" rel="noopener">The discussion</a></span></figcaption>
-            </figure>
-            <figure class="quote">
-                <blockquote cite="https://x.com/kite_VR_noe/status/2087142100580348362"><p>“I had given up, but I finally found an app that reliably turns my Fanatec wheel into XInput, and the pedals combine with it too. x360ce and XOutput wouldn’t recognize it or were unstable.”</p></blockquote>
-                <figcaption><img class="quote-avatar" src="assets/reviews/x-kite_vr_noe.png" width="96" height="96" alt=""><span><b>Sugary Noe</b>, on X. Translated from Japanese. <a href="https://x.com/kite_VR_noe/status/2087142100580348362" target="_blank" rel="noopener">The post</a></span></figcaption>
-            </figure>
-            <figure class="quote">
-                <blockquote cite="https://x.com/kite_VR_noe/status/2087238860770271690"><p>“A wheel that always vibrates with the game’s low tones feels fresh. The steering gets heavy at full lock, too. Wonderful.”</p></blockquote>
-                <figcaption><img class="quote-avatar" src="assets/reviews/x-kite_vr_noe.png" width="96" height="96" alt=""><span><b>Sugary Noe</b>, playing OutRun in Shenmue II. Translated from Japanese. <a href="https://x.com/kite_VR_noe/status/2087238860770271690" target="_blank" rel="noopener">The post</a></span></figcaption>
-            </figure>
-            <figure class="quote">
-                <blockquote cite="https://x.com/kite_VR_noe/status/2087362177867092256"><p>“I tried an Xbox 360 pad and it didn’t vibrate at all, not even in Yakuza 0’s OutRun. That makes PadForge’s ability stand out.”</p></blockquote>
-                <figcaption><img class="quote-avatar" src="assets/reviews/x-kite_vr_noe.png" width="96" height="96" alt=""><span><b>Sugary Noe</b>, on X. Translated from Japanese. <a href="https://x.com/kite_VR_noe/status/2087362177867092256" target="_blank" rel="noopener">The post</a></span></figcaption>
-            </figure>
-            <figure class="quote">
-                <blockquote cite="https://x.com/kite_VR_noe/status/2092537764411834546"><p>“It ran in Xenia Canary without a hitch, and my X52 Pro and rudder pedals worked too. PadForge is just too good.”</p></blockquote>
-                <figcaption><img class="quote-avatar" src="assets/reviews/x-kite_vr_noe.png" width="96" height="96" alt=""><span><b>Sugary Noe</b>, on X. Translated from Japanese. <a href="https://x.com/kite_VR_noe/status/2092537764411834546" target="_blank" rel="noopener">The post</a></span></figcaption>
-            </figure>
-            <figure class="quote">
-                <blockquote cite="https://x.com/kite_VR_noe/status/2104392793175265422"><p>“PadForge updated, and my Super Bike controller vibrates now! It even adds vibration from the stick’s tilt or any input I choose. Super Night Riders S1 is even more fun!”</p></blockquote>
-                <figcaption><img class="quote-avatar" src="assets/reviews/x-kite_vr_noe.png" width="96" height="96" alt=""><span><b>Sugary Noe</b>, on X. Translated from Japanese. <a href="https://x.com/kite_VR_noe/status/2104392793175265422" target="_blank" rel="noopener">The post</a></span></figcaption>
-            </figure>
-        </div>
-        <p class="quotes-more reveal">Also in <a href="https://www.youtube.com/watch?v=VdhKo-RU1Mc" target="_blank" rel="noopener">Shivil’s Machenike F1 Black Edition review</a> on YouTube, which lists PadForge among the tools behind its tests.</p>
-    </div>
+<section class="numbers wrap" id="numbers" aria-labelledby="nu-h">
+  <h2 class="vh" id="nu-h">PadForge in numbers</h2>
+  <dl>
+    <div class="nu-a"><dt>devices known by name</dt><dd data-fact="devices">2,721</dd></div>
+    <div class="nu-b"><dt>virtual controllers at once</dt><dd data-fact="slots">16</dd></div>
+    <div class="nu-c"><dt>controller profiles</dt><dd data-fact="profiles">344</dd></div>
+    <div class="nu-d"><dt>times a second, the fastest polling rate</dt><dd data-fact="polling">10,000</dd></div>
+    <div class="nu-e"><dt>languages</dt><dd data-fact="languages">112</dd></div>
+  </dl>
 </section>
 
-<!-- ═══════════════ DOWNLOAD ═══════════════ -->
-<section class="section section-alt dl" id="download">
-    <div class="container dl-inner">
-        <h2 class="display-l reveal">Free means free.</h2>
-        <p class="lede lede-center reveal" data-d="1" style="margin-top:1.4rem">
-            No installer. Single EXE. Windows 10 or 11 on x64, Windows 11 on ARM64. PadForge will never
-            become paid, freemium, or early-access paywalled.
-        </p>
-        <div class="hero-cta reveal" data-d="2" style="margin-top:2.4rem">
-            <a href="https://github.com/hifihedgehog/PadForge/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">Download latest release</a>
-            <a href="/docs/" class="btn btn-ghost">Read the docs</a>
-        </div>
-        <div class="dl-meta reveal" data-d="3">
-            <span>Single EXE</span><span>Windows 10 / 11</span><span>x64 and ARM64</span><span>CC BY-NC-SA 4.0</span>
-        </div>
-        <div class="details reveal" data-d="3" style="max-width:720px; margin:2.6rem auto 0; text-align:left">
-            <details class="detail">
-                <summary>What gets installed</summary>
-                <div class="detail-body">PadForge installs <strong>HIDMaestro</strong> the first time it starts an Xbox, PlayStation, Nintendo, or Extended virtual controller. HIDMaestro is the driver that creates virtual controllers: when a slot gets a device it spins up a real HID device matching the shape you picked, and the device disappears when you delete the slot. HIDMaestro also carries usbip-win2’s host controller and installs it with the first controller that runs on it: every virtual controller on Windows on ARM, and on x64 the composite USB controllers, the Steam Controller (2026), the Xbox One S: Full profile and the Joy-Con Charging Grip forms. Three more drivers are optional, offered only when you need the feature. <strong>BthPS3</strong> installs when you pair a DualShock 3, PlayStation Move, or Navigation controller over Bluetooth. <strong>HidHide</strong> hides your physical controller so games only see the virtual one. Most games need it, because otherwise they read the physical pad and the virtual one at the same time. The <strong>Windows MIDI Services</strong> runtime gives each MIDI slot a port of its own on Windows 11 24H2 or later without the built-in MIDI API. A DualShock 3 and the controllers PadForge reads through WinUSB get a WinUSB driver package PadForge signs on your PC.</div>
-            </details>
-            <details class="detail">
-                <summary>Updating</summary>
-                <div class="detail-body">From 4.5.3 on, PadForge updates itself. The <strong>Updates</strong> card in Settings checks GitHub 20 seconds after launch and every 12 hours, downloads the build for your processor, checks it against the SHA-256 checksum GitHub publishes, and replaces PadForge.exe in place, with your settings untouched. Versions 4.5.2 and older have no updater, so updating from them takes this one download.</div>
-            </details>
-        </div>
-        <div class="give reveal" data-d="4">
-            <p><b>There is no tip jar.</b> Knowing PadForge is useful is reward enough. If you insist on giving something, give it to a charity instead and bless humanity. Short of one you already trust, <a href="https://philanthropies.churchofjesuschrist.org/humanitarian-services" target="_blank" rel="noopener">Humanitarian Services of The Church of Jesus Christ of Latter-day Saints</a> puts it to work directly, and <a href="https://give.org" target="_blank" rel="noopener">give.org</a> grades charities against twenty standards if you would rather choose your own.</p>
-            <p>The upstream projects PadForge is built on have earned it as much as anyone. They made all of this possible.</p>
-            <p class="give-small">Anonymously, preferably. Not at all is fine too, and nothing here changes either way.</p>
-        </div>
-    </div>
+<section class="voices" id="reviews" aria-labelledby="vo-h">
+  <div class="wrap">
+    <h2 class="vh" id="vo-h">What people say</h2>
+    <figure class="award">
+      <img src="/assets/softpedia-excellent-editors-review-award.png" width="265" height="175" alt="Softpedia Editor’s Pick award" loading="lazy">
+      <blockquote cite="https://www.softpedia.com/get/Gaming-Related/PadForge.shtml"><p>“[PadForge] shines best in its incredibly vast range of supported controller types. […] A masterclass in terms of input customization.”</p></blockquote>
+      <figcaption>Roberto Zamfir, <a href="https://www.softpedia.com/get/Gaming-Related/PadForge.shtml">Softpedia</a>. Editor’s Pick, rated 5 out of 5.</figcaption>
+    </figure>
+  </div>
+  <div class="rail" tabindex="0" role="region" aria-label="More reviews and comments, scrolls sideways">
+    <figure><blockquote cite="https://www.neatnettricks.com/padforge-review/"><p>“PadForge is a strong free option when your controller and game expect different inputs. It combines remapping with feedback controls, per-game profiles and phone-based controllers.”</p></blockquote><figcaption><img src="/assets/reviews/neatnettricks.png" width="40" height="40" alt="" loading="lazy"><span><b>Mike Thaxton</b><a href="https://www.neatnettricks.com/padforge-review/">Neat Net Tricks</a></span></figcaption></figure>
+    <figure><blockquote cite="https://x.com/kite_VR_noe/status/2087142100580348362"><p>“I had given up, but I finally found an app that reliably turns my Fanatec wheel into XInput, and the pedals combine with it too. x360ce and XOutput wouldn’t recognize it or were unstable.”</p></blockquote><figcaption><img src="/assets/reviews/x-kite_vr_noe.png" width="40" height="40" alt="" loading="lazy"><span><b>Sugary Noe</b><a href="https://x.com/kite_VR_noe/status/2087142100580348362">On X, translated from Japanese</a></span></figcaption></figure>
+    <figure><blockquote cite="https://github.com/hifihedgehog/PadForge/discussions/601"><p>“Congratulations on releasing the most comprehensive, detailed and polished controller manager out there.”</p></blockquote><figcaption><img src="/assets/reviews/gh-kidimbwi.png" width="40" height="40" alt="" loading="lazy"><span><b>kidimbwi</b><a href="https://github.com/hifihedgehog/PadForge/discussions/601">On GitHub</a></span></figcaption></figure>
+    <figure><blockquote cite="https://www.insertmorecoins.es/en/padforge-pc-controller-emulator/"><p>“PadForge fits perfectly into any modern or retro gaming setup, becoming an essential tool for solving controller compatibility problems in Windows.”</p></blockquote><figcaption><img src="/assets/reviews/insertmorecoins.png" width="40" height="40" alt="" loading="lazy"><span><b>InsertMoreCoins</b><a href="https://www.insertmorecoins.es/en/padforge-pc-controller-emulator/">The guide</a></span></figcaption></figure>
+    <figure><blockquote cite="https://github.com/hifihedgehog/PadForge/discussions/509#discussioncomment-18921528"><p>“The best remapper ever.”</p></blockquote><figcaption><img src="/assets/reviews/gh-evenent.png" width="40" height="40" alt="" loading="lazy"><span><b>eVenent</b><a href="https://github.com/hifihedgehog/PadForge/discussions/509#discussioncomment-18921528">On GitHub</a></span></figcaption></figure>
+    <figure><blockquote cite="https://x.com/kite_VR_noe/status/2104392793175265422"><p>“PadForge updated, and my Super Bike controller vibrates now! It even adds vibration from the stick’s tilt or any input I choose. Super Night Riders S1 is even more fun!”</p></blockquote><figcaption><img src="/assets/reviews/x-kite_vr_noe.png" width="40" height="40" alt="" loading="lazy"><span><b>Sugary Noe</b><a href="https://x.com/kite_VR_noe/status/2104392793175265422">On X, translated from Japanese</a></span></figcaption></figure>
+    <figure><blockquote cite="https://www.insertmorecoins.es/en/padforge-pc-controller-emulator/"><p>“Unlike older options that have become outdated, PadForge stands out by bringing everything together under a single interactive and feature-rich interface.”</p></blockquote><figcaption><img src="/assets/reviews/insertmorecoins.png" width="40" height="40" alt="" loading="lazy"><span><b>InsertMoreCoins</b><a href="https://www.insertmorecoins.es/en/padforge-pc-controller-emulator/">The guide</a></span></figcaption></figure>
+    <figure><blockquote cite="https://github.com/hifihedgehog/PadForge/discussions/509"><p>“Please, put this software on Microsoft Store or Steam, that would be amazing and I would pay for that for sure!”</p></blockquote><figcaption><img src="/assets/reviews/gh-cirozao.png" width="40" height="40" alt="" loading="lazy"><span><b>cirozao</b><a href="https://github.com/hifihedgehog/PadForge/discussions/509">On GitHub</a></span></figcaption></figure>
+    <figure><blockquote cite="https://github.com/hifihedgehog/PadForge/discussions/507#discussioncomment-19173951"><p>“It works perfectly and finally gamepanels are useful again.”</p></blockquote><figcaption><img src="/assets/reviews/gh-evenent.png" width="40" height="40" alt="" loading="lazy"><span><b>eVenent</b><a href="https://github.com/hifihedgehog/PadForge/discussions/507#discussioncomment-19173951">On the keyboard LCD panels</a></span></figcaption></figure>
+    <figure><blockquote cite="https://x.com/kite_VR_noe/status/2087238860770271690"><p>“A wheel that always vibrates with the game’s low tones feels fresh. The steering gets heavy at full lock, too. Wonderful.”</p></blockquote><figcaption><img src="/assets/reviews/x-kite_vr_noe.png" width="40" height="40" alt="" loading="lazy"><span><b>Sugary Noe</b><a href="https://x.com/kite_VR_noe/status/2087238860770271690">Playing OutRun in Shenmue II, translated from Japanese</a></span></figcaption></figure>
+    <figure><blockquote cite="https://github.com/hifihedgehog/PadForge/discussions/484#discussioncomment-18732134"><p>“Wow that was impressively fast, thanks for that huge work.”</p></blockquote><figcaption><img src="/assets/reviews/gh-aguxone.png" width="40" height="40" alt="" loading="lazy"><span><b>aguxone</b><a href="https://github.com/hifihedgehog/PadForge/discussions/484#discussioncomment-18732134">On the Wii Remote as a light gun</a></span></figcaption></figure>
+    <figure><blockquote cite="https://x.com/kite_VR_noe/status/2087362177867092256"><p>“I tried an Xbox 360 pad and it didn’t vibrate at all, not even in Yakuza 0’s OutRun. That makes PadForge’s ability stand out.”</p></blockquote><figcaption><img src="/assets/reviews/x-kite_vr_noe.png" width="40" height="40" alt="" loading="lazy"><span><b>Sugary Noe</b><a href="https://x.com/kite_VR_noe/status/2087362177867092256">On X, translated from Japanese</a></span></figcaption></figure>
+    <figure><blockquote cite="https://github.com/hifihedgehog/PadForge/discussions/593"><p>“Awesome .NET 10 + SDL3 work.”</p></blockquote><figcaption><img src="/assets/reviews/gh-amjadaayd.png" width="40" height="40" alt="" loading="lazy"><span><b>AmjadAAYD</b><a href="https://github.com/hifihedgehog/PadForge/discussions/593">A developer, on GitHub</a></span></figcaption></figure>
+    <figure><blockquote cite="https://x.com/kite_VR_noe/status/2092537764411834546"><p>“It ran in Xenia Canary without a hitch, and my X52 Pro and rudder pedals worked too. PadForge is just too good.”</p></blockquote><figcaption><img src="/assets/reviews/x-kite_vr_noe.png" width="40" height="40" alt="" loading="lazy"><span><b>Sugary Noe</b><a href="https://x.com/kite_VR_noe/status/2092537764411834546">On X, translated from Japanese</a></span></figcaption></figure>
+    <figure class="rail-text"><blockquote cite="https://www.youtube.com/watch?v=VdhKo-RU1Mc"><p>Shivil lists PadForge among the tools behind the tests in the Machenike F1 Black Edition review.</p></blockquote><figcaption><span><b>Shivil</b><a href="https://www.youtube.com/watch?v=VdhKo-RU1Mc">On YouTube</a></span></figcaption></figure>
+  </div>
 </section>
 
-<!-- ═══════════════ FAQ ═══════════════ -->
-<section class="section" id="faq">
-    <div class="container">
-        <div class="section-head section-head-c">
-            <p class="kicker reveal">FAQ</p>
-            <h2 class="display-l reveal" data-d="1">Questions people ask.</h2>
-        </div>
-        <div class="faq-list details reveal" data-d="1">
-            <details class="detail"><summary>Is it really free?</summary><div class="detail-body">Yes. No paywall, no freemium tier, no Patreon early access. It is licensed CC BY-NC-SA 4.0 and the source is on GitHub.</div></details>
-            <details class="detail"><summary>Will this get me banned?</summary><div class="detail-body">PadForge presents a normal HID device through a signed driver, the same way a physical controller does. It does not inject into games or read their memory. Kernel anti-cheat vendors still make their own rules about virtual input devices, and competitive titles change those rules without notice. Use your judgment in games with aggressive anti-cheat.</div></details>
-            <details class="detail"><summary>Do I need HidHide?</summary><div class="detail-body">Most games do. Without it a game sees your physical controller and the virtual one at the same time and takes both, which usually shows up as doubled or fighting input. HidHide cloaks the physical device so only the virtual one reaches the game. PadForge installs it from Settings, under Drivers, and <b>Hide from Games (HidHide)</b> on the Devices page cloaks one device at a time.</div></details>
-            <details class="detail"><summary>Does it run on Windows on ARM?</summary><div class="detail-body">Yes. Since 6.0 every Xbox, PlayStation, Nintendo and Extended virtual controller works on Windows 11 on ARM64, and HidHide hides devices there. Take the ARM64 zip from the latest release. Razer Sensa HD haptics, Logitech G-keys and SteamVR input wait on their vendors’ ARM64 libraries.</div></details>
-            <details class="detail"><summary>Something not working?</summary><div class="detail-body">Tell us right away, on Windows on ARM or anywhere else. Start a <a href="https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a">Q&amp;A discussion</a> on GitHub with the file from <b>Save a Snapshot…</b> on the Diagnostics card in Settings, or ask on <a href="https://discord.gg/qawTZHVhNH">Discord</a>.</div></details>
-            <details class="detail"><summary>Does it work outside Steam?</summary><div class="detail-body">Yes. PadForge creates a real device at the driver level, so any game sees it, launcher or not. That is the difference from Steam Input, which only applies inside Steam.</div></details>
-            <details class="detail"><summary>What controllers are supported?</summary><div class="detail-body">PadForge recognizes 2,721 devices by their USB identity: Xbox, PlayStation, Nintendo, Steam, 8BitDo, Flydigi, GameSir and other pads, plus racing wheels and pedals, flight sticks, throttles, arcade sticks, GameCube adapters and controllers Windows cannot read on its own, from light guns to arcade I/O boards, and 1,575 RGB keyboards, mice, headsets and other devices it lights itself. Analog keyboards report how far each key is pressed, and a Bliss-Box adapter names the retro controller in each port. Anything else Windows enumerates as an input device can usually be read, including keyboards, mice, MIDI devices, touchpads, drawing tablets and 3D mice. The <a href="/docs/devices/supported/">supported devices list</a> names every one.</div></details>
-            <details class="detail"><summary>Can I bring my reWASD, DS4Windows or DSX setup?</summary><div class="detail-body">Yes. On the Profiles page, open <b>Get Profiles</b> and pick <b>Import a File</b>, or drag a reWASD config, a DS4Windows profile or a DSX profile onto the page. A preview lists every binding as Clean, Partial or Skipped, with the reason, before anything changes, and Import makes it an ordinary PadForge profile. <a href="/docs/guides/profile-import/">How the import works</a>.</div></details>
-            <details class="detail"><summary>Can I use my phone?</summary><div class="detail-body">Yes. PadForge serves a web controller on your local network. Open the address in any phone browser, pick a layout, and it becomes a virtual pad with real rumble through the Vibration API. Up to sixteen at once, no app install.</div></details>
-        </div>
-        <p class="faq-more reveal" data-d="2">More answers, from setup to Remote Link, in the <a href="/docs/faq/">documentation’s FAQ</a>.</p>
+<section class="get" id="download" aria-labelledby="get-h">
+  <div class="wrap">
+    <h2 class="t-hero" id="get-h">Free means free.</h2>
+    <p class="t-lede">No account, no ads, no telemetry and no paid version. PadForge will never become paid, freemium or early access behind a paywall. The source is on GitHub.</p>
+    <div class="get-pair">
+      <article>
+        <h3>PadForge for Windows</h3>
+        <p>Version <span data-fact="version">7.0.0</span>, <span data-fact="size">280 MB</span>. Unpack the zip and run PadForge.exe. There is no installer.</p>
+        <p>Windows 10 or 11 on x64: take the win-x64 zip. Windows 11 on ARM64: take win-arm64.</p>
+        <p class="actions"><a class="btn btn-ember" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download for Windows</a><a class="btn btn-steel" href="/docs/start/installation/">Installation</a></p>
+      </article>
+      <article>
+        <h3>PadForge Embedded</h3>
+        <p>Version <span data-fact="embedded-version">7.0.0</span>. An image for a memory card, written with Raspberry Pi Imager.</p>
+        <p>For the Raspberry Pi 4 Model B, 400, 5, 500 and 500+.</p>
+        <p class="actions"><a class="btn btn-steel" href="/embedded/#get">Get the image</a></p>
+      </article>
     </div>
+    <details class="fold give">
+      <summary>Where is the tip jar?</summary>
+      <div>
+        <p><b>There is no tip jar.</b> Knowing PadForge is useful is reward enough. If you insist on giving something, give it to a charity instead and bless humanity. Short of one you already trust, <a href="https://philanthropies.churchofjesuschrist.org/humanitarian-services">Humanitarian Services of The Church of Jesus Christ of Latter-day Saints</a> puts it to work directly, and <a href="https://give.org">give.org</a> grades charities against twenty standards if you would rather choose your own.</p>
+        <p>The upstream projects PadForge is built on have earned it as much as anyone. They made all of this possible.</p>
+        <p>Anonymously, preferably. Not at all is fine too, and nothing here changes either way.</p>
+      </div>
+    </details>
+  </div>
 </section>
 
-<!-- ═══════════════ INVITATION ═══════════════ -->
-<section class="section section-alt invite" aria-label="An invitation">
-    <div class="container">
-        <div class="invite-panel reveal">
-            <p class="kicker">An invitation</p>
-            <blockquote class="invite-verse">
-                <p>&ldquo;And we talk of Christ, we rejoice in Christ, we preach of Christ, we prophesy of Christ, and we write according to our prophecies, that our children may know to what source they may look for a remission of their sins.&rdquo;</p>
-                <cite>2 Nephi 25:26</cite>
-            </blockquote>
-            <p class="invite-testimony">Glory, honor, and praise to the Lord Jesus Christ, the source of all truth and salvation, forever and ever.</p>
-            <p class="invite-link">You are warmly invited to visit <a href="https://www.comeuntochrist.org" target="_blank" rel="noopener">ComeUntoChrist.org</a> and learn more about Him and The Church of Jesus Christ of Latter-day Saints.</p>
-        </div>
-    </div>
+<section class="faq wrap" id="faq" aria-labelledby="faq-h">
+  <h2 class="t-1" id="faq-h">Questions people ask.</h2>
+  <div class="folds">
+    <details class="fold"><summary>Is it really free?</summary><div><p>Yes. There is no paid version, no trial and no early access behind a paywall. PadForge is licensed CC BY-NC-SA 4.0 and its source is on GitHub.</p></div></details>
+    <details class="fold"><summary>What does Remote Play need?</summary><div><p>PadForge open on the PC, and a phone, tablet or computer on the same network with a recent browser: Safari 15.4, Chrome or Edge 87, Firefox 132 or newer. An N edition of Windows also needs Microsoft’s Media Feature Pack. Away from home, install ZeroTier on both devices. <a href="/docs/features/remote-play/">The guide</a> has every step.</p></div></details>
+    <details class="fold"><summary>Does it work outside Steam?</summary><div><p>Yes. PadForge creates a device at the driver level, so any game sees it, whatever launcher it came from. Steam Input applies inside Steam.</p></div></details>
+    <details class="fold"><summary>Why does my game read two controllers?</summary><div><p>It sees your own controller and the virtual one at the same time. HidHide hides yours from games. Install it in Settings, under Drivers, then turn on <b>Hide from Games (HidHide)</b> for the device on the Devices page. Most games need it.</p></div></details>
+    <details class="fold"><summary>Will this get me banned?</summary><div><p>PadForge presents a normal HID device through a signed driver, the same way a physical controller does. It does not inject into games or read their memory. Kernel anti-cheat vendors still make their own rules about virtual input devices, and competitive titles change those rules without notice. Use your judgment in games with aggressive anti-cheat.</p></div></details>
+    <details class="fold"><summary>PadForge for Windows or PadForge Embedded?</summary><div><p>PadForge for Windows runs on the PC you play on, and it has everything: Remote Play from that PC, profiles that load with a game, overlays on its screen. PadForge Embedded runs on a Raspberry Pi and reaches the PC through a USB-C cable, for a computer where you cannot or would rather not install anything. You can use both together.</p></div></details>
+    <details class="fold"><summary>Does it run on Windows on ARM?</summary><div><p>Yes, on Windows 11. Take the win-arm64 zip. Every Xbox, PlayStation, Nintendo and Extended virtual controller works there, and so does HidHide. Razer Sensa HD haptics, Logitech G-keys and SteamVR input wait on their vendors’ ARM64 libraries.</p></div></details>
+    <details class="fold"><summary>Something not working?</summary><div><p>The documentation’s <a href="/docs/troubleshooting/">troubleshooting pages</a> go from the symptom to the fix, and its <a href="/docs/faq/">FAQ</a> has many more answers.</p></div></details>
+  </div>
 </section>
 
-<!-- ═══════════════ FOOTER ═══════════════ -->
+<section class="invite wrap" aria-label="An invitation">
+  <div class="invite-panel">
+    <p class="invite-kicker">An invitation</p>
+    <blockquote class="invite-verse">
+      <p>“And we talk of Christ, we rejoice in Christ, we preach of Christ, we prophesy of Christ, and we write according to our prophecies, that our children may know to what source they may look for a remission of their sins.”</p>
+      <cite>2 Nephi 25:26</cite>
+    </blockquote>
+    <p class="invite-testimony">Glory, honor, and praise to the Lord Jesus Christ, the source of all truth and salvation, forever and ever.</p>
+    <p class="invite-link">You are warmly invited to visit <a href="https://www.comeuntochrist.org">ComeUntoChrist.org</a> and learn more about Him and The Church of Jesus Christ of Latter-day Saints.</p>
+  </div>
+</section>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
-    <button class="lb-close" id="lbClose" aria-label="Close">&#10005;</button>
-    <img id="lbImg" src="" alt="">
-    <div class="lb-cap" id="lbCap"></div>
-</div>
+</main>
 
-<div class="lb film-lb" id="film" role="dialog" aria-modal="true" aria-labelledby="filmTitle" aria-describedby="filmDesc">
-    <button class="lb-close" id="filmClose" aria-label="Close the film">&#10005;</button>
-    <h2 class="visually-hidden" id="filmTitle">PadForge 6.1 film</h2>
-    <p class="visually-hidden" id="filmDesc">Two versions, chosen with the Film and Narrated buttons. The film runs 152 seconds, with music and on-screen text, and no narration. An Xbox controller becomes the Xbox 360 pad, DualSense or Steam Controller a game expects. The film then shows what is new in PadForge 6.1: a controller drawn on a touch screen and arranged on the screen it plays on, assistants, scripts and plugins working with PadForge at a level you set, plugins that add devices, the work PadForge skips while you play, Record a Problem, overlays through RivaTuner, menus that open with any input, several devices picked at once, the Steam Controller 2026’s own touchpad ticks and clicks, and the polling rate in eight levels. It tours mapping, force feedback, motion, phones and remote play, and ends on the price, free, and a request to tell us right away when something is not working. The narrated version runs 2 minutes. A generated voice describes PadForge, English captions follow it, and its middle is a recording of the NVDA screen reader reading PadForge 6.1.0.</p>
-    <div class="film-switch" role="group" aria-label="Version">
-        <button type="button" class="film-pick on" data-film="film" aria-pressed="true">Film<span>2:32</span></button>
-        <button type="button" class="film-pick" data-film="narrated" aria-pressed="false">Narrated<span>2:00</span></button>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
     </div>
-    <video id="filmVideo" controls playsinline preload="none" poster="assets/video/padforge-6.1-promo-poster.jpg?v=1" width="1920" height="1080">
-        <source src="assets/video/padforge-6.1-promo-landscape.mp4?v=1" type="video/mp4">
-    </video>
-    <video id="filmNarrated" controls playsinline preload="none" poster="assets/video/padforge-6.1-narrated-poster.jpg?v=1" width="1920" height="1080" hidden>
-        <source src="assets/video/padforge-6.1-narrated.mp4?v=1" type="video/mp4">
-        <track kind="captions" srclang="en" label="English" src="assets/video/padforge-6.1-narrated.vtt?v=1" default>
-    </video>
-    <div class="lb-cap">PadForge 6.1 &middot; <a href="/press/#film">Downloads and the transcript on the press page</a></div>
-</div>
-
-<footer class="footer">
-    <div class="container">
-        <div class="footer-grid">
-            <a class="footer-brand" href="#top"><img src="assets/icon.png" alt="" width="26" height="26">PadForge</a>
-            <div class="footer-links"><a href="/">Home</a><a href="/press/">Press</a><a href="/specs.html">Specifications</a><a href="/docs/">Documentation</a><a href="https://github.com/hifihedgehog/PadForge" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/hifihedgehog/PadForge/issues" target="_blank" rel="noopener">Issues</a><a href="https://github.com/hifihedgehog/PadForge/discussions" target="_blank" rel="noopener">Discussions</a></div>
-        </div>
-        <div class="footer-note">
-            <span>Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--text-2)">CC BY-NC-SA 4.0</a></span>
-            <span>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending.</span>
-            <span>Screenshots show the Sonic the Hedgehog theme, whose picture is a frame of SEGA's Sonic Frontiers trailer (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener" style="color:var(--text-2)">CC BY 3.0</a>, via Wikimedia Commons). Sonic the Hedgehog is a trademark of SEGA.</span>
-            <span>Powered by HIDMaestro</span>
-        </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Powered by <a href="https://hidmaestro.org">HIDMaestro</a>.</p>
+      <p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p>
+      <p>Screenshots show the Sonic the Hedgehog theme, whose picture is a frame of SEGA’s Sonic Frontiers trailer (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, via Wikimedia Commons). Sonic the Hedgehog is a trademark of SEGA.</p>
+      <p>All other product names belong to their owners. They say what PadForge works with.</p>
     </div>
+  </div>
 </footer>
 
-<script src="assets/device-search.js"></script>
-<script>
-(function () {
-    "use strict";
+<!-- The films. Nothing loads before the button is pressed. -->
+<dialog class="cinema" id="filmBox" aria-labelledby="filmTitle">
+  <div class="cinema-bar">
+    <h2 id="filmTitle">PadForge 7</h2>
+    <div class="cinema-pick" role="group" aria-label="Version">
+      <button type="button" data-cut="film" aria-pressed="true">Film</button>
+      <button type="button" data-cut="narrated" aria-pressed="false">Narrated</button>
+    </div>
+    <button type="button" class="cinema-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <video data-cut="film" controls playsinline preload="none" width="1920" height="1080" data-poster="/assets/film/padforge-7.0-poster.jpg" data-src="/assets/film/padforge-7.0.mp4" data-christmas="/assets/film/padforge-7.0-christmas.mp4" aria-label="The PadForge 7 film, with music and words on the screen"></video>
+  <video data-cut="narrated" controls playsinline preload="none" width="1920" height="1080" data-poster="/assets/film/padforge-7.0-narrated-poster.jpg" data-src="/assets/film/padforge-7.0-narrated.mp4" data-christmas="/assets/film/padforge-7.0-narrated-christmas.mp4" aria-label="The narrated film, with English captions" hidden><track kind="captions" srclang="en" label="English" data-src="/assets/film/padforge-7.0-narrated.vtt" default></video>
+  <p class="cinema-foot"><a href="/press/#film">Downloads and the transcript are on the press page</a></p>
+</dialog>
 
-    /* Reveal on scroll. Staggering lives in CSS via data-d so the
-       observer stays a one-liner. */
-    var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-        });
-    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.06 });
-    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+<dialog class="zoom" id="zoomBox" aria-label="Screenshot">
+  <button type="button" class="cinema-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <img src="data:," alt="" id="zoomImg">
+  <p id="zoomCap"></p>
+</dialog>
 
-    /* Nav: solidify on scroll, and hide when traveling down so the
-       product owns the viewport. */
-    var nav = document.getElementById("nav"), last = 0;
-    addEventListener("scroll", function () {
-        var y = scrollY;
-        nav.classList.toggle("stuck", y > 40);
-        nav.classList.toggle("hide", y > 560 && y > last + 4);
-        last = y;
-    }, { passive: true });
-
-
-    /* ── Lightbox ────────────────────────────────────────────────── */
-    var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"),
-        lbCap = document.getElementById("lbCap"), lastFocus = null;
-    function openLb(img) {
-        lastFocus = document.activeElement;
-        lbImg.src = img.currentSrc || img.src;
-        lbImg.alt = img.alt || "";
-        lbCap.textContent = img.alt || "";
-        lb.classList.add("on");
-        document.body.style.overflow = "hidden";
-        document.getElementById("lbClose").focus();
-    }
-    function closeLb() {
-        lb.classList.remove("on");
-        document.body.style.overflow = "";
-        if (lastFocus) lastFocus.focus();
-    }
-    document.querySelectorAll("img.zoom").forEach(function (img) {
-        img.tabIndex = 0;
-        img.setAttribute("role", "button");
-        img.addEventListener("click", function () { openLb(img); });
-        img.addEventListener("keydown", function (e) {
-            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(img); }
-        });
-    });
-    document.getElementById("lbClose").addEventListener("click", closeLb);
-    lb.addEventListener("click", function (e) { if (e.target === lb || e.target === lbImg) closeLb(); });
-    addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("on")) closeLb(); });
-
-    /* ── Film ────────────────────────────────────────────────────
-       Nothing loads until the button is pressed. While the player is
-       open the rest of the page is inert, so focus stays inside it. */
-    var film = document.getElementById("film"), filmVideo = document.getElementById("filmVideo"),
-        filmOpen = document.getElementById("filmOpen"), filmFocus = null,
-        filmNarrated = document.getElementById("filmNarrated"), filmNow = filmVideo;
-    /* Film and Narrated swap the player. Only the shown one plays. */
-    function pickFilm(which) {
-        var next = which === "narrated" ? filmNarrated : filmVideo;
-        if (!next || next === filmNow) return;
-        filmNow.pause();
-        filmNow.hidden = true;
-        next.hidden = false;
-        filmNow = next;
-        [].forEach.call(film.querySelectorAll(".film-pick"), function (b) {
-            var on = b.getAttribute("data-film") === which;
-            b.classList.toggle("on", on);
-            b.setAttribute("aria-pressed", on ? "true" : "false");
-        });
-        var p = next.play();
-        if (p && p.catch) p.catch(function () {});
-    }
-    function pageInert(on) {
-        [].forEach.call(document.body.children, function (el) { if (el !== film) el.inert = on; });
-    }
-    function openFilm() {
-        filmFocus = document.activeElement;
-        film.classList.add("on");
-        document.body.style.overflow = "hidden";
-        pageInert(true);
-        document.getElementById("filmClose").focus();
-        var p = filmNow.play();
-        if (p && p.catch) p.catch(function () {});
-    }
-    function closeFilm() {
-        filmNow.pause();
-        film.classList.remove("on");
-        document.body.style.overflow = "";
-        pageInert(false);
-        if (filmFocus) filmFocus.focus();
-    }
-    if (film && filmOpen) {
-        filmOpen.addEventListener("click", openFilm);
-        document.getElementById("filmClose").addEventListener("click", closeFilm);
-        film.addEventListener("click", function (e) { if (e.target === film) closeFilm(); });
-        [].forEach.call(film.querySelectorAll(".film-pick"), function (b) {
-            b.addEventListener("click", function () { pickFilm(b.getAttribute("data-film")); });
-        });
-        addEventListener("keydown", function (e) { if (e.key === "Escape" && film.classList.contains("on")) closeFilm(); });
-    }
-
-    /* ── Colorway morph ──────────────────────────────────────────── */
-    var stage = document.getElementById("morph");
-    if (stage) {
-        var pads = [].slice.call(stage.querySelectorAll("img")),
-            sw = document.getElementById("swatches"),
-            nameEl = document.getElementById("morphName"),
-            famEl = document.getElementById("morphFam"),
-            idx = 0, timer = null;
-
-        pads.forEach(function (p, i) {
-            var b = document.createElement("button");
-            b.className = "swatch" + (i === 0 ? " on" : "");
-            b.style.background = p.dataset.sw;
-            b.setAttribute("role", "tab");
-            b.setAttribute("aria-label", p.dataset.name + ", " + p.dataset.fam);
-            b.addEventListener("click", function () { show(i); rest(); });
-            sw.appendChild(b);
-        });
-
-        function show(i) {
-            idx = i;
-            pads.forEach(function (p, n) { p.classList.toggle("on", n === i); });
-            [].forEach.call(sw.children, function (c, n) { c.classList.toggle("on", n === i); });
-            nameEl.textContent = pads[i].dataset.name;
-            famEl.textContent = pads[i].dataset.fam;
-        }
-        function tick() { show((idx + 1) % pads.length); }
-        function rest() { clearInterval(timer); timer = setInterval(tick, 4200); }
-
-        /* Only cycle while the section is actually on screen. */
-        new IntersectionObserver(function (es) {
-            es.forEach(function (e) {
-                if (e.isIntersecting) { rest(); } else { clearInterval(timer); }
-            });
-        }, { threshold: 0.25 }).observe(stage);
-    }
-
-    /* ── The annotated controller ────────────────────────────────── */
-    var dg = document.getElementById("diagram");
-    if (dg) {
-        var hots = [].slice.call(dg.querySelectorAll(".hot")),
-            calls = [].slice.call(dg.querySelectorAll(".callout")),
-            steps = [].slice.call(document.querySelectorAll(".dg-step")),
-            cur = 0, dgTimer = null;
-
-        function pick(i) {
-            cur = i;
-            hots.forEach(function (h, n) { h.classList.toggle("on", n === i); });
-            calls.forEach(function (c, n) { c.classList.toggle("on", n === i); });
-            steps.forEach(function (s, n) { s.classList.toggle("on", n === i); });
-        }
-        hots.forEach(function (h) {
-            h.addEventListener("mouseenter", function () { pick(+h.dataset.i); hold(); });
-            h.addEventListener("focus", function () { pick(+h.dataset.i); hold(); });
-            h.addEventListener("click", function () { pick(+h.dataset.i); hold(); });
-        });
-        steps.forEach(function (s) {
-            s.addEventListener("mouseenter", function () { pick(+s.dataset.i); hold(); });
-            s.addEventListener("click", function () { pick(+s.dataset.i); hold(); });
-        });
-        function advance() { pick((cur + 1) % hots.length); }
-        function hold() { clearInterval(dgTimer); dgTimer = setInterval(advance, 5200); }
-
-        new IntersectionObserver(function (es) {
-            es.forEach(function (e) {
-                if (e.isIntersecting) { pick(cur); hold(); } else { clearInterval(dgTimer); }
-            });
-        }, { threshold: 0.3 }).observe(dg);
-    }
-
-    /* ── Device check ────────────────────────────────────────────────
-       Matcher ported from tools/emit_search.py, which is where it was
-       tested against real queries. Keep the two in step: a change here
-       has to be made there. */
-    var dcq = document.getElementById("dcq"), dcout = document.getElementById("dcout");
-    if (dcq && dcout) {
-        function norm(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
-
-        function search(q, limit) {
-            var rows = window.PF_DEVICES || [], nq = norm(q);
-            if (nq.length < 2) return [];
-            var toks = nq.split(" "), hits = [], i, j;
-            for (i = 0; i < rows.length; i++) {
-                var name = rows[i][0], code = rows[i][1], extra = rows[i][2] || "";
-                var hay = " " + norm(name + " " + extra) + " ", ok = true;
-                for (j = 0; j < toks.length; j++) { if (hay.indexOf(toks[j]) < 0) { ok = false; break; } }
-                if (!ok) continue;
-                var rank;
-                if (norm(name) === nq) rank = 0;
-                else if (hay.indexOf(" " + nq) === 0) rank = 1;
-                else if (hay.indexOf(" " + nq) >= 0) rank = 2;
-                else {
-                    rank = 3;
-                    for (j = 0; j < toks.length; j++) { if (hay.indexOf(" " + toks[j]) < 0) { rank = 4; break; } }
-                }
-                hits.push([rank, name.length, name, code]);
-            }
-            hits.sort(function (a, b) {
-                return a[0] - b[0] || a[1] - b[1] || a[2].toLowerCase().localeCompare(b[2].toLowerCase());
-            });
-            return hits.slice(0, limit || 14);
-        }
-
-        function esc(s) {
-            return s.replace(/[&<>"]/g, function (c) {
-                return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
-            });
-        }
-
-        var t = null;
-        function run() {
-            var q = dcq.value.trim(), cats = window.PF_CATS || {};
-            if (!window.PF_DEVICES) { dcout.innerHTML = ""; return; }
-            if (norm(q).length < 2) { dcout.innerHTML = ""; dcout.className = "dc-out"; return; }
-            var hits = search(q, 14);
-            if (!hits.length) {
-                var url = "https://github.com/hifihedgehog/PadForge/issues/new" +
-                          "?template=device_mapping.yml&device_name=" + encodeURIComponent(q);
-                dcout.className = "dc-out on";
-                dcout.innerHTML = '<div class="dc-none">' +
-                    '<b>Not on the list yet.</b>' +
-                    '<p>The mission is every controller and every input device there is, so a gap' +
-                    ' is a to-do rather than an answer. Ask for it and it gets on the list.</p>' +
-                    '<a class="btn dc-cta" href="' + url + '" target="_blank" rel="noopener">' +
-                    'Ask for ' + esc(q.length > 32 ? q.slice(0, 32) + "…" : q) + '</a>' +
-                    '<p class="dc-hint">You are not waiting on us either. Plug it in today and' +
-                    ' PadForge reads it as a generic controller, so every button and axis on it is' +
-                    ' yours to map. Already own it? The <b>Submit Device Mapping</b> button on its card' +
-                    ' fills in most of that form for you.</p>' +
-                    '</div>';
-                return;
-            }
-            var html = "", k;
-            for (k = 0; k < hits.length; k++) {
-                var c = cats[hits[k][3]] || { t: "Supported", d: "" };
-                html += '<div class="dc-hit"><b>' + esc(hits[k][2]) + '</b>' +
-                        '<span class="dc-cat">' + esc(c.t) + '</span>' +
-                        '<span class="dc-why">' + esc(c.d) + '</span></div>';
-            }
-            dcout.className = "dc-out on";
-            dcout.innerHTML = html;
-        }
-        dcq.addEventListener("input", function () { clearTimeout(t); t = setTimeout(run, 90); });
-        dcq.addEventListener("search", run);
-    }
-})();
-</script>
 </body>
 </html>

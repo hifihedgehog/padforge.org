@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Make the site's picture and film files from one master each.
+
+    python tools/build_media.py --src <masters> [--fallback <masters>] [--only hero,seam] [--force]
+    python tools/build_media.py --shots
+
+A master is one PNG or JPEG per picture, in the folder layout of PICTURES
+below: <masters>/hero/seam.png, <masters>/seam/xbox.png and so on. Each one
+becomes AVIF files in the widths its place on the page needs and one JPEG
+(WebP where the picture has a transparent ground) for a browser without AVIF.
+A master that is missing in --src is taken from --fallback. A file is made
+again only when its master is newer, so running this after every new render
+costs seconds.
+
+--shots makes the smaller AVIF files of the screenshots the pages show. The
+2560 px JPEG in assets/ stays what the lightbox opens and what an old browser
+gets. Run it after every capture pass.
+
+A loop is hero/seam-loop.mp4 or a folder hero/seam-loop/ with numbered PNG
+frames (30 a second).
+"""
+import argparse, glob, json, os, shutil, subprocess, sys
+
+from PIL import Image, ImageDraw
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ASSETS = os.path.join(ROOT, "assets")
+
+# picture: (widths, width of the fallback file, AVIF quality)
+PICTURES = {
+    "hero/seam":           ((3200, 2200, 1400, 900), 1400, 62),
+    "seam/dualsense":      ((2400, 1500, 900), 1500, 62),
+    "seam/xbox":           ((2400, 1500, 900), 1500, 62),
+    "seam/dualshock4":     ((2400, 1500, 900), 1500, 62),
+    "seam/switchpro":      ((2400, 1500, 900), 1500, 62),
+    "seam/switch2pro":     ((2400, 1500, 900), 1500, 62),
+    "seam/steamcontroller":((2400, 1500, 900), 1500, 62),
+    "seam/xbox360":        ((2400, 1500, 900), 1500, 62),
+    "embedded/cable-off":  ((2880, 1800, 1000), 1800, 62),
+    "embedded/cable-on":   ((2880, 1800, 1000), 1800, 62),
+    "embedded/hero":       ((3200, 2200, 1400, 900), 1400, 62),
+    "embedded/step-1":     ((1400, 700), 1400, 62),
+    "embedded/step-3":     ((1400, 700), 1400, 62),
+    "embedded/step-4":     ((1400, 700), 1400, 62),
+    "embedded/tv":         ((2880, 1800, 1000), 1800, 62),
+    "embedded/boards":     ((2400, 1500, 900), 1500, 62),
+    "chapters/feel":       ((1600, 900), 1600, 62),
+    "chapters/aim":        ((1600, 900), 1600, 62),
+    "chapters/light":      ((2560, 1600, 900), 1600, 62),
+    "play/game":           ((1600, 960, 480), 960, 60),
+}
+WALL = ((640, 420), 640, 58)
+
+# The screenshots the pages show, by the name of their JPEG in assets/.
+SHOT_WIDTHS = (1920, 1280, 800)
+
+
+def newer(src, dst):
+    return not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst)
+
+
+def master(name, args):
+    for base in (args.src, args.fallback):
+        if not base:
+            continue
+        for ext in (".png", ".jpg", ".jpeg", ".webp"):
+            p = os.path.join(base, *name.split("/")) + ext
+            if os.path.exists(p):
+                return p
+    return None
+
+
+def put(im, dst, quality, alpha):
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    if dst.endswith(".avif"):
+        im.save(dst, quality=quality, subsampling="4:4:4", speed=4)
+    elif dst.endswith(".webp"):
+        im.save(dst, quality=84, method=6)
+    else:
+        im.convert("RGB").save(dst, quality=86, optimize=True, progressive=True, subsampling=0)
+
+
+def picture(name, widths, fallback, quality, args, meta):
+    src = master(name, args)
+    if not src:
+        print("  no master:", name)
+        return
+    base = os.path.join(ASSETS, *name.split("/"))
+    im = Image.open(src)
+    alpha = im.mode in ("RGBA", "LA") and im.getchannel("A").getextrema()[0] < 255
+    w0, h0 = im.size
+    kind = ".webp" if alpha else ".jpg"
+    # One file per width, and never a picture larger than its master.
+    ws = sorted({min(w, w0) for w in widths}, reverse=True)
+    todo = [("%s-%d.avif" % (base, w), w) for w in ws] + [(base + kind, min(fallback, w0))]
+    if not args.force and not any(newer(src, d) for d, _ in todo):
+        meta[name] = {"w": w0, "h": h0, "widths": ws}
+        return
+    im = im.convert("RGBA" if alpha else "RGB")
+    total = 0
+    for dst, w in todo:
+        r = im if w == w0 else im.resize((w, round(h0 * w / w0)), Image.LANCZOS)
+        put(r, dst, quality, alpha)
+        total += os.path.getsize(dst)
+    meta[name] = {"w": w0, "h": h0, "widths": ws}
+    print("  %-26s %dx%d  %s  %.0f KB" % (name, w0, h0, ",".join(map(str, ws)), total / 1024))
+
+
+def shots(args):
+    names = set()
+    for page in ("index.html", os.path.join("embedded", "index.html")):
+        p = os.path.join(ROOT, page)
+        if os.path.exists(p):
+            import re
+            text = open(p, encoding="utf-8").read()
+            names |= set(re.findall(r"/assets/shots/([a-z0-9-]+?)-\d+\.avif", text))
+    for n in sorted(names):
+        src = os.path.join(ASSETS, "screenshot-%s.jpg" % n)
+        if not os.path.exists(src):
+            src = master("embedded/shots/" + n, args) or ""
+        if not src:
+            print("  no screenshot:", n)
+            continue
+        im = None
+        for w in SHOT_WIDTHS:
+            dst = os.path.join(ASSETS, "shots", "%s-%d.avif" % (n, w))
+            if not args.force and not newer(src, dst):
+                continue
+            im = im or Image.open(src).convert("RGB")
+            ww = min(w, im.width)
+            put(im.resize((ww, round(im.height * ww / im.width)), Image.LANCZOS), dst, 62, False)
+            print("  shots/%s-%d.avif  %.0f KB" % (n, w, os.path.getsize(dst) / 1024))
+
+
+def icons():
+    src = os.path.join(ASSETS, "icon.png")
+    im = Image.open(src).convert("RGBA")
+    side = max(im.size)
+    sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    sq.paste(im, ((side - im.width) // 2, (side - im.height) // 2), im)
+    for px in (64, 128, 192):
+        dst = os.path.join(ASSETS, "icon-%d.png" % px)
+        if newer(src, dst):
+            sq.resize((px, px), Image.LANCZOS).save(dst, optimize=True)
+            print("  icon-%d.png  %.1f KB" % (px, os.path.getsize(dst) / 1024))
+    dst = os.path.join(ASSETS, "apple-touch-icon.png")
+    if newer(src, dst):
+        bg = Image.new("RGB", (180, 180), (10, 14, 21))
+        i = sq.resize((140, 140), Image.LANCZOS)
+        bg.paste(i, (20, 20), i)
+        bg.save(dst, optimize=True)
+        print("  apple-touch-icon.png  %.1f KB" % (os.path.getsize(dst) / 1024))
+
+
+def loop(name, sizes, args):
+    """<name>.mp4 or a folder of frames becomes AV1 and H.264 files."""
+    src = None
+    for base in (args.src, args.fallback):
+        if not base:
+            continue
+        for ext in (".mp4", ".mov", ".mkv"):
+            p = os.path.join(base, *name.split("/")) + ext
+            if os.path.exists(p):
+                src = src or ["-i", p]
+        frames = sorted(glob.glob(os.path.join(base, *name.split("/"), "*.png")))
+        if frames and not src:
+            lst = os.path.join(base, *name.split("/"), "frames.txt")
+            with open(lst, "w", encoding="utf-8") as f:
+                for p in frames:
+                    f.write("file '%s'\nduration %.8f\n" % (os.path.basename(p), 1 / 30))
+            src = ["-f", "concat", "-safe", "0", "-r", "30", "-i", lst]
+    if not src:
+        print("  no loop:", name)
+        return
+    base = os.path.join(ASSETS, *name.split("/"))
+    os.makedirs(os.path.dirname(base), exist_ok=True)
+    for w, crf1, crf4 in sizes:
+        vf = "scale=%d:-2:flags=lanczos,format=yuv420p" % w
+        tail = "" if w == sizes[0][0] else "-%d" % w
+        run = [shutil.which("ffmpeg") or "ffmpeg", "-y", "-v", "error"] + src + ["-an", "-vf", vf]
+        subprocess.run(run + ["-c:v", "libsvtav1", "-preset", "4", "-crf", str(crf1),
+                              "-svtav1-params", "tune=0:film-grain=6", "-pix_fmt", "yuv420p10le",
+                              base + tail + ".webm"], check=True)
+        subprocess.run(run + ["-c:v", "libx264", "-preset", "slow", "-crf", str(crf4), "-profile:v", "high",
+                              "-movflags", "+faststart", base + tail + ".mp4"], check=True)
+        print("  %s%s  webm %.0f KB  mp4 %.0f KB" % (name, tail, os.path.getsize(base + tail + ".webm") / 1024,
+                                                     os.path.getsize(base + tail + ".mp4") / 1024))
+
+
+LOOPS = {
+    "hero/seam-loop":     ((2560, 36, 21), (1280, 36, 22)),
+    "embedded/hero-loop": ((2560, 36, 21), (1280, 36, 22)),
+    "play/game-loop":     ((960, 36, 24),),
+}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src")
+    ap.add_argument("--fallback")
+    ap.add_argument("--only", default="")
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--shots", action="store_true")
+    ap.add_argument("--loops", action="store_true")
+    args = ap.parse_args()
+    only = [s for s in args.only.split(",") if s]
+    want = lambda n: not only or any(n.startswith(o) for o in only)
+    if args.shots:
+        shots(args)
+        return
+    if args.loops:
+        for n, s in LOOPS.items():
+            if want(n):
+                loop(n, s, args)
+        return
+    icons()
+    meta = {}
+    for n, (ws, fb, q) in PICTURES.items():
+        if want(n):
+            picture(n, ws, fb, q, args, meta)
+    names = set()
+    for base in (args.src, args.fallback):
+        if base:
+            names |= {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(base, "wall", "*.png"))}
+    for n in sorted(names):
+        if want("wall/" + n):
+            picture("wall/" + n, WALL[0], WALL[1], WALL[2], args, meta)
+
+
+if __name__ == "__main__":
+    main()

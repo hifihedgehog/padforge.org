@@ -1,0 +1,179 @@
+/* PadForge site: what more than one page uses. The header, the scenes that
+   follow the scroll, the films, the enlarged pictures, the release's version
+   and the Christmas layer. No page needs this file to be read. */
+(function () {
+    "use strict";
+
+    var root = document.documentElement;
+    var moves = root.classList.contains("move");
+
+    function all(q, from) { return [].slice.call((from || document).querySelectorAll(q)); }
+    function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+    /* ── Header ───────────────────────────────────────────────────
+       Clear over a page's first picture, away on the way down, back on
+       the way up. */
+    var head = document.querySelector(".sh"), menu = document.querySelector(".sh-menu");
+    if (head) {
+        var last = scrollY, clear = head.hasAttribute("data-clear");
+        var onScroll = function () {
+            var y = scrollY;
+            if (clear) head.classList.toggle("sh-clear", y < 24);
+            if (y > last + 6) { if (y > 240 && !(menu && menu.open)) head.classList.add("sh-away"); last = y; }
+            else if (y < last - 6 || y < 24) { head.classList.remove("sh-away"); last = y; }
+        };
+        addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        if (menu) {
+            menu.addEventListener("click", function (e) { if (e.target.closest("nav a")) menu.open = false; });
+            document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+            });
+        }
+    }
+
+    /* ── Scenes ───────────────────────────────────────────────────
+       A scene is an element taller than the window whose stage sticks while
+       it passes. data-scene="part:.05-.36 open:.34-.5" names its phases by
+       where they start and end on the way. Each becomes a custom property
+       from 0 to 1 that the style sheet uses. The value follows the scroll
+       with a little weight, so a wheel's steps do not show. */
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+    function scene(track, onStep) {
+        var phases = track.getAttribute("data-scene").trim().split(/\s+/).map(function (s) {
+            var m = s.match(/^([\w-]+):([\d.]+)-([\d.]+)$/);
+            return { name: "--" + m[1], from: +m[2], to: +m[3], was: -1 };
+        });
+        var at = null, frame = 0, before = 0, near = false;
+
+        function goal() {
+            var r = track.getBoundingClientRect(), way = r.height - innerHeight;
+            return way <= 0 ? 1 : clamp(-r.top / way, 0, 1);
+        }
+        function draw() {
+            var now = {};
+            phases.forEach(function (p) {
+                var v = Math.round(ease(clamp((at - p.from) / (p.to - p.from), 0, 1)) * 1e4) / 1e4;
+                now[p.name.slice(2)] = v;
+                if (v !== p.was) { track.style.setProperty(p.name, v); p.was = v; }
+            });
+            if (onStep) onStep(now, at);
+        }
+        function step(time) {
+            var to = goal(), dt = Math.min(64, time - before || 16);
+            before = time;
+            at += (to - at) * (1 - Math.exp(-dt / 85));
+            if (Math.abs(to - at) < 0.0004) at = to;
+            draw();
+            frame = at !== to ? requestAnimationFrame(step) : 0;
+        }
+        function wake() {
+            if (!near || frame) return;
+            before = 0;
+            frame = requestAnimationFrame(step);
+        }
+        at = goal();
+        draw();
+        addEventListener("scroll", wake, { passive: true });
+        addEventListener("resize", wake);
+        new IntersectionObserver(function (es) {
+            near = es[es.length - 1].isIntersecting;
+            if (near) { wake(); return; }
+            cancelAnimationFrame(frame);
+            frame = 0;
+            at = goal();
+            draw();
+        }, { rootMargin: "25% 0px" }).observe(track);
+    }
+
+    /* ── The season ───────────────────────────────────────────────
+       December 24 through January 6 by the reader's own clock.
+       ?season=christmas and ?season=none show either one at any time. */
+    var season = (function () {
+        var asked = /[?&]season=(\w+)/.exec(location.search), d = new Date(), m = d.getMonth(), day = d.getDate();
+        if (asked) return asked[1] === "christmas";
+        return (m === 11 && day >= 24) || (m === 0 && day <= 6);
+    })();
+    if (season) root.classList.add("christmas");
+
+    /* ── Films ────────────────────────────────────────────────────
+       A <dialog> holds one or two cuts of a film. Its file is named only
+       when the player opens, so the page asks for nothing before that. */
+    all("dialog.cinema").forEach(function (box) {
+        var cuts = all("video", box), picks = all(".cinema-pick button", box);
+        function current() { return cuts.filter(function (v) { return !v.hidden; })[0]; }
+        function play(v) {
+            if (!v.src) {
+                var christmas = season && v.getAttribute("data-christmas"), words = v.querySelector("track");
+                v.poster = v.getAttribute("data-poster");
+                if (words) words.src = words.getAttribute("data-src");
+                v.src = christmas || v.getAttribute("data-src");
+                /* The plain cut when the season's is not there. */
+                if (christmas) v.addEventListener("error", function () { v.src = v.getAttribute("data-src"); v.play(); }, { once: true });
+            }
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+        }
+        picks.forEach(function (b) {
+            b.addEventListener("click", function () {
+                var cut = b.getAttribute("data-cut");
+                current().pause();
+                cuts.forEach(function (v) { v.hidden = v.getAttribute("data-cut") !== cut; });
+                picks.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+                play(current());
+            });
+        });
+        all('[data-film-open="' + box.id + '"]').forEach(function (b) {
+            b.addEventListener("click", function () { box.showModal(); play(current()); });
+        });
+        box.addEventListener("close", function () { cuts.forEach(function (v) { v.pause(); }); });
+        box.addEventListener("click", function (e) { if (e.target === box || e.target.closest("[data-close]")) box.close(); });
+    });
+
+    /* ── Enlarged pictures ─────────────────────────────────────── */
+    var zoom = document.getElementById("zoomBox");
+    if (zoom) {
+        all("[data-zoom]").forEach(function (b) {
+            b.setAttribute("aria-label", "Enlarge: " + b.querySelector("img").alt);
+            b.addEventListener("click", function () {
+                var from = b.querySelector("img"), big = document.getElementById("zoomImg");
+                big.src = from.currentSrc || from.src;
+                big.alt = from.alt;
+                document.getElementById("zoomCap").textContent = from.alt;
+                zoom.showModal();
+                var full = new Image();
+                full.onload = function () { if (zoom.open && big.alt === from.alt) big.src = full.src; };
+                full.src = b.getAttribute("data-zoom");
+            });
+        });
+        zoom.addEventListener("click", function () { zoom.close(); });
+    }
+
+    /* ── The newest release ───────────────────────────────────────
+       The page carries the version and the size it was written with. When
+       GitHub has a newer one, these lines follow it, so a small release
+       needs no new page. Only on padforge.org. */
+    function newer(a, b) {
+        a = a.split("."); b = b.split(".");
+        for (var i = 0; i < 3; i++) if ((+a[i] || 0) !== (+b[i] || 0)) return (+a[i] || 0) > (+b[i] || 0);
+        return false;
+    }
+    if (location.hostname === "padforge.org" && document.querySelector('[data-fact="version"]') && window.fetch) {
+        addEventListener("load", function () {
+            fetch("https://api.github.com/repos/hifihedgehog/PadForge/releases/latest").then(function (r) { return r.json(); }).then(function (r) {
+                var v = String(r.tag_name || "").replace(/^v/, "");
+                var zip = (r.assets || []).filter(function (a) { return /win-x64\.zip$/.test(a.name); })[0];
+                if (!/^\d+\.\d+\.\d+$/.test(v) || !zip) return;
+                all('[data-fact="version"]').forEach(function (el) {
+                    if (!newer(v, el.textContent)) return;
+                    el.textContent = v;
+                    all('[data-fact="size"]').forEach(function (s) { s.textContent = Math.round(zip.size / 1048576) + " MB"; });
+                });
+            }).catch(function () {});
+        });
+    }
+
+    window.PF = { all: all, clamp: clamp, moves: moves, season: season, scene: moves ? scene : function () {} };
+})();
