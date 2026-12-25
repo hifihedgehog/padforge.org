@@ -487,7 +487,7 @@ Source artwork: [Gamepad-Asset-Pack](https://github.com/AL2009man/Gamepad-Asset-
 
 **File:** `PadForge.App/Views/ControllerModel2DView.xaml`, `ControllerModel2DView.xaml.cs`
 
-WPF `UserControl` with a `Canvas` inside a `Viewbox` for resolution-independent scaling. About 1,280 lines of code-behind, plus a 908-line `ControllerModel2DView.Annotations.cs` partial that carries the annotation overlay (#175).
+WPF `UserControl` with a `Canvas` inside a `Viewbox` for resolution-independent scaling. About 1,280 lines of code-behind, plus a 912-line `ControllerModel2DView.Annotations.cs` partial that carries the annotation overlay (#175).
 
 ### XAML Structure
 
@@ -824,7 +824,7 @@ The 3D view's legend uses the same two helpers, so the two legends stand and lig
 
 Anchors come from the active layout table: `SetAnnotationAnchors()` stores each overlay's rect center by TargetName, skipping `TriggerBase` rows. `ResolveAnnotationAnchor()` first translates raw grid names (Nintendo slots, and Extended slots on a Valve profile) through `NintendoPreviewMap.ToPreview`, then falls back from a direct name to the stick ring for `LeftThumbAxisX/Y` and `RightThumbAxisX/Y`. `LayoutAnnotations()` translates every anchor through the live `Viewbox` transform, drops a tag whose anchor falls outside the canvas, and splits the rest into left and right columns at the canvas's middle.
 
-`LegendColumn.Tops()` (`Views/LegendColumn.cs`) places each column. A tag stands beside its control where it can and is pushed down by the tag above it, so tags never overlap. A column that would run past the picture's foot is pushed up from the foot. The first tag stands a gap below the buttons in the picture's top corners (`CornerBottom()`, the height of `CornerTools`, which also covers the page's 2D/3D switch at the left). In a picture too short for that, the gap closes toward 2, and a column too long even then takes the corner's room as well. Re-layout is event-driven (size change, rebuild, source-text refresh), not per-frame, and the partial runs no timer.
+`LegendColumn.Tops()` (`Views/LegendColumn.cs`) places each column. A tag stands beside its control where it can and is pushed down by the tag above it, so tags never overlap. A column that would run past the picture's foot is pushed up from the foot. The first tag stands a gap below the buttons in the picture's top corners (`CornerBottom()`, the height of `CornerTools`, which also covers the page's 2D/3D switch at the left). In a picture too short for that, the gap closes toward 2, and a column too long even then takes the corner's room as well. `LegendColumn.Order()` then says which tag stands at each place: two neighbors whose leader lines would cross trade places. Re-layout is event-driven (size change, rebuild, source-text refresh), not per-frame, and the partial runs no timer.
 
 The size change is the overlay canvas's own `SizeChanged`, not the view's. `AnnotationCanvas` stays collapsed, and unmeasured, until the toggle shows it, so its first size is what lays the chips out. With the handler on the view, turning the overlay on drew nothing until the window was resized.
 
@@ -1342,7 +1342,7 @@ Expects `Gamepad-Asset-Pack/Controller Asset Pack/` as a sibling of the PadForge
 
 **File:** `PadForge.App/Views/MidiPreviewView.xaml`, `MidiPreviewView.xaml.cs`
 
-WPF `UserControl` for MIDI virtual controllers. Displays a piano keyboard for note outputs and vertical CC sliders. About 832 lines of code-behind. The same control also runs in an input mode on the Devices page (see MIDI Input Mode below).
+WPF `UserControl` for MIDI virtual controllers. Displays a piano keyboard for note outputs and vertical CC sliders. About 841 lines of code-behind. The same control also runs in an input mode on the Devices page (see MIDI Input Mode below).
 
 ### XAML Structure
 
@@ -1463,10 +1463,10 @@ Creates:
 ### BuildPianoKeys
 
 Two-pass layout:
-1. **White keys first**. Placed left-to-right, positions stored by MIDI note number.
+1. **White keys first**. Placed left-to-right, positions stored by MIDI note number. `WhiteKeys()` adds the white key next to a run that starts or ends on a black key, so every black key stands between two white ones. The added key is no note of the run. It is drawn at 35 percent with no name and takes no clicks.
 2. **Black keys on top**. Offset by `WhiteKeyWidth - BlackKeyWidth/2` from the preceding white key, Z-index 10.
 
-Note labels (e.g., "C4", "G5") placed below white keys only. Uses a 12-element `IsBlackKey[]` array and `NoteNames[]` for display.
+Note labels (e.g., "C4", "G5") placed at the bottom of white keys only. The keys come from a 12-element `IsBlackKey[]` array and the names from `MidiSlotConfig.PitchName`.
 
 **Click-to-record:** fires `MidiNote{noteIndex}`.
 
@@ -1654,7 +1654,7 @@ SVG was declined. Steam ships its binding icons at 256 px, and a cell at its lar
 
 A fourth form never reaches `Resolve`: an emoji or other single character stored as the icon itself (#471). `MenuIconResolver.IsGlyph` accepts a reference of one text element (`StringInfo`, so a flag or a joined sequence counts as one), at most 32 characters, that does not start with whitespace or a control character. Shift layer icons have always used that form, and `ResolveLayerIcon` draws a layer's icon as its picture, its emoji, or the default ⇧.
 
-`MenuOverlayWindow.PlaceCellContent(item, showLabels, index, cx, cy, maxLabelWidth, fontSize, scale)` draws an emoji icon as text in the label brush at 0.8 of the icon box, in the emoji face (`TextFaces.Emoji`), and resolves any other `item.Icon` through `MenuIconResolver.Resolve`. A resolved icon is an `Image` of `30 * Math.Max(scale, 0.7)` pixels times the cell's `IconScalePercent` (clamped to 25..200) over 100, centered on the cell, raised by `iconSize * 0.45` when a label is also shown, with the label placed `iconSize * 0.55` below center. A null result renders the label alone, the pre-icon behavior. Icons are not hit-test visible and do not restyle on hover, so only labels register in `_cellLabels`.
+`MenuOverlayWindow.PlaceCellContent(item, showLabels, index, cx, cy, maxLabelWidth, fontSize, scale)` draws an emoji icon as text in the label brush at 0.8 of the icon box, in the emoji face (`TextFaces.Emoji`), and resolves any other `item.Icon` through `MenuIconResolver.Resolve`. A resolved icon is an `Image` of `30 * Math.Max(scale, 0.7)` pixels times the cell's `IconScalePercent` (clamped to 25..200) over 100, centered on the cell, raised by `iconSize * 0.45` when a label is also shown, with the label placed `iconSize * 0.55` below center. A null result renders the label alone, the pre-icon behavior. Icons are not hit-test visible and do not restyle on hover, so only labels register in `_cellLabels`. A label longer than 1,000 characters is cut there and ends in an ellipsis (`TextFaces.Shown`), since WPF lays out every line of a text before it cuts the text at its box.
 
 ### Editor UI
 
@@ -1731,4 +1731,4 @@ Key differences:
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

@@ -1216,7 +1216,7 @@ the generic body pass.
 
 **File:** `PadForge.App/Views/ControllerModelView.xaml`, `ControllerModelView.xaml.cs`
 
-WPF `UserControl` hosting a `HelixViewport3D` for 3D controller visualization. It implements `IPictureWithPick`, the interface the controller page draws the picked control's ring through. The code-behind spans two partial files: `ControllerModelView.xaml.cs` (2,145 lines: rendering, input, hit testing, the pick box, flash) and `ControllerModelView.Annotations.cs` (932 lines: the annotation overlay, see below). Helpers in their own files: `ControllerModelFraming.cs` (the default camera), `ControllerModelPickBox.cs` (where a control is drawn), `LegendColumn.cs` and `TagLight.cs` (the legend, shared with the 2D view).
+WPF `UserControl` hosting a `HelixViewport3D` for 3D controller visualization. It implements `IPictureWithPick`, the interface the controller page draws the picked control's ring through. The code-behind spans two partial files: `ControllerModelView.xaml.cs` (2,170 lines: rendering, input, hit testing, the pick box, flash) and `ControllerModelView.Annotations.cs` (936 lines: the annotation overlay, see below). Helpers in their own files: `ControllerModelFraming.cs` (the default camera), `ControllerModelPickBox.cs` (where a control is drawn), `LegendColumn.cs` and `TagLight.cs` (the legend, shared with the 2D view).
 
 ### XAML Structure
 
@@ -1710,9 +1710,9 @@ The tag is the one light. A press used to flash the tag blue for 250 ms while a 
 
 ### Re-projection cadence
 
-`ProjectAnnotationAnchor()` projects a group's centroid: local → world via the same `ModelVisual3D.Transform` the hit-test path inverts, world → 2D via `Viewport3DHelper.Point3DtoPoint2D`, with a behind-camera cull. `ReprojectAnnotations()` runs the full projection, sends each tag to the left or right column by its projected X (so the split holds after the model is spun 180 degrees), and lays each column out with `LegendColumn.Tops`.
+`ProjectAnnotationAnchor()` projects a group's centroid: local → world via the same `ModelVisual3D.Transform` the hit-test path inverts, world → 2D via `Viewport3DHelper.Point3DtoPoint2D`, with a behind-camera cull. `ReprojectAnnotations()` runs the full projection, sends each tag to the left or right column by its projected X (so the split holds after the model is spun 180 degrees), and lays each column out with `LegendColumn.Tops` and `LegendColumn.Order`.
 
-`LegendColumn.Tops` puts each tag beside its control where it can and never lets two overlap: a tag is pushed down by the one over it, and a column that would run past the picture's foot is pushed up from the foot. The first tag stands a gap under the corner buttons (`CornerBottom()`, how far down `CornerTools` reaches, which the page's view switch at the left shares). In a picture too short for the column at the usual 6 gap, the gap closes down to 2, and in one too short for that the column takes the corner's room too.
+`LegendColumn.Tops` puts each tag beside its control where it can and never lets two overlap: a tag is pushed down by the one over it, and a column that would run past the picture's foot is pushed up from the foot. The first tag stands a gap under the corner buttons (`CornerBottom()`, how far down `CornerTools` reaches, which the page's view switch at the left shares). In a picture too short for the column at the usual 6 gap, the gap closes down to 2, and in one too short for that the column takes the corner's room too. `LegendColumn.Order` then says which tag stands at each place: two neighbors whose leader lines would cross trade places.
 
 The 150 ms `AnnotationTick` is the primary re-projection trigger. Its timer stops while the view is hidden or the window minimized, and a tick already queued when it stopped still returns early on the same test. `CameraChanged` and `SizeChanged` also call `ReprojectAnnotations()`, but the direct `cam.Position` / rotation-angle writes this view uses bypass Helix's `CameraController`, so `CameraChanged` may never fire. The wheel zoom and Reset View re-project at once. The overlay hides during an active drag (`SetAnnotationsDragHidden`) and re-projects once when the drag ends. Only the tag lights update at render rate (from `OnRendering`). Tag positions move only on re-projection.
 
@@ -1859,4 +1859,4 @@ A Home card's still and its `LiveStage` draw under the same three lights, built 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
