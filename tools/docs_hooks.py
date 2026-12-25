@@ -15,12 +15,20 @@ on the way:
                  beside a code span) is turned here.
   pictures       A picture alone in its paragraph becomes a figure with its
                  alt text as the caption, two small sizes beside the original,
-                 its size stated, and a link that opens the original.
+                 its size stated, and a link that opens the original. One that
+                 is higher than wide keeps to the height of a window, and two
+                 of those in a row stand side by side. The screen of a phone
+                 is drawn as a phone.
   tables         Get a frame that scrolls and a class with their column count.
-  long code      A long name in code may break at its joints on a phone.
+                 A phone shows one of three or more columns row by row, each
+                 value beside the name of its column.
+  long names     A long name in code, a heading or the rail may break at its
+                 joints.
   callouts       A quote that starts with a bold "Tip:", "Note:",
                  "Important:" or "Warning:" becomes a callout.
-  diagrams       A mermaid block shows its drawing from tools/diagrams.
+  diagrams       A mermaid block shows its drawing from tools/diagrams. One with
+                 many parts in several groups would be too wide to read. It
+                 becomes a map: a band for each group, a card for each part.
   cards          A list in <div class="pf-cards" markdown> becomes cards. The
                  picture of a card is cut from the file it names. A picture
                  of padforge.org itself (/assets/...) brings the sizes that
@@ -118,6 +126,11 @@ OPEN_GROUPS = 20
 
 # The widths a figure is drawn at: the reading column, and twice that.
 FIGURE_WIDTHS = (800, 1600)
+
+# How high an upright picture stands on the page (extra.css, --tall), and the
+# proportions of a phone's screen, which no window or card has.
+TALL = 720
+PHONE = (2.1, 2.3)
 AVIF = {"format": "AVIF", "quality": 65, "subsampling": "4:4:4", "speed": 6, "max_threads": 1}
 
 _state: dict = {}
@@ -171,7 +184,7 @@ def on_config(config):
 
     other = "embedded" if product == "windows" else "windows"
     nav = yaml.safe_load((ROOT / CONFIG[other]).read_text(encoding="utf-8"))["nav"]
-    _state.update(product=product, other=other, other_pages=set(_nav_pages(nav)), pictures={}, new_files={})
+    _state.update(product=product, other=other, other_pages=set(_nav_pages(nav)), pictures={}, new_files={}, maps={})
 
     # A changed style sheet or script gets a new address, so a reader never
     # sees a new page in an old style.
@@ -300,6 +313,9 @@ def on_page_markdown(markdown, page, config, files):
 
     def drawing(match):
         key = diagram_key(match.group(2))
+        if diagram_map(match.group(2)):
+            _state["maps"][key] = match.group(2)
+            return '%s<div class="pf-map" data-key="%s"></div>' % (match.group(1), key)
         if not (DIAGRAMS / (key + ".svg")).is_file():
             log.warning("%s: a diagram has no drawing (%s). Run: python tools/render_diagrams.py", page.file.src_uri, key)
             return match.group(0)
@@ -318,13 +334,15 @@ def on_page_content(html, page, config, files):
     _callouts(soup)
     _cards(soup, page, files)
     _figures(soup, page, files)
-    _tables(soup)
     _diagrams(soup)
+    _maps(soup)
     _videos(soup)
     _links(soup, page)
     _quotes(soup)
     _contents(soup, page)
-    _long_code(soup)
+    _tables(soup)
+    _long_names(soup)
+    _long_labels(page)
     html = soup.decode(formatter="minimal")
     return DRAWING.sub(lambda match: (DIAGRAMS / (match.group(1) + ".svg")).read_text(encoding="utf-8").strip(), html)
 
@@ -519,44 +537,99 @@ def _callouts(soup):
 
 # The names of rows no longer than this stay on one line.
 SHORT_NAME = 22
+# On a phone a value longer than this stands under its column's name, a shorter
+# one beside it. A description that is the row's only long value needs no name.
+LONG_VALUE = 56
+PLAIN = {"description", "what it does", "what it means", "meaning"}
 
 
 def _tables(soup):
     for table in soup.find_all("table"):
         if table.get("class"):
             continue
-        row = table.find("tr")
-        columns = len(row.find_all(["th", "td"], recursive=False)) if row else 0
+        rows = [row.find_all(["th", "td"], recursive=False) for row in table.find_all("tr")]
+        columns = len(rows[0]) if rows else 0
         table["class"] = ["pf-table", "pf-table--%s" % (columns if columns < 6 else "many")]
-        names = [_text(cell) for cell in (r.find("td") for r in table.find_all("tr")) if cell is not None]
-        if names and max(map(len, names)) <= SHORT_NAME:
+        body = [[_text(cell) for cell in row] for row in rows if row and row[0].name == "td"]
+        if body and max(len(row[0]) for row in body) <= SHORT_NAME:
             table["class"].append("pf-table--short")
+        if columns > 2 and body and all(len(row) == columns for row in rows):
+            heads = [_text(cell) for cell in rows[0]]
+            long = [at for at in range(1, columns) if heads[at].lower() in PLAIN or max(len(row[at]) for row in body) > LONG_VALUE]
+            named = [at for at in range(1, columns) if heads[at] and not (long == [at] and heads[at].lower() in PLAIN)]
+            table["class"].append("pf-table--rows")
+            table["style"] = ";".join('--c%d:"%s"' % (at + 1, heads[at].replace("\\", "\\\\").replace('"', '\\"')) for at in named)
+            table["data-long"] = " ".join(str(at + 1) for at in long)
         table.wrap(soup.new_tag("div", attrs={"class": "pf-table-frame"}))
 
 
 # From this length on a name in code may break, behind a point, a slash or a
-# line, and between its words where a part is still that long. A column of a
-# table is narrower than a line of text.
-LONG_CODE, LONG_IN_TABLE = 24, 14
-JOINTS = re.compile(r"(?<=[/\\._:])(?=[^/\\._:])(?!\w{1,4}$)")
-HUMPS = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
+# line, and between its words where a part is still that long. The columns of a
+# table are narrower than a line of text.
+LONG_CODE, LONG_IN_TABLE = 24, 17
+JOINTS = re.compile(r"(?<=[/\\._:(])(?=[^/\\._:()])(?!\w{1,4}$)|(?<=\w)(?=<\w)")
+HUMPS = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=\w[A-Z])(?=[A-Z][a-z])")
 
 
-def _long_code(soup):
-    """Where a long name may break. Only a phone uses it (extra.css)."""
+def _parts(name, longest=LONG_CODE):
+    """A long name in the pieces it may break into."""
+    parts = []
+    for part in JOINTS.split(name):
+        parts += HUMPS.split(part) if len(part) >= longest else [part]
+    return parts
+
+
+def _pieces(text, longest=LONG_CODE):
+    """The same for a text of several words."""
+    parts = [""]
+    for word in re.split(r"(?<=\s)", text):
+        first, *rest = _parts(word, longest)
+        parts[-1] += first
+        parts += rest
+    return parts
+
+
+def _jointed(soup, element, parts):
+    """The element's text, with a joint between its pieces."""
+    element.clear()
+    for at, part in enumerate(parts):
+        if at:
+            element.append(soup.new_tag("wbr"))
+        element.append(NavigableString(part))
+
+
+HEADINGS = ("h1", "h2", "h3", "h4", "h5", "h6")
+
+
+def _long_names(soup):
+    """Where a long name may break. On a wide page only the longest names of a
+    table do (extra.css)."""
     for code in soup.find_all("code"):
-        name = code.string
-        limit = LONG_IN_TABLE if code.find_parent("table") else LONG_CODE
-        if name is None or len(name) < limit or re.search(r"\s", name) or code.find_parent(["pre", "h1", "h2", "h3", "h4", "h5", "h6"]):
+        table = code.find_parent("table")
+        length = max(map(len, (code.string or "").split()), default=0)
+        longest = LONG_IN_TABLE if table else LONG_CODE
+        if length < longest or code.find_parent(["pre", *HEADINGS]):
             continue
-        parts = []
-        for part in JOINTS.split(name):
-            parts += HUMPS.split(part) if len(part) >= LONG_CODE else [part]
-        code.clear()
-        for at, part in enumerate(parts):
-            if at:
-                code.append(soup.new_tag("wbr"))
-            code.append(NavigableString(part))
+        _jointed(soup, code, _pieces(code.string, longest))
+        many = table is not None and {"pf-table--5", "pf-table--many"} & set(table.get("class") or [])
+        if table and length > (LONG_IN_TABLE if many else LONG_CODE):
+            code["class"] = [*(code.get("class") or []), "pf-long"]
+    for heading in soup.find_all(HEADINGS):
+        for text in heading.find_all(string=True):
+            parts = _pieces(text)
+            if len(parts) > 1 and max(map(len, text.split())) >= LONG_CODE:
+                for at, part in enumerate(parts):
+                    text.insert_before(*([soup.new_tag("wbr")] if at else []), NavigableString(part))
+                text.extract()
+
+
+def _long_labels(page):
+    """The same joints for the names in the rail beside the page."""
+    items = list(page.toc)
+    while items:
+        item = items.pop()
+        items += item.children
+        item.title = re.sub(r"[^\s<>&;]{%d,}" % LONG_CODE, lambda m: "<wbr>".join(_parts(m.group(0))), item.title)
 
 
 # A drawing goes in as it is written, after the page: an HTML parser would
@@ -569,6 +642,139 @@ def _diagrams(soup):
         place.string = "@@diagram:%s@@" % place["data-key"]
         del place["data-key"]
         place["data-search-exclude"] = ""
+
+
+# ---- Maps ------------------------------------------------------------------
+
+# A diagram with at least this many groups and parts is a map, unless more
+# than so many of its parts follow one another in a group.
+MAP_GROUPS, MAP_PARTS, MAP_CHAIN = 3, 12, 4
+SHAPES = {"([": "])", "[(": ")]", "((": "))", "[[": "]]", "[": "]", "(": ")", "{": "}"}
+LINK = re.compile(r'\s*(?:-->|-\.->|==>|---)\s*(?:\|\s*(?:"([^"]*)"|([^|]*?))\s*\|)?')
+PART = re.compile(r"\s*([A-Za-z_]\w*)")
+
+
+def diagram_map(source: str):
+    """The groups and parts of a flowchart, or None where a drawing serves better.
+
+    Groups are (title, [part ids]), parts are {id: (lines, [(id, words)])}.
+    """
+    lines = [line.strip() for line in source.replace("\r\n", "\n").split("\n")]
+    lines = [line for line in lines if line and not line.startswith("%%")]
+    if not lines or not re.match(r"(?:graph|flowchart)\b", lines[0]):
+        return None
+    groups, parts, inside, loose = [], {}, [], []
+
+    def part(text, at):
+        match = PART.match(text, at)
+        if match is None:
+            return None, at
+        name, at = match.group(1), match.end()
+        words, links = parts.setdefault(name, ([], []))
+        shape = next((s for s in SHAPES if text.startswith(s, at)), None)
+        if shape:
+            at += len(shape)
+            quoted = text.startswith('"', at)
+            end = text.find('"' if quoted else SHAPES[shape], at + quoted)
+            if end < 0:
+                return None, at
+            words[:] = re.split(r"\s*<br\s*/?>\s*", text[at + quoted:end])
+            at = end + quoted + len(SHAPES[shape])
+        if not any(name in names for _, names in groups) and name not in loose:
+            (inside[-1][1] if inside else loose).append(name)
+        return name, at
+
+    def row(text, at):
+        """Parts joined by &."""
+        names = []
+        while True:
+            name, at = part(text, at)
+            if name is None:
+                return None, at
+            names.append(name)
+            more = re.compile(r"\s*&").match(text, at)
+            if more is None:
+                return names, at
+            at = more.end()
+
+    for line in lines[1:]:
+        if re.match(r"(?:style|classDef|class|linkStyle|direction)\b", line):
+            continue
+        title = re.match(r'subgraph\s+(?:\w+\s*\[)?"?([^"\]]+)"?\]?$', line)
+        if title:
+            inside.append((title.group(1).strip(), []))
+            groups.append(inside[-1])
+        elif line == "end":
+            inside.pop()
+        else:
+            names, at = row(line, 0)
+            while names and at < len(line) and line[at:].strip():
+                link = LINK.match(line, at)
+                if link is None:
+                    return None
+                targets, at = row(line, link.end())
+                if targets is None:
+                    return None
+                for name in names:
+                    parts[name][1].extend((target, link.group(1) or link.group(2) or "") for target in targets)
+                names = targets
+            if not names:
+                return None
+    if len(groups) < MAP_GROUPS or len(parts) < MAP_PARTS:
+        return None
+    # A long chain of steps inside one group is a flow: drawn.
+    def chain(name, names, seen):
+        return 1 + max((chain(target, names, seen | {target}) for target, _ in parts[name][1]
+                        if target in names and target not in seen), default=0)
+    if any(chain(name, names, {name}) > MAP_CHAIN for _, names in groups for name in names):
+        return None
+    return groups + ([("", loose)] if loose else []), parts
+
+
+def _words(text: str) -> str:
+    """A label as plain text: its tags gone, its marks set as in print."""
+    text = unescape(re.sub(r"<[^>]+>", " ", text))
+    text = re.sub(r"\s\.\s", " \u00b7 ", text).replace("->", "\u2192").replace("...", "\u2026")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _maps(soup):
+    def add(parent, name, text=None, **attributes):
+        tag = soup.new_tag(name, attrs={k.replace("_", "-").strip("-"): v for k, v in attributes.items()})
+        if text is not None:
+            _jointed(soup, tag, _pieces(text) if max(map(len, text.split()), default=0) >= LONG_CODE else [text])
+        parent.append(tag)
+        return tag
+
+    for place in soup.select("div.pf-map[data-key]"):
+        key = place["data-key"]
+        del place["data-key"]
+        place["data-search-exclude"] = ""
+        groups, parts = diagram_map(_state["maps"][key])
+        ids = {name: "map-%s-%s" % (key[:6], name.lower().replace("_", "-")) for name in parts}
+        for title, names in groups:
+            band = add(place, "section", _class="pf-map__band")
+            title, _, where = _words(title).partition(". ")
+            head = add(band, "p", title, _class="pf-map__title")
+            if where:
+                add(head, "span", where)
+            rows = add(band, "ul")
+            for name in names:
+                lines, links = parts[name]
+                lines = [_words(line) for line in lines] or [name]
+                card = add(rows, "li", id=ids[name])
+                add(card, "strong", lines[0])
+                for line in lines[1:]:
+                    add(card, "span", line)
+                if links:
+                    way = add(card, "p")
+                    for at, (target, words) in enumerate(links):
+                        if at:
+                            way.append(", ")
+                        add(way, "a", _words((parts[target][0] or [target])[0]), href="#" + ids[target])
+                        if words:
+                            way.append(" ")
+                            add(way, "small", "(%s)" % _words(words))
 
 
 def _videos(soup):
@@ -649,16 +855,22 @@ def _figures(soup, page, files):
                 image[name] = _turn(image[name])
         caption = image.get("title") or image.get("alt") or ""
         figure = soup.new_tag("figure", attrs={"class": "pf-figure"})
+        phone = PHONE[0] <= max(width, height) / min(width, height) <= PHONE[1]
+        if phone:
+            figure["class"].append("pf-figure--phone")
+        if height > width:
+            figure["class"].append("pf-figure--upright")
+            figure["style"] = "--ratio: %.4f; --shot: %d" % (width / height, width)
         # A window of the program has square corners in the file and an 8 DIP
         # corner on the screen. The style sheet draws it from this number.
-        if width >= 1600:
+        elif width >= 1600 and not phone:
             figure["class"].append("pf-figure--window")
             figure["style"] = "--shot: %d" % width
         elif width < 700:
             figure["class"].append("pf-figure--small")
         parent.replace_with(figure)
         link = soup.new_tag("a", attrs={"class": "pf-zoom", "href": image["src"]})
-        picture = _picture(soup, image, file, path, page, width)
+        picture = _picture(soup, image, file, path, page, width, height)
         link.append(picture)
         figure.append(link)
         if image.get("title"):
@@ -672,9 +884,19 @@ def _figures(soup, page, files):
                 link["aria-label"] = "Open the picture: " + caption
         else:
             link["aria-label"] = "Open the picture"
+    for figure in soup.select("figure.pf-figure--upright"):
+        before = figure.find_previous_sibling()
+        between = figure.previous_sibling
+        if before is None or "pf-figure--upright" not in (before.get("class") or []) and "pf-pair" not in (before.get("class") or []):
+            continue
+        if isinstance(between, NavigableString) and between.strip():
+            continue
+        if "pf-pair" not in before["class"]:
+            before = before.wrap(soup.new_tag("div", attrs={"class": "pf-pair"}))
+        before.append(figure.extract())
 
 
-def _picture(soup, image, file, path, page, width):
+def _picture(soup, image, file, path, page, width, height):
     """The image with its smaller sizes in front of it."""
     stem = posixpath.splitext(path)[0]
     sizes = [w for w in FIGURE_WIDTHS if w < width]
@@ -688,7 +910,7 @@ def _picture(soup, image, file, path, page, width):
     picture.append(soup.new_tag("source", attrs={
         "type": "image/avif",
         "srcset": ", ".join("%s %dw" % (posixpath.join(here, posixpath.basename(n)), w) for n, w in names),
-        "sizes": "(min-width: 48em) 750px, 100vw",
+        "sizes": "%dpx" % (TALL * width / height) if height > width else "(min-width: 48em) 750px, 100vw",
     }))
     picture.append(image.extract() if image.parent else image)
     return picture

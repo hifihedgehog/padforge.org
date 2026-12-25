@@ -90,6 +90,11 @@
 
 </div>
 
+Mappings, macros, profiles and most of what PadForge does with a controller are
+the same code as on Windows. The
+[Technical Reference of PadForge for Windows](https://padforge.org/docs/reference/)
+describes it, and these pages follow it where it meets the Pi.
+
 ---
 
 *Last updated for PadForge Embedded 7.0.0.*

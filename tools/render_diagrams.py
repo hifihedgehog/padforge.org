@@ -6,7 +6,10 @@ A page writes a diagram as a ```mermaid block. The site shows a drawing of it,
 so no page loads a script and the drawing follows the light and the dark
 scheme. This script finds the blocks in wiki/ and wiki-embedded/, draws those
 that have no drawing yet and writes them to tools/diagrams/<key>.svg, where
-tools/docs_hooks.py takes them from. Drawings nothing names any more go.
+tools/docs_hooks.py takes them from. Drawings nothing names any more go. A
+diagram that the site shows as a map (docs_hooks.py) needs no drawing. One that
+comes out wider than the page is drawn again the other way, and the narrower of
+the two stays.
 
 It draws with Microsoft Edge and with Mermaid's ES modules from this PC. The
 copy that comes with Visual Studio Code is found by itself.
@@ -27,7 +30,7 @@ import tempfile
 import threading
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from docs_hooks import DIAGRAMS, MERMAID, ROOT, diagram_key  # noqa: E402
+from docs_hooks import DIAGRAMS, MERMAID, ROOT, diagram_key, diagram_map  # noqa: E402
 
 EDGE = ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"]
 CODE = "C:/Program Files/Microsoft VS Code/*/resources/app/extensions/mermaid-markdown-features/webview-out"
@@ -72,7 +75,8 @@ try {
   if (!mermaid) throw new Error('no Mermaid among the modules');
   mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: job.variables, securityLevel: 'loose',
     htmlLabels: false, flowchart: { htmlLabels: false, useMaxWidth: false, curve: 'basis', nodeSpacing: 28, rankSpacing: 44, padding: 10, wrappingWidth: 260 },
-    sequence: { useMaxWidth: false, mirrorActors: false } });
+    sequence: { useMaxWidth: false, mirrorActors: false, actorFontFamily: job.variables.fontFamily, noteFontFamily: job.variables.fontFamily,
+      messageFontFamily: job.variables.fontFamily } });
   await document.fonts.ready;
   const out = {};
   for (const [key, source] of Object.entries(job.diagrams)) {
@@ -94,6 +98,24 @@ def plain(source: str) -> str:
     """Without the page's own fills: the drawing takes the site's colors."""
     lines = [l for l in source.split("\n") if not re.match(r"\s*(?:style|classDef|class|linkStyle)\s", l)]
     return "\n".join(lines)
+
+
+# The room a page has for a drawing, and the direction that takes less of it.
+ROOM = 900
+ACROSS = re.compile(r"^(\s*(?:graph|flowchart)\s+)(LR|RL|TB|TD|BT)\b", re.M)
+
+
+def turned(source: str):
+    """The same flowchart the other way and with shorter lines, or None."""
+    if not ACROSS.search(source):
+        return None
+    other = ACROSS.sub(lambda m: m.group(1) + ("TB" if m.group(2) in ("LR", "RL") else "LR"), source, count=1)
+    return '%%{init: {"flowchart": {"wrappingWidth": 150}}}%%\n' + other
+
+
+def width(svg) -> float:
+    box = re.search(r'viewBox="[\d.\-]+ [\d.\-]+ ([\d.\-]+)', svg) if isinstance(svg, str) else None
+    return float(box.group(1)) if box else float("inf")
 
 
 def draw(diagrams: dict[str, str], modules: pathlib.Path) -> dict:
@@ -138,8 +160,8 @@ def draw(diagrams: dict[str, str], modules: pathlib.Path) -> dict:
         if not got.wait(120):
             raise SystemExit("Edge gave no drawings within two minutes")
     finally:
-        browser.terminate()
-        browser.wait(20)
+        browser.kill()
+        browser.wait()
         server.shutdown()
         shutil.rmtree(profile, ignore_errors=True)
     return result
@@ -166,23 +188,25 @@ def tokens(svg: str, key: str) -> str:
     return svg.replace("<svg", '<svg width="%d" height="%d" role="img"' % (width, height), 1).replace("\n", " ").strip() + "\n"
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Draw the diagrams of the documentation.")
-    parser.add_argument("--mermaid", type=pathlib.Path, help="the folder with Mermaid's ES modules")
-    parser.add_argument("--all", action="store_true", help="draw every diagram again")
-    options = parser.parse_args()
-    modules = options.mermaid or next(iter(sorted(glob.glob(CODE), reverse=True)), None)
-    if modules is None:
-        raise SystemExit("Name the folder with Mermaid's ES modules: --mermaid <folder>")
+def draw_missing(everything: bool = False, modules: pathlib.Path | None = None) -> int:
+    """Draw what has no drawing yet, and tell how many did not come out."""
     DIAGRAMS.mkdir(parents=True, exist_ok=True)
-    wanted = {diagram_key(source): (page, source) for page, source in blocks()}
+    wanted = {diagram_key(source): (page, source) for page, source in blocks() if not diagram_map(source)}
     todo = {key: plain(source) for key, (page, source) in wanted.items()
-            if options.all or not (DIAGRAMS / (key + ".svg")).is_file()}
+            if everything or not (DIAGRAMS / (key + ".svg")).is_file()}
     failed = 0
     if todo:
+        modules = modules or next(iter(sorted(glob.glob(CODE), reverse=True)), None)
+        if modules is None:
+            raise SystemExit("Name the folder with Mermaid's ES modules: tools/render_diagrams.py --mermaid <folder>")
         drawn = draw(todo, pathlib.Path(modules))
         if isinstance(drawn.get("error"), str):
             raise SystemExit(drawn["error"])
+        again = {key: turned(todo[key]) for key, svg in drawn.items() if isinstance(svg, str) and width(svg) > ROOM and turned(todo[key])}
+        if again:
+            for key, svg in draw(again, pathlib.Path(modules)).items():
+                if width(svg) < width(drawn[key]):
+                    drawn[key] = svg
         for key, svg in drawn.items():
             if isinstance(svg, dict):
                 failed += 1
@@ -195,7 +219,15 @@ def main() -> int:
             old.unlink()
             print("removed", old.name)
     print("%d diagrams, %d drawn now" % (len(wanted), len(todo) - failed))
-    return 1 if failed else 0
+    return failed
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Draw the diagrams of the documentation.")
+    parser.add_argument("--mermaid", type=pathlib.Path, help="the folder with Mermaid's ES modules")
+    parser.add_argument("--all", action="store_true", help="draw every diagram again")
+    options = parser.parse_args()
+    return 1 if draw_missing(options.all, options.mermaid) else 0
 
 
 if __name__ == "__main__":

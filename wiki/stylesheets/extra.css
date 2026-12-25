@@ -644,10 +644,12 @@ a.pf-switch__part:hover { color: var(--pf-text-1); }
   .md-sidebar--primary[hidden] ~ .md-sidebar--secondary[hidden] ~ .md-content > * { margin-left: 0; margin-right: 0; }
 }
 .md-sidebar--secondary[hidden] ~ .md-content > * { margin-right: 0; }
+/* The first page of a section: its foot is as wide as its cards. */
+.md-sidebar--secondary[hidden] ~ .md-content .pf-next { max-width: none; }
 .md-content__inner > * { max-width: var(--pf-column); }
 /* Words keep to the column. A picture, a table, a drawing and code take the
    room beside it. */
-.md-content__inner > :is(.pf-figure, .pf-video, .pf-table-frame, .pf-diagram, .highlight, .tabbed-set) { max-width: 100%; }
+.md-content__inner > :is(.pf-figure, .pf-video, .pf-table-frame, .pf-diagram, .pf-map, .highlight, .tabbed-set) { max-width: 100%; }
 
 .md-typeset { font-size: 0.85rem; line-height: 1.62; }
 .md-typeset p { margin: 0 0 1em; text-wrap: pretty; }
@@ -748,8 +750,9 @@ a.pf-switch__part:hover { color: var(--pf-text-1); }
 /* ---- Code: a card, the code face kept ---- */
 
 .md-typeset code { font-size: 0.86em; border-radius: 5px; padding: 0.1em 0.35em; }
-/* Joints where a long name may break: a phone needs them, a wide page does not. */
-@media screen and (min-width: 45em) { .md-typeset code wbr { display: none; } }
+/* Joints where a long name may break. A wide page needs them for the longest
+   names of a table only. In a table a name never breaks elsewhere. */
+@media screen and (min-width: 45em) { .md-typeset :is(code:not(.pf-long), h1, h2, h3, h4, h5, h6) wbr { display: none; } }
 .md-typeset pre { margin: 1.2em 0; line-height: 1.55; }
 .md-typeset pre > code {
   font-size: 0.7rem;
@@ -775,29 +778,50 @@ a.pf-switch__part:hover { color: var(--pf-text-1); }
 .md-typeset .pf-table { width: 100%; border-collapse: collapse; font-size: 0.74rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .md-typeset .pf-table th,
 .md-typeset .pf-table td { padding: 0.55rem 0.9rem 0.55rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--pf-row-line); }
+/* The ground behind code reaches past its words. */
 .md-typeset .pf-table th:last-child,
-.md-typeset .pf-table td:last-child { padding-right: 0; }
+.md-typeset .pf-table td:last-child { padding-right: 0.3rem; }
 .md-typeset .pf-table th { padding-top: 0.3rem; padding-bottom: 0.45rem; border-bottom-color: var(--pf-line); font-size: 0.65rem; font-weight: 600; color: var(--pf-text-2); white-space: nowrap; }
 .md-typeset .pf-table tbody tr:last-child td { border-bottom-color: transparent; }
 .md-typeset .pf-table td > :last-child { margin-bottom: 0; }
 .md-typeset .pf-table td[align=center], .md-typeset .pf-table th[align=center], .md-typeset .pf-table [style*="center"] { text-align: center; }
 .md-typeset .pf-table td[align=right], .md-typeset .pf-table th[align=right], .md-typeset .pf-table [style*="right"] { text-align: right; }
 .md-typeset .pf-table code { font-size: 0.9em; }
+.md-typeset .pf-table :is(a, code) { word-break: normal; }
 /* The first column names the row. */
 .md-typeset .pf-table td:first-child { color: var(--pf-text-1); }
 .md-typeset .pf-table--2 td:first-child { width: 32%; }
 .md-typeset .pf-table--3 td:first-child { width: 24%; }
 .md-typeset .pf-table--4, .md-typeset .pf-table--5 { min-width: 30rem; }
-.md-typeset .pf-table--many { min-width: 38rem; }
+.md-typeset .pf-table--many { min-width: 32rem; }
 .md-typeset .pf-table--short td:first-child { white-space: nowrap; }
 @media screen and (max-width: 44.984375em) {
-  .md-typeset .pf-table-frame { margin-right: -0.8rem; }
-  .md-typeset .pf-table--3 { min-width: 23rem; }
-  .md-typeset .pf-table--2.pf-table--short td:first-child { white-space: normal; }
-  .md-typeset .pf-table th:last-child, .md-typeset .pf-table td:last-child { padding-right: 0.8rem; }
+  .md-typeset .pf-table th, .md-typeset .pf-table--short td:first-child { white-space: normal; }
+  /* Three columns or more are read row by row: the row's name, then each value
+     beside the name of its column, and a long one under it. */
+  .md-typeset .pf-table--rows { display: block; min-width: 0; }
+  .md-typeset .pf-table--rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .md-typeset .pf-table--rows tbody { display: block; }
+  .md-typeset .pf-table--rows tr { display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--pf-row-line); }
+  .md-typeset .pf-table--rows tr:first-child { border-top: 1px solid var(--pf-line); }
+  .md-typeset .pf-table--rows td { display: flow-root; width: auto; padding: 0.1rem 0.3rem 0.1rem 7rem; border: 0; text-align: left; }
+  .md-typeset .pf-table--rows td:empty { display: none; }
+  .md-typeset .pf-table--rows td::before { content: var(--name, ""); float: left; box-sizing: border-box; width: 6.4rem; margin-left: -7rem; color: var(--pf-text-2); overflow-wrap: anywhere; }
+  .md-typeset .pf-table--rows td:nth-child(2) { --name: var(--c2); }
+  .md-typeset .pf-table--rows td:nth-child(3) { --name: var(--c3); }
+  .md-typeset .pf-table--rows td:nth-child(4) { --name: var(--c4); }
+  .md-typeset .pf-table--rows td:nth-child(5) { --name: var(--c5); }
+  .md-typeset .pf-table--rows td:nth-child(6) { --name: var(--c6); }
+  .md-typeset .pf-table--rows td:nth-child(7) { --name: var(--c7); }
+  .md-typeset .pf-table--rows td:nth-child(8) { --name: var(--c8); }
+  .md-typeset .pf-table--rows td:nth-child(9) { --name: var(--c9); }
+  .md-typeset .pf-table--rows td:is([data-long~="2"] :nth-child(2), [data-long~="3"] :nth-child(3), [data-long~="4"] :nth-child(4), [data-long~="5"] :nth-child(5), [data-long~="6"] :nth-child(6), [data-long~="7"] :nth-child(7), [data-long~="8"] :nth-child(8), [data-long~="9"] :nth-child(9)) { padding-left: 0; }
+  .md-typeset .pf-table--rows td:is([data-long~="2"] :nth-child(2), [data-long~="3"] :nth-child(3), [data-long~="4"] :nth-child(4), [data-long~="5"] :nth-child(5), [data-long~="6"] :nth-child(6), [data-long~="7"] :nth-child(7), [data-long~="8"] :nth-child(8), [data-long~="9"] :nth-child(9))::before { display: block; float: none; width: auto; margin: 0; font-size: 0.65rem; }
+  .md-typeset .pf-table--rows td:first-child { width: auto; padding: 0 0.3rem 0.15rem 0; font-weight: 600; }
+  .md-typeset .pf-table--rows td:first-child::before { content: none; }
 }
 /* More to the right than the frame shows. */
-.pf-table-frame--more { -webkit-mask-image: linear-gradient(to left, transparent, #000 2.5rem); mask-image: linear-gradient(to left, transparent, #000 2.5rem); }
+.pf-more { -webkit-mask-image: linear-gradient(to left, transparent, #000 2.5rem); mask-image: linear-gradient(to left, transparent, #000 2.5rem); }
 
 /* ---- Callouts: a card with one colored mark ---- */
 
@@ -859,6 +883,22 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
 .md-typeset .pf-figure--window .pf-zoom { container-type: inline-size; width: auto; }
 .md-typeset .pf-figure--window img { border-radius: calc(1600cqw / var(--shot)); box-shadow: 0 0 0 1px var(--pf-card-edge), var(--pf-shadow); }
 .md-typeset .pf-figure--small img { width: auto; max-width: 100%; }
+/* A phone's screen is drawn as a phone. */
+.md-typeset .pf-figure--phone .pf-zoom { box-sizing: border-box; padding: 0.28rem; border-radius: 1.45rem; background: #05070b; box-shadow: 0 0 0 1px #3a475a, var(--pf-shadow); }
+.md-typeset .pf-figure--phone img { border-radius: 1.2rem; }
+/* Higher than wide: never higher than the window, the caption beside it. */
+.md-typeset .pf-figure--upright { --tall: min(36rem, 84vh); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 2rem; }
+.md-typeset .pf-figure--upright .pf-zoom { width: calc(var(--tall) * var(--ratio)); max-width: calc(var(--shot) * 1px); }
+.md-typeset .pf-figure--upright figcaption { margin: 0; }
+.md-typeset .pf-pair { display: flex; flex-wrap: wrap; gap: 1.8em 2rem; max-width: 100%; margin: 1.8em 0; }
+.md-typeset .pf-pair .pf-figure { display: block; width: calc(var(--tall) * var(--ratio)); margin: 0; }
+.md-typeset .pf-pair figcaption { margin-top: 0.8rem; }
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .pf-figure--upright { display: block; }
+  .md-typeset .pf-figure--upright .pf-zoom { margin: 0 auto; }
+  .md-typeset .pf-figure--upright figcaption { margin-top: 0.9rem; }
+  .md-typeset .pf-pair { flex-direction: column; align-items: center; }
+}
 .md-typeset figcaption,
 .md-typeset .pf-figure figcaption { max-width: none; margin: 0.7rem 0 0; font-size: 0.7rem; font-style: normal; line-height: 1.45; color: var(--pf-text-2); text-align: left; }
 
@@ -880,9 +920,35 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
 .md-typeset .pf-video { width: 100%; margin: 1.8em 0; }
 .md-typeset .pf-video video { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--pf-card-edge); background: #000; }
 
-/* Drawings of how parts fit together. */
-.md-typeset .pf-diagram { margin: 1.8em 0; padding: 1.4rem 1rem; border: 1px solid var(--pf-card-edge); border-radius: 12px; background: var(--pf-card); overflow-x: auto; text-align: center; }
+/* Drawings of how parts fit together. On a phone they keep a size that can be
+   read, and the frame scrolls. */
+.md-typeset .pf-diagram { margin: 1.8em 0; padding: 1.4rem 1rem; border: 1px solid var(--pf-card-edge); border-radius: 12px; background: var(--pf-card); overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--pf-line) transparent; text-align: center; }
 .md-typeset .pf-diagram svg { display: inline-block; max-width: 100%; height: auto; }
+@media screen and (max-width: 44.984375em) { .md-typeset .pf-diagram svg { min-width: min(100%, 36rem); max-width: 48rem; } }
+
+/* A drawing with too many parts for one is a map: a band for each group, its
+   name beside its parts, and links from a part to those it works with. */
+.md-typeset .pf-map { margin: 1.8em 0; border: 1px solid var(--pf-card-edge); border-radius: 12px; background: var(--pf-card); overflow: hidden; }
+.md-typeset .pf-map__band { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.4rem 1rem; padding: 1rem; }
+.md-typeset .pf-map__band + .pf-map__band { border-top: 1px solid var(--pf-card-edge); }
+.md-typeset .pf-map__title { margin: 0; padding-top: 0.45rem; font-size: 0.75rem; font-weight: 600; line-height: 1.35; color: var(--pf-text-1); }
+.md-typeset .pf-map__title span { display: block; margin-top: 0.15rem; font-size: 0.6rem; font-weight: 400; color: var(--pf-text-2); overflow-wrap: break-word; }
+.md-typeset .pf-map ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.2rem), 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.md-typeset .pf-map li { margin: 0 !important; padding: 0.5rem 0.7rem 0.55rem; border: 1px solid var(--pf-line-soft); border-radius: 9px; background: var(--pf-page); font-size: 0.6rem; line-height: 1.5; color: var(--pf-text-2); overflow-wrap: anywhere; transition: background-color 0.15s, border-color 0.15s; }
+.md-typeset .pf-map li strong { display: block; font-size: 0.68rem; line-height: 1.4; }
+.md-typeset .pf-map li > span { display: block; }
+.md-typeset .pf-map li p { margin: 0.35rem 0 0; padding-top: 0.35rem; border-top: 1px solid var(--pf-line-soft); text-wrap: wrap; }
+.md-typeset .pf-map li p::before { content: "\2192"; content: "\2192" / "to"; margin-right: 0.35em; }
+.md-typeset .pf-map li a { color: var(--pf-text-sub); text-decoration-color: var(--pf-line); }
+.md-typeset .pf-map li a:hover, .md-typeset .pf-map li a:focus { color: var(--pf-link-hover); text-decoration-color: currentcolor; }
+.md-typeset .pf-map li small { font-size: 1em; color: var(--pf-text-2); }
+/* The part under the pointer, or the one a link led to, and its neighbors. */
+.md-typeset .pf-map li:hover { border-color: var(--pf-line); }
+.md-typeset .pf-map li.pf-map__near, .md-typeset .pf-map li:target { border-color: var(--pf-ember-edge); background: var(--pf-ember-pick); }
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .pf-map__band { display: block; padding: 0.7rem; }
+  .md-typeset .pf-map__title { padding: 0 0 0.45rem; }
+}
 
 /* ---- Cards: a picture, a name that is the link, one line ---- */
 

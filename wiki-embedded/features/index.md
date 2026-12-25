@@ -120,7 +120,7 @@
 ## Lights and sound
 
 - **[Lighting](lighting.md)**
-  A lightbar’s color, the glow of a Guide button, and per-key colors.
+  A lightbar’s color, the glow of a Guide button, and a color for each key.
 - **[Mice, Keyboards and Vendor Rows](peripherals.md)**
   Lighting and rumble for the mice, keyboards and light strips on the Pi.
 - **[Keyboard Screens](keyboard-screens.md)**

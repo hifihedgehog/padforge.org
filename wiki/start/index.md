@@ -18,7 +18,7 @@
 
 3.  ![](../images/pad-mappings.png){ crop="17 24 46" draw="1000" }
 
-    **[Change what a button does](five-minute-remap.md)**
+    **[Remap a button](five-minute-remap.md)**
 
     Your first binding, and the ways to bind anything else.
 

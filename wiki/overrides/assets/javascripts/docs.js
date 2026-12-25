@@ -50,12 +50,12 @@
     openPicture(link);
   });
 
-  /* Tables: a frame that has more to show can be reached with the keyboard,
-     and its edge says so. */
-  var frames = document.querySelectorAll(".pf-table-frame");
+  /* Tables and drawings: a frame that has more to show can be reached with
+     the keyboard, and its edge says so. */
+  var frames = document.querySelectorAll(".pf-table-frame, .pf-diagram");
   function measure(frame) {
     var room = frame.scrollWidth - frame.clientWidth;
-    frame.classList.toggle("pf-table-frame--more", room > 1 && frame.scrollLeft < room - 1);
+    frame.classList.toggle("pf-more", room > 1 && frame.scrollLeft < room - 1);
     if (room > 1) frame.tabIndex = 0;
     else frame.removeAttribute("tabindex");
   }
@@ -69,6 +69,35 @@
     });
     frames.forEach(function (frame) { watcher.observe(frame); });
   }
+
+  /* On a phone the rows of a table stand one below the other. It says that it
+     is a table all the same. */
+  if (window.matchMedia && matchMedia("(max-width: 44.984375em)").matches) {
+    [["table", ""], ["rowgroup", " > *"], ["row", " tr"], ["columnheader", " th"], ["cell", " td"]].forEach(function (kind) {
+      document.querySelectorAll(".pf-table--rows" + kind[1]).forEach(function (part) { part.setAttribute("role", kind[0]); });
+    });
+  }
+
+  /* Maps: the part under the pointer lights those it works with. */
+  document.querySelectorAll(".pf-map").forEach(function (map) {
+    var shown = null;
+    function show(part) {
+      if (part === shown) return;
+      shown = part;
+      map.querySelectorAll(".pf-map__near").forEach(function (one) { one.classList.remove("pf-map__near"); });
+      if (!part) return;
+      part.querySelectorAll("a").forEach(function (link) {
+        document.getElementById(link.hash.slice(1)).classList.add("pf-map__near");
+      });
+      map.querySelectorAll('a[href="#' + part.id + '"]').forEach(function (link) {
+        link.closest("li").classList.add("pf-map__near");
+      });
+    }
+    ["pointerover", "focusin"].forEach(function (name) {
+      map.addEventListener(name, function (event) { show(event.target.closest("li")); });
+    });
+    map.addEventListener("pointerleave", function () { show(null); });
+  });
 
   /* Search: Ctrl+K and Command+K, beside the theme's own slash. */
   document.addEventListener("keydown", function (event) {

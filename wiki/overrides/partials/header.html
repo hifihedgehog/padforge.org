@@ -2,6 +2,10 @@
     the mark, the two products, then what only the documentation has (search
     and the color scheme), then the site's links and the download. A change
     to one is a change to both. -#}
+{# The scheme is set before the first part of the page is drawn. Without a
+   choice of the reader's it is the system's. #}
+{% include "partials/javascripts/palette.html" %}
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Site">
     <a class="pf-mark" href="/" aria-label="PadForge home"><img src="{{ config.theme.logo | url }}" alt="" width="28" height="28"></a>
@@ -14,9 +18,6 @@
     </label>
     {% include "partials/search.html" %}
     {% include "partials/palette.html" %}
-    {% include "partials/javascripts/palette.html" %}
-    {# Without a choice of the reader's, the first paint takes the system's scheme. #}
-    <script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
     <a class="pf-site-link pf-site-link--docs" href="{{ home_link(page) }}" aria-current="{{ 'page' if page and page.is_homepage else 'true' }}">Documentation</a>
     <a class="pf-site-link" href="/press/">Press</a>
     <a class="pf-site-link" href="{{ config.extra.repository }}">GitHub</a>

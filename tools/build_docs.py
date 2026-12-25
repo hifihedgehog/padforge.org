@@ -7,7 +7,8 @@ PadForge for Windows comes from wiki/ and goes to docs/. PadForge Embedded
 comes from wiki-embedded/ and goes to docs/embedded/, inside the first one,
 so a plain "mkdocs build" would delete it. This script builds both beside
 the target, checks them together and changes the target only when nothing is
-wrong. Files that did not change are left alone.
+wrong. Files that did not change are left alone. A diagram without a drawing
+is drawn first (tools/render_diagrams.py).
 
 A build fails on any warning of MkDocs, on a link or an anchor that leads
 nowhere (within a site, between the two, or into the rest of padforge.org),
@@ -15,10 +16,12 @@ on a tag no browser knows, on Markdown left in the text, on a picture without
 an alt text, on a card without a link, on a file loaded from another server,
 on a straight quote and on an invisible character.
 
+    --take <dir>       first bring PadForge Embedded's pages and pictures from
+                       this folder into wiki-embedded/. The index pages stay
+                       the ones there, they hold the cards. May be repeated
     --draft            to look at pages in work: a page or a picture that is
                        not there yet gets a placeholder, a warning is told
                        and does not stop the build
-    --embedded <dir>   read PadForge Embedded's pages from another folder
     --marks            list the marks the writers left in the pages, such as
                        <!-- SCREENSHOT: ... -->, which never reach the site
     --serve [port]     show the result on http://localhost:<port>/docs/
@@ -41,6 +44,9 @@ import urllib.parse
 
 import lxml.html
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import render_diagrams  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STAGE = pathlib.Path(os.environ.get("LOCALAPPDATA") or pathlib.Path.home()) / "padforge-docs-cache" / ("stage-%d" % os.getpid())
 ORIGINS = ("https://padforge.org", "http://padforge.org")
@@ -58,8 +64,31 @@ LEFTOVER = re.compile(r"^(?:!!!|\?\?\?\+?|===) |```|\]\(\S+\)|\{ ?[:.#][\w-]+|\{
 VERBATIM = " or ".join("ancestor::" + name for name in ("code", "pre", "kbd", "samp", "script", "style", "svg", "math"))
 MARK = re.compile(r"<!--\s*(.*?)\s*-->", re.S)
 
+# What a folder of pages may hold beside the pages.
+MEDIA = {".webp", ".png", ".jpg", ".svg", ".mp4", ".webm", ".vtt"}
+
 # What MkDocs says when all is well.
 NEWS = re.compile(r"INFO +-  (?:Cleaning site directory|Building documentation to directory|Documentation built in|Pictures: )")
+
+
+def take(source: pathlib.Path) -> None:
+    """Bring PadForge Embedded's pages and pictures over from their own folder."""
+    if not (source / "reference").is_dir():
+        raise SystemExit("%s holds no pages of PadForge Embedded" % source)
+    taken = same = 0
+    for file in sorted(source.rglob("*")):
+        page = file.suffix == ".md" and file.name != "index.md" and not file.name.endswith(".seed.md")
+        if not file.is_file() or not (page or file.suffix in MEDIA):
+            continue
+        place = ROOT / "wiki-embedded" / file.relative_to(source)
+        data = file.read_bytes()
+        if place.is_file() and place.read_bytes().replace(b"\r\n", b"\n") == data.replace(b"\r\n", b"\n"):
+            same += 1
+            continue
+        place.parent.mkdir(parents=True, exist_ok=True)
+        place.write_bytes(data)
+        taken += 1
+    print("%s: %d files taken, %d as they were" % (source, taken, same))
 
 
 def run_mkdocs(config: str, target: pathlib.Path, options) -> subprocess.Popen:
@@ -69,17 +98,6 @@ def run_mkdocs(config: str, target: pathlib.Path, options) -> subprocess.Popen:
         env["PADFORGE_DOCS_DRAFT"] = "1"
     else:
         command.append("--strict")
-    if options.embedded and config == "mkdocs-embedded.yml":
-        # MkDocs takes the folder of the pages from its file only.
-        text = (ROOT / config).read_text(encoding="utf-8")
-        text = text.replace("INHERIT: mkdocs-base.yml", "INHERIT: %s" % (ROOT / "mkdocs-base.yml").as_posix())
-        text = re.sub(r"(?m)^docs_dir: .*$", "docs_dir: %s" % pathlib.Path(options.embedded).resolve().as_posix(), text)
-        text += ("\ntheme:\n  custom_dir: %s\nhooks:\n  - %s\n"
-                 % ((ROOT / "wiki" / "overrides").as_posix(), (ROOT / "tools" / "docs_hooks.py").as_posix()))
-        copy = STAGE / "mkdocs-embedded.yml"
-        copy.parent.mkdir(parents=True, exist_ok=True)
-        copy.write_text(text, encoding="utf-8")
-        command[command.index("-f") + 1] = str(copy)
     return subprocess.Popen(command, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             text=True, encoding="utf-8")
 
@@ -201,9 +219,9 @@ def tell(wrong: list[tuple[str, str]], most: int = 60) -> None:
         print("  and %d other things" % (len(pages) - most))
 
 
-def marks(options) -> None:
+def marks() -> None:
     """What the writers left to do, from the sources."""
-    for folder in (ROOT / "wiki", pathlib.Path(options.embedded or ROOT / "wiki-embedded")):
+    for folder in (ROOT / "wiki", ROOT / "wiki-embedded"):
         for page in sorted(folder.rglob("*.md")):
             for mark in MARK.findall(page.read_text(encoding="utf-8")):
                 print("  %s: %s" % (page.relative_to(folder.parent).as_posix(), " ".join(mark.split())))
@@ -249,13 +267,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build the two documentation sites.")
     parser.add_argument("--out", type=pathlib.Path, help="a folder to build into, to look at the result")
     parser.add_argument("--draft", action="store_true", help="pages that are not written yet get a placeholder")
-    parser.add_argument("--embedded", help="read PadForge Embedded's pages from this folder")
+    parser.add_argument("--take", type=pathlib.Path, action="append", default=[], help="bring PadForge Embedded's pages from this folder first")
     parser.add_argument("--marks", action="store_true", help="list the marks the writers left in the pages")
     parser.add_argument("--serve", type=int, nargs="?", const=8060, help="show the result in a browser")
     options = parser.parse_args()
-    if (options.draft or options.embedded) and not options.out:
-        parser.error("--draft and --embedded are for a look: give --out as well")
+    if options.draft and not options.out:
+        parser.error("--draft is for a look: give --out as well")
     out = (options.out.resolve() if options.out else ROOT)
+    for folder in options.take:
+        take(folder)
+    render_diagrams.draw_missing()
     try:
         docs = build(options)
         if docs is None:
@@ -264,7 +285,7 @@ def main() -> int:
         wrong = check(docs)
         tell(wrong)
         if options.marks:
-            marks(options)
+            marks()
         if wrong and not options.out:
             print("%d things to mend. docs/ was not changed." % len(wrong))
             return 1

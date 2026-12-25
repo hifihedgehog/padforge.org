@@ -1,34 +1,53 @@
 # Start here
 
-*Four steps stand between an empty memory card and a game that sees your controller. You need no Linux for any of them.*
+*Four steps stand between a bare Raspberry Pi and playing with a remapped controller. You need to know nothing about Linux.*
 
 <div class="pf-cards pf-cards--large pf-cards--steps" markdown>
 
 1.  <img src="/assets/embedded/step-1.jpg" alt="">
 
-    **[Installation](installation.md)**
+    **[Set up the Pi](installation.md)**
 
     Write one microSD card, put it in the Pi, and run one USB cable to your computer.
 
 2.  ![](../images/first-start-networks.webp){ crop="0 0 100" draw="1000" }
 
-    **[First Start](first-start.md)**
+    **[Put the Pi on your Wi-Fi](first-start.md)**
 
-    Put the Pi on your Wi-Fi with a phone, then open PadForge’s page with its access code.
+    Your phone joins the Pi’s own network for a moment, and you pick yours there. Then PadForge’s page opens in a browser.
 
 3.  <img src="/assets/embedded/step-3.jpg" alt="">
 
-    **[Your First Controller](first-controller.md)**
+    **[Plug in your first controller](first-controller.md)**
 
-    Plug a controller into the Pi, pick what your computer should see, and play.
+    Pick what your computer should see on the page, and it has a new controller. Start a game.
 
 4.  ![](../images/the-page-controller.webp){ crop="0 0 100" draw="1000" }
 
-    **[A Five-Minute Remap](five-minute-remap.md)**
+    **[Remap a button](five-minute-remap.md)**
 
     Swap A and B. The same moves cover any rebind you will ever make.
 
 </div>
+
+## What you need
+
+- a [Raspberry Pi 4 Model B, 400, 5, 500 or 500+](../devices/raspberry-pi.md)
+- a microSD card of 16 GB or more, and a computer that can write it
+- a USB cable that carries data, from the Pi’s USB-C port to a USB-C port of your computer
+- a phone or another device with Wi-Fi
+- a controller
+
+PadForge Embedded is made for computers. No game console has been tried, and the
+Xbox consoles and the PlayStation 4 and 5 check for a licensed controller, which
+PadForge Embedded does not answer.
+
+## How it fits together
+
+Your controllers connect to the Pi, by cable or
+[over Bluetooth](../guides/bluetooth.md). One USB cable goes from the Pi to your
+computer. It carries the controller that you pick on PadForge’s page, and it
+powers the Pi.
 
 ## What PadForge Embedded does
 
