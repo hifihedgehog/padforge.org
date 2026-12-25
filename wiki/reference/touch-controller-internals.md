@@ -74,4 +74,4 @@ A new language rebuilds the page's lists. The Labels, New Sticks and New D-Pads 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

@@ -191,4 +191,4 @@ A menu's own keyboard (`OskMenuKeyboard`) exists while its menu is enabled and n
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
