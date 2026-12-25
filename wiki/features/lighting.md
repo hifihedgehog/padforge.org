@@ -90,7 +90,7 @@ How long a device keeps the lighting a game set, counted from the game's last ou
 The choices are 1, 2, 5, 10, 15 and 30 seconds, 1, 2, 5, 10, 15, 30 and 60 minutes, and **Until the Game Closes**. 15 seconds is the default.
 
 - The first silence of that length after the game's last color ends it, and only a new color starts another.
-- The game's player lights last as long as its color. Triggers, rumble, the mute light and the light brightness let go after 15 seconds whatever the choice is.
+- The game's player lights and their brightness last as long as its color, unless Player Pattern sets a pattern of its own. The game's trigger effects do not follow the choice. They end 15 seconds after its last output.
 - When a macro's or a game mod's color ends during that time, or the controller drops off Bluetooth and comes back, PadForge puts the game's color back. A controller that stays away longer than the **Inactivity Timeout** in Settings gets its own color, since its virtual controller has closed by then.
 - When the virtual controller is turned off or changes its type, the device gets its own lights back.
 - **Until the Game Closes** takes the program that is in front during most of the game's output for the game. If that is a launcher, the game it starts takes its place. When the game exits, the color ends once 15 seconds have passed since the game's last output. The same 15 seconds apply when PadForge cannot tell which program the game is.

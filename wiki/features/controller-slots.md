@@ -154,6 +154,18 @@ Assign a Steam Deck, a Steam Controller, or any other gamepad and the slot auto-
 
 Switching one Valve profile to another moves every binding to the same control on the new pad, drops bindings for controls the new pad lacks, and auto-maps the controls the old pad never had, such as the 2026 pad's D-Pad buttons after a Steam Deck. A profile restored at launch changes nothing. The same rule covers the two Nintendo presets.
 
+#### Presets for a controller PadForge does not ship
+
+Of HIDMaestro's 344 profiles, 97 cannot be deployed yet, because nobody has captured their HID descriptors. They are in no **Preset** list. If you own one of those controllers, or any other that PadForge does not list, you can make its preset yourself:
+
+1. Connect the controller, and open an **Extended** controller or add one.
+2. On **Mappings**, in the **Picture** view, click **Controller Presets…** on the **Extended Controller** card under the picture.
+3. Under **Import from a Connected Device**, pick the controller and click **Import**.
+
+The Extended controller you came from now uses the new preset. It is in the **Preset** list of every other Extended controller too, with "(User Generated)" after its name, and PadForge keeps it in `PadForge.xml`. The import reads the controller's HID descriptor. It does not record what you press.
+
+The same window saves a preset as a JSON file with **Export…**, takes a file that somebody sent you with **Import from File…**, and removes a preset with **Delete**. Every controller that used a deleted preset goes back to **Custom**. To get a preset into HIDMaestro for everybody, attach its file to a [profile contribution](https://github.com/hifihedgehog/HIDMaestro/issues/new?template=profile-contribution.yml) on GitHub.
+
 ### Keyboard+Mouse
 
 Always available. Sends keyboard and mouse input instead of emulating a gamepad. Map buttons to keys, sticks to mouse movement, triggers to scroll. Good for older PC games without controller support, accessibility setups where a gamepad is easier to hold than a keyboard, and desktop or non-game use. An interactive keyboard-and-mouse preview lights up in real time as you press buttons.
