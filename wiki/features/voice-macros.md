@@ -27,7 +27,7 @@ Every microphone row exposes **Any Phrase** plus one button per registered phras
 
 On the [Devices](devices.md) page, select a Microphone row, a Bluetooth DualSense row or a Bluetooth DualShock 4 row, and press **Manage Voice Macros** at the foot of its **Settings** card. The dialog holds everything:
 
-- Type the phrase to say in the first box, a button name in the second, and press **Register** (or Enter in either box). The phrase joins the **Phrases** list, where **Remove** takes it out again.
+- Type the phrase to say in the first box, a button name in the second, and press **Register** (or Enter in either box). The phrase joins the **Phrases** list, where **Remove** takes it out again. The list holds up to 55. Write a number as a word, "two" and not "2". PadForge turns down a phrase with a word that the speech model does not know, and the live readout names the word.
 - The live readout shows every recognition with its confidence, whether or not it fired. A registered phrase's row lights only when the recognition actually fires, so a dark row beside a readout line means it fell below **Minimum Confidence** or the talk key was up.
 - **More** holds the settings. **Enable Voice Macros** turns listening on. **Listening** picks **Always** or **Push to Talk**. Always keeps the microphone open. Push to Talk listens only while a bound **Voice Listen (While Held)** macro is held, which also keeps a Bluetooth DualSense's mic session closed and a Bluetooth DualShock 4's microphone off while idle, costing no bandwidth or battery. **Minimum Confidence** sets how sure the recognizer must be before a phrase fires. It defaults to 0.80, and the slider runs 0.50 to 0.99. Raise it if stray speech triggers macros, lower it if your phrases are missed. Each setting has its own reset button.
 
@@ -60,10 +60,10 @@ Select a DualSense, Bluetooth DualShock 4 or Microphone row on the Devices page,
 
 ## Limitations, stated plainly
 
-- The recognition model is English (en-US). Vosk drops any phrase word missing from that model's vocabulary, so a phrase in another language, or one built on a word the model does not know, never fires its own button while Vosk is listening.
+- The recognition model is English (en-US). A phrase in another language, or one with a word that the model does not know, would never fire, so **Register** turns it down. A phrase from before PadForge 7.0.0 was not checked. If one never lights, remove it and type it again.
 - A recognition is a single 175 ms press. Drawing a word out does not hold the button.
 - On the full DualSense or DualShock 4 profile, the virtual device's headset microphone carries the phrases, and the pad does not double-listen beside it.
-- The first time voice macros are on with a phrase registered, PadForge unpacks the model from inside itself, which takes a few seconds. Until it finishes, recognition falls back to the Windows speech engine, which is markedly worse at single words. Nothing is downloaded, so this works on a machine that has never been online. If the Vosk library itself will not load, recognition stays on the Windows speech engine for that run, and the diagnostics log says why.
+- The first time you type a phrase, or voice macros are on with one registered, PadForge unpacks the model from inside itself, which takes a few seconds. A phrase you register in those seconds is not checked. Until it finishes, recognition falls back to the Windows speech engine, which is markedly worse at single words. Nothing is downloaded, so this works on a machine that has never been online. If the Vosk library itself will not load, recognition stays on the Windows speech engine for that run, and the diagnostics log says why.
 
 ---
 

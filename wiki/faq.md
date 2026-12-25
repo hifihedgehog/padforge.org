@@ -342,7 +342,7 @@ No. The English Vosk model ships inside PadForge and unpacks on the PC the first
 
 ### Why can't a spoken phrase hold a button?
 
-A recognized phrase is a 175 ms press, not a held key. To make a phrase change something that stays changed, use it as a **Toggle** layer activator. The model is US English, so a word outside its vocabulary cannot fire. More: [Voice Macros](features/voice-macros.md).
+A recognized phrase is a 175 ms press, not a held key. To make a phrase change something that stays changed, use it as a **Toggle** layer activator. The model is US English, and PadForge turns down a phrase with a word outside its vocabulary. More: [Voice Macros](features/voice-macros.md).
 
 ---
 

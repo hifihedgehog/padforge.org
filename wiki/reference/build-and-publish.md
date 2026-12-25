@@ -693,7 +693,7 @@ The plugin kit's C# file is excluded from PadForge's own compile (`<Compile Remo
 
 ### Voice Model (EmbeddedResource)
 
-`VoiceModels/vosk-model-small-en-us-0.15.zip`, the offline Vosk recognizer model behind voice macros (#317). The `EmbedPackedArt` target above repacks it to about 37 MB. It ships inside the exe rather than downloading on first use, so voice macros work on a machine with no internet. Vosk loads a model from a folder, so once voice macros are on and have phrases, `VoskModelStore` unpacks it to `%TEMP%\PadForge\voice-models` and loads it from there.
+`VoiceModels/vosk-model-small-en-us-0.15.zip`, the offline Vosk recognizer model behind voice macros (#317). The `EmbedPackedArt` target above repacks it to about 37 MB. It ships inside the exe rather than downloading on first use, so voice macros work on a machine with no internet. Vosk loads a model from a folder, so once voice macros are on and have phrases, or somebody types one in the phrase dialog, `VoskModelStore` unpacks it to `%TEMP%\PadForge\voice-models` and loads it from there.
 
 ### License Notices (EmbeddedResource)
 

@@ -1206,8 +1206,8 @@ The dialog listens on `VoiceMacroService.PhraseHeard` and lights the matching ro
 |---------|---------|---------|
 | `EnabledBox` / `ModeBox` / `ConfidenceSlider` | `Setting_Changed` | Write `VoiceMacroService.Enabled`, `ListeningMode` and `MinConfidence`, and mark the settings dirty |
 | `HeardText` | `VoiceMacroService.PhraseHeard` | `[source] text (confidence)` |
-| `PhraseBox` / `NameBox` | `PhraseBox_KeyDown` | The phrase and its name. Enter registers |
-| `RegisterBtn` | `RegisterButton_Click` | `VoicePhraseRegistry.Register(phrase, name)` |
+| `PhraseBox` / `NameBox` | `PhraseBox_KeyDown` | The phrase and its name. Enter registers. The first letter in `PhraseBox` loads the speech model (`PhraseBox_FirstLetter`), which says which words it knows |
+| `RegisterBtn` | `RegisterButton_Click` | `VoicePhraseRegistry.Register(phrase, name)`, unless `VoskModelStore.UnknownWord(phrase)` names a word the model lacks. `HeardText` then names it, and with 55 phrases it says that the list is full. The boxes keep what was typed |
 | `PhraseListBox` | `RemoveButton_Click` | Registered phrases |
 
 ### ConfirmDialog
