@@ -47,7 +47,7 @@
   --pf-text-2: #44536b;      /* TextFillColorSecondaryBrush, light */
   --pf-text-3: #6b7a94;      /* TextFillColorTertiaryBrush, light: marks and edges only, under 4.5:1 as text */
   --pf-ember: #ff6b2c;       /* EmberBrush: fills only, too light for text on white */
-  --pf-ember-text: #c24a12;  /* EmberTextBrush, light */
+  --pf-ember-text: #b8430d;  /* EmberTextBrush, light, a step down: it is read on the tint of the page you are on */
   --pf-ember-ink: #160a03;   /* EmberInkBrush */
   --pf-ember-lift: #ff8450;  /* EmberLiftBrush */
   --pf-ember-pick: #fff1e9;  /* EmberPickBrush, light: the page you are on */

@@ -120,7 +120,14 @@ app's theme of the same name.
 The docs page is a step over the pane, as in the app:
 ApplicationBackgroundBrush `#0b1018` for the page, SteelPaneBrush
 `#0a0e16` for the header, tabs and footer, and SteelPaneLineBrush
-`#161e2b` under them.
+`#161e2b` under them. What only the docs have in dark:
+
+| Token | Value | App brush |
+|---|---|---|
+| link, link hover | `#ff8a57`, `#ffb08a` | EmberHotBrush, LinkHoverBrush |
+| ground of the page you are on | `#1d1611` | EmberPickBrush |
+| wait | `#f2b84b` | WaitBrush |
+| wait well, wait edge | `#17150f`, `#3d3220` | WaitWellBrush, WaitEdgeBrush |
 
 ### Light (the docs' light scheme)
 
@@ -137,19 +144,13 @@ ApplicationBackgroundBrush `#0b1018` for the page, SteelPaneBrush
 | reading text | `#2d394b` | SubRowTextBrush |
 | text 3 | `#6b7a94` | TextFillColorTertiaryBrush. Marks only: 4.34:1 on white, so never text. |
 | ember text | `#c24a12` | EmberTextBrush |
-| link | `#b8430d` | EmberTextBrush, a step down. A link stands on cards too. |
+| link, name of the page you are on | `#b8430d` | EmberTextBrush, a step down, because both stand on tinted grounds. |
 | link hover | `#9a3a10` | LinkHoverBrush |
-| the page you are on | `#fff1e9` | EmberPickBrush |
+| ground of the page you are on | `#fff1e9` | EmberPickBrush |
 | row line | `#dde1e8` | SteelWellLineBrush |
 | cold | `#1e6e9f` | ColdBrush |
 | wait | `#8f6200` | WaitBrush |
 | wait well, wait edge | `#fff6df`, `#e8ce8a` | WaitWellBrush, WaitEdgeBrush |
-
-The dark scheme of the docs has the table before this one, and for what
-the site does not have: a link in `#ff8a57` (EmberHotBrush), under the
-pointer in `#ffb08a` (LinkHoverBrush), the page you are on in `#1d1611`
-(EmberPickBrush), a warning on `#17150f` inside `#3d3220` (WaitWellBrush,
-WaitEdgeBrush) with its mark in `#f2b84b` (WaitBrush).
 
 Raw ember `#ff6b2c` is a fill on light (the primary button), never text:
 it reads 2.6:1 on white.
