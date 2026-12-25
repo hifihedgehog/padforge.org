@@ -91,8 +91,7 @@ html:not(.js) .io-tag-out label:not(:has(:checked)) { display: none; }
     height: calc(var(--w) * 0.667 + 52px);
     width: 3px;
     margin-left: -1.5px;
-    border-radius: 3px;
-    background: linear-gradient(transparent, var(--ember) 9%, #ffe2c8 32%, #fff3e6 50%, #ffe2c8 68%, var(--ember) 91%, transparent);
+    background: url("/assets/embedded/line.png") 0 0 / 100% 100%; /* Ember, white in the middle, at both ends as faint as the glow. A gradient held up the first scroll. */
     box-shadow: 0 0 14px 1px rgba(255, 107, 44, 0.6), 0 0 60px 10px rgba(255, 107, 44, 0.18);
 }
 .io-tag { position: absolute; bottom: 0; font-size: clamp(1rem, 1.3vw, 1.25rem); font-weight: 600; color: var(--text-3); }
@@ -143,7 +142,8 @@ html:not(.js) .io-tag-out label:not(:has(:checked)) { display: none; }
     background: #000;
     box-shadow: 0 0 0 1px #59636f, 0 0 0 5px #1b2129, 0 0 0 6px #6b7684, 0 40px 90px rgba(0, 0, 0, 0.6);
 }
-.phone-in { position: relative; padding: 12px 0 24px; border-radius: var(--r); overflow: hidden; background: linear-gradient(#060a10 50%, #0a1018 50%); }
+.phone-in { position: relative; isolation: isolate; padding: 12px 0 24px; border-radius: var(--r); overflow: hidden; background: #0a1018; }
+.phone-in::before { content: ""; position: absolute; z-index: -1; inset: 0 0 50%; background: #060a10; }
 .phone-in img { width: 100%; }
 .phone-in video { position: absolute; inset: 12px 0 24px; width: 100%; height: calc(100% - 36px); object-fit: cover; opacity: 0; transition: opacity 0.4s linear; }
 .phone-in video.on { opacity: 1; }

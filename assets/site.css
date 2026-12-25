@@ -190,6 +190,7 @@ main { display: block; }
 .film-off, .turns .play { visibility: hidden; }
 .film-off .film-copy, .turns .play .film-copy:focus-within { visibility: visible; }
 .turns .play .film-copy:not(:focus-within) { visibility: hidden; }
+.faint .play { opacity: 0.004; pointer-events: none; }
 
 /* The two halves. The frame's middle is where they join. */
 .film-art {
@@ -209,10 +210,15 @@ main { display: block; }
 .half-r { clip-path: inset(0 0 0 50%); }
 .move .half-l { transform: translateX(calc(var(--part) * -62vw)) rotate(calc(var(--part) * -7deg)); }
 .move .half-r { transform: translateX(calc(var(--part) * 62vw)) rotate(calc(var(--part) * 7deg)); }
-.film-art video { opacity: 0; }
+/* A pixel narrower than the still picture, so that a browser which times a
+   page by its largest picture takes the still one and not the loop. */
+.film-art video { opacity: 0; clip-path: inset(1px); }
 .film-art video.on { opacity: 1; transition: opacity 0.5s linear; }
 html:not(.move) .half-r { display: none; }
 html:not(.move) .half-l { clip-path: none; }
+/* Until they part for the first time, the left one shows the whole picture. */
+.film:not(.live, .cut) .half-l, .faint .half-l { clip-path: none; }
+.film:not(.live, .cut) .half-r, .faint .half-r { visibility: hidden; }
 
 /* What stays between them. */
 .play-art { position: absolute; inset: 0; }
@@ -510,7 +516,7 @@ html:not(.move) .upright { display: none; }
     margin-left: -1.5px;
     transform: translateX(calc(var(--x) * 1cqw));
     border-radius: 3px;
-    background: linear-gradient(transparent, var(--ember) 7%, #ffe2c8 30%, #fff3e6 48%, #ffe2c8 66%, var(--ember) 90%);
+    background: linear-gradient(rgba(255, 107, 44, 0.13), var(--ember) 7%, #ffe2c8 30%, #fff3e6 48%, #ffe2c8 66%, var(--ember) 90%);
     box-shadow: 0 0 14px 1px rgba(255, 107, 44, 0.6), 0 0 60px 10px rgba(255, 107, 44, 0.18);
     pointer-events: none;
 }

@@ -78,14 +78,14 @@
             var on = near && !low && (scrollY >= 1 || at > 0);
             track.classList.toggle("past", !on && track.getBoundingClientRect().bottom <= 0);
             if (on === live) return;
-            live = on;
-            track.classList.toggle("live", on);
-            if (on) {
-                /* What moves between the two layouts does so unseen. */
+            /* What moves between the two layouts does so unseen. */
+            if (on || live !== null) {
                 track.classList.add("turns");
                 requestAnimationFrame(function () { requestAnimationFrame(function () { track.classList.remove("turns"); }); });
-                return;
             }
+            live = on;
+            track.classList.toggle("live", on);
+            if (on) return;
             var is = {}, css;
             phases.forEach(function (p) { track.style.removeProperty(p.name); p.was = -1; });
             css = getComputedStyle(track);

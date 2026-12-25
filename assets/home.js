@@ -26,6 +26,7 @@
             c.height = h;
             return c.getContext("2d", { alpha: false });
         });
+        film.classList.add("cut");
         cuts.forEach(function (on, i) { on.drawImage(v, i * w, 0, w, h, 0, 0, w, h); });
     } });
 
@@ -71,6 +72,38 @@
         heroCopy.style.pointerEvents = now.copy > 0.6 ? "none" : "";
         playCopy.style.pointerEvents = now.say < 0.4 ? "none" : "";
     });
+    /* The first time a browser draws something of a new kind it builds a
+       program for the graphics card, and the page stands still meanwhile.
+       The four screens are of many kinds. So they go through their places
+       once while the page rests at its top, too faint for anyone to see.
+       A scroll ends it, and the scene goes on by itself. */
+    var STOPS = [[0.1, 0, 0, 0, 0], [0.6, 0.5, 0.4, 0, 0], [1, 1, 1, 0.9, 0], [1, 1, 1, 1, 0.4], [1, 1, 1, 1, 1]];
+    function rehearse() {
+        var frame = 0;
+        function rests() { return scrollY < 1 && document.documentElement.classList.contains("move"); }
+        function put(stop) {
+            ["--open", "--press", "--run", "--turn", "--more"].forEach(function (n, i) {
+                if (stop) play.style.setProperty(n, stop[i]); else play.style.removeProperty(n);
+            });
+        }
+        function end() {
+            put();
+            film.classList.remove("faint");
+            if (scrollY < 1) film.classList.remove("live", "turns");
+        }
+        if (!rests()) return;
+        film.classList.add("live", "turns", "faint");
+        requestAnimationFrame(function next() {
+            /* Two frames for the change of layout and two at every stop. */
+            var stop = STOPS[(frame >> 1) - 1], lays = frame++ < 2;
+            if (!rests()) { end(); return; }
+            film.classList.toggle("turns", !stop);
+            put(stop);
+            requestAnimationFrame(stop || lays ? next : end);
+        });
+    }
+    if (PF.moves && window.requestIdleCallback) addEventListener("load", function () { requestIdleCallback(rehearse, { timeout: 1500 }); });
+
     /* The Tab key reaches the words of both halves, and the shot goes to
        where they show. */
     if (PF.moves) film.addEventListener("focusin", function (e) {
