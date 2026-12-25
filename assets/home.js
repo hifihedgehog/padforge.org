@@ -13,10 +13,20 @@
 
     /* ── The opening shot ─────────────────────────────────────────
        The hero's loop plays over its still picture while the page rests at
-       the top. The first scroll lets the picture take over again, since the
-       two halves are cut from it. */
+       the top. With the first scroll each half takes its side of the
+       picture the loop shows at that moment, and the two part. */
     var film = document.querySelector(".film"), hero = film.querySelector(".hero"), play = film.querySelector(".play");
-    var loop = PF.loop($("heroArt"), { small: [1280, 1500] }), now = { turn: 1, more: 1 };
+    var halves = all(".half", hero), cuts = null, now = { turn: 1, more: 1 };
+    var loop = PF.loop($("heroArt"), { small: [1280, 1500], leave: function (v) {
+        var w = v.videoWidth / 2, h = v.videoHeight;
+        cuts = cuts || halves.map(function (half) {
+            var c = half.appendChild(document.createElement("canvas"));
+            c.width = w;
+            c.height = h;
+            return c.getContext("2d", { alpha: false });
+        });
+        cuts.forEach(function (on, i) { on.drawImage(v, i * w, 0, w, h, 0, 0, w, h); });
+    } });
 
     /* ── The four screens ─────────────────────────────────────────
        One race plays, and every screen copies its picture, so all of them

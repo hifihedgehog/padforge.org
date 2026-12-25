@@ -97,25 +97,27 @@
             draw();
             frame = at !== to ? requestAnimationFrame(step) : 0;
         }
-        function wake() {
-            if (!near) return;
-            if (!live) draw();
-            if (frame) return;
-            before = 0;
-            frame = requestAnimationFrame(step);
+        /* Asked with every scroll and not left to an observer, which answers
+           late on a busy machine: the layouts change places in the frame the
+           scroll belongs to, a window and a half before anyone sees it. */
+        function look() {
+            var r = track.getBoundingClientRect(), was = near;
+            near = r.top < innerHeight * 2.5 && r.bottom > innerHeight * -1.5;
+            if (near) {
+                if (!live) draw();
+                if (!frame) { before = 0; frame = requestAnimationFrame(step); }
+            } else if (was) {
+                cancelAnimationFrame(frame);
+                frame = 0;
+                at = goal();
+                draw();
+            }
         }
         at = goal();
         draw();
-        addEventListener("scroll", wake, { passive: true });
-        addEventListener("resize", wake);
-        new IntersectionObserver(function (es) {
-            near = es[es.length - 1].isIntersecting;
-            if (near) { wake(); return; }
-            cancelAnimationFrame(frame);
-            frame = 0;
-            at = goal();
-            draw();
-        }, { rootMargin: "100% 0px" }).observe(track);
+        look();
+        addEventListener("scroll", look, { passive: true });
+        addEventListener("resize", look);
     }
 
     /* On paper a page is its own end state, as it is without motion, and
@@ -160,6 +162,9 @@
                  the window it is taken]
          from    where in the film its still picture stands, in seconds
          paint   called for every picture instead of showing the film itself
+         leave   called with the film when it has to go: whoever takes over
+                 its last picture there gets a cut that nobody sees, and the
+                 film goes on from that picture when it is wanted again
          wait    true: nothing happens before the first want(true) */
     var held = false;
     var KINDS = [[".webm", 'video/webm; codecs="av01.0.08M.10"'], ["-hevc.mp4", 'video/mp4; codecs="hvc1.2.4.L123.B0"'], [".mp4", "video/mp4"]];
@@ -205,6 +210,11 @@
                 if (on === wanted) return;
                 wanted = on;
                 if (opt.paint) { run(); return; }
+                if (opt.leave) {
+                    if (!on && v.classList.contains("on")) { v.pause(); opt.leave(v); v.classList.remove("on"); }
+                    run();
+                    return;
+                }
                 if (on) { v.currentTime = 0; run(); return; }
                 v.classList.remove("on");
                 setTimeout(function () { if (!wanted) v.pause(); }, 600);

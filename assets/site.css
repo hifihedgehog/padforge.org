@@ -594,6 +594,8 @@ html:not(.move) .upright { display: none; }
 
 .tile-feel, .tile-aim { grid-column: span 6; justify-content: space-between; }
 .tile-feel .tile-art, .tile-aim .tile-art { margin-top: -3%; }
+/* The reflection on the desk runs out instead of ending in a line. */
+.tile-feel .tile-art img { -webkit-mask-image: linear-gradient(#000 79%, transparent 93%); mask-image: linear-gradient(#000 79%, transparent 93%); }
 
 .tile-light { grid-column: 1 / -1; min-height: clamp(420px, 38vw, 580px); justify-content: flex-end; }
 /* The desk stands in the upper two thirds, the words below it. */

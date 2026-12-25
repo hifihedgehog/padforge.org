@@ -344,7 +344,7 @@ Update Now fetches the community’s SDL_GameControllerDB and keeps the mappings
 # PadForge Embedded {embedded}
 
 ## Boards
-Made for the Raspberry Pi 4 Model B, 400, 5, 500 and 500+. It was built on the 400 and runs on it every day.
+Made for the Raspberry Pi 4 Model B, 400, 5, 500 and 500+. It was built on the 400 and runs on it every day. Nobody has tried the other four yet.
 
 ## What your PC finds
 An Xbox 360 or Xbox Series controller in XInput with rumble. A DualSense with rumble, trigger effects, lights, speaker and microphone. A DualShock 4. A Switch Pro Controller with rumble. A keyboard and mouse. A game controller of your own design. A USB MIDI device.
@@ -356,7 +356,7 @@ One Xbox controller, with the cable to itself. Or up to three DualSense controll
 The Pi opens a Wi-Fi network of its own for the setup page, then serves PadForge to any browser on your network, behind an access code. It needs no display.
 
 ## Remote Play on a TV
-Connect a TV to the Pi and PadForge 7 on your gaming PC sends the game there: 1920x1080 at most, a new picture for every refresh at 60 or 75 Hz, as HEVC or H.264. A Raspberry Pi 5, 500 or 500+ needs HEVC.
+Connect a TV to the Pi and PadForge 7 on your gaming PC sends the game there: 1920x1080 at most, a new picture for every refresh at 60 or 75 Hz, as HEVC or H.264. A Raspberry Pi 5, 500 or 500+ needs HEVC. Tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. A real TV has not been tried yet.
 
 ## How often it reads
 1,000 times a second on a Raspberry Pi 400.
