@@ -20,6 +20,8 @@
 
 > **6.1.0:** `DashboardViewModel` gains the Touch Controller's settings (#599, `.TouchController.cs`) with the page's own `TouchControllerPage`, Automation and its page (#600, `.Automation.cs`, `.AutomationPage.cs`, with `WebAccessViewModel`, `AnswerAccessViewModel` and the rows of `AutomationItems.cs`), Plugins (#600, `.Plugins.cs`, with `PluginItems.cs` and `PluginSettingItems.cs`), the four device and controller overlays with the Unmapped Device Overlay's kinds, Duration and Output (#600, #623), and Home's waiting recording. `DevicesViewModel` gains picking several devices (#611, `.Pick.cs`), the Hidden fold and `SdlMappingCard`. `SettingsViewModel` gains themes (#591), the controller database, the problem recorder and the polling rate pick (`.PollingRate.cs`). Mapping rows and their sources gain Mouse Travel, Mouse Speed and Mouse Position (`.MouseTravel.cs`, with `MouseFamilyPreview`). Menus gain Opens With and Opens On on every style (#603). `MacroActionType` gains 71 to 75. The touchpad settings gain Click Haptics (#622). Removed: `SettingsViewModel.EnableExternalControl` (now `EnableAutomation`), `GetEmbeddedHidMaestroVersion` (the version is the installed driver's), `HasSelectedPicture`, `HasUnnamedKeys`, and the hotbar's own Show control (`HotbarShow…`), which is the Opens With row now.
 
+> **7.0.0:** `DashboardViewModel` gains Remote Play (`.RemotePlay.cs`, with `RemotePlayPage`), and the Extras page has sixteen extras. `RequestItem` replaces `AutomationRequestItem` and holds a program's question or a device's. `WatchSession` stands behind the window that shows a paired PC, and `SettingsViewModel` and `RemoteLinkTrustedPeer` gain the members that open it. `DeviceSlotConfig` gains `GameColorHoldSeconds` (#629). `MacroActionType` gains `OpenMenu` (76), and a menu's cell can open another menu (#630). Bass Shakers gain a minimum output and a response curve (#631).
+
 ---
 
 All ViewModels live in `PadForge.App/ViewModels/` (`PadForge.ViewModels` namespace). Built on [CommunityToolkit.Mvvm](https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/) (`ObservableObject`, `RelayCommand`).
@@ -165,10 +167,10 @@ The polling rate and the connected-device count are on `DashboardViewModel` (`Po
 
 ## DashboardViewModel
 
-**Files:** `DashboardViewModel.cs`, `DashboardViewModel.Home.cs`, `DashboardViewModel.Cards.cs`, `DashboardViewModel.FirstRun.cs`, `DashboardViewModel.Extras.cs`, `DashboardViewModel.Crosshairs.cs`, `DashboardViewModel.RemotePlay.cs`
+**Files:** `DashboardViewModel.cs`, `DashboardViewModel.Home.cs`, `DashboardViewModel.Cards.cs`, `DashboardViewModel.FirstRun.cs`, `DashboardViewModel.Extras.cs`, `DashboardViewModel.Crosshairs.cs`, `DashboardViewModel.TouchController.cs`, `DashboardViewModel.Automation.cs`, `DashboardViewModel.AutomationPage.cs`, `DashboardViewModel.Answer.cs`, `DashboardViewModel.Web.cs`, `DashboardViewModel.Plugins.cs`, `DashboardViewModel.RemotePlay.cs`
 **DataContext for:** Home (`Views/HomePage.xaml`), the Extras page and its sixteen extras' pages (`Views/ExtrasPage.xaml`), and the engine block at the sidebar's foot (`MainWindow.xaml`). The controller page's header reads `SelectedSlotSummary`.
 
-The class kept the name of the PadForge 5 Dashboard page that Home replaced (#574). It holds the controller cards, the engine's state, the device counts, and every extra's settings: Web Controller, Remote Play, Head Tracking, Game Telemetry, Twitch Chat, Remote Link, Motion Server (DSU), Game Mods, Overlays, Touchpad Overlay, Screen Overlay, Crosshair and Magnifier, in the catalog order of `ExtrasPage.Keys`.
+The class kept the name of the PadForge 5 Dashboard page that Home replaced (#574). It holds the controller cards, the engine's state, the device counts, and every extra's settings: Web Controller, Remote Play, Head Tracking, Game Telemetry, Twitch Chat, Remote Link, Motion Server (DSU), Game Mods, Overlays, Touchpad Overlay, Touch Controller, Screen Overlay, Crosshair, Magnifier, Automation and Plugins, in the catalog order of `ExtrasPage.Keys`.
 
 ### Slot Summaries
 
@@ -347,6 +349,8 @@ The Remote Play extra. Its three settings are in `DashboardViewModel.cs`, its pa
 | `RemotePlayMute` | `bool` | `false` | **Mute This PC While Streaming**. Machine setting. `InputService` follows it at once, also while a device watches. |
 | `RemotePlay` | `RemotePlayPage` | | The extra's page. See [RemotePlayPage](#remoteplaypage). |
 | `Requests` | `ObservableCollection<RequestItem>` | | Internal. Every question that waits, a program's or a device's, in the order they came. The request card shows the oldest. |
+
+`ResetSettingCommand` takes `EnableRemotePlay` and `RemotePlayMute` back to off and `RemotePlayNewController` back to on.
 
 ### Remote Link (#138)
 
@@ -1317,7 +1321,7 @@ The trusted-peer list and identity-protection mode live here. The Remote Link ex
 | `PeerRevokeRequested` | `string` | Revoke one peer by fingerprint. |
 | `PeerRevokeAllRequested` | - | Revoke every peer. |
 | `PeerRenameRequested` | `string, string` | Rename a peer (fingerprint, new name), persisted. |
-| `PeerConnectRequested` | `string` | Connect to a paired-but-offline peer (host:port). |
+| `PeerConnectRequested` | `string, string` | Connect to a paired-but-offline peer (fingerprint, host:port). |
 | `PeerAssignmentPermissionChanged` | `string, bool` | A peer's Allow Remote Assignment Changes switch changed (fingerprint, allowed). `InputService` writes it to the trust store. |
 | `PeerAssignmentsRequested` | `string` | Assign Shared Devices was clicked for a peer (fingerprint). `InputService` opens `RemoteAssignmentsDialog` over that peer's assignment channel. |
 | `PeerWatchRequested` | `string, string` | Watch was clicked for a paired PC (fingerprint, name). MainWindow opens its window (`WatchWindows.Show`). |
@@ -1325,7 +1329,7 @@ The trusted-peer list and identity-protection mode live here. The Remote Link ex
 
 | Method | Description |
 |--------|-------------|
-| `RefreshTrustedPeers(IEnumerable<PeerTrust>, IReadOnlyCollection<string> connectedFingerprints = null)` | Rebuilds `TrustedPeers` from the trust store. Called on pair / revoke / rename, not for online refresh. |
+| `RefreshTrustedPeers(IEnumerable<PeerTrust>, IReadOnlyCollection<string> connectedFingerprints = null)` | Reads `TrustedPeers` from the trust store again, when a PC is paired, forgotten or renamed, when its machine name is learned, and as it links. A PC whose entry has not changed keeps its row, with what is being typed into its name. Ends with `UpdatePeerOnlineStatus`. |
 | `UpdatePeerOnlineStatus(IReadOnlyCollection<string>)` | Updates each peer's online dot in place from the live connection set, and with it each `CanWatch` and `CanWatchAny`. |
 | `UpdatePeerReachability(IReadOnlyDictionary<string,string>)` | Updates each paired peer's reachable host:port in place from LAN discovery. |
 | `SetNearbyUnpaired(IEnumerable<RemoteLinkNearbyPeer>)` | Replaces the nearby-unpaired list. |
@@ -2162,8 +2166,6 @@ One device assigned to the slot: an entry of the controller page's device pills,
 
 | Member | Type | Default | Description |
 |--------|------|---------|-------------|
-| Member | Type | Default | Description |
-|--------|------|---------|-------------|
 | `HasBattery` | `bool` | - | Whether the device reports a battery: a charge from 0 up (`SetBattery`). |
 | `HasLinkOrBattery` | `bool` | - | Whether anything stands after the device's name on its pill: the mark of a Bluetooth link or a battery. |
 | `TransportGlyph` | `string` | `string.Empty` | Segoe MDL2 transport glyph for the device pill (#175): Bluetooth links carry E702, wired stays unmarked (the quiet default). |
@@ -2998,9 +3000,9 @@ The Centering card in the Wheel group (`WheelTabIndex` 11, Rumble & Haptics): wh
 | `CenteringSpeedUnit` | `string` | - | The unit speeds read in: mph or km/h. |
 | `CenteringFixedSpeedMost` | `int` | - | The fixed speed's most, in the unit shown. |
 | `CenteringFixedSpeedShown` | `int` | - | The fixed speed in the unit shown. |
-| `CenteringWeight` | `int` | - | Steering Weight in percent, the tire moment gain. Clamped to 0 to 200. |
-| `CenteringOnCenter` | `int` | - | On-Center Feel in percent, the jacking stiffness. Clamped to 0 to 200. |
-| `CenteringAssist` | `int` | `100, _centeringDamping = 100` | Power Assist in percent, the weighting's lower limit. Clamped to 0 to 200. |
+| `CenteringWeight` | `int` | `100` | Steering Weight in percent, the tire moment gain. Clamped to 0 to 200. |
+| `CenteringOnCenter` | `int` | `100` | On-Center Feel in percent, the jacking stiffness. Clamped to 0 to 200. |
+| `CenteringAssist` | `int` | `100` | Power Assist in percent, the weighting's lower limit. Clamped to 0 to 200. |
 | `CenteringDamping` | `int` | `100` | Damping in percent of what returns the wheel without swinging past center. Clamped to 0 to 200. |
 | `CenteringFriction` | `int` | `30` | Friction in hundredths of a newton meter, 0 to 150, as it is saved. Clamped to 0 to 150. |
 | `CenteringFrictionNm` | `double` | - | Friction in N·m. |
@@ -3770,7 +3772,7 @@ The five settings reset through `ResetSettingCommand` with their property names.
 | `Cleared` | `EventHandler` | - | Raised when Clear empties this row, a row that held nothing included, which changes no property. |
 | `CombineModeDisplayName` | `string` | - | The current combine mode's layman label ("Strongest" / "Combined"…) for the collapsed row's chip (#292 discoverability: the chip used to show the raw engine token, "MAXABS" to a user who never opened the detail strip). Falls back to the raw value for a mode the option list doesn't carry. |
 | `AvailableCombineModes` | `IReadOnlyList<CombineModeOption>` | - | Motion rows use axis combine modes. StickTrim is available on trigger rows. |
-| `CombineExpressionStatus` | `string` | - | Live parse status of `CombineExpression`. "✓ valid" or a parse-error message. Surfaced inline below the Custom expression TextBox so users get immediate feedback. Empty/whitespace expression compiles as 0 (always valid). |
+| `CombineExpressionStatus` | `string` | - | Live parse status of `CombineExpression`. "✓ valid" or a parse-error message. Surfaced inline below the Custom expression TextBox so users get immediate feedback. Empty/whitespace expression compiles as 0 (always valid). A formula with more than 64 brackets inside each other, or whose tree is more than 1,000 parts deep, is refused like any other faulty one (`MappingExpression.MostNested`, `MostDeep`). |
 | `IsCombineExpressionValid` | `bool` | - | Computed from `CombineExpressionStatus`: the expression parses, or it does not. |
 | `IsCombineExpressionInvalid` | `bool` | - | See `IsCombineExpressionValid`. |
 | `VariableALabel` | `string` | - | The labels of the formula chips A to D, each the friendly alias of the row's source at that position. |
