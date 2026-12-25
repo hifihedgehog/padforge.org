@@ -9,7 +9,7 @@ The user-facing page is [Mice, Keyboards and Vendor Rows](../features/peripheral
 | `PadForge.App/Common/Input/Peripherals/PeripheralOutputs.cs` | The hub: the link table, haptic levels, lighting claims and their ruling, Set Chroma Color, backend states |
 | `PadForge.App/Common/Input/Peripherals/PeripheralLinker.cs` | Vendor software presence, the watch on running vendor programs, and the pure rules that link rows to output paths |
 | `PadForge.App/Common/Input/Peripherals/PeripheralOutputHost.cs` | The link pass, the walk of the present HID collections, claim pruning, the backends' lifetimes, the crash path, the Sensa worker's lifecycle |
-| `PadForge.App/Common/Input/Peripherals/PeripheralOutputRow.cs` | The four vendor rows, and `IOutputOnlyRow` |
+| `PadForge.App/Common/Input/Peripherals/PeripheralOutputRow.cs` | The seven vendor rows, and `IOutputOnlyRow` |
 | `PadForge.App/Common/Input/Peripherals/PeripheralUnitRow.cs` | The row of a lit unit no mouse or keyboard row reaches |
 | `PadForge.App/Common/Input/Peripherals/PeripheralProductIds.cs` | Product IDs that name a Razer or SteelSeries device's kind |
 | `PadForge.App/Common/Input/Peripherals/PeripheralLightingColor.cs` | One device's color for one slot |
@@ -235,7 +235,7 @@ A mouse or keyboard row is one Raw Input interface, and the device's HID++ chann
 
 ### The walk
 
-`HidCollectionRuntime.Enumerate` (`HidCollectionRuntime.cs`) lists every present HID top-level collection as a `HidCollectionInfo`: its path, vendor and product ID, usage page and usage, USB interface number and report lengths. It opens each path with no access right, which Windows grants on a mouse or keyboard collection too, and reads only what the HID class driver already holds, so no report and no string request goes to a device. `VendorHidRuntime.Enumerate` makes the same walk and cannot serve the direct backends: it drops every collection below usage page `0xFF00` and every collection with no input report, and nearly every Razer control collection sits on usage page `0x01` or `0x0C`.
+`HidCollectionRuntime.Enumerate` (`HidCollectionRuntime.cs`) lists every present HID top-level collection as a `HidCollectionInfo`: its path, vendor and product ID, usage page and usage, USB interface number and report lengths. It opens each path with no access right, which Windows grants on a mouse or keyboard collection too, and reads only what the HID class driver already holds, so no report and no string request goes to a device. The virtual controllers, mice and keyboards PadForge makes itself are left out (`HidHideController.IsHidMaestroDevicePath`, asked once each time a path appears): they carry the descriptor of the model they stand for, and a slot's virtual Razer mouse would be taken for a real one and get a row. `VendorHidRuntime.Enumerate` makes the same walk and cannot serve the direct backends: it drops every collection below usage page `0xFF00` and every collection with no input report, and nearly every Razer control collection sits on usage page `0x01` or `0x0C`.
 
 `PeripheralOutputHost.RescanDirect` makes one walk and hands the list to every direct backend (`IDirectUnitBackend.Rescan`): on the first pass, every `RescanMs` (30000), and sooner when a walk was asked for, though never within `RescanFloorMs` (1000) of the walk before. Three things ask:
 
@@ -304,9 +304,9 @@ The slot's effects dispatcher, which already lights a DualSense, lights the slot
 
 `PeripheralLightingColor.Resolve` keeps the DualSense's order (`Ds5EffectSynthesizer.BuildFields`):
 
-1. A lightbar the game wrote within the grace window wins over every setting, a macro color included.
+1. A lightbar the game wrote within the grace window wins over every setting, a macro color included. Where no such color is live, a game mod's lightbar color (#529) takes its place.
 2. Past the window, a device left at the defaults keeps the game's last color: Player Number, no input-reactive overlay, no live macro lightbar override. It keeps it for as long as its own Keep the Game's Color choice says (#629), 15 seconds unless another one is chosen. That is the stand-down the DualSense makes so a game that sets the bar once is not overwritten 1.5 seconds later (#191).
-3. Anything else goes through `Ds4EffectSynthesizer.ResolveLightbarRgb`, the color core every lit device shares, so the whole mode set works: Player Number, Static, Breathing, Strobe, Rainbow, Color Cycle, Battery, the six audio modes, the input-reactive overlay and the macro lightbar override.
+3. Anything else goes through `Ds4EffectSynthesizer.ResolveLightbarRgb`, the color core every lit device shares, so the whole mode set works: Player Number, Static, Breathing, Strobe, Rainbow, Color Cycle, Battery, Screen Color, the six audio modes, the input-reactive overlay and the macro lightbar override.
 
 Player Number shows this slot's own player color, since each slot holds its own claim and the ruling picks the claim from the smallest displayed number. The Sony lane's lowest-raw-index owner rule is not used here, because it can disagree with the displayed numbers.
 
@@ -347,7 +347,6 @@ Until the Game Closes needs to know which program the game is. Nothing on the wa
 The virtual controller of a slot can go before the hold is over. `UserEffectsDispatcher.HandBackGameLights` (`UserEffectsDispatcher.cs` line 2305), called by `HMaestroVirtualController.Disconnect`, then drops the slot's record and writes the devices' own lights once. It does nothing when a reorder has given the slot to another controller already. Several virtual controllers can share one DualSense, and `UserEffectsDispatcher.TakeSharedLights` (`UserEffectsDispatcher.cs` line 2380) then lets the lights of the game that wrote last stand on it: for the time chosen on that game's virtual controller while the slot that writes the pad lights it at Player Number with Input Reactive off, and for 15 seconds otherwise.
 
 ### Slots and the watcher
-
 
 `GameLightbarCapture` (`GameLightbarCapture.cs` line 273) maps slots to sources. `HMaestroVirtualController.PrepareDeviceEffectsForPublication` (`HMaestroVirtualController.cs` line 773) publishes a Sony controller's source once it wins its slot, `HMaestroVirtualController.RetargetToPads` (`HMaestroVirtualController.cs`) moves the sources of all of a reorder's controllers in one step (`UserEffectsDispatcher.MoveGameRecords` (`UserEffectsDispatcher.cs` line 1781), which calls `GameLightbarCapture.Move`), and `HMaestroVirtualController.UnregisterFeedback` (`HMaestroVirtualController.cs` line 1731) and `HMaestroVirtualController.Disconnect` (`HMaestroVirtualController.cs` line 701) withdraw a source. `GameLightbarCapture.Withdraw` (`GameLightbarCapture.cs` line 299) clears a slot only while it still holds that source, so a controller that has already taken the slot keeps it. A dispatcher computes colors only when it runs, and a slot whose devices are not animated may not run again for a long time, so a one-shot timer is armed for the next phase change of any registered source (`GameLightbarCapture.NextWatchMs`) and asks for a refresh when a slot's phase moves to `Held` or `None`, or when one of its holds ends. With no change ahead it is not armed. The capture reports `Fresh` itself.
 
@@ -620,7 +619,7 @@ The mouse declares one output report, seven bytes with no report ID, inside its 
 
 `InputManager.SyncTouchSenseMice` (`InputManager.TouchSenseMice.cs`) is Step 1's phase 1n, and the one place a bound mouse is opened. A worker task looks for the bound mice (`TouchSenseBinding.FindBound`: the active interfaces of PadForge's WinUSB package whose path names a TouchSense mouse) at most every `TouchSenseSweepMs` (1000) and opens each one (`TouchSenseChannel.Open`), since both are blocking calls. The poll thread registers the rows a sweep finished, takes a row whose channel closed offline, and puts back a row the user removed from the Devices page while its mouse is still there. A mouse whose open failed or whose channel closed is opened again after `TouchSenseReopenMs` (5000), and only once the channel it had before has closed.
 
-`TouchSenseMouseDevice` (`TouchSenseMouseDevice.cs`) is the row. It reads the mouse's four-byte input report from the interrupt IN pipe on a `TouchSenseMouse` thread and presents it as any mouse row does, the two motion axes, the wheel and five buttons, so mappings and a Keyboard + Mouse virtual controller treat it as a mouse. It carries the mouse's vendor and product ID, so the Devices page finds the offer that gives Windows its driver back, and the mouse's WinUSB interface path as its device path, so the host's container lookup matches the row to the mouse's unit. A mouse whose report descriptor is not the iFeel Mouse's is read as no pointer at all (`TouchSenseProtocol.DeclaresPointerReport`), never through a layout that was guessed.
+`TouchSenseMouseDevice` (`TouchSenseMouseDevice.cs`) is the row. It reads the mouse's four-byte input report from the interrupt IN pipe on a `TouchSenseMouse` thread and presents it as any mouse row does, the two motion axes, the wheel and five buttons, so mappings and a Keyboard + Mouse virtual controller treat it as a mouse. Its input counts in "All Mice (Merged)" as well (`MergedInput`). It carries the mouse's vendor and product ID, so the Devices page finds the offer that gives Windows its driver back, and the mouse's WinUSB interface path as its device path, so the host's container lookup matches the row to the mouse's unit. A mouse whose report descriptor is not the iFeel Mouse's is read as no pointer at all (`TouchSenseProtocol.DeclaresPointerReport`), never through a layout that was guessed.
 
 WinUSB lets one handle open a device, so the row and the backend share one `ITouchSenseChannel` per mouse, listed in `TouchSenseChannels`. `TouchSenseChannel` keeps the rules of that handle:
 
@@ -799,6 +798,8 @@ While a maker's program runs, five backends light its devices through the progra
 | `WootingRgbSdkBackend` | Wootility | `WootingRgbSdk`, one per Wooting unit of the shared worker | The RGB SDK's reports on the keyboard's collection, beside Wootility: the color init command, then pictures no faster than the Wooting family's bound. The hand-back is the reset command, except when the shared worker's own path to the collection is linked or OpenRGB holds the keyboard |
 
 The Aura, Mystic Light and iCUE paths are shared: one picture reaches every device of the kind, ruled as the Chroma categories are. The OpenRGB and Wooting paths reach one device each. A program that answers no is recorded (`PeripheralOutputs.RefusalOn`), and the route line says so in place of its waiting line. The Mystic Light and iCUE libraries are x64, so neither route exists in the ARM64 build. The ASUS Aura, MSI Mystic Light and Corsair iCUE vendor rows ride on the same backends, with `CatchAll` set.
+
+OpenRGB finds devices by vendor and product ID, so its list can hold a virtual controller, mouse or keyboard of PadForge's own, such as a slot's virtual DualShock 4. Such a device gets no unit (`OpenRgbBackend.IsOwn`, `LeaveOut`), and one that was lit before PadForge knew it gets its own lighting back first. After a list that named one, the server's list is read once more `OwnAgainMs` later. A HID device of this PC that is on the list and not in Windows' device tree is listed asleep, since an OpenRGB before 1.0 goes on listing a device that has left. A controller that OpenRGB takes from another PC's OpenRGB (`OpenRgbProtocol.ControllerRemote`) is never in the tree here and is lit all the same.
 
 ---
 
@@ -1044,7 +1045,7 @@ The Sensa row's level reaches the Interhaptics engine through `SensaHapticsServi
 - The owner advertises rumble for a haptic mouse or keyboard. `InputService.BuildExposedDevices` (`InputService.cs` line 14305) sets `HasRumble` from the device or the row's recorded haptics bit, so the capability does not flap while the device sleeps. A consumer registers a device again when its rumble flag changes (`LinkServer.ReconcileRemoteDevices` (`LinkServer.cs` line 2408)).
 - On the consumer, the forwarded mouse shows its Force Feedback group through `IsHapticPeripheral`, and Step 2 ships its level back to the owner as it does for any forwarded device. The host never links a forwarded device to this PC's vendor channels.
 - On the owner, `InputService.ApplyRemoteOutput` (`InputService.cs` line 14750) pays a resend a silence edge owed, records the relayed motors, and calls `SetMotors` with `relayed: true`.
-- Vendor rows are not shared. `InputService.IsShareableDevice` (`InputService.cs` line 14526) refuses a `PeripheralOutputRow`, since it stands for this PC's vendor software and has no input.
+- Vendor rows and unit rows are not shared. `InputService.IsShareableDevice` (`InputService.cs` line 14526) refuses an `IOutputOnlyRow`, since it stands for output on this PC and has no input.
 
 ### TouchSense mice
 
@@ -1330,4 +1331,4 @@ The facade's levels, claims and links are process-wide, so the classes that touc
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
