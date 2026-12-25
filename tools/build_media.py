@@ -24,7 +24,9 @@ where a picture ends. Eight bits cannot hold that color in a picture or a
 film, so both are written with ten. The files say that they are sRGB, which
 the renders are: a film marked BT.709 comes out at #03060d in Edge. The
 nudges to the color channels put the ground in the middle of the step that
-browsers round to.
+browsers round to. A render also has a haze one level above the ground, which
+would end in a faint line near its border, so everything brighter than the
+ground loses one level.
 """
 import argparse, glob, json, os, shutil, subprocess, sys
 
@@ -83,6 +85,8 @@ def master(name, args):
 
 
 FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
+GROUND = (10, 14, 21)
+CLEAR = [v - (v > g) for g in GROUND for v in range(256)]
 SRGB = "setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=bt709:range="
 
 
@@ -119,7 +123,7 @@ def picture(name, widths, fallback, quality, args, meta):
     if not args.force and not any(newer(src, d) for d, _ in todo):
         meta[name] = {"w": w0, "h": h0, "widths": ws}
         return
-    im = im.convert("RGBA" if alpha else "RGB")
+    im = im.convert("RGBA") if alpha else im.convert("RGB").point(CLEAR)
     total = 0
     for dst, w in todo:
         r = im if w == w0 else im.resize((w, round(h0 * w / w0)), Image.LANCZOS)
@@ -178,7 +182,7 @@ def icons():
 def loop(name, sizes, args):
     """<name>.mp4 or a folder of frames becomes an AV1, an HEVC and an H.264 file.
     AV1 is the smallest. Safari plays HEVC on every iPhone and Mac."""
-    src, matrix, nudge, tune = None, "", "", "tune=0"
+    src, clear, matrix, nudge, tune = None, "", "", "", "tune=0"
     for base in (args.src, args.fallback):
         if not base:
             continue
@@ -193,6 +197,7 @@ def loop(name, sizes, args):
                 for p in frames:
                     f.write("file '%s'\nduration %.8f\n" % (os.path.basename(p), 1 / 30))
             src = ["-f", "concat", "-safe", "0", "-r", "30", "-i", lst]
+            clear = "lutrgb=" + ":".join("%s='val-gt(val,%d)'" % x for x in zip("rgb", GROUND)) + ","
             matrix = ":out_color_matrix=bt709:out_range=tv"
             nudge = ",lutyuv=y=val:u=val+2:v=val+2"
             # Without this a thin spark over the dark ground loses its color.
@@ -204,7 +209,7 @@ def loop(name, sizes, args):
     os.makedirs(os.path.dirname(base), exist_ok=True)
     for w, crf1, crf5, crf4 in sizes:
         tail = "" if w == sizes[0][0] else "-%d" % w
-        size = "scale=%d:-2:flags=lanczos%s,format=" % (w, matrix)
+        size = clear + "scale=%d:-2:flags=lanczos%s,format=" % (w, matrix)
         run = [FFMPEG, "-y", "-v", "error"] + src + ["-an", "-vf"]
         ten, eight = [size + "yuv420p10le" + nudge + "," + SRGB + "tv"], [size + "yuv420p," + SRGB + "tv"]
         subprocess.run(run + ten + ["-c:v", "libsvtav1", "-preset", "4", "-crf", str(crf1), "-g", "300", "-svtav1-params", tune,

@@ -60,7 +60,10 @@
 .io-half { position: absolute; inset: 0 0 auto; height: calc(var(--w) * 0.667); }
 .io-in { clip-path: inset(-20px 50% -20px 0); }
 .io-out { clip-path: inset(-20px 0 -20px 50%); }
-.io-row { position: absolute; left: 50%; top: 0; display: flex; gap: calc(var(--w) * 0.12); will-change: transform; }
+/* Nine places. At rest the fifth stands on the line. */
+.io-row { position: absolute; left: 50%; top: 0; display: flex; gap: calc(var(--w) * 0.12); transform: translate3d(calc(var(--w) * -4.98), 0, 0); }
+.io-stage.near .io-row { will-change: transform; }
+html:not(.js) .io-tag-out label:not(:has(:checked)) { display: none; }
 .io-row picture { flex: none; }
 .io-row img { width: var(--w); aspect-ratio: 3 / 2; object-fit: contain; }
 .io-line {

@@ -211,8 +211,9 @@
     font: 600 15px/1.2 var(--font);
     text-decoration: none;
     transform: translateY(-70px);
+    opacity: 0;
 }
-.sh-skip:focus { transform: none; }
+.sh-skip:focus { transform: none; opacity: 1; }
 
 /* ── Footer ───────────────────────────────────────────────────────── */
 .sf {
