@@ -36,6 +36,8 @@ The controller page's Copy / Paste / Copy From operations carry every per-device
 - **[Devices](devices.md).** **Use It** on the row of a connected game controller nothing uses, or **New Controller** under **Used By** in a device's panel.
 - **Home's first page.** "More types: Nintendo, Extended, MIDI and VR", while no controller exists. Its three tiles make an Xbox, PlayStation or Keyboard + Mouse controller at once.
 
+A device that starts to watch this PC through [Remote Play](remote-play.md) with a controller nothing uses gets an Xbox 360 controller of its own, with no dialog. **Automatic Virtual Controller**, under **More** on the Remote Play page, turns that off.
+
 ![Add a Controller](../images/add-controller-popup.png)
 
 The dialog reads "Pick what games should see. The controller is added as soon as you click." Top to bottom:
@@ -130,7 +132,7 @@ Five profiles in the Extended picker are Valve pads. Pick one and the slot takes
 | **Steam Controller (Composite)** | Valve `28DE:1102` on a USB persona, product string "Wired Controller", three interfaces from a real unit's dump | The same 2015 frame |
 | **Steam Controller (2026)** | Valve `28DE:1302` on a USB persona, one HID interface carrying the mouse, keyboard, and controller state as separate report ids | The 2026 pad's native 54-byte report |
 
-A composite persona rides the real USB stack, so Steam and SDL see Valve hardware and run their own handshake against it. On the bench, live Steam claimed the Steam Controller (Composite) persona: it opened the device, reserved an XInput slot, took the input stream, and loaded its Steam Controller configuration. Stock SDL3 claims it as a Steam Controller with two touchpads, a gyro, and an accelerometer. What Steam does with the persona's motion data and haptics has not been checked on a live session.
+A composite persona rides the real USB stack, so Steam and SDL see Valve hardware and run their own handshake against it. On the bench, live Steam claimed the Steam Controller (Composite) persona: it opened the device, reserved an XInput slot, took the input stream, and loaded its Steam Controller configuration. Stock SDL3 claims it as a Steam Controller with two touchpads, a gyro, and an accelerometer. What Steam does with the persona's motion data and haptics has not been checked on a live session. PadForge plays the trackpad ticks and clicks a program sends to the Steam Deck Controller (Composite) on the main motors of the slot's controller, and each one ends by itself.
 
 ![Extended slot on the Steam Controller (2026) profile, the 2026 pad's own body in the preview](../images/pad-extended-steam-controller.png)
 
@@ -336,7 +338,7 @@ The order sets the controller number. **Controller 1** is whichever comes first.
 
 Reordering two controllers of the same type does not disconnect the game, as long as both use the same Preset. The swap is instant and the game keeps seeing both controllers.
 
-- **Same Preset on both moved controllers.** No rebuild. The game notices nothing.
+- **Same Preset on both moved controllers.** No rebuild. The game notices nothing, and rumble that is running moves with its controller.
 - **Different Presets.** Only the positions whose Preset changed rebuild and reconnect at their new spot. Controllers that kept their Preset stay connected.
 - **Disabled or no-device controllers.** Invisible to games. Moving them changes nothing until a device comes back.
 
@@ -434,4 +436,4 @@ Each pairing of a device and a controller has its own mappings, deadzones and se
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
