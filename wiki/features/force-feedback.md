@@ -40,6 +40,8 @@ Games never talk to your physical controller directly.
 
 PadForge applies this on every polling cycle, 1,000 times a second at the default polling rate. DualSense and DualShock 4 pads take it in their combined effect update, about 30 times a second.
 
+A DualSense that drives a DualSense virtual controller gets a game's rumble without step 3. See [Rumble settings](#rumble-settings).
+
 The same slot rumble reaches a haptic mouse or the Razer Sensa row assigned to the slot. See [Haptic mice and the Razer Sensa row](#haptic-mice-and-the-razer-sensa-row).
 
 ### Multi-slot rumble
@@ -75,6 +77,8 @@ Overall Gain is on the card. The rest are under **More**.
 | Right Motor | 0–100% | 100% | High-frequency motor strength. Its **Test** button runs this motor alone. |
 | Swap Left and Right Motors | On/Off | Off | Flips which physical motor receives the left vs. right signal. Use when rumble feels backwards. Not shown for a haptic mouse or keyboard, or for the Razer Sensa row, which play the stronger motor whichever side it is on. |
 | Fold Trigger Rumble into Main Motors | On/Off | Off | Sends each trigger channel to the body motor on the same side. Shows only on a pad that rumbles but has no trigger motors, where impulse trigger data would otherwise go unfelt. |
+
+A real DualSense or DualSense Edge on a DualSense virtual controller is the exception. PadForge passes the game's reports on to it as the game wrote them, so Overall Gain, the motor strengths and the swap do not change a game's rumble there, although the Output bars follow them. They do set Test Rumble and audio rumble, which play while the game sends no rumble. For a weaker rumble, lower the vibration in the game's own settings or pick another type of virtual controller.
 
 ---
 
@@ -405,7 +409,7 @@ The default frequencies are starting points, not measured shaker frequencies. Sh
 |---|---|
 | No vibration at all | Check Overall Gain > 0%. Click Test Rumble to confirm the device supports it. |
 | Vibration too weak | Raise Overall Gain and per-motor sliders. |
-| Vibration too strong | Lower Overall Gain or per-motor sliders. |
+| Vibration too strong | Lower Overall Gain or per-motor sliders. On a DualSense that drives a DualSense virtual controller, lower it in the game. |
 | Rumble feels reversed | Turn on **Swap Left and Right Motors**. |
 | Rumble stops intermittently | Check no other software (Steam Input, etc.) is competing for the device. |
 | Audio rumble not working | Confirm audio plays through your default output. Check the Level meter. Raise sensitivity if it barely moves. |

@@ -152,7 +152,7 @@ The Kraken, Kraken V3 and Kraken V4 headsets, the Hanbo Chroma cooler, the Chrom
 
 ### SteelSeries devices
 
-While SteelSeries GG is closed, PadForge lights a SteelSeries mouse, keyboard, headset, mousepad or speaker through the device's own control collection, each LED or zone on its own, for 102 product IDs. It sends the color again every 5 seconds, every 30 on a Rival 3 Wireless and a Rival 650, and when Windows resumes from sleep.
+While SteelSeries GG is closed, PadForge lights a SteelSeries mouse, keyboard, headset, mousepad or speaker through the device's own control collection, each LED or zone on its own, for 102 product IDs. It sends the color again every 5 seconds, every 30 on a Rival 650, and when Windows resumes from sleep.
 
 - PadForge never writes the device's stored brightness or its other settings. On a Rival 3 Gen 2 and an Apex 3 TKL the stored brightness scales the color, and a wireless Aerox keeps dimming after its stored idle time.
 - A wireless mouse that is switched off or asleep says so through its dongle. PadForge leaves it alone for a second and then sends the whole color again, so the color shows within about a second of the mouse waking.

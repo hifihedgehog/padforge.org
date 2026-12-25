@@ -594,7 +594,7 @@ A family's row (`SteelSeriesFamilyInfo`) carries:
 | `Report`, `AltReport` | The report type the color travels as, output or feature, and the other type where shipped references differ. The alternate is used for a collection that lacks the first at the length the frames need |
 | `GapMs` | The least time between two reports of one paint, up to 66 ms |
 | `RepaintMs` | The least time between the first reports of two colors |
-| `ReassertMs` | How long the claim and an unchanged color stand before they go out again: 5000, or `SlowReassertMs` (30000) for the Rival 3 Wireless and the Rival 650, whose color is an LED program in several reports |
+| `ReassertMs` | How long the claim and an unchanged color stand before they go out again: 5000, or `SlowReassertMs` (30000) for the Rival 650, whose color is an LED program in sixteen reports |
 | `Echoes` | A 2.4 GHz dongle, which answers each report on its input report |
 | `Gated` | An Apex board whose claim, packet and hand-back depend on its firmware version |
 | `Claim`, `Color`, `HandBack` | The frames |

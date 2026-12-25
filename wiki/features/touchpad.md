@@ -109,7 +109,7 @@ Tunes cursor speed and feel when a touchpad finger is mapped to mouse X/Y on a K
 
 | Knob | Default | Effect |
 |---|---|---|
-| Mouse Sensitivity X | 1.00 | Multiplier on horizontal touchpad → mouse delta, 0.05–10. 1.0 is the calibrated baseline (a full horizontal pad sweep moves the cursor ~1920 pixels). Below 1.0 = slower cursor, above 1.0 = faster. |
+| Mouse Sensitivity X | 1.00 | Multiplier on horizontal touchpad → mouse delta, 0.05–10. At 1.0 a sweep across the whole pad sends 960 mouse counts. Below 1.0 the cursor is slower, above 1.0 faster. |
 | Mouse Sensitivity Y | 1.00 | Same for vertical motion. |
 | Invert Mouse X | off | Finger right moves the cursor left. |
 | Invert Mouse Y | off | Finger down moves the cursor up. |
@@ -117,7 +117,7 @@ Tunes cursor speed and feel when a touchpad finger is mapped to mouse X/Y on a K
 | Momentum | off | The cursor keeps traveling after you lift your finger and coasts to a stop, like a trackball. Flicking across the pad covers ground a finger-length swipe cannot. |
 | Response | Simple | How finger speed becomes cursor speed. `Simple` is a flat gain plus the Acceleration knob below. `Trackpad` is the pointer-acceleration curve ported from libinput's touchpad profile, and it also moves the cursor slower than the finger at low speed, which is where a laptop trackpad's fine positioning comes from. |
 | Speed Threshold | 130 | Trackpad response only. Finger speed in mm/s where the cursor starts speeding up, 20–600. Lower accelerates sooner. libinput's own default and its single exposed tunable. |
-| Pad Width | 69 | Trackpad response only. Physical width of this touchpad in mm, 20–150. Decides whether slow movement can reach the fine-control range at all, so set it near the real size of the pad. |
+| Pad Width | 69 | Trackpad response only. Physical width of this touchpad in mm, 20–150. PadForge counts finger speed in mm/s with it. A lower width reads the same movement as slower. |
 | Acceleration | 0.00 | Simple response only. Fast drags cover more screen than slow ones over the same distance, 0–5. 0 keeps the cursor speed flat. |
 | Momentum Glide | 0.90 | How far the cursor coasts, 0.80–1.00. At 1.00 nothing slows the coast: the cursor keeps its speed until you touch the pad again, like a spun trackball. Time-based, so the glide lasts the same at any polling rate. Editable only while Momentum is on. |
 | Fling Boost | 1.00 | Scales how fast a fling launches without changing drag speed, 0.1–5. The sensitivity sliders scale dragging and coasting together, so this is the knob that makes a flick travel further on its own. 1.00 launches at exactly the speed the finger was moving. Momentum only. |
@@ -133,7 +133,9 @@ The same coasting is available on a stick, but only on the **Keyboard + Mouse** 
 
 The Speed Threshold and Pad Width rows appear only in `Trackpad` response, the Acceleration row only in `Simple`. They are competing models of the same thing, so the card never shows both at once.
 
-Two plain limitations. First, at the default 69 mm Pad Width (libinput's assumed size for a pad that reports no physical dimensions) a DualShock 4 pad cannot report motion slow enough to reach the curve's fine-control half, so it only ever accelerates. Lowering Pad Width below roughly 54 mm brings the fine-control range within reach. No manufacturer publishes the pad's true size, so this is a calibration you make by feel. Second, the Simple-mode Acceleration slider is the value Steam Workshop imports used to write invisibly: Steam's mouse acceleration landed in the mapping data with no card showing it, so an imported pad felt accelerated with nothing on screen to turn off. It is now a visible knob.
+In `Trackpad` response the cursor slows down below a finger speed of about 6 mm/s, keeps one pace from there to Speed Threshold, and speeds up above it. A pad reports where the finger is and not how wide the pad is, so PadForge uses Pad Width to count in millimeters. The default of 69 mm is the size libinput assumes for a pad that reports none, and no manufacturer publishes the true one, so set it by feel. A lower width gives slow, fine movement more room and makes the cursor speed up later. A higher one does the opposite.
+
+A Steam Workshop layout that sets mouse acceleration on a pad fills the Acceleration slider when it stands at 0, so you can see it and turn it off.
 
 Bind **Touchpad 1 Finger 1 X** to KBM Mouse X (and **Touchpad 1 Finger 1 Y** to Mouse Y) to use the surface as a trackpad. Finger entries stay 1-based in the picker, so the first contact is Finger 1. The KBM virtual controller produces real Windows mouse input. The cursor moves in whatever app has focus, games and desktop apps alike.
 
