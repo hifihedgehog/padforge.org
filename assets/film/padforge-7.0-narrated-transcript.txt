@@ -1,0 +1,33 @@
+PadForge 7, the narrated film
+
+Hi. I’m hifihedgehog, the developer of PadForge. You’re hearing a generated voice.
+
+PadForge is a free program for Windows. It makes the controller you own work as the one your game expects. You hold a PlayStation controller. The game sees an Xbox controller, and treats it as real hardware.
+
+New in version 7 is Remote Play. Open a browser on your phone. Play your PC. The game runs on the PC. The phone shows the picture and plays the sound. A gamepad lies over the picture, and you can touch the PC’s screen too. At home, there is no app to install.
+
+To begin, turn on Remote Play and scan the code with your phone. Nobody sees your screen until you press Allow on the PC.
+
+What drives a game is up to you. It can be another controller, a keyboard and mouse, or a phone. It can be your voice too. PadForge recognizes phrases you set up, offline, with no account.
+
+Every button, stick and trigger can be remapped, and one press can run a whole macro. Each game can have its own profile. PadForge loads it when that game comes to the front.
+
+PadForge works with a screen reader, and from the keyboard. Here is NVDA reading PadForge 7, one Tab key at a time.
+
+NVDA: Slot 1, Xbox Series X|S Controller (Bluetooth), 5 of 6
+NVDA: Enabled, toggle button, pressed, Forging
+NVDA: Xbox, button
+NVDA: Delete virtual controller, button
+NVDA: Add Controller, not selected, 6 of 6
+
+Every control the Tab key reaches has a spoken name. The interface comes in 112 languages, and the names follow the one you pick.
+
+To start, download the zip, unpack it, and run PadForge. Windows asks for administrator permission. Then PadForge asks what your games should see. Pick one, and play.
+
+PadForge is free, with no subscription and no paywall. It runs on Windows 10 and 11, and on Windows 11 on ARM.
+
+PadForge now also runs on a Raspberry Pi, as PadForge Embedded.
+
+Get PadForge at padforge.org. That’s P, A, D, forge, dot org. If anything does not work, tell us. Thanks for listening.
+
+On the screen at the end: The narration is a generated voice. NVDA is a free screen reader from NV Access. Raspberry Pi is a trademark of Raspberry Pi Ltd. The program’s windows show its Sonic the Hedgehog theme: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA’s own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. Music and sound: original.

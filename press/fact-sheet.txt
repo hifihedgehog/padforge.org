@@ -36,7 +36,7 @@ PADFORGE 7, THE FACTS
 
 Version: 7.0.0. December 25, 2026.
 Price: Free. No paid version, no ads, no account, no telemetry.
-Runs on: Windows 10 and 11 on x64, Windows 11 on ARM64. A zip of 280 MB with one program
+Runs on: Windows 10 and 11 on x64, Windows 11 on ARM64. A zip of 281 MB with one program
   file, which asks for administrator rights when it starts.
 Remote Play: The PC's screen and sound in a browser. A pad on the screen, a connected
   controller, touch, mouse and keyboard work on the PC. It is off until somebody turns it
@@ -155,7 +155,7 @@ PADFORGE EMBEDDED, THE FACTS
 Version: 7.0.0, the first release. December 25, 2026, built from the code of PadForge 7.
 Price: Free. No subscription, no account, no telemetry.
 Made for: Raspberry Pi 4 Model B, 400, 5, 500 and 500+, with 2 GB of memory or more. One
-  image for all of them, about 0.7 GB. Raspberry Pi Imager 2.0.11 or newer writes it to
+  image for all of them, about 0.6 GB. Raspberry Pi Imager 2.0.11 or newer writes it to
   the card.
 Also needed: A microSD card of 16 GB or more and a USB-C cable that carries data. The PC's
   port powers the Pi through the same cable.
@@ -245,7 +245,7 @@ FILMS
 
 PadForge 7: 1 min 28 s, 1920 x 1080 MP4, with music and words on the screen and no voice.
   The Christmas cut has the same length.
-PadForge 7, narrated: 2 min 24 s, 1920 x 1080 MP4 with a generated voice, English captions
+PadForge 7, narrated: 2 min 25 s, 1920 x 1080 MP4 with a generated voice, English captions
   and a transcript.
 Credits of the PadForge 7 films: The controllers are 3D models by hado and 3doverstock,
   bought on CGTrader under its Royalty Free License. The Xbox 360 is adapted from Handheld

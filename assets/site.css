@@ -241,8 +241,11 @@ html:not(.move) .half-l { clip-path: none; }
 /* ── The four screens ─────────────────────────────────────────────────
    Drawn here, so that all four can show the same moving picture. --x and
    --y are the middle of a screen from the middle of the stage, --w its
-   width, all in --u, a hundredth of the room's height. */
+   width, all in --u, a hundredth of the room's height. --g is the same
+   measure for the four together, which are higher than the phone alone. */
 
+.play { --g: var(--u); }
+.tv, .laptop, .tablet { --u: var(--g); }
 .dev {
     position: absolute;
     left: calc(50% + var(--x) * var(--u));
@@ -319,8 +322,9 @@ video.copied { position: fixed; left: 0; top: 0; width: 2px; height: 2px; opacit
     --to-y: 39;
     --up: 0.56;   /* its size upright, against its size on its side */
     --tall: 0.97; /* how much of the room it takes upright */
+    --small: 0.4; /* its size among the four, against its size alone */
     --k: calc(var(--up) + (1 - var(--up)) * var(--turn));
-    --s: calc(var(--k) * (1 - 0.6 * var(--more)));
+    --s: calc(var(--k) * (1 - (1 - var(--small)) * var(--more)));
     width: min(calc(176 * var(--u)), 90vw);
     left: 50%;
     top: var(--mid);
@@ -329,7 +333,7 @@ video.copied { position: fixed; left: 0; top: 0; width: 2px; height: 2px; opacit
     border-radius: 7.4% / 15.5%;
     background: linear-gradient(150deg, #aab3bf, #4b5563 14%, #20262e 38%, #161b22 66%, #59636f 92%, #a0a9b5);
     box-shadow: 0 calc(6 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.75);
-    transform: translate(calc(var(--to-x) * var(--u) * var(--more) - 50%), calc(var(--to-y) * var(--u) * var(--more) - 50%)) rotateY(calc((1 - var(--open)) * -89.4deg)) rotate(calc((1 - var(--turn)) * -90deg)) scale(var(--s));
+    transform: translate(calc(var(--to-x) * var(--g) * var(--more) - 50%), calc(var(--to-y) * var(--g) * var(--more) - 50%)) rotateY(calc((1 - var(--open)) * -89.4deg)) rotate(calc((1 - var(--turn)) * -90deg)) scale(var(--s));
     opacity: min(1, calc(var(--open) * 40));
 }
 /* Upright it takes the room's height, whatever the window's shape. The
@@ -392,10 +396,18 @@ html:not(.move) .upright { display: none; }
     .film-copy { grid-template-columns: 1fr; gap: 16px; bottom: 28px; }
     .film-side { gap: 18px; max-width: 34rem; }
     .film-side .fine { font-size: 13px; }
-    .tv     { --w: 122; --y: -20; }
-    .laptop { --x: -39; --y: 27; --w: 74; }
-    .tablet { --x: 45;  --y: 33; --w: 50; }
-    .phone  { --to-x: 12; --to-y: 55; --tall: 0.91; --s: calc(var(--k) * (1 - 0.58 * var(--more))); }
+    /* Together the four are 123 high. A low window shows them smaller, so
+       that the phone in front ends above the words. */
+    .live .play { --g: min(calc(var(--room) / 128), 0.68vw); }
+    .tv     { --w: 122; --y: -27; }
+    .laptop { --x: -39; --y: 20; --w: 74; }
+    .tablet { --x: 45;  --y: 26; --w: 50; }
+    /* The phone grows to its full width only when it lies nearly flat, since
+       halfway through its turn it stands corner to corner in the room. */
+    .phone  { --to-x: 12; --to-y: 48; --tall: 0.91; --small: 0.42; --k: calc(var(--up) + (1 - var(--up)) * var(--turn) * var(--turn) * var(--turn) * var(--turn)); }
+    @supports (scale: tan(atan2(1px, 1px))) {
+        .live .phone { --small: tan(atan2(55.6 * var(--g), min(176 * var(--u), 90vw))); }
+    }
     /* Still, the four stand one below the other. What the scroll's way is
        longer than they are is shared out above, between and below. */
     .move .film:not(.live) .play { --u: min(calc(var(--room) / 172), 0.98vw); --free: calc((var(--room) - 172 * var(--u)) / 3); --mid: calc(var(--free) + 92 * var(--u)); }

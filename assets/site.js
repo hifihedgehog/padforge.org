@@ -289,11 +289,11 @@
         function play(v) {
             if (!v.src) {
                 var christmas = season && v.getAttribute("data-christmas"), words = v.querySelector("track");
-                v.poster = v.getAttribute("data-poster");
+                v.poster = christmas ? christmas.replace(".mp4", "-poster.jpg") : v.getAttribute("data-poster");
                 if (words) words.src = words.getAttribute("data-src");
                 v.src = christmas || v.getAttribute("data-src");
                 /* The plain cut when the season's is not there. */
-                if (christmas) v.addEventListener("error", function () { v.src = v.getAttribute("data-src"); v.play(); }, { once: true });
+                if (christmas) v.addEventListener("error", function () { v.poster = v.getAttribute("data-poster"); v.src = v.getAttribute("data-src"); v.play(); }, { once: true });
             }
             var p = v.play();
             if (p && p.catch) p.catch(function () {});

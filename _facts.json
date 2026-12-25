@@ -1,8 +1,8 @@
 {
     "version": "7.0.0",
-    "size": "280 MB",
+    "size": "281 MB",
     "embedded-version": "7.0.0",
-    "image-size": "0.7 GB",
+    "image-size": "0.6 GB",
     "devices": "2,736",
     "rgb": "1,586",
     "rgb-brands": "175",
