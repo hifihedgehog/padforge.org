@@ -1223,6 +1223,18 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
 .md-dialog__inner { color: inherit; }
 .md-skip { background: var(--pf-ember); color: var(--pf-ember-ink); border-radius: 999px; font-size: 0.7rem; font-weight: 600; padding: 0.4rem 0.9rem; }
 
+/* Windows' high contrast colors take every ground away. A line says there what
+   is picked and what is a button, and a sign cut from a mask takes the color of
+   the text. */
+@media (forced-colors: active) {
+  .pf-switch__part--on, .pf-get { margin: -1px; border: 1px solid; }
+  .md-tabs__item--active .md-tabs__link { border-bottom: 3px solid Highlight; }
+  .md-nav__link--active { text-decoration: underline; text-underline-offset: 0.3em; }
+  .md-search-result mark { background: Highlight; color: HighlightText; }
+  .md-nav__icon::after, .md-path__item::before, .md-code__button::after, .pf-viewer__close::before, .md-typeset :is(.admonition-title, summary)::before,
+  .md-typeset summary::after, .md-typeset .headerlink::before, .md-typeset .pf-flow__steps > li::after { background-color: CanvasText !important; }
+}
+
 @media print {
   .pf-next, .pf-foot, .pf-table-frame { display: block; }
   .pf-next { display: none; }

@@ -443,6 +443,9 @@ card has the whole window.
   stands in the light scheme, and its navigation, its contents and the
   switch still work. The search needs scripts and is not shown without
   them.
+- **Windows' high contrast colors take every ground away,** so a line
+  marks what is picked and what is a button there, and a sign cut from a
+  mask is drawn in the color of the text.
 - **Look before you ship:** both start pages, a long feature page, a
   reference page, the search with results and the drawer, at 1440, 1024
   and 390px, in both schemes.
