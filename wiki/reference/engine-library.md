@@ -2329,7 +2329,7 @@ How hard cross, circle, square, triangle, L1, R1 and the four D-pad directions a
 | `RightThumbMaxRangeX` | `string` | `[XmlElement]` | `"100"` | |
 | `RightThumbMaxRangeY` | `string` | `[XmlElement]` | `"100"` | |
 | `LeftThumbMaxRangeXNeg` | `string` | `[XmlElement]` | `null` | Left stick X negative (left). Null = inherit symmetric. |
-| `LeftThumbMaxRangeYNeg` | `string` | `[XmlElement]` | `null` | Left stick Y negative (down) direction |
+| `LeftThumbMaxRangeYNeg` | `string` | `[XmlElement]` | `null` | Left stick Y where the engine's axis is negative: the push down on Xbox, PlayStation and Keyboard + Mouse, the push up on Nintendo and Extended |
 | `RightThumbMaxRangeXNeg` | `string` | `[XmlElement]` | `null` | |
 | `RightThumbMaxRangeYNeg` | `string` | `[XmlElement]` | `null` | |
 

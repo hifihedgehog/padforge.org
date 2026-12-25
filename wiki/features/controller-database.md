@@ -2,7 +2,7 @@
 
 *How SDL reads each controller, where its mapping came from, and how to copy, paste, find or guess one, with your own rows kept in PadForge.xml.*
 
-PadForge reads gamepads through SDL, which knows a controller's layout from a mapping: one row that says which button is A, which axis is the left stick, and so on. SDL carries its own rows, PadForge's build adds the community SDL_GameControllerDB, and you can download newer community rows or add your own. Every device's panel shows which row it reads through.
+PadForge reads gamepads through SDL, which knows a controller's layout from a mapping: one row that says which button is A, which axis is the left stick, and so on. SDL carries its own rows, PadForge's build adds the community SDL_GameControllerDB, and you can download newer community rows or add your own. The panel of a gamepad or joystick shows which row it reads through.
 
 <!-- SCREENSHOT: devices-sdl-mapping (a gamepad's SDL Mapping card with More open, one row marked differs) -->
 
@@ -11,6 +11,8 @@ PadForge reads gamepads through SDL, which knows a controller's layout from a ma
 ## The SDL Mapping card
 
 Select a gamepad or joystick on the **Devices** page. The **SDL Mapping** card sits under **Test Inputs**.
+
+A device whose layout PadForge supplies itself, such as a phone's pad, has no such card. Neither has a controller of a linked PC. A device you gave a row of your own keeps its card, so that you can remove the row.
 
 | Line | What it says |
 |---|---|

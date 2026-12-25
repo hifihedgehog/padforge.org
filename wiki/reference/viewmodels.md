@@ -845,7 +845,7 @@ The SDL Mapping card on the device panel: how SDL reads the selected device, und
 
 | Member | Description |
 |--------|-------------|
-| `ShowCard`, `ReadAsText` | The card shows while SDL reads the device, and says how it reads it. |
+| `ShowCard`, `ReadAsText` | The card shows while SDL reads the device, and says how it reads it. Without a row of the user's own there is no card for a device whose inputs are in the gamepad layout already without SDL (a phone's page, a pad of Build Your Own), and none for a linked PC's (`SdlCardFacts.Nothing`). |
 | `FromText` / `ShowFrom` / `FromIsYours` | The row's source and date. A row of the user's own is drawn in the accent. |
 | `IdText` / `ShowId`, `RowText` / `ShowRow`, `UnusedText` / `ShowUnused` | The device's id (not for a PadForge device), the row in the community database's form, and the row's fields no row of the device's controllers reads. |
 | `Places` / `ShowPlaces` / `PlacesHeader` | The table: an `SdlPlaceRow` each, with `Target`, `Input`, `RowSays` and `Differs`. |
@@ -3268,7 +3268,7 @@ The Gyro card's activation rows: Layer (`Pad_GyroActivation_Layer`), Gyro On (`P
 
 | Member | Type | Default | Description |
 |--------|------|---------|-------------|
-| `GetSteerableSticks` | method | - | The stick X axes this slot's output exposes, as (label, X target, Y target). Per-stick steering (Winding / Angle) resolves its target against this one list, so a standard gamepad (Left/Right) and an Extended custom layout (one entry per thumbstick, using the same interleaved axis layout the rest of the Extended pipeline uses) go through the same code. |
+| `GetSteerableSticks` | method | - | The stick X axes this slot's output exposes, as (label, X target, Y target). Per-stick steering (Winding / Angle) resolves its target against this one list, so a standard gamepad (Left/Right), an Extended custom layout (one entry per thumbstick, using the same interleaved axis layout the rest of the Extended pipeline uses) and Keyboard + Mouse (the mouse, then the scroll wheel) go through the same code. An entry's place in it is the index of its stick card. |
 | `MotionSteerInnerDz` | `double` | `15` | Motion steering's inner deadzone, in degrees. Clamped to 0 to 179. |
 | `MotionSteerOuterDz` | `double` | `135` | Motion steering's outer limit, in degrees. Clamped to 0 to 179. |
 | `MotionSteerOrientIndex` | `int` | - | How the controller is held for motion steering, as an index into `"Forward"`, `"Left"`, `"Right"`, `"Backward"`. Notifies `MotionSteerOrient`. Clamped to 0 to 3. |
@@ -5429,12 +5429,16 @@ All percentage properties clamped to 0–100. Each has a `*Digit` companion for 
 | `AntiDeadZoneX` | `AntiDeadZoneXDigit` | `0` | X anti-deadzone percentage. |
 | `AntiDeadZoneY` | `AntiDeadZoneYDigit` | `0` | Y anti-deadzone percentage. |
 | `MaxRangeX` | `MaxRangeXDigit` | `100` | X max range (positive), 1–100. |
-| `MaxRangeY` | `MaxRangeYDigit` | `100` | Y max range (positive), 1–100. |
+| `MaxRangeY` | - | `100` | Y max range where the engine's vertical axis is positive, 1–100. |
 | `MaxRangeXNeg` | `MaxRangeXNegDigit` | `100` | X max range (negative), 1–100. |
-| `MaxRangeYNeg` | `MaxRangeYNegDigit` | `100` | Y max range (negative), 1–100. |
+| `MaxRangeYNeg` | - | `100` | Y max range of the other half, 1–100. |
+| `MaxRangeUp` | `MaxRangeUpDigit` | `100` | The range of the push up. Reads and sets the one of the two above that holds it. |
+| `MaxRangeDown` | `MaxRangeDownDigit` | `100` | The range of the push down, in the same way. |
 | `CenterOffsetX` | `CenterOffsetXDigit` | `0` | X center offset, −100 to 100. |
 | `CenterOffsetY` | `CenterOffsetYDigit` | `0` | Y center offset, −100 to 100. |
 | `Linear` | - | `0` | Linear interpolation factor (0–100). |
+
+`IsYDownPositive` says which half is which. It is set when the card is built: true on Nintendo and Extended controllers, where the engine maps the stick on the raw vertical axis and positive is down, and false on Xbox, PlayStation and Keyboard + Mouse, where positive is up. The page binds its two vertical rows to `MaxRangeDown` and `MaxRangeUp`.
 
 ### Deadzone Shape
 
@@ -5549,7 +5553,7 @@ Per-stick steering source kind and its tunables. The kind feeds the matching `Pa
 
 ### Reset Commands
 
-`ResetAllCommand` (shape, offsets, deadzones, anti-deadzones, linear, speed, curves, ranges, and steering back to their defaults, the boundary map cleared, and any running center or boundary calibration stopped. Momentum keeps its values), `ResetDeadZoneShapeCommand`, `ResetCenterOffsetXCommand`, `ResetCenterOffsetYCommand`, `ResetDeadZoneXCommand`, `ResetDeadZoneYCommand`, `ResetAntiDeadZoneXCommand`, `ResetAntiDeadZoneYCommand`, `ResetLinearCommand`, `ResetStickSensitivityCommand`, `ResetSensitivityXCommand`, `ResetSensitivityYCommand`, `ResetMaxRangeXCommand`, `ResetMaxRangeYCommand`, `ResetMaxRangeXNegCommand`, `ResetMaxRangeYNegCommand`, `ResetSteeringModeCommand`, `ResetWindRangeCommand`, `ResetWindPowerCommand`, `ResetWindUnwindRateCommand`, `ResetAngleInnerDzCommand`, `ResetAngleOuterDzCommand`
+`ResetAllCommand` (shape, offsets, deadzones, anti-deadzones, linear, speed, curves, ranges, and steering back to their defaults, the boundary map cleared, and any running center or boundary calibration stopped. Momentum keeps its values), `ResetDeadZoneShapeCommand`, `ResetCenterOffsetXCommand`, `ResetCenterOffsetYCommand`, `ResetDeadZoneXCommand`, `ResetDeadZoneYCommand`, `ResetAntiDeadZoneXCommand`, `ResetAntiDeadZoneYCommand`, `ResetLinearCommand`, `ResetStickSensitivityCommand`, `ResetSensitivityXCommand`, `ResetSensitivityYCommand`, `ResetMaxRangeXCommand`, `ResetMaxRangeXNegCommand`, `ResetMaxRangeDownCommand`, `ResetMaxRangeUpCommand`, `ResetSteeringModeCommand`, `ResetWindRangeCommand`, `ResetWindPowerCommand`, `ResetWindUnwindRateCommand`, `ResetAngleInnerDzCommand`, `ResetAngleOuterDzCommand`
 
 ### Static Methods
 

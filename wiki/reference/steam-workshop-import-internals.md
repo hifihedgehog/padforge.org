@@ -449,7 +449,7 @@ What folds:
 - Stick deadzone shape onto `LeftThumbDeadZoneShape` / `RightThumbDeadZoneShape`.
 - Gyro engage onto `GyroAimEngageButton` with an empty `GyroAimEngageDeviceGuid` (the import's descriptor is device-free by construction) and `GyroAimEngageMode` of `Toggle`, `ReleaseToEngage`, or `Hold`.
 - Gyro space onto `GyroSpace`, over the default "Local" only (`FoldImportStamps`).
-- Per-source response shaping (`FoldSourceShaping`): a `ShapingCard` resolved from the row's TARGET (`LeftThumbAxisX` and its siblings) exposes that axis's `PadSetting` curve, range, anti-deadzone, deadzone, and shape fields. `ParamCurveExponent`, `ParamAntiDeadzone`, and `ParamRangeOuter` fold onto them and clear off the source. `ParamStickDeadZoneShape` takes the `FoldStickGeometry` branch instead of the plain range fold.
+- Per-source response shaping (`FoldSourceShaping`): a `ShapingCard` resolved from the row's TARGET (`LeftThumbAxisX` and its siblings) exposes that axis's `PadSetting` curve, range, anti-deadzone, deadzone, and shape fields. `ParamCurveExponent`, `ParamAntiDeadzone`, and `ParamRangeOuter` fold onto them and clear off the source. A range goes to both halves of its axis. A half the user gave a range of its own keeps it. `ParamStickDeadZoneShape` takes the `FoldStickGeometry` branch instead of the plain range fold.
 - Touchpad acceleration (`FoldTouchpadAcceleration`): a source's `ParamAccel` onto that pad's `TouchpadSettings` entry `MouseAcceleration`. Keyed off the source descriptor, not the row target, because the target of a touchpad mouse row is Mouse X or Mouse Y and names no pad.
 - Gyro acceleration (`FoldGyroAcceleration`): `ParamAccel` on a `Gyro ` source onto the `GyroAcceleration` card, written in the card's own `F2` invariant format.
 

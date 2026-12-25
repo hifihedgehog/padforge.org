@@ -70,6 +70,8 @@ The `Vibration` carrier lives in `PadForge.Engine/Common/ForceFeedbackState.cs` 
 
 Per-frame force is throttled by a change-detection struct cached in `_appliedWheelFfb`, because re-sending an unchanged force every poll is a blocking HID write that halves the poll rate with a wheel attached.
 
+The wheel counts as holding a force only once it took the report. When a Logitech, Fanatec or Thrustmaster wheel on this PC refuses one, `WheelRefused` drops what PadForge noted of it, and the pass sends it nothing for 100 ms (`WheelRefusedPauseMs`). It then sends the whole state again: the force, the range and auto-center, centering's effects and the lights. A wheel that takes no report at all costs one blocking write in each pause. It stays noted as holding a force, so its stop is sent, and sent again after a pause if the wheel refuses that too.
+
 ---
 
 ## The three vendor writers
@@ -127,7 +129,7 @@ The visibility gate is `PadPage.SyncTabVisibility`, through `WheelCenteringFacts
 
 ## Steering at-lock feedback
 
-This lane is separate from the force path above and runs in Step 3, not Step 2. `ApplySteeringLockFeedback` fires once per assigned device per tick from `InputManager.Step3.UpdateOutputStates.cs`, walking the slot's rows for a steering target driven by a steering Kind (winding or angle) or by a Motion Lean descriptor, whose lock state lives in the same `SourceKindRuntime` machine. Those count only on a row that drives a stick. A Mouse Travel source (`SourceEvaluator.IsMouseTravel`, #600) counts on any row, a virtual wheel's steering axis included, and its lock is kept by the row's layer (`row.LayerMask`). A row modifier source steers nothing and is skipped (`IsRowModifierSource`).
+This lane is separate from the force path above and runs in Step 3, not Step 2. `ApplySteeringLockFeedback` fires once per assigned device per tick from `InputManager.Step3.UpdateOutputStates.cs`, walking the slot's rows for a steering target driven by a steering Kind (winding or angle) or by a Motion Lean descriptor, whose lock state lives in the same `SourceKindRuntime` machine. Those count on a row that drives a stick and on the mouse and scroll rows of Keyboard + Mouse. `IsSteeringTarget` decides, and asks the slot's layout which of a Nintendo or Extended controller's numbered axes are triggers. A Mouse Travel source (`SourceEvaluator.IsMouseTravel`, #600) counts on any row, a virtual wheel's steering axis included, and its lock is kept by the row's layer (`row.LayerMask`). A row modifier source steers nothing and is skipped (`IsRowModifierSource`).
 
 Four channels, each with its own `PadSetting` toggle, all off by default:
 

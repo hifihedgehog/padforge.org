@@ -6,6 +6,10 @@ Winding and Angle to Axis live in the **Sticks & Triggers** section of a control
 
 Every mode is off by default. With **Steering Mode** set to **Off**, the stick is a normal stick. Pick a mode to make it act like a steering wheel.
 
+On a Keyboard + Mouse controller the two cards are **Mouse Movement** and **Scroll Wheel**, and a mode steers the rows of its card in the same way.
+
+When other inputs share a row with the stick, a mode changes only the stick. A button, Flick Stick or a gyro on that row keeps doing what it does.
+
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
        poster="/assets/video/padforge-tutorial-steering-from-a-stick-poster.jpg?v=2"
@@ -100,7 +104,7 @@ The **Color** list picks where the lightbar color comes from:
 - **Random Hue**: a random full-brightness hue on every lock entry.
 - **Palette Step**: a dedicated palette editor. Add colors to step through, one per lock. The palette belongs to this card alone. Leave it empty and the pulse goes dark instead of borrowing colors from another feature, and the step position restarts at the first color when PadForge restarts.
 
-At-lock feedback fires for every steering source on the slot, including a **Nunchuk Lean** or **Left Joy-Con Lean** row. Steer from the second sensor and all four channels still work. A stick mode or a lean source counts on a row that drives a stick. A **Mouse Travel** input from [Mouse Steering](../features/mouse-steering.md) counts on any row, a virtual wheel's steering axis included.
+At-lock feedback fires for every steering source on the slot, including a **Nunchuk Lean** or **Left Joy-Con Lean** row. Steer from the second sensor and all four channels still work. A stick mode or a lean source counts on a row that drives a stick of an Xbox, PlayStation, Nintendo or Extended controller, and on the mouse and scroll rows of a Keyboard + Mouse controller. A **Mouse Travel** input from [Mouse Steering](../features/mouse-steering.md) counts on any row, a virtual wheel's steering axis included.
 
 No controller-speaker tone plays on lock entry.
 

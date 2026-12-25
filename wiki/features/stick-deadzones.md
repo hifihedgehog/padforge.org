@@ -228,6 +228,8 @@ This is the recommended way to true up a stick. The four sliders below only cap 
 
 As you sweep, the measured edge draws on the preview as an outline, and a circularity percentage shows next to the button. Higher means rounder. Once calibrated the button reads **Recalibrate Boundary**. The reset button beside it clears the calibration.
 
+**Calibrate Center** and **Calibrate Boundary** work in either order. The measured edge moves along with the center offset.
+
 ### Directional range caps
 
 Each direction has its own cap. Lower a cap and a smaller physical push in that direction counts as full output.
@@ -240,6 +242,8 @@ Each direction has its own cap. Lower a cap and a smaller physical push in that 
 | Max Range Y (Up) | Upward deflection |
 
 All four go from 1% to 100% and default to 100%.
+
+Before 7.0.0 the two vertical rows were swapped on Xbox, PlayStation and Keyboard + Mouse controllers. A profile from then does what it did, and its two values have changed places on the card.
 
 | Cap | Effect |
 |---|---|
