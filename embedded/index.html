@@ -179,8 +179,8 @@
   <h3 class="fit-h">On one cable</h3>
   <dl class="fit">
     <div><dt>Xbox controller, with the cable to itself</dt><dd>1</dd></div>
-    <div><dt>DualSense controllers at most, and no other kind beside them</dt><dd>3</dd></div>
-    <div><dt>of all the others in any mix, a DualShock 4 among them</dt><dd>7</dd></div>
+    <div><dt>DualSense controllers with their speaker and microphone, and no other kind beside them</dt><dd>3</dd></div>
+    <div><dt>of the others together, a DualShock 4 or a DualSense without its speaker among them. A keyboard with a mouse counts as two</dt><dd>7</dd></div>
   </dl>
 </section>
 
@@ -190,7 +190,7 @@
     <p class="where-list"><span>The laptop from work.</span> <span>The PC you borrowed.</span> <span>The family computer.</span></p>
     <div class="where-copy">
       <p>PadForge runs on the Pi, so none of them gets a program from us. Your mappings, macros and profiles live on the Pi too, and they come along to the next PC.</p>
-      <p>If the PC belongs to somebody else, ask before you plug in.</p>
+      <p>If the PC belongs to somebody else, ask before you plug in. Some companies block USB devices they do not know.</p>
     </div>
   </div>
 </section>
@@ -259,11 +259,11 @@
       <article class="get-need">
         <h3>What you need</h3>
         <ul>
-          <li>A Raspberry Pi 4 Model B, 400, 5, 500 or 500+</li>
+          <li>A Raspberry Pi 4 Model B, 400, 5, 500 or 500+ with 2 GB of memory or more</li>
           <li>A microSD card of 16 GB or more</li>
           <li>A USB-C cable that carries data</li>
           <li>A USB-C port on the PC that can power the Pi, because power and controllers share the cable</li>
-          <li>A USB hub with its own power supply, if you want several controllers on cables at a 5, 500 or 500+</li>
+          <li>A USB hub with its own power supply, for more than two controllers on cables, or for more than one at a 5, 500 or 500+</li>
         </ul>
       </article>
       <article class="get-card">
@@ -285,15 +285,15 @@
 <section class="faq wrap" id="faq" aria-labelledby="faq-h">
   <h2 class="t-1" id="faq-h">Questions people ask.</h2>
   <div class="folds">
-    <details class="fold"><summary>What has been tried so far?</summary><div><p>It is new, so here is the whole list. It has run on the Raspberry Pi 400, with Windows 11 at the other end of the cable. An Xbox Series X controller and a DualSense are the real controllers that have been on it. The others were tried with a program that sends what the real ones are documented to send, so yours may be the first of its kind.</p><p>Windows has found every kind of device on this page. Two DualSense and two Switch Pro Controllers have each worked together on one cable. No key press and no pointer move has gone to a Windows PC yet. Those have run with a Pi’s Linux in the PC’s place.</p></div></details>
+    <details class="fold"><summary>What has been tried so far?</summary><div><p>It is new, so here is the whole list. It has run on the Raspberry Pi 400, with Windows 11 at the other end of the cable. An Xbox Series X controller and a DualSense are the real controllers that have been on it. The others were tried with a program that sends what the real ones are documented to send, so yours may be the first of its kind.</p><p>Windows has found every kind of device on this page. Two DualSense and two Switch Pro Controllers have each worked together on one cable. More than two at once have not been tried on a PC. No key press, no pointer move and no sound of a DualSense has gone to a Windows PC yet. Those have run with a Pi’s Linux in the PC’s place.</p></div></details>
     <details class="fold"><summary>What can I plug into it?</summary><div><p>Xbox, PlayStation, Nintendo and Steam controllers, wheels, light guns, keyboards, mice, MIDI keyboards and more, by cable or over Bluetooth. The documentation <a href="/docs/embedded/devices/supported/">names them all</a>, and the few that the Pi does not read yet.</p></div></details>
     <details class="fold"><summary>PadForge Embedded or PadForge for Windows?</summary><div><p>Take PadForge for Windows if you do not mind installing it on the PC you play on. It needs no other hardware, it can draw over a game on that PC’s screen, it loads a profile together with its game, and it hides your own controller from games. Take PadForge Embedded when you want nothing installed on the PC. You can use both together: that is how your PC’s games get to the TV.</p></div></details>
     <details class="fold"><summary>Does it work with a PlayStation, an Xbox or a Switch?</summary><div><p>Nobody has tried a console. The Xbox consoles and the PlayStation 4 and 5 check that a controller is licensed, and PadForge Embedded has no answer to that check.</p></div></details>
-    <details class="fold"><summary>Does it work with a Mac or a Linux PC?</summary><div><p>Nobody has tried either. Windows 11 is the one system it has been tried with, apart from the Linux on another Pi.</p></div></details>
+    <details class="fold"><summary>Does it work with a Mac or a Linux PC?</summary><div><p>Nobody has tried a Mac or a Linux PC. Windows 11 is the one system on a PC that it has been tried with. In tests the Linux of the Pi itself has read its controllers too.</p></div></details>
     <details class="fold"><summary>Does it add delay?</summary><div><p>Some, and nobody has measured how much. On a Raspberry Pi 400, PadForge reads your controllers and updates the virtual ones 1,000 times a second.</p></div></details>
     <details class="fold"><summary>Will this get me banned?</summary><div><p>Nobody can promise that it will not. No PadForge program runs on the PC unless you use Remote Play or Remote Link, and the PC sees a USB controller. Makers of anti-cheat software still set their own rules about devices like this one and change them without notice. Use your judgment in games with strict anti-cheat.</p></div></details>
     <details class="fold"><summary>How do updates arrive?</summary><div><p>The page offers a new version in Settings and installs it when you say so. Your settings, profiles and access code stay.</p></div></details>
-    <details class="fold"><summary>Is it open source?</summary><div><p>Yes. The code is <a href="https://github.com/hifihedgehog/PadForge-Embedded">on GitHub</a> under CC BY-NC-SA 4.0, as PadForge’s is. Some of its parts are under licenses of their own, and its notices list them.</p></div></details>
+    <details class="fold"><summary>Is the source public?</summary><div><p>Yes. The code is <a href="https://github.com/hifihedgehog/PadForge-Embedded">on GitHub</a> under CC BY-NC-SA 4.0, as PadForge’s is. Some of its parts are under licenses of their own, and its notices list them.</p></div></details>
   </div>
 </section>
 
@@ -323,7 +323,8 @@
     <div class="sf-fine">
       <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
       <p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p>
-      <p>All other product names belong to their owners. They say what PadForge Embedded works with.</p>
+      <p>The 3D controllers in the pictures and films are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>All other product names and designs belong to their owners. None of these companies makes or endorses PadForge.</p>
     </div>
   </div>
 </footer>

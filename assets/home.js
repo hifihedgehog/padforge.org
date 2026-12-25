@@ -194,8 +194,8 @@
     /* ── The wall ─────────────────────────────────────────────────
        Two rows that pass each other as the page scrolls. */
     var ROWS = [
-        ["dualsense-white", "xbox-electricvolt", "switch2pro", "ds4-black", "steamcontroller2026", "dualsense-cosmicred", "xbox360", "dualsense-edge", "xbox-carbon", "ds3"],
-        ["xbox-shockblue", "dualsense-midnight", "steamdeck", "xbox-robot", "ds4-magmared", "dualsense-novapink", "xbox-pulsered", "steamcontroller", "dualsense-cobalt", "xbox-deeppink"]
+        ["dualsense-white", "xbox-electricvolt", "switch2pro", "dualsense-cosmicred", "steamdeck", "xbox-shockblue", "ds3", "dualsense-edge"],
+        ["xbox-sonic", "ds4-black", "dualsense-novapink", "xbox360", "steamcontroller2026", "xbox-velocitygreen", "dualsense-cobalt", "xbox-carbon"]
     ];
     var rows = [$("wallA"), $("wallB")];
     rows.forEach(function (row, i) {

@@ -188,6 +188,15 @@
     .sh-switch a { padding: 7px 11px; }
     .sh .sh-get { padding: 9px 13px; }
 }
+@media (max-width: 384px) {
+    .sh-in { gap: 8px; }
+    .sh-switch a { padding: 7px 8px; }
+    .sh .sh-get { padding: 9px 11px; }
+}
+@media (max-width: 344px) {
+    .sh-in { gap: 5px; }
+    .sh-mark { display: none; }
+}
 
 /* ── Skip link ────────────────────────────────────────────────────── */
 .sh-skip {
