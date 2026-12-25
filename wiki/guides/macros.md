@@ -93,7 +93,7 @@ When the trigger has a **Virtual Controller** axis, a **Threshold** slider appea
 - **Any** measures a stick's push from the middle in either direction, as a percent of that half.
 - A trigger is measured from rest whatever the direction, so 50 percent fires at a half pull.
 
-**Assigned Devices** axis entries do not use this slider. Each one carries its own per-entry **Invert**, **Half**, **Bidirectional**, and **Deadzone** controls instead.
+**Assigned Devices** axis entries do not use this slider. Each one carries its own per-entry **Invert**, **Half**, **Bidirectional**, and **Deadzone** controls instead. A stick you pick from **Add from List** comes with **Half** on, as a recorded one does, and counts from half of its way right or down. **Invert** takes the other side. A trigger comes with the whole pull.
 
 ### Gesture triggers
 
@@ -447,16 +447,17 @@ Play a sound file through the slot's audio output. A Sony pad or Wii Remote play
 
 - **Sound File.** The file to play (.wav, .mp3, .m4a, .aac, .wma, or .flac).
 - **Volume.** Scales the file against the slot's master volume.
-- **Loop Until Stopped.** Repeat until a **Stop Sounds** action runs, or until the trigger's release ends a run that repeats until release (the **Until Release** repeat mode, or the Turbo and Toggle fire modes). One-shots play to the end.
+- **Loop Until Stopped.** The sound repeats until a **Stop Sounds** action runs or its macro lets go of it. A **While Held** macro lets go at the release, and so do the repeat mode **Until Release** and the Turbo and Toggle fire modes. An **Always** macro lets go when its layer closes. An **On Press** macro that runs once does not let go, so give it a **Stop Sounds**. Turning the macro off ends the loop as well. One-shots play to the end.
 
 **Stop Sounds** ends every macro sound on the slot. Pair it with a looping Play Sound to stop it from another macro. See [Controller Audio](../features/controller-audio.md) for how sounds route to the selected controller, the **Output Path** setting, and sound packages.
 
 ### Mouse Move
 
-Map an axis to cursor movement. Updates every frame.
+Moves the pointer with an axis, faster the further you push it.
 
-- **Sensitivity** (1 to 100). Pixels per frame at full deflection. 10 to 15 is a good start.
+- **Sensitivity** (1 to 100). Each step of it is about 1,000 pixels a second at full deflection, at every polling rate. Start with 1 to 3. The default of 10 crosses a 1920-pixel screen in a fifth of a second.
 - With the Virtual Controller source, X axes move horizontally and Y axes move vertically. With the Assigned Devices source the picked device axis always moves the cursor horizontally.
+- A stick moves the cursor both ways. A trigger moves it one way, from a standstill at rest to full speed at the full pull.
 - Sub-pixel accumulation keeps the cursor smooth at low sensitivity.
 
 ### Mouse Button Press / Mouse Button Release
@@ -469,10 +470,10 @@ Each fire latches or unlatches a mouse button. A latched button stays held until
 
 ### Mouse Scroll
 
-Map an axis to scroll wheel movement. Updates every frame.
+Turns the scroll wheel with an axis, faster the further you push it.
 
-- **Sensitivity.** Scroll units per frame at full deflection. 3 to 5 is a good start.
-- Stick Y scrolls in both directions. Triggers scroll one way.
+- **Sensitivity** (1 to 100). Each step of it is 1,000 wheel notches a second at full deflection, at every polling rate. Set it to 1 and push gently. For slower scrolling, map the stick to the **Scroll** row of a Keyboard + Mouse controller. Full deflection turns the wheel at about 33 notches a second there.
+- A stick scrolls both ways. A trigger scrolls one way.
 
 ### Mouse Wheel Tick
 
@@ -785,8 +786,8 @@ Quick melee combo:
 
 Stick-to-mouse aiming (Always mode):
 
-1. Mouse Move: Right Stick X, sensitivity 15
-2. Mouse Move: Right Stick Y, sensitivity 15
+1. Mouse Move: Right Stick X, sensitivity 2
+2. Mouse Move: Right Stick Y, sensitivity 2
 
 ---
 
@@ -798,12 +799,12 @@ Stick-to-mouse aiming (Always mode):
 |---|---|
 | **Once** | Runs one time. |
 | **Fixed Count** | Runs N times in a row. |
-| **Until Release** | Loops while the trigger is held and stops on release. Unavailable with **On Short Press**. |
+| **Until Release** | Loops while the trigger is held and stops on release. Unavailable with **On Short Press** and **On Release**. |
 | **Until Next Press** | Loops until the trigger is pressed again. The press that started the run does not count, and releasing it changes nothing. The press that ends the run does nothing else, and the macro cannot start again until the trigger is released. A closed layer also ends the run. |
 
 Fixed Count, Until Release and Until Next Press all have a **Delay** in milliseconds between runs.
 
-In the Toggle and Turbo fire modes, the Repeat section hides. Those modes repeat until release on their own, and their pacing is the inline **Interval** field beside the fire mode. On Short Press keeps the section but disables **Until Release**, because the trigger is already released when the macro fires and an until-release loop can never run. **Fixed Count** still works there.
+In the Toggle and Turbo fire modes, the Repeat section hides. Those modes repeat until release on their own, and their pacing is the inline **Interval** field beside the fire mode. On Short Press and On Release keep the section but disable **Until Release**, because the trigger is already released when such a macro fires. **Fixed Count** still works there.
 
 Turbo fire: While Held plus Until Release, Button Press A (50 ms), repeat delay 50 ms. A presses every 100 ms (about 10 times a second) while held.
 
@@ -851,8 +852,8 @@ Always mode means there is no trigger combo. The Volume Limit prevents an accide
 
 - Fire mode: Always
 - Actions:
-  1. Mouse Move: Right Stick X, sensitivity 15
-  2. Mouse Move: Right Stick Y, sensitivity 15
+  1. Mouse Move: Right Stick X, sensitivity 2
+  2. Mouse Move: Right Stick Y, sensitivity 2
 
 Lower sensitivity gives you precision. Higher gives you speed. Pair this with the bumper recipe below for full mouse control.
 
@@ -921,7 +922,7 @@ An Extended slot carries up to 128 buttons, set in its **Buttons** field with **
 - Delays under 10 ms may not register in some games. Start at 50 ms and work down.
 - Test in the actual game. Timing needs change per title.
 - Mixing button and axis inputs in one trigger cuts down on accidental fires.
-- Mouse sensitivity 10 to 15 for cursor work. 3 to 5 for scrolling.
+- Start Mouse Move at a sensitivity of 1 to 3 and Mouse Scroll at 1.
 - Macros save per profile. Different games can have different macro lists through [Profiles](profiles.md).
 
 ---

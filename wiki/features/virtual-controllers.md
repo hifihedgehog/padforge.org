@@ -239,13 +239,14 @@ Valve's CAD is CC BY-NC-SA 4.0, Copyright Valve Corporation. PadForge is not ass
 
 Both 2015 profiles share one frame: the plain UMDF2 profile exposes the wired controller's 64-byte vendor report, and the composite persona's extended report is that same `ValveInReport`. Plain `steam-deck` has no packer and rides `SubmitRawHidState` like any other Extended profile.
 
-Every slot in a frame resolves through `NintendoPreviewMap.IndexOf(profileId, role)`, so the packers, the mapping grid, the labels and the preview bridge all read one table. Four frame details the structs do not give away:
+Every slot in a frame resolves through `NintendoPreviewMap.IndexOf(profileId, role)`, so the packers, the mapping grid, the labels and the preview bridge all read one table. Frame details the structs do not give away:
 
-- **Packet number.** `unPacketNum` advances on every submit. SDL's own struct comment licenses a consumer to skip a frame whose number has not changed, so a constant freezes it.
+- **Packet number.** `unPacketNum` advances on every submit, and each slot counts its own (`_valvePacketNumbers`). SDL's own struct comment licenses a consumer to skip a frame whose number has not changed, so a constant freezes it.
 - **Triggers.** The engine stores a trigger bipolar, rest at `short.MinValue`. Every Valve wire carries it unsigned 0..32767, which SDL decodes back with `* 2 - 32768`, so the packers rescale with `(raw + 32768) / 2`. An earlier clamp to `[0, 32767]` got rest and full pull right and read the whole lower half of the travel as zero.
 - **Deck View and Menu.** `STEAMDECK_LBUTTON_VIEW` is bit 12 and `_MENU` is bit 14 (`SDL_hidapi_steamdeck.c:61-63`). The Deck packer had the two swapped and its own test pinned the swap. `ValveWireTests.Packer_PutsEveryNamedSpecButtonOnItsBit`, which reads HIDMaestro's `ExtendedReport` spec off the SDK, found it.
 - **IMU.** `MotionSnapshot` maps into the Valve sensor frame as accel `(X, -Z, Y)` and gyro `(pitch, -roll, yaw)` on the Deck and the 2026 pad, and gyro `(pitch, roll, yaw)` on the 2015 pad, whose SDL driver reads that word as +Y where the other two read -Y (`SDL_hidapi_steam.c:1768-1770`, `SDL_hidapi_steamdeck.c:250-257`, `SDL_hidapi_steam_triton.c:294-301`). The 2015 frame once carried roll negated. Both scale to +/-2 g and +/-2000 deg/s. The quaternion field stays zero, because the slot has no fused orientation. The 2026 frame's IMU timestamp at byte 30 is microseconds, read from `Stopwatch` as the frame is handed over (`ValveReportPackers.MicrosNow`), since SDL advances its sensor clock by the difference between two frames' words (`SDL_hidapi_steam_triton.c:289-292`). It once carried the frame counter, so SDL's sensor clock ran about a thousand times slow.
 - **Trigger clicks.** The Deck and the 2026 pad set their digital trigger bits at 90 percent of the pull, 29490 of 32767 on the wire, the default in Valve's firmware that HIDMaestro 2.0.2 carries as `triggerThreshold` (`ValveReportPackers.TriggerClickPull`). The 2015 pad sets them where its 8-bit trigger byte reads 255, its end of travel. Every packer once set them at any travel, so a light pull fired a Steam Input full-pull binding.
+- **Stick and left pad of the 2015 pad.** The two share the words at 16 and 18, and bit 19 says that the left pad is in them. While both are in use the frames take turns by the packet number, with bit 23 set on both kinds, and a reader keeps the last value of the one that is not in the frame (`SDL_hidapi_steam.c:727-790`).
 - **Pad pressure.** The Deck (bytes 56 and 58) and the 2026 pad (bytes 22 and 28) carry 32767 while a pad is touched or clicked and 0 otherwise. SDL divides the word by 32768 (`SDL_hidapi_steamdeck.c:272, 284`, `SDL_hidapi_steam_triton.c:273, 285`), so a press reads as full pressure. The frames once wrote 0xFFFF on a click, which SDL read as 2.0, and 0 on a touch.
 
 **Report clock and unit serials (HIDMaestro 2.0.2).** The three personas report on their own clock, as the hardware does: the Deck and the 2026 pad every 4 ms and the 2015 pad every 9 ms. PadForge still submits a frame every engine tick, and each report carries the latest one. A persona created with an identity key, as PadForge creates them, answers a unit serial of its own, so Steam files a PadForge Deck or 2026 controller under new settings once. To keep a layout made under the old serial, copy `configset_FX1A00000001.vdf` and `preferences_FX1A00000001.vdf` (`FXA9960200001` for the 2026 controller) in `Steam\steamapps\common\Steam Controller Configs\<account>\config` to the new serial's names, which Steam's `logs\controller.txt` shows.
@@ -610,6 +611,7 @@ Report IDs are defined in `HMaestroFfbDescriptor.OutputReportId` and dispatched 
 | Report ID | Constant | Decoder |
 |---|---|---|
 | `0x11` | `SetEffect` | `DecodeSetEffect` (also handled by `OnHidFeature` for Create New Effect) |
+| `0x12` | `SetEnvelope` | `DecodeSetEnvelope` |
 | `0x13` | `SetCondition` | `DecodeSetCondition` |
 | `0x14` | `SetPeriodic` | `DecodeSetPeriodic` |
 | `0x15` | `SetConstantForce` | `DecodeSetConstant` |
@@ -639,19 +641,19 @@ private EffectState _pending;                              // EBI=0 parameter bu
 
 `pid.dll`'s flow on `CreateEffect` is:
 
-1. Set Periodic / Set Constant / Set Ramp / Set Condition with `EBI=0`.
+1. Set Periodic / Set Constant / Set Ramp / Set Condition / Set Envelope with `EBI=0`.
 2. `SetFeature(0x11)` Create New Effect. Driver allocates `EBI=N`.
 3. Set Effect (0x11) with `EBI=N` to bind type, duration, direction.
 
-Step 1 carries the magnitude / period. `_pending` captures it, then `OnHidFeature` (step 2) drains it into the freshly created effect at `EBI=N`. `DecodeSetEffect` also drains `_pending` when it sees a non-zero EBI, because some host stacks pick the EBI internally and never round-trip through `SetFeature`.
+Step 1 carries the magnitude, the period, the two ends of a ramp and the envelope. `_pending` captures them, then `OnHidFeature` (step 2) drains them into the freshly created effect at `EBI=N`. `DecodeSetEffect` also drains `_pending` when it sees a non-zero EBI, because some host stacks pick the EBI internally and never round-trip through `SetFeature`.
 
 ### Apply(Vibration vib) and ApplyIfDue(Vibration vib)
 
-`Apply` at `HMaestroFfbDecoder.cs`. `ApplyIfDue`. `ApplyIfDue` is the poll-tick entry used by `TickFfb`: it runs the full `Apply` only when effect state changed (`_applyDirty`) or a finite effect's expiry is due (`_nextExpiryTick`). Skipping is byte-identical: `vib` retains the last computed values and `LastComputedMotors` is unchanged. Before this gate, the identical projection was recomputed under the lock at poll rate.
+`Apply` at `HMaestroFfbDecoder.cs`. `ApplyIfDue`. `ApplyIfDue` is the poll-tick entry used by `TickFfb`: it runs the full `Apply` only when effect state changed (`_applyDirty`) or when a finite effect's expiry or the next step of a moving strength is due (`_nextDueTick`). Skipping is byte-identical: `vib` retains the last computed values and `LastComputedMotors` is unchanged. Before this gate, the identical projection was recomputed under the lock at poll rate.
 
 `Apply` aggregates running effects into the supplied `Vibration`:
 
-1. For each running, non-zero effect: gain-scale magnitude (`absMag * (es.Gain / 255.0)`), pick dominant by gain-scaled magnitude, polar-split via `sin((direction / 32767 * 360 + 180) % 360)` into `leftScale` / `rightScale`, accumulate into `leftSum` / `rightSum`.
+1. For each running effect, take its strength now (`StrengthAt`). A ramp goes in a straight line from its start to its end over the duration. An envelope takes the strength from the attack level up to full, and at the end from full to the fade level. Both move in steps of 10 ms, and every other effect holds its magnitude. For a strength that is not zero: gain-scale it (`absMag * (es.Gain / 255.0)`), pick dominant by gain-scaled magnitude, polar-split via `sin((direction / 32767 * 360 + 180) % 360)` into `leftScale` / `rightScale`, accumulate into `leftSum` / `rightSum`.
 2. Apply device-level gain: `* (_deviceGain / 255.0)`.
 3. Scale 0..10000 to 0..65535 and clamp. Write to `vib.LeftMotorSpeed` and `vib.RightMotorSpeed`.
 4. If any effect was running, set `vib.HasDirectionalData = true` and populate `EffectType`, `SignedMagnitude`, `Direction`, `Period`, `DeviceGain` from the dominant effect. `ForceFeedbackState` consumes these to drive `SDL_HapticEffect` on physical FFB devices.

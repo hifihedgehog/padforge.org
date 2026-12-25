@@ -72,7 +72,7 @@ With the NFC reader selected, the Devices page's **Test Inputs** card lists your
 
 1. Add the device that reads the tag (the PC/SC reader or the Switch controller) as an input device on the same [slot](controller-slots.md) as the mapping or macro.
 2. Pick that device in the mapping row's source picker or in the macro trigger.
-3. Pick **Any NFC Tag** or a specific named tag. On a Switch controller, a named tag shows as **NFC Tag:** followed by its name. On a PC/SC reader, it shows as the name alone.
+3. Pick **Any NFC Tag** or a specific named tag. On a Switch controller, a named tag shows as **NFC Tag:** followed by its name. On a PC/SC reader, it shows as the name alone. With such a reader you can also click **Record** and tap the tag. A tag with a name is recorded as itself, and any other as **Any NFC Tag**.
 
 Tags work as ordinary mapping-row sources, so a tap can press a virtual button directly. In a [macro](../guides/macros.md) trigger, the tap runs the action sequence instead.
 

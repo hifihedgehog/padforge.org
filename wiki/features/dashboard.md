@@ -45,7 +45,7 @@ Under a [theme](themes.md) with a picture, the card turns see-through, as far as
 | State | Look |
 |-------|------|
 | **Forging** | Ember flame in a ring that glows and breathes. The card's edge turns ember and a warm wash comes in from the flame's side. |
-| **Idle** | Gold flame. The engine started, but no enabled controller has a connected device (a mapped device that is offline does not count once its grace period ends) and no paired PC is connected over Remote Link, so there is nothing to process. |
+| **Idle** | Gold flame. The engine started, but no enabled controller has a connected device (a mapped device that is offline does not count once its grace period ends) and no paired PC is connected over Remote Link, so there is nothing to process. With a macro that can turn a controller on again, the engine goes on reading and stays at **Forging**. |
 | **Stopping** | Gold flame, flashing while it winds down. |
 | **Stopped** | Hollow flame outline in steel. |
 

@@ -109,6 +109,8 @@ A game that plays force feedback effects, on a slot whose preset takes them, rea
 - A constant force, a ramp or a periodic effect pushes the handle away from the direction it comes from, the way SDL and USB force feedback devices define direction. An effect from the right pushes the handle left.
 - A spring, damper, friction or inertia acts on Left/Right and Up/Down around its center. A game's spring takes the Joystick feel's spring's place while it plays.
 
+Such an effect moves the handle and does not shake or kick it as well. Rumble from the game, a macro, audio or the steering cue comes beside it.
+
 A Falcon in no slot holds itself up and does nothing else. Every force fades in over half a second when a Falcon opens, when its slot takes it, and when its feel changes, so a spring never snaps a handle nobody is holding. Stopping the engine closes every Falcon at zero force. A Falcon whose forces or gravity compensation will not turn on, or whose force writes fail three times in a row, closes, and PadForge opens it again on its next look.
 
 A Falcon shared over [Remote Link](../guides/remote-link.md) feels the game on the other PC, with the feel set on that PC's virtual controller page, when both PCs run 5.2.0 or later. With an older PC on either end, it gets no force from the other PC.

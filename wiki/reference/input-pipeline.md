@@ -430,7 +430,7 @@ Two bounds keep a slow moment from turning into a busy one:
 
 **Idle mode:**
 
-When `IsIdle` is true, the loop enters low-power mode. `InputService.UpdateIdleState` sets it when no created, enabled slot has an online assigned device, no Remote Link peer is connected, and (with the inactivity timeout above zero) no created, enabled slot still holds a virtual controller:
+When `IsIdle` is true, the loop enters low-power mode. `InputService.UpdateIdleState` sets it when no created, enabled slot has an online assigned device, no macro is there to turn a turned-off one with an online device on again, no Remote Link peer is connected, and (with the inactivity timeout above zero) no created, enabled slot still holds a virtual controller:
 - Calls `RumbleAudioService.SilenceAll()` every iteration. The #236 feedback lane does not run in idle, so idle entry is an explicit silence edge and every iteration republishes it. Haptic peripherals (#494) take no such edge: Step 2 runs in idle and writes their level as it writes SDL rumble
 - On the entry edge, zeroes the combined outputs and submits them once (`NeutralizeCombinedOutputs`, then `UpdateVirtualDevices()`), keeping the DSU motion cache. Every iteration then broadcasts a neutral motion frame to DSU clients (`BeginIdlePoll`)
 - Advances a pending USIO reopen (`AdvanceUsioReopen`), then pumps `SDL_UpdateJoysticks()`
@@ -1708,7 +1708,7 @@ Two gates run before the `Kind` switch. A blank `Direct` source reads nothing (`
 
 | Kind | Evaluation |
 |---|---|
-| `Direct` | Delegates to `SourceCoercion.EvaluateFor*Target`. On a bipolar target, a gyro rate source other than a pitch axis (the gravity-lean pair excluded) feeding `LeftThumbAxisX` or `RightThumbAxisX` is then negated (`ShouldFlipForAxisFrame`). No per-frame state. |
+| `Direct` | Delegates to `SourceCoercion.EvaluateFor*Target`. On a bipolar target, a gyro rate source other than a pitch axis (the gravity-lean pair excluded) feeding a stick's X is then negated (`ShouldFlipForAxisFrame`): `LeftThumbAxisX`, `RightThumbAxisX`, `VrLayout.LStickX`, `VrLayout.RStickX`, or on Nintendo and Extended slots the raw axis that is the X of a stick in the slot's layout (`CustomControllerLayout.IsStickX`, handed down as `stickX`). No per-frame state. |
 | `Toggle` | `SourceKindRuntime.TickToggle` latch over the Direct read of the same source (#461). See [TickToggle](#ticktoggle-the-toggle-latch-461) below. |
 | `RapidTrigger` | `SourceKindRuntime.TickRapidTrigger` over the Direct read of the same source on the button and trigger lanes (#482). A stick lane reads it as Direct. See [TickRapidTrigger](#tickrapidtrigger-rapid-trigger-482) below. |
 | `Incremental` | `SourceKindRuntime.TickIncremental` accumulator. `ParamUp`/`ParamDown` ramp a value between `ParamMin` and `ParamMax` at `ParamRate` of that range per second (0.5 sweeps it in 2 s). `ParamSticky` holds vs. snaps to `ParamMin` on release. The keys read as the Ramped kind's do ([TickRamped](#tickramped-the-ramped-axis-envelope-111), step 1). |
@@ -2503,15 +2503,15 @@ private void ExecuteMacroActions(ref Gamepad gp, MacroItem macro)
 
 - **MouseMove**: Uses `MouseAccumulator` (per-action `float` field) for sub-pixel precision. Each frame:
   ```csharp
-  action.MouseAccumulator += deflection * action.MouseSensitivity;
+  action.MouseAccumulator += deflection * action.MouseSensitivity * ReferencePasses();
   int delta = (int)action.MouseAccumulator;
   action.MouseAccumulator -= delta;
   ```
-  The integer part goes to `SendMouseMoveInput(dx, dy)`, which adds it to the pending mouse delta that the mouse-injector thread flushes with one `SendInput`. The fractional remainder stays in the accumulator for the next frame. LeftStickY/RightStickY drive Y with the sign flipped (`SendMouseMoveInput(0, -delta)`), other targets drive X, and a device-axis source always drives X.
+  `ReferencePasses()` is the length of the pass under way (`PassTicks`) in passes of 1 ms, so the speed is the same at every polling rate. A stall counts for 50 ms at most. The integer part goes to `SendMouseMoveInput(dx, dy)`, which adds it to the pending mouse delta that the mouse-injector thread flushes with one `SendInput`. The fractional remainder stays in the accumulator for the next frame. LeftStickY/RightStickY drive Y with the sign flipped (`SendMouseMoveInput(0, -delta)`), other targets drive X, and a device-axis source always drives X.
 
 - **MouseScroll**: Same accumulator pattern. Non-zero integer part sent via `SendMouseScrollInput(delta * 120)` (120 = WHEEL_DELTA).
 
-- **Axis source**: When `action.AxisSource == MacroAxisSource.InputDevice`, the action reads the physical device instead of the combined state: `ReadAxisFromDeviceAsMouse(action)` for MouseMove and MouseScroll (-1..+1, and 0 when the source is offline or unbound), `ReadAxisFromDevice(action)` for the volume actions (0..1). `InvertAxis` flips the value.
+- **Axis source**: When `action.AxisSource == MacroAxisSource.InputDevice`, the action reads the physical device instead of the combined state: `ReadAxisFromDeviceAsMouse(action)` for MouseMove and MouseScroll (-1..+1, 0 to +1 for an axis that rests at zero as a trigger does, `AxisRestsAtZero`, and 0 when the source is offline or unbound), `ReadAxisFromDevice(action)` for the volume actions (0..1). `InvertAxis` flips the value.
 
 ### Macro Clipboard Codec and Cursor Macro Actions
 
@@ -2941,7 +2941,7 @@ else if (SlotControllerTypes[padIndex] is VirtualControllerType.Extended
         if (valveDue)
         {
             valvePacker.Pack(rawOut, CombinedTouchpadStates[padIndex], MotionSnapshots[padIndex],
-                unchecked((uint)_deckFrameCounter++), ValveReportPackers.MicrosNow(), _deckReportScratch);
+                _valvePacketNumbers[padIndex]++, ValveReportPackers.MicrosNow(), _deckReportScratch);
             hmExt.SubmitRawReport(valveFrame);
         }
     }

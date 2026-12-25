@@ -1385,9 +1385,10 @@ Last-engaged-wins resolves conflicts between simultaneously-active activators (t
 | `MotionMinSpeed` | `[XmlAttribute]` | `int` (0) | (#475) Speed: degrees per second just past the deadzone. The model clamps it to `MotionSpeed`. |
 | `MotionAngle` | `[XmlAttribute]` | `int` (85) | (#475) Angle: lean at full deflection, degrees, 1 to 90. |
 | `MotionDeadzone` | `[XmlAttribute]` | `int` (20) | (#475) Percent of full deflection read as rest, 0 to 90. |
+| `MotionFilled` | `[XmlAttribute]` | `string` (null) | Motion Gyro and Motion Accelerometer: the ids of the devices that auto-mapping found on the row or put there, with `;` between them. One of them that the row no longer holds was taken off by the user, and stays off until it is assigned to the slot again. A file from before 7.0.0 has no list, and its rows are filled once more. |
 | `Sources` | `[XmlElement("Source")]` | `List<MappingSource>` | Physical inputs feeding this row. Letter-tagged a, b, c, ... in order. |
 
-Every row writes the `Trim*` and `Motion*` attributes, whatever its target, and the engine reads them only on the targets that use them. A file saved before #475 has no `Motion*` attributes, and its rows read the defaults.
+Every row writes the `Trim*` and `Motion*` attributes, whatever its target, and the engine reads them only on the targets that use them. `MotionFilled` alone is written only where it has a list. A file saved before #475 has no `Motion*` attributes, and its rows read the defaults.
 
 `MappingRow.CopySettingsTo(MappingRow target)` copies every setting but the row's identity: the combine mode and formula, `NoInherit`, the `Trim*` fields and the `Motion*` fields. The target, the layer, the sources and `SuppressBipolarPair` stay with the caller, because each lane sets them its own way. Every lane that copies a row to a row goes through it: `InputService.CloneMappingSetDeep`, `ExtractAllRowsForSlot` / `ApplySlotMappingSetFromRows` (Copy and Paste), `ReplaceSlotMappingSet` (Copy From), `ExtractDeviceScopedRowsForSlot` / `ApplyMultiSourceRowsToCurrentDevice` (a device's copy and paste), `PadPage.CloneLayerRow`, and the engine's `LayerExitCommitStandIn` (the row a layer-exit menu commit is evaluated on). The grid's load and save and **Clear All** move the settings between rows and `MappingItem` instead. `MotionRowsCarryTests` holds every lane to every persisted attribute by reflection.
 
@@ -2252,7 +2253,7 @@ The Rumble / RumbleTrigger action's per-motor strength + hold/fade fields (`Rumb
 | `SourceDeviceAxisIndex` | `int` | `0` | Axis index on source device |
 | `ProcessName` | `string` | `null` | Process name for AppVolume (e.g., "firefox") |
 | `VolumeLimit` | `int` | `100` | Max volume % for SystemVolume/AppVolume (1–100) |
-| `MouseSensitivity` | `float` | `10` | Pixels/scroll units per frame at full deflection |
+| `MouseSensitivity` | `float` | `10` | Mouse Move: pixels per millisecond at full deflection. Mouse Scroll: wheel notches per millisecond. The polling rate does not matter |
 | `MouseButton` | `MacroMouseButton` | none | `Left`, `Right`, `Middle`, `X1`, `X2` |
 | `InvertAxis` | `bool` | `false` | Invert axis value |
 | `WheelHorizontal` | `bool` | `false` | `MouseWheelTap`: tick the horizontal (`MOUSEEVENTF_HWHEEL`) lane instead of the vertical wheel. |

@@ -300,7 +300,7 @@ public struct SDL_HapticRamp
 } // 44 bytes
 ```
 
-Ramp force effect (linearly changing force from start to end level). Declared in `SDL3Minimal.cs` and included in the `SDL_HapticEffect` union. `HMaestroFfbDecoder.DecodeSetRamp` handles the PID Set Ramp Force report (output report ID 0x16, `[EBI][Start:2][End:2]`), scaling both endpoints to canonical units and taking `max(abs(start), abs(end))` as magnitude.
+Ramp force effect (linearly changing force from start to end level). Declared in `SDL3Minimal.cs` and included in the `SDL_HapticEffect` union. `HMaestroFfbDecoder.DecodeSetRamp` handles the PID Set Ramp Force report (output report ID 0x16, `[EBI][Start:2][End:2]`), and keeps both ends in canonical units. The strength then goes in a straight line from the start to the end over the effect's duration (`StrengthAt`). A ramp without a duration holds its stronger end.
 
 ### SDL_HapticEffect Union Struct
 

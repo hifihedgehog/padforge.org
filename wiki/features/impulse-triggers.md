@@ -71,7 +71,7 @@ These two sliders read as a plain value from 0.00 to 1.00, not a percentage.
 
 ## Audio Bass Trigger Rumble
 
-A separate audio-bass channel that drives the trigger motors instead of the body motors. It folds open as a card of its own under the Impulse Triggers card. Captures system audio via Windows loopback, isolates bass with a low-pass filter, and converts bass energy into trigger motor magnitude. Runs alongside the body-motor Audio Rumble on the [Force Feedback](force-feedback.md#audio-rumble) card. They share the loopback capture but keep independent sensitivity, cutoff, and per-motor scaling.
+A separate audio-bass channel that drives the trigger motors instead of the body motors. It folds open as a card of its own under the Impulse Triggers card. Captures system audio via Windows loopback, isolates bass with a low-pass filter, and converts bass energy into trigger motor magnitude. Runs alongside the body-motor Audio Rumble on the [Force Feedback](force-feedback.md#audio-rumble) card. They share the loopback capture but keep independent sensitivity, cutoff, and per-motor scaling. While a game drives the triggers too, each trigger plays the stronger of the two.
 
 ### Settings
 

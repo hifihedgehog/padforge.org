@@ -29,7 +29,7 @@ A [game mod made for DSX](game-mods.md) can set the triggers too. Its effects ov
 
 A macro's **Adaptive Trigger Effect** action can set the triggers as well (see [Game Telemetry](game-telemetry.md#adaptive-trigger-effect)). It comes after a game and a mod and before this card, and when its effect ends this card's settings return.
 
-A DualSense holds its trigger program in firmware with no timeout, so an exiting game would otherwise leave its last effect loaded. After fifteen seconds with no packet from the game, PadForge sends a release frame that sets both triggers to Off and claims nothing else. Reconnecting the pad, or restarting PadForge, also reasserts this card: a configured effect reloads and Off ships a release.
+A DualSense holds its trigger program in firmware with no timeout, so an exiting game would otherwise leave its last effect loaded. After fifteen seconds with no packet from the game, PadForge sends a release frame that sets both triggers to Off and claims nothing else, and this card's effects load again. The triggers also let go when the pad leaves its virtual controller, when you delete that controller and when PadForge closes. Reconnecting the pad, or restarting PadForge, also reasserts this card: a configured effect reloads and Off ships a release.
 
 ---
 

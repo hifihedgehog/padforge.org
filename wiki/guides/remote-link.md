@@ -57,7 +57,7 @@ Open **Extras** in the sidebar and click the **Remote Link** tile, in the **Send
 
 On the same network, a PC running Remote Link shows up in the **Pair Another PC** card with its name and address. PadForge looks on every network your PC is in, by cable and by Wi-Fi. Click the PC's **Pair** button. With none in sight the card reads *No unpaired PCs nearby.*
 
-On different networks, or when discovery is blocked, use codes. The same card shows **This PC’s Code** once it is made, a dash-grouped string like `A7K2M-...`, with **Copy** beside it. Copy yours and send it to the other person over any chat. Paste theirs into **Connect by Address**, under the page's **More** fold. You both click **Pair / Connect**, and the two PCs find each other with no VPN and no port forward. A code lasts 24 hours and re-mints itself when this PC's public address moves, so copy it fresh at connect time.
+On different networks, or when discovery is blocked, use codes. The same card shows **This PC’s Code** once it is made, a dash-grouped string like `A7K2M-...`, with **Copy** beside it. Copy yours and send it to the other person over any chat. Paste theirs into **Connect by Address**, under the page's **More** fold. You both click **Pair / Connect**, and the two PCs find each other with no VPN and no port forward. A code lasts 24 hours. PadForge shows a new one six hours before that, and whenever this PC's public address moves, so copy it fresh at connect time.
 
 The same box still takes a plain address. Type `192.168.1.20:27500` to name a host directly.
 

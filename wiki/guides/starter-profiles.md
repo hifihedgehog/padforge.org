@@ -98,6 +98,27 @@ trigger for sixteen more. The second tap has to land within 442 ms of the
 first. That is the arrangement Final Fantasy XIV's Cross Hotbar uses, and
 the double-tap tier is a real activator rather than a macro workaround.
 
+The triggers open the banks, so the mouse clicks are on the bumpers: the
+left click on RB and the right click on LB, with a bank open too. While
+no bank is open, the D-pad's left is R and its right is C.
+
+### Isometric RPG clicks with A and X
+
+A is the left click and X the right one, because the triggers open two
+wheels. The D-pad's up pauses, and Back opens the inventory.
+
+### Strategy holds Ctrl with the left stick
+
+Click the left stick in to hold Ctrl. LB holds Shift, RT is the left
+click and LT the right one. RB opens the wheel with the number keys.
+
+### WASD and Mouse steps through weapons with the bumpers
+
+LB turns the mouse wheel down a step and RB turns it up a step, for games
+that change weapons with the wheel.
+
+> **Note:** A profile you saved from Hotbar, Isometric RPG, Strategy or WASD and Mouse before PadForge 7.0.0 keeps its old buttons, and some of them do nothing. Save the starter again to get these.
+
 ### Fighting Games clears the tournament rules
 
 SOCD cleaning is set to Neutral on both axes, so pressing left and right

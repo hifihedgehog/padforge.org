@@ -327,7 +327,7 @@ Where Windows MIDI Services does not run (Windows 10, Windows 11 before 24H2, Le
 1. Those two rows read only a controller's own motion sensor. A note under the row names the problem when it holds anything else.
 2. Bind the stick to the [Motion Pitch, Yaw and Roll](features/mappings.md#motion-pitch-yaw-and-roll) rows instead: Motion Pitch from the stick's Y axis, Motion Yaw or Motion Roll from its X axis.
 3. Remove the stick and button sources from the Motion Gyro row.
-4. The rows need a slot that carries motion: PlayStation, Nintendo, or Extended on a Valve profile. On the plain Switch 2 Pro and plain Steam Deck presets only the DSU server receives the motion.
+4. The rows need a slot that carries motion: PlayStation, Nintendo, or Extended on a Valve profile or the SInput Gamepad. On the plain Switch 2 Pro and plain Steam Deck presets only the DSU server receives the motion.
 
 ---
 
@@ -379,7 +379,9 @@ iOS Safari kills WebSocket connections when the page loses focus. The web contro
 1. Check that the two codes match before confirming. A mismatch means the PCs did not reach each other directly. Cancel and retry.
 2. Confirm on both PCs. Pairing needs both sides to accept.
 3. A failed handshake creates no device and shares nothing. Start pairing again from one side.
-4. A PC you revoked cannot reconnect until you pair it again.
+4. A PC that answered no while yours ran an older version can still stand in your **Paired PCs**. Select **Revoke** beside it and pair again.
+5. A PC you revoked cannot reconnect until you pair it again.
+6. **Connect failed: The code ran out.** means that the code is more than 24 hours old. Ask for the one the other PC shows now.
 
 ---
 

@@ -58,7 +58,7 @@ A Falcon shared over Remote Link takes its hand-off from the PC whose slots hold
 `FalconController.Step` computes, in newtons on Force Dimension's axes (X toward the player, Y right, Z up):
 
 1. The feel's force on the left/right and up/down plane: the Joystick spring, end stop and damping, or the Aim wall, ridge, nudge and friction and stiction assists.
-2. The rumble: the kick along +X, or the shake in the plane, scaled by **Kick Strength** or **Shake Strength** and **Overall Gain**.
+2. The rumble: the kick along +X, or the shake in the plane, scaled by **Kick Strength** or **Shake Strength** and **Overall Gain**. The motor levels that come with a game's force, or with Constant Force, are for controllers without force feedback, and Step 2 leaves them out here (`_falconForceScratch`).
 3. The preload, 1.6 N along +X, in the Aim feel while its button is held.
 4. A game's effect, at the force limit times **Overall Gain**.
 

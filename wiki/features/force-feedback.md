@@ -178,7 +178,7 @@ Overall Gain scales condition effect strength. Wheels and force feedback sticks 
 
 When a slot uses **Extended** output, force feedback flows through the DirectInput pipeline.
 
-- Games send DirectInput effects (constant force, sine, ramp, sawtooth, condition effects) to the Extended virtual controller.
+- Games send DirectInput effects (constant force, sine, ramp, sawtooth, condition effects) to the Extended virtual controller. A ramp moves from its start to its end, and an effect fades in and out as the game set it.
 - PadForge turns those effects into rumble or haptic output on your physical controller.
 - Overall Gain applies to every effect. Left Motor, Right Motor, and Swap Left and Right Motors apply when an effect reaches the pad as rumble. Directional and condition forces on a wheel or force feedback stick use Overall Gain alone.
 
@@ -323,9 +323,9 @@ The **Trigger Routing** card, which folds open under the Force Feedback card, pu
 | **Mode** | Off, Duplicate (Keep Main Motor), Redirect (Silence Main Motor) | **Duplicate** sends the value to the trigger and keeps the body motor running. **Redirect** sends it to the trigger and silences the body motor. |
 | **Scale** | 0–200%, default 100% | Scales the routed strength for this trigger. |
 | **Activator** | A button picker | Gates when the routing is live. An empty activator keeps the routing engaged in every mode except Toggle, which needs a button to switch it on. |
-| **Activator Mode** | Hold, Toggle, Release to Aim, Always On | How the activator gates the routing. |
+| **Activator Mode** | Hold, Toggle, While Not Held, Always On | How the activator gates the routing. |
 
-The Activator Modes: **Hold** engages the routing while the activator button is held. **Toggle** flips it on or off with each press. **Release to Aim** engages while the activator button is not held. **Always On** ignores the button.
+The Activator Modes: **Hold** engages the routing while the activator button is held. **Toggle** flips it on or off with each press. **While Not Held** engages it while the button is up. **Always On** ignores the button.
 
 Routing reaches both Xbox impulse triggers and DualSense Adaptive Trigger Vibration. The DualSense path fires no matter what output type the slot uses, so a PlayStation-output slot still gets it.
 

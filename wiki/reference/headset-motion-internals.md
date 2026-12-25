@@ -90,7 +90,7 @@ Accelerometer is advertised **only when the descriptor exposes it**. Some firmwa
 
 ## The frame is remapped once, at ingest
 
-The tracker's axes are swapped and signed into the frame SDL uses for controllers, and that happens exactly once, on the way in, as the reader publishes: `MapIndex = { 1, 0, 2 }` with `MapSign = { -1, 1, -1 }`, applied to the gyro triple and the accel triple alike. Downstream, a headset and a gamepad drive a mapping identically.
+The tracker's axes are swapped and signed into the frame SDL uses for controllers, and that happens exactly once, on the way in, as the reader publishes: `MapIndex = { 0, 2, 1 }` with `MapSign = { 1, 1, -1 }`, applied to the gyro triple and the accel triple alike. The protocol's X runs out of the right ear, Y out of the nose and Z out of the top of the head, and SDL's x runs to the right, y up and z toward the player. So a nod is index 0, a turn 1 and a lean 2. Downstream, a headset and a gamepad drive a mapping identically.
 
 Two consequences worth stating plainly:
 

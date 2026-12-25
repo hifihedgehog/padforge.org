@@ -86,7 +86,7 @@ In the Upright and Wii Wheel holds the yaw lane reads a pad axis that points up.
 
 Pick **Tuned** to route the rest of the Gyro card's tuning through the motion the virtual controller reports: deadzone, horizontal and vertical sensitivity, smoothing, response curve, invert, and the reference-frame projection. The [engage gates](#engage-gates) come with it, so a slot with Easy Aim or an Aim Engage button set reports zero motion while the gate is closed. Useful when you want PadForge's curve and smoothing to land in a game that exposes only raw motion.
 
-The virtual controllers that carry motion to the game are PlayStation slots (DualShock 3, DualShock 4, DualSense), Nintendo slots on the two Switch Pro presets and the Switch 2 Pro: Full preset, and Extended slots on the Valve profiles that send native frames, every one but the plain Steam Deck Controller. The plain Switch 2 Pro and plain Steam Deck Controller presets carry no motion in their reports, and both DualShock 3 presets carry the accelerometer and the yaw gyro only. Xbox, MIDI, Keyboard + Mouse, and every other Extended profile have no motion channel. DSU still broadcasts the motion rows of slots 1 to 4 while DSU is on, whatever the preset.
+The virtual controllers that carry motion to the game are PlayStation slots (DualShock 3, DualShock 4, DualSense), Nintendo slots on the two Switch Pro presets and the Switch 2 Pro: Full preset, and Extended slots on the SInput Gamepad and on the Valve profiles that send native frames, every one but the plain Steam Deck Controller. The plain Switch 2 Pro and plain Steam Deck Controller presets carry no motion in their reports, and both DualShock 3 presets carry the accelerometer and the yaw gyro only. Xbox, MIDI, Keyboard + Mouse, and every other Extended profile have no motion channel. DSU still broadcasts the motion rows of slots 1 to 4 while DSU is on, whatever the preset.
 
 On those slots a controller with no motion sensor can send motion too. The [Motion Pitch, Yaw and Roll](../features/mappings.md#motion-pitch-yaw-and-roll) rows in the Mappings section turn a stick, a trigger, or buttons into the virtual controller's motion.
 
@@ -254,6 +254,8 @@ Stick deflection (0–100%) below which gyro output is zeroed. Which stick and w
 Above the threshold the gyro signal passes through. Below it the gyro output goes to zero, which recenters any virtual stick the gyro is bound to.
 
 The threshold reads the stick's raw deflection, before the stick's own deadzone. So you can set the gyro-engage threshold lower than the stick deadzone. A tiny stick nudge the game itself ignores still arms the gyro.
+
+A virtual controller without that stick (Keyboard + Mouse, MIDI, or an Extended controller with fewer sticks) goes by the stick of the gamepad you hold. When no assigned gamepad has the stick either, the gate stays open.
 
 The stick is read after the mappings, so a gyro mapped to the same stick counts as deflection too and holds its own gate open until the turn slows down. For a clean stop, set **Engage Stick** to the other stick, or use the **Aim Engage Button**.
 

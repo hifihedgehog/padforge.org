@@ -130,7 +130,7 @@ The sticks, the triggers or both, as **What Moves** picks, move together for the
 
 ## Replay
 
-Replay plays a [problem recording](problem-recorder.md) back as the devices that made it, with the timing they had. They are new devices on this PC, named **… (Replay)**, mapped as you or a profile map them. Turn it on, click **Open a Recording…**, then **Play**, with **Repeat** to loop. It plays up to 16 devices.
+Replay plays a [problem recording](problem-recorder.md) back as the devices that made it, with the timing they had. They are new devices on this PC, named **… (Replay)**, mapped as you or a profile map them. Turn it on, click **Open a Recording…**, then **Play**, with **Repeat** to loop. It plays up to 16 devices at once. From a recording that holds more, it plays the ones that moved, and it does not open one where more than 16 did.
 
 ---
 
