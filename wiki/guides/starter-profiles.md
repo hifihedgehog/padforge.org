@@ -115,7 +115,9 @@ click and LT the right one. RB opens the wheel with the number keys.
 ### WASD and Mouse steps through weapons with the bumpers
 
 Each press of LB turns the mouse wheel one notch down, and each press of
-RB one notch up, for games that change weapons with the wheel.
+RB one notch up, for games that change weapons with the wheel. The two
+are macros, **Previous Weapon** and **Next Weapon**, so you change them in
+the controller's **Macros & Menus** section and not in its mapping list.
 
 > **Note:** A profile you saved from Hotbar, Isometric RPG, Strategy or WASD and Mouse before PadForge 7.0.0 keeps its old buttons, and some of them do nothing. Save the starter again to get these.
 
