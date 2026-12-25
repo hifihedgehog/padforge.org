@@ -1,346 +1,298 @@
-# -*- coding: utf-8 -*-
-"""Generate padforge.org/specs.html.
+#!/usr/bin/env python3
+"""Write specs.html, and the comparison on the home page.
 
-Every entry from the old landing page (29 spec cards + 30 chapter rail
-cards) is emitted here by construction, so the marketing page can stay
-bold and simple without a single capability going missing. This is the
-Apple split: the product page sells, the specifications page proves.
+    python tools/build_specs.py
+
+tools/data/specs.md holds the text of the specifications:
+
+    # Section {id}
+    ## Feature
+    Paragraphs, with [links](/docs/...) and figures such as {devices}.
+
+A figure takes its value from _facts.json and stays marked in the page, so
+tools/stamp_facts.py can change it later without this script. The header and
+the footer are the home page's. tools/data/compare.md holds the comparison.
+
+The run stops when a figure is unknown, when two features carry the same
+name, or when two of them say the same thing in other words.
 """
-import io, json, html, os, re
-from html import unescape
+import html, io, itertools, json, os, re
 
-import os.path
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-feats = json.load(io.open(os.path.join(ROOT, "_features.json"), encoding="utf-8"))
-rails = json.load(io.open(os.path.join(ROOT, "_rails.json"), encoding="utf-8"))
+DATA = os.path.join(ROOT, "tools", "data")
+FACTS = json.load(io.open(os.path.join(ROOT, "_facts.json"), encoding="utf-8"))
+HOME = os.path.join(ROOT, "index.html")
 
-# One flat pool, de-duplicated on title, rails keeping their eyebrow as the
-# term when it is more specific than the headline.
-def norm(t):
-    # Singular/plural and punctuation collapse, so "Multi-source mappings"
-    # and "Multi-source mapping" cannot both ship as separate rows.
-    k = re.sub(r'[^a-z0-9 ]', '', t.lower()).strip()
-    return re.sub(r's\b', '', k)
+DOWNLOAD = "https://github.com/hifihedgehog/PadForge/releases/latest"
+IMAGE = "https://github.com/hifihedgehog/PadForge-Embedded/releases/latest"
 
-pool = []
-seen = {}
-def add(title, desc):
-    k = norm(title)
-    if k in seen:
-        # Keep the longer description; merge rather than drop, so no
-        # sentence is lost to de-duplication.
-        i = seen[k]
-        if len(desc) > len(pool[i][1]):
-            pool[i] = (pool[i][0], desc)
-        return
-    seen[k] = len(pool); pool.append((title, desc))
 
-# The two sources describe the same capability under different names: a
-# feature card says "Nintendo virtual controller" and a rail says "Nintendo
-# output". add() keys on the title, so neither collides and BOTH shipped, and
-# the specs page carried seven pairs of rows saying the same thing twice.
-#
-# MERGE maps a rail eyebrow onto the feature title it duplicates. The rail is
-# then added under that title, so add() collapses the pair.
-MERGE = {
-    "Nintendo output": "Nintendo virtual controller",
-    "Touchpad as more than a touchpad": "Touchpad outputs",
-    "Bass shakers": "Bass shaker output",
-    "Audio through the controller speaker": "Controller speaker audio",
-    "Share controllers across your PCs": "Remote Link",
-    "Wii controllers, paired in-app": "Wii controllers",
-    "A MIDI keyboard as a controller": "MIDI input",
-}
+def read(*path):
+    return io.open(os.path.join(*path), encoding="utf-8", newline="").read().replace("\r\n", "\n")
 
-# Keeping the longer description drops the shorter one's unique sentences,
-# which is a quiet content loss rather than a merge. Where the two sides each
-# carry facts the other lacks, the union is written out here once and wins
-# over both. A pair not listed here takes the longer of the two.
-UNION = {
-    # The rail's headline and its body both open with "a virtual Switch Pro
-    # Controller", so the concatenation says it twice in one breath.
-    "Nintendo virtual controller":
-        "The Nintendo slot type creates a virtual Switch Pro Controller "
-        "through HIDMaestro. Games and emulators that speak Switch see the "
-        "real thing: the full button set, and gyro passed through from your "
-        "physical pad.",
-    "Touchpad outputs":
-        "Map any touchpad, on a DualSense, a DS4, a laptop trackpad, a phone "
-        "over the web, or the on-screen overlay, to mouse X/Y with per-axis "
-        "sensitivity, invert, and a Trackpad pointer response that moves the "
-        "cursor the way a laptop touchpad does. Anchor a virtual analog stick "
-        "where your finger lands, or drop a wedge-thresholded D-pad on top. "
-        "Pressure-sensitive pads expose per-finger pressure as sources, and "
-        "swipe haptics tick the pad as a finger travels. Plus the gesture "
-        "stack: 4-way and 8-way swipes, taps, longpress, pinch, rotate, two- "
-        "to five-finger gestures, and custom shape templates. Every toggle "
-        "saves per pad per slot.",
-    "Remote Link":
-        "Share a controller, wheel, or HOTAS with the other PadForge PCs on "
-        "your network. One plugged into one PC drives a game on another, both "
-        "directions at once, and the feedback comes home: rumble, force "
-        "feedback, adaptive triggers, lightbar, player LEDs, and speaker "
-        "audio all play on the physical device wherever it lives. Pair once "
-        "with a six-digit code and trusted PCs reconnect on their own. A "
-        "gamepad-only switch keeps a paired PC away from your keyboard, "
-        "mouse, and macros. Works on your home network, and across the "
-        "internet by swapping connection codes with no VPN needed.",
-    "Wii controllers":
-        "Pair a Wii Remote without leaving PadForge. Its PIN is six raw bytes "
-        "set by the sync button, not text you can type into the Windows "
-        "prompt, so PadForge runs the pairing itself: click Pair, press the "
-        "red SYNC button, and the controller bonds and reconnects on any "
-        "button press. Hold 1 and 2 instead for a temporary pairing. A bare "
-        "Wii Remote, Remote plus Nunchuk, Classic Controller, and Wii U Pro "
-        "Controller all map as normal pads, with the accelerometer and Motion "
-        "Plus gyro feeding the same motion pipeline as a DualSense. The IR "
-        "camera drives an on-screen pointer, and a Balance Board reports "
-        "weight and lean as mapping sources.",
-}
 
-for f in feats: add(f["t"], f["d"])
-for r in rails: add(MERGE.get(r["eyebrow"], r["eyebrow"]), r["t"] + " " + r["d"])
+def write(path, text):
+    io.open(path, "w", encoding="utf-8", newline="").write(text)
 
-for i, (title, desc) in enumerate(pool):
-    if title in UNION: pool[i] = (title, UNION[title])
 
-CATS = [
- ("mapping", "Mapping and control", [
-   "multi-source mappings", "multi-source mapping", "shift layers", "starter profiles",
-   "socd cleaning", "stick-assisted triggers", "mouse gestures", "media keys as inputs",
-   "macros with action sequences", "on-screen keyboard", "hotbar menus", "menus opened by any input", "mouse travel",
-   "per-app profiles", "six deadzone shapes",
-   "unknown hardware welcome", "game telemetry as inputs"]),
- ("virtual", "Virtual controllers", [
-   "nintendo virtual controller", "nintendo output", "virtual vr controllers",
-   "midi virtual output", "hide physical controllers",
-   "a keyboard or mouse for padforge alone", "steam workshop config import",
-   "rewasd, ds4windows and dsx import", "hidmaestro 2.4.2",
-   "windows winusb fallback"]),
- ("feel", "Feel and feedback", [
-   "native wheel force feedback", "force feedback both ways", "impulse triggers",
-   "trigger motors that feel the game", "adaptive triggers and lightbar",
-   "screen color lighting",
-   "dualsense effects in any game", "guide led brightness", "bass shaker output",
-   "bass shakers", "controller speaker audio", "audio through the controller speaker",
-   "headphone dsp chain", "rumble and lighting in mice and keyboards",
-   "dsx game mods without dsx", "dualsense haptics as rumble", "novint falcon",
-   "wheel centering", "flydigi apex pads"]),
- ("motion", "Motion", [
-   "gyro at steam input parity", "flick stick", "headset head tracking",
-   "dsu motion server", "motion to emulators", "wii pointer modes",
-   "joy-con 2 optical mouse"]),
- ("touch", "Touch and pointer", [
-   "touchpad outputs", "touchpad as more than a touchpad", "on-screen touchpad overlay",
-   "mouse as a source", "3d and 2d visualization", "touch controller",
-   "click haptics"]),
- ("connect", "Devices and connectivity", [
-   "remote link", "share controllers across your pcs", "phone-as-controller",
-   "midi input", "a midi keyboard as a controller", "midi from a gamepad",
-   "controller database updates",
-   "nfc tag triggers", "twitch chat plays", "wii controllers", "wii controllers, paired in-app",
-   "dualshock 3, paired in-app", "battery and idle disconnect", "polling rate",
-   "less work while nothing moves", "several devices at once", "automation",
-   "scripts and assistants", "plugins", "sinput pads",
-   "keyboard screens", "screen overlay"]),
-]
+# ── Text to HTML ───────────────────────────────────────────────────
 
-used = set()
-def take(keys):
+def figure(m):
+    name = m.group(1)
+    if name not in FACTS:
+        raise SystemExit("no figure named " + name)
+    return '<span data-fact="%s">%s</span>' % (name, FACTS[name])
+
+
+def inline(text):
+    text = html.escape(text, quote=False).replace("'", "\u2019")
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', text)
+    return re.sub(r"\{([a-z-]+)\}", figure, text)
+
+
+def plain(text):
+    return re.sub(r"<[^>]+>", " ", text)
+
+
+def slug(title):
+    s = re.sub(r"\{[a-z-]+\}", "", title).replace("\u2019", "")
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def sections():
     out = []
-    for k in keys:
-        for t, d in pool:
-            if t.lower() == k and t.lower() not in used:
-                used.add(t.lower()); out.append((t, d))
+    for block in re.split(r"(?m)^# ", read(DATA, "specs.md"))[1:]:
+        head, body = block.split("\n", 1)
+        m = re.match(r"(.+?) \{([a-z-]+)\}$", head)
+        rows = []
+        for part in re.split(r"(?m)^## ", body)[1:]:
+            title, text = part.split("\n", 1)
+            paras = [" ".join(p.split("\n")) for p in text.strip().split("\n\n")]
+            rows.append((title.strip(), paras))
+        out.append((m.group(1), m.group(2), rows))
     return out
 
-sections = [(cid, title, take(keys)) for cid, title, keys in CATS]
-leftovers = [(t, d) for t, d in pool if t.lower() not in used]
-if leftovers:
-    sections.append(("more", "Also included", leftovers))
 
-def esc(x): return html.escape(unescape(x), quote=False).replace("\xa0", "&nbsp;")
+def check(secs):
+    rows = [(t, " ".join(p)) for _, _, rs in secs for t, p in rs]
+    ids = [slug(t) for t, _ in rows] + [i for _, i, _ in secs]
+    twice = sorted({i for i in ids if ids.count(i) > 1})
+    if twice:
+        raise SystemExit("the same name twice: " + ", ".join(twice))
+    words = lambda s: set(re.findall(r"[a-z0-9]{4,}", s.lower()))
+    for (t1, d1), (t2, d2) in itertools.combinations(rows, 2):
+        a, b = words(d1), words(d2)
+        if a and b and len(a & b) / len(a | b) > 0.32:
+            raise SystemExit("two features say the same thing: %r and %r" % (t1, t2))
 
-rows = []
-for cid, title, items in sections:
-    body = "\n".join(
-        '                <div class="spec-row">\n'
-        '                    <dt>%s</dt>\n'
-        '                    <dd>%s</dd>\n'
-        '                </div>' % (esc(t), esc(d)) for t, d in items)
-    rows.append(
-'''        <section class="spec-block" id="%s">
-            <h2 class="display-s spec-h reveal">%s</h2>
-            <dl class="spec-list reveal" data-d="1">
-%s
-            </dl>
-        </section>''' % (cid, esc(title), body))
 
-CMP = io.open(os.path.join(ROOT, "_cmp_full.html"), encoding="utf-8").read().strip()
-CMP_SECTION = (
-'        <section class="spec-block" id="comparison">\n'
-'            <h2 class="display-s spec-h reveal">Full comparison</h2>\n'
-'            <p class="spec-note reveal">Every capability, against the tools people '
-'usually reach for. The product page carries a shortened version of this table.</p>\n'
-'            <div class="cmp-wrap reveal" data-d="1">\n'
-'                <div class="cmp-scroll">\n'
-'                    ' + CMP + '\n'
-'                </div>\n'
-'            </div>\n'
-'        </section>')
-rows.append(CMP_SECTION)
+def row(title, paras):
+    return '<article class="sp-row" id="%s"><h3>%s</h3>%s</article>' % (
+        slug(title), inline(title), "".join("<p>%s</p>" % inline(p) for p in paras))
 
-# The complete FAQ, verbatim from the previous page. The product page keeps
-# a short set for the common questions; every answer survives here in full,
-# which is the whole point of the split.
-faq = json.load(io.open(os.path.join(ROOT, "_faq.json"), encoding="utf-8"))
-faq = [f for f in faq if f["q"].lower() != "feature by feature"]   # table wrapper, not a question
-faq_rows = "\n".join(
-    '                <details class="detail">\n'
-    '                    <summary>%s</summary>\n'
-    '                    <div class="detail-body">%s</div>\n'
-    '                </details>' % (esc(f["q"]), esc(f["a"])) for f in faq)
-rows.append(
-'        <section class="spec-block" id="faq">\n'
-'            <h2 class="display-s spec-h reveal">Questions, answered in full</h2>\n'
-'            <div class="details reveal" data-d="1">\n'
-+ faq_rows + '\n'
-'            </div>\n'
-'        </section>')
 
-nav_links = "\n".join(
-    '                <a href="#%s">%s</a>' % (cid, esc(title)) for cid, title, _ in sections)
-nav_links += '\n                <a href="#comparison">Full comparison</a>'
-nav_links += '\n                <a href="#faq">Questions</a>'
+def fold(title, paras):
+    return '<details class="fold sp-row" id="%s"><summary>%s</summary><div>%s</div></details>' % (
+        slug(title), inline(title), "".join("<p>%s</p>" % inline(p) for p in paras))
 
-page = '''<!DOCTYPE html>
+
+# ── The comparison ─────────────────────────────────────────────────
+
+def comparison():
+    text = read(DATA, "compare.md")
+    lines = [l for l in text.split("\n") if l.startswith("|")]
+    cells = [[c.strip() for c in l.strip("|").split("|")] for l in lines]
+    note = text[text.rindex("|") + 1:].strip()
+    return cells[0], cells[2:], note
+
+
+def table(head, rows, columns):
+    def cell(i, c):
+        us, name = ' class="us"' if i == 1 else "", ' data-l="%s"' % head[i]
+        if c == "-":
+            return '<td class="no"%s><span aria-hidden="true">\u2013</span><span class="vh">Not listed</span></td>' % name
+        return "<td%s%s>%s</td>" % (us, name, inline(c))
+    out = ['<table class="cmp">', "  <thead><tr><td></td>" + "".join(
+        '<th scope="col"%s>%s</th>' % (' class="us"' if i == 1 else "", inline(head[i])) for i in columns) + "</tr></thead>", "  <tbody>"]
+    for r in rows:
+        out.append('    <tr><th scope="row">%s</th>%s</tr>' % (inline(r[0].lstrip("* ")), "".join(cell(i, r[i]) for i in columns)))
+    return "\n".join(out + ["  </tbody>", "</table>"])
+
+
+# ── At a glance: the two products side by side ─────────────────────
+
+GLANCE = [
+    ("Version", "{version}", "{embedded-version}"),
+    ("Runs on", "Windows 10 and 11 on x64, Windows 11 on ARM64", "Raspberry Pi 4 Model B, 400, 5, 500 and 500+"),
+    ("The download", "One zip with PadForge.exe in it, {size}", "An image for a memory card, about 0.6 GB"),
+    ("On the PC you play on", "PadForge and its driver", "Nothing to install. One USB-C cable reaches it"),
+    ("Where you set it up", "In its window", "On a web page, from a phone or any computer"),
+    ("Virtual controllers at once", "{slots}", "One Xbox controller, three DualSense controllers with sound, or seven others"),
+    ("How often it reads your controllers", "Up to {polling} times a second", "1,000 times a second on a Raspberry Pi 400"),
+    ("Remote Play", "Sends this PC\u2019s screen to up to four devices", "Shows your PC\u2019s screen on a TV at the Pi"),
+    ("Languages", "{languages}", "{languages}"),
+    ("Price", "Free", "Free"),
+    ("License", "CC BY-NC-SA 4.0", "CC BY-NC-SA 4.0"),
+]
+
+
+def glance():
+    out = ['<table class="glance">',
+           '  <thead><tr><td></td><th scope="col">PadForge for Windows</th><th scope="col">PadForge Embedded</th></tr></thead>', "  <tbody>"]
+    for name, a, b in GLANCE:
+        out.append('    <tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (inline(name), inline(a), inline(b)))
+    return "\n".join(out + ["  </tbody>", "</table>"])
+
+
+# ── The page ───────────────────────────────────────────────────────
+
+PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PadForge specifications: every capability, in full</title>
-    <meta name="description" content="The complete PadForge capability list: mapping, virtual controllers, force feedback, motion, touch, connectivity, and platform details.">
-    <link rel="icon" type="image/png" href="assets/icon.png">
-    <link rel="stylesheet" href="style.css?v=v11">
-    <script>document.documentElement.classList.add('js');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PadForge 7 specifications</title>
+<meta name="description" content="%(description)s">
+<link rel="canonical" href="https://padforge.org/specs.html">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/specs.html">
+<meta property="og:title" content="PadForge 7 specifications">
+<meta property="og:description" content="%(description)s">
+<meta property="og:image" content="https://padforge.org/assets/social/padforge.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="%(alt)s">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PadForge 7 specifications">
+<meta name="twitter:description" content="%(description)s">
+<meta name="twitter:image" content="https://padforge.org/assets/social/padforge.jpg">
+<meta name="twitter:image:alt" content="%(alt)s">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/assets/specs.css?v=7">
+<script>document.documentElement.classList.add("js", matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "move");</script>
+<script src="/assets/site.js?v=7" defer></script>
+<script src="/assets/specs.js?v=7" defer></script>
 </head>
-<body>
+<body class="specs">
 
-<nav class="nav" id="nav">
-    <div class="container-wide nav-in">
-        <a class="nav-brand" href="index.html"><img src="assets/icon.png" alt="" width="27" height="27">PadForge</a>
-        <div class="nav-links">
-            <a href="index.html#controller">The controller</a>
-            <a href="index.html#remap">Remap</a>
-            <a href="index.html#compare">Compare</a>
-            <a href="specs.html">Specifications</a>
-            <a href="/docs/">Docs</a>
-        </div>
-        <a href="https://github.com/hifihedgehog/PadForge/releases/latest" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download</a>
-    </div>
-</nav>
+<!-- tools/build_specs.py writes this page. The text is in tools/data/specs.md,
+     the comparison in tools/data/compare.md. -->
 
-<header class="spec-hero">
-    <div class="container">
-        <p class="kicker reveal">Specifications</p>
-        <h1 class="display-l reveal" data-d="1">Everything, in full.</h1>
-        <p class="lede reveal" data-d="2">
-            The complete capability list. The <a href="index.html">product page</a> shows
-            what PadForge feels like. This page proves what it does. Each entry is
-            covered at length in the <a href="/docs/">documentation</a>.
-        </p>
-    </div>
-</header>
+<a class="sh-skip" href="#main">Skip to the content</a>
 
-<div class="container spec-wrap">
-    <aside class="spec-nav">
-        <div class="spec-nav-in">
-            <p class="list-label">Contents</p>
-%s
-        </div>
-    </aside>
-    <main class="spec-main">
-%s
-    </main>
+%(header)s
+
+<main id="main">
+
+<div class="sp-top wrap">
+  <h1 class="t-hero">Everything, in full.</h1>
+  <p class="t-lede">What PadForge 7 and PadForge Embedded do, with the numbers and the limits.</p>
 </div>
 
-<footer class="footer">
-    <div class="container">
-        <div class="footer-grid">
-            <a class="footer-brand" href="index.html"><img src="assets/icon.png" alt="" width="26" height="26">PadForge</a>
-            <div class="footer-links"><a href="/">Home</a><a href="/press/">Press</a><a href="/specs.html">Specifications</a><a href="/docs/">Documentation</a><a href="https://github.com/hifihedgehog/PadForge" target="_blank" rel="noopener">GitHub</a></div>
-        </div>
-        <div class="footer-note">
-            <span>Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--text-2)">CC BY-NC-SA 4.0</a></span>
-            <span>Powered by HIDMaestro</span>
-        </div>
+<section class="wrap" id="glance" aria-label="The two products side by side">
+%(glance)s
+</section>
+
+<div class="sp-mark" id="spMark"></div>
+<div class="sp-bar" id="spBar">
+  <div class="wrap">
+    <div class="sp-find">
+      <label class="vh" for="spFind">Find a feature</label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" id="spFind" placeholder="Find a feature" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <span class="sp-hits" id="spHits" role="status"></span>
     </div>
-</footer>
+    <nav class="sp-nav" id="spNav" aria-label="Sections">%(nav)s</nav>
+  </div>
+</div>
 
-<script>
-(function () {
-    "use strict";
-    var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8%% 0px", threshold: 0.04 });
-    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+%(sections)s
 
-    var nav = document.getElementById("nav");
-    addEventListener("scroll", function () { nav.classList.toggle("stuck", scrollY > 40); }, { passive: true });
+<section class="sp" id="comparison" aria-labelledby="comparison-h">
+  <div class="wrap">
+    <h2 class="sp-h" id="comparison-h">Beside other tools</h2>
+    <div class="cmp-scroll" tabindex="0" role="region" aria-labelledby="comparison-h">
+%(table)s
+    </div>
+    <p class="cmp-note">%(note)s A dash means that the project\u2019s documentation does not list the feature.</p>
+  </div>
+</section>
 
-    /* Mark the section currently in view in the contents rail. */
-    var links = [].slice.call(document.querySelectorAll(".spec-nav a"));
-    var blocks = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
-    new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-            if (!e.isIntersecting) return;
-            var i = blocks.indexOf(e.target);
-            links.forEach(function (l, n) { l.classList.toggle("on", n === i); });
-        });
-    }, { rootMargin: "-20%% 0px -70%% 0px" }).observe ? blocks.forEach(function (b) {
-        new IntersectionObserver(function (es) {
-            es.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                var i = blocks.indexOf(e.target);
-                links.forEach(function (l, n) { l.classList.toggle("on", n === i); });
-            });
-        }, { rootMargin: "-20%% 0px -70%% 0px" }).observe(b);
-    }) : null;
-})();
-</script>
+%(questions)s
+
+<section class="sp-end wrap" aria-label="Download">
+  <p class="actions"><a class="btn btn-ember" href="%(download)s">Download for Windows</a><a class="btn btn-steel" href="%(image)s">Get the image for a Pi</a></p>
+  <p class="fine">PadForge <span data-fact="version">%(version)s</span>, <span data-fact="size">%(size)s</span>. Every step is in the <a href="/docs/">documentation</a>.</p>
+</section>
+
+</main>
+
+%(footer)s
 </body>
 </html>
-''' % (nav_links, "\n\n".join(rows))
+"""
 
-io.open(os.path.join(ROOT, "specs.html"), "w", encoding="utf-8", newline="\n").write(page)
-total = sum(len(i) for _, _, i in sections)
-print("specs.html written: %d entries across %d sections" % (total, len(sections)))
-for cid, title, items in sections:
-    print("  %-26s %d" % (title, len(items)))
+SECTION = """<section class="sp" id="%s" aria-labelledby="%s-h">
+  <div class="wrap sp-in">
+    <h2 class="sp-h" id="%s-h">%s</h2>
+    <div class="%s">
+      %s
+    </div>
+  </div>
+</section>"""
 
-# The page shipped seven pairs of rows saying the same thing twice, because
-# the two source files title one capability two ways and add() keys on the
-# title. MERGE fixes the pairs that exist; this refuses to ship new ones.
-# Word-overlap rather than exact text, because the duplicates were never
-# identical, only redundant.
-import itertools as _it
-def _words(s):
-    return set(re.findall(r"[a-z0-9]{4,}", re.sub(r"<[^>]+>", " ", s).lower()))
-_dupes = []
-for (_t1, _d1), (_t2, _d2) in _it.combinations(pool, 2):
-    _w1, _w2 = _words(_d1), _words(_d2)
-    if not _w1 or not _w2:
-        continue
-    _j = len(_w1 & _w2) / len(_w1 | _w2)
-    if _j > 0.32:
-        _dupes.append((_j, _t1, _t2))
-if _dupes:
-    print()
-    print("REFUSING TO SHIP: %d row pair(s) say the same thing twice." % len(_dupes))
-    for _j, _a, _b in sorted(_dupes, reverse=True):
-        print("   %.2f overlap: %r and %r" % (_j, _a, _b))
-    print()
-    print("Add the rail's eyebrow to MERGE so the pair collapses onto one")
-    print("title, and give it a UNION entry when each side carries a fact the")
-    print("other lacks. Raising the threshold is not the fix.")
-    raise SystemExit(1)
+
+def main():
+    secs = sections()
+    check(secs)
+    home = read(HOME)
+    header = re.search(r'<header class="sh".*?</header>', home, re.S).group(0).replace(' data-clear', '').replace(' aria-current="page"', '')
+    header = header.replace('<a href="/specs.html">Specifications</a>', '<a href="/specs.html" aria-current="page">Specifications</a>')
+    footer = re.search(r'<footer class="sf">.*?</footer>', home, re.S).group(0)
+    footer = footer.replace('<a href="/specs.html">Specifications</a>', '<a href="/specs.html" aria-current="page">Specifications</a>')
+    # No screenshot and no render is on this page.
+    footer = re.sub(r"\n      <p>Screenshots show the Sonic.*?</p>", "", footer)
+    footer = re.sub(r"\n      <p>The 3D controllers in the pictures.*?</p>", "", footer)
+
+    out = {}
+    for title, sid, rows in secs:
+        make = fold if sid == "faq" else row
+        out[sid] = SECTION % (sid, sid, sid, inline(title), "folds" if sid == "faq" else "sp-rows",
+                              "\n      ".join(make(t, p) for t, p in rows))
+    questions = out.pop("faq")
+    names = [(sid, title) for title, sid, _ in secs]
+    names.insert(len(names) - 1, ("comparison", "Beside other tools"))
+    head, rows, note = comparison()
+
+    page = PAGE % {
+        "description": "Every feature of PadForge 7 for Windows and of PadForge Embedded, with the numbers and the limits, and PadForge beside x360ce, reWASD, DS4Windows and Steam Input.",
+        "alt": "Half a white DualSense and half a dark Xbox controller joined by a line of molten metal. Any input. Any controller. Any screen.",
+        "header": header, "footer": footer, "glance": glance(),
+        "nav": "".join('<a href="#%s">%s</a>' % (i, inline(t)) for i, t in names),
+        "sections": "\n\n".join(out.values()), "questions": questions,
+        "table": table(head, rows, range(1, len(head))), "note": inline(note),
+        "download": DOWNLOAD, "image": IMAGE, "version": FACTS["version"], "size": FACTS["size"],
+    }
+    write(os.path.join(ROOT, "specs.html"), page)
+
+    # The home page has the rows with a star.
+    short = table(head, [r for r in rows if r[0].startswith("*")], range(1, len(head)))
+    new, n = re.subn(r'<table class="cmp">.*?</table>', lambda m: short.replace("\n", "\n      "), home, flags=re.S)
+    if n != 1:
+        raise SystemExit("the home page has %d comparison tables" % n)
+    if new != home:
+        write(HOME, new)
+
+    print("specs.html: %d features and questions in %d sections" % (sum(len(r) for _, _, r in secs), len(secs)))
+    print("comparison: %d rows, %d of them on the home page" % (len(rows), short.count("<th scope=\"row\">")))
+    print("words: %d" % len(plain(page[page.index("<main"):]).split()))
+
+
+if __name__ == "__main__":
+    main()

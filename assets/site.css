@@ -707,22 +707,46 @@ html:not(.move) .upright { display: none; }
 .fold > div p { max-width: 46em; color: var(--text-2); text-wrap: pretty; }
 .fold > div p + p { margin-top: 12px; }
 .fold b { font-weight: 600; color: var(--text-sub); }
-.fold > div a, .cmp-more a, .invite a, .award a, .rail a {
+.fold > div a, .invite a, .award a, .rail a {
     color: var(--text-1);
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-color: var(--text-3);
     text-decoration-thickness: 1px;
 }
-.fold > div a:hover, .cmp-more a:hover, .invite a:hover, .award a:hover, .rail a:hover { text-decoration-color: var(--ember); }
+.fold > div a:hover, .invite a:hover, .award a:hover, .rail a:hover { text-decoration-color: var(--ember); }
 
 .cmp-scroll { overflow-x: auto; }
-.cmp { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 15.5px; line-height: 1.4; }
-.cmp th, .cmp td { padding: 13px 18px 13px 0; border-top: 1px solid var(--line-soft); text-align: left; vertical-align: top; font-weight: 400; color: var(--text-2); }
-.cmp thead th { border-top: 0; font-weight: 600; color: var(--text-1); }
-.cmp tbody th { color: var(--text-sub); }
+.cmp { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 15.5px; line-height: 1.4; }
+.cmp th, .cmp td { padding: 13px 20px 13px 0; border-top: 1px solid var(--line-soft); text-align: left; vertical-align: top; font-weight: 400; color: var(--text-2); }
+.cmp thead td, .cmp thead th { border-top: 0; font-weight: 600; color: var(--text-1); }
+.cmp tbody th { color: var(--text-3); }
+.cmp tr > :first-child { width: 18%; }
+.cmp thead .us { width: 23%; }
 .cmp .us { color: var(--text-1); font-weight: 600; }
-.cmp-more { padding: 6px 0 22px; }
+.cmp .no { color: var(--text-3); }
+/* On a small window the names of the rows stay while the tools pass. On a
+   phone a row is a block of its own, with each tool's name at its cell. */
+@media (max-width: 720px) {
+    .cmp, .cmp tbody { display: block; }
+    .cmp thead { display: none; }
+    .cmp tr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; padding: 16px 0 18px; border-top: 1px solid var(--line-soft); font-size: 15.5px; }
+    .cmp th, .cmp td { padding: 0; border: 0; }
+    .cmp tr > :first-child { width: auto; }
+    .cmp tbody th { grid-column: 1 / -1; font-size: 17px; font-weight: 600; color: var(--text-1); }
+    .cmp .us { grid-column: 1 / -1; }
+    .cmp td::before { content: attr(data-l); display: block; font-size: 13px; font-weight: 400; color: var(--text-3); }
+}
+@media (min-width: 721px) and (max-width: 1180px) {
+    .cmp { width: 1010px; font-size: 14.5px; }
+    .cmp th, .cmp td { padding-right: 16px; }
+    .cmp tr > :first-child { position: sticky; left: 0; z-index: 1; width: 126px; background: var(--ground); }
+    .cmp thead .us { width: 196px; }
+}
+.cmp-note { margin-top: 18px; max-width: 62em; font-size: 14px; line-height: 1.55; color: var(--text-3); }
+.cmp-note a { color: var(--text-1); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--text-3); text-decoration-thickness: 1px; }
+.cmp-note a:hover { text-decoration-color: var(--ember); }
+.fold > div p.cmp-note { max-width: 62em; color: var(--text-3); }
 
 /* ── Numbers ──────────────────────────────────────────────────────── */
 
