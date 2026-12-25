@@ -1,0 +1,5020 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How a virtual controller gets from the program to the Pi’s USB-C port: the kernel module, the bridge and its sockets, what the bridge answers by itself, how several controllers share one cable, and what happens when the computer sleeps or the cable is pulled.">
+      
+      
+      
+        <link rel="canonical" href="https://padforge.org/docs/embedded/reference/usb-bridge-internals/">
+      
+      
+        <link rel="prev" href="../virtual-controllers-internals/">
+      
+      
+        <link rel="next" href="../device-outputs-internals/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/mark.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    <title>USB Bridge Internals - PadForge Embedded</title>
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205h16v2H4zm0%204h16v2H4zm0%204h16v2H4zm0%204h10v2H4z%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2011h3v2h-3zM1%2011h3v2H1zM13%201v3h-2V1zM4.92%203.5l2.13%202.14-1.42%201.41L3.5%204.93zm12.03%202.13%202.12-2.13%201.43%201.43-2.13%202.12zM12%206a6%206%200%200%201%206%206c0%202.22-1.21%204.16-3%205.2V19a1%201%200%200%201-1%201h-4a1%201%200%200%201-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6%206%200%200%201%206-6m2%2015v1a1%201%200%200%201-1%201h-2a1%201%200%200%201-1-1v-1zm-3-3h2v-2.13c1.73-.44%203-2.01%203-3.87a4%204%200%200%200-4-4%204%204%200%200%200-4%204c0%201.86%201.27%203.43%203%203.87z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%202%206.5%202%2012s4.5%2010%2010%2010%2010-4.5%2010-10S17.5%202%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m4.59-12.42L10%2014.17l-2.59-2.58L6%2013l4%204%208-8z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2018h2v-2h-2zm1-16A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-14a4%204%200%200%200-4%204h2a2%202%200%200%201%202-2%202%202%200%200%201%202%202c0%202-3%201.75-3%205h2c0-2.25%203-2.5%203-5a4%204%200%200%200-4-4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%201%2021h22M12%206l7.53%2013H4.47M11%2010v4h2v-4m-2%206v2h2v-2%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18C6.47%202%202%206.47%202%2012s4.47%2010%2010%2010%2010-4.47%2010-10S17.53%202%2012%202m2.59%206L12%2010.59%209.41%208%208%209.41%2010.59%2012%208%2014.59%209.41%2016%2012%2013.41%2014.59%2016%2016%2014.59%2013.41%2012%2016%209.41z%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.27%203%203%208.27v7.46L8.27%2021h7.46C17.5%2019.24%2021%2015.73%2021%2015.73V8.27L15.73%203M9.1%205h5.8L19%209.1v5.8L14.9%2019H9.1L5%2014.9V9.1m6%205.9h2v2h-2zm0-8h2v6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%208h-2.81c-.45-.8-1.07-1.5-1.82-2L17%204.41%2015.59%203l-2.17%202.17a6%206%200%200%200-2.83%200L8.41%203%207%204.41%208.62%206c-.75.5-1.36%201.21-1.81%202H4v2h2.09c-.06.33-.09.66-.09%201v1H4v2h2v1c0%20.34.03.67.09%201H4v2h2.81A5.99%205.99%200%200%200%2015%2020.18c.91-.52%201.67-1.28%202.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4%207a4%204%200%200%201-4%204%204%204%200%200%201-4-4v-4a4%204%200%200%201%204-4%204%204%200%200%201%204%204zm-2-5v2h-4v-2zm-4%204h4v2h-4z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1c0-.21-.07-.41-.18-.57L13%208.35V4h-2v4.35L5.18%2018.43c-.11.16-.18.36-.18.57m1%203a3%203%200%200%201-3-3c0-.6.18-1.16.5-1.63L9%207.81V6a1%201%200%200%201-1-1V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v1a1%201%200%200%201-1%201v1.81l5.5%209.56c.32.47.5%201.03.5%201.63a3%203%200%200%201-3%203zm7-6%201.34-1.34L16.27%2018H7.73l2.66-4.61zm-.5-4a.5.5%200%200%201%20.5.5.5.5%200%200%201-.5.5.5.5%200%200%201-.5-.5.5.5%200%200%201%20.5-.5%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2017h3l2-4V7h-6v6h3M6%2017h3l2-4V7H5v6h3z%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+    
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+    
+    <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PadForge">
+  <meta property="og:title" content="USB Bridge Internals - PadForge Embedded">
+  <meta property="og:description" content="How a virtual controller gets from the program to the Pi’s USB-C port: the kernel module, the bridge and its sockets, what the bridge answers by itself, how several controllers share one cable, and what happens when the computer sleeps or the cable is pulled.">
+  <meta property="og:url" content="https://padforge.org/docs/embedded/reference/usb-bridge-internals/">
+  <meta property="og:image" content="https://padforge.org/assets/social/embedded.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A small computer on a dark desk, one glowing cable running from it to a PC. PadForge on a Pi. Nothing on your PC.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://padforge.org/assets/social/embedded.jpg">
+  <meta name="twitter:image:alt" content="A small computer on a dark desk, one glowing cable running from it to a PC. PadForge on a Pi. Nothing on your PC.">
+  
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#usb-bridge-internals" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="PadForge home"><img src="../../assets/images/mark.png" alt="" width="28" height="28"></a>
+    <div class="pf-switch" role="group" aria-label="Documentation for">
+  
+    <a class="pf-switch__part" href="../../../reference/"><span class="pf-switch__more">PadForge for </span>Windows</a>
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge </span>Embedded</span>
+  
+</div>
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      <span class="pf-search-pill__text">Search the Embedded docs</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
+    </label>
+    <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Loading the pages
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+    <a class="pf-site-link pf-site-link--docs" href="../../" aria-current="true">Documentation</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/PadForge-Embedded/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../start/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../features/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../devices/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Devices
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../troubleshooting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Technical Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation for</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
+    <div class="pf-switch" role="group" aria-label="Documentation for">
+  
+    <a class="pf-switch__part" href="../../../reference/"><span class="pf-switch__more">PadForge for </span>Windows</a>
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge </span>Embedded</span>
+  
+</div>
+  </div>
+  <label class="md-nav__title" for="__drawer">PadForge Embedded</label>
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_2" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../start/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Start
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0" aria-label="Pages of Start">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Start">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Start
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/installation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-start/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First Start
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Your First Controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/five-minute-remap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    A Five-Minute Remap
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../guides/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Guides
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0" aria-label="Pages of Guides">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Guides">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          Guides
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_2" >
+      
+        <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Around the Pi
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Around the Pi">
+        <label class="md-nav__title" for="__nav_3_2">
+          <span class="md-nav__icon md-icon"></span>
+          Around the Pi
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/bluetooth/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pair over Bluetooth
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/several-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Several controllers on one cable
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/play-on-a-tv/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Play your PC on a TV
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/play-in-a-browser/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Play your PC in a browser
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/set-up-at-the-display/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set up at the display
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/moving-and-recovery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Another network, a lost code
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_3" >
+      
+        <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Bring your setup
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Bring your setup">
+        <label class="md-nav__title" for="__nav_3_3">
+          <span class="md-nav__icon md-icon"></span>
+          Bring your setup
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/from-windows/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Coming from PadForge on Windows
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/steam-workshop-import/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Import a Steam config
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/profile-import/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Import from reWASD, DS4Windows and DSX
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/starter-profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Start from a starter profile
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_4" >
+      
+        <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Controls and profiles
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Controls and profiles">
+        <label class="md-nav__title" for="__nav_3_4">
+          <span class="md-nav__icon md-icon"></span>
+          Controls and profiles
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/gyro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Motion aiming (Gyro)
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/macros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Macros
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/shift-layers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Shift Layers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/menus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Menus
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Profiles
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/steering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steering with any stick
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/accessibility/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Screen readers and the keyboard
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_5" >
+      
+        <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Phones and other PCs
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Phones and other PCs">
+        <label class="md-nav__title" for="__nav_3_5">
+          <span class="md-nav__icon md-icon"></span>
+          Phones and other PCs
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/web-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Phone as a controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/remote-link/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Link
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../features/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Features
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0" aria-label="Pages of Features">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Features">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Features
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/remote-play/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Play
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_3" >
+      
+        <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    On the page
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="On the page">
+        <label class="md-nav__title" for="__nav_4_3">
+          <span class="md-nav__icon md-icon"></span>
+          On the page
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/the-page/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Page
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/home/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/devices/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/controller-slots/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Slots
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/virtual-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Virtual Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/network/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Network
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/settings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/themes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Themes
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/updates/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Updates
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/controller-database/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Database
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/problem-recorder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Problem Recorder
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_4" >
+      
+        <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Mapping
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Mapping">
+        <label class="md-nav__title" for="__nav_4_4">
+          <span class="md-nav__icon md-icon"></span>
+          Mapping
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/mappings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Button and Axis Mappings
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/visualization/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2D and 3D Visualization
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/stick-deadzones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Stick Deadzones
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/trigger-deadzones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Trigger Deadzones
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/input-precision/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Input Precision
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Test Controller and Replay
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_5" >
+      
+        <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Rumble and haptics
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Rumble and haptics">
+        <label class="md-nav__title" for="__nav_4_5">
+          <span class="md-nav__icon md-icon"></span>
+          Rumble and haptics
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/force-feedback/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Force Feedback
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/adaptive-triggers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adaptive Triggers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/impulse-triggers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Impulse Triggers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/bass-shakers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bass Shakers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_6" >
+      
+        <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Wheels and steering
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Wheels and steering">
+        <label class="md-nav__title" for="__nav_4_6">
+          <span class="md-nav__icon md-icon"></span>
+          Wheels and steering
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/wheel/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheels
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/wheel-centering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheel Centering
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/mouse-steering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mouse Steering
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_7" >
+      
+        <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Motion and touch
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Motion and touch">
+        <label class="md-nav__title" for="__nav_4_7">
+          <span class="md-nav__icon md-icon"></span>
+          Motion and touch
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/touchpad/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touchpad
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/head-tracking/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Head Tracking
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/headset-motion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Headset Head Tracking
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/motion-server/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Motion Server
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_8" >
+      
+        <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Lights and sound
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Lights and sound">
+        <label class="md-nav__title" for="__nav_4_8">
+          <span class="md-nav__icon md-icon"></span>
+          Lights and sound
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/lighting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lighting
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/peripherals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mice, Keyboards and Vendor Rows
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/keyboard-screens/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboard Screens
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/controller-audio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Audio
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_9" >
+      
+        <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    At the display
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="At the display">
+        <label class="md-nav__title" for="__nav_4_9">
+          <span class="md-nav__icon md-icon"></span>
+          At the display
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/the-display/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Display
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/overlays/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overlays
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/screen-overlay/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Screen Overlay
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/connection-overlays/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Connection Overlays
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/crosshair/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Crosshair
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/magnifier/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Magnifier
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/touch-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touch Controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_10" >
+      
+        <label class="md-nav__link" for="__nav_4_10" id="__nav_4_10_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    More inputs
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="More inputs">
+        <label class="md-nav__title" for="__nav_4_10">
+          <span class="md-nav__icon md-icon"></span>
+          More inputs
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/nfc-tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    NFC Tags
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/voice-macros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Voice Macros
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/midi-input/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MIDI Input
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/analog-keyboards/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analog Keyboards
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/bliss-box/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bliss-Box Adapters
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/flydigi-apex/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flydigi Apex Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/novint-falcon/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Novint Falcon
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/twitch-chat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Twitch Chat
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/game-telemetry/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Game Telemetry
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_5" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../devices/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0" aria-label="Pages of Devices">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_5">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/raspberry-pi/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Raspberry Pi Boards
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/supported/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Supported Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/dualshock-3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DualShock 3
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/ps-move/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PlayStation Move
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/spacemouse/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SpaceMouse
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/wii-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wii Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FAQ
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8" checked>
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Technical Reference
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_8" id="__nav_8_label"  aria-label="Pages of Technical Reference">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Technical Reference">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Technical Reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_2" >
+      
+        <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Architecture">
+        <label class="md-nav__title" for="__nav_8_2">
+          <span class="md-nav__icon md-icon"></span>
+          Architecture
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture-overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Architecture Overview
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-layer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Windows Layer
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings-and-files/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings and Files
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../logs-and-diagnostics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Logs and Diagnostics
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build-and-publish/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Build and Publish
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_3" checked>
+      
+        <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Input and controllers
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Input and controllers">
+        <label class="md-nav__title" for="__nav_8_3">
+          <span class="md-nav__icon md-icon"></span>
+          Input and controllers
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../input-path/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Input Path
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../device-readers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Device Readers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bluetooth-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bluetooth Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../virtual-controllers-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Virtual Controllers Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
+          
+  
+  <span class="md-ellipsis">
+    USB Bridge Internals
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active" aria-current="page">
+        
+  
+  <span class="md-ellipsis">
+    USB Bridge Internals
+  </span>
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The port
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raw-gadget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raw Gadget
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-bridge-starts-and-stops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the bridge starts and stops
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-socket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The socket
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The socket">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The import
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-transfers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The transfers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control requests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reports-to-the-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reports to the computer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reports-from-the-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reports from the computer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sound
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#several-devices-as-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several devices as one
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-fits-on-the-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What fits on the port
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-an-xbox-controller-is-alone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why an Xbox controller is alone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-controller-that-does-not-fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A controller that does not fit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#padforges-own-keyboard-and-mouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PadForge&rsquo;s own keyboard and mouse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reset-sleep-and-a-pulled-cable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reset, sleep and a pulled cable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-quiet-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The quiet port
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests-without-padforge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests without PadForge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-has-been-tried" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What has been tried
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../device-outputs-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Outputs to Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_4" >
+      
+        <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    The page and the display
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="The page and the display">
+        <label class="md-nav__title" for="__nav_8_4">
+          <span class="md-nav__icon md-icon"></span>
+          The page and the display
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../page-server-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Page Server Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../page-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Page’s Code
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../display-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Display Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_5" >
+      
+        <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Picture and sound
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Picture and sound">
+        <label class="md-nav__title" for="__nav_8_5">
+          <span class="md-nav__icon md-icon"></span>
+          Picture and sound
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-play-receiver/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Play Receiver
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video-decoder-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Video Decoder Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sound-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sound Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_6" >
+      
+        <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Network and services
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Network and services">
+        <label class="md-nav__title" for="__nav_8_6">
+          <span class="md-nav__icon md-icon"></span>
+          Network and services
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-services-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Network Services Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup-network-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Setup Network Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services-and-rights/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Services and Rights
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_7" >
+      
+        <label class="md-nav__link" for="__nav_8_7" id="__nav_8_7_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Card, installer and updates
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Card, installer and updates">
+        <label class="md-nav__title" for="__nav_8_7">
+          <span class="md-nav__icon md-icon"></span>
+          Card, installer and updates
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../card-image-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Card Image Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installer-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installer Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../updates-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Updates and Recovery Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+  </ul>
+  
+  <div class="pf-drawer-foot">
+    <a href="/">padforge.org</a>
+    <a href="/press/">Press</a>
+    <a href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/PadForge-Embedded/releases/latest">Download</a>
+  </div>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The port
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raw-gadget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raw Gadget
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-bridge-starts-and-stops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the bridge starts and stops
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-socket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The socket
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The socket">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The import
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-transfers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The transfers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control requests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reports-to-the-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reports to the computer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reports-from-the-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reports from the computer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sound
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#several-devices-as-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several devices as one
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-fits-on-the-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What fits on the port
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-an-xbox-controller-is-alone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why an Xbox controller is alone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-controller-that-does-not-fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A controller that does not fit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#padforges-own-keyboard-and-mouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PadForge&rsquo;s own keyboard and mouse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reset-sleep-and-a-pulled-cable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reset, sleep and a pulled cable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-quiet-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The quiet port
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests-without-padforge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests without PadForge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-has-been-tried" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What has been tried
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+  <nav class="md-path" aria-label="Breadcrumb">
+    <ol class="md-path__list">
+      
+        
+        
+          <li class="md-path__item"><a href="../" class="md-path__link">Technical Reference</a></li>
+        
+      
+        
+        
+          <li class="md-path__item"><span class="pf-path__group">Input and controllers</span></li>
+        
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+<h1 id="usb-bridge-internals">USB Bridge Internals<a class="headerlink" href="#usb-bridge-internals" title="Permanent link">¶</a></h1>
+<p class="pf-lede">How a virtual controller gets from the program to the Pi’s USB-C port: the kernel module, the bridge and its sockets, what the bridge answers by itself, how several controllers share one cable, and what happens when the computer sleeps or the cable is pulled.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#the-port">The port</a></li><li><a href="#raw-gadget">Raw Gadget</a></li><li><a href="#how-the-bridge-starts-and-stops">How the bridge starts and stops</a></li><li><a href="#the-socket">The socket</a></li><li><a href="#control-requests">Control requests</a></li><li><a href="#reports-to-the-computer">Reports to the computer</a></li><li><a href="#reports-from-the-computer">Reports from the computer</a></li><li><a href="#sound">Sound</a></li><li><a href="#several-devices-as-one">Several devices as one</a></li><li><a href="#what-fits-on-the-port">What fits on the port</a></li><li><a href="#why-an-xbox-controller-is-alone">Why an Xbox controller is alone</a></li><li><a href="#a-controller-that-does-not-fit">A controller that does not fit</a></li><li><a href="#padforges-own-keyboard-and-mouse">PadForge’s own keyboard and mouse</a></li><li><a href="#reset-sleep-and-a-pulled-cable">Reset, sleep and a pulled cable</a></li><li><a href="#the-quiet-port">The quiet port</a></li><li><a href="#the-log">The log</a></li><li><a href="#tests-without-padforge">Tests without PadForge</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p>A virtual controller is an object inside PadForge. Your computer sees it because a second program presents it at the Pi’s USB-C port. That program is the USB bridge, <code>usbip-gadget</code>, one C file. The bridge knows USB and very little about controllers. It passes each request of your computer to PadForge and each answer back. The descriptors, the reports and the answers are PadForge’s, and <a href="../virtual-controllers-internals/">Virtual Controllers Internals</a> says how they are made. Only the MIDI device is the bridge’s own.</p>
+<div class="pf-diagram" style="--wide: 673"><div class="pf-diagram__room"><svg width="673" height="880" role="img" aria-label="Diagram. virtual controller, to padforge-usbip-0.sock. virtual controller, to padforge-usbip-1.sock. MIDI, to padforge-midi-2.sock. padforge-usbip-0.sock, to the bridge. padforge-usbip-1.sock, to the bridge. padforge-midi-2.sock, to the bridge. the bridge, usbip-gadget, to /dev/raw-gadget. /dev/raw-gadget, to dwc2, the USB controller. dwc2, the USB controller, to the USB-C port. the USB-C port, to your computer (cable)." id="d3f81dd5c56" xmlns="http://www.w3.org/2000/svg" class="flowchart" viewBox="4 3.0000009536743164 673.2861328125 880.4000244140625"><style>#d3f81dd5c56{font-family:Segoe UI Variable Text,Segoe UI,system-ui,sans-serif;font-size:14px;fill:var(--pf-text-2);}#d3f81dd5c56 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#d3f81dd5c56 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#d3f81dd5c56 .error-icon{fill:var(--pf-page);}#d3f81dd5c56 .error-text{fill:var(--pf-text-1);stroke:var(--pf-text-1);}#d3f81dd5c56 .edge-thickness-normal{stroke-width:1px;}#d3f81dd5c56 .edge-thickness-thick{stroke-width:3.5px;}#d3f81dd5c56 .edge-pattern-solid{stroke-dasharray:0;}#d3f81dd5c56 .edge-thickness-invisible{stroke-width:0;fill:none;}#d3f81dd5c56 .edge-pattern-dashed{stroke-dasharray:3;}#d3f81dd5c56 .edge-pattern-dotted{stroke-dasharray:2;}#d3f81dd5c56 .marker{fill:var(--pf-text-3);stroke:var(--pf-text-3);}#d3f81dd5c56 .marker.cross{stroke:var(--pf-text-3);}#d3f81dd5c56 svg{font-family:Segoe UI Variable Text,Segoe UI,system-ui,sans-serif;font-size:14px;}#d3f81dd5c56 p{margin:0;}#d3f81dd5c56 .label{font-family:Segoe UI Variable Text,Segoe UI,system-ui,sans-serif;color:var(--pf-text-1);}#d3f81dd5c56 .cluster-label text{fill:var(--pf-text-2);}#d3f81dd5c56 .cluster-label span{color:var(--pf-text-2);}#d3f81dd5c56 .cluster-label span p{background-color:transparent;}#d3f81dd5c56 .label text,#d3f81dd5c56 span{fill:var(--pf-text-1);color:var(--pf-text-1);}#d3f81dd5c56 .node rect.basic,#d3f81dd5c56 rect.actor{rx:8px;ry:8px;}#d3f81dd5c56 .cluster rect{rx:10px;ry:10px;}#d3f81dd5c56 .node rect,#d3f81dd5c56 .node circle,#d3f81dd5c56 .node ellipse,#d3f81dd5c56 .node polygon,#d3f81dd5c56 .node path{fill:var(--pf-raised);stroke:var(--pf-line);stroke-width:1px;}#d3f81dd5c56 .rough-node .label text,#d3f81dd5c56 .node .label text,#d3f81dd5c56 .image-shape .label,#d3f81dd5c56 .icon-shape .label{text-anchor:middle;}#d3f81dd5c56 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#d3f81dd5c56 .rough-node .label,#d3f81dd5c56 .node .label,#d3f81dd5c56 .image-shape .label,#d3f81dd5c56 .icon-shape .label{text-align:center;}#d3f81dd5c56 .node.clickable{cursor:pointer;}#d3f81dd5c56 .root .anchor path{fill:var(--pf-text-3)!important;stroke-width:0;stroke:var(--pf-text-3);}#d3f81dd5c56 .arrowheadPath{fill:#f7f6f5;}#d3f81dd5c56 .edgePaths .path{stroke:var(--pf-text-3);stroke-width:1px;}#d3f81dd5c56 .flowchart-link{stroke:var(--pf-text-3);fill:none;}#d3f81dd5c56 .edgeLabel{background-color:var(--pf-card);text-align:center;}#d3f81dd5c56 .edgeLabel p{background-color:var(--pf-card);}#d3f81dd5c56 .edgeLabel rect{background-color:var(--pf-card);fill:var(--pf-card);}#d3f81dd5c56 .labelBkg{background-color:rgba(8, 9, 10, 0.5);}#d3f81dd5c56 .cluster rect{fill:var(--pf-page);stroke:var(--pf-line-soft);stroke-width:1px;}#d3f81dd5c56 .cluster text{fill:var(--pf-text-2);}#d3f81dd5c56 .cluster span{color:var(--pf-text-2);}#d3f81dd5c56 .node .collapsed-indicator{fill:var(--pf-line-soft);stroke:none;opacity:0.6;}#d3f81dd5c56 .node .collapsed-separator{stroke:var(--pf-line-soft);stroke-width:0.75px;}#d3f81dd5c56 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Segoe UI Variable Text,Segoe UI,system-ui,sans-serif;font-size:12px;background:var(--pf-page);border:1px solid var(--pf-line-soft);border-radius:2px;pointer-events:none;z-index:100;}#d3f81dd5c56 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:var(--pf-text-2);}#d3f81dd5c56 rect.text{fill:none;stroke-width:0;}#d3f81dd5c56 .icon-shape,#d3f81dd5c56 .image-shape{background-color:var(--pf-card);text-align:center;}#d3f81dd5c56 .icon-shape p,#d3f81dd5c56 .image-shape p{background-color:var(--pf-card);padding:2px;}#d3f81dd5c56 .icon-shape .label rect,#d3f81dd5c56 .image-shape .label rect{opacity:0.5;background-color:var(--pf-card);fill:var(--pf-card);}#d3f81dd5c56 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#d3f81dd5c56 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#d3f81dd5c56 .node .neo-node{stroke:var(--pf-line);}#d3f81dd5c56 [data-look="neo"].node rect,#d3f81dd5c56 [data-look="neo"].cluster rect,#d3f81dd5c56 [data-look="neo"].node polygon{stroke:var(--pf-line);}#d3f81dd5c56 [data-look="neo"].swimlane.cluster rect{}#d3f81dd5c56 [data-look="neo"].node path{stroke:var(--pf-line);stroke-width:1px;}#d3f81dd5c56 [data-look="neo"].node .outer-path{}#d3f81dd5c56 [data-look="neo"].node .neo-line path{stroke:var(--pf-line);}#d3f81dd5c56 [data-look="neo"].node circle{stroke:var(--pf-line);}#d3f81dd5c56 [data-look="neo"].node circle .state-start{fill:#000000;}#d3f81dd5c56 [data-look="neo"].icon-shape .icon{fill:var(--pf-line);}#d3f81dd5c56 [data-look="neo"].icon-shape .icon-neo path{stroke:var(--pf-line);}#d3f81dd5c56 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="d3f81dd5c56_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="d3f81dd5c56_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="d3f81dd5c56_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="d3f81dd5c56_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="d3f81dd5c56_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="d3f81dd5c56_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="d3f81dd5c56_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="d3f81dd5c56_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="d3f81dd5c56_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="d3f81dd5c56_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="d3f81dd5c56_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="d3f81dd5c56_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"><g class="cluster " id="d3f81dd5c56-subGraph2" data-look="neo"><rect style="" x="223.28759765625" y="456.4000015258789" width="232.5166015625" height="180"></rect><g class="cluster-label " transform="translate(237.3, 464.4)"><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">the</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> kernel</tspan></tspan></text></g></g></g><g class="cluster " id="d3f81dd5c56-subGraph1" data-look="neo"><rect style="" x="12" y="185" width="657.2861328125" height="113"></rect><g class="cluster-label " transform="translate(26.0, 193.0)"><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">the</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> sockets</tspan></tspan></text></g></g></g><g class="cluster " id="d3f81dd5c56-PadForge" data-look="neo"><rect style="" x="37.5458984375" y="12" width="604" height="113"></rect><g class="cluster-label " transform="translate(51.5, 20.0)"><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">PadForge</tspan></tspan></text></g></g></g></g><g class="edges edgePaths"><path d="M339.5458984375,101L339.5458984375,135L339.5458984375,154.451416015625Q339.5458984375,155 338.997314453125,155L338.997314453125,155Q338.44873046875,155 338.44873046875,155.548583984375L338.44873046875,175L338.44873046875,231" id="d3f81dd5c56-L_V0_S0_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 130.68380737304688 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_V0_S0_0" data-points="W3sieCI6MzM5LjU0NTg5ODQzNzUsInkiOjEwMX0seyJ4IjozMzkuNTQ1ODk4NDM3NSwieSI6MTM1fSx7IngiOjMzOS41NDU4OTg0Mzc1LCJ5IjoxNTV9LHsieCI6MzM4LjQ0ODczMDQ2ODc1LCJ5IjoxNTV9LHsieCI6MzM4LjQ0ODczMDQ2ODc1LCJ5IjoxNzV9LHsieCI6MzM4LjQ0ODczMDQ2ODc1LCJ5IjoyMzF9XQ==" data-look="neo"></path><path d="M541.5458984375,101L541.5458984375,135L541.5458984375,147.92893218813452Q541.5458984375,155 548.6169662493655,155L552.9762954693845,155Q560.04736328125,155 560.04736328125,162.07106781186548L560.04736328125,175L560.04736328125,231" id="d3f81dd5c56-L_V1_S1_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 143.17318725585938 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_V1_S1_0" data-points="W3sieCI6NTQxLjU0NTg5ODQzNzUsInkiOjEwMX0seyJ4Ijo1NDEuNTQ1ODk4NDM3NSwieSI6MTM1fSx7IngiOjU0MS41NDU4OTg0Mzc1LCJ5IjoxNTV9LHsieCI6NTYwLjA0NzM2MzI4MTI1LCJ5IjoxNTV9LHsieCI6NTYwLjA0NzM2MzI4MTI1LCJ5IjoxNzV9LHsieCI6NTYwLjA0NzM2MzI4MTI1LCJ5IjoyMzF9XQ==" data-look="neo"></path><path d="M137.5458984375,101L137.5458984375,135L137.5458984375,147.92893218813452Q137.5458984375,155 130.47483062563452,155L126.11550140561548,155Q119.04443359375,155 119.04443359375,162.07106781186548L119.04443359375,175L119.04443359374999,231" id="d3f81dd5c56-L_MIDI_S2_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 143.17312622070312 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_MIDI_S2_0" data-points="W3sieCI6MTM3LjU0NTg5ODQzNzUsInkiOjEwMX0seyJ4IjoxMzcuNTQ1ODk4NDM3NSwieSI6MTM1fSx7IngiOjEzNy41NDU4OTg0Mzc1LCJ5IjoxNTV9LHsieCI6MTE5LjA0NDQzMzU5Mzc1LCJ5IjoxNTV9LHsieCI6MTE5LjA0NDQzMzU5Mzc1LCJ5IjoxNzV9LHsieCI6MTE5LjA0NDQzMzU5Mzc0OTk5LCJ5IjoyMzF9XQ==" data-look="neo"></path><path d="M338.44873046875,274L338.44873046875,308L338.44873046875,327.451416015625Q338.44873046875,328 338.997314453125,328L338.997314453125,328Q339.5458984375,328 339.5458984375,328.548583984375L339.5458984375,348" id="d3f81dd5c56-L_S0_B_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 74.68379974365234 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_S0_B_0" data-points="W3sieCI6MzM4LjQ0ODczMDQ2ODc1LCJ5IjoyNzR9LHsieCI6MzM4LjQ0ODczMDQ2ODc1LCJ5IjozMDh9LHsieCI6MzM4LjQ0ODczMDQ2ODc1LCJ5IjozMjh9LHsieCI6MzM5LjU0NTg5ODQzNzUsInkiOjMyOH0seyJ4IjozMzkuNTQ1ODk4NDM3NSwieSI6MzQ4fV0=" data-look="neo"></path><path d="M560.04736328125,274L560.04736328125,308L560.04736328125,320.9289321881345Q560.04736328125,328 552.9762954693845,328L379.6169662493655,328Q372.5458984375,328 372.5458984375,335.0710678118655L372.5458984375,348" id="d3f81dd5c56-L_S1_B_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 256.1731872558594 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_S1_B_0" data-points="W3sieCI6NTYwLjA0NzM2MzI4MTI1LCJ5IjoyNzR9LHsieCI6NTYwLjA0NzM2MzI4MTI1LCJ5IjozMDh9LHsieCI6NTYwLjA0NzM2MzI4MTI1LCJ5IjozMjh9LHsieCI6MzcyLjU0NTg5ODQzNzUsInkiOjMyOH0seyJ4IjozNzIuNTQ1ODk4NDM3NSwieSI6MzQ4fV0=" data-look="neo"></path><path d="M119.04443359374999,274L119.04443359375,308L119.04443359375,320.9289321881345Q119.04443359375,328 126.11550140561548,328L299.4748306256345,328Q306.5458984375,328 306.5458984375,335.0710678118655L306.5458984375,348" id="d3f81dd5c56-L_S2_B_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 256.17315673828125 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_S2_B_0" data-points="W3sieCI6MTE5LjA0NDQzMzU5Mzc0OTk5LCJ5IjoyNzR9LHsieCI6MTE5LjA0NDQzMzU5Mzc1LCJ5IjozMDh9LHsieCI6MTE5LjA0NDQzMzU5Mzc1LCJ5IjozMjh9LHsieCI6MzA2LjU0NTg5ODQzNzUsInkiOjMyOH0seyJ4IjozMDYuNTQ1ODk4NDM3NSwieSI6MzQ4fV0=" data-look="neo"></path><path d="M339.5458984375,406.4000015258789L339.5458984375,446.4000015258789L339.5458984375,502.4000015258789" id="d3f81dd5c56-L_B_RAW_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 96 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_B_RAW_0" data-points="W3sieCI6MzM5LjU0NTg5ODQzNzUsInkiOjQwNi40MDAwMDE1MjU4Nzg5fSx7IngiOjMzOS41NDU4OTg0Mzc1LCJ5Ijo0NDYuNDAwMDAxNTI1ODc4OX0seyJ4IjozMzkuNTQ1ODk4NDM3NSwieSI6NTAyLjQwMDAwMTUyNTg3ODl9XQ==" data-look="neo"></path><path d="M339.5458984375,545.4000015258789L339.5458984375,569.4000015258789" id="d3f81dd5c56-L_RAW_DWC_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 24 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_RAW_DWC_0" data-points="W3sieCI6MzM5LjU0NTg5ODQzNzUsInkiOjU0NS40MDAwMDE1MjU4Nzg5fSx7IngiOjMzOS41NDU4OTg0Mzc1LCJ5Ijo1NjkuNDAwMDAxNTI1ODc4OX1d" data-look="neo"></path><path d="M339.5458984375,612.4000015258789L339.5458984375,646.4000015258789L339.5458984375,686.4000015258789" id="d3f81dd5c56-L_DWC_PORT_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 74 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_DWC_PORT_0" data-points="W3sieCI6MzM5LjU0NTg5ODQzNzUsInkiOjYxMi40MDAwMDE1MjU4Nzg5fSx7IngiOjMzOS41NDU4OTg0Mzc1LCJ5Ijo2NDYuNDAwMDAxNTI1ODc4OX0seyJ4IjozMzkuNTQ1ODk4NDM3NSwieSI6Njg2LjQwMDAwMTUyNTg3ODl9XQ==" data-look="neo"></path><path d="M339.5458984375,729.4000015258789L339.5458984375,832.4000015258789" id="d3f81dd5c56-L_PORT_PC_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 103 0; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_PORT_PC_0" data-points="W3sieCI6MzM5LjU0NTg5ODQzNzUsInkiOjcyOS40MDAwMDE1MjU4Nzg5fSx7IngiOjMzOS41NDU4OTg0Mzc1LCJ5Ijo4MzIuNDAwMDAxNTI1ODc4OX1d" data-look="neo"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(339.1513671875, 780.9000015258789)"><g class="label" data-id="L_PORT_PC_0" transform="translate(-0.33203125, -8.500000953674316)"><g><rect class="background" style="" x="-18.2734375" y="-2.9999990463256836" width="37.2109375" height="23"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">cable</tspan></tspan></text></g></g></g></g><g class="nodes"><g class="node default  " id="d3f81dd5c56-flowchart-V0-0" data-look="neo" transform="translate(339.5458984375, 79.5)"><rect class="basic label-container" style="" x="-76" y="-21.5" width="152" height="43"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">virtual</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> controller</tspan></tspan></text></g></g></g><g class="node default  " id="d3f81dd5c56-flowchart-V1-1" data-look="neo" transform="translate(541.5458984375, 79.5)"><rect class="basic label-container" style="" x="-76" y="-21.5" width="152" height="43"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">virtual</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> controller</tspan></tspan></text></g></g></g><g class="node default  " id="d3f81dd5c56-flowchart-MIDI-2" data-look="neo" transform="translate(137.5458984375, 79.5)"><rect class="basic label-container" style="" x="-76" y="-21.5" width="152" height="43"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">MIDI</tspan></tspan></text></g></g></g><g class="node default  " id="d3f81dd5c56-flowchart-S0-3" data-look="neo" transform="translate(338.44873046875, 252.5)"><rect class="basic label-container" style="" x="-86.35986328125" y="-21.5" width="172.7197265625" height="43"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">padforge-usbip-0.sock</tspan></tspan></text></g></g></g><g class="node default  " id="d3f81dd5c56-flowchart-S1-4" data-look="neo" transform="translate(560.04736328125, 252.5)"><rect class="basic label-container" style="" x="-85.23876953125" y="-21.5" width="170.4775390625" height="43"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">padforge-usbip-1.sock</tspan></tspan></text></g></g></g><g class="node default  " id="d3f81dd5c56-flowchart-S2-5" data-look="neo" transform="translate(119.04443359375, 252.5)"><rect class="basic label-container" style="" x="-83.04443359375" y="-21.5" width="166.0888671875" height="43"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">padforge-midi-2.sock</tspan></tspan></text></g></g></g><g class="node default  " id="d3f81dd5c56-flowchart-B-6" data-look="neo" transform="translate(339.5458984375, 377.20000076293945)"><rect class="basic label-container" style="" x="-76" y="-29.200000762939453" width="152" height="58.400001525878906"></rect><g class="label" style="" transform="translate(0, -17.200000762939453)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">the</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> bridge</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">usbip-gadget</tspan></tspan></text></g></g></g><g class="node default  " id="d3f81dd5c56-flowchart-RAW-7" data-look="neo" transform="translate(339.5458984375, 523.9000015258789)"><rect class="basic label-container" style="" x="-76" y="-21.5" width="152" height="43"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">/dev/raw-gadget</tspan></tspan></text></g></g></g><g class="node default  " id="d3f81dd5c56-flowchart-DWC-8" data-look="neo" transform="translate(339.5458984375, 590.9000015258789)"><rect class="basic label-container" style="" x="-92.25830078125" y="-21.5" width="184.5166015625" height="43"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">dwc2,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> the</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> USB</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> controller</tspan></tspan></text></g></g></g><g class="node default  " id="d3f81dd5c56-flowchart-PORT-9" data-look="neo" transform="translate(339.5458984375, 707.9000015258789)"><rect class="basic label-container" style="" x="-76" y="-21.5" width="152" height="43"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">the</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> USB-C</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> port</tspan></tspan></text></g></g></g><g class="node default  " id="d3f81dd5c56-flowchart-PC-10" data-look="neo" transform="translate(339.5458984375, 853.9000015258789)"><rect class="basic label-container" style="" x="-76" y="-21.5" width="152" height="43"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">your</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> computer</tspan></tspan></text></g></g></g></g></g></g></svg></div></div>
+<p>Paths on this page are in the repository’s folder <code>tools</code>, unless they begin with a slash.</p>
+<h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">¶</a></h2>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>File</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="pf-long">usb-gadget/<wbr/>usbip-gadget.c</code></td>
+<td>The bridge</td>
+</tr>
+<tr>
+<td><code>box-install/<wbr/>gadget-run</code></td>
+<td>The script that finds the USB controller and starts the bridge</td>
+</tr>
+<tr>
+<td><code>box/<wbr/>model/<wbr/>BoxGadget.cs</code></td>
+<td>What may share the port, and the bridge’s starts, stops and restarts</td>
+</tr>
+<tr>
+<td><code class="pf-long">box/<wbr/>model/<wbr/>shims/<wbr/>Boundary<wbr/>Hid<wbr/>Maestro.cs</code></td>
+<td>The program’s end of each socket, and which device gets which port number</td>
+</tr>
+<tr>
+<td><code>box/<wbr/>model/<wbr/>PortLink.cs</code></td>
+<td>Stops the motors when the computer goes away</td>
+</tr>
+<tr>
+<td><code>box/<wbr/>model/<wbr/>CableRoom.cs</code></td>
+<td>Finds a way to fit a controller that was left out</td>
+</tr>
+<tr>
+<td><code class="pf-long">box/<wbr/>model/<wbr/>shims/<wbr/>BoxInput.cs</code></td>
+<td>PadForge’s own keyboard and mouse for macros and menus</td>
+</tr>
+<tr>
+<td><code>box/<wbr/>model/<wbr/>BoxMidi.cs</code></td>
+<td>The program’s half of the MIDI device</td>
+</tr>
+<tr>
+<td><code class="pf-long">box/<wbr/>model/<wbr/>Xbox360Layout.cs</code></td>
+<td>The two layouts of a wired Xbox 360 controller</td>
+</tr>
+<tr>
+<td><code>box-install/<wbr/>dkms.conf</code>, <code>install.sh</code>, <code class="pf-long">70-padforge-embedded.<wbr/>rules</code>, <code class="pf-long">padforge-embedded.<wbr/>service</code></td>
+<td>The kernel module, the port’s mode and the rights</td>
+</tr>
+<tr>
+<td><code>usb-gadget/<wbr/>persona.c</code>, <code>persona.py</code> and the scripts beside them</td>
+<td>Test programs, which the installer leaves out</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-port">The port<a class="headerlink" href="#the-port" title="Permanent link">¶</a></h2>
+<p>The USB-C port of a Raspberry Pi is wired to a USB controller that Linux drives with <code>dwc2</code>. It can be a host or a device. One line in <code>/boot/<wbr/>firmware/<wbr/>config.txt</code> makes it a device:</p>
+<div class="language-text highlight"><pre><span></span><code>dtoverlay=dwc2,dr_mode=peripheral
+</code></pre></div>
+<p>The installer adds the line, and it takes effect at the next start. The card image has it from the beginning. Linux then lists the controller under <code>/sys/class/udc</code>.</p>
+<p>The port runs at one speed at a time, either full speed (12 Mbit/s) or high speed (480 Mbit/s). The bridge asks for the speed of the device that it presents. Besides endpoint 0, the controller has seven IN endpoints and seven OUT endpoints. IN is the direction to your computer.</p>
+<h2 id="raw-gadget">Raw Gadget<a class="headerlink" href="#raw-gadget" title="Permanent link">¶</a></h2>
+<p><a href="https://github.com/xairy/raw-gadget">Raw Gadget</a> is a Linux kernel module that hands USB requests to an ordinary program through the file <code>/dev/raw-gadget</code>. An older kernel interface for this, GadgetFS, cuts each control request to 256 bytes. The report descriptor of a DualSense has 273.</p>
+<p>The kernels of Raspberry Pi OS come without the module. The installer brings its source at one fixed commit, which <code>sources.sh</code> names. DKMS builds it for each installed kernel and again for each new one. The installer also installs the packages that bring a new kernel’s headers along, because DKMS needs them.</p>
+<p><code>/etc/<wbr/>modules-load.<wbr/>d/<wbr/>padforge-embedded.conf</code> loads the module at the start. A udev rule gives <code>/dev/raw-gadget</code> to the group <code>_padforge</code> with mode 0660. The bridge needs nothing else, so it runs without root, as the same user <code>_padforge</code> as the program.</p>
+<h2 id="how-the-bridge-starts-and-stops">How the bridge starts and stops<a class="headerlink" href="#how-the-bridge-starts-and-stops" title="Permanent link">¶</a></h2>
+<p><code>BoxGadget</code> starts <code>gadget-run</code> with one argument for each device. The script checks that <code>/dev/raw-gadget</code> is there, takes the first USB controller under <code>/sys/class/udc</code> and runs the bridge on it.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Argument of the bridge</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SOCKET,BUSID</code></td>
+<td>One device, by its socket and its USB/IP bus ID</td>
+</tr>
+<tr>
+<td><code>gamepad:<wbr/>SOCKET,BUSID</code></td>
+<td>A wired Xbox 360 controller that shows the first of its four interfaces alone</td>
+</tr>
+<tr>
+<td><code>midi:PATH,NAME</code></td>
+<td>The MIDI device under this name</td>
+</tr>
+<tr>
+<td><code>--trace FILE</code></td>
+<td>Writes a line for each report that the computer took</td>
+</tr>
+<tr>
+<td><code>--probe SOCKET</code></td>
+<td>Reads one device as a computer would, without a USB port</td>
+</tr>
+<tr>
+<td><code>--rest CONTROLLER</code></td>
+<td>Makes the port quiet (<a href="#the-quiet-port">The quiet port</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>At its start the bridge connects to every socket, imports the devices and reads their descriptors. When there are several, it joins them into one. Then it opens <code>/dev/raw-gadget</code>, names the USB controller and the speed, and waits for events.</p>
+<p>One bridge serves the whole port. A USB device cannot get new interfaces while it is connected. So each time a controller joins, leaves or gets another preset, <code>BoxGadget</code> stops the bridge and starts a new one for the devices that are there now. Your computer loses all of its controllers for about a second.</p>
+<p>To stop the bridge, the program sends <code>SIGTERM</code> and repeats it every 200 ms until the script has ended. After 5 seconds it sends <code>SIGKILL</code>. A bridge that an earlier run of the program left behind is stopped the same way at the start.</p>
+<p>A bridge that ends by itself is started again after 1 second, up to five times in a minute. If it ends once more in that minute, the port stays empty until a controller joins, leaves or changes.</p>
+<h2 id="the-socket">The socket<a class="headerlink" href="#the-socket" title="Permanent link">¶</a></h2>
+<p>Each device has a Unix stream socket of its own in the program’s folder, <code>/var/<wbr/>lib/<wbr/>padforge-embedded/<wbr/>padforge-usbip-N.sock</code>. Its mode is 0600. N is a port number that the program gives out. Controllers get the lowest free number from 0 to 6. PadForge’s own keyboard and mouse get 7 and 8, so they never take the number of a controller.</p>
+<p>What goes over the socket is USB/IP, the format that carries USB over a network. HIDMaestro’s devices speak it already, because on Windows a USB/IP driver is at the other end. All numbers in it are big-endian. The version is <code>0x0111</code>.</p>
+<h3 id="the-import">The import<a class="headerlink" href="#the-import" title="Permanent link">¶</a></h3>
+<p>The bridge first asks for the device by its bus ID, which is <code>1-1</code> on port 0 and <code>1-2</code> on port 1.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="3" style='--c2:"Bytes";--c3:"Content"'>
+<thead>
+<tr>
+<th>Message</th>
+<th>Bytes</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Request</td>
+<td>40</td>
+<td>Version, code <code>0x8003</code>, status 0, the bus ID in 32 bytes</td>
+</tr>
+<tr>
+<td>Answer</td>
+<td>320</td>
+<td>Version, code <code>0x0003</code>, status, then a block of 312 bytes about the device</td>
+</tr>
+</tbody>
+</table></div>
+<p>The bridge reads these fields of the block:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Offset</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>288, 292</td>
+<td>Bus number and device number, which make up the device’s address in every later packet</td>
+</tr>
+<tr>
+<td>296</td>
+<td>Speed: 2 is full, 3 is high</td>
+</tr>
+<tr>
+<td>300, 302, 304</td>
+<td>Vendor ID, product ID and version</td>
+</tr>
+<tr>
+<td>306 to 311</td>
+<td>Class, subclass, protocol, configuration value, number of configurations, number of interfaces</td>
+</tr>
+</tbody>
+</table></div>
+<p>The program waits up to 15 seconds for the import. It waits for the bridge and not for a computer. A virtual controller is ready with no cable plugged in.</p>
+<h3 id="the-transfers">The transfers<a class="headerlink" href="#the-transfers" title="Permanent link">¶</a></h3>
+<p>Everything after that goes over the same connection. Each packet has a header of 48 bytes. The bridge sends a submit (command 1) and gets its answer (command 3). An unlink (command 2) takes a waiting transfer back, and command 4 answers that.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="2" style='--c2:"In a submit";--c3:"In the answer"'>
+<thead>
+<tr>
+<th>Offset</th>
+<th>In a submit</th>
+<th>In the answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sequence number</td>
+<td>The same number</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Device: bus number and device number</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Direction, 1 for IN</td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Endpoint number, without the direction</td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Flags</td>
+<td>Status: 0, or a negative Linux error number</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Length of the data or of the buffer</td>
+<td>Bytes that were moved</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Start frame, always 0</td>
+<td></td>
+</tr>
+<tr>
+<td>32</td>
+<td>Number of packets, or <code>0xffffffff</code> when the transfer is not sound</td>
+<td>Number of packets</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Interval of the endpoint</td>
+<td></td>
+</tr>
+<tr>
+<td>40</td>
+<td>The setup packet, 8 bytes, for endpoint 0</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Data for the device follows the header of the submit, and data from the device follows the header of the answer. A sound transfer ends with 16 bytes for each packet: offset, length, actual length and status.</p>
+<p>All devices share one counter for the sequence numbers and one table of 64 transfers. The answers may come in any order. A read on an input endpoint has none until the device has something to send.</p>
+<h2 id="control-requests">Control requests<a class="headerlink" href="#control-requests" title="Permanent link">¶</a></h2>
+<p>A computer sets a device up through endpoint 0. Not every request gets as far as the device.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Request</th>
+<th>Who answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set address, get status, and the standard set and clear feature</td>
+<td><code>dwc2</code>. The bridge never sees them.</td>
+</tr>
+<tr>
+<td>Device descriptor and configuration descriptor of one device alone</td>
+<td>The device. For a wired Xbox 360 controller with its gamepad interface alone, the bridge gives the shortened configuration.</td>
+</tr>
+<tr>
+<td>The same with several devices on the port</td>
+<td>The bridge, from the descriptor that it built</td>
+</tr>
+<tr>
+<td>Strings, report descriptors, class requests, vendor requests</td>
+<td>The device that the interface, endpoint or string belongs to</td>
+</tr>
+<tr>
+<td>Set configuration</td>
+<td>Every device. Then the bridge starts the endpoints.</td>
+</tr>
+<tr>
+<td>Set interface</td>
+<td>The device. The bridge stops the interface’s endpoints before and starts those of the new setting after.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The device has 5 seconds for an answer. For a request that reads, your computer gets the data or a stall. One without data is confirmed or refused as the device answers. For one that brings data, Raw Gadget confirms them to the computer as soon as the bridge fetches them. If the device then refuses them, only the log says so.</p>
+<p>The bridge changes two things on the way:</p>
+<ul>
+<li><code>bMaxPacketSize0</code> becomes 64, the packet size of endpoint 0 on this controller. A wired Xbox 360 controller says 8.</li>
+<li>A controller with force feedback gets two more reports in its descriptor, Block Load (<code>0x12</code>) and Pool (<code>0x13</code>). HIDMaestro’s device answers both and does not declare them. Linux’s force feedback driver accepts no device without them. The bridge also raises the descriptor’s length wherever the device names it. <code>PADFORGE_PID_REPORTS=0</code> in the bridge’s environment turns this off.</li>
+</ul>
+<p>The same driver sends its force feedback reports to an OUT endpoint, and HIDMaestro’s effect store listens on endpoint 0 only. For such an interface the bridge turns each report into a Set Report request. The computer’s next control request waits until those are done, so that the order stays.</p>
+<h2 id="reports-to-the-computer">Reports to the computer<a class="headerlink" href="#reports-to-the-computer" title="Permanent link">¶</a></h2>
+<p>One thread serves each IN endpoint. It asks the device for a report, gets it, and writes it to Raw Gadget. The write returns when the computer has taken the report. Then the thread waits until 1 ms before the computer’s next poll and asks again. So the report carries what the controller did a moment before the poll, and not what it did right after the last one.</p>
+<p>A device with nothing new leaves the read open. The computer’s polls find nothing until there is something.</p>
+<p>The time between two polls comes from <code>bInterval</code> in the endpoint’s descriptor:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Speed</th>
+<th>Period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High</td>
+<td>2 to the power of (<code>bInterval</code> - 1), times 125 µs</td>
+</tr>
+<tr>
+<td>Full</td>
+<td><code>bInterval</code> in ms, cut down to a power of two, 128 at most</td>
+</tr>
+</tbody>
+</table></div>
+<p>A computer may poll faster than the descriptor asks. In the first second, and then in one second out of 30, the thread asks without waiting and measures the gaps between reports that were ready. The median becomes the new period if it is shorter than the descriptor’s. The log then has a line such as <code>in 0x81: the host polls every 1.000 ms, not 4.000</code>.</p>
+<h2 id="reports-from-the-computer">Reports from the computer<a class="headerlink" href="#reports-from-the-computer" title="Permanent link">¶</a></h2>
+<p>One thread serves each OUT endpoint. It reads what the computer sent and hands it to the device, which passes it on to PadForge. In the rumble command of an Xbox One or Series controller, motor levels above 100 become 100. Linux’s driver sends levels up to 127, and the scale ends at 100.</p>
+<p>The bridge drops what a computer sends to the MIDI device.</p>
+<h2 id="sound">Sound<a class="headerlink" href="#sound" title="Permanent link">¶</a></h2>
+<p>The presets <strong>DualSense (PS5): Full</strong>, <strong>DualSense Edge (PS5): Full</strong> and <strong>DualShock 4 v2 (CUH-ZCT2): Full</strong> have a sound card with a speaker and a microphone. Its endpoints exist only while the computer plays or records. The computer turns them on by choosing another setting of the interface.</p>
+<p>A sound packet is due every millisecond. One that finds nobody waiting is lost, and nobody is told. So two threads share each endpoint. The first only takes packets from the computer or gives it packets. It runs ahead of ordinary threads (<code>SCHED_FIFO</code>, priority 20), which the service allows with <code>LimitRTPRIO=20</code>. The second carries the sound over the socket in batches of 4 ms.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="" style='--c2:"Speaker";--c3:"Microphone"'>
+<thead>
+<tr>
+<th></th>
+<th>Speaker</th>
+<th>Microphone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Waiting in the program</td>
+<td>Up to 8 batches</td>
+<td>2 reads of one batch</td>
+</tr>
+<tr>
+<td>Held in the bridge</td>
+<td>At most 32,768 bytes</td>
+<td>3 batches (12 ms) before the first packet goes out</td>
+</tr>
+<tr>
+<td>When something is missing</td>
+<td>Silence takes the place of a lost packet</td>
+<td>Silence, until 3 batches are there again</td>
+</tr>
+<tr>
+<td>When the two clocks differ</td>
+<td>Each batch goes on as it comes, so no delay builds up</td>
+<td>A packet is one sample longer or shorter now and then</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../sound-internals/">Sound Internals</a> follows the sound from there.</p>
+<h2 id="several-devices-as-one">Several devices as one<a class="headerlink" href="#several-devices-as-one" title="Permanent link">¶</a></h2>
+<p>A USB device port holds one device. When several controllers are on it, the bridge presents a composite, one device with all their interfaces.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Part</th>
+<th>What the computer gets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vendor ID, product ID, version, names, serial number</td>
+<td>Those of the first device</td>
+</tr>
+<tr>
+<td>Device class</td>
+<td>0, which means that each interface says what it is</td>
+</tr>
+<tr>
+<td>Configuration</td>
+<td>One, with value 1</td>
+</tr>
+<tr>
+<td>Interfaces</td>
+<td>Every device’s, one after another, with new numbers</td>
+</tr>
+<tr>
+<td>Endpoints</td>
+<td>New numbers from 1 up, IN and OUT counted apart</td>
+</tr>
+<tr>
+<td>Names of the other devices’ interfaces</td>
+<td>16 string numbers for each device, from <code>0x40</code> on</td>
+</tr>
+<tr>
+<td>Audio headers</td>
+<td>The new numbers of the interfaces that they list</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>The sum, 500 mA at most</td>
+</tr>
+</tbody>
+</table></div>
+<p>A request for an interface, an endpoint or one of these strings goes to its device, with the device’s own number put back. Of the other requests, the ones that the bridge does not answer itself go to the first device.</p>
+<p><code>BoxGadget.Members</code> sets the order: the controllers by their port numbers, then keyboards, mice and MIDI by theirs. So the first device is the controller that came first, or the one that took its number after it left.</p>
+<p>One device has one pair of IDs. Your computer therefore reads the IDs of the first device for all of them. A game that goes by the ID takes every one of them for the first controller.</p>
+<h2 id="what-fits-on-the-port">What fits on the port<a class="headerlink" href="#what-fits-on-the-port" title="Permanent link">¶</a></h2>
+<p>One device alone may need no more than the seven IN and seven OUT endpoints of the port. For several there are three rules. <code>BoxGadget.Refusal</code> checks all of this before a device joins, and the bridge applies the three rules again to the descriptors that it read.</p>
+<ol>
+<li>All devices have the same speed.</li>
+<li>Every interface is HID or audio, with no descriptors other than those two bring. A MIDI device counts as audio.</li>
+<li>Together they have at most seven IN and seven OUT endpoints. An endpoint that several settings of an interface use counts once.</li>
+</ol>
+<p>These are the numbers for the default presets and the ones nearest to them:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--many pf-table--rows" data-long="" style='--c2:"Speed";--c3:"IN";--c4:"OUT";--c5:"Period of the input report";--c6:"Shares the port"'>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Speed</th>
+<th>IN</th>
+<th>OUT</th>
+<th>Period of the input report</th>
+<th>Shares the port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Xbox Series X|S Controller (Bluetooth)</strong>, the default</td>
+<td>full</td>
+<td>1</td>
+<td>1</td>
+<td>4 ms</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>Xbox 360 Controller (Wired)</strong>, four interfaces</td>
+<td>full</td>
+<td>4</td>
+<td>3</td>
+<td>4 ms</td>
+<td>no</td>
+</tr>
+<tr>
+<td>The same with its gamepad interface alone</td>
+<td>full</td>
+<td>1</td>
+<td>1</td>
+<td>4 ms</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>DualSense (PS5): Full</strong>, the default</td>
+<td>high</td>
+<td>2</td>
+<td>2</td>
+<td>4 ms</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><strong>DualSense Edge (PS5): Full</strong></td>
+<td>high</td>
+<td>2</td>
+<td>2</td>
+<td>1 ms</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><strong>DualSense (PS5)</strong></td>
+<td>full</td>
+<td>1</td>
+<td>1</td>
+<td>1 ms</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><strong>DualShock 4 v2 (CUH-ZCT2)</strong></td>
+<td>full</td>
+<td>1</td>
+<td>1</td>
+<td>1 ms</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><strong>DualShock 4 v2 (CUH-ZCT2): Full</strong></td>
+<td>full</td>
+<td>2</td>
+<td>2</td>
+<td>4 ms</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><strong>Nintendo Switch Pro Controller</strong>, the default</td>
+<td>full</td>
+<td>1</td>
+<td>1</td>
+<td>1 ms, with a new report every 15 ms</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><strong>Nintendo Switch 2 Pro Controller: Full</strong></td>
+<td>full</td>
+<td>2</td>
+<td>2</td>
+<td>4 ms</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>Custom</strong>, the default of Extended</td>
+<td>full</td>
+<td>1</td>
+<td>1</td>
+<td>1 ms</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Keyboard + Mouse, the default pair</td>
+<td>full</td>
+<td>2</td>
+<td>1</td>
+<td>1 ms</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>MIDI</td>
+<td>full</td>
+<td>1</td>
+<td>1</td>
+<td>none</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>PadForge’s own keyboard and mouse</td>
+<td>that of the others</td>
+<td>2</td>
+<td>1</td>
+<td>1 ms</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>So three <strong>DualSense (PS5): Full</strong> fit, with 6 IN and 6 OUT. Seven <strong>Nintendo Switch Pro Controller</strong> fit, with 7 and 7. A keyboard, a mouse and five controllers with one endpoint each way make 7 and 6. A <strong>DualSense (PS5): Full</strong> shares with no <strong>Nintendo Switch Pro Controller</strong>, because their speeds differ.</p>
+<p>No rule counts the time on the cable. A millisecond at full speed has room for 1,500 bytes, before USB’s own overhead. Seven controllers that each send and take a report of 64 bytes in every millisecond need 896 of them. A <strong>DualSense (PS5): Full</strong> gets 384 bytes of sound a millisecond and sends 192 from its microphone. At high speed a millisecond has room for 60,000.</p>
+<h2 id="why-an-xbox-controller-is-alone">Why an Xbox controller is alone<a class="headerlink" href="#why-an-xbox-controller-is-alone" title="Permanent link">¶</a></h2>
+<p>The interfaces of an Xbox controller are neither HID nor audio. They are the maker’s own kind, class <code>0xFF</code>, and Windows has a driver for the whole device. Rule 2 keeps such a device away from every other one, for two reasons:</p>
+<ul>
+<li>Two Xbox One or Series controllers joined into one device stopped Windows 11 with a blue screen, on both tries. The error was <code>7E</code>, while Microsoft’s own driver <code>dc1-controller.sys</code> started.</li>
+<li>No Windows computer has been given a joined device with an Xbox 360 interface, so the bridge refuses to make one.</li>
+</ul>
+<p>For tests, Linux can be host and device at once through its driver <code>dummy_hcd</code>. There several Xbox 360 controllers may join. Neither the bridge nor <code>BoxGadget.Refusal</code> allows it on the USB-C port. The layout <strong>Gamepad interface alone</strong> therefore changes what the computer sees, and not what fits beside it.</p>
+<p><strong>Nintendo Switch 2 Pro Controller: Full</strong> and <strong>Steam Deck Controller (Composite)</strong> have interfaces beyond HID and audio too. They are alone on the port for the same rule.</p>
+<h2 id="a-controller-that-does-not-fit">A controller that does not fit<a class="headerlink" href="#a-controller-that-does-not-fit" title="Permanent link">¶</a></h2>
+<p>When the port refuses a device, PadForge marks the controller as failed and says in its message line that it could not be created. The devices on the port stay as they are. From then on <code>CableRoom</code> looks at such controllers twice a second.</p>
+<p>It searches for one change of preset that gives every device room. The controller that was left out is tried first, then each controller on the port. For each it tries two presets at most, and leaves out the one that the controller has already:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="" style='--c2:"First";--c3:"Then"'>
+<thead>
+<tr>
+<th>The controller has</th>
+<th>First</th>
+<th>Then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A preset of the DualSense Edge</td>
+<td><strong>DualSense Edge (PS5)</strong></td>
+<td><strong>DualShock 4 v2 (CUH-ZCT2)</strong></td>
+</tr>
+<tr>
+<td>Another preset of the DualSense</td>
+<td><strong>DualSense (PS5)</strong></td>
+<td><strong>DualShock 4 v2 (CUH-ZCT2)</strong></td>
+</tr>
+<tr>
+<td>The type Xbox</td>
+<td><strong>Xbox 360 Controller (Wired)</strong></td>
+<td><strong>DualShock 4 v2 (CUH-ZCT2)</strong></td>
+</tr>
+<tr>
+<td>The type Nintendo</td>
+<td><strong>Nintendo Switch Pro Controller</strong></td>
+<td><strong>DualShock 4 v2 (CUH-ZCT2)</strong></td>
+</tr>
+<tr>
+<td>Any other PlayStation preset, or Extended</td>
+<td></td>
+<td><strong>DualShock 4 v2 (CUH-ZCT2)</strong></td>
+</tr>
+<tr>
+<td>The type Keyboard + Mouse or MIDI</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The Xbox 360 preset helps only with <code>dummy_hcd</code>. For the USB-C port the search goes on to the DualShock 4, which asks for little: one HID interface, one endpoint each way, full speed.</p>
+<p>The result stands in the message line and at the head of the controller’s page:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Text</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>This controller cannot share the USB cable with the others. It can once it is set to DualSense (PS5).</em></td>
+<td>A change on this controller helps.</td>
+</tr>
+<tr>
+<td><em>This controller cannot share the USB cable with the others. It can once Virtual Controller 1 is set to DualSense (PS5).</em></td>
+<td>A change on another one helps.</td>
+</tr>
+<tr>
+<td><em>This controller cannot share the USB cable with the others. Turn one of them off to use it.</em></td>
+<td>No single change helps.</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the preset belongs to another type, the type stands before it: <em>PlayStation, DualShock 4 v2 (CUH-ZCT2)</em>.</p>
+<p>An example: a <strong>DualSense (PS5): Full</strong> is on the port, at high speed. A Nintendo controller is added, at full speed. The DualShock 4 on its slot would not help, because it runs at full speed too. <strong>DualSense (PS5)</strong> on the first slot does, and that is what the page says.</p>
+<p><code>CableRoom</code> changes no preset by itself. It keeps looking, and when two looks in a row find room, it has PadForge make the controller again. The log then says <code>cable-room: slot 1 has room now, and its controller is made again</code>. Slots count from 0 there. A controller whose own device is switched on comes before one whose device is off.</p>
+<h2 id="padforges-own-keyboard-and-mouse">PadForge’s own keyboard and mouse<a class="headerlink" href="#padforges-own-keyboard-and-mouse" title="Permanent link">¶</a></h2>
+<p>Macros and menus can press keys, type text and move the pointer. A virtual controller cannot send any of that, so <code>BoxInput</code> puts a keyboard and a mouse of its own on the port. They take 2 IN endpoints and 1 OUT.</p>
+<p>They join once a controller in use has a macro or a menu with such a step, and no controller has come or gone for 3 seconds. The keyboard comes first and the mouse after it, so the bridge starts twice. They run at the speed of the devices that are there. They stay from then on, since each change takes all devices off the computer for a moment.</p>
+<p>A controller comes first. If a new one fits only without the pair, the pair leaves in the same start of the bridge. It comes back when it fits again. Beside an Xbox controller it never does, and the page says so over the macros.</p>
+<h2 id="reset-sleep-and-a-pulled-cable">Reset, sleep and a pulled cable<a class="headerlink" href="#reset-sleep-and-a-pulled-cable" title="Permanent link">¶</a></h2>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="2 3" style='--c2:"What happened";--c3:"What the bridge does"'>
+<thead>
+<tr>
+<th>Line in the log</th>
+<th>What happened</th>
+<th>What the bridge does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>connect</code></td>
+<td>The bridge has the USB controller. No computer has to be there.</td>
+<td>Waits</td>
+</tr>
+<tr>
+<td><code>disconnect</code></td>
+<td>The computer reset the port, or the power on the cable went away. <code>dwc2</code> reports both in this way.</td>
+<td>Stops the endpoints, takes waiting reads back and resets every device</td>
+</tr>
+<tr>
+<td><code>reset</code></td>
+<td>A reset on a USB controller that reports it as such</td>
+<td>The same</td>
+</tr>
+<tr>
+<td><code>suspend</code></td>
+<td>The cable went quiet. The computer sleeps, it put the port to rest, or it is no longer there.</td>
+<td>Keeps the endpoints and the reports</td>
+</tr>
+<tr>
+<td><code>resume</code></td>
+<td>It is back</td>
+<td>Goes on</td>
+</tr>
+</tbody>
+</table></div>
+<p>A computer may reset a port that it has set up already. <code>disconnect</code> then stands in the log although nobody touched the cable. A new <code>endpoints on</code> line after it says that the computer has set the device up again.</p>
+<p>While the port sleeps, <code>dwc2</code> takes no new report. The thread keeps the one it has and writes it after the wake. A key that you let go during the sleep therefore does not stay down on the computer. The bridge sends no wake signal, so a button press does not wake a sleeping computer.</p>
+<p>The program reads the bridge’s lines. On <code>disconnect</code>, <code>reset</code> and <code>suspend</code>, and when the bridge ends, <code>PortLink</code> sets the four motor values and the game’s force to zero for each controller on the port. Without this your real controller would go on rumbling at the last strength. Its lights keep what the computer sent last. PadForge’s own keyboard lets go of all keys.</p>
+<h2 id="the-quiet-port">The quiet port<a class="headerlink" href="#the-quiet-port" title="Permanent link">¶</a></h2>
+<p>From the start of the Pi on, <code>dwc2</code> tells the computer that a device is there, and nothing answers behind it. Windows would then list an unknown USB device whose descriptor request failed.</p>
+<p>So the service’s first step is <code>gadget-run --rest</code>. It takes the USB controller through Raw Gadget and lets it go again. After that the port is quiet until the first controller comes. It is quiet again after the last one has left, because the bridge ends then and closes <code>/dev/raw-gadget</code>.</p>
+<p>The step runs as root. That early, udev may not have opened the file to the program’s group yet.</p>
+<h2 id="the-log">The log<a class="headerlink" href="#the-log" title="Permanent link">¶</a></h2>
+<p>The bridge’s lines go to the journal among the program’s own: <code>sudo journalctl -b -u padforge-embedded</code>. Most begin with the seconds since the Pi was started.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Line</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gadget-run: /dev/raw-gadget is missing, so the raw_gadget module is not loaded</code></td>
+<td>DKMS built nothing for this kernel, or the module did not load.</td>
+</tr>
+<tr>
+<td><code>gadget-run: no USB device controller under /sys/class/udc</code></td>
+<td>The line in <code>config.txt</code> is missing, or the Pi has not been restarted since.</td>
+</tr>
+<tr>
+<td><code>imported 1-1: 054c:0ce6, ...</code></td>
+<td>The bridge got a device from the program.</td>
+</tr>
+<tr>
+<td><code>composite: device 1 is interfaces 4 to 7</code></td>
+<td>How several devices were joined. Devices count from 0.</td>
+</tr>
+<tr>
+<td><code>start: 054c:0ce6 on NAME at high speed, configuration 1, 227 bytes</code></td>
+<td>The device is on the port.</td>
+</tr>
+<tr>
+<td><code>setup 80 06 00 01 00 00 12 00 -&gt; 18 bytes</code></td>
+<td>A control request and its outcome</td>
+</tr>
+<tr>
+<td><code>endpoints on at high speed, address/<wbr/>bInterval:<wbr/> 0x84/6 0x03/6</code></td>
+<td>The computer has set the device up.</td>
+</tr>
+<tr>
+<td><code>interface 1 setting 1, address/<wbr/>bInterval:<wbr/> 0x01/4(sound)</code></td>
+<td>The computer opened the speaker.</td>
+</tr>
+<tr>
+<td><code>the devices cannot share the port: ...</code></td>
+<td>The bridge’s own check refused a joined device.</td>
+</tr>
+<tr>
+<td><code>box-gadget: the bridge ended while its port was plugged in. Starting it again.</code></td>
+<td>It ended by itself.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A game can send rumble 1,000 times a second. Each OUT endpoint, and endpoint 0 for class and vendor requests, may therefore write 200 lines and earns one more each second. A line such as <code>out 0x03: 512 reports without a line</code> counts the rest.</p>
+<p><code>--trace FILE</code> adds a line a second for each IN endpoint, with the number of reports, the gaps between them and how long the program took to answer. The file gets the time and the first 16 bytes of each report. The service does not use it. To turn it on, add <code>--trace</code> and a path to the program’s own command line in the service, and take it out again, because a trace grows without a limit.</p>
+<h2 id="tests-without-padforge">Tests without PadForge<a class="headerlink" href="#tests-without-padforge" title="Permanent link">¶</a></h2>
+<p><code>usbip-gadget --probe SOCKET</code> prints the descriptors and the first reports of a device that no bridge holds. It asks for the bus ID <code>1-1</code>, which is port 0. Its last line starts with <code>probe:</code>. Its exit status is 0 when a report came, 3 when none came within 3 seconds, 4 when the device has no input endpoint for reports, and 5 when a report descriptor came incomplete. A Nintendo controller waits for the computer’s first word, so 3 is right for it.</p>
+<p><code>persona.py</code> compiles one of HIDMaestro’s profiles into a file, and <code>persona.c</code> presents that file through Raw Gadget. This shows what a computer makes of a profile when no PadForge is involved. On the computer’s side, <code>list-nodes.ps1</code> lists what Windows made of the device, <code>sdl-watch.py</code> prints what SDL reads and sends rumble, <code>hid-watch.py</code> counts raw reports, <code>haptic-watch.py</code> plays forces and <code>midi-watch.py</code> prints MIDI messages.</p>
+<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
+<p>A Raspberry Pi 400 has presented controllers through the bridge to one computer with Windows 11: one Xbox, one PlayStation, one Nintendo and one Extended controller, two <strong>Nintendo Switch Pro Controller</strong> as one device, two <strong>DualSense (PS5): Full</strong> as one device, an Extended controller beside a keyboard and a mouse, and the MIDI device. The sound endpoints, several Xbox 360 controllers and PadForge’s own keyboard and mouse have run only with the Pi’s own Linux as the computer. A sleeping computer and the return of a controller that did not fit have run only with a stand-in for the port. More than two game controllers on a real cable have not been tried.</p>
+<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../virtual-controllers-internals/">Virtual Controllers Internals</a>: where the descriptors and reports come from.</li>
+<li><a href="../../guides/several-controllers/">Several controllers on one cable</a>: the same limits for the person who plays.</li>
+<li><a href="../installer-internals/">Installer Internals</a>: the kernel module and the line in <code>config.txt</code>.</li>
+<li><a href="../services-and-rights/">Services and Rights</a>: the user <code>_padforge</code>, its groups and its limits.</li>
+<li><a href="../logs-and-diagnostics/">Logs and Diagnostics</a>: the other lines of the log.</li>
+</ul>
+
+
+
+  <nav class="pf-next" aria-label="Previous and next page">
+    
+      <a class="pf-next__link pf-next__link--previous" href="../virtual-controllers-internals/" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">Virtual Controllers Internals</span>
+      </a>
+    
+    
+      <a class="pf-next__link pf-next__link--next" href="../device-outputs-internals/" rel="next">
+        <span class="pf-next__way">Next</span>
+        <span class="pf-next__title">Outputs to Devices</span>
+      </a>
+    
+  </nav>
+
+
+  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  <div class="pf-foot md-grid">
+    <div class="pf-foot__columns">
+      <div class="pf-foot__brand">
+        <img src="../../assets/images/mark.png" alt="" width="32" height="32">
+        <p>Any input. Any controller.<br>Any screen.</p>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul>
+          <li><a href="/">PadForge for Windows</a></li>
+          <li><a href="/embedded/">PadForge Embedded</a></li>
+          <li><a href="/specs.html">Specifications</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../../">Documentation</a></li>
+          <li><a href="../../">Embedded documentation</a></li>
+          <li><a href="../../faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a></li>
+          <li><a href="https://github.com/hifihedgehog/PadForge-Embedded/issues">Issues</a></li>
+          <li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li>
+          <li><a href="https://hidmaestro.org">HIDMaestro</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pf-foot__fine">
+      
+        <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Powered by <a href="https://hidmaestro.org">HIDMaestro</a>.</p>
+      
+        <p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p>
+      
+        <p>The 3D controllers in the pictures and films are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      
+        <p>All other product names and designs belong to their owners. None of these companies makes or endorses PadForge.</p>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+      
+    
+  </body>
+</html>

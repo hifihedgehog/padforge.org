@@ -1,0 +1,5109 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How the Pi asks a PC for its screen, receives the picture and the sound and shows them, and sends controllers, keyboard, mouse and touch back.">
+      
+      
+      
+        <link rel="canonical" href="https://padforge.org/docs/embedded/reference/remote-play-receiver/">
+      
+      
+        <link rel="prev" href="../display-internals/">
+      
+      
+        <link rel="next" href="../video-decoder-internals/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/mark.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    <title>Remote Play Receiver - PadForge Embedded</title>
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205h16v2H4zm0%204h16v2H4zm0%204h16v2H4zm0%204h10v2H4z%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2011h3v2h-3zM1%2011h3v2H1zM13%201v3h-2V1zM4.92%203.5l2.13%202.14-1.42%201.41L3.5%204.93zm12.03%202.13%202.12-2.13%201.43%201.43-2.13%202.12zM12%206a6%206%200%200%201%206%206c0%202.22-1.21%204.16-3%205.2V19a1%201%200%200%201-1%201h-4a1%201%200%200%201-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6%206%200%200%201%206-6m2%2015v1a1%201%200%200%201-1%201h-2a1%201%200%200%201-1-1v-1zm-3-3h2v-2.13c1.73-.44%203-2.01%203-3.87a4%204%200%200%200-4-4%204%204%200%200%200-4%204c0%201.86%201.27%203.43%203%203.87z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%202%206.5%202%2012s4.5%2010%2010%2010%2010-4.5%2010-10S17.5%202%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m4.59-12.42L10%2014.17l-2.59-2.58L6%2013l4%204%208-8z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2018h2v-2h-2zm1-16A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-14a4%204%200%200%200-4%204h2a2%202%200%200%201%202-2%202%202%200%200%201%202%202c0%202-3%201.75-3%205h2c0-2.25%203-2.5%203-5a4%204%200%200%200-4-4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%201%2021h22M12%206l7.53%2013H4.47M11%2010v4h2v-4m-2%206v2h2v-2%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18C6.47%202%202%206.47%202%2012s4.47%2010%2010%2010%2010-4.47%2010-10S17.53%202%2012%202m2.59%206L12%2010.59%209.41%208%208%209.41%2010.59%2012%208%2014.59%209.41%2016%2012%2013.41%2014.59%2016%2016%2014.59%2013.41%2012%2016%209.41z%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.27%203%203%208.27v7.46L8.27%2021h7.46C17.5%2019.24%2021%2015.73%2021%2015.73V8.27L15.73%203M9.1%205h5.8L19%209.1v5.8L14.9%2019H9.1L5%2014.9V9.1m6%205.9h2v2h-2zm0-8h2v6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%208h-2.81c-.45-.8-1.07-1.5-1.82-2L17%204.41%2015.59%203l-2.17%202.17a6%206%200%200%200-2.83%200L8.41%203%207%204.41%208.62%206c-.75.5-1.36%201.21-1.81%202H4v2h2.09c-.06.33-.09.66-.09%201v1H4v2h2v1c0%20.34.03.67.09%201H4v2h2.81A5.99%205.99%200%200%200%2015%2020.18c.91-.52%201.67-1.28%202.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4%207a4%204%200%200%201-4%204%204%204%200%200%201-4-4v-4a4%204%200%200%201%204-4%204%204%200%200%201%204%204zm-2-5v2h-4v-2zm-4%204h4v2h-4z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1c0-.21-.07-.41-.18-.57L13%208.35V4h-2v4.35L5.18%2018.43c-.11.16-.18.36-.18.57m1%203a3%203%200%200%201-3-3c0-.6.18-1.16.5-1.63L9%207.81V6a1%201%200%200%201-1-1V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v1a1%201%200%200%201-1%201v1.81l5.5%209.56c.32.47.5%201.03.5%201.63a3%203%200%200%201-3%203zm7-6%201.34-1.34L16.27%2018H7.73l2.66-4.61zm-.5-4a.5.5%200%200%201%20.5.5.5.5%200%200%201-.5.5.5.5%200%200%201-.5-.5.5.5%200%200%201%20.5-.5%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2017h3l2-4V7h-6v6h3M6%2017h3l2-4V7H5v6h3z%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+    
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+    
+    <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PadForge">
+  <meta property="og:title" content="Remote Play Receiver - PadForge Embedded">
+  <meta property="og:description" content="How the Pi asks a PC for its screen, receives the picture and the sound and shows them, and sends controllers, keyboard, mouse and touch back.">
+  <meta property="og:url" content="https://padforge.org/docs/embedded/reference/remote-play-receiver/">
+  <meta property="og:image" content="https://padforge.org/assets/social/embedded.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A small computer on a dark desk, one glowing cable running from it to a PC. PadForge on a Pi. Nothing on your PC.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://padforge.org/assets/social/embedded.jpg">
+  <meta name="twitter:image:alt" content="A small computer on a dark desk, one glowing cable running from it to a PC. PadForge on a Pi. Nothing on your PC.">
+  
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#remote-play-receiver" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="PadForge home"><img src="../../assets/images/mark.png" alt="" width="28" height="28"></a>
+    <div class="pf-switch" role="group" aria-label="Documentation for">
+  
+    <a class="pf-switch__part" href="../../../reference/remote-play-internals/"><span class="pf-switch__more">PadForge for </span>Windows</a>
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge </span>Embedded</span>
+  
+</div>
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      <span class="pf-search-pill__text">Search the Embedded docs</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
+    </label>
+    <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Loading the pages
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+    <a class="pf-site-link pf-site-link--docs" href="../../" aria-current="true">Documentation</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/PadForge-Embedded/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../start/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../features/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../devices/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Devices
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../troubleshooting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Technical Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation for</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
+    <div class="pf-switch" role="group" aria-label="Documentation for">
+  
+    <a class="pf-switch__part" href="../../../reference/remote-play-internals/"><span class="pf-switch__more">PadForge for </span>Windows</a>
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge </span>Embedded</span>
+  
+</div>
+  </div>
+  <label class="md-nav__title" for="__drawer">PadForge Embedded</label>
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_2" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../start/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Start
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0" aria-label="Pages of Start">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Start">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Start
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/installation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-start/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First Start
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Your First Controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/five-minute-remap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    A Five-Minute Remap
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../guides/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Guides
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0" aria-label="Pages of Guides">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Guides">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          Guides
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_2" >
+      
+        <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Around the Pi
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Around the Pi">
+        <label class="md-nav__title" for="__nav_3_2">
+          <span class="md-nav__icon md-icon"></span>
+          Around the Pi
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/bluetooth/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pair over Bluetooth
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/several-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Several controllers on one cable
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/play-on-a-tv/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Play your PC on a TV
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/play-in-a-browser/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Play your PC in a browser
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/set-up-at-the-display/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set up at the display
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/moving-and-recovery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Another network, a lost code
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_3" >
+      
+        <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Bring your setup
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Bring your setup">
+        <label class="md-nav__title" for="__nav_3_3">
+          <span class="md-nav__icon md-icon"></span>
+          Bring your setup
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/from-windows/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Coming from PadForge on Windows
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/steam-workshop-import/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Import a Steam config
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/profile-import/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Import from reWASD, DS4Windows and DSX
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/starter-profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Start from a starter profile
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_4" >
+      
+        <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Controls and profiles
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Controls and profiles">
+        <label class="md-nav__title" for="__nav_3_4">
+          <span class="md-nav__icon md-icon"></span>
+          Controls and profiles
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/gyro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Motion aiming (Gyro)
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/macros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Macros
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/shift-layers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Shift Layers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/menus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Menus
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Profiles
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/steering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steering with any stick
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/accessibility/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Screen readers and the keyboard
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_5" >
+      
+        <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Phones and other PCs
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Phones and other PCs">
+        <label class="md-nav__title" for="__nav_3_5">
+          <span class="md-nav__icon md-icon"></span>
+          Phones and other PCs
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/web-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Phone as a controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/remote-link/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Link
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../features/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Features
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0" aria-label="Pages of Features">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Features">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Features
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/remote-play/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Play
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_3" >
+      
+        <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    On the page
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="On the page">
+        <label class="md-nav__title" for="__nav_4_3">
+          <span class="md-nav__icon md-icon"></span>
+          On the page
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/the-page/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Page
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/home/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/devices/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/controller-slots/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Slots
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/virtual-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Virtual Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/network/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Network
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/settings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/themes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Themes
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/updates/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Updates
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/controller-database/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Database
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/problem-recorder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Problem Recorder
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_4" >
+      
+        <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Mapping
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Mapping">
+        <label class="md-nav__title" for="__nav_4_4">
+          <span class="md-nav__icon md-icon"></span>
+          Mapping
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/mappings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Button and Axis Mappings
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/visualization/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2D and 3D Visualization
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/stick-deadzones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Stick Deadzones
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/trigger-deadzones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Trigger Deadzones
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/input-precision/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Input Precision
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Test Controller and Replay
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_5" >
+      
+        <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Rumble and haptics
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Rumble and haptics">
+        <label class="md-nav__title" for="__nav_4_5">
+          <span class="md-nav__icon md-icon"></span>
+          Rumble and haptics
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/force-feedback/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Force Feedback
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/adaptive-triggers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adaptive Triggers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/impulse-triggers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Impulse Triggers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/bass-shakers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bass Shakers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_6" >
+      
+        <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Wheels and steering
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Wheels and steering">
+        <label class="md-nav__title" for="__nav_4_6">
+          <span class="md-nav__icon md-icon"></span>
+          Wheels and steering
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/wheel/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheels
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/wheel-centering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheel Centering
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/mouse-steering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mouse Steering
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_7" >
+      
+        <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Motion and touch
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Motion and touch">
+        <label class="md-nav__title" for="__nav_4_7">
+          <span class="md-nav__icon md-icon"></span>
+          Motion and touch
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/touchpad/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touchpad
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/head-tracking/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Head Tracking
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/headset-motion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Headset Head Tracking
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/motion-server/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Motion Server
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_8" >
+      
+        <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Lights and sound
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Lights and sound">
+        <label class="md-nav__title" for="__nav_4_8">
+          <span class="md-nav__icon md-icon"></span>
+          Lights and sound
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/lighting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lighting
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/peripherals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mice, Keyboards and Vendor Rows
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/keyboard-screens/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboard Screens
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/controller-audio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Audio
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_9" >
+      
+        <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    At the display
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="At the display">
+        <label class="md-nav__title" for="__nav_4_9">
+          <span class="md-nav__icon md-icon"></span>
+          At the display
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/the-display/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Display
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/overlays/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overlays
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/screen-overlay/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Screen Overlay
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/connection-overlays/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Connection Overlays
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/crosshair/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Crosshair
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/magnifier/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Magnifier
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/touch-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touch Controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_10" >
+      
+        <label class="md-nav__link" for="__nav_4_10" id="__nav_4_10_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    More inputs
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="More inputs">
+        <label class="md-nav__title" for="__nav_4_10">
+          <span class="md-nav__icon md-icon"></span>
+          More inputs
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/nfc-tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    NFC Tags
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/voice-macros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Voice Macros
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/midi-input/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MIDI Input
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/analog-keyboards/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analog Keyboards
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/bliss-box/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bliss-Box Adapters
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/flydigi-apex/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flydigi Apex Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/novint-falcon/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Novint Falcon
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/twitch-chat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Twitch Chat
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/game-telemetry/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Game Telemetry
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_5" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../devices/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0" aria-label="Pages of Devices">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_5">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/raspberry-pi/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Raspberry Pi Boards
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/supported/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Supported Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/dualshock-3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DualShock 3
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/ps-move/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PlayStation Move
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/spacemouse/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SpaceMouse
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/wii-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wii Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FAQ
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8" checked>
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Technical Reference
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_8" id="__nav_8_label"  aria-label="Pages of Technical Reference">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Technical Reference">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Technical Reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_2" >
+      
+        <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Architecture">
+        <label class="md-nav__title" for="__nav_8_2">
+          <span class="md-nav__icon md-icon"></span>
+          Architecture
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture-overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Architecture Overview
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-layer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Windows Layer
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings-and-files/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings and Files
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../logs-and-diagnostics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Logs and Diagnostics
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build-and-publish/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Build and Publish
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_3" >
+      
+        <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Input and controllers
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Input and controllers">
+        <label class="md-nav__title" for="__nav_8_3">
+          <span class="md-nav__icon md-icon"></span>
+          Input and controllers
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../input-path/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Input Path
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../device-readers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Device Readers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bluetooth-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bluetooth Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../virtual-controllers-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Virtual Controllers Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usb-bridge-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    USB Bridge Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../device-outputs-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Outputs to Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_4" >
+      
+        <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    The page and the display
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="The page and the display">
+        <label class="md-nav__title" for="__nav_8_4">
+          <span class="md-nav__icon md-icon"></span>
+          The page and the display
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../page-server-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Page Server Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../page-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Page’s Code
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../display-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Display Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_5" checked>
+      
+        <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Picture and sound
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Picture and sound">
+        <label class="md-nav__title" for="__nav_8_5">
+          <span class="md-nav__icon md-icon"></span>
+          Picture and sound
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
+          
+  
+  <span class="md-ellipsis">
+    Remote Play Receiver
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active" aria-current="page">
+        
+  
+  <span class="md-ellipsis">
+    Remote Play Receiver
+  </span>
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-and-linking-a-pc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding and linking a PC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The messages
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The messages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-request-to-the-first-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the request to the first picture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-card-on-the-pc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The card on the PC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-a-request-stands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where a request stands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codecs-and-payload-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Codecs and payload types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-datagrams-of-a-stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The datagrams of a stream
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-packets-to-a-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From packets to a picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lost-packets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lost packets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jitter-and-the-displays-refresh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jitter and the display&rsquo;s refresh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quality-and-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quality and rate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The sound
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-browser-on-the-pis-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A browser on the Pi&rsquo;s page
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A browser on the Pi’s page">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-pi-passes-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the Pi passes on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-browser-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the browser does
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#touch-mouse-and-keyboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Touch, mouse and keyboard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Touch, mouse and keyboard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the display
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-a-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From a browser
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controllers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controllers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-ends-the-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What ends the picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#watching-it-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watching it work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-has-been-tried" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What has been tried
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video-decoder-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Video Decoder Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sound-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sound Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_6" >
+      
+        <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Network and services
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Network and services">
+        <label class="md-nav__title" for="__nav_8_6">
+          <span class="md-nav__icon md-icon"></span>
+          Network and services
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-services-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Network Services Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup-network-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Setup Network Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services-and-rights/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Services and Rights
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_7" >
+      
+        <label class="md-nav__link" for="__nav_8_7" id="__nav_8_7_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Card, installer and updates
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Card, installer and updates">
+        <label class="md-nav__title" for="__nav_8_7">
+          <span class="md-nav__icon md-icon"></span>
+          Card, installer and updates
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../card-image-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Card Image Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installer-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installer Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../updates-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Updates and Recovery Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+  </ul>
+  
+  <div class="pf-drawer-foot">
+    <a href="/">padforge.org</a>
+    <a href="/press/">Press</a>
+    <a href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/PadForge-Embedded/releases/latest">Download</a>
+  </div>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-and-linking-a-pc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding and linking a PC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The messages
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The messages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-request-to-the-first-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the request to the first picture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-card-on-the-pc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The card on the PC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-a-request-stands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where a request stands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codecs-and-payload-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Codecs and payload types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-datagrams-of-a-stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The datagrams of a stream
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-packets-to-a-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From packets to a picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lost-packets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lost packets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jitter-and-the-displays-refresh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jitter and the display&rsquo;s refresh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quality-and-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quality and rate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The sound
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-browser-on-the-pis-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A browser on the Pi&rsquo;s page
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A browser on the Pi’s page">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-pi-passes-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the Pi passes on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-browser-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the browser does
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#touch-mouse-and-keyboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Touch, mouse and keyboard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Touch, mouse and keyboard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the display
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-a-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From a browser
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controllers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controllers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-ends-the-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What ends the picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#watching-it-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watching it work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-has-been-tried" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What has been tried
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+  <nav class="md-path" aria-label="Breadcrumb">
+    <ol class="md-path__list">
+      
+        
+        
+          <li class="md-path__item"><a href="../" class="md-path__link">Technical Reference</a></li>
+        
+      
+        
+        
+          <li class="md-path__item"><span class="pf-path__group">Picture and sound</span></li>
+        
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+<h1 id="remote-play-receiver">Remote Play Receiver<a class="headerlink" href="#remote-play-receiver" title="Permanent link">¶</a></h1>
+<p class="pf-lede">How the Pi asks a PC for its screen, receives the picture and the sound and shows them, and sends controllers, keyboard, mouse and touch back.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#finding-and-linking-a-pc">Finding and linking a PC</a></li><li><a href="#the-messages">The messages</a></li><li><a href="#where-a-request-stands">Where a request stands</a></li><li><a href="#codecs-and-payload-types">Codecs and payload types</a></li><li><a href="#the-datagrams-of-a-stream">The datagrams of a stream</a></li><li><a href="#from-packets-to-a-picture">From packets to a picture</a></li><li><a href="#lost-packets">Lost packets</a></li><li><a href="#jitter-and-the-displays-refresh">Jitter and the display’s refresh</a></li><li><a href="#quality-and-rate">Quality and rate</a></li><li><a href="#the-sound">The sound</a></li><li><a href="#a-browser-on-the-pis-page">A browser on the Pi’s page</a></li><li><a href="#touch-mouse-and-keyboard">Touch, mouse and keyboard</a></li><li><a href="#controllers">Controllers</a></li><li><a href="#what-ends-the-picture">What ends the picture</a></li><li><a href="#watching-it-work">Watching it work</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p>A PC encodes its screen and streams it. The Pi decodes the stream and shows it on the display at its HDMI port. When a browser on the Pi’s page watches, the browser decodes, and the picture and the sound go from the PC to the browser without passing the Pi.</p>
+<p>What a user sees and sets is on <a href="../../features/remote-play/">Remote Play</a>.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2 3" style='--c2:"At the display";--c3:"In a browser"'>
+<thead>
+<tr>
+<th></th>
+<th>At the display</th>
+<th>In a browser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who asks the PC</td>
+<td><code>LinkWatch</code> on the Pi</td>
+<td>The page <code>play.html</code>, through the Pi</td>
+</tr>
+<tr>
+<td>Picture and sound</td>
+<td>From the PC to the Pi, in sealed datagrams of Remote Link</td>
+<td>From the PC to the browser, over WebRTC</td>
+</tr>
+<tr>
+<td>Who decodes</td>
+<td>The Pi’s video decoder</td>
+<td>The browser</td>
+</tr>
+<tr>
+<td>Touch, mouse and keyboard</td>
+<td>To the PC, inside the stream’s datagrams</td>
+<td>To the Pi, and from there to the PC over Remote Link</td>
+</tr>
+<tr>
+<td>Controllers</td>
+<td>Over Remote Link, as shared devices</td>
+<td>The same, and the pad on the page is one more device of the Pi</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">¶</a></h2>
+<p>Paths without a folder are in <code>tools/box/model/screen</code> of PadForge Embedded. Paths that begin with <code>PadForge.</code> are in PadForge’s own source.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>File</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="pf-long">PadForge.<wbr/>Engine/<wbr/>RemoteLink/</code></td>
+<td>The link itself: finding, pairing, sealed datagrams. <code>LinkServer.<wbr/>RemotePlay.cs</code> carries messages and streams over it</td>
+</tr>
+<tr>
+<td><code class="pf-long">PadForge.<wbr/>Engine/<wbr/>RemotePlay/<wbr/>Link/<wbr/>LinkWatch.cs</code></td>
+<td>One request to watch: its states, its timers and the stream that comes of it</td>
+</tr>
+<tr>
+<td><code>LinkTalk.cs</code>, <code>LinkStream.cs</code>, <code>LinkCarrier.cs</code> in the same folder</td>
+<td>Messages that arrive once and in order, the terms of a stream, and its sealed datagrams</td>
+</tr>
+<tr>
+<td><code>Stream<wbr/>Receiver.cs</code>, <code>SoundQueue.cs</code>, <code>PlayInput.cs</code> there</td>
+<td>Packets to whole pictures, the sound, and touch, mouse and keyboard</td>
+</tr>
+<tr>
+<td><code>LinkPlay.cs</code></td>
+<td>Ties a request to the display: the queue of pictures, the size and the rate to ask for</td>
+</tr>
+<tr>
+<td><code>StreamClient.cs</code></td>
+<td>Picks the PC, draws the pages, says <code>ask</code> and hears what the PC says</td>
+</tr>
+<tr>
+<td><code>BoxScreen.cs</code></td>
+<td>Feeds the decoder and shows its pictures</td>
+</tr>
+<tr>
+<td><code>ScreenSound.cs</code></td>
+<td>Plays the sound</td>
+</tr>
+<tr>
+<td><code>TouchDesk.cs</code>, <code>KeyDesk.cs</code>, <code>ScreenPads.cs</code></td>
+<td>Fingers, keyboards and mice, controllers</td>
+</tr>
+<tr>
+<td><code>BoxPlay.cs</code>, <code>PlayTalk.cs</code>, <code>PageInput.cs</code> in <code>tools/box/model</code></td>
+<td>A browser that watches a PC through the Pi</td>
+</tr>
+<tr>
+<td><code>PageRoot.<wbr/>RemotePlay.cs</code> there, <code class="pf-long">tools/<wbr/>box/<wbr/>web/<wbr/>pages/<wbr/>extras-remoteplay.js</code></td>
+<td>The page <strong>Remote Play</strong></td>
+</tr>
+<tr>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>WebAssets/<wbr/>play.html</code> with <code>js/play_*.js</code></td>
+<td>The page that a browser watches on</td>
+</tr>
+<tr>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Services/<wbr/>RemotePlay/</code></td>
+<td>The PC’s side</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>tools/<wbr/>box/<wbr/>model/<wbr/>engine-linux</code> compiles <code>PadForge.Engine</code> for Linux. <code>LinkWatch</code>, <code>StreamReceiver</code> and <code>SoundQueue</code> are therefore the same classes that show a linked PC in a window of PadForge on Windows. One replacement matters here. <code>SendNow.cs</code> sends with <code>MSG_DONTWAIT</code>, so a datagram that finds the socket’s buffer full is dropped, and the sending thread never waits.</p>
+<hr/>
+<h2 id="finding-and-linking-a-pc">Finding and linking a PC<a class="headerlink" href="#finding-and-linking-a-pc" title="Permanent link">¶</a></h2>
+<p>Every PadForge with Remote Link on sends a short broadcast to UDP port 27501 every 2 seconds. It holds the port of the link, the fingerprint of the sender’s key and the sender’s name. A sender that has been silent for 10 seconds leaves the list of devices nearby.</p>
+<p>A link begins with a handshake over TCP and goes on with sealed datagrams over UDP. Both use port 27500 unless <strong>Remote Link Port</strong> says another. At the first contact both sides show the same six digits, and somebody presses <strong>Pair</strong> on each. The steps are on <a href="../../guides/remote-link/">Remote Link</a>.</p>
+<p>In the handshake each side also says what it can do. One byte of that is its version of Remote Play, which is 1. Only if both sides have one can they talk about watching. This decides whether the Pi’s page puts <strong>Ready</strong> beside a connected PC or says that it needs PadForge 7. Whether Remote Play is turned on there shows only in the answer to a request.</p>
+<p>A linked PC that asks to watch the Pi gets the answer <code>noScreen</code>, because the Pi streams nothing.</p>
+<hr/>
+<h2 id="the-messages">The messages<a class="headerlink" href="#the-messages" title="Permanent link">¶</a></h2>
+<p>Messages about watching are JSON text inside the link’s sealed datagrams. A datagram can get lost, so <code>LinkTalk</code> sends each message again every 500 milliseconds until the other side has heard it. After 10 times it takes the other side for gone. The last message of a request goes out up to 40 times. A message may have 32 KB, and a long one goes in pieces of 1,176 bytes.</p>
+<p>The Pi speaks first:</p>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="s2">"ask"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"Living Room Pi"</span><span class="p">,</span><span class="w"> </span><span class="nt">"viewer"</span><span class="p">:</span><span class="s2">"display"</span><span class="p">,</span><span class="w"> </span><span class="nt">"controllers"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"view"</span><span class="p">:{</span><span class="nt">"quality"</span><span class="p">:</span><span class="s2">"balanced"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sound"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"display"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nt">"pointer"</span><span class="p">:</span><span class="mi">1</span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"stream"</span><span class="p">:{</span><span class="nt">"width"</span><span class="p">:</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="nt">"height"</span><span class="p">:</span><span class="mi">1080</span><span class="p">,</span><span class="w"> </span><span class="nt">"rate"</span><span class="p">:</span><span class="mi">60</span><span class="p">,</span>
+<span class="w">           </span><span class="nt">"codecs"</span><span class="p">:[{</span><span class="nt">"codec"</span><span class="p">:</span><span class="s2">"hevc"</span><span class="p">,</span><span class="w"> </span><span class="nt">"width"</span><span class="p">:</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="nt">"height"</span><span class="p">:</span><span class="mi">1080</span><span class="p">},</span>
+<span class="w">                     </span><span class="p">{</span><span class="nt">"codec"</span><span class="p">:</span><span class="s2">"h264"</span><span class="p">,</span><span class="w"> </span><span class="nt">"width"</span><span class="p">:</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="nt">"height"</span><span class="p">:</span><span class="mi">1080</span><span class="p">}],</span>
+<span class="w">           </span><span class="nt">"slot"</span><span class="p">:</span><span class="mi">7</span><span class="p">}}</span>
+</code></pre></div>
+<p>Once it is allowed, the PC says (some fields are left out here):</p>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="s2">"allowed"</span><span class="p">,</span><span class="w"> </span><span class="nt">"input"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"pc"</span><span class="p">:</span><span class="s2">"Gaming PC"</span><span class="p">,</span><span class="w"> </span><span class="nt">"resume"</span><span class="p">:</span><span class="s2">"..."</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"displays"</span><span class="p">:[{</span><span class="nt">"id"</span><span class="p">:</span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"width"</span><span class="p">:</span><span class="mi">2560</span><span class="p">,</span><span class="w"> </span><span class="nt">"height"</span><span class="p">:</span><span class="mi">1440</span><span class="p">,</span><span class="w"> </span><span class="nt">"main"</span><span class="p">:</span><span class="kc">true</span><span class="p">}],</span>
+<span class="w"> </span><span class="nt">"stream"</span><span class="p">:{</span><span class="nt">"slot"</span><span class="p">:</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="nt">"salt"</span><span class="p">:</span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"video"</span><span class="p">:</span><span class="mi">1804289383</span><span class="p">,</span><span class="w"> </span><span class="nt">"repair"</span><span class="p">:</span><span class="mi">846930886</span><span class="p">,</span><span class="w"> </span><span class="nt">"audio"</span><span class="p">:</span><span class="mi">1681692777</span><span class="p">}}</span>
+</code></pre></div>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="3" style='--c2:"From";--c3:"What it says"'>
+<thead>
+<tr>
+<th>Message</th>
+<th>From</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ask</code></td>
+<td>The Pi</td>
+<td>Who watches, what was picked in the menu, how large a picture and how many a second it wants, and which codecs it decodes. <code>slot</code> is the number that the Pi wants in front of each datagram of the stream</td>
+</tr>
+<tr>
+<td><code>waiting</code></td>
+<td>The PC</td>
+<td>A card asks somebody there. <code>seconds</code> is how long it waits</td>
+</tr>
+<tr>
+<td><code>allowed</code></td>
+<td>The PC</td>
+<td>The terms of the stream, the PC’s displays, and in <code>input</code> whether the Pi may control the PC</td>
+</tr>
+<tr>
+<td><code>view</code></td>
+<td>The Pi</td>
+<td>Another pick, another size or rate, or a shorter list of codecs</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>The PC</td>
+<td>Somebody there gave or took back the control</td>
+</tr>
+<tr>
+<td><code>held</code></td>
+<td>The PC</td>
+<td>Windows shows its lock screen or a security prompt, and no program may see those</td>
+</tr>
+<tr>
+<td><code>ended</code></td>
+<td>The PC</td>
+<td>It is over. <code>why</code> is a word from <a href="#what-ends-the-picture">the last table</a>, and <code>seconds</code> a wait or the length of a pause</td>
+</tr>
+<tr>
+<td><code>leave</code></td>
+<td>The Pi</td>
+<td>The Pi stops watching</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>waiting</code> and <code>allowed</code> carry a token in <code>resume</code>. The Pi sends it along when it asks again after a break, and the PC goes on without another card.</p>
+<h3 id="from-the-request-to-the-first-picture">From the request to the first picture<a class="headerlink" href="#from-the-request-to-the-first-picture" title="Permanent link">¶</a></h3>
+<ol>
+<li>The Pi takes a free stream number from 0 to 255 and says <code>ask</code>.</li>
+<li>The PC decides by its settings, or shows its card and says <code>waiting</code>.</li>
+<li>After <strong>Allow</strong> the PC says <code>allowed</code> with the terms of the stream.</li>
+<li>The Pi works out the key of the stream, opens its receiver and confirms the message.</li>
+<li>The PC has heard the confirmation and starts to send. Before that the Pi could not open a packet.</li>
+<li>The receiver waits for a key picture, which needs no other picture. With the first one the state is <code>Watching</code>.</li>
+</ol>
+<h3 id="the-card-on-the-pc">The card on the PC<a class="headerlink" href="#the-card-on-the-pc" title="Permanent link">¶</a></h3>
+<p><code>RemotePlaySessions.cs</code> on the PC goes through these questions in order. The first one that applies decides.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is Remote Play off?</td>
+<td><code>off</code></td>
+</tr>
+<tr>
+<td>Did somebody press <strong>Stop</strong> there while the Pi was away?</td>
+<td><code>stopped</code></td>
+</tr>
+<tr>
+<td>Does this viewer watch already, or is its place still kept? The PC knows it by the token, or by the Pi’s fingerprint and <code>viewer</code></td>
+<td>It goes on without a card</td>
+</tr>
+<tr>
+<td>Is Remote Play paused?</td>
+<td><code>paused</code></td>
+</tr>
+<tr>
+<td>Is the Pi set to <strong>Never Allow</strong>?</td>
+<td><code>blocked</code></td>
+</tr>
+<tr>
+<td>Is a card for this viewer up already?</td>
+<td>The request takes over that card</td>
+</tr>
+<tr>
+<td>Do four devices watch?</td>
+<td><code>full</code></td>
+</tr>
+<tr>
+<td>Is the Pi set to <strong>Always Allow</strong>?</td>
+<td>It starts without a card</td>
+</tr>
+<tr>
+<td>Was the answer no a short time ago?</td>
+<td><code>tooSoon</code></td>
+</tr>
+<tr>
+<td>Are three cards up?</td>
+<td><code>busy</code></td>
+</tr>
+<tr>
+<td>None of these</td>
+<td>A card, for 60 seconds</td>
+</tr>
+</tbody>
+</table></div>
+<p>After a no, the Pi has to wait 30 seconds before it may ask again. Each further no doubles the wait, up to 32 minutes. A card that nobody answered counts as a no from the second one on. A yes ends the count, and so does an hour after the last wait.</p>
+<p><strong>Let It Control This PC Too</strong> on the card becomes <code>input</code> in the message. Without it the PC takes no touch, no mouse and no keyboard from the Pi. Controllers play either way. That right counts for the whole Pi: for its display and for every browser that comes through it. So does an answer with <strong>Remember for This Device</strong>. Without it, each browser and the display get a card of their own.</p>
+<hr/>
+<h2 id="where-a-request-stands">Where a request stands<a class="headerlink" href="#where-a-request-stands" title="Permanent link">¶</a></h2>
+<p><code>LinkWatch</code> has no thread of its own. The thread <code>box screen</code> calls its <code>Tick</code> every 5 milliseconds while a stream runs and every 100 otherwise.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="2" style='--c3:"At the display"'>
+<thead>
+<tr>
+<th>State</th>
+<th>What it means</th>
+<th>At the display</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Unlinked</code></td>
+<td>The PC is not connected. The request goes out as soon as it is</td>
+<td><strong>Connecting</strong>, after 5 seconds <strong>No Answer Yet</strong></td>
+</tr>
+<tr>
+<td><code>Unsupported</code></td>
+<td>The PC’s PadForge does not know Remote Play</td>
+<td><strong>PadForge 7 Is Needed</strong></td>
+</tr>
+<tr>
+<td><code>Searching</code></td>
+<td>The two reach each other through a relay alone, and a direct way is looked for</td>
+<td><strong>Connecting</strong>, with a line about a direct connection</td>
+</tr>
+<tr>
+<td><code>NoPath</code></td>
+<td>That search has gone on for 10 seconds. It goes on</td>
+<td><strong>No Direct Connection</strong></td>
+</tr>
+<tr>
+<td><code>Asking</code></td>
+<td>The request is on its way. Without an answer in 10 seconds it starts anew</td>
+<td><strong>Connecting</strong>, after 5 seconds <strong>No Answer Yet</strong></td>
+</tr>
+<tr>
+<td><code>Waiting</code></td>
+<td>The card is up on the PC</td>
+<td><strong>Allow It on</strong> and the PC’s name</td>
+</tr>
+<tr>
+<td><code>Starting</code></td>
+<td>Allowed, and no picture yet. Without a packet in 5 seconds it starts anew</td>
+<td><strong>Starting the Picture</strong>, or <strong>Waiting for Windows</strong></td>
+</tr>
+<tr>
+<td><code>Watching</code></td>
+<td>Pictures come, or would if the PC’s screen changed</td>
+<td>The picture, or <strong>Waiting for Windows</strong> over it</td>
+</tr>
+<tr>
+<td><code>Interrupted</code></td>
+<td>Nothing has come for a second</td>
+<td><strong>Reconnecting</strong></td>
+</tr>
+<tr>
+<td><code>Ended</code></td>
+<td>It is over</td>
+<td>The reason</td>
+</tr>
+</tbody>
+</table></div>
+<p>Once a picture has been on the display, every state but <code>Waiting</code>, <code>Watching</code> and <code>Ended</code> shows <strong>Reconnecting</strong> over it.</p>
+<p>A PC whose screen stands still sends no picture, but it reports every 250 milliseconds. A second without a packet therefore means that the way is broken. After 2 seconds the Pi asks again, and then every 2 seconds at most. It goes on for 2 minutes, and the PC keeps the place for as long.</p>
+<p>A stream never goes through a relay, because a picture there would stand in front of the controllers and the rumble. The PC does not show its card before there is a direct way. If there is none, the Pi sends the PC its own addresses at once, so that both can try for one. The link repeats that every 15 seconds by itself.</p>
+<hr/>
+<h2 id="codecs-and-payload-types">Codecs and payload types<a class="headerlink" href="#codecs-and-payload-types" title="Permanent link">¶</a></h2>
+<p>The Pi sends the list of what it decodes, the best first, each with 1920x1080 as the largest picture. <code>StreamHost.Codecs</code> makes it from HEVC and H.264 and leaves out a codec whose decoder is missing. It looks for the decoders’ device files, <code>/dev/video19</code> for HEVC and <code>/dev/video10</code> for H.264.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Board</th>
+<th>The list</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raspberry Pi 4 Model B, 400</td>
+<td>HEVC, H.264</td>
+</tr>
+<tr>
+<td>Raspberry Pi 5, 500, 500+</td>
+<td>HEVC</td>
+</tr>
+</tbody>
+</table></div>
+<p>HEVC comes first because its decoder is the faster one.</p>
+<p>What each side does with the list:</p>
+<ul>
+<li>The PC encodes HEVC if it is first in the list and the PC’s graphics card has an encoder for it.</li>
+<li>Otherwise the PC encodes H.264, in the graphics card or on the processor.</li>
+<li>A viewer that lists HEVC alone gets HEVC or nothing. The PC then ends the stream with <code>failed</code>. The Pi’s display then says that the PC could not encode HEVC (<code>noHevc</code>).</li>
+<li>A PadForge 7 that knows no list sends H.264 in any case. A board that takes HEVC alone ends the stream at the first such picture and says that the PC needs a newer PadForge (<code>oldPadForge</code>).</li>
+<li>If the Pi’s HEVC decoder fails, the Pi takes HEVC off the list and says so in a <code>view</code> message. The PC goes on in H.264 with a key picture. Pictures in HEVC that were still on their way are left out for 5 seconds.</li>
+</ul>
+<p>A stream has fixed payload types, so none has to be agreed on.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Payload type</th>
+<th>What it carries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>96</td>
+<td>H.264</td>
+</tr>
+<tr>
+<td>97</td>
+<td>H.264 packets that go out again</td>
+</tr>
+<tr>
+<td>98</td>
+<td>Sound, <code>opus/48000/2</code></td>
+</tr>
+<tr>
+<td>99</td>
+<td>HEVC</td>
+</tr>
+<tr>
+<td>100</td>
+<td>HEVC packets that go out again</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both codecs share one RTP stream, and its packets are counted through. The payload type of a packet alone says which codec it is. The codec changes only at a key picture, and that needs no new request.</p>
+<hr/>
+<h2 id="the-datagrams-of-a-stream">The datagrams of a stream<a class="headerlink" href="#the-datagrams-of-a-stream" title="Permanent link">¶</a></h2>
+<p>A stream is RTP and RTCP, as in WebRTC, inside sealed datagrams of Remote Link.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>0xD1</code>, the mark of a stream’s datagram</td>
+</tr>
+<tr>
+<td>1</td>
+<td>The stream’s number at the receiver</td>
+</tr>
+<tr>
+<td>2 to 5</td>
+<td>A counter, the low byte first</td>
+</tr>
+<tr>
+<td>6 to 13</td>
+<td>The time of sending in microseconds</td>
+</tr>
+<tr>
+<td>14 and on</td>
+<td>One packet of up to 1,200 bytes, encrypted with ChaCha20-Poly1305, and its tag of 16 bytes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The key is made from the link’s own key and a salt of 32 bytes. Half of the salt is the number that the Pi chose for the request, and half are random bytes from the PC. So every stream has a key of its own. The receiver remembers the last 1,024 counters and takes none twice.</p>
+<p>A key picture of 400 KB arrives in one go. While the Pi watches, the link’s socket therefore has a receive buffer of 2 MiB. Linux caps that buffer at <code>net.core.rmem_max</code>, which the installer raises to 4,194,304. The link’s other datagrams wait in a queue of up to 256 meanwhile, so rumble or a list of devices does not hold up the picture.</p>
+<hr/>
+<h2 id="from-packets-to-a-picture">From packets to a picture<a class="headerlink" href="#from-packets-to-a-picture" title="Permanent link">¶</a></h2>
+<p><code>StreamReceiver</code> sorts packets by their sequence number. A picture is spread over many packets, in the form of RFC 6184 for H.264 and RFC 7798 for HEVC. The last packet of a picture has the marker bit.</p>
+<ol>
+<li>A picture is whole when every packet from the end of the picture before it to its own marker is there.</li>
+<li>The receiver joins the pieces and puts a start code in front of each unit, which is the form that the decoders take.</li>
+<li>The picture goes on at once, in order. A newer key picture that is whole ends the wait for everything before it.</li>
+<li><code>LinkPlay</code> puts it into a queue of up to 64 pictures and wakes the thread <code>box screen</code>.</li>
+<li>That thread feeds the decoder and shows what comes out at the next refresh.</li>
+</ol>
+<p>If the queue is full, the new picture is dropped and a key picture is asked for, since all later ones build on it. The receiver remembers 4,096 packets, which is 0.8 seconds at 50 Mbit/s. Up to 512 of them may be missing at once, and a picture may have 4 MiB.</p>
+<hr/>
+<h2 id="lost-packets">Lost packets<a class="headerlink" href="#lost-packets" title="Permanent link">¶</a></h2>
+<p>A gap in the sequence numbers shows a lost packet. The receiver acts by itself, and the PC repeats what is asked for.</p>
+<ol>
+<li>The Pi asks for the missing packets as soon as a later one shows the gap (a NACK of RFC 4585).</li>
+<li>If the end of a picture is lost, no later packet shows it at first. After about 5 milliseconds without a packet the Pi asks for the next three.</li>
+<li>The PC keeps its last 2,048 packets. It sends each missing one twice, as payload type 97 or 100, with its old number inside.</li>
+<li>Without an answer the Pi asks again. It waits for one round trip and four times the round trip’s variation, or for 5 milliseconds more than the round trip if that is longer.</li>
+<li>A packet that has been missing for 250 milliseconds is given up, on a slow network later. The Pi then asks for a key picture (a PLI), every 300 milliseconds at most, and shows no picture before that one.</li>
+</ol>
+<p>While packets come, the Pi reports every 50 milliseconds which ones arrived and when. On a quiet stream it reports every 250 milliseconds. Each report also carries the Pi’s clock, and the PC sends that back, so the round trip is known before the first loss. The PC ends a stream if it has heard nothing of the Pi for 2 seconds.</p>
+<hr/>
+<h2 id="jitter-and-the-displays-refresh">Jitter and the display’s refresh<a class="headerlink" href="#jitter-and-the-displays-refresh" title="Permanent link">¶</a></h2>
+<p>There is no buffer that evens out the arrival of pictures. A picture goes to the decoder when it is whole, and the display shows the newest decoded one at its next refresh. If two are ready for the same refresh, the older one is never shown.</p>
+<p>The even pace comes from the rate that the Pi asks for:</p>
+<div class="language-text highlight"><pre><span></span><code>rate = refresh rate / (refresh rate / 76, rounded up)
+</code></pre></div>
+<p>This gives 60 pictures a second at 60 Hz, 75 at 75 Hz, 60 at 120 Hz and 72 at 144 Hz. Each picture then stays for the same number of refreshes.</p>
+<p>If pictures come a little too late for a refresh again and again, one of them always waits. <a href="../display-internals/#one-change-for-each-refresh">Display Internals</a> has the rule that lets one go.</p>
+<p>The delay that <strong>Numbers over a Picture</strong> shows is half of the round trip plus the median time from a picture’s last packet to the refresh that showed it. The time that the PC takes to encode is not in it.</p>
+<hr/>
+<h2 id="quality-and-rate">Quality and rate<a class="headerlink" href="#quality-and-rate" title="Permanent link">¶</a></h2>
+<p>The PC sets the size and the rate. The Pi says how much room it has, and the user picks one of three qualities.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--5 pf-table--short pf-table--rows" data-long="" style='--c2:"Lines at most";--c3:"Pictures a second at most";--c4:"Data at most";--c5:"Bits for each pixel"'>
+<thead>
+<tr>
+<th>Quality</th>
+<th>Lines at most</th>
+<th>Pictures a second at most</th>
+<th>Data at most</th>
+<th>Bits for each pixel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Least Delay</strong></td>
+<td>720</td>
+<td>120</td>
+<td>10 Mbit/s</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td><strong>Balanced</strong></td>
+<td>1080</td>
+<td>60</td>
+<td>20 Mbit/s</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td><strong>Best Picture</strong></td>
+<td>As many as the PC’s display has</td>
+<td>120</td>
+<td>50 Mbit/s</td>
+<td>0.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>The most that the encoder may use is bits for each pixel times width times height times pictures a second, held between 1 Mbit/s and the limit in the table. At 1920x1080 and 60 pictures a second that is 20 Mbit/s with <strong>Balanced</strong> and 49.8 with <strong>Best Picture</strong>. If the PC encodes on its processor, the limits are 1080 lines, 30 pictures a second and 20 Mbit/s with <strong>Best Picture</strong>, and 720, 60 and 10 with the other two. The picture is never larger than the PC’s display.</p>
+<p>What the network carries is worked out from the Pi’s reports. <code>RateControl</code> on the PC starts at 8 Mbit/s. It compares how long packets were on the way. If that time grows, packets stand in a queue somewhere, and the rate falls below what arrived. If it stays short, the rate rises. If the PC hears nothing for a second, it halves the rate.</p>
+<p>At a low rate a large picture falls apart in motion. After a second below 0.045 bits for each pixel in H.264, or 0.028 in HEVC, the PC sends fewer lines, in steps down to 360. It goes back up after 5 good seconds.</p>
+<p>When the PC’s screen stands still, the PC repeats the last picture for up to 2 seconds, and each repeat makes it sharper. After that it sends no picture until something changes. It encodes a key picture only when the Pi asks for one or the stream changes.</p>
+<p>What somebody picks is kept on the Pi for each PC, in <code>screen.json</code>, and goes to the PC as <code>view</code>.</p>
+<hr/>
+<h2 id="the-sound">The sound<a class="headerlink" href="#the-sound" title="Permanent link">¶</a></h2>
+<p>The PC encodes its sound as <code>opus/48000/2</code>, the codec of RFC 6716: 48,000 samples a second, stereo, 128 kbit/s, 10 milliseconds in each packet. It shares the stream with the picture. On the Pi it takes a way of its own, and neither is held back for the other.</p>
+<p><code>SoundQueue</code> decodes it on the processor. The queue has one rule. It knows for each packet how early it came before its first sample was needed, and it keeps the least early one of the last 30 seconds at 3 milliseconds.</p>
+<ul>
+<li>If packets come earlier, it takes 481 samples for every 480 that it plays. If they come later, it takes 479. That evens out the clocks of the two machines and finds the delay that the network needs.</li>
+<li>After a standstill of the network every packet has more than 70 milliseconds to spare. The queue then takes 490 samples for 480 until that is gone.</li>
+<li>At most 15 packets wait. When none is there, the decoder makes up to 20 frames of 10 milliseconds by itself, and after that there is silence.</li>
+</ul>
+<p><code>ScreenSound</code> plays the result on the sound card of the display’s HDMI socket. The kernel calls it <code>vc4hdmi0</code> for the first socket and <code>vc4hdmi1</code> for the second. The program tries that card once a second, and from the fourth try on the Pi’s default sound output too. The card’s buffer holds 30 milliseconds. The sound plays while the picture is on the display and <strong>Sound</strong> is on in the menu.</p>
+<hr/>
+<h2 id="a-browser-on-the-pis-page">A browser on the Pi’s page<a class="headerlink" href="#a-browser-on-the-pis-page" title="Permanent link">¶</a></h2>
+<p><strong>Watch</strong> on the page opens <code>/play?pc=ID</code> in a new tab. <code>ID</code> is the first 16 hexadecimal digits of the PC’s fingerprint, or the first 8 when you come from the <strong>Remote Link</strong> page. The address works without it while only one PC can be watched. The page is PadForge’s own <code>play.html</code>, the one that PadForge on a PC serves too.</p>
+<p>The page has two sockets at the Pi: <code>/play/socket</code> for the messages and <code>/play/pad</code> for the pad that lies over the picture. The Pi serves 8 watching pages at once and answers a ninth with status 503.</p>
+<h3 id="what-the-pi-passes-on">What the Pi passes on<a class="headerlink" href="#what-the-pi-passes-on" title="Permanent link">¶</a></h3>
+<p><code>PlayTalk</code> stands between the page and the PC. It builds each message to the PC anew from the fields that may be in it.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>From the page</th>
+<th>What the PC gets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ask</code></td>
+<td>The browser’s name, its picks and its token, its pad as <code>viewer</code>, and whether the Pi’s controllers play. There is no <code>stream</code>, because the Pi receives none</td>
+</tr>
+<tr>
+<td><code>offer</code></td>
+<td>The browser’s WebRTC offer, its size and codecs, and its address in the network, so that the PC answers with an address that the browser can reach</td>
+</tr>
+<tr>
+<td><code>view</code>, <code>rest</code>, <code>pointer</code>, <code>leave</code></td>
+<td>The same with its known fields</td>
+</tr>
+<tr>
+<td>Fingers, mouse, keys and text</td>
+<td>No message. <a href="#from-a-browser">They have a way of their own</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>What the PC says goes to the page as it came, except for the pad’s name and the list of pads, which are the Pi’s own.</p>
+<h3 id="what-the-browser-does">What the browser does<a class="headerlink" href="#what-the-browser-does" title="Permanent link">¶</a></h3>
+<p>The browser and the PC make one WebRTC connection for picture and sound. The PC answers from one UDP port, the one of its web controller, which is 8080 at first.</p>
+<p><code>play_picture.js</code> tells the PC what the browser decodes. H.264 is always in the list. HEVC goes in front of it if the browser’s Media Capabilities call it smooth and power efficient. The page asks about the screen’s own size first, then about 4096x2160 and about 1920x1080 at most. The page asks for 120 pictures a second if the screen draws 100 or more and H.264 at that rate is easy for it. Otherwise it asks for 60.</p>
+<p>Once a second the page compares how many pictures came and how many were decoded. After 3 seconds below 95 percent without a loss in the network, it does the first of these that is left:</p>
+<ol>
+<li>H.264 in place of HEVC.</li>
+<li>60 pictures a second.</li>
+<li>Fewer lines, in the steps 1440, 1080, 720 and 540.</li>
+</ol>
+<p>A page that nobody sees says <code>rest</code>, and the PC sends it nothing until it is seen again. If a page goes away without a word, the PC keeps its place for 2 minutes. A new access code on the Pi ends the picture at once for browsers that came in with the old one.</p>
+<hr/>
+<h2 id="touch-mouse-and-keyboard">Touch, mouse and keyboard<a class="headerlink" href="#touch-mouse-and-keyboard" title="Permanent link">¶</a></h2>
+<p>They count only while the PC allows it, with <strong>Let It Control This PC Too</strong> on the card or <strong>Control This PC</strong> in its list of devices. The PC says so in <code>allowed</code> and later in <code>input</code>.</p>
+<h3 id="from-the-display">From the display<a class="headerlink" href="#from-the-display" title="Permanent link">¶</a></h3>
+<p><code>TouchDesk</code> and <code>KeyDesk</code> decide whether a finger or a key is meant for the PC or for something at the Pi. <a href="../display-internals/#touch-panels-and-the-place-of-a-finger">Display Internals</a> has those rules. What is meant for the PC goes into the stream’s own datagrams.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Content of a message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1, the mark of such a message</td>
+</tr>
+<tr>
+<td>1</td>
+<td>How many places stand at its end</td>
+</tr>
+<tr>
+<td>2 to 5</td>
+<td>The message’s number</td>
+</tr>
+<tr>
+<td>6 to 9</td>
+<td>The number of its first event</td>
+</tr>
+<tr>
+<td>10 to 17</td>
+<td>The mouse’s whole motion in this stream so far, across and down</td>
+</tr>
+<tr>
+<td>18 and on</td>
+<td>Up to 64 events of 14 bytes, and then up to 11 places of 5 bytes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every message carries all events that the PC has not confirmed. The next one that arrives makes up for all that were lost, so nothing waits for a repeat. The PC answers with the number of the event that it waits for.</p>
+<ul>
+<li>A new event goes out at once, again after 10 and 20 milliseconds, and then every 40 until it is confirmed.</li>
+<li>Motion goes out every 4 milliseconds at most.</li>
+<li>While something is held, a message goes out every 100 milliseconds. After 500 milliseconds without one, the PC lets go of everything.</li>
+<li>When 63 events are unconfirmed, the Pi stops, and everything goes up on the PC.</li>
+</ul>
+<p>A key is sent by its place on the keyboard, so the layout on the PC decides which letter it types. A finger’s place is two numbers from 0 to 65535, across and down the picture. The PC takes up to 10 fingers.</p>
+<h3 id="from-a-browser">From a browser<a class="headerlink" href="#from-a-browser" title="Permanent link">¶</a></h3>
+<p>Between the Pi and the PC there is no stream in this case. The page sends what happens as JSON over its socket, <code>PageInput</code> reads it, and <code>LinkTalkInput</code> writes the same messages into datagrams of the link, beside the JSON text.</p>
+<p>While something is held, the page says so four times a second. After a second of silence <code>PageInput</code> lets everything go on the PC and tells the page. The steps of a wheel are gathered for 15 milliseconds.</p>
+<hr/>
+<h2 id="controllers">Controllers<a class="headerlink" href="#controllers" title="Permanent link">¶</a></h2>
+<p>Controllers do not travel with the stream. Remote Link shares them with the linked PC, where each has a row on the <strong>Devices</strong> page, and they work there without a picture too. The PC gets a controller as it is, and the PC’s own mappings apply. Rumble comes back the same way.</p>
+<p>A game on the PC sees virtual controllers. When the Pi starts to watch, <code>GiveWatchersControllers</code> on the PC goes through the Pi’s controllers and adds an Xbox Series X|S controller for each one that no virtual controller uses. It adds none in these cases:</p>
+<ul>
+<li><strong>Automatic Virtual Controller</strong> is off on the PC. It is on at first.</li>
+<li>The <code>ask</code> said <code>"controllers":false</code>. The Pi says that while a computer has set it up as a USB device, which it reads from <code>/sys/class/udc</code>. If that computer is the PC, its games have the controllers over the cable already and would get each press twice.</li>
+<li>The controller connects without pairing, as some do over Bluetooth Low Energy, and nobody has assigned it on the PC yet. It could be a neighbor’s.</li>
+<li>Somebody took the controller off its virtual controller while the Pi watched. It stays off until the Pi starts to watch again.</li>
+<li>There is no room for another virtual controller. The controller gets its turn when there is.</li>
+</ul>
+<p>The pad on a browser’s page is a device of the Pi, so it reaches the PC like the others and gets a virtual controller too.</p>
+<p>The Pi’s display pages use the same controllers. <a href="../display-internals/#a-controller">Display Internals</a> says who has them when.</p>
+<hr/>
+<h2 id="what-ends-the-picture">What ends the picture<a class="headerlink" href="#what-ends-the-picture" title="Permanent link">¶</a></h2>
+<p>The PC says <code>ended</code> with one of these words. The last four are the Pi’s own.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="3" style='--c2:"At the display";--c3:"When"'>
+<thead>
+<tr>
+<th>Word</th>
+<th>At the display</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>refused</code></td>
+<td><strong>Not Allowed</strong></td>
+<td>Somebody pressed <strong>Don’t Allow</strong></td>
+</tr>
+<tr>
+<td><code>noAnswer</code></td>
+<td><strong>No Answer</strong></td>
+<td>The card stood for 60 seconds</td>
+</tr>
+<tr>
+<td><code>blocked</code></td>
+<td><strong>Not Allowed</strong></td>
+<td>The Pi is set to <strong>Never Allow</strong> on the PC</td>
+</tr>
+<tr>
+<td><code>tooSoon</code></td>
+<td><strong>Not Yet</strong></td>
+<td>The wait after a no is not over</td>
+</tr>
+<tr>
+<td><code>busy</code></td>
+<td><strong>Other Devices Are Asking</strong></td>
+<td>Three cards are up on the PC</td>
+</tr>
+<tr>
+<td><code>full</code></td>
+<td><strong>Four Devices Are Watching</strong></td>
+<td>The PC streams to four devices already</td>
+</tr>
+<tr>
+<td><code>paused</code></td>
+<td><strong>Remote Play Is Paused</strong></td>
+<td>Somebody paused it on the PC</td>
+</tr>
+<tr>
+<td><code>off</code></td>
+<td><strong>Remote Play Is Off</strong></td>
+<td>It is turned off on the PC, or the engine there is stopped</td>
+</tr>
+<tr>
+<td><code>stopped</code></td>
+<td><strong>Stopped on the PC</strong></td>
+<td>Somebody pressed <strong>Stop</strong> there</td>
+</tr>
+<tr>
+<td><code>replaced</code></td>
+<td><strong>Playing on Another Page</strong></td>
+<td>Another page took over the place</td>
+</tr>
+<tr>
+<td><code>noScreen</code></td>
+<td><strong>No Display</strong></td>
+<td>The PC has had no display for 8 seconds</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td><strong>No Picture</strong></td>
+<td>The PC could not encode, or what it said made no sense</td>
+</tr>
+<tr>
+<td><code>lost</code></td>
+<td><strong>Connection Lost</strong></td>
+<td>2 minutes have passed without a new stream</td>
+</tr>
+<tr>
+<td><code>noHevc</code></td>
+<td><strong>No Picture</strong></td>
+<td><code>failed</code>, from a PC that was asked for HEVC alone</td>
+</tr>
+<tr>
+<td><code>oldPadForge</code></td>
+<td><strong>Needs a Newer PadForge</strong></td>
+<td>H.264 came though the Pi takes HEVC alone</td>
+</tr>
+<tr>
+<td><code>noDecoder</code></td>
+<td><strong>No Picture</strong></td>
+<td>The Pi’s last decoder failed 10 times in a row</td>
+</tr>
+</tbody>
+</table></div>
+<p>A word that the Pi does not know shows as <code>failed</code>. <code>unreachable</code> ends nothing at the display. The PC says it while it sees no direct way, and the Pi goes on searching for one.</p>
+<p>On the Pi a picture ends with <strong>Stop</strong>, in the menu over it or beside the PC on the page. It also ends when no display has been there for a minute, and when <strong>Use a Display</strong> is turned off. The Pi then says <code>leave</code>, and the PC gives the place away. If the Pi just falls silent, the PC ends the stream after 2 seconds and keeps the place for 2 minutes.</p>
+<hr/>
+<h2 id="watching-it-work">Watching it work<a class="headerlink" href="#watching-it-work" title="Permanent link">¶</a></h2>
+<p>The log has a line for each change: <code>display: Watching</code>, <code>display: Ended, stopped</code>, <code>screen: the pictures come in HEVC</code>, <code>screen: the sound plays on</code> and the device’s name.</p>
+<p>The program’s file is <code>CoreCheck</code>, and <code>--serve</code> is what the service starts. Other options try parts of it.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Options</th>
+<th>What they try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--client</code></td>
+<td>The thread that asks a PC and shows the display’s pages, with a PC that is part of the test</td>
+</tr>
+<tr>
+<td><code>--play</code></td>
+<td>A browser’s messages, its touch, mouse and keys on their way through the Pi, and the files of <code>play.html</code></td>
+</tr>
+<tr>
+<td><code>--show LIBS play FILE</code></td>
+<td>A saved stream through the decoder to the display. A name that ends in <code>.hevc</code> is HEVC</td>
+</tr>
+<tr>
+<td><code>--serve --watch any</code></td>
+<td>The whole program. It shows a PC by itself and prints a line of numbers every 10 seconds</td>
+</tr>
+</tbody>
+</table></div>
+<p>Stop the service before the last two. They need the display and the decoders for themselves.</p>
+<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
+<p>Tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a display is there. The picture came with HEVC and with H.264 at about 60 pictures a second, none was lost in the minutes that were measured, and the sound had no gap. At the same time a browser on a computer showed the PC in H.264, and its mouse and keys worked the PC, as did a program in place of a controller. Nobody has tried a real TV, a touch screen, a phone, a real controller during Remote Play, the way over the internet, more than one Pi or a Raspberry Pi 5.</p>
+<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../../features/remote-play/">Remote Play</a>: the picks, the menu and the messages from the user’s side</li>
+<li><a href="../video-decoder-internals/">Video Decoder Internals</a>: what happens to a picture after <code>LinkPlay</code></li>
+<li><a href="../display-internals/">Display Internals</a>: the refresh, the pages and who has the controllers</li>
+<li><a href="../page-server-internals/">Page Server Internals</a>: the paths and sockets of the Pi’s page</li>
+</ul>
+
+
+
+  <nav class="pf-next" aria-label="Previous and next page">
+    
+      <a class="pf-next__link pf-next__link--previous" href="../display-internals/" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">Display Internals</span>
+      </a>
+    
+    
+      <a class="pf-next__link pf-next__link--next" href="../video-decoder-internals/" rel="next">
+        <span class="pf-next__way">Next</span>
+        <span class="pf-next__title">Video Decoder Internals</span>
+      </a>
+    
+  </nav>
+
+
+  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  <div class="pf-foot md-grid">
+    <div class="pf-foot__columns">
+      <div class="pf-foot__brand">
+        <img src="../../assets/images/mark.png" alt="" width="32" height="32">
+        <p>Any input. Any controller.<br>Any screen.</p>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul>
+          <li><a href="/">PadForge for Windows</a></li>
+          <li><a href="/embedded/">PadForge Embedded</a></li>
+          <li><a href="/specs.html">Specifications</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../../">Documentation</a></li>
+          <li><a href="../../">Embedded documentation</a></li>
+          <li><a href="../../faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a></li>
+          <li><a href="https://github.com/hifihedgehog/PadForge-Embedded/issues">Issues</a></li>
+          <li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li>
+          <li><a href="https://hidmaestro.org">HIDMaestro</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pf-foot__fine">
+      
+        <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Powered by <a href="https://hidmaestro.org">HIDMaestro</a>.</p>
+      
+        <p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p>
+      
+        <p>The 3D controllers in the pictures and films are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      
+        <p>All other product names and designs belong to their owners. None of these companies makes or endorses PadForge.</p>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+      
+    
+  </body>
+</html>

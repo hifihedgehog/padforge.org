@@ -1,0 +1,5889 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="What your computer gets for each type of controller, what comes back from a game, and how to turn a controller into another product.">
+      
+      
+      
+        <link rel="canonical" href="https://padforge.org/docs/embedded/features/virtual-controllers/">
+      
+      
+        <link rel="prev" href="../controller-slots/">
+      
+      
+        <link rel="next" href="../network/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/mark.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    <title>Virtual Controllers - PadForge Embedded</title>
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205h16v2H4zm0%204h16v2H4zm0%204h16v2H4zm0%204h10v2H4z%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2011h3v2h-3zM1%2011h3v2H1zM13%201v3h-2V1zM4.92%203.5l2.13%202.14-1.42%201.41L3.5%204.93zm12.03%202.13%202.12-2.13%201.43%201.43-2.13%202.12zM12%206a6%206%200%200%201%206%206c0%202.22-1.21%204.16-3%205.2V19a1%201%200%200%201-1%201h-4a1%201%200%200%201-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6%206%200%200%201%206-6m2%2015v1a1%201%200%200%201-1%201h-2a1%201%200%200%201-1-1v-1zm-3-3h2v-2.13c1.73-.44%203-2.01%203-3.87a4%204%200%200%200-4-4%204%204%200%200%200-4%204c0%201.86%201.27%203.43%203%203.87z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%202%206.5%202%2012s4.5%2010%2010%2010%2010-4.5%2010-10S17.5%202%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m4.59-12.42L10%2014.17l-2.59-2.58L6%2013l4%204%208-8z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2018h2v-2h-2zm1-16A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-14a4%204%200%200%200-4%204h2a2%202%200%200%201%202-2%202%202%200%200%201%202%202c0%202-3%201.75-3%205h2c0-2.25%203-2.5%203-5a4%204%200%200%200-4-4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%201%2021h22M12%206l7.53%2013H4.47M11%2010v4h2v-4m-2%206v2h2v-2%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18C6.47%202%202%206.47%202%2012s4.47%2010%2010%2010%2010-4.47%2010-10S17.53%202%2012%202m2.59%206L12%2010.59%209.41%208%208%209.41%2010.59%2012%208%2014.59%209.41%2016%2012%2013.41%2014.59%2016%2016%2014.59%2013.41%2012%2016%209.41z%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.27%203%203%208.27v7.46L8.27%2021h7.46C17.5%2019.24%2021%2015.73%2021%2015.73V8.27L15.73%203M9.1%205h5.8L19%209.1v5.8L14.9%2019H9.1L5%2014.9V9.1m6%205.9h2v2h-2zm0-8h2v6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%208h-2.81c-.45-.8-1.07-1.5-1.82-2L17%204.41%2015.59%203l-2.17%202.17a6%206%200%200%200-2.83%200L8.41%203%207%204.41%208.62%206c-.75.5-1.36%201.21-1.81%202H4v2h2.09c-.06.33-.09.66-.09%201v1H4v2h2v1c0%20.34.03.67.09%201H4v2h2.81A5.99%205.99%200%200%200%2015%2020.18c.91-.52%201.67-1.28%202.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4%207a4%204%200%200%201-4%204%204%204%200%200%201-4-4v-4a4%204%200%200%201%204-4%204%204%200%200%201%204%204zm-2-5v2h-4v-2zm-4%204h4v2h-4z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1c0-.21-.07-.41-.18-.57L13%208.35V4h-2v4.35L5.18%2018.43c-.11.16-.18.36-.18.57m1%203a3%203%200%200%201-3-3c0-.6.18-1.16.5-1.63L9%207.81V6a1%201%200%200%201-1-1V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v1a1%201%200%200%201-1%201v1.81l5.5%209.56c.32.47.5%201.03.5%201.63a3%203%200%200%201-3%203zm7-6%201.34-1.34L16.27%2018H7.73l2.66-4.61zm-.5-4a.5.5%200%200%201%20.5.5.5.5%200%200%201-.5.5.5.5%200%200%201-.5-.5.5.5%200%200%201%20.5-.5%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2017h3l2-4V7h-6v6h3M6%2017h3l2-4V7H5v6h3z%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+    
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+    
+    <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PadForge">
+  <meta property="og:title" content="Virtual Controllers - PadForge Embedded">
+  <meta property="og:description" content="What your computer gets for each type of controller, what comes back from a game, and how to turn a controller into another product.">
+  <meta property="og:url" content="https://padforge.org/docs/embedded/features/virtual-controllers/">
+  <meta property="og:image" content="https://padforge.org/assets/social/embedded.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A small computer on a dark desk, one glowing cable running from it to a PC. PadForge on a Pi. Nothing on your PC.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://padforge.org/assets/social/embedded.jpg">
+  <meta name="twitter:image:alt" content="A small computer on a dark desk, one glowing cable running from it to a PC. PadForge on a Pi. Nothing on your PC.">
+  
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#virtual-controllers" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="PadForge home"><img src="../../assets/images/mark.png" alt="" width="28" height="28"></a>
+    <div class="pf-switch" role="group" aria-label="Documentation for">
+  
+    <a class="pf-switch__part" href="../../../features/virtual-controllers/"><span class="pf-switch__more">PadForge for </span>Windows</a>
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge </span>Embedded</span>
+  
+</div>
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      <span class="pf-search-pill__text">Search the Embedded docs</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
+    </label>
+    <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Loading the pages
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+    <a class="pf-site-link pf-site-link--docs" href="../../" aria-current="true">Documentation</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/PadForge-Embedded/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../start/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../devices/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Devices
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../troubleshooting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Technical Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation for</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
+    <div class="pf-switch" role="group" aria-label="Documentation for">
+  
+    <a class="pf-switch__part" href="../../../features/virtual-controllers/"><span class="pf-switch__more">PadForge for </span>Windows</a>
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge </span>Embedded</span>
+  
+</div>
+  </div>
+  <label class="md-nav__title" for="__drawer">PadForge Embedded</label>
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_2" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../start/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Start
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0" aria-label="Pages of Start">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Start">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Start
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/installation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-start/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First Start
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Your First Controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/five-minute-remap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    A Five-Minute Remap
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../guides/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Guides
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0" aria-label="Pages of Guides">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Guides">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          Guides
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_2" >
+      
+        <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Around the Pi
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Around the Pi">
+        <label class="md-nav__title" for="__nav_3_2">
+          <span class="md-nav__icon md-icon"></span>
+          Around the Pi
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/bluetooth/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pair over Bluetooth
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/several-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Several controllers on one cable
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/play-on-a-tv/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Play your PC on a TV
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/play-in-a-browser/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Play your PC in a browser
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/set-up-at-the-display/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set up at the display
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/moving-and-recovery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Another network, a lost code
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_3" >
+      
+        <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Bring your setup
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Bring your setup">
+        <label class="md-nav__title" for="__nav_3_3">
+          <span class="md-nav__icon md-icon"></span>
+          Bring your setup
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/from-windows/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Coming from PadForge on Windows
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/steam-workshop-import/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Import a Steam config
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/profile-import/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Import from reWASD, DS4Windows and DSX
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/starter-profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Start from a starter profile
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_4" >
+      
+        <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Controls and profiles
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Controls and profiles">
+        <label class="md-nav__title" for="__nav_3_4">
+          <span class="md-nav__icon md-icon"></span>
+          Controls and profiles
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/gyro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Motion aiming (Gyro)
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/macros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Macros
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/shift-layers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Shift Layers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/menus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Menus
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Profiles
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/steering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steering with any stick
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/accessibility/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Screen readers and the keyboard
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_5" >
+      
+        <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Phones and other PCs
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Phones and other PCs">
+        <label class="md-nav__title" for="__nav_3_5">
+          <span class="md-nav__icon md-icon"></span>
+          Phones and other PCs
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/web-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Phone as a controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/remote-link/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Link
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" checked>
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Features
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_4" id="__nav_4_label"  aria-label="Pages of Features">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Features">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Features
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-play/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Play
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_3" checked>
+      
+        <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    On the page
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="On the page">
+        <label class="md-nav__title" for="__nav_4_3">
+          <span class="md-nav__icon md-icon"></span>
+          On the page
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../the-page/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Page
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../home/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../controller-slots/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Slots
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
+          
+  
+  <span class="md-ellipsis">
+    Virtual Controllers
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active" aria-current="page">
+        
+  
+  <span class="md-ellipsis">
+    Virtual Controllers
+  </span>
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-type-to-take" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which type to take
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#xbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xbox
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Xbox">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#xbox-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xbox presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buttons-of-an-xbox-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buttons of an Xbox controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-game-sends-to-an-xbox-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a game sends to an Xbox controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-of-an-xbox-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings of an Xbox controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#playstation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PlayStation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PlayStation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#playstation-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PlayStation presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buttons-of-a-playstation-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buttons of a PlayStation controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-game-sends-to-a-playstation-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a game sends to a PlayStation controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#motion-touchpad-and-battery-of-a-playstation-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion, touchpad and battery of a PlayStation controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-of-a-playstation-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings of a PlayStation controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits-of-a-playstation-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits of a PlayStation controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nintendo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nintendo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Nintendo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nintendo-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nintendo presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buttons-of-a-nintendo-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buttons of a Nintendo controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-game-sends-to-a-nintendo-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a game sends to a Nintendo controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#motion-and-battery-of-a-nintendo-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion and battery of a Nintendo controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-of-a-nintendo-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings of a Nintendo controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extended
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Extended">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#extended-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extended presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-extended-controller-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Extended Controller card
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#turn-customize-off-for-a-products-own-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turn Customize off for a product&rsquo;s own layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#force-feedback-of-an-extended-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Force feedback of an Extended controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#presets-of-your-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Presets of your own
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#steam-and-sinput-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steam and SInput presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nintendo-presets-among-the-extended-ones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nintendo presets among the Extended ones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-of-an-extended-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings of an Extended controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keyboard-mouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keyboard + Mouse
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Keyboard + Mouse">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keyboard-and-mouse-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keyboard and mouse models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rows-settings-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rows, settings and limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#midi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MIDI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MIDI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-midi-output-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The MIDI Output card
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits-of-a-midi-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits of a MIDI controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pick-another-preset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pick another preset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#names-ids-and-serial-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Names, IDs and serial numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bluetooth-in-a-presets-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bluetooth in a preset&rsquo;s name
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-layout-of-a-wired-xbox-360-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The layout of a wired Xbox 360 controller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-often-your-computer-hears-from-a-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How often your computer hears from a controller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keys-text-and-the-pointer-from-macros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys, text and the pointer from macros
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Keys, text and the pointer from macros">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keyboard-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keyboard layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-a-controller-joins-and-leaves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a controller joins and leaves
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-many-fit-on-the-cable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How many fit on the cable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#game-consoles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Game consoles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computers-other-than-windows-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Computers other than Windows 11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-has-been-tried" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What has been tried
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Network
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../themes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Themes
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../updates/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Updates
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../controller-database/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Database
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../problem-recorder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Problem Recorder
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_4" >
+      
+        <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Mapping
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Mapping">
+        <label class="md-nav__title" for="__nav_4_4">
+          <span class="md-nav__icon md-icon"></span>
+          Mapping
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mappings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Button and Axis Mappings
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visualization/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2D and 3D Visualization
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stick-deadzones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Stick Deadzones
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trigger-deadzones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Trigger Deadzones
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../input-precision/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Input Precision
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Test Controller and Replay
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_5" >
+      
+        <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Rumble and haptics
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Rumble and haptics">
+        <label class="md-nav__title" for="__nav_4_5">
+          <span class="md-nav__icon md-icon"></span>
+          Rumble and haptics
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../force-feedback/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Force Feedback
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adaptive-triggers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adaptive Triggers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../impulse-triggers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Impulse Triggers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bass-shakers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bass Shakers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_6" >
+      
+        <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Wheels and steering
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Wheels and steering">
+        <label class="md-nav__title" for="__nav_4_6">
+          <span class="md-nav__icon md-icon"></span>
+          Wheels and steering
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheel/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheels
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheel-centering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheel Centering
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mouse-steering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mouse Steering
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_7" >
+      
+        <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Motion and touch
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Motion and touch">
+        <label class="md-nav__title" for="__nav_4_7">
+          <span class="md-nav__icon md-icon"></span>
+          Motion and touch
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../touchpad/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touchpad
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../head-tracking/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Head Tracking
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../headset-motion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Headset Head Tracking
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../motion-server/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Motion Server
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_8" >
+      
+        <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Lights and sound
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Lights and sound">
+        <label class="md-nav__title" for="__nav_4_8">
+          <span class="md-nav__icon md-icon"></span>
+          Lights and sound
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lighting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lighting
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../peripherals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mice, Keyboards and Vendor Rows
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../keyboard-screens/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboard Screens
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../controller-audio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Audio
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_9" >
+      
+        <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    At the display
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="At the display">
+        <label class="md-nav__title" for="__nav_4_9">
+          <span class="md-nav__icon md-icon"></span>
+          At the display
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../the-display/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Display
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overlays/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overlays
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../screen-overlay/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Screen Overlay
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connection-overlays/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Connection Overlays
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crosshair/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Crosshair
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../magnifier/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Magnifier
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../touch-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touch Controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_10" >
+      
+        <label class="md-nav__link" for="__nav_4_10" id="__nav_4_10_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    More inputs
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="More inputs">
+        <label class="md-nav__title" for="__nav_4_10">
+          <span class="md-nav__icon md-icon"></span>
+          More inputs
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nfc-tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    NFC Tags
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voice-macros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Voice Macros
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../midi-input/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MIDI Input
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analog-keyboards/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analog Keyboards
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bliss-box/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bliss-Box Adapters
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flydigi-apex/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flydigi Apex Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../novint-falcon/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Novint Falcon
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../twitch-chat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Twitch Chat
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../game-telemetry/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Game Telemetry
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_5" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../devices/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0" aria-label="Pages of Devices">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_5">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/raspberry-pi/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Raspberry Pi Boards
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/supported/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Supported Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/dualshock-3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DualShock 3
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/ps-move/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PlayStation Move
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/spacemouse/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SpaceMouse
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/wii-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wii Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FAQ
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../reference/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Technical Reference
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0" aria-label="Pages of Technical Reference">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Technical Reference">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Technical Reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_2" >
+      
+        <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Architecture">
+        <label class="md-nav__title" for="__nav_8_2">
+          <span class="md-nav__icon md-icon"></span>
+          Architecture
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/architecture-overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Architecture Overview
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/windows-layer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Windows Layer
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/settings-and-files/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings and Files
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/logs-and-diagnostics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Logs and Diagnostics
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/build-and-publish/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Build and Publish
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_3" >
+      
+        <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Input and controllers
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Input and controllers">
+        <label class="md-nav__title" for="__nav_8_3">
+          <span class="md-nav__icon md-icon"></span>
+          Input and controllers
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/input-path/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Input Path
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/device-readers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Device Readers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/bluetooth-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bluetooth Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/virtual-controllers-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Virtual Controllers Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/usb-bridge-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    USB Bridge Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/device-outputs-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Outputs to Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_4" >
+      
+        <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    The page and the display
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="The page and the display">
+        <label class="md-nav__title" for="__nav_8_4">
+          <span class="md-nav__icon md-icon"></span>
+          The page and the display
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-server-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Page Server Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Page’s Code
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/display-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Display Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_5" >
+      
+        <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Picture and sound
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Picture and sound">
+        <label class="md-nav__title" for="__nav_8_5">
+          <span class="md-nav__icon md-icon"></span>
+          Picture and sound
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/remote-play-receiver/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Play Receiver
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/video-decoder-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Video Decoder Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sound-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sound Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_6" >
+      
+        <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Network and services
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Network and services">
+        <label class="md-nav__title" for="__nav_8_6">
+          <span class="md-nav__icon md-icon"></span>
+          Network and services
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/network-services-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Network Services Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/setup-network-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Setup Network Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/services-and-rights/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Services and Rights
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_7" >
+      
+        <label class="md-nav__link" for="__nav_8_7" id="__nav_8_7_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Card, installer and updates
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Card, installer and updates">
+        <label class="md-nav__title" for="__nav_8_7">
+          <span class="md-nav__icon md-icon"></span>
+          Card, installer and updates
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/card-image-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Card Image Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/installer-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installer Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/updates-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Updates and Recovery Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+  </ul>
+  
+  <div class="pf-drawer-foot">
+    <a href="/">padforge.org</a>
+    <a href="/press/">Press</a>
+    <a href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/PadForge-Embedded/releases/latest">Download</a>
+  </div>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-type-to-take" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which type to take
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#xbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xbox
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Xbox">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#xbox-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xbox presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buttons-of-an-xbox-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buttons of an Xbox controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-game-sends-to-an-xbox-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a game sends to an Xbox controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-of-an-xbox-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings of an Xbox controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#playstation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PlayStation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PlayStation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#playstation-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PlayStation presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buttons-of-a-playstation-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buttons of a PlayStation controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-game-sends-to-a-playstation-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a game sends to a PlayStation controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#motion-touchpad-and-battery-of-a-playstation-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion, touchpad and battery of a PlayStation controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-of-a-playstation-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings of a PlayStation controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits-of-a-playstation-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits of a PlayStation controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nintendo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nintendo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Nintendo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nintendo-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nintendo presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buttons-of-a-nintendo-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buttons of a Nintendo controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-game-sends-to-a-nintendo-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a game sends to a Nintendo controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#motion-and-battery-of-a-nintendo-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion and battery of a Nintendo controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-of-a-nintendo-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings of a Nintendo controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extended
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Extended">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#extended-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extended presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-extended-controller-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Extended Controller card
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#turn-customize-off-for-a-products-own-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turn Customize off for a product&rsquo;s own layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#force-feedback-of-an-extended-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Force feedback of an Extended controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#presets-of-your-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Presets of your own
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#steam-and-sinput-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steam and SInput presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nintendo-presets-among-the-extended-ones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nintendo presets among the Extended ones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-of-an-extended-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings of an Extended controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keyboard-mouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keyboard + Mouse
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Keyboard + Mouse">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keyboard-and-mouse-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keyboard and mouse models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rows-settings-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rows, settings and limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#midi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MIDI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MIDI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-midi-output-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The MIDI Output card
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits-of-a-midi-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits of a MIDI controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pick-another-preset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pick another preset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#names-ids-and-serial-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Names, IDs and serial numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bluetooth-in-a-presets-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bluetooth in a preset&rsquo;s name
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-layout-of-a-wired-xbox-360-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The layout of a wired Xbox 360 controller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-often-your-computer-hears-from-a-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How often your computer hears from a controller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keys-text-and-the-pointer-from-macros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys, text and the pointer from macros
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Keys, text and the pointer from macros">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keyboard-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keyboard layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-a-controller-joins-and-leaves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a controller joins and leaves
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-many-fit-on-the-cable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How many fit on the cable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#game-consoles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Game consoles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computers-other-than-windows-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Computers other than Windows 11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-has-been-tried" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What has been tried
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+  <nav class="md-path" aria-label="Breadcrumb">
+    <ol class="md-path__list">
+      
+        
+        
+          <li class="md-path__item"><a href="../" class="md-path__link">Features</a></li>
+        
+      
+        
+        
+          <li class="md-path__item"><span class="pf-path__group">On the page</span></li>
+        
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+<h1 id="virtual-controllers">Virtual Controllers<a class="headerlink" href="#virtual-controllers" title="Permanent link">¶</a></h1>
+<p class="pf-lede">What your computer gets for each type of controller, what comes back from a game, and how to turn a controller into another product.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#which-type-to-take">Which type to take</a></li><li><a href="#xbox">Xbox</a></li><li><a href="#playstation">PlayStation</a></li><li><a href="#nintendo">Nintendo</a></li><li><a href="#extended">Extended</a></li><li><a href="#keyboard-mouse">Keyboard + Mouse</a></li><li><a href="#midi">MIDI</a></li><li><a href="#pick-another-preset">Pick another preset</a></li><li><a href="#names-ids-and-serial-numbers">Names, IDs and serial numbers</a></li><li><a href="#bluetooth-in-a-presets-name">Bluetooth in a preset’s name</a></li><li><a href="#the-layout-of-a-wired-xbox-360-controller">The layout of a wired Xbox 360 controller</a></li><li><a href="#how-often-your-computer-hears-from-a-controller">How often your computer hears from a controller</a></li><li><a href="#keys-text-and-the-pointer-from-macros">Keys, text and the pointer from macros</a></li><li><a href="#when-a-controller-joins-and-leaves">When a controller joins and leaves</a></li><li><a href="#how-many-fit-on-the-cable">How many fit on the cable</a></li><li><a href="#game-consoles">Game consoles</a></li><li><a href="#computers-other-than-windows-11">Computers other than Windows 11</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<figure class="pf-figure pf-figure--window" style="--ratio: 1.6000; --most: 1152px; --shot: 2880"><a aria-label="Open the picture: The page of a PlayStation controller. The list Preset is open at the top and shows the DualSense and DualSense Edge models" class="pf-zoom" href="../../images/virtual-controllers-preset.webp"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../../images/virtual-controllers-preset-800.avif 800w, ../../images/virtual-controllers-preset-1600.avif 1600w" type="image/avif"/><img alt="" decoding="async" height="1800" src="../../images/virtual-controllers-preset.webp" width="2880"/></picture></a><figcaption>The page of a PlayStation controller. The list Preset is open at the top and shows the DualSense and DualSense Edge models</figcaption></figure>
+<p>A virtual controller is what your computer finds at its end of the USB cable. The Pi answers there with the name and the USB numbers of a real product, so your computer loads the driver it already has. You install nothing on it.</p>
+<p>Two choices decide which product that is. The first is the type: Xbox, PlayStation, Nintendo, Extended, Keyboard + Mouse or MIDI. You pick it when you <a href="../controller-slots/#add-a-controller">add a controller</a>, and a click on the picture of the type in the sidebar <a href="../controller-slots/#changing-a-controllers-type">changes it</a> later. The second is <strong>Preset</strong> at the top of the controller’s page, the exact model. A new controller comes with a preset, and you can leave it there.</p>
+<p>The controller in your hands has no part in this. Any device can drive any type, and <a href="../mappings/">Mappings</a> decides which of its buttons presses which button of the virtual controller.</p>
+<figure class="pf-video">
+<video aria-label="Video: choose what your PC gets, with PadForge Embedded 7.0.0" controls="" height="1080" playsinline="" poster="/assets/video/padforge-tutorial-embedded-choose-what-the-pc-gets-poster.jpg" preload="none" width="1920">
+<source src="/assets/video/padforge-tutorial-embedded-choose-what-the-pc-gets.mp4" type="video/mp4"/>
+<track default="" kind="captions" label="English" src="/assets/video/padforge-tutorial-embedded-choose-what-the-pc-gets.vtt" srclang="en"/>
+</video>
+<figcaption>The types a controller can have, the three more under Add Controller, the presets, two controllers on one cable, and the line that names the preset that fits, shown in PadForge Embedded 7.0.0 in 1 minute 4 seconds. Filmed from the program’s own page. The controllers and the PC in it are simulated. The narration is a generated voice, with English captions. <a href="/assets/video/padforge-tutorial-embedded-choose-what-the-pc-gets-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+<hr/>
+<h2 id="which-type-to-take">Which type to take<a class="headerlink" href="#which-type-to-take" title="Permanent link">¶</a></h2>
+<div class="pf-table-frame"><table class="pf-table pf-table--many pf-table--short pf-table--rows" data-long="2" style='--c2:"What a new one is";--c3:"What can come back";--c4:"Motion";--c5:"Touchpad";--c6:"Battery"'>
+<thead>
+<tr>
+<th>Type</th>
+<th>What a new one is</th>
+<th>What can come back</th>
+<th>Motion</th>
+<th>Touchpad</th>
+<th>Battery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#xbox">Xbox</a></td>
+<td>A wired Xbox Series controller</td>
+<td>Rumble, trigger rumble</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#playstation">PlayStation</a></td>
+<td>A DualSense on its cable, with its sound card</td>
+<td>Rumble, trigger effects, light bar, player lights, sound</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#nintendo">Nintendo</a></td>
+<td>A Switch Pro Controller on its cable</td>
+<td>Rumble</td>
+<td>Yes</td>
+<td>No</td>
+<td>Always full</td>
+</tr>
+<tr>
+<td><a href="#extended">Extended</a></td>
+<td>A plain game controller with 2 sticks, 2 triggers, a hat and 16 buttons</td>
+<td>Force feedback</td>
+<td>Some Steam and SInput presets</td>
+<td>Some Steam and SInput presets</td>
+<td>SInput Gamepad</td>
+</tr>
+<tr>
+<td><a href="#keyboard-mouse">Keyboard + Mouse</a></td>
+<td>A USB keyboard and a USB mouse</td>
+<td>Num Lock, Caps Lock, Scroll Lock</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#midi">MIDI</a></td>
+<td>A MIDI input with the name PadForge MIDI 1</td>
+<td>Nothing</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Take Xbox for a PC game if you know nothing else about the game. It has to be the only controller on the cable.</li>
+<li>Take PlayStation for a game that uses motion, the touchpad or trigger effects, and when several people play.</li>
+<li>Take Nintendo for games and emulators that expect the Switch layout.</li>
+<li>Take Extended for wheels, joysticks, pedals, button panels and anything else with its own number of controls.</li>
+<li>Take Keyboard + Mouse for a program that knows no controllers.</li>
+<li>Take MIDI for music software.</li>
+</ul>
+<p>Many games for Windows look for controllers through XInput, which lists Xbox controllers and nothing else. Such a game does not react to the other types by itself. Steam translates them for its games when Steam Input is on for the controller.</p>
+<p>PadForge has a seventh type, <strong>VR</strong>. It works with SteamVR on the PC that runs PadForge, so the Pi shows it in gray and you cannot pick it. PadForge’s own page <a href="../../../features/vr-controllers/">VR Controllers</a> describes it.</p>
+<hr/>
+<h2 id="xbox">Xbox<a class="headerlink" href="#xbox" title="Permanent link">¶</a></h2>
+<p>Your computer gets a wired Xbox controller. Windows loads its own Xbox driver for it and lists it in XInput.</p>
+<p>A new controller has the preset Xbox Series X|S Controller (Bluetooth). On the cable it is the wired model of that controller, for the reason <a href="#bluetooth-in-a-presets-name">given below</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">One Xbox controller fills the cable</p>
+<p>While an Xbox controller is there, no second controller, keyboard, mouse or MIDI port fits beside it. If you add one, PadForge keeps it off the cable and says so on its page. For two or more players take PlayStation or Nintendo controllers.</p>
+</div>
+<h3 id="xbox-presets">Xbox presets<a class="headerlink" href="#xbox-presets" title="Permanent link">¶</a></h3>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Presets</th>
+<th>What your computer gets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xbox Series X|S Controller (Bluetooth), Xbox Series X|S Controller (Model 1914)</td>
+<td>The wired Xbox Series controller. These two alone have a <strong>Share</strong> button.</td>
+</tr>
+<tr>
+<td>Xbox One S Controller (Bluetooth), Xbox One S Controller (Model 1708), Xbox One S Controller (Model 1708): Full</td>
+<td>The wired Xbox One S controller</td>
+</tr>
+<tr>
+<td>Xbox One Controller (Original, Model 1537), Xbox One Controller (Rev 1, Model 1697)</td>
+<td>The two Xbox One controllers before it</td>
+</tr>
+<tr>
+<td>Xbox Elite Wireless Controller Series 1</td>
+<td>The first Elite controller</td>
+</tr>
+<tr>
+<td>Xbox Elite Wireless Controller Series 2, Xbox Elite Series 2 Controller (Bluetooth), Xbox Elite Series 2 Controller (Bluetooth, PID 0x0B22)</td>
+<td>The second Elite controller, wired</td>
+</tr>
+<tr>
+<td>Xbox Adaptive Controller</td>
+<td>The Xbox Adaptive Controller</td>
+</tr>
+<tr>
+<td>Xbox 360 Controller (Wired), Xbox 360 Controller Type 2</td>
+<td>The wired Xbox 360 controller</td>
+</tr>
+<tr>
+<td>Xbox 360 Arcade Stick, Xbox 360 Dance Pad, Xbox 360 Flight Stick, Xbox 360 Guitar Controller v1 and v2, Xbox 360 Racing Wheel v1 and v2</td>
+<td>A wired Xbox 360 controller that tells the game which kind it is. Take one for a game that asks for a guitar or a dance pad.</td>
+</tr>
+<tr>
+<td>Xbox One S Controller (Bluetooth): Full</td>
+<td>The Xbox One S controller as it is over Bluetooth. Your computer takes it for a plain game controller and not for an Xbox one.</td>
+</tr>
+<tr>
+<td>Xbox 360 Wireless Controller</td>
+<td>The receiver for wireless Xbox 360 controllers. It needs more connections than the USB port of the Pi has, so take Xbox 360 Controller (Wired).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Change the preset only when something asks for it. If an older game does not react to the Series controller, try Xbox 360 Controller (Wired).</p>
+<h3 id="buttons-of-an-xbox-controller">Buttons of an Xbox controller<a class="headerlink" href="#buttons-of-an-xbox-controller" title="Permanent link">¶</a></h3>
+<p>The rows in <strong>Mappings</strong> are <strong>A</strong>, <strong>B</strong>, <strong>X</strong>, <strong>Y</strong>, <strong>Left Shoulder</strong>, <strong>Right Shoulder</strong>, <strong>Back</strong>, <strong>Start</strong>, <strong>Guide</strong>, the two stick clicks, the D-pad, the two triggers and the two sticks. The two Series presets add <strong>Share</strong>. PadForge maps it by itself from the Share button of an Xbox controller, the microphone button of a DualSense or the Capture button of a Switch controller.</p>
+<p>The Elite presets have no rows for paddles. The paddles of a real Elite controller can press any other row, as long as <a href="../../devices/supported/#xbox">no profile on the controller gives them a job</a>.</p>
+<h3 id="what-a-game-sends-to-an-xbox-controller">What a game sends to an Xbox controller<a class="headerlink" href="#what-a-game-sends-to-an-xbox-controller" title="Permanent link">¶</a></h3>
+<p>Rumble goes to every device that drives the controller and has motors. A DualSense or a Switch Pro Controller in your hands rumbles in an Xbox game as well.</p>
+<p>An Xbox One, Elite or Series preset also takes rumble for the triggers. <a href="../impulse-triggers/#where-trigger-rumble-comes-from">Impulse Triggers</a> says which games send it and which controllers play it. The Xbox 360 presets have the two main motors and no more.</p>
+<p>A real Xbox controller has no motion sensor and no touchpad, so a game gets neither from this type. An emulator can get the motion of your controller over the network, from the <a href="../motion-server/">Motion Server</a>.</p>
+<h3 id="settings-of-an-xbox-controller">Settings of an Xbox controller<a class="headerlink" href="#settings-of-an-xbox-controller" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Layout</strong> stands beside <strong>Preset</strong> while a wired Xbox 360 preset is picked. See <a href="#the-layout-of-a-wired-xbox-360-controller">The layout of a wired Xbox 360 controller</a>.</li>
+<li><a href="../mappings/#socd-cleaning"><strong>SOCD</strong></a> under the picture decides what the game sees when you press left and right at once.</li>
+<li><a href="../mappings/#keep-controller-awake"><strong>Keep Controller Awake</strong></a> under the picture holds a stick a little to one side, for games that turn to the mouse and keyboard as soon as one of them moves.</li>
+</ul>
+<hr/>
+<h2 id="playstation">PlayStation<a class="headerlink" href="#playstation" title="Permanent link">¶</a></h2>
+<p>Your computer gets a PlayStation controller on its cable. A new one has the preset DualSense (PS5): Full, which is a DualSense with its speaker, its headset jack and its microphone. Windows loads its own drivers for the controller and for the sound card.</p>
+<p>This type carries the most. A game can read your motion and your touchpad, and it can send rumble, trigger effects, light and sound.</p>
+<p>XInput does not list a PlayStation controller. Games with PlayStation support read it directly.</p>
+<h3 id="playstation-presets">PlayStation presets<a class="headerlink" href="#playstation-presets" title="Permanent link">¶</a></h3>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2" style='--c2:"What your computer gets";--c3:"Sound card"'>
+<thead>
+<tr>
+<th>Preset</th>
+<th>What your computer gets</th>
+<th>Sound card</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DualSense (PS5): Full</td>
+<td>The controller of the PlayStation 5. A new controller has this preset.</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>DualSense (PS5)</td>
+<td>The same controller without the sound card</td>
+<td>No</td>
+</tr>
+<tr>
+<td>DualSense Edge (PS5): Full</td>
+<td>The DualSense Edge, with rows for its two back buttons and its two Fn buttons</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>DualSense Edge (PS5)</td>
+<td>The same without the sound card</td>
+<td>No</td>
+</tr>
+<tr>
+<td>DualShock 4 v2 (CUH-ZCT2): Full</td>
+<td>The second model of the PlayStation 4’s controller</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>DualShock 4 v2 (CUH-ZCT2)</td>
+<td>The same without the sound card</td>
+<td>No</td>
+</tr>
+<tr>
+<td>DualShock 4 v1 (CUH-ZCT1)</td>
+<td>The first model of the PlayStation 4’s controller</td>
+<td>No</td>
+</tr>
+<tr>
+<td>DualShock 4 v1 (Console Pairing)</td>
+<td>The first model with more of its data blocks. It does not answer a console’s check either. See <a href="#game-consoles">Game consoles</a>.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>DualShock 3 (SIXAXIS): Full</td>
+<td>The controller of the PlayStation 3, in the form it has on a Windows PC with Sony’s driver. The emulators RPCS3 and PCSX2 read the pressure of its buttons in this form.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>DualShock 3 (SIXAXIS)</td>
+<td>The same controller in the form it has on its cable. Linux does not take this one for a DualShock 3.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>DualSense (PS5, Bluetooth, Current Firmware), DualSense (PS5, Bluetooth, Launch Firmware), DualSense Edge (PS5, Bluetooth), DualShock 4 v2 (Bluetooth)</td>
+<td>The controller with the reports it sends over Bluetooth. A game does not expect them on a cable, so take a preset without Bluetooth in its name.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="buttons-of-a-playstation-controller">Buttons of a PlayStation controller<a class="headerlink" href="#buttons-of-a-playstation-controller" title="Permanent link">¶</a></h3>
+<p>The rows have the shapes ✕, ○, □ and △, then <strong>L1</strong>, <strong>R1</strong>, <strong>L2</strong>, <strong>R2</strong>, <strong>L3</strong>, <strong>R3</strong>, <strong>Share</strong>, <strong>Options</strong>, <strong>PS</strong>, the D-pad, the two sticks, the touchpad and the motion rows. Three groups of presets differ:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Presets</th>
+<th>What is different</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DualSense and DualSense Edge</td>
+<td>A row <strong>Mute</strong> for the microphone button</td>
+</tr>
+<tr>
+<td>DualSense Edge</td>
+<td>The rows <strong>Left Back Button</strong>, <strong>Right Back Button</strong>, <strong>Left Fn</strong> and <strong>Right Fn</strong></td>
+</tr>
+<tr>
+<td>DualShock 3</td>
+<td><strong>Select</strong> and <strong>Start</strong> in the place of <strong>Share</strong> and <strong>Options</strong>, ten <a href="../mappings/#button-pressure">pressure rows</a>, and no touchpad</td>
+</tr>
+</tbody>
+</table></div>
+<p>PadForge fills these rows by itself when the controller you assign has the same buttons.</p>
+<h3 id="what-a-game-sends-to-a-playstation-controller">What a game sends to a PlayStation controller<a class="headerlink" href="#what-a-game-sends-to-a-playstation-controller" title="Permanent link">¶</a></h3>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>From the game</th>
+<th>Where it goes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rumble</td>
+<td>To every device that drives the controller and has motors</td>
+</tr>
+<tr>
+<td>Trigger effects, with a DualSense preset</td>
+<td>To a real DualSense or DualSense Edge, as the game made them. The trigger motors of an Xbox controller can play the vibrations among them. See <a href="../impulse-triggers/#translate-adaptive-trigger-vibrations">Translate Adaptive Trigger Vibrations</a>.</td>
+</tr>
+<tr>
+<td>The color of the light bar</td>
+<td>With a DualSense preset to a real DualSense, DualSense Edge or DualShock 4, and to mice, keyboards and other lit devices. With a DualShock 4 preset only to those other lit devices. See <a href="../lighting/#priority-chain">Lighting</a>.</td>
+</tr>
+<tr>
+<td>Player lights and the light of the microphone button, with a DualSense preset</td>
+<td>To a real DualSense or DualSense Edge</td>
+</tr>
+<tr>
+<td>Sound and haptics, with a preset that has a sound card</td>
+<td>To your controller’s speaker or headset jack, and to its motors. See <a href="../controller-audio/#the-computers-sound">Controller Audio</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A DualShock 3 has a strong motor with steps and a weak one that is either on or off. Its presets pass on the rumble the same way.</p>
+<h3 id="motion-touchpad-and-battery-of-a-playstation-controller">Motion, touchpad and battery of a PlayStation controller<a class="headerlink" href="#motion-touchpad-and-battery-of-a-playstation-controller" title="Permanent link">¶</a></h3>
+<p>If your device has a gyro, PadForge maps its motion to the rows <strong>Motion Gyro</strong> and <strong>Motion Accelerometer</strong>, and the game gets it. <strong>Motion Passthrough</strong> on the <strong>Gyro</strong> card, under <strong>Motion &amp; Touch</strong>, decides what that is: <strong>Raw</strong>, the calibrated motion and nothing more, or <strong>Tuned</strong>, the motion after your own gyro settings. See <a href="../../guides/gyro/#motion-passthrough">Gyro</a>. A device without a gyro can turn the controller with a stick, through the rows <a href="../mappings/#motion-pitch-yaw-and-roll">Motion Pitch, Yaw and Roll</a>. A real DualShock 3 reads only one of the three turns, so its presets carry that turn and the accelerometer.</p>
+<p>The touchpad takes two fingers and the click. From a controller with a touchpad they are mapped by themselves. See <a href="../touchpad/">Touchpad</a>.</p>
+<p>The battery is that of the first connected device that reports one, with its level and whether it charges. A DualShock 3 preset says only that the battery charges or that it is full, as a real one does on its cable. If no device reports a level, the game reads 100 percent.</p>
+<h3 id="settings-of-a-playstation-controller">Settings of a PlayStation controller<a class="headerlink" href="#settings-of-a-playstation-controller" title="Permanent link">¶</a></h3>
+<p>Under the picture are <a href="../mappings/#socd-cleaning"><strong>SOCD</strong></a> and <a href="../mappings/#keep-controller-awake"><strong>Keep Controller Awake</strong></a>.</p>
+<h3 id="limits-of-a-playstation-controller">Limits of a PlayStation controller<a class="headerlink" href="#limits-of-a-playstation-controller" title="Permanent link">¶</a></h3>
+<ul>
+<li>The presets with a sound card add a speaker and a microphone to your computer’s lists. If Windows moves its sound to the controller, pick your speakers again in its sound settings, or take DualSense (PS5).</li>
+<li>DualSense (PS5): Full and DualSense Edge (PS5): Full run at a higher USB speed than nearly all other presets. Up to three of them share the cable, and no other virtual controller fits beside them. If you want a PlayStation controller beside another type, take DualSense (PS5).</li>
+</ul>
+<hr/>
+<h2 id="nintendo">Nintendo<a class="headerlink" href="#nintendo" title="Permanent link">¶</a></h2>
+<p>Your computer gets the Pro Controller of the Switch or of the Switch 2, on its cable. A new one has the preset Nintendo Switch Pro Controller.</p>
+<div class="admonition note">
+<p class="admonition-title">It waits for a program that knows it</p>
+<p>A Switch Pro Controller sends nothing until a program speaks Nintendo’s language with it. Steam does, and so do emulators and the many games built on the SDL library. The window <strong>Game Controllers</strong> of Windows does not. A controller that stays still there is not broken.</p>
+</div>
+<h3 id="nintendo-presets">Nintendo presets<a class="headerlink" href="#nintendo-presets" title="Permanent link">¶</a></h3>
+<div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--rows" data-long="2" style='--c2:"When it starts to send";--c3:"Motion";--c4:"Rumble"'>
+<thead>
+<tr>
+<th>Preset</th>
+<th>When it starts to send</th>
+<th>Motion</th>
+<th>Rumble</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nintendo Switch Pro Controller</td>
+<td>When a program speaks to it</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Nintendo Switch Pro Controller (USB)</td>
+<td>The same. On the cable these two are one and the same controller.</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Nintendo Switch 2 Pro Controller</td>
+<td>At once</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Nintendo Switch 2 Pro Controller: Full</td>
+<td>When Steam or a game with a recent SDL starts it</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nintendo Switch 2 Pro Controller: Full has to be the only controller on the cable, like an Xbox controller. The other three share it.</p>
+<h3 id="buttons-of-a-nintendo-controller">Buttons of a Nintendo controller<a class="headerlink" href="#buttons-of-a-nintendo-controller" title="Permanent link">¶</a></h3>
+<p>The rows are <strong>B</strong>, <strong>A</strong>, <strong>Y</strong>, <strong>X</strong>, <strong>L</strong>, <strong>R</strong>, <strong>ZL</strong>, <strong>ZR</strong>, <strong>Minus</strong>, <strong>Plus</strong>, <strong>Home</strong>, <strong>Capture</strong>, the two stick clicks, the D-pad, the two sticks and the motion rows. The Switch 2 presets add <strong>C</strong>, <strong>GL</strong> and <strong>GR</strong>.</p>
+<p>PadForge maps the four face buttons by their place. The bottom button of your controller presses <strong>B</strong>, which is at the bottom of a Switch controller. <strong>ZL</strong> and <strong>ZR</strong> are buttons and not axes. A trigger presses them at its first touch, unless you <a href="../mappings/#nintendo-virtual-controllers">set another point</a>.</p>
+<h3 id="what-a-game-sends-to-a-nintendo-controller">What a game sends to a Nintendo controller<a class="headerlink" href="#what-a-game-sends-to-a-nintendo-controller" title="Permanent link">¶</a></h3>
+<p>Rumble goes to every device that drives the controller and has motors. The table above names the preset without it.</p>
+<h3 id="motion-and-battery-of-a-nintendo-controller">Motion and battery of a Nintendo controller<a class="headerlink" href="#motion-and-battery-of-a-nintendo-controller" title="Permanent link">¶</a></h3>
+<p>Motion works as on a <a href="#motion-touchpad-and-battery-of-a-playstation-controller">PlayStation controller</a>, with the same rows and the same <strong>Motion Passthrough</strong>. The plain Nintendo Switch 2 Pro Controller has no room for motion in its report. A note in its motion rows says so when you open one.</p>
+<p>The battery is not passed on. A game always reads a full one from a Switch Pro Controller.</p>
+<h3 id="settings-of-a-nintendo-controller">Settings of a Nintendo controller<a class="headerlink" href="#settings-of-a-nintendo-controller" title="Permanent link">¶</a></h3>
+<p><a href="../mappings/#socd-cleaning"><strong>SOCD</strong></a> under the picture offers the buttons with their Nintendo names.</p>
+<hr/>
+<h2 id="extended">Extended<a class="headerlink" href="#extended" title="Permanent link">¶</a></h2>
+<p>An Extended controller is any other game controller: a wheel, a joystick, pedals, an arcade panel, a retro pad, one of Valve’s controllers, or one that you design yourself.</p>
+<p>A new one has the preset <strong>Custom</strong>. Your computer lists it as PadForge Game Controller, with two sticks, two triggers, one hat, 16 buttons and force feedback. In Windows it stands in the window <strong>Game Controllers</strong>, and games find it through DirectInput, the part of Windows for joysticks and wheels. XInput does not list it.</p>
+<h3 id="extended-presets">Extended presets<a class="headerlink" href="#extended-presets" title="Permanent link">¶</a></h3>
+<p>There are 102 presets besides <strong>Custom</strong>. The list on the page is sorted by name.</p>
+<details class="info">
+<summary>All presets, by kind</summary>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Kind</th>
+<th>Presets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Racing wheels</td>
+<td>Logitech Driving Force, Logitech Driving Force GT, Logitech Driving Force Pro, Logitech Formula Vibration Feedback Wheel, Logitech G PRO Racing Wheel (PlayStation), Logitech G PRO Racing Wheel (Xbox), Logitech G25 Racing Wheel, Logitech G27 Racing Wheel, Logitech G29 Driving Force Racing Wheel, Logitech G29 Driving Force Racing Wheel (PS4 mode), Logitech G920 Driving Force Racing Wheel, Logitech G923 Racing Wheel (PlayStation), Logitech G923 Racing Wheel (Xbox), Logitech GT Force (WingMan FFG), Logitech MOMO Racing (Black), Logitech MOMO Racing Force (Red), Logitech Speed Force Wireless (Wii), Logitech WingMan Formula GP, PXN VD6 WAS Bundle Racing Wheel, SteelSeries SRW-S1 Steering Wheel, Thrustmaster T150 Racing Wheel, Thrustmaster T248 Racing Wheel, Thrustmaster T300RS (PS3 Advanced/F1 Mode), Thrustmaster T300RS (PS3 Normal Mode), Thrustmaster T300RS Racing Wheel, Thrustmaster T500 RS Racing Wheel, Thrustmaster T80 Racing Wheel, Thrustmaster TS-PC Racer, Thrustmaster TS-XW Racer, Thrustmaster TX Racing Wheel (Xbox)</td>
+</tr>
+<tr>
+<td>Pedals, shifter, handbrake</td>
+<td>Fanatec ClubSport Handbrake V1.5, Heusinkveld Ultimate Pedals, Thrustmaster T-Rudder Pedals, Thrustmaster TH8A Gear Shifter, VRS DirectForce Pro Pedals</td>
+</tr>
+<tr>
+<td>Flight and model aircraft</td>
+<td>PhoenixRC 8-Axis Flight Controller, Saitek X52 Flight Control System, SideWinder Force Feedback 2 Joystick, Thrustmaster T.16000M Joystick, Thrustmaster T.Flight HOTAS 4, Thrustmaster T.Flight HOTAS One, VRC-2 Car/Flight Controller</td>
+</tr>
+<tr>
+<td>Valve and SInput</td>
+<td>Steam Controller (2026), Steam Controller (Composite), Steam Controller (Wired), Steam Deck Controller, Steam Deck Controller (Composite), SInput Gamepad, Joypad-OS Steam Input Gamepad</td>
+</tr>
+<tr>
+<td>More from Nintendo</td>
+<td>N64, SNES and Sega Genesis Controller (Nintendo Switch Online), each also as (USB), Nintendo Switch Joy-Con (L), Nintendo Switch Joy-Con (R), Nintendo Switch Joy-Con Charging Grip, the same with Joy-Con (L) or with Joy-Con (R), GameCube Controller Adapter (HID), Joypad-OS GameCube Adapter (HID)</td>
+</tr>
+<tr>
+<td>More from Sony</td>
+<td>PlayStation 3 Blu-ray Remote, PlayStation Classic Controller, PlayStation Move Motion Controller</td>
+</tr>
+<tr>
+<td>Other gamepads</td>
+<td>Amazon Luna Controller (Bluetooth LE), Amazon Luna Controller (USB), BigBen Game Pad for PS3, Flydigi Vader 4 Pro, Google Stadia Controller (Bluetooth), Google Stadia Controller (USB), HORI POKKEN Controller (Switch), HORIPAD for Nintendo Switch, HORIPAD Steam Controller, Logitech Gamepad F310, Logitech Wireless Gamepad F710, P5 General (PS5-compatible Activtor), PS3-compatible Alt Gamepad (GP2040-CE), Razer Panthera (PS4 Mode), Razer Wolverine V3 Pro (Wired), ShanWan/Gioteck PS3 Wireless Controller</td>
+</tr>
+<tr>
+<td>Retro pads and adapters</td>
+<td>DaemonBite NES Controller Adapter, DaemonBite Sega Genesis/Saturn Controller Adapter, DaemonBite SNES Controller Adapter, HORI PC Engine Mini Pad, iBuffalo Classic USB SNES Gamepad, Retrolink/DragonRise SNES USB Controller, Sega Astro City Mini Controller, Sega Mega Drive Mini Gamepad, SNK Neo Geo Mini Controller, Taito Egret II Mini Controller</td>
+</tr>
+<tr>
+<td>Plain pads and maker boards</td>
+<td>Adafruit CircuitPython Standard Gamepad, DragonRise DVTech JS19 Gamepad, DragonRise Generic Gamepad (PC TWIN SHOCK), DragonRise PC TWIN SHOCK Gamepad, Generic DirectInput USB Gamepad, Joypad-OS Generic HID Gamepad, Joypad-OS XAC-compatible Gamepad, MPG/FeralAI HID Gamepad (Hori FC Clone), NicoHood Arduino HID Gamepad (Generic), TinyUSB Generic Gamepad (RP2040/ESP32), TinyUSB Standard Gamepad (No Report ID)</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p>Wheel bases by Fanatec, MOZA and Simucube and sticks by VKB and Virpil are not among them, because PadForge has no description of their USB side. If you own such a device, you can <a href="#presets-of-your-own">make a preset from it</a>.</p>
+<h3 id="the-extended-controller-card">The Extended Controller card<a class="headerlink" href="#the-extended-controller-card" title="Permanent link">¶</a></h3>
+<figure class="pf-figure pf-figure--phone" style="--ratio: 2.1313; --most: 1136px"><a aria-label="Open the picture: The Extended Controller card with Customize on: Product String, VID, PID, the counts of sticks, triggers, POVs and buttons, and the switch Force Feedback" class="pf-zoom" href="../../images/virtual-controllers-extended.webp"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../../images/virtual-controllers-extended-800.avif 800w, ../../images/virtual-controllers-extended-1600.avif 1600w" type="image/avif"/><img alt="" decoding="async" height="1066" loading="lazy" src="../../images/virtual-controllers-extended.webp" width="2272"/></picture></a><figcaption>The Extended Controller card with Customize on: Product String, VID, PID, the counts of sticks, triggers, POVs and buttons, and the switch Force Feedback</figcaption></figure>
+<p>The card stands under the picture. With it you design a controller, or change the name and the numbers of a product.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--short pf-table--rows" data-long="2" style='--c3:"Range";--c4:"With Custom"'>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Range</th>
+<th>With Custom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Customize</strong></td>
+<td>Turns the rows below on. While it is off, your computer gets the preset as it is.</td>
+<td></td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Product String</strong></td>
+<td>The name that your computer reads</td>
+<td></td>
+<td>PadForge Game Controller</td>
+</tr>
+<tr>
+<td><strong>VID</strong>, <strong>PID</strong></td>
+<td>The USB numbers of the maker and the product. They are hexadecimal, with or without 0x. A field that holds no such number keeps the preset’s own.</td>
+<td>0x0001 to 0xFFFF</td>
+<td>0xBEEF, 0xF000</td>
+</tr>
+<tr>
+<td><strong>Sticks</strong></td>
+<td>How many sticks, with two axes each</td>
+<td>0 to 4</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Triggers</strong></td>
+<td>How many triggers, with one axis each</td>
+<td>0 to 8</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>POVs</strong></td>
+<td>How many hats, with four directions each</td>
+<td>0 to 4</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Buttons</strong></td>
+<td>How many buttons. Your computer sees them in steps of 8, so 10 read as 16.</td>
+<td>0 to 128</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>Force Feedback</strong></td>
+<td>Tells games that the controller can play forces</td>
+<td></td>
+<td>On</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sticks and triggers share eight axes. Three sticks and two triggers fit. For a fourth stick, set <strong>Triggers</strong> to 0 first. A number that does not fit is cut, and the field shows what PadForge took.</p>
+<p>A field counts when you press Enter or leave it. A new number of <strong>Sticks</strong> or <strong>Triggers</strong> puts the deadzones of the device under <strong>Driven by</strong> back to their defaults. The arrow beside a row puts that row back. <strong>Reset All</strong> puts back the name, the USB numbers and the counts of the preset, and it leaves <strong>Force Feedback</strong> as it is.</p>
+<p>The rows in <strong>Mappings</strong> follow the counts: <strong>Stick 1 X</strong>, <strong>Trigger 1</strong>, <strong>Button 1</strong> and so on. In Windows, stick 1 of <strong>Custom</strong> is X and Y, stick 2 is Z and Z rotation, and the two triggers are X rotation and Y rotation. When you assign a gamepad, PadForge fills the rows in order.</p>
+<h3 id="turn-customize-off-for-a-products-own-layout">Turn Customize off for a product’s own layout<a class="headerlink" href="#turn-customize-off-for-a-products-own-layout" title="Permanent link">¶</a></h3>
+<p><strong>Custom</strong> turns <strong>Customize</strong> on, and it stays on when you pick another preset. PadForge then builds the controller from the numbers on the card. Your computer reads the name and the USB numbers of the product, but the axes and buttons have PadForge’s plain order.</p>
+<p>If you want the product as its maker built it, turn <strong>Customize</strong> off. A game that knows a wheel or a joystick by its numbers expects that layout.</p>
+<p>SInput Gamepad and the Steam presets keep their own layout either way. Steam Deck Controller, the entry without (Composite), is the exception and follows the switch.</p>
+<h3 id="force-feedback-of-an-extended-controller">Force feedback of an Extended controller<a class="headerlink" href="#force-feedback-of-an-extended-controller" title="Permanent link">¶</a></h3>
+<p>With <strong>Customize</strong> and <strong>Force Feedback</strong> on, a game finds a controller that plays forces on two axes. It can send constant forces, ramps, vibrations and conditions such as a spring or a damper. A wheel or a joystick with force feedback that drives this controller plays them as forces. A gamepad rumbles in their place. See <a href="../wheel/">Wheel</a> and <a href="../force-feedback/">Force Feedback</a>.</p>
+<p>With <strong>Customize</strong> off, two presets take forces: <strong>Custom</strong> and SideWinder Force Feedback 2 Joystick. The real wheels among the presets use languages of their makers for their forces, and PadForge does not read those. If you want forces, take <strong>Custom</strong>, or leave both switches on with another preset.</p>
+<h3 id="presets-of-your-own">Presets of your own<a class="headerlink" href="#presets-of-your-own" title="Permanent link">¶</a></h3>
+<p><strong>Controller Presets…</strong> on the card opens a window for the presets that you add.</p>
+<ul>
+<li><strong>Import from a Connected Device</strong> lists the devices at the Pi that describe their own layout, as most controllers, keyboards and mice do. Pick one and click <strong>Import</strong>. The window closes, and the controller has the new preset. You can then unplug the device.</li>
+<li><strong>Import from File…</strong> reads a preset that somebody exported, a file that ends in .json. The controller has it when you close the window.</li>
+<li><strong>Imported</strong> lists what you added. <strong>Export…</strong> saves a preset as a file. <strong>Delete</strong> removes it, and every controller that used it goes back to <strong>Custom</strong>.</li>
+</ul>
+<p>In the list <strong>Preset</strong> such a name ends in (User Generated). If PadForge cannot use a file, the window says why, for example “This preset has no HID descriptor, so no controller can be made from it.”</p>
+<p><strong>Clone Device 1:1</strong> on the same card copies the layout of a device and maps each of its inputs to the same number. It keeps the name on the card. <a href="../mappings/#clone-device-11">Mappings</a> shows the steps.</p>
+<h3 id="steam-and-sinput-presets">Steam and SInput presets<a class="headerlink" href="#steam-and-sinput-presets" title="Permanent link">¶</a></h3>
+<p>Steam and games with SDL know these controllers by name. All but the last have named rows, and <a href="../mappings/#valve-profiles-carry-lettered-rows">Mappings</a> lists them.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="3" style='--c2:"Motion and trackpads";--c3:"Good to know"'>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Motion and trackpads</th>
+<th>Good to know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steam Deck Controller (Composite)</td>
+<td>Yes</td>
+<td>It has to be the only controller on the cable. Rumble comes back.</td>
+</tr>
+<tr>
+<td>Steam Deck Controller</td>
+<td>No</td>
+<td>A plain gamepad with the USB numbers of a Steam Deck. The rows for its trackpads and its motion reach no game.</td>
+</tr>
+<tr>
+<td>Steam Controller (Composite), Steam Controller (Wired)</td>
+<td>Yes</td>
+<td>The model of 2015. Take the one with (Composite), which is the complete controller. Programs with SDL read no other. No rumble comes back.</td>
+</tr>
+<tr>
+<td>Steam Controller (2026)</td>
+<td>Yes</td>
+<td>No rumble comes back.</td>
+</tr>
+<tr>
+<td>SInput Gamepad</td>
+<td>Yes</td>
+<td>Rumble comes back, and the game sees the battery of your device.</td>
+</tr>
+<tr>
+<td>Joypad-OS Steam Input Gamepad</td>
+<td>No</td>
+<td>Its rows have numbers. Rumble comes back. Turn <strong>Customize</strong> off for it, or programs do not know it.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="nintendo-presets-among-the-extended-ones">Nintendo presets among the Extended ones<a class="headerlink" href="#nintendo-presets-among-the-extended-ones" title="Permanent link">¶</a></h3>
+<p>The N64, SNES, Sega Genesis and Joy-Con presets wait for a program that speaks Nintendo’s language, like the <a href="#nintendo">Switch Pro Controller</a>. Only Nintendo Switch Joy-Con Charging Grip, the entry without a side, sends at once. No rumble comes back from any of them.</p>
+<h3 id="settings-of-an-extended-controller">Settings of an Extended controller<a class="headerlink" href="#settings-of-an-extended-controller" title="Permanent link">¶</a></h3>
+<p>Under the picture are the <strong>Extended Controller</strong> card and <a href="../mappings/#socd-cleaning"><strong>SOCD</strong></a>, which counts numbered buttons from 0, so that 0 is <strong>Button 1</strong>.</p>
+<hr/>
+<h2 id="keyboard-mouse">Keyboard + Mouse<a class="headerlink" href="#keyboard-mouse" title="Permanent link">¶</a></h2>
+<p>Your computer gets a USB keyboard and a USB mouse. The keyboard is an HP USB Keyboard with every ordinary key and six keys at once. The mouse is a ZOWIE Gaming Mouse with five buttons and a wheel. You can put <a href="#keyboard-and-mouse-models">other models</a> in their place.</p>
+<p>PadForge maps nothing by itself here. The keyboard and the mouse join the cable once at least one row has a source. A model that you picked yourself needs no row for that. <a href="../mappings/#keyboard-and-mouse-rows">Mappings</a> says what to put on which row.</p>
+<p><strong>Input Surfaces</strong> stands at the top of the page in the place of <strong>Preset</strong>:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Choice</th>
+<th>What is on the cable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Keyboard + Mouse</strong></td>
+<td>Both</td>
+</tr>
+<tr>
+<td><strong>Keyboard Only</strong></td>
+<td>The keyboard. The mouse rows disappear and keep their mappings.</td>
+</tr>
+<tr>
+<td><strong>Mouse Only</strong></td>
+<td>The mouse. The keyboard rows disappear and keep their mappings.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="keyboard-and-mouse-models">Keyboard and mouse models<a class="headerlink" href="#keyboard-and-mouse-models" title="Permanent link">¶</a></h3>
+<figure class="pf-figure" style="--ratio: 6.2872; --most: 591px"><a aria-label="Open the picture: The part Types Through under the picture of the keyboard and the mouse, with its lists Keyboard and Mouse and the tags of the picked models" class="pf-zoom" href="../../images/virtual-controllers-keyboard-mouse.webp"><picture><source sizes="(min-width: 48em) 591px, 100vw" srcset="../../images/virtual-controllers-keyboard-mouse-800.avif 800w, ../../images/virtual-controllers-keyboard-mouse-1182.avif 1182w" type="image/avif"/><img alt="" decoding="async" height="188" loading="lazy" src="../../images/virtual-controllers-keyboard-mouse.webp" width="1182"/></picture></a><figcaption>The part Types Through under the picture of the keyboard and the mouse, with its lists Keyboard and Mouse and the tags of the picked models</figcaption></figure>
+<p><strong>Types Through</strong> under the picture has the lists <strong>Keyboard</strong> and <strong>Mouse</strong>. <strong>Default</strong> is the plain pair above. <strong>Same Device as the Mouse</strong> and <strong>Same Device as the Keyboard</strong> put both halves on one model that has both, such as a wireless receiver.</p>
+<p>Tags beside each list say what the model can do:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Tag</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Keys at Once: Any</strong> or a number</td>
+<td>How many keys can be down together. A key beyond the number waits until another one is released.</td>
+</tr>
+<tr>
+<td><strong>Lock Lights</strong></td>
+<td>Your computer can set Num Lock, Caps Lock and Scroll Lock on it. The picture on the page shows the three lights.</td>
+</tr>
+<tr>
+<td><strong>Media Keys</strong></td>
+<td>It has keys for volume, playback and the like.</td>
+</tr>
+<tr>
+<td><strong>Buttons</strong> with a number</td>
+<td>How many mouse buttons it has</td>
+</tr>
+<tr>
+<td><strong>Wheel</strong>, <strong>Tilt Wheel</strong></td>
+<td>It scrolls up and down, or also sideways.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pick a model with <strong>Media Keys</strong> if you want a button for the volume of your computer, and one with <strong>Tilt Wheel</strong> for the row <strong>Scroll Horizontal</strong>. The rows that a model cannot send disappear from the table. The arrow beside a list goes back to <strong>Default</strong>.</p>
+<details class="info">
+<summary>All 51 keyboards</summary>
+<p>8BitDo Retro Mechanical Keyboard, Apple Keyboard A1243, Apple Magic Keyboard A1644 (USB), Apple Magic Keyboard with Touch ID and Numeric Keypad (USB), Apple Wireless Keyboard (Bluetooth), Cherry G83 (RS 6000), Cherry KC 6000 Slim, Cherry Strait 3.0, Cooler Master CK352, Corsair K55 RGB PRO XT, Corsair K70 RGB MK.2 Low Profile, Corsair K70 RGB RAPIDFIRE, Corsair K95 RGB Platinum XT, Corsair STRAFE RGB, DREVO BladeMaster TE, Ducky DK2108, GamaKay LK67, Genius Imperator, Glorious GMMK Pro, HHKB Classic, HHKB Professional (Topre), HHKB Professional JP, HHKB Studio (Bluetooth), HP USB Keyboard, HyperX Alloy Elite RGB, Keychron Q6, Lenovo ThinkPad Compact Bluetooth Keyboard with TrackPoint, Lenovo Ultraslim Wireless Combo (keyboard), Logitech Bolt Receiver (keyboard), Logitech G710, Logitech G810, Logitech G815, Logitech Unifying Receiver (keyboard), Logitech USB Receiver C52E (keyboard), Microsoft Designer Keyboard (Bluetooth), Microsoft Natural Ergonomic Keyboard 4000, Microsoft Wired Keyboard 600, Obins Anne Pro 2, Raspberry Pi 400 Keyboard, Razer BlackWidow V3 Mini, Razer BlackWidow V4 Pro, Razer BlackWidow V4 X, Razer Cynosa Chroma Pro, Razer DeathStalker V2 Pro, Razer Huntsman V3 Pro, Razer Ornata V3, Razer Pro Type Ultra, Topre Realforce 108 US, Topre Realforce RGB, Truly Ergonomic CLEAVE, Varmilo MA109C</p>
+</details>
+<details class="info">
+<summary>All 52 mice</summary>
+<p>Apple Pro Mouse, ASUS ROG Gladius, ASUS ROG Spatha, Corsair Harpoon RGB Wireless, Corsair M65 RGB Ultra, Corsair Scimitar RGB Elite, Dell MS116, Genius Gila, HyperX Pulsefire Dart (cable), HyperX Pulsefire Dart (receiver), Kensington Slimblade Trackball, Logitech Bolt Receiver (mouse), Logitech G403 HERO, Logitech G5, Logitech G500s, Logitech G502 HERO, Logitech G502 X, Logitech G903 LIGHTSPEED, Logitech Gaming Mouse G502, Logitech M557 (Bluetooth), Logitech MX Anywhere 3S (Bluetooth), Logitech MX Master 3S (Bluetooth), Logitech MX510, Logitech MX518, Logitech Unifying Receiver (mouse), Logitech USB Optical Mouse, Logitech USB Trackball, Microsoft 2.4GHz Transceiver v9.0 (mouse), Microsoft Classic IntelliMouse, Microsoft Notebook Optical Mouse, Microsoft Optical Mouse with Tilt Wheel, Microsoft Sculpt Touch Mouse (Bluetooth), Pulsar Xlite Wireless, Rapoo M50 Plus Silent, Razer Basilisk V2, Razer Basilisk V3 Pro, Razer Basilisk V3 X HyperSpeed, Razer Cobra, Razer DeathAdder V2, Razer DeathAdder V3, Razer DeathAdder V3 Pro, Razer Naga Trinity, Razer Orochi V2, Razer Viper Mini, Razer Viper Ultimate, Razer Viper V3 Pro, Redragon M690 PRO, SteelSeries Kana, SteelSeries Rival, SteelSeries Rival 600, Xiaomi Mi Wireless Mouse, ZOWIE Gaming Mouse</p>
+</details>
+<h3 id="rows-settings-and-limits">Rows, settings and limits<a class="headerlink" href="#rows-settings-and-limits" title="Permanent link">¶</a></h3>
+<p>The table starts with <strong>Left Click</strong>, <strong>Right Click</strong>, <strong>Middle Click</strong>, <strong>Mouse 4</strong>, <strong>Mouse 5</strong>, <strong>Mouse X</strong>, <strong>Mouse Y</strong>, <strong>Scroll</strong> and <strong>Scroll Horizontal</strong>. The keys follow, up to <strong>F24</strong>, the keys of Japanese keyboards and the media keys.</p>
+<p>Under the picture stands <a href="../mappings/#socd-cleaning"><strong>SOCD</strong></a> with <strong>Key Pairs</strong>, which starts with W and S, A and D, and the arrow keys. <strong>Sticks &amp; Triggers</strong> has a card for the speed of the pointer and the wheel, described in <a href="../stick-deadzones/#mouse-and-scroll-speed">Mouse and Scroll Speed</a>.</p>
+<ul>
+<li>The mouse sends movements, as every mouse does. The Pi does not know where the pointer is on your computer’s screen, so it cannot put it on a certain spot.</li>
+<li>Your computer decides which letter a key makes. Set <a href="#keyboard-layout">Keyboard Layout</a> to the one your computer uses.</li>
+<li>Nothing else comes back from the computer, and no game rumbles through a keyboard.</li>
+</ul>
+<hr/>
+<h2 id="midi">MIDI<a class="headerlink" href="#midi" title="Permanent link">¶</a></h2>
+<p>Your computer gets a MIDI input with the name PadForge MIDI 1. Windows and Linux have a driver for it. Pick it as an input in your music software.</p>
+<p>Sticks and triggers send control changes, called CC, and buttons send notes. When you assign a gamepad, PadForge maps it like this:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>On your controller</th>
+<th>Sends</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left stick sideways, left stick up and down, left trigger</td>
+<td>CC 1, 2 and 3</td>
+</tr>
+<tr>
+<td>Right stick sideways, right stick up and down, right trigger</td>
+<td>CC 4, 5 and 6</td>
+</tr>
+<tr>
+<td>A, B, X, Y</td>
+<td>Notes 60, 61, 62 and 63</td>
+</tr>
+<tr>
+<td>Left shoulder, right shoulder</td>
+<td>Notes 64 and 65</td>
+</tr>
+<tr>
+<td>Back, Start</td>
+<td>Notes 66 and 67</td>
+</tr>
+<tr>
+<td>Left stick click, right stick click</td>
+<td>Notes 68 and 69</td>
+</tr>
+<tr>
+<td>Guide</td>
+<td>Note 70</td>
+</tr>
+</tbody>
+</table></div>
+<p>The D-pad has no note at first. Raise <strong>Note Count</strong> to 15 and map its four directions to the new rows.</p>
+<p>A CC runs from 0 to 127. A stick at rest is in the middle, at 63. Up and left lower it to 0, down and right raise it to 127. A trigger at rest is at 0. A note goes on when its button is pressed and off when it is released.</p>
+<h3 id="the-midi-output-card">The MIDI Output card<a class="headerlink" href="#the-midi-output-card" title="Permanent link">¶</a></h3>
+<p>The card stands under the picture. <strong>Channel</strong> is on it, and the rest is under <strong>More</strong>.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--short pf-table--rows" data-long="2" style='--c3:"Range";--c4:"Default"'>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Range</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Channel</strong></td>
+<td>The MIDI channel for everything it sends</td>
+<td>1 to 16</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>CC Count</strong></td>
+<td>How many CCs there are</td>
+<td>0 to 128</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>Start CC</strong></td>
+<td>The number of the first CC. The others count up from it.</td>
+<td>0 to 127</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Note Count</strong></td>
+<td>How many notes there are</td>
+<td>0 to 128</td>
+<td>11</td>
+</tr>
+<tr>
+<td><strong>Start Note</strong></td>
+<td>The number of the first note. 60 is middle C.</td>
+<td>0 to 127</td>
+<td>60</td>
+</tr>
+<tr>
+<td><strong>Velocity</strong></td>
+<td>How hard every note is struck. A button knows no pressure here.</td>
+<td>1 to 127</td>
+<td>127</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last CC and the last note cannot go past 127, so a high start leaves room for fewer. A number counts when you press Enter or leave the field, and the controller stays on the cable. <strong>Reset All</strong> puts the card back.</p>
+<h3 id="limits-of-a-midi-controller">Limits of a MIDI controller<a class="headerlink" href="#limits-of-a-midi-controller" title="Permanent link">¶</a></h3>
+<p>What music software sends to the port is dropped. No light, rumble or motor of your controller follows it. When the controller goes, PadForge first ends the notes that sound and lets the pedals up.</p>
+<p>To read a MIDI keyboard at the Pi, see <a href="../midi-input/">MIDI Input</a>.</p>
+<hr/>
+<h2 id="pick-another-preset">Pick another preset<a class="headerlink" href="#pick-another-preset" title="Permanent link">¶</a></h2>
+<ol>
+<li>Click the controller in the sidebar.</li>
+<li>Open <strong>Preset</strong> at the top of its page and pick the model.</li>
+</ol>
+<p>Your computer loses the controller and finds the new one after about a second. If other controllers share the cable, they leave and come back with it. A game that looks for controllers only when it starts has to be started again.</p>
+<p>Your mappings and macros stay. Between an <strong>Extended</strong> preset with numbered rows and a Steam or SInput preset, PadForge maps a device again if you have changed none of its rows. Otherwise its rows keep their numbers, so a shoulder button can land on the D-pad. Then take that device off and <a href="../mappings/#valve-profiles-carry-lettered-rows">assign it again</a>. On an <strong>Extended</strong> controller, the deadzones of the device under <strong>Driven by</strong> go back to their defaults. Buttons that only the new preset has are mapped from the devices you assigned, where they have such a button. The arrow beside <strong>Preset</strong> goes back to the one a new controller of the type gets.</p>
+<p>The name, the <strong>VID</strong> and the <strong>PID</strong> on the <strong>Extended Controller</strong> card can stay as well, and with <strong>Customize</strong> on your computer then reads the old ones for the new product. If that happens, click <strong>Reset All</strong> on the card.</p>
+<hr/>
+<h2 id="names-ids-and-serial-numbers">Names, IDs and serial numbers<a class="headerlink" href="#names-ids-and-serial-numbers" title="Permanent link">¶</a></h2>
+<p>A program can tell controllers apart by their name and by two USB numbers, the vendor ID and the product ID. Every preset brings those of its product. Some of the names say little:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Preset</th>
+<th>Name that your computer reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xbox presets, except Xbox One S Controller (Bluetooth): Full and Xbox 360 Wireless Controller</td>
+<td>Controller</td>
+</tr>
+<tr>
+<td>DualSense (PS5) and DualSense (PS5): Full</td>
+<td>DualSense Wireless Controller</td>
+</tr>
+<tr>
+<td>DualSense Edge (PS5) and DualSense Edge (PS5): Full</td>
+<td>DualSense Edge Wireless Controller</td>
+</tr>
+<tr>
+<td>DualShock 4 presets</td>
+<td>Wireless Controller</td>
+</tr>
+<tr>
+<td>DualShock 3 presets</td>
+<td>PLAYSTATION(R)3 Controller</td>
+</tr>
+<tr>
+<td>Nintendo Switch Pro Controller</td>
+<td>Pro Controller</td>
+</tr>
+<tr>
+<td><strong>Custom</strong></td>
+<td>PadForge Game Controller</td>
+</tr>
+<tr>
+<td>MIDI</td>
+<td>PadForge MIDI and a number</td>
+</tr>
+</tbody>
+</table></div>
+<p>Windows and games may show a name of their own in its place.</p>
+<p>When several controllers share the cable, your computer sees one USB device with several controllers in it. That device has the name and the numbers of the first controller. Keyboards, mice and MIDI stand behind the controllers, whichever you added first. A game that goes by the numbers takes all controllers for the first one, so give those that share the cable the same preset. A Keyboard + Mouse controller alone has the numbers of its keyboard, and they hold for the mouse too. The number at the end of a title such as PlayStation #2 is PadForge’s own, and your computer does not see it.</p>
+<p>The serial number of a virtual controller stays the same when the Pi restarts, so your computer knows it again. It changes when you rename the Pi, and for Xbox, PlayStation, Nintendo and Extended also when you move the controller or delete one before it. For your computer it is then another controller, and settings that a program keeps for the old one do not apply to it.</p>
+<hr/>
+<h2 id="bluetooth-in-a-presets-name">Bluetooth in a preset’s name<a class="headerlink" href="#bluetooth-in-a-presets-name" title="Permanent link">¶</a></h2>
+<p>The cable is the Pi’s only way to your computer. What you get for a preset with Bluetooth in its name depends on the maker:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Presets</th>
+<th>On the cable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xbox, except Xbox One S Controller (Bluetooth): Full</td>
+<td>The wired model of the same controller, as a real one is when you plug it in. Windows lists only that model in XInput.</td>
+</tr>
+<tr>
+<td>Nintendo Switch Pro Controller, Joy-Con, and the N64, SNES and Sega Genesis controllers</td>
+<td>The wired model as well, though their names do not mention Bluetooth</td>
+</tr>
+<tr>
+<td>All others: PlayStation, Amazon Luna, Google Stadia, keyboards, mice, and Xbox One S Controller (Bluetooth): Full</td>
+<td>The wireless form, unchanged</td>
+</tr>
+</tbody>
+</table></div>
+<p>So you can leave Xbox Series X|S Controller (Bluetooth) as it is. Picking the preset Xbox Series X|S Controller (Model 1914) in its place changes nothing for your computer.</p>
+<p>How your own controller reaches the Pi has nothing to do with these names.</p>
+<hr/>
+<h2 id="the-layout-of-a-wired-xbox-360-controller">The layout of a wired Xbox 360 controller<a class="headerlink" href="#the-layout-of-a-wired-xbox-360-controller" title="Permanent link">¶</a></h2>
+<p>A real wired Xbox 360 controller has four USB interfaces: one for the gamepad, two for a headset and an accessory, and one for a security check. <strong>Layout</strong> beside <strong>Preset</strong> decides how many your computer gets. It shows only with a wired Xbox 360 preset.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Choice</th>
+<th>What your computer gets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Four interfaces, as a retail pad</strong></td>
+<td>All four, as on a controller from the shop. This is the default.</td>
+</tr>
+<tr>
+<td><strong>Gamepad interface alone</strong></td>
+<td>The gamepad and nothing else</td>
+</tr>
+</tbody>
+</table></div>
+<p>Leave the default unless your computer does not take the controller with it. PadForge uses the gamepad alone, so you lose nothing with the second choice. It makes no room on the cable, where an Xbox 360 controller is alone either way.</p>
+<hr/>
+<h2 id="how-often-your-computer-hears-from-a-controller">How often your computer hears from a controller<a class="headerlink" href="#how-often-your-computer-hears-from-a-controller" title="Permanent link">¶</a></h2>
+<p>By itself, PadForge works out the state of every virtual controller up to <a href="../input-precision/">1,000 times a second</a>. How often your computer picks it up depends on the preset, because real products differ too:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Preset</th>
+<th>Reports a second, at most</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xbox presets, except Xbox One S Controller (Bluetooth): Full</td>
+<td>250</td>
+</tr>
+<tr>
+<td>DualSense (PS5): Full, DualShock 4 v2 (CUH-ZCT2): Full, Nintendo Switch 2 Pro Controller: Full</td>
+<td>250</td>
+</tr>
+<tr>
+<td>Nintendo Switch Pro Controller</td>
+<td>67</td>
+</tr>
+<tr>
+<td>DualSense Edge (PS5): Full, DualSense (PS5), DualShock 4 v2 (CUH-ZCT2)</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td><strong>Custom</strong>, keyboards and mice</td>
+<td>1,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the fastest PlayStation controller take DualSense Edge (PS5): Full, or DualSense (PS5) if you do not need its sound card.</p>
+<hr/>
+<h2 id="keys-text-and-the-pointer-from-macros">Keys, text and the pointer from macros<a class="headerlink" href="#keys-text-and-the-pointer-from-macros" title="Permanent link">¶</a></h2>
+<p>A <a href="../../guides/macros/">macro</a> or a <a href="../../guides/menus/">menu</a> can press keys, type text, click, scroll and move the pointer on your computer. You need no Keyboard + Mouse controller for that. The Pi adds a keyboard and a mouse of its own to the cable, behind the controllers.</p>
+<p>They join once a controller in use has such a macro step or menu cell, about three seconds after the last controller came or went. Your computer loses its controllers twice for a moment while they join. After that they stay until a new controller needs their room, and your controllers keep their names and numbers.</p>
+<p>Not every set of controllers leaves room for them:</p>
+<ul>
+<li>An Xbox controller keeps them off the cable. Take a PlayStation or Nintendo controller if your macros type.</li>
+<li>They fit beside two controllers with the preset DualSense (PS5): Full, and not beside three.</li>
+<li>Among the other controllers they take the place of two.</li>
+</ul>
+<p>If they do not fit, a line above your macros says so and names the change that helps, for example “An Xbox virtual controller keeps keys, text and mouse input from the computer. Pick a PlayStation or Nintendo controller type to send them.”</p>
+<p>Text goes out as the keys of the layout you picked, with accents where the layout has them. A character that this layout cannot type is left out, and so is every emoji. If a macro holds Shift, Ctrl or Alt at that time, PadForge lets go of the key for the text and presses it again afterward. Caps Lock on your computer does not turn the letters around.</p>
+<p>The pointer moves from where it is. The Pi does not list the macro steps that put it on a certain spot of the screen, because it does not know the screen of your computer.</p>
+<h3 id="keyboard-layout">Keyboard layout<a class="headerlink" href="#keyboard-layout" title="Permanent link">¶</a></h3>
+<p>A USB keyboard sends the place of a key and not the letter on it. Your computer turns the place into a letter. The Pi therefore has to know which layout your computer uses.</p>
+<p>Open <strong>Settings</strong>, then <strong>Input</strong>, and pick it under <strong>Keyboard Layout</strong>. The list has 76 layouts. Until you pick one, it is the one of the United States. If Z and Y are swapped or signs come out wrong, this is the setting to look at.</p>
+<p>The choice holds for the keys of a Keyboard + Mouse controller and for the text of macros, on every controller of the Pi, and it counts at once.</p>
+<hr/>
+<h2 id="when-a-controller-joins-and-leaves">When a controller joins and leaves<a class="headerlink" href="#when-a-controller-joins-and-leaves" title="Permanent link">¶</a></h2>
+<p>A virtual controller is on the cable while it is turned on and at least one of its devices is connected. This holds for Keyboard + Mouse and MIDI too.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>What happens</th>
+<th>What your computer sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You turn the controller off, delete it or take its last device away</td>
+<td>It leaves at once.</td>
+</tr>
+<tr>
+<td>Its device goes out of range or its battery dies</td>
+<td>It stays for 60 seconds with everything released. If the device comes back in time, the game notices nothing. After that it leaves until the device is back.</td>
+</tr>
+<tr>
+<td>Another controller joins or leaves</td>
+<td>All of them leave and come back within about a second. Motors stop.</td>
+</tr>
+<tr>
+<td>Your computer sleeps or restarts</td>
+<td>Motors stop. If the computer cuts the power of its USB port, the Pi goes off too and starts again with the power. A press on a controller does not wake the computer.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 60 seconds are <strong>Inactivity Timeout</strong> in the card <strong>Input Engine</strong> under <strong>Settings</strong>, then <strong>Input</strong>. It takes 0 to 3,600 seconds, and 0 means that a controller never leaves by itself.</p>
+<hr/>
+<h2 id="how-many-fit-on-the-cable">How many fit on the cable<a class="headerlink" href="#how-many-fit-on-the-cable" title="Permanent link">¶</a></h2>
+<p>You can set up 16 virtual controllers. The USB port of the Pi holds fewer at a time:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Controllers</th>
+<th>At once</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xbox, Nintendo Switch 2 Pro Controller: Full, Steam Deck Controller (Composite)</td>
+<td>1, with nothing beside it</td>
+</tr>
+<tr>
+<td>DualSense (PS5): Full, DualSense Edge (PS5): Full</td>
+<td>3, with no other virtual controller beside them</td>
+</tr>
+<tr>
+<td>DualSense (PS5), DualShock 4 v2 (CUH-ZCT2), Nintendo Switch Pro Controller, <strong>Custom</strong>, MIDI</td>
+<td>7 in any mix</td>
+</tr>
+<tr>
+<td>Keyboard + Mouse, DualShock 4 v2 (CUH-ZCT2): Full, the four Nintendo Switch Joy-Con presets with (L) or (R) in their name</td>
+<td>Each counts as two of the seven</td>
+</tr>
+<tr>
+<td>Steam Controller (Composite)</td>
+<td>Counts as three of the seven</td>
+</tr>
+</tbody>
+</table></div>
+<p>PadForge changes nothing by itself when one more does not fit. The new controller stays off the cable, and the head of its page says why and what would fit, for example “This controller cannot share the USB cable with the others. It can once it is set to DualSense (PS5).” As soon as there is room, it joins by itself.</p>
+<p><a href="../../guides/several-controllers/">Several controllers on one cable</a> goes through the sets that work.</p>
+<hr/>
+<h2 id="game-consoles">Game consoles<a class="headerlink" href="#game-consoles" title="Permanent link">¶</a></h2>
+<p>No game console has been tried. The Xbox consoles and the PlayStation 4 and 5 check whether a controller is licensed, and PadForge Embedded does not answer that check. The names of the consoles in the list of presets are the names of controllers and promise nothing about a console.</p>
+<hr/>
+<h2 id="computers-other-than-windows-11">Computers other than Windows 11<a class="headerlink" href="#computers-other-than-windows-11" title="Permanent link">¶</a></h2>
+<p>The virtual controllers are ordinary USB devices, and nothing in them is made for Windows alone. What another computer does with one depends on its own drivers.</p>
+<p>A computer with Linux has drivers for the Xbox, PlayStation and Nintendo controllers, for the forces of an Extended controller, and for keyboards, mice and MIDI. Two things differ there:</p>
+<ul>
+<li>The usual driver for Xbox controllers never sends rumble for the triggers.</li>
+<li>Of the two DualShock 3 presets, take DualShock 3 (SIXAXIS): Full.</li>
+</ul>
+<p>If a computer does not react to a controller, try DualSense (PS5) or DualShock 4 v2 (CUH-ZCT2), the plainest of the PlayStation presets. Keyboard + Mouse asks the least of a computer.</p>
+<hr/>
+<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
+<p>A real Raspberry Pi 400 has presented every type on this page to a laptop with Windows 11. Xbox, PlayStation, Nintendo and Extended controllers took presses there, their rumble or force feedback came back, and MIDI notes were read, but no key and no movement of the mouse was sent. About twenty more presets, the sound card, the keyboard layouts and typing from macros have run only with the Pi’s own Linux in the place of the computer, and most presets on the lists have never been on a cable. Nobody has tried a Mac, Windows 10, a Steam Deck, a phone or a console.</p>
+<hr/>
+<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../../guides/several-controllers/">Several controllers on one cable</a>: which types stand beside each other.</li>
+<li><a href="../controller-slots/">Controllers</a>: add, turn off, reorder and delete them.</li>
+<li><a href="../mappings/">Mappings</a>: connect your buttons and sticks with the rows on this page.</li>
+<li><a href="../force-feedback/">Force Feedback</a>: the strength of the rumble that comes back.</li>
+<li><a href="../../troubleshooting/">Troubleshooting</a>: when your computer or a game does not see the controller.</li>
+</ul>
+
+
+
+  <nav class="pf-next" aria-label="Previous and next page">
+    
+      <a class="pf-next__link pf-next__link--previous" href="../controller-slots/" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">Controller Slots</span>
+      </a>
+    
+    
+      <a class="pf-next__link pf-next__link--next" href="../network/" rel="next">
+        <span class="pf-next__way">Next</span>
+        <span class="pf-next__title">Network</span>
+      </a>
+    
+  </nav>
+
+
+  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  <div class="pf-foot md-grid">
+    <div class="pf-foot__columns">
+      <div class="pf-foot__brand">
+        <img src="../../assets/images/mark.png" alt="" width="32" height="32">
+        <p>Any input. Any controller.<br>Any screen.</p>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul>
+          <li><a href="/">PadForge for Windows</a></li>
+          <li><a href="/embedded/">PadForge Embedded</a></li>
+          <li><a href="/specs.html">Specifications</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../../">Documentation</a></li>
+          <li><a href="../../">Embedded documentation</a></li>
+          <li><a href="../../faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a></li>
+          <li><a href="https://github.com/hifihedgehog/PadForge-Embedded/issues">Issues</a></li>
+          <li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li>
+          <li><a href="https://hidmaestro.org">HIDMaestro</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pf-foot__fine">
+      
+        <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Powered by <a href="https://hidmaestro.org">HIDMaestro</a>.</p>
+      
+        <p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p>
+      
+        <p>The 3D controllers in the pictures and films are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      
+        <p>All other product names and designs belong to their owners. None of these companies makes or endorses PadForge.</p>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+      
+    
+  </body>
+</html>

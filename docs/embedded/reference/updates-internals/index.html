@@ -1,0 +1,4678 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How the Pi finds a newer build, checks the download, has it installed as root, and what is on the card when something ends in the middle.">
+      
+      
+      
+        <link rel="canonical" href="https://padforge.org/docs/embedded/reference/updates-internals/">
+      
+      
+        <link rel="prev" href="../installer-internals/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/mark.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    <title>Updates and Recovery Internals - PadForge Embedded</title>
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205h16v2H4zm0%204h16v2H4zm0%204h16v2H4zm0%204h10v2H4z%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2011h3v2h-3zM1%2011h3v2H1zM13%201v3h-2V1zM4.92%203.5l2.13%202.14-1.42%201.41L3.5%204.93zm12.03%202.13%202.12-2.13%201.43%201.43-2.13%202.12zM12%206a6%206%200%200%201%206%206c0%202.22-1.21%204.16-3%205.2V19a1%201%200%200%201-1%201h-4a1%201%200%200%201-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6%206%200%200%201%206-6m2%2015v1a1%201%200%200%201-1%201h-2a1%201%200%200%201-1-1v-1zm-3-3h2v-2.13c1.73-.44%203-2.01%203-3.87a4%204%200%200%200-4-4%204%204%200%200%200-4%204c0%201.86%201.27%203.43%203%203.87z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%202%206.5%202%2012s4.5%2010%2010%2010%2010-4.5%2010-10S17.5%202%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m4.59-12.42L10%2014.17l-2.59-2.58L6%2013l4%204%208-8z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2018h2v-2h-2zm1-16A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-14a4%204%200%200%200-4%204h2a2%202%200%200%201%202-2%202%202%200%200%201%202%202c0%202-3%201.75-3%205h2c0-2.25%203-2.5%203-5a4%204%200%200%200-4-4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%201%2021h22M12%206l7.53%2013H4.47M11%2010v4h2v-4m-2%206v2h2v-2%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18C6.47%202%202%206.47%202%2012s4.47%2010%2010%2010%2010-4.47%2010-10S17.53%202%2012%202m2.59%206L12%2010.59%209.41%208%208%209.41%2010.59%2012%208%2014.59%209.41%2016%2012%2013.41%2014.59%2016%2016%2014.59%2013.41%2012%2016%209.41z%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.27%203%203%208.27v7.46L8.27%2021h7.46C17.5%2019.24%2021%2015.73%2021%2015.73V8.27L15.73%203M9.1%205h5.8L19%209.1v5.8L14.9%2019H9.1L5%2014.9V9.1m6%205.9h2v2h-2zm0-8h2v6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%208h-2.81c-.45-.8-1.07-1.5-1.82-2L17%204.41%2015.59%203l-2.17%202.17a6%206%200%200%200-2.83%200L8.41%203%207%204.41%208.62%206c-.75.5-1.36%201.21-1.81%202H4v2h2.09c-.06.33-.09.66-.09%201v1H4v2h2v1c0%20.34.03.67.09%201H4v2h2.81A5.99%205.99%200%200%200%2015%2020.18c.91-.52%201.67-1.28%202.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4%207a4%204%200%200%201-4%204%204%204%200%200%201-4-4v-4a4%204%200%200%201%204-4%204%204%200%200%201%204%204zm-2-5v2h-4v-2zm-4%204h4v2h-4z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1c0-.21-.07-.41-.18-.57L13%208.35V4h-2v4.35L5.18%2018.43c-.11.16-.18.36-.18.57m1%203a3%203%200%200%201-3-3c0-.6.18-1.16.5-1.63L9%207.81V6a1%201%200%200%201-1-1V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v1a1%201%200%200%201-1%201v1.81l5.5%209.56c.32.47.5%201.03.5%201.63a3%203%200%200%201-3%203zm7-6%201.34-1.34L16.27%2018H7.73l2.66-4.61zm-.5-4a.5.5%200%200%201%20.5.5.5.5%200%200%201-.5.5.5.5%200%200%201-.5-.5.5.5%200%200%201%20.5-.5%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2017h3l2-4V7h-6v6h3M6%2017h3l2-4V7H5v6h3z%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+    
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+    
+    <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PadForge">
+  <meta property="og:title" content="Updates and Recovery Internals - PadForge Embedded">
+  <meta property="og:description" content="How the Pi finds a newer build, checks the download, has it installed as root, and what is on the card when something ends in the middle.">
+  <meta property="og:url" content="https://padforge.org/docs/embedded/reference/updates-internals/">
+  <meta property="og:image" content="https://padforge.org/assets/social/embedded.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A small computer on a dark desk, one glowing cable running from it to a PC. PadForge on a Pi. Nothing on your PC.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://padforge.org/assets/social/embedded.jpg">
+  <meta name="twitter:image:alt" content="A small computer on a dark desk, one glowing cable running from it to a PC. PadForge on a Pi. Nothing on your PC.">
+  
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#updates-and-recovery-internals" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="PadForge home"><img src="../../assets/images/mark.png" alt="" width="28" height="28"></a>
+    <div class="pf-switch" role="group" aria-label="Documentation for">
+  
+    <a class="pf-switch__part" href="../../../reference/updates-internals/"><span class="pf-switch__more">PadForge for </span>Windows</a>
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge </span>Embedded</span>
+  
+</div>
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      <span class="pf-search-pill__text">Search the Embedded docs</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
+    </label>
+    <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Loading the pages
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+    <a class="pf-site-link pf-site-link--docs" href="../../" aria-current="true">Documentation</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/PadForge-Embedded/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../start/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../features/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../devices/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Devices
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../troubleshooting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Technical Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation for</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
+    <div class="pf-switch" role="group" aria-label="Documentation for">
+  
+    <a class="pf-switch__part" href="../../../reference/updates-internals/"><span class="pf-switch__more">PadForge for </span>Windows</a>
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge </span>Embedded</span>
+  
+</div>
+  </div>
+  <label class="md-nav__title" for="__drawer">PadForge Embedded</label>
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_2" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../start/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Start
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0" aria-label="Pages of Start">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Start">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Start
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/installation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-start/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First Start
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Your First Controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/five-minute-remap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    A Five-Minute Remap
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../guides/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Guides
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0" aria-label="Pages of Guides">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Guides">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          Guides
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_2" >
+      
+        <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Around the Pi
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Around the Pi">
+        <label class="md-nav__title" for="__nav_3_2">
+          <span class="md-nav__icon md-icon"></span>
+          Around the Pi
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/bluetooth/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pair over Bluetooth
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/several-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Several controllers on one cable
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/play-on-a-tv/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Play your PC on a TV
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/play-in-a-browser/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Play your PC in a browser
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/set-up-at-the-display/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set up at the display
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/moving-and-recovery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Another network, a lost code
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_3" >
+      
+        <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Bring your setup
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Bring your setup">
+        <label class="md-nav__title" for="__nav_3_3">
+          <span class="md-nav__icon md-icon"></span>
+          Bring your setup
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/from-windows/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Coming from PadForge on Windows
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/steam-workshop-import/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Import a Steam config
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/profile-import/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Import from reWASD, DS4Windows and DSX
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/starter-profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Start from a starter profile
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_4" >
+      
+        <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Controls and profiles
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Controls and profiles">
+        <label class="md-nav__title" for="__nav_3_4">
+          <span class="md-nav__icon md-icon"></span>
+          Controls and profiles
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/gyro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Motion aiming (Gyro)
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/macros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Macros
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/shift-layers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Shift Layers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/menus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Menus
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Profiles
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/steering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steering with any stick
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/accessibility/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Screen readers and the keyboard
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_5" >
+      
+        <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Phones and other PCs
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Phones and other PCs">
+        <label class="md-nav__title" for="__nav_3_5">
+          <span class="md-nav__icon md-icon"></span>
+          Phones and other PCs
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/web-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Phone as a controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/remote-link/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Link
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../features/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Features
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0" aria-label="Pages of Features">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Features">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Features
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/remote-play/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Play
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_3" >
+      
+        <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    On the page
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="On the page">
+        <label class="md-nav__title" for="__nav_4_3">
+          <span class="md-nav__icon md-icon"></span>
+          On the page
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/the-page/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Page
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/home/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/devices/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/controller-slots/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Slots
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/virtual-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Virtual Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/network/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Network
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/settings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/themes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Themes
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/updates/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Updates
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/controller-database/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Database
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/problem-recorder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Problem Recorder
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_4" >
+      
+        <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Mapping
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Mapping">
+        <label class="md-nav__title" for="__nav_4_4">
+          <span class="md-nav__icon md-icon"></span>
+          Mapping
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/mappings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Button and Axis Mappings
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/visualization/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2D and 3D Visualization
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/stick-deadzones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Stick Deadzones
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/trigger-deadzones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Trigger Deadzones
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/input-precision/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Input Precision
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Test Controller and Replay
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_5" >
+      
+        <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Rumble and haptics
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Rumble and haptics">
+        <label class="md-nav__title" for="__nav_4_5">
+          <span class="md-nav__icon md-icon"></span>
+          Rumble and haptics
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/force-feedback/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Force Feedback
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/adaptive-triggers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adaptive Triggers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/impulse-triggers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Impulse Triggers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/bass-shakers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bass Shakers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_6" >
+      
+        <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Wheels and steering
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Wheels and steering">
+        <label class="md-nav__title" for="__nav_4_6">
+          <span class="md-nav__icon md-icon"></span>
+          Wheels and steering
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/wheel/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheels
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/wheel-centering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheel Centering
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/mouse-steering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mouse Steering
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_7" >
+      
+        <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Motion and touch
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Motion and touch">
+        <label class="md-nav__title" for="__nav_4_7">
+          <span class="md-nav__icon md-icon"></span>
+          Motion and touch
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/touchpad/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touchpad
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/head-tracking/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Head Tracking
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/headset-motion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Headset Head Tracking
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/motion-server/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Motion Server
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_8" >
+      
+        <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Lights and sound
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Lights and sound">
+        <label class="md-nav__title" for="__nav_4_8">
+          <span class="md-nav__icon md-icon"></span>
+          Lights and sound
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/lighting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lighting
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/peripherals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mice, Keyboards and Vendor Rows
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/keyboard-screens/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboard Screens
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/controller-audio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Audio
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_9" >
+      
+        <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    At the display
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="At the display">
+        <label class="md-nav__title" for="__nav_4_9">
+          <span class="md-nav__icon md-icon"></span>
+          At the display
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/the-display/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Display
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/overlays/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overlays
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/screen-overlay/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Screen Overlay
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/connection-overlays/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Connection Overlays
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/crosshair/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Crosshair
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/magnifier/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Magnifier
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/touch-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touch Controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_10" >
+      
+        <label class="md-nav__link" for="__nav_4_10" id="__nav_4_10_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    More inputs
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="More inputs">
+        <label class="md-nav__title" for="__nav_4_10">
+          <span class="md-nav__icon md-icon"></span>
+          More inputs
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/nfc-tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    NFC Tags
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/voice-macros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Voice Macros
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/midi-input/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MIDI Input
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/analog-keyboards/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analog Keyboards
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/bliss-box/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bliss-Box Adapters
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/flydigi-apex/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flydigi Apex Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/novint-falcon/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Novint Falcon
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/twitch-chat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Twitch Chat
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/game-telemetry/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Game Telemetry
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_5" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../devices/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0" aria-label="Pages of Devices">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_5">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/raspberry-pi/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Raspberry Pi Boards
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/supported/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Supported Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/dualshock-3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DualShock 3
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/ps-move/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PlayStation Move
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/spacemouse/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SpaceMouse
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/wii-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wii Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FAQ
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8" checked>
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Technical Reference
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_8" id="__nav_8_label"  aria-label="Pages of Technical Reference">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Technical Reference">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Technical Reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_2" >
+      
+        <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Architecture">
+        <label class="md-nav__title" for="__nav_8_2">
+          <span class="md-nav__icon md-icon"></span>
+          Architecture
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture-overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Architecture Overview
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-layer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Windows Layer
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings-and-files/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings and Files
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../logs-and-diagnostics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Logs and Diagnostics
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build-and-publish/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Build and Publish
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_3" >
+      
+        <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Input and controllers
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Input and controllers">
+        <label class="md-nav__title" for="__nav_8_3">
+          <span class="md-nav__icon md-icon"></span>
+          Input and controllers
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../input-path/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Input Path
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../device-readers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Device Readers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bluetooth-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bluetooth Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../virtual-controllers-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Virtual Controllers Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usb-bridge-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    USB Bridge Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../device-outputs-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Outputs to Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_4" >
+      
+        <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    The page and the display
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="The page and the display">
+        <label class="md-nav__title" for="__nav_8_4">
+          <span class="md-nav__icon md-icon"></span>
+          The page and the display
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../page-server-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Page Server Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../page-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Page’s Code
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../display-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Display Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_5" >
+      
+        <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Picture and sound
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Picture and sound">
+        <label class="md-nav__title" for="__nav_8_5">
+          <span class="md-nav__icon md-icon"></span>
+          Picture and sound
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-play-receiver/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Play Receiver
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video-decoder-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Video Decoder Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sound-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sound Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_6" >
+      
+        <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Network and services
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Network and services">
+        <label class="md-nav__title" for="__nav_8_6">
+          <span class="md-nav__icon md-icon"></span>
+          Network and services
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-services-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Network Services Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup-network-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Setup Network Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services-and-rights/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Services and Rights
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_7" checked>
+      
+        <label class="md-nav__link" for="__nav_8_7" id="__nav_8_7_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Card, installer and updates
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Card, installer and updates">
+        <label class="md-nav__title" for="__nav_8_7">
+          <span class="md-nav__icon md-icon"></span>
+          Card, installer and updates
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../card-image-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Card Image Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installer-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installer Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
+          
+  
+  <span class="md-ellipsis">
+    Updates and Recovery Internals
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active" aria-current="page">
+        
+  
+  <span class="md-ellipsis">
+    Updates and Recovery Internals
+  </span>
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-update-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The update address
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-build-is-called" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a build is called
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-counts-as-newer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What counts as newer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What counts as newer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-release-of-the-version-that-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A release of the version that runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-it-asks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When it asks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The download
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-update-helper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The update helper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-comes-along-from-debian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What comes along from Debian
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#after-the-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After the restart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-update-that-waits-for-the-next-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An update that waits for the next start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-something-ends-in-the-middle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When something ends in the middle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-page-says" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the page says
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-an-update-keeps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What an update keeps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#going-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Going back
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-update-address-of-your-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An update address of your own
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-has-been-tried" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What has been tried
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+  </ul>
+  
+  <div class="pf-drawer-foot">
+    <a href="/">padforge.org</a>
+    <a href="/press/">Press</a>
+    <a href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/PadForge-Embedded/releases/latest">Download</a>
+  </div>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-update-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The update address
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-build-is-called" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a build is called
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-counts-as-newer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What counts as newer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What counts as newer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-release-of-the-version-that-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A release of the version that runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-it-asks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When it asks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The download
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-update-helper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The update helper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-comes-along-from-debian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What comes along from Debian
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#after-the-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After the restart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-update-that-waits-for-the-next-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An update that waits for the next start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-something-ends-in-the-middle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When something ends in the middle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-page-says" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the page says
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-an-update-keeps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What an update keeps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#going-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Going back
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-update-address-of-your-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An update address of your own
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-has-been-tried" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What has been tried
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+  <nav class="md-path" aria-label="Breadcrumb">
+    <ol class="md-path__list">
+      
+        
+        
+          <li class="md-path__item"><a href="../" class="md-path__link">Technical Reference</a></li>
+        
+      
+        
+        
+          <li class="md-path__item"><span class="pf-path__group">Card, installer and updates</span></li>
+        
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+<h1 id="updates-and-recovery-internals">Updates and Recovery Internals<a class="headerlink" href="#updates-and-recovery-internals" title="Permanent link">¶</a></h1>
+<p class="pf-lede">How the Pi finds a newer build, checks the download, has it installed as root, and what is on the card when something ends in the middle.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#the-update-address">The update address</a></li><li><a href="#what-a-build-is-called">What a build is called</a></li><li><a href="#what-counts-as-newer">What counts as newer</a></li><li><a href="#when-it-asks">When it asks</a></li><li><a href="#the-download">The download</a></li><li><a href="#the-update-helper">The update helper</a></li><li><a href="#the-installation">The installation</a></li><li><a href="#after-the-restart">After the restart</a></li><li><a href="#an-update-that-waits-for-the-next-start">An update that waits for the next start</a></li><li><a href="#when-something-ends-in-the-middle">When something ends in the middle</a></li><li><a href="#what-the-page-says">What the page says</a></li><li><a href="#what-an-update-keeps">What an update keeps</a></li><li><a href="#going-back">Going back</a></li><li><a href="#an-update-address-of-your-own">An update address of your own</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p>The Pi runs PadForge’s own update code: the timer, the <strong>Updates</strong> card, the rules for what is newer, and the messages. <code>BoxUpdate.cs</code> takes the place of the parts that swap a program on Windows. PadForge runs as the system user <code>_padforge</code>, which cannot install anything. So a second program that runs as root, the update helper, checks the download once more and starts the installer.</p>
+<p>What a user sees and presses is on <a href="../../features/updates/">Updates</a>.</p>
+<h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">¶</a></h2>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>File</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Services/<wbr/>Update<wbr/>Controller.cs</code></td>
+<td>The timer, the buttons, the background download and every line on the card</td>
+</tr>
+<tr>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Services/<wbr/>UpdateService.cs</code></td>
+<td>The rules: which build is newer, which of two offers wins, what becomes of an update that waits</td>
+</tr>
+<tr>
+<td><code class="pf-long">tools/<wbr/>box/<wbr/>model/<wbr/>BoxUpdate.cs</code></td>
+<td>The update address, the questions, the download and the requests to the update helper</td>
+</tr>
+<tr>
+<td><code class="pf-long">tools/<wbr/>box-install/<wbr/>update_<wbr/>helper.py</code></td>
+<td>The update helper</td>
+</tr>
+<tr>
+<td><code class="pf-long">tools/<wbr/>box-install/<wbr/>install.sh</code></td>
+<td>The installer. Each new version brings its own, and a first installation runs the same file.</td>
+</tr>
+<tr>
+<td><code class="pf-long">tools/<wbr/>box-install/<wbr/>payload.sh</code></td>
+<td>Makes the package of a version</td>
+</tr>
+<tr>
+<td><code class="pf-long">tools/<wbr/>box-install/<wbr/>padforge-feed.py</code></td>
+<td>Turns a package into an update address for a test</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first two are in PadForge’s repository, the others in the one of PadForge Embedded.</p>
+<h2 id="the-update-address">The update address<a class="headerlink" href="#the-update-address" title="Permanent link">¶</a></h2>
+<p>The file <code>/etc/<wbr/>padforge-embedded/<wbr/>update.json</code> says where the Pi looks:</p>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"feed"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.github.com/repos/hifihedgehog/PadForge-Embedded"</span><span class="p">}</span>
+</code></pre></div>
+<p>This is the repository in GitHub’s API. The program reads three things under it:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Under the address</th>
+<th>The answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/releases/latest</code></td>
+<td>The newest release</td>
+</tr>
+<tr>
+<td><code class="pf-long">/releases/<wbr/>tags/<wbr/>latest-v7-dev</code></td>
+<td>The newest development build of version 7</td>
+</tr>
+<tr>
+<td><code class="pf-long">/commits?sha=COMMIT&amp;per_<wbr/>page=100&amp;page=1</code></td>
+<td>The commits a release was built from</td>
+</tr>
+</tbody>
+</table></div>
+<p>The program reads the file once, when it starts. The update helper reads it again for every request. Both take an <code>https</code> address without a query, a fragment or a sign-in. Plain <code>http</code> is taken only when it leads to the Pi itself, for tests. Any other address counts as none.</p>
+<p>Without an address the Pi asks nobody. The update rows in <strong>Settings</strong> are not there then, and neither is <strong>Check for Updates</strong> under <strong>About</strong>. To turn updates off this way, write <code>{}</code> into the file and restart the program. The installer writes the file only where there is none or an empty one, so <code>{}</code> stays through a new installation.</p>
+<p>A released package brings the address of its own repository. A package that you make without <code>UPDATEFEED</code> brings none, and a Pi installed from it never looks for updates.</p>
+<h2 id="what-a-build-is-called">What a build is called<a class="headerlink" href="#what-a-build-is-called" title="Permanent link">¶</a></h2>
+<p>A build has a version, a number and a commit. PadForge writes them as <code>7.0.0 (r3690@c4a1b2d)</code>.</p>
+<ul>
+<li>The version is in <code>tools/<wbr/>box/<wbr/>model/<wbr/>SharedVersion.cs</code>.</li>
+<li>The number counts the commits that the build was made from. <code>payload.sh</code> takes it from git, and refuses a clone without its whole history, since the count would be wrong.</li>
+<li>The commit is the newest of them.</li>
+</ul>
+<p>The package’s file <code>VERSIONS</code> holds all three. The installed copy is <code>/usr/<wbr/>share/<wbr/>doc/<wbr/>padforge-embedded/<wbr/>VERSIONS</code>.</p>
+<h2 id="what-counts-as-newer">What counts as newer<a class="headerlink" href="#what-counts-as-newer" title="Permanent link">¶</a></h2>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="3" style='--c2:"What is read";--c3:"What is offered"'>
+<thead>
+<tr>
+<th>Include Pre-Releases</th>
+<th>What is read</th>
+<th>What is offered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Off</td>
+<td>The newest release</td>
+<td>The release, if its version is higher than this build’s, or if it is a later build of the same version</td>
+</tr>
+<tr>
+<td>On</td>
+<td>The newest development build, then the newest release</td>
+<td>The development build, if its number is higher. A release with a higher version instead, if there is no newer development build or if the release’s major version is higher.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The number and the commit of a development build come from the release’s title, which has to be <code>PadForge r3690@c4a1b2d</code>. Two more cases count as newer: the same number with another commit, and any number when the running build has none.</p>
+<p>A lower number is never offered. The page cannot go back to an older build.</p>
+<p>A draft, a title in another form, and a tag with an ending such as <code>-rc1</code> end the check with an error. With <strong>Include Pre-Releases</strong> on, the card says that PadForge is up to date only when both questions found nothing.</p>
+<h3 id="a-release-of-the-version-that-runs">A release of the version that runs<a class="headerlink" href="#a-release-of-the-version-that-runs" title="Permanent link">¶</a></h3>
+<p>The development builds of 7.0.0 and the release 7.0.0 have the same version, so the version cannot tell which is newer. The program looks at the commits instead, but only while <strong>Include Pre-Releases</strong> is off:</p>
+<ol>
+<li>It takes the commit from the name of the release’s file. If that is this build’s commit, PadForge is up to date.</li>
+<li>It asks for the history of that commit, 100 commits a page and ten pages at most.</li>
+<li>The release is newer if this build’s commit is in that history. It is also newer once the program has read as many commits as this build’s number says, or more, since a release’s number is the length of its history.</li>
+<li>If neither is so after the last page, PadForge is up to date.</li>
+</ol>
+<p>The program looks for its own commit in the answers and never sends it. A question that fails ends the check with that error.</p>
+<h2 id="when-it-asks">When it asks<a class="headerlink" href="#when-it-asks" title="Permanent link">¶</a></h2>
+<p>While <strong>Check for Updates Automatically</strong> is on, a check runs 20 seconds after PadForge starts and then every 12 hours. One also runs as soon as that switch is turned on or <strong>Include Pre-Releases</strong> is changed.</p>
+<p>A Pi that was just switched on often has no network after 20 seconds. So for the first 30 minutes after power-on, an automatic check waits until <code>/proc/net/route</code> shows an IPv4 default route. It looks once a second. If a question gets no answer even then, it is asked again every 5 seconds for up to 5 minutes.</p>
+<p><strong>Check Now</strong> waits for nothing. It asks once and says what came of it.</p>
+<p>A check is one question, or two with <strong>Include Pre-Releases</strong> on. Finding out whether a release of the same version is newer takes up to ten more. The program waits 15 seconds for each answer, and asks nothing more after GitHub has said that there were too many questions.</p>
+<p>A check, a download and an installation never run at the same time. The buttons take no press while one of them does.</p>
+<h2 id="the-download">The download<a class="headerlink" href="#the-download" title="Permanent link">¶</a></h2>
+<ol>
+<li>The release has to have a file for this processor. On a Raspberry Pi that is <code>padforge-embedded-COMMIT-arm64.<wbr/>tar.gz</code>, about 0.3 GB.</li>
+<li>The release’s record has to name the file’s SHA-256. The file’s address has to be a download of the same repository, or lie under the update address if that is not GitHub’s.</li>
+<li>The file arrives in <code>/var/<wbr/>lib/<wbr/>padforge-embedded/<wbr/>updates</code> under a name that ends in <code>.part</code>. Its hash is taken as the bytes come in. When nothing comes for 60 seconds, the download ends.</li>
+<li>If the hash is right, the program asks the update helper to look the file up at the update address by itself.</li>
+<li>If the helper finds it there, the file loses the <code>.part</code>.</li>
+</ol>
+<p>The helper asks this early because an update that waits for the next start is installed before the Pi is on its network.</p>
+<p>When a step fails, the file is deleted, and the next download begins at the first byte. A power cut can leave a <code>.part</code> file behind. PadForge clears the folder 20 seconds after each start and keeps only the file of an update that waits.</p>
+<h2 id="the-update-helper">The update helper<a class="headerlink" href="#the-update-helper" title="Permanent link">¶</a></h2>
+<p><code>padforge-embedded-update.<wbr/>service</code> runs the helper as root. It listens at <code>/run/<wbr/>padforge-embedded-update/<wbr/>helper.sock</code> and answers only root and <code>_padforge</code>. A connection carries one request and one answer, and each is a line of JSON:</p>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"op"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vouch"</span><span class="p">,</span><span class="w"> </span><span class="nt">"asset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"padforge-embedded-c4a1b2d-arm64.tar.gz"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"pre"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"major"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="nt">"commit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c4a1b2d"</span><span class="p">,</span><span class="w"> </span><span class="nt">"build"</span><span class="p">:</span><span class="w"> </span><span class="mi">3690</span><span class="p">,</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span>
+</code></pre></div>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Request</th>
+<th>What the helper does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vouch</code></td>
+<td>Reads the release at the update address. Compares the file’s name and hash, and the release’s number and commit or its version. Keeps a yes in <code>vouched.json</code>.</td>
+</tr>
+<tr>
+<td><code>prepare</code></td>
+<td>Copies, checks and unpacks the file, and answers with an id of 16 hex digits.</td>
+</tr>
+<tr>
+<td><code>install</code></td>
+<td>Starts the installation of that id.</td>
+</tr>
+<tr>
+<td><code>discard</code></td>
+<td>Deletes what <code>prepare</code> made.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>prepare</code> stops at the first step that fails:</p>
+<ol>
+<li>What an earlier <code>prepare</code> made is deleted.</li>
+<li>The file is copied out of <code>updates</code> into <code>/var/<wbr/>lib/<wbr/>padforge-embedded-update/ID</code>, a folder that only root can open. No link is followed, and more than 1 GB is refused. The hash is taken of this copy, which the program cannot change any more.</li>
+<li>The hash has to be the one in the request.</li>
+<li>The update address has to list the file. If <code>vouched.json</code> already says so for this very file, nothing is asked.</li>
+<li>The copy is unpacked. Everything in it has to be in the one folder that the file’s name gives, with an <code>install.sh</code> in it. The file <code>arch</code> has to name this processor.</li>
+<li>The commit in the file’s name has to be the one in the request.</li>
+<li>The package must not be older than the installed build. A lower number is refused, unless the version is higher.</li>
+</ol>
+<p>The answer to a failure is <code>{"mismatch": true}</code> for a wrong hash, <code>{"wrong_build": true}</code> for another build, or <code>{"error": "..."}</code> with a sentence.</p>
+<h2 id="the-installation">The installation<a class="headerlink" href="#the-installation" title="Permanent link">¶</a></h2>
+<p>For <code>install</code>, the helper writes the attempt to <code>attempt.json</code> and has systemd start a unit named <code>padforge-embedded-install-ID</code>. The installer restarts both the program and the helper, so it runs in a unit of its own, which outlives them. What it prints goes to <code>last-install.log</code> in <code>/var/<wbr/>lib/<wbr/>padforge-embedded-update</code>.</p>
+<p>On Windows PadForge closes before its files are swapped. On the Pi it runs on until the installer stops it:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="2" style='--c2:"What happens";--c3:"PadForge"'>
+<thead>
+<tr>
+<th>Steps of <code>install.sh</code></th>
+<th>What happens</th>
+<th>PadForge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Debian’s packages are installed or brought up to date</td>
+<td>Runs</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The user <code>_padforge</code> and its folder are made if they are missing</td>
+<td>Runs</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The new program, page, pictures and notices are laid beside the old ones, and <code>gcc</code> builds the native parts</td>
+<td>Runs</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DKMS builds the kernel module Raw Gadget</td>
+<td>Runs</td>
+</tr>
+<tr>
+<td>5</td>
+<td>PadForge is stopped, and the new files take the old ones’ names</td>
+<td>Stopped</td>
+</tr>
+<tr>
+<td>6 to 8</td>
+<td>The USB port’s mode, the setup network, the update helper and the services are set up again</td>
+<td>Stopped, and started at the end</td>
+</tr>
+</tbody>
+</table></div>
+<p>So your computer keeps its controllers until step 5. <a href="../installer-internals/">Installer Internals</a> describes each step.</p>
+<p>If the installer ends with an error, the unit starts PadForge again. It notes the exit code in <code>attempt.json</code>, unless the installation is <a href="#when-something-ends-in-the-middle">repeated</a>.</p>
+<h3 id="what-comes-along-from-debian">What comes along from Debian<a class="headerlink" href="#what-comes-along-from-debian" title="Permanent link">¶</a></h3>
+<p>Step 1 covers the 23 packages listed in <code>tools/<wbr/>box-install/<wbr/>packages</code>, a compiler, <code>make</code>, DKMS and the kernel’s headers. Missing ones are installed, and the others are brought to the newest version in the package lists. Five more are brought up to date where they are installed: <code>wpasupplicant</code>, <code>network-manager</code>, <code>firmware-brcm80211</code>, <code>bluez-firmware</code> and <code>openssh-server</code>.</p>
+<p>The rest of the system stays as it is, the Linux kernel too. <code>sudo apt update</code> and <code>sudo apt full-upgrade</code> bring that up to date.</p>
+<p>Without a network the installer goes on if every package it needs is there. If one is missing it ends with an error, and the old version starts again.</p>
+<h2 id="after-the-restart">After the restart<a class="headerlink" href="#after-the-restart" title="Permanent link">¶</a></h2>
+<p>The new program reads <code>attempt.json</code> when it starts. If it is the build that the file names, the page says that PadForge was updated. If not, the page says that the update did not finish. The program then notes the id in <code>update-acknowledged</code>, so that it reports each attempt once.</p>
+<p>A page that was open during the update asks for the Pi every 2 seconds. The answer has the build in the header <code>X-PadForge-Build</code>. If that is another build than the page’s own, the page loads itself again as soon as no dialog or menu is open and nobody is typing. <a href="../page-server-internals/#when-the-program-restarts-under-an-open-page">Page Server Internals</a> has the steps.</p>
+<h2 id="an-update-that-waits-for-the-next-start">An update that waits for the next start<a class="headerlink" href="#an-update-that-waits-for-the-next-start" title="Permanent link">¶</a></h2>
+<p>With <strong>Install Updates Automatically</strong> on, PadForge downloads an update as soon as a check finds one. It then writes <code>update-pending.json</code> beside the program, with the file, its hash, the build and the channel it came from. At the next start the program reads this record before PadForge’s services start, and does the first of these that fits:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>What it finds</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The running build is the same or newer</td>
+<td>Deletes the record</td>
+</tr>
+<tr>
+<td>The update was tried at an earlier start</td>
+<td>Deletes the record and says that the update did not finish</td>
+</tr>
+<tr>
+<td>The settings file cannot be read</td>
+<td>Leaves the record for the next start</td>
+</tr>
+<tr>
+<td>One of the two switches is off, or <strong>Include Pre-Releases</strong> was changed</td>
+<td>Deletes the record</td>
+</tr>
+<tr>
+<td>The downloaded file is gone</td>
+<td>Deletes the record</td>
+</tr>
+<tr>
+<td>None of these</td>
+<td>Marks the update as tried, hands it to the helper and ends</td>
+</tr>
+</tbody>
+</table></div>
+<p>The helper starts at the same time as the program, so the program waits up to 20 seconds for it. If the helper does not come or refuses the file, PadForge starts with the old build and says that the update did not finish. When the hand-over works, the log has this line:</p>
+<div class="language-text highlight"><pre><span></span><code>update: the update helper installs the staged update, and the box starts again when it is done
+</code></pre></div>
+<h2 id="when-something-ends-in-the-middle">When something ends in the middle<a class="headerlink" href="#when-something-ends-in-the-middle" title="Permanent link">¶</a></h2>
+<p>Up to step 4 the installer leaves the old version alone. From step 5 on, the program on the card is part old and part new. For that time a mark lies on the card, the empty file <code>/usr/<wbr/>lib/<wbr/>padforge-embedded/.<wbr/>installing</code>. It is deleted once everything is written to the card.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="3" style='--c2:"What is on the card";--c3:"What the next start does"'>
+<thead>
+<tr>
+<th>The power goes during</th>
+<th>What is on the card</th>
+<th>What the next start does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The download</td>
+<td>The old version</td>
+<td>Starts it. The rest of the download is deleted 20 seconds later.</td>
+</tr>
+<tr>
+<td>The helper’s checks</td>
+<td>The old version</td>
+<td>Starts it. The helper deletes its copy.</td>
+</tr>
+<tr>
+<td>Steps 1 to 4</td>
+<td>The old version, with pieces of the new one beside it</td>
+<td>Starts it and says that the update did not finish. The helper deletes the pieces.</td>
+</tr>
+<tr>
+<td>Step 5 until the mark is deleted, in step 8</td>
+<td>A mix of both, with the mark</td>
+<td>The helper runs the installation again from its own copy.</td>
+</tr>
+<tr>
+<td>The time after the mark is gone</td>
+<td>The new version</td>
+<td>Starts it.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three things make the repeat possible. The helper’s unpacked copy stays until the installation has a result. The installer writes everything it made ready to the card before it sets the mark. And the new update helper goes in before the mark, since an older one may not know it.</p>
+<p>The helper runs one update three times at most. An installer that fails after the mark was set counts the same way: PadForge is started again at once, and the helper repeats the installation the next time it starts.</p>
+<p>A package that was cut off while Debian installed it is repaired by the next run, which begins with <code>dpkg --configure -a</code>.</p>
+<p>An installation that you started by hand is not repeated. Run <code>install.sh</code> again.</p>
+<p>These commands show what happened:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>padforge-embedded-update
+sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span><span class="s1">'padforge-embedded-install-*'</span>
+sudo<span class="w"> </span>cat<span class="w"> </span>/var/lib/padforge-embedded-update/last-install.log
+cat<span class="w"> </span>/var/lib/padforge-embedded-update/attempt.json
+</code></pre></div>
+<p><code>attempt.json</code> holds the build and the time of the start. A finished installation adds <code>result</code>, which is <code>installed</code> or <code>failed</code>, and the installer’s exit code.</p>
+<h2 id="what-the-page-says">What the page says<a class="headerlink" href="#what-the-page-says" title="Permanent link">¶</a></h2>
+<p>These lines stand on the <strong>Updates</strong> card. <strong>About</strong> repeats them under PadForge’s name, where the second one is <em>Up to date.</em></p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>What happened</th>
+<th>The line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A check that you asked for is running</td>
+<td><em>Checking for updates…</em></td>
+</tr>
+<tr>
+<td>There is nothing newer</td>
+<td><em>PadForge 7.0.0 (r3690@c4a1b2d) is up to date.</em></td>
+</tr>
+<tr>
+<td>A release is newer</td>
+<td><em>PadForge 7.0.1 is available.</em></td>
+</tr>
+<tr>
+<td>A development build is newer</td>
+<td><em>Pre-release r3701 (9be0f12) is available.</em></td>
+</tr>
+<tr>
+<td>The release has no file for this processor</td>
+<td><em>The newest version has no build for this device’s processor yet.</em></td>
+</tr>
+<tr>
+<td>Too many questions from your network</td>
+<td><em>GitHub is limiting requests from this network. Try again later.</em></td>
+</tr>
+<tr>
+<td>The check failed in another way</td>
+<td><em>Could not check for updates:</em> and the reason</td>
+</tr>
+<tr>
+<td>The file is arriving</td>
+<td><em>Downloading the update: 42%</em></td>
+</tr>
+<tr>
+<td>The installer works</td>
+<td><em>Installing the update. PadForge restarts when it is done, and then this page comes back by itself.</em></td>
+</tr>
+<tr>
+<td>It waits for the next start</td>
+<td><em>PadForge 7.0.1 is downloaded and installs the next time PadForge starts.</em></td>
+</tr>
+<tr>
+<td>The hash is wrong</td>
+<td><em>The download did not match the checksum GitHub published for it, so PadForge did not install it.</em></td>
+</tr>
+<tr>
+<td>Something else failed</td>
+<td><em>PadForge could not install the update:</em> and the reason</td>
+</tr>
+</tbody>
+</table></div>
+<p>The reason in the last line is PadForge’s own, such as <em>The download stopped responding.</em>, or a sentence of the update helper. The helper’s are in English in every language, for example <em>the download is older than what is installed</em>.</p>
+<p>After a download the card stays at <em>Downloading the update: 100%</em> until the update helper has checked and unpacked the file.</p>
+<p>Three more come up at the lower left of the page:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2" style='--c2:"The line";--c3:"How long"'>
+<thead>
+<tr>
+<th>When</th>
+<th>The line</th>
+<th>How long</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An automatic check found an update</td>
+<td><em>PadForge 7.0.1 is available. Install it from Settings.</em></td>
+<td>Until another message comes</td>
+</tr>
+<tr>
+<td>The first start after an update</td>
+<td><em>PadForge was updated to 7.0.1 (r3712@1a2b3c4).</em></td>
+<td>Up to 10 seconds, so only an open page shows it</td>
+</tr>
+<tr>
+<td>The first start after a failed one</td>
+<td><em>The update to PadForge 7.0.1 did not finish installing. Install it from Settings to try again.</em></td>
+<td>Until another message comes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-an-update-keeps">What an update keeps<a class="headerlink" href="#what-an-update-keeps" title="Permanent link">¶</a></h2>
+<p>The installer keeps a list of the files it put into <code>/var/<wbr/>lib/<wbr/>padforge-embedded</code>, named <code>.program-files</code>. The next installation deletes only files from that list. Your settings, the access code, the display’s settings and your packages are on no list, so they stay. A file of yours that has the name of a new program file is overwritten. If you have a folder where the new program has a file, or the other way around, yours stays with <code>.old</code> after its name.</p>
+<p>The update address, saved networks and Bluetooth pairings are in other folders, and the installer leaves them alone.</p>
+<h2 id="going-back">Going back<a class="headerlink" href="#going-back" title="Permanent link">¶</a></h2>
+<p>There are two ways to an older version:</p>
+<ul>
+<li>Write the older release’s image to a card. This erases the card. If it is the one with your settings, <a href="../settings-and-files/#move-your-settings">copy them</a> first.</li>
+<li>Over SSH, unpack the older release’s package and run <code>sudo ./install.sh</code> in its folder. The installer compares no versions, and your settings stay. Whether an older version reads all that a newer one saved is not known.</li>
+</ul>
+<p>Then turn <strong>Check for Updates Automatically</strong> off, or PadForge offers the newer version again.</p>
+<h2 id="an-update-address-of-your-own">An update address of your own<a class="headerlink" href="#an-update-address-of-your-own" title="Permanent link">¶</a></h2>
+<p>You can try a package before you publish it. This script lays it out as a development build. Run it in the repository that the package was made from:</p>
+<div class="language-bash highlight"><pre><span></span><code>python3<span class="w"> </span>-I<span class="w"> </span>-B<span class="w"> </span>tools/box-install/padforge-feed.py<span class="w"> </span>padforge-embedded-c4a1b2d-arm64.tar.gz<span class="w"> </span>http://127.0.0.1:8099/feed<span class="w"> </span>OUT
+</code></pre></div>
+<ol>
+<li>Copy the folder <code>OUT</code> to the Pi and serve it there at port 8099. A web server that only hands out files is enough.</li>
+<li>Write <code>{"feed": "http://<wbr/>127.<wbr/>0.<wbr/>0.<wbr/>1:<wbr/>8099/feed"}</code> into <code>/etc/<wbr/>padforge-embedded/<wbr/>update.json</code> and restart PadForge.</li>
+<li>Turn on <strong>Include Pre-Releases</strong>. The package needs a higher number than the build that runs.</li>
+</ol>
+<p>Put the old address back afterward. How a version is published is on <a href="../build-and-publish/">Build and Publish</a>.</p>
+<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
+<p>Two whole updates ran on a Raspberry Pi 400 from a test address. One was served on the Pi itself, and the page was back 60 seconds after the press. The other came over Wi-Fi and took 138 seconds. A file with a wrong hash was refused, and nothing was installed. The repeat of an installation that was cut off in step 5 has worked in Debian on a PC, and nobody has pulled the plug of a Pi there yet. No update has come from GitHub so far.</p>
+<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../../features/updates/">Updates</a>: the card and its switches.</li>
+<li><a href="../installer-internals/">Installer Internals</a>: the steps of <code>install.sh</code> in full.</li>
+<li><a href="../settings-and-files/">Settings and Files</a>: what lies in the program’s folder.</li>
+<li><a href="../services-and-rights/">Services and Rights</a>: the units and the users they run as.</li>
+<li><a href="../build-and-publish/">Build and Publish</a>: how a package and a release come about.</li>
+</ul>
+
+
+
+  <nav class="pf-next" aria-label="Previous and next page">
+    
+      <a class="pf-next__link pf-next__link--previous" href="../installer-internals/" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">Installer Internals</span>
+      </a>
+    
+    
+  </nav>
+
+
+  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  <div class="pf-foot md-grid">
+    <div class="pf-foot__columns">
+      <div class="pf-foot__brand">
+        <img src="../../assets/images/mark.png" alt="" width="32" height="32">
+        <p>Any input. Any controller.<br>Any screen.</p>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul>
+          <li><a href="/">PadForge for Windows</a></li>
+          <li><a href="/embedded/">PadForge Embedded</a></li>
+          <li><a href="/specs.html">Specifications</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../../">Documentation</a></li>
+          <li><a href="../../">Embedded documentation</a></li>
+          <li><a href="../../faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a></li>
+          <li><a href="https://github.com/hifihedgehog/PadForge-Embedded/issues">Issues</a></li>
+          <li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li>
+          <li><a href="https://hidmaestro.org">HIDMaestro</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pf-foot__fine">
+      
+        <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Powered by <a href="https://hidmaestro.org">HIDMaestro</a>.</p>
+      
+        <p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p>
+      
+        <p>The 3D controllers in the pictures and films are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      
+        <p>All other product names and designs belong to their owners. None of these companies makes or endorses PadForge.</p>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+      
+    
+  </body>
+</html>

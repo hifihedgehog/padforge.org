@@ -6,30 +6,26 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="PadForge turns any input device into a virtual controller Windows games can use. These docs cover everything from first install to wire protocols.">
+        <meta name="description" content="How a virtual controller’s rumble becomes a Razer Sensa HD effect: the Razer Sensa row, the Interhaptics bindings, the provider bring-up and its retry sentinel, the worker and the host that runs it, and the level Step 2 hands it.">
       
       
       
         <link rel="canonical" href="https://padforge.org/docs/reference/sensa-haptics-internals/">
       
       
-        <link rel="prev" href="../peripheral-outputs-internals/">
+        <link rel="prev" href="../steam-controller-haptics-internals/">
       
       
-        <link rel="next" href="../vr-controllers-internals/">
+        <link rel="next" href="../wheel-ffb-internals/">
       
       
         
       
       
-      <link rel="icon" href="../../assets/icon.png">
+      <link rel="icon" href="../../assets/images/mark.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
-    
-      
-        <title>Sensa Haptics Internals - PadForge Documentation</title>
-      
-    
+    <title>Sensa Haptics Internals - PadForge for Windows</title>
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -37,6 +33,71 @@
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205h16v2H4zm0%204h16v2H4zm0%204h16v2H4zm0%204h10v2H4z%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2011h3v2h-3zM1%2011h3v2H1zM13%201v3h-2V1zM4.92%203.5l2.13%202.14-1.42%201.41L3.5%204.93zm12.03%202.13%202.12-2.13%201.43%201.43-2.13%202.12zM12%206a6%206%200%200%201%206%206c0%202.22-1.21%204.16-3%205.2V19a1%201%200%200%201-1%201h-4a1%201%200%200%201-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6%206%200%200%201%206-6m2%2015v1a1%201%200%200%201-1%201h-2a1%201%200%200%201-1-1v-1zm-3-3h2v-2.13c1.73-.44%203-2.01%203-3.87a4%204%200%200%200-4-4%204%204%200%200%200-4%204c0%201.86%201.27%203.43%203%203.87z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%202%206.5%202%2012s4.5%2010%2010%2010%2010-4.5%2010-10S17.5%202%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m4.59-12.42L10%2014.17l-2.59-2.58L6%2013l4%204%208-8z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2018h2v-2h-2zm1-16A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-14a4%204%200%200%200-4%204h2a2%202%200%200%201%202-2%202%202%200%200%201%202%202c0%202-3%201.75-3%205h2c0-2.25%203-2.5%203-5a4%204%200%200%200-4-4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%201%2021h22M12%206l7.53%2013H4.47M11%2010v4h2v-4m-2%206v2h2v-2%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18C6.47%202%202%206.47%202%2012s4.47%2010%2010%2010%2010-4.47%2010-10S17.53%202%2012%202m2.59%206L12%2010.59%209.41%208%208%209.41%2010.59%2012%208%2014.59%209.41%2016%2012%2013.41%2014.59%2016%2016%2014.59%2013.41%2012%2016%209.41z%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.27%203%203%208.27v7.46L8.27%2021h7.46C17.5%2019.24%2021%2015.73%2021%2015.73V8.27L15.73%203M9.1%205h5.8L19%209.1v5.8L14.9%2019H9.1L5%2014.9V9.1m6%205.9h2v2h-2zm0-8h2v6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%208h-2.81c-.45-.8-1.07-1.5-1.82-2L17%204.41%2015.59%203l-2.17%202.17a6%206%200%200%200-2.83%200L8.41%203%207%204.41%208.62%206c-.75.5-1.36%201.21-1.81%202H4v2h2.09c-.06.33-.09.66-.09%201v1H4v2h2v1c0%20.34.03.67.09%201H4v2h2.81A5.99%205.99%200%200%200%2015%2020.18c.91-.52%201.67-1.28%202.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4%207a4%204%200%200%201-4%204%204%204%200%200%201-4-4v-4a4%204%200%200%201%204-4%204%204%200%200%201%204%204zm-2-5v2h-4v-2zm-4%204h4v2h-4z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1c0-.21-.07-.41-.18-.57L13%208.35V4h-2v4.35L5.18%2018.43c-.11.16-.18.36-.18.57m1%203a3%203%200%200%201-3-3c0-.6.18-1.16.5-1.63L9%207.81V6a1%201%200%200%201-1-1V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v1a1%201%200%200%201-1%201v1.81l5.5%209.56c.32.47.5%201.03.5%201.63a3%203%200%200%201-3%203zm7-6%201.34-1.34L16.27%2018H7.73l2.66-4.61zm-.5-4a.5.5%200%200%201%20.5.5.5.5%200%200%201-.5.5.5.5%200%200%201-.5-.5.5.5%200%200%201%20.5-.5%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2017h3l2-4V7h-6v6h3M6%2017h3l2-4V7H5v6h3z%22/%3E%3C/svg%3E');}</style>
+
 
 
     
@@ -45,14 +106,33 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PadForge">
+  <meta property="og:title" content="Sensa Haptics Internals - PadForge for Windows">
+  <meta property="og:description" content="How a virtual controller’s rumble becomes a Razer Sensa HD effect: the Razer Sensa row, the Interhaptics bindings, the provider bring-up and its retry sentinel, the worker and the host that runs it, and the level Step 2 hands it.">
+  <meta property="og:url" content="https://padforge.org/docs/reference/sensa-haptics-internals/">
+  <meta property="og:image" content="https://padforge.org/assets/social/padforge.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Half a white DualSense and half a dark Xbox controller joined by a line of molten metal. Any input. Any controller. Any screen.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://padforge.org/assets/social/padforge.jpg">
+  <meta name="twitter:image:alt" content="Half a white DualSense and half a dark Xbox controller joined by a line of molten metal. Any input. Any controller. Any screen.">
+  
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+
   </head>
   
   
@@ -83,73 +163,24 @@
     
     
       
-
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
 <header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="PadForge Documentation" class="md-header__button md-logo" aria-label="PadForge Documentation" data-md-component="logo">
-      
-  <img src="../../assets/logo.png" alt="logo">
-
-    </a>
-    <label class="md-header__button md-icon" for="__drawer">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="PadForge home"><img src="../../assets/images/mark.png" alt="" width="28" height="28"></a>
+    <div class="pf-switch" role="group" aria-label="Documentation for">
+  
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge for </span>Windows</span>
+    <a class="pf-switch__part" href="../../embedded/reference/"><span class="pf-switch__more">PadForge </span>Embedded</a>
+  
+</div>
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      <span class="pf-search-pill__text">Search the Windows docs</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
     </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <span class="md-ellipsis">
-            PadForge Documentation
-          </span>
-        </div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            
-              Sensa Haptics Internals
-            
-          </span>
-        </div>
-      </div>
-    </div>
-    
-      
-        <form class="md-header__option" data-md-component="palette">
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
-      </label>
-    
-  
-</form>
-      
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-    
-      
-      
-        <label class="md-header__button md-icon" for="__search">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        </label>
-        <div class="md-search" data-md-component="search" role="dialog">
+    <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
@@ -175,7 +206,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Initializing search
+            Loading the pages
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -183,23 +214,37 @@
     </div>
   </div>
 </div>
-      
-    
-    
-      <div class="md-header__source">
-        <a href="https://github.com/hifihedgehog/PadForge" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
-  </div>
-  <div class="md-source__repository">
-    hifihedgehog/PadForge
-  </div>
-</a>
-      </div>
-    
-  </nav>
+    <form class="md-header__option" data-md-component="palette">
   
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+    <a class="pf-site-link pf-site-link--docs" href="../../" aria-current="true">Documentation</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -396,33 +441,21 @@
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
-
-
-  
-
-
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
-  <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="PadForge Documentation" class="md-nav__button md-logo" aria-label="PadForge Documentation" data-md-component="logo">
-      
-  <img src="../../assets/logo.png" alt="logo">
-
-    </a>
-    PadForge Documentation
-  </label>
   
-    <div class="md-nav__source">
-      <a href="https://github.com/hifihedgehog/PadForge" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
-  </div>
-  <div class="md-source__repository">
-    hifihedgehog/PadForge
-  </div>
-</a>
-    </div>
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation for</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
+    <div class="pf-switch" role="group" aria-label="Documentation for">
   
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge for </span>Windows</span>
+    <a class="pf-switch__part" href="../../embedded/reference/"><span class="pf-switch__more">PadForge </span>Embedded</a>
+  
+</div>
+  </div>
+  <label class="md-nav__title" for="__drawer">PadForge for Windows</label>
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -430,22 +463,13 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../.." class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Home
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -457,77 +481,52 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
-      
-        
-      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_2" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../start/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../start/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Start
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0" aria-label="Pages of Start">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Start">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Start
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Start
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
   
   
   
@@ -535,27 +534,18 @@
       <a href="../../start/installation/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Installation
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -563,27 +553,18 @@
       <a href="../../start/first-controller/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Your First Controller
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -591,27 +572,18 @@
       <a href="../../start/five-minute-remap/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     A Five-Minute Remap
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -621,97 +593,90 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
-      
-        
-      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../guides/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../guides/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Guides
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0" aria-label="Pages of Guides">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Guides">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          Guides
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Guides
   
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_2" >
+      
+        <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Bring your setup
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Bring your setup">
+        <label class="md-nav__title" for="__nav_3_2">
+          <span class="md-nav__icon md-icon"></span>
+          Bring your setup
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -719,27 +684,18 @@
       <a href="../../guides/steam-workshop-import/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Import a Steam config
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -747,307 +703,18 @@
       <a href="../../guides/profile-import/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Import from reWASD, DS4Windows and DSX
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/starter-profiles/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Start from a starter profile
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/web-controller/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Phone as a controller
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/gyro/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Motion aiming (Gyro)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/macros/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Macros
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/shift-layers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Shift Layers
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/menus/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Menus
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/profiles/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Per-game Profiles
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/remote-link/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Remote Link
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/steering/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Steering with any stick
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/accessibility/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Screen readers and the keyboard
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1055,27 +722,328 @@
       <a href="../../guides/switching/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Switching from another tool
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/starter-profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Start from a starter profile
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
       
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_3" >
+      
+        <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Controls and profiles
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Controls and profiles">
+        <label class="md-nav__title" for="__nav_3_3">
+          <span class="md-nav__icon md-icon"></span>
+          Controls and profiles
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/gyro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Motion aiming (Gyro)
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/macros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Macros
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/shift-layers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Shift Layers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/menus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Menus
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Per-game Profiles
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/steering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steering with any stick
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/accessibility/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Screen readers and the keyboard
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_4" >
+      
+        <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Phones and other PCs
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Phones and other PCs">
+        <label class="md-nav__title" for="__nav_3_4">
+          <span class="md-nav__icon md-icon"></span>
+          Phones and other PCs
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/remote-play/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Play your PC on your phone
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/web-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Phone as a controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/remote-link/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Link
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -1085,179 +1053,137 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
+    
       
-        
+    
       
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../features/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../features/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Features
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0" aria-label="Pages of Features">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Features">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Features
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/remote-play/" class="md-nav__link">
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Features
+  <span class="md-ellipsis">
+    Remote Play
+  </span>
+
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+            
+          
             
               
-            
-              
-                
   
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_3" >
+      
+        <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    In the app
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="In the app">
+        <label class="md-nav__title" for="__nav_4_3">
+          <span class="md-nav__icon md-icon"></span>
+          In the app
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
   
   
   
@@ -1265,27 +1191,18 @@
       <a href="../../features/dashboard/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Home
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1293,27 +1210,18 @@
       <a href="../../features/devices/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Devices
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1321,27 +1229,18 @@
       <a href="../../features/controller-slots/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Controller Slots
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1349,1343 +1248,18 @@
       <a href="../../features/virtual-controllers/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Virtual Controllers
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/mappings/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Button and Axis Mappings
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/on-screen-keyboard/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    On-Screen Keyboard
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/stick-deadzones/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Stick Deadzones
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/trigger-deadzones/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Trigger Deadzones
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/touchpad/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Touchpad
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/force-feedback/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Force Feedback
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/adaptive-triggers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Adaptive Triggers
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/impulse-triggers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Impulse Triggers
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/lighting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Lighting
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/screen-color/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Screen Color
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/peripherals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Mice, Keyboards and Vendor Rows
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/controller-audio/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Controller Audio
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/bass-shakers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Bass Shakers
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/wheel/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Wheels
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/wheel-centering/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Wheel Centering
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/mouse-steering/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Mouse Steering
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/nfc-tags/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    NFC Tags
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/voice-macros/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Voice Macros
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/handheld-buttons/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Handheld PC Buttons
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/midi-input/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    MIDI Input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/logitech-g-keys/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Logitech G-Keys
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/analog-keyboards/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Analog Keyboards
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/bliss-box/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Bliss-Box Adapters
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/flydigi-apex/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Flydigi Apex Controllers
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/keyboard-screens/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Keyboard Screens
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/screen-overlay/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Screen Overlay
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/touch-controller/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Touch Controller
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/connection-overlays/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Connection Overlays
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/crosshair/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Crosshair
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/magnifier/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Magnifier
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/twitch-chat/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Twitch Chat
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/novint-falcon/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Novint Falcon
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/game-mods/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Game Mods
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/game-telemetry/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Game Telemetry
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/vr-controllers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Virtual VR Controllers
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/headset-motion/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Headset Head Tracking
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/head-tracking/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Head Tracking
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/vr-controller-input/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    VR Controller Input
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/visualization/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    2D and 3D Visualization
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/input-precision/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Input Precision
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/automation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Automation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/assistants/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Assistants
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/plugins/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Plugins
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/scripts/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Scripts
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/problem-recorder/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Problem Recorder
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/controller-database/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Controller Database
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../features/driver-management/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Driver Management
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -2693,27 +1267,18 @@
       <a href="../../features/settings/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Settings
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -2721,27 +1286,18 @@
       <a href="../../features/themes/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Themes
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -2749,27 +1305,1339 @@
       <a href="../../features/updates/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Updates
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/driver-management/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Driver Management
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/controller-database/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Database
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/problem-recorder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Problem Recorder
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
       
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_4" >
+      
+        <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Mapping
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Mapping">
+        <label class="md-nav__title" for="__nav_4_4">
+          <span class="md-nav__icon md-icon"></span>
+          Mapping
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/mappings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Button and Axis Mappings
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/visualization/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2D and 3D Visualization
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/stick-deadzones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Stick Deadzones
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/trigger-deadzones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Trigger Deadzones
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/input-precision/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Input Precision
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_5" >
+      
+        <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Rumble and haptics
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Rumble and haptics">
+        <label class="md-nav__title" for="__nav_4_5">
+          <span class="md-nav__icon md-icon"></span>
+          Rumble and haptics
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/force-feedback/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Force Feedback
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/adaptive-triggers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adaptive Triggers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/impulse-triggers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Impulse Triggers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/bass-shakers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bass Shakers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_6" >
+      
+        <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Wheels and steering
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Wheels and steering">
+        <label class="md-nav__title" for="__nav_4_6">
+          <span class="md-nav__icon md-icon"></span>
+          Wheels and steering
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/wheel/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheels
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/wheel-centering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheel Centering
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/mouse-steering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mouse Steering
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_7" >
+      
+        <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Motion and touch
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Motion and touch">
+        <label class="md-nav__title" for="__nav_4_7">
+          <span class="md-nav__icon md-icon"></span>
+          Motion and touch
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/touchpad/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touchpad
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/touch-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touch Controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/headset-motion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Headset Head Tracking
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/head-tracking/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Head Tracking
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_8" >
+      
+        <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Lights and sound
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Lights and sound">
+        <label class="md-nav__title" for="__nav_4_8">
+          <span class="md-nav__icon md-icon"></span>
+          Lights and sound
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/lighting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lighting
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/screen-color/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Screen Color
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/peripherals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mice, Keyboards and Vendor Rows
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/keyboard-screens/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboard Screens
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/controller-audio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Audio
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_9" >
+      
+        <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    On the screen
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="On the screen">
+        <label class="md-nav__title" for="__nav_4_9">
+          <span class="md-nav__icon md-icon"></span>
+          On the screen
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/on-screen-keyboard/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    On-Screen Keyboard
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/screen-overlay/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Screen Overlay
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/connection-overlays/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Connection Overlays
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/crosshair/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Crosshair
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/magnifier/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Magnifier
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_10" >
+      
+        <label class="md-nav__link" for="__nav_4_10" id="__nav_4_10_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    More inputs
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="More inputs">
+        <label class="md-nav__title" for="__nav_4_10">
+          <span class="md-nav__icon md-icon"></span>
+          More inputs
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/nfc-tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    NFC Tags
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/voice-macros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Voice Macros
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/handheld-buttons/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Handheld PC Buttons
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/midi-input/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MIDI Input
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/logitech-g-keys/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Logitech G-Keys
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/analog-keyboards/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analog Keyboards
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/bliss-box/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bliss-Box Adapters
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/flydigi-apex/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flydigi Apex Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/novint-falcon/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Novint Falcon
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/twitch-chat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Twitch Chat
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_11" >
+      
+        <label class="md-nav__link" for="__nav_4_11" id="__nav_4_11_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Games and VR
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Games and VR">
+        <label class="md-nav__title" for="__nav_4_11">
+          <span class="md-nav__icon md-icon"></span>
+          Games and VR
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/game-mods/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Game Mods
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/game-telemetry/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Game Telemetry
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/vr-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Virtual VR Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/vr-controller-input/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VR Controller Input
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_12" >
+      
+        <label class="md-nav__link" for="__nav_4_12" id="__nav_4_12_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Automation
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Automation">
+        <label class="md-nav__title" for="__nav_4_12">
+          <span class="md-nav__icon md-icon"></span>
+          Automation
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/automation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Automation
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/assistants/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Assistants
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plugins
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/scripts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Scripts
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -2779,81 +2647,56 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
+    
       
-        
+    
       
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_5" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../devices/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../devices/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Devices
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0" aria-label="Pages of Devices">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_5">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Devices
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
   
   
   
@@ -2861,27 +2704,18 @@
       <a href="../../devices/supported/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Supported Devices
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -2889,27 +2723,18 @@
       <a href="../../devices/dualshock-3/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     DualShock 3
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -2917,27 +2742,18 @@
       <a href="../../devices/ps-move/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     PlayStation Move
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -2945,27 +2761,18 @@
       <a href="../../devices/spacemouse/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     SpaceMouse
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -2973,34 +2780,24 @@
       <a href="../../devices/wii-controllers/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Wii Controllers
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
     
       
       
-  
   
   
   
@@ -3008,17 +2805,9 @@
       <a href="../../faq/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     FAQ
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -3027,7 +2816,6 @@
     
       
       
-  
   
   
   
@@ -3035,17 +2823,9 @@
       <a href="../../troubleshooting/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Troubleshooting
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -3059,170 +2839,113 @@
     
   
   
-  
     
     
       
         
-          
-        
       
-        
+    
       
-        
+    
       
-        
+    
       
-        
+    
       
-        
+    
       
-        
+    
       
-        
+    
       
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
+    
       
     
     
     
       
-        
-        
       
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8" checked>
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Technical Reference
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_8" id="__nav_8_label"  aria-label="Pages of Technical Reference">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Technical Reference">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Technical Reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_8">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Technical Reference
   
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_2" >
+      
+        <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Architecture">
+        <label class="md-nav__title" for="__nav_8_2">
+          <span class="md-nav__icon md-icon"></span>
+          Architecture
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -3230,27 +2953,18 @@
       <a href="../architecture-overview/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Architecture Overview
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -3258,27 +2972,18 @@
       <a href="../input-pipeline/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Input Pipeline
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -3286,27 +2991,18 @@
       <a href="../engine-library/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Engine Library
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -3314,27 +3010,18 @@
       <a href="../services-layer/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Services Layer
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -3342,27 +3029,18 @@
       <a href="../viewmodels/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     ViewModels
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -3370,27 +3048,18 @@
       <a href="../xaml-views/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     XAML Views
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -3398,27 +3067,18 @@
       <a href="../themes-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Themes Internals
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -3426,27 +3086,82 @@
       <a href="../settings-and-serialization/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Settings and Serialization
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../build-and-publish/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Build and Publish
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_3" >
+      
+        <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Drivers and libraries
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Drivers and libraries">
+        <label class="md-nav__title" for="__nav_8_3">
+          <span class="md-nav__icon md-icon"></span>
+          Drivers and libraries
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
   
   
   
@@ -3454,27 +3169,18 @@
       <a href="../sdl3-integration/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     SDL3 Integration
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -3482,27 +3188,18 @@
       <a href="../hidmaestro-deep-dive/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     HIDMaestro Deep Dive
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -3510,27 +3207,18 @@
       <a href="../driver-installation-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Driver Installation Internals
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -3538,83 +3226,88 @@
       <a href="../updates-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Updates Internals
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
             
               
-                
   
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_4" >
+      
+        <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Network and control
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Network and control">
+        <label class="md-nav__title" for="__nav_8_4">
+          <span class="md-nav__icon md-icon"></span>
+          Network and control
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
   
   
   
     <li class="md-nav__item">
-      <a href="../dsu-motion-server/" class="md-nav__link">
+      <a href="../remote-play-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    DSU Motion Server
-  
-
-    
+    Remote Play Internals
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../dsu-protocol/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    DSU Protocol
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -3622,27 +3315,56 @@
       <a href="../remote-link-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Remote Link Internals
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../dsu-motion-server/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DSU Motion Server
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dsu-protocol/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DSU Protocol
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -3650,27 +3372,18 @@
       <a href="../external-control-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     External Control Internals
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -3678,195 +3391,18 @@
       <a href="../command-line/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Command Line
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../steam-workshop-import-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Steam Workshop Import Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../profile-import-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Profile Import Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../on-screen-keyboard-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    On-Screen Keyboard Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../screen-color-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Screen Color Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../crosshair-magnifier-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Crosshair and Magnifier Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../touch-controller-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Touch Controller Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -3874,27 +3410,294 @@
       <a href="../twitch-chat-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Twitch Chat Internals
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
             
               
-                
   
+  
+  
+    
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_5" >
+      
+        <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Import
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Import">
+        <label class="md-nav__title" for="__nav_8_5">
+          <span class="md-nav__icon md-icon"></span>
+          Import
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../steam-workshop-import-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steam Workshop Import Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../profile-import-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Profile Import Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_6" >
+      
+        <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    On the screen
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="On the screen">
+        <label class="md-nav__title" for="__nav_8_6">
+          <span class="md-nav__icon md-icon"></span>
+          On the screen
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../on-screen-keyboard-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    On-Screen Keyboard Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crosshair-magnifier-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Crosshair and Magnifier Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../touch-controller-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touch Controller Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2d-overlay-system/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2D Overlay System
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3d-model-system/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3D Model System
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_7" checked>
+      
+        <label class="md-nav__link" for="__nav_8_7" id="__nav_8_7_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Rumble, sound and light
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Rumble, sound and light">
+        <label class="md-nav__title" for="__nav_8_7">
+          <span class="md-nav__icon md-icon"></span>
+          Rumble, sound and light
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
   
   
   
@@ -3902,27 +3705,18 @@
       <a href="../controller-audio-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Controller Audio Internals
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -3930,58 +3724,21 @@
       <a href="../steam-controller-haptics-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Steam Controller Haptics Internals
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../peripheral-outputs-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Peripheral Outputs Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
   
   
     
-  
   
   
     <li class="md-nav__item md-nav__item--active">
@@ -3992,44 +3749,30 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
           
   
-  
   <span class="md-ellipsis">
-    
-  
     Sensa Haptics Internals
-  
-
-    
   </span>
-  
-  
 
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="./" class="md-nav__link md-nav__link--active" aria-current="page">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Sensa Haptics Internals
-  
-
-    
   </span>
-  
-  
 
       </a>
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -4038,7 +3781,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -4129,7 +3872,7 @@
   <a href="#the-rows-level" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The row's level
+        The row&rsquo;s level
       
     </span>
   </a>
@@ -4187,123 +3930,10 @@
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../vr-controllers-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Virtual VR Controllers Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../headset-motion-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Headset Head Tracking Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../head-tracking-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Head Tracking Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../openxr-input-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    OpenXR Input Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -4311,27 +3941,18 @@
       <a href="../wheel-ffb-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Wheel Force Feedback Internals
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -4339,167 +3960,56 @@
       <a href="../wheel-centering-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Wheel Centering Internals
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../midi-input-internals/" class="md-nav__link">
+      <a href="../peripheral-outputs-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    MIDI Input Internals
-  
-
-    
+    Peripheral Outputs Internals
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../logitech-g-keys-internals/" class="md-nav__link">
+      <a href="../screen-color-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Logitech G-Keys Internals
-  
-
-    
+    Screen Color Internals
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../analog-keyboards-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Analog Keyboards Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../bliss-box-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Bliss-Box Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../flydigi-apex-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Flydigi Apex Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -4507,111 +4017,71 @@
       <a href="../keyboard-screens-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Keyboard Screens Internals
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
             
               
-                
   
   
   
-  
-    <li class="md-nav__item">
-      <a href="../novint-falcon-internals/" class="md-nav__link">
-        
-  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_8" >
+      
+        <label class="md-nav__link" for="__nav_8_8" id="__nav_8_8_label" tabindex="0">
+          
   
   <span class="md-ellipsis">
-    
-  
-    Novint Falcon Internals
-  
-
-    
+    Devices
   </span>
-  
-  
 
-      </a>
-    </li>
-  
-
-              
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_8_8">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../game-mods-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Game Mods Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../game-telemetry-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Game Telemetry Internals
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -4619,27 +4089,18 @@
       <a href="../wii-controllers-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Wii Controllers Internals
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -4647,116 +4108,314 @@
       <a href="../handheld-buttons-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Handheld PC Buttons Internals
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../2d-overlay-system/" class="md-nav__link">
+      <a href="../midi-input-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    2D Overlay System
-  
-
-    
+    MIDI Input Internals
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../3d-model-system/" class="md-nav__link">
+      <a href="../logitech-g-keys-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    3D Model System
-  
-
-    
+    Logitech G-Keys Internals
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../build-and-publish/" class="md-nav__link">
+      <a href="../analog-keyboards-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Build and Publish
-  
-
-    
+    Analog Keyboards Internals
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bliss-box-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bliss-Box Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flydigi-apex-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flydigi Apex Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../novint-falcon-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Novint Falcon Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
       
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_9" >
+      
+        <label class="md-nav__link" for="__nav_8_9" id="__nav_8_9_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Games and VR
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Games and VR">
+        <label class="md-nav__title" for="__nav_8_9">
+          <span class="md-nav__icon md-icon"></span>
+          Games and VR
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../game-mods-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Game Mods Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../game-telemetry-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Game Telemetry Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vr-controllers-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Virtual VR Controllers Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openxr-input-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenXR Input Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../headset-motion-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Headset Head Tracking Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../head-tracking-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Head Tracking Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
     
   </ul>
+  
+  <div class="pf-drawer-foot">
+    <a href="/">padforge.org</a>
+    <a href="/press/">Press</a>
+    <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+  </div>
 </nav>
                   </div>
                 </div>
@@ -4769,7 +4428,9 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -4778,7 +4439,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -4869,7 +4530,7 @@
   <a href="#the-rows-level" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The row's level
+        The row&rsquo;s level
       
     </span>
   </a>
@@ -4931,16 +4592,31 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+  <nav class="md-path" aria-label="Breadcrumb">
+    <ol class="md-path__list">
+      
+        
+        
+          <li class="md-path__item"><a href="../" class="md-path__link">Technical Reference</a></li>
+        
+      
+        
+        
+          <li class="md-path__item"><span class="pf-path__group">Rumble, sound and light</span></li>
+        
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
-
-
-
-<h1 id="sensa-haptics-internals">Sensa Haptics: Internals<a class="headerlink" href="#sensa-haptics-internals" title="Permanent link">&para;</a></h1>
-<p><em>How a virtual controller's rumble becomes a Razer Sensa HD effect: the Razer Sensa row, the Interhaptics bindings, the provider bring-up and its retry sentinel, the worker and the host that runs it, and the level Step 2 hands it.</em></p>
-<p>The user-facing page is <a href="../../features/peripherals/">Mice, Keyboards and Vendor Rows</a>. This one is for whoever has to change the code. The row runs through the hub and the link pass that the haptic mice and the lighting rows use, and its level is kept the way a haptic mouse's is. <a href="../peripheral-outputs-internals/">Peripheral Outputs Internals</a> covers both.</p>
-<table>
+<h1 id="sensa-haptics-internals">Sensa Haptics: Internals<a class="headerlink" href="#sensa-haptics-internals" title="Permanent link">¶</a></h1>
+<p class="pf-lede">How a virtual controller’s rumble becomes a Razer Sensa HD effect: the Razer Sensa row, the Interhaptics bindings, the provider bring-up and its retry sentinel, the worker and the host that runs it, and the level Step 2 hands it.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#why-the-engine-layer">Why the engine layer</a></li><li><a href="#the-razer-sensa-row">The Razer Sensa row</a></li><li><a href="#bindings">Bindings</a></li><li><a href="#call-order">Call order</a></li><li><a href="#provider-arming-and-the-retry-sentinel">Provider arming and the retry sentinel</a></li><li><a href="#worker-lifecycle">Worker lifecycle</a></li><li><a href="#the-rows-level">The row’s level</a></li><li><a href="#the-status-line">The status line</a></li><li><a href="#persistence-and-migration">Persistence and migration</a></li><li><a href="#diag-lines">Diag lines</a></li><li><a href="#tests">Tests</a></li></ul></details>
+<p>The user-facing page is <a href="../../features/peripherals/">Mice, Keyboards and Vendor Rows</a>. This one is for whoever has to change the code. The row runs through the hub and the link pass that the haptic mice and the lighting rows use, and its level is kept the way a haptic mouse’s is. <a href="../peripheral-outputs-internals/">Peripheral Outputs Internals</a> covers both.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
 <tr>
 <th>File</th>
@@ -4949,71 +4625,71 @@
 </thead>
 <tbody>
 <tr>
-<td><code>PadForge.App/Services/SensaHapticsService.cs</code></td>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Services/<wbr/>Sensa<wbr/>Haptics<wbr/>Service.cs</code></td>
 <td>The bindings and the worker</td>
 </tr>
 <tr>
-<td><code>PadForge.App/Common/Input/Peripherals/PeripheralOutputRow.cs</code></td>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Common/<wbr/>Input/<wbr/>Peripherals/<wbr/>Peripheral<wbr/>Output<wbr/>Row.cs</code></td>
 <td>The Razer Sensa row</td>
 </tr>
 <tr>
-<td><code>PadForge.App/Common/Input/InputManager.PeripheralRows.cs</code></td>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Common/<wbr/>Input/<wbr/>InputManager.<wbr/>Peripheral<wbr/>Rows.cs</code></td>
 <td>Step 1 phase 1m: the row opens and retires</td>
 </tr>
 <tr>
-<td><code>PadForge.App/Common/Input/Peripherals/PeripheralLinker.cs</code></td>
-<td>Presence, and the row's <code>Interhaptics</code> path</td>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Common/<wbr/>Input/<wbr/>Peripherals/<wbr/>Peripheral<wbr/>Linker.cs</code></td>
+<td>Presence, and the row’s <code>Interhaptics</code> path</td>
 </tr>
 <tr>
-<td><code>PadForge.App/Common/Input/Peripherals/PeripheralOutputHost.cs</code></td>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Common/<wbr/>Input/<wbr/>Peripherals/<wbr/>Peripheral<wbr/>Output<wbr/>Host.cs</code></td>
 <td><code>SensaLifecycle</code>: the worker runs while the row is assigned or Identify buzzes it</td>
 </tr>
 <tr>
-<td><code>PadForge.App/Common/Input/Peripherals/PeripheralOutputs.cs</code></td>
-<td>The row's level and the backend state</td>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Common/<wbr/>Input/<wbr/>Peripherals/<wbr/>Peripheral<wbr/>Outputs.cs</code></td>
+<td>The row’s level and the backend state</td>
 </tr>
 <tr>
-<td><code>PadForge.App/Common/Input/InputManager.Step2.UpdateInputStates.cs</code></td>
-<td><code>ApplyForceFeedback</code>, which sets the level</td>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Common/<wbr/>Input/<wbr/>InputManager.<wbr/>Step2.<wbr/>Update<wbr/>Input<wbr/>States.cs</code></td>
+<td><code>Apply<wbr/>Force<wbr/>Feedback</code>, which sets the level</td>
 </tr>
 <tr>
-<td><code>PadForge.App/Common/Input/Peripherals/PeripheralRouteText.cs</code></td>
-<td>The Force Feedback card's line</td>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Common/<wbr/>Input/<wbr/>Peripherals/<wbr/>Peripheral<wbr/>Route<wbr/>Text.cs</code></td>
+<td>The Force Feedback card’s line</td>
 </tr>
 <tr>
-<td><code>PadForge.App/Services/PeripheralSwitchMigration.cs</code></td>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Services/<wbr/>Peripheral<wbr/>Switch<wbr/>Migration.cs</code></td>
 <td>The retired switch becomes an assignment</td>
 </tr>
 <tr>
-<td><code>PadForge.App/PadForge.App.csproj</code></td>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>PadForge.<wbr/>App.<wbr/>csproj</code></td>
 <td>The vendored engine and provider</td>
 </tr>
 <tr>
-<td><code>PadForge.App/Resources/Interhaptics/x64/</code></td>
-<td><code>HAR.dll</code>, <code>Interhaptics.RazerProvider.dll</code></td>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Resources/<wbr/>Interhaptics/x64/</code></td>
+<td><code>HAR.dll</code>, <code class="pf-long">Interhaptics.<wbr/>Razer<wbr/>Provider.dll</code></td>
 </tr>
 <tr>
-<td><code>PadForge.Tests/SensaHapticsTests.cs</code></td>
+<td><code class="pf-long">PadForge.<wbr/>Tests/<wbr/>Sensa<wbr/>Haptics<wbr/>Tests.cs</code></td>
 <td>The bench, which runs the real engine</td>
 </tr>
 <tr>
-<td><code>PadForge.Tests/PeripheralOutputsTests.cs</code></td>
+<td><code class="pf-long">PadForge.<wbr/>Tests/<wbr/>Peripheral<wbr/>Outputs<wbr/>Tests.cs</code></td>
 <td>The row, its level, its route line and the migration</td>
 </tr>
 </tbody>
-</table>
-<hr />
-<h2 id="why-the-engine-layer">Why the engine layer<a class="headerlink" href="#why-the-engine-layer" title="Permanent link">&para;</a></h2>
-<p>Razer's game-facing surface (the WYVRN SDK) plays only pre-authored named clips and carries no amplitude channel. One layer down is public: the Interhaptics Core SDK, whose parametric API takes an amplitude at runtime. The shipping Unity integration, <code>WyvrnOfficial/Interhaptics_Unity_CoreSDK</code>, carries the proven call order, and the bring-up and per-tick calls here mirror it function for function. Teardown differs: Unity's quit path cleans the providers, clears the active and inactive events, then quits, while this worker calls <code>StopAllEvents</code>, <code>ProviderClean</code>, and <code>Quit</code>. The Unity reference makes every call from one thread, and so does this worker.</p>
-<p>The two DLLs are vendored from that repository's <code>Runtime/Plugins/x64</code>, the same pair every Unity title embedding the SDK redistributes. They ship unmodified inside the executable under the Wyvrn EULA (see the README's third-party section). The csproj includes them as <code>Content</code> with <code>Link</code> so they land beside the executable, conditioned on the files existing, and the service P/Invokes them lazily so a missing pair degrades to a diag line.</p>
-<hr />
-<h2 id="the-razer-sensa-row">The Razer Sensa row<a class="headerlink" href="#the-razer-sensa-row" title="Permanent link">&para;</a></h2>
-<p>The engine targets body parts, never one device, so one row stands for every Sensa HD device at once. <code>PeripheralOutputRow</code> (<code>PeripheralOutputRow.cs</code> line 68) with kind <code>RazerSensa</code> is a device with no inputs: name Razer Sensa, path <code>razersensa://local</code>, vendor ID <code>0x5046</code>, product ID <code>0x5345</code>, device type <code>PeripheralHaptics</code>, and an id hashed from <code>pfrazersensa</code> (<code>PeripheralOutputRow.IdentityFor</code> (<code>PeripheralOutputRow.cs</code> line 146)), so an assignment of it survives across sessions.</p>
-<p>Step 1's phase 1m opens the row while <code>InputManager.PeripheralRowWanted</code> (<code>InputManager.PeripheralRows.cs</code> line 30) holds: Razer's Sensa HD Haptics runtime, <code>RzInterHaptics.dll</code>, sits in the folder the Interhaptics provider loads it from, and the process is x64 (<code>PlatformSupport.SensaAvailable</code>). <code>SensaHapticsService.RuntimePath</code> (<code>SensaHapticsService.cs</code> line 213) reads that folder the way the provider does: the <code>InstallDir</code> value under <code>SOFTWARE\InterHaptics\Razer</code>, then under <code>SOFTWARE\Razer\InterHaptics</code>, in the 64-bit view of <code>HKEY_LOCAL_MACHINE</code>. Past those keys the provider would look beside <code>PadForge.exe</code>, a folder others can change when PadForge runs from a shared one, so without the runtime in either folder the row never opens. Synapse's Chroma runtime alone does not open it. <code>PeripheralLinker.Build</code> (<code>PeripheralLinker.cs</code> line 660) gives it the one <code>Interhaptics</code> path, <code>sensa</code>, as a vendor row. The user assigns it to a virtual controller like any device, and it gets the Force Feedback card a gamepad gets, in the controller page's Rumble &amp; Haptics section, with the controller's rumble reaching it through its own settings.</p>
-<hr />
-<h2 id="bindings">Bindings<a class="headerlink" href="#bindings" title="Permanent link">&para;</a></h2>
+</table></div>
+<hr/>
+<h2 id="why-the-engine-layer">Why the engine layer<a class="headerlink" href="#why-the-engine-layer" title="Permanent link">¶</a></h2>
+<p>Razer’s game-facing surface (the WYVRN SDK) plays only pre-authored named clips and carries no amplitude channel. One layer down is public: the Interhaptics Core SDK, whose parametric API takes an amplitude at runtime. The shipping Unity integration, <code>WyvrnOfficial/<wbr/>Interhaptics_<wbr/>Unity_<wbr/>CoreSDK</code>, carries the proven call order, and the bring-up and per-tick calls here mirror it function for function. Teardown differs: Unity’s quit path cleans the providers, clears the active and inactive events, then quits, while this worker calls <code>StopAllEvents</code>, <code>ProviderClean</code>, and <code>Quit</code>. The Unity reference makes every call from one thread, and so does this worker.</p>
+<p>The two DLLs are vendored from that repository’s <code>Runtime/Plugins/x64</code>, the same pair every Unity title embedding the SDK redistributes. They ship unmodified inside the executable under the Wyvrn EULA (see the README’s third-party section). The csproj includes them as <code>Content</code> with <code>Link</code> so they land beside the executable, conditioned on the files existing, and the service P/Invokes them lazily so a missing pair degrades to a diag line.</p>
+<hr/>
+<h2 id="the-razer-sensa-row">The Razer Sensa row<a class="headerlink" href="#the-razer-sensa-row" title="Permanent link">¶</a></h2>
+<p>The engine targets body parts, never one device, so one row stands for every Sensa HD device at once. <code>PeripheralOutputRow</code> (<code>PeripheralOutputRow.cs</code> line 68) with kind <code>RazerSensa</code> is a device with no inputs: name Razer Sensa, path <code>razersensa://local</code>, vendor ID <code>0x5046</code>, product ID <code>0x5345</code>, device type <code>PeripheralHaptics</code>, and an id hashed from <code>pfrazersensa</code> (<code>PeripheralOutputRow.<wbr/>IdentityFor</code> (<code>PeripheralOutputRow.cs</code> line 146)), so an assignment of it survives across sessions.</p>
+<p>Step 1’s phase 1m opens the row while <code>InputManager.<wbr/>PeripheralRowWanted</code> (<code>InputManager.<wbr/>PeripheralRows.cs</code> line 30) holds: Razer’s Sensa HD Haptics runtime, <code>RzInterHaptics.dll</code>, sits in the folder the Interhaptics provider loads it from, and the process is x64 (<code>PlatformSupport.<wbr/>SensaAvailable</code>). <code>SensaHapticsService.<wbr/>RuntimePath</code> (<code>SensaHapticsService.cs</code> line 213) reads that folder the way the provider does: the <code>InstallDir</code> value under <code>SOFTWARE\<wbr/>InterHaptics\<wbr/>Razer</code>, then under <code>SOFTWARE\<wbr/>Razer\<wbr/>InterHaptics</code>, in the 64-bit view of <code>HKEY_LOCAL_MACHINE</code>. Past those keys the provider would look beside <code>PadForge.exe</code>, a folder others can change when PadForge runs from a shared one, so without the runtime in either folder the row never opens. Synapse’s Chroma runtime alone does not open it. <code>PeripheralLinker.Build</code> (<code>PeripheralLinker.cs</code> line 660) gives it the one <code>Interhaptics</code> path, <code>sensa</code>, as a vendor row. The user assigns it to a virtual controller like any device, and it gets the Force Feedback card a gamepad gets, in the controller page’s Rumble &amp; Haptics section, with the controller’s rumble reaching it through its own settings.</p>
+<hr/>
+<h2 id="bindings">Bindings<a class="headerlink" href="#bindings" title="Permanent link">¶</a></h2>
 <p>The <code>Har</code> class mirrors <code>HAR.Native.cs</code> from the Unity SDK verbatim: same names, same signatures, default marshaling. The DLL name is <code>HAR</code>.</p>
-<table>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2" style='--c2:"Signature";--c3:"Used for"'>
 <thead>
 <tr>
 <th>Export</th>
@@ -5033,17 +4709,17 @@
 <td>Engine down</td>
 </tr>
 <tr>
-<td><code>AddParametricEffect</code></td>
+<td><code>Add<wbr/>Parametric<wbr/>Effect</code></td>
 <td><code>int (double[] amplitude, int amplitudeSize, double[] pitch, int pitchSize, double freqMin, double freqMax, double[] transient, int transientSize, bool isLooping)</code></td>
 <td>Creates the one effect. Returns <code>-1</code> on failure.</td>
 </tr>
 <tr>
-<td><code>AddTargetToEventMarshal</code></td>
+<td><code>Add<wbr/>Target<wbr/>To<wbr/>Event<wbr/>Marshal</code></td>
 <td><code>void (int id, CommandData[] target, int size)</code></td>
 <td>Targets the effect at the whole body</td>
 </tr>
 <tr>
-<td><code>SetEventIntensity</code></td>
+<td><code>Set<wbr/>Event<wbr/>Intensity</code></td>
 <td><code>void (int id, double intensity)</code></td>
 <td>The live rumble amplitude</td>
 </tr>
@@ -5063,9 +4739,9 @@
 <td>Teardown</td>
 </tr>
 </tbody>
-</table>
-<p>The <code>Provider</code> class carries the Razer provider trio plus the render call, names verbatim from <code>RazerSensaProvider.cs</code>. The DLL name is <code>Interhaptics.RazerProvider</code>.</p>
-<table>
+</table></div>
+<p>The <code>Provider</code> class carries the Razer provider trio plus the render call, names verbatim from <code>RazerSensaProvider.cs</code>. The DLL name is <code>Interhaptics.<wbr/>RazerProvider</code>.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
 <thead>
 <tr>
 <th>Export</th>
@@ -5078,7 +4754,7 @@
 <td><code>bool ()</code></td>
 </tr>
 <tr>
-<td><code>ProviderIsPresent</code></td>
+<td><code>Provider<wbr/>Is<wbr/>Present</code></td>
 <td><code>bool ()</code></td>
 </tr>
 <tr>
@@ -5086,25 +4762,25 @@
 <td><code>bool ()</code></td>
 </tr>
 <tr>
-<td><code>ProviderRenderHaptics</code></td>
+<td><code>Provider<wbr/>Render<wbr/>Haptics</code></td>
 <td><code>void ()</code></td>
 </tr>
 </tbody>
-</table>
-<p>The provider is a thin bridge to Synapse's installed Interhaptics runtime: it locates <code>RzInterHaptics.dll</code> through the registry and signals the mixer's global event (a strings-level read of the shipped DLL). Without Synapse, <code>ProviderInit</code> fails cleanly.</p>
-<p><code>CommandData</code> is <code>Interhaptics.HapticBodyMapping.CommandData</code>, three <code>int</code> enums laid out sequentially and blittable:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">[StructLayout(LayoutKind.Sequential)]</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">internal</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">CommandData</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">{</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Sign</span><span class="p">;</span><span class="w">   </span><span class="c1">// Operator: Plus = 1</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Group</span><span class="p">;</span><span class="w">  </span><span class="c1">// GroupID: All = 0</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Side</span><span class="p">;</span><span class="w">   </span><span class="c1">// LateralFlag: Global = 0</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">}</span>
+</table></div>
+<p>The provider is a thin bridge to Synapse’s installed Interhaptics runtime: it locates <code>RzInterHaptics.dll</code> through the registry and signals the mixer’s global event (a strings-level read of the shipped DLL). Without Synapse, <code>ProviderInit</code> fails cleanly.</p>
+<p><code>CommandData</code> is <code>Interhaptics.<wbr/>HapticBodyMapping.<wbr/>CommandData</code>, three <code>int</code> enums laid out sequentially and blittable:</p>
+<div class="language-csharp highlight"><pre><span></span><code><span class="na">[StructLayout(LayoutKind.Sequential)]</span>
+<span class="k">internal</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">CommandData</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Sign</span><span class="p">;</span><span class="w">   </span><span class="c1">// Operator: Plus = 1</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Group</span><span class="p">;</span><span class="w">  </span><span class="c1">// GroupID: All = 0</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Side</span><span class="p">;</span><span class="w">   </span><span class="c1">// LateralFlag: Global = 0</span>
+<span class="p">}</span>
 </code></pre></div>
-<hr />
-<h2 id="call-order">Call order<a class="headerlink" href="#call-order" title="Permanent link">&para;</a></h2>
-<p>The worker (<code>SensaHapticsService.Worker</code> (<code>SensaHapticsService.cs</code> line 316)) follows the Unity integration's <code>HapticDeviceManager</code> and <code>HAR.PlayParametricHapticEffect</code>:</p>
-<table>
+<hr/>
+<h2 id="call-order">Call order<a class="headerlink" href="#call-order" title="Permanent link">¶</a></h2>
+<p>The worker (<code>SensaHapticsService.<wbr/>Worker</code> (<code>SensaHapticsService.cs</code> line 316)) follows the Unity integration’s <code>HapticDeviceManager</code> and <code>HAR.<wbr/>Play<wbr/>Parametric<wbr/>Haptic<wbr/>Effect</code>:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
 <thead>
 <tr>
 <th>Step</th>
@@ -5114,11 +4790,11 @@
 <tbody>
 <tr>
 <td>1. Engine up</td>
-<td><code>Har.Init()</code>. <code>HAR.dll</code> runs with no Razer device present. A <code>DllNotFoundException</code> or <code>EntryPointNotFoundException</code> is caught and logged, and the worker returns.</td>
+<td><code>Har.Init()</code>. <code>HAR.dll</code> runs with no Razer device present. A <code>Dll<wbr/>Not<wbr/>Found<wbr/>Exception</code> or <code class="pf-long">Entry<wbr/>Point<wbr/>Not<wbr/>Found<wbr/>Exception</code> is caught and logged, and the worker returns.</td>
 </tr>
 <tr>
 <td>2. The effect</td>
-<td><code>AddParametricEffect({0, 1, 1, 1}, 4, null, 0, 65.0, 300.0, null, 0, true)</code>: a looping constant envelope whose amplitude pairs are time-value (hold 1.0 across a one-second loop), the Unity reference's default 65 to 300 Hz band, no pitch, no transients. Then <code>AddTargetToEventMarshal(id, [Plus, All, Global], 1)</code>, <code>SetEventIntensity(id, 0.0)</code>, and <code>PlayEvent(id, -clock.Elapsed.TotalSeconds, 0.0, 0.0)</code>. The negative-now offset aligns the effect clock with the <code>ComputeAllEvents</code> time argument.</td>
+<td><code>Add<wbr/>Parametric<wbr/>Effect(<wbr/>{0, 1, 1, 1}, 4, null, 0, 65.0, 300.0, null, 0, true)</code>: a looping constant envelope whose amplitude pairs are time-value (hold 1.0 across a one-second loop), the Unity reference’s default 65 to 300 Hz band, no pitch, no transients. Then <code class="pf-long">Add<wbr/>Target<wbr/>To<wbr/>Event<wbr/>Marshal(id, [Plus, All, Global], 1)</code>, <code>Set<wbr/>Event<wbr/>Intensity(id, 0.0)</code>, and <code class="pf-long">PlayEvent(id, -clock.<wbr/>Elapsed.<wbr/>TotalSeconds, 0.0, 0.0)</code>. The negative-now offset aligns the effect clock with the <code>ComputeAllEvents</code> time argument.</td>
 </tr>
 <tr>
 <td>3. Provider bring-up</td>
@@ -5126,58 +4802,58 @@
 </tr>
 <tr>
 <td>4. Per tick</td>
-<td>Read the row's level. If it changed, <code>SetEventIntensity(id, amp)</code>. Then <code>ComputeAllEvents(clock.Elapsed.TotalSeconds)</code>, and only when the provider is up and <code>ProviderIsPresent()</code> is true, <code>ProviderRenderHaptics()</code>. Sleep <code>tickMs</code>.</td>
+<td>Read the row’s level. If it changed, <code>Set<wbr/>Event<wbr/>Intensity(id, amp)</code>. Then <code class="pf-long">Compute<wbr/>All<wbr/>Events(<wbr/>clock.<wbr/>Elapsed.<wbr/>TotalSeconds)</code>, and only when the provider is up and <code>Provider<wbr/>Is<wbr/>Present()</code> is true, <code>Provider<wbr/>Render<wbr/>Haptics()</code>. Sleep <code>tickMs</code>.</td>
 </tr>
 <tr>
 <td>5. Teardown</td>
 <td><code>StopAllEvents()</code>, <code>ProviderClean()</code> if the provider was up, <code>Quit()</code>.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Rendering gates on both init and presence. <code>ProviderIsPresent</code> answers true even when <code>ProviderInit</code> failed (bench-measured), and the Unity reference never queries presence for a failed-init provider, so its value there is undefined.</p>
-<hr />
-<h2 id="provider-arming-and-the-retry-sentinel">Provider arming and the retry sentinel<a class="headerlink" href="#provider-arming-and-the-retry-sentinel" title="Permanent link">&para;</a></h2>
+<hr/>
+<h2 id="provider-arming-and-the-retry-sentinel">Provider arming and the retry sentinel<a class="headerlink" href="#provider-arming-and-the-retry-sentinel" title="Permanent link">¶</a></h2>
 <p>The provider is retried every <code>retryMs</code> (default 30000) while it is down. The sentinel is seeded one full interval in the past:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">long</span><span class="w"> </span><span class="n">lastProviderTry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Environment</span><span class="p">.</span><span class="n">TickCount64</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">_retryMs</span><span class="p">;</span>
+<div class="language-csharp highlight"><pre><span></span><code><span class="kt">long</span><span class="w"> </span><span class="n">lastProviderTry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Environment</span><span class="p">.</span><span class="n">TickCount64</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">_retryMs</span><span class="p">;</span>
 </code></pre></div>
-<p>The original code seeded <code>long.MinValue</code>. <code>TickCount64 - long.MinValue</code> overflows negative, the <code>&gt;= _retryMs</code> test never passed, and the retry block silently never entered while the worker looked healthy in its tick loop. A live stack dump found it after log lines only bracketed the hang. <code>ProviderInitAttempts</code> counts every attempt, so the first attempt is a tested fact: <code>SensaHapticsTests.Service_StartsTheEngineAndDegradesWithoutRuntime</code> asserts it is at least one. No test times the 30-second interval.</p>
+<p>The original code seeded <code>long.MinValue</code>. <code>TickCount64 - long.MinValue</code> overflows negative, the <code>&gt;= _retryMs</code> test never passed, and the retry block silently never entered while the worker looked healthy in its tick loop. A live stack dump found it after log lines only bracketed the hang. <code>ProviderInitAttempts</code> counts every attempt, so the first attempt is a tested fact: <code>SensaHapticsTests.<wbr/>Service_<wbr/>Starts<wbr/>The<wbr/>Engine<wbr/>And<wbr/>Degrades<wbr/>Without<wbr/>Runtime</code> asserts it is at least one. No test times the 30-second interval.</p>
 <p><code>BeforeProviderInit</code> is an internal static hook that runs on the worker immediately before <code>ProviderInit</code>, so a test can hold a worker inside the bring-up window.</p>
 <p>On success the worker reports <code>Active</code>. The provider stays up for the life of the worker. There is no liveness probe against Synapse after that.</p>
-<hr />
-<h2 id="worker-lifecycle">Worker lifecycle<a class="headerlink" href="#worker-lifecycle" title="Permanent link">&para;</a></h2>
-<p>The worker is a dedicated background <code>Thread</code> named <code>SensaHaptics</code>, not a task. <code>SensaHapticsService.Start</code> (<code>SensaHapticsService.cs</code> line 272) is a no-op while <code>_thread</code> is set. In a process that cannot load the engine (<code>PlatformSupport.SensaAvailable</code> is true only for x64), <code>Start</code> reports <code>Unsupported</code> on the caller's thread and starts no worker. <code>SensaHapticsService.Stop</code> (<code>SensaHapticsService.cs</code> line 286) sets the stop flag of that <code>Start</code>'s own <code>WorkerRun</code>, joins for <code>StopJoinMs</code> (3000), and drops the thread and the run regardless, so a worker still inside <code>ProviderInit</code> can outlive its service. Each <code>Start</code> makes its own <code>WorkerRun</code>, so a <code>Start</code> that follows a <code>Stop</code> whose join gave up leaves the old worker stopped.</p>
-<p>That outliving worker is the predecessor-join rule. Its <code>finally</code> stops the engine's events, cleans the provider and calls <code>Har.Quit</code>, and if it ran under the next instance's engine it would tear that engine down. So every worker's first act is:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">var</span><span class="w"> </span><span class="n">prev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Interlocked</span><span class="p">.</span><span class="n">Exchange</span><span class="p">(</span><span class="k">ref</span><span class="w"> </span><span class="n">s_lastWorker</span><span class="p">,</span><span class="w"> </span><span class="n">Thread</span><span class="p">.</span><span class="n">CurrentThread</span><span class="p">);</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">prev</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">prev</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Thread</span><span class="p">.</span><span class="n">CurrentThread</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">prev</span><span class="p">.</span><span class="n">IsAlive</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">prev</span><span class="p">.</span><span class="n">Join</span><span class="p">(</span><span class="n">_predecessorJoinMs</span><span class="p">))</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">{</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="n">Interlocked</span><span class="p">.</span><span class="n">CompareExchange</span><span class="p">(</span><span class="k">ref</span><span class="w"> </span><span class="n">s_lastWorker</span><span class="p">,</span><span class="w"> </span><span class="n">prev</span><span class="p">,</span><span class="w"> </span><span class="n">Thread</span><span class="p">.</span><span class="n">CurrentThread</span><span class="p">);</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="n">PadForge</span><span class="p">.</span><span class="n">Engine</span><span class="p">.</span><span class="n">SdlDiagLog</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">        </span><span class="s">$&quot;SENSA predecessor join timed out after {_predecessorJoinMs} ms, worker quitting&quot;</span><span class="p">);</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="k">return</span><span class="p">;</span><span class="w"> </span><span class="c1">// finally reports Stopped.</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">}</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">Volatile</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="k">ref</span><span class="w"> </span><span class="n">_engineStarted</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<hr/>
+<h2 id="worker-lifecycle">Worker lifecycle<a class="headerlink" href="#worker-lifecycle" title="Permanent link">¶</a></h2>
+<p>The worker is a dedicated background <code>Thread</code> named <code>SensaHaptics</code>, not a task. <code>SensaHapticsService.<wbr/>Start</code> (<code>SensaHapticsService.cs</code> line 272) is a no-op while <code>_thread</code> is set. In a process that cannot load the engine (<code>PlatformSupport.<wbr/>SensaAvailable</code> is true only for x64), <code>Start</code> reports <code>Unsupported</code> on the caller’s thread and starts no worker. <code>Sensa<wbr/>Haptics<wbr/>Service.Stop</code> (<code>SensaHapticsService.cs</code> line 286) sets the stop flag of that <code>Start</code>’s own <code>WorkerRun</code>, joins for <code>StopJoinMs</code> (3000), and drops the thread and the run regardless, so a worker still inside <code>ProviderInit</code> can outlive its service. Each <code>Start</code> makes its own <code>WorkerRun</code>, so a <code>Start</code> that follows a <code>Stop</code> whose join gave up leaves the old worker stopped.</p>
+<p>That outliving worker is the predecessor-join rule. Its <code>finally</code> stops the engine’s events, cleans the provider and calls <code>Har.Quit</code>, and if it ran under the next instance’s engine it would tear that engine down. So every worker’s first act is:</p>
+<div class="language-csharp highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">prev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Interlocked</span><span class="p">.</span><span class="n">Exchange</span><span class="p">(</span><span class="k">ref</span><span class="w"> </span><span class="n">s_lastWorker</span><span class="p">,</span><span class="w"> </span><span class="n">Thread</span><span class="p">.</span><span class="n">CurrentThread</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">prev</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">prev</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Thread</span><span class="p">.</span><span class="n">CurrentThread</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">prev</span><span class="p">.</span><span class="n">IsAlive</span>
+<span class="w">    </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">prev</span><span class="p">.</span><span class="n">Join</span><span class="p">(</span><span class="n">_predecessorJoinMs</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Interlocked</span><span class="p">.</span><span class="n">CompareExchange</span><span class="p">(</span><span class="k">ref</span><span class="w"> </span><span class="n">s_lastWorker</span><span class="p">,</span><span class="w"> </span><span class="n">prev</span><span class="p">,</span><span class="w"> </span><span class="n">Thread</span><span class="p">.</span><span class="n">CurrentThread</span><span class="p">);</span>
+<span class="w">    </span><span class="n">PadForge</span><span class="p">.</span><span class="n">Engine</span><span class="p">.</span><span class="n">SdlDiagLog</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span>
+<span class="w">        </span><span class="s">$"SENSA predecessor join timed out after {_predecessorJoinMs} ms, worker quitting"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span><span class="w"> </span><span class="c1">// finally reports Stopped.</span>
+<span class="p">}</span>
+<span class="n">Volatile</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="k">ref</span><span class="w"> </span><span class="n">_engineStarted</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
 </code></pre></div>
-<p>The predecessor's teardown lands before the successor inits, never after. <code>SensaHapticsService.s_lastWorker</code> (<code>SensaHapticsService.cs</code> line 120) is static because the engine it protects is process-wide.</p>
-<p>The join is bounded at 10 seconds (<code>DefaultPredecessorJoinMs</code>). That is long past any bring-up the provider completes and short enough that a wedged one costs a single wait. On the deadline the successor hands the slot back to the straggler and quits without starting its engine, because starting over a live predecessor is the exact handoff fault the join exists to prevent: that predecessor's <code>Har.Quit</code> would tear the engine down underneath it. An unbounded join blocked every later worker and leaked one thread per start.</p>
-<p><code>SensaHapticsTests.Service_NextWorkerWaitsForAStragglingPredecessor</code> holds a worker in <code>BeforeProviderInit</code>, stops it, starts a second service, and asserts the second worker waits for the first to exit. <code>Service_GivesUpOnAWedgedPredecessorInsteadOfBlockingForever</code> keeps the first worker parked past a shortened deadline and asserts the second quits without starting its engine or making a provider attempt, and reports <code>Stopped</code>.</p>
+<p>The predecessor’s teardown lands before the successor inits, never after. <code>SensaHapticsService.<wbr/>s_<wbr/>lastWorker</code> (<code>SensaHapticsService.cs</code> line 120) is static because the engine it protects is process-wide.</p>
+<p>The join is bounded at 10 seconds (<code>Default<wbr/>Predecessor<wbr/>Join<wbr/>Ms</code>). That is long past any bring-up the provider completes and short enough that a wedged one costs a single wait. On the deadline the successor hands the slot back to the straggler and quits without starting its engine, because starting over a live predecessor is the exact handoff fault the join exists to prevent: that predecessor’s <code>Har.Quit</code> would tear the engine down underneath it. An unbounded join blocked every later worker and leaked one thread per start.</p>
+<p><code>SensaHapticsTests.<wbr/>Service_<wbr/>Next<wbr/>Worker<wbr/>Waits<wbr/>For<wbr/>A<wbr/>Straggling<wbr/>Predecessor</code> holds a worker in <code>BeforeProviderInit</code>, stops it, starts a second service, and asserts the second worker waits for the first to exit. <code>Service_<wbr/>Gives<wbr/>Up<wbr/>On<wbr/>A<wbr/>Wedged<wbr/>Predecessor<wbr/>Instead<wbr/>Of<wbr/>Blocking<wbr/>Forever</code> keeps the first worker parked past a shortened deadline and asserts the second quits without starting its engine or making a provider attempt, and reports <code>Stopped</code>.</p>
 <p>The <code>finally</code> runs on every exit path, faults included (<code>SENSA worker fault: {type}</code>), and reports <code>Stopped</code> last.</p>
-<h3 id="the-host-runs-it">The host runs it<a class="headerlink" href="#the-host-runs-it" title="Permanent link">&para;</a></h3>
-<p><code>PeripheralOutputHost.SensaLifecycle</code> (<code>PeripheralOutputHost.cs</code> line 959) decides when a worker exists. It runs on every link pass, every 500 ms or sooner when devices change or Identify begins or ends:</p>
+<h3 id="the-host-runs-it">The host runs it<a class="headerlink" href="#the-host-runs-it" title="Permanent link">¶</a></h3>
+<p><code>PeripheralOutputHost.<wbr/>SensaLifecycle</code> (<code>PeripheralOutputHost.cs</code> line 957) decides when a worker exists. It runs on every link pass, every 500 ms or sooner when devices change or Identify begins or ends:</p>
 <ul>
-<li>The row is linked (online, with its <code>sensa</code> path), it is assigned (<code>SettingsManager.SlotOrders.GetIdentityPlayerNumber</code> answers above 0) or Identify buzzes it (<code>PeripheralOutputs.IsIdentifying</code>), and no worker runs: the host creates a service, subscribes its report, starts it, and logs <code>PERIPHERAL Sensa worker started (row assigned)</code> or <code>PERIPHERAL Sensa worker started (Identify)</code>.</li>
-<li>A worker whose thread ended on its own while the row stays assigned, because <code>HAR.dll</code> did not load, <code>AddParametricEffect</code> failed, or a straggling predecessor kept the slot, is stopped and started again after <code>SensaRestartMs</code> (30000), the worker's own provider retry, so a missing engine does not spin. The state reads <code>Waiting</code> meanwhile, and the host logs <code>PERIPHERAL Sensa worker ended on its own, starting again later</code>.</li>
-<li>The row is neither assigned nor buzzed by Identify, or goes offline: the host stops the worker (<code>PERIPHERAL Sensa worker stopped (row unassigned)</code>), which stops the engine's events and releases the provider, and the state goes to <code>Idle</code>.</li>
+<li>The row is linked (online, with its <code>sensa</code> path), it is assigned (<code>SettingsManager.<wbr/>SlotOrders.<wbr/>GetIdentityPlayerNumber</code> answers above 0) or Identify buzzes it (<code>PeripheralOutputs.<wbr/>IsIdentifying</code>), and no worker runs: the host creates a service, subscribes its report, starts it, and logs <code>PERIPHERAL Sensa worker started (row assigned)</code> or <code>PERIPHERAL Sensa worker started (Identify)</code>.</li>
+<li>A worker whose thread ended on its own while the row stays assigned, because <code>HAR.dll</code> did not load, <code>AddParametricEffect</code> failed, or a straggling predecessor kept the slot, is stopped and started again after <code>SensaRestartMs</code> (30000), the worker’s own provider retry, so a missing engine does not spin. The state reads <code>Waiting</code> meanwhile, and the host logs <code>PERIPHERAL Sensa worker ended on its own, starting again later</code>.</li>
+<li>The row is neither assigned nor buzzed by Identify, or goes offline: the host stops the worker (<code>PERIPHERAL Sensa worker stopped (row unassigned)</code>), which stops the engine’s events and releases the provider, and the state goes to <code>Idle</code>.</li>
 </ul>
-<p>Only the current worker reports. The report closure drops a state from a service the host has already replaced, and the host unsubscribes it before it disposes a worker, so a stopped worker's last word never lands after its successor's. The closure maps <code>Active</code> to <code>BackendState.Connected</code> and every other state to <code>Waiting</code> through <code>PeripheralOutputs.SetBackendState</code> (<code>PeripheralOutputs.cs</code> line 630).</p>
-<hr />
-<h2 id="the-rows-level">The row's level<a class="headerlink" href="#the-rows-level" title="Permanent link">&para;</a></h2>
-<p>Step 2 writes the level. The row is a haptic peripheral (<code>PeripheralOutputs.TakesHaptics</code> (<code>PeripheralOutputs.cs</code> line 489)), so <code>InputManager.ApplyForceFeedback</code> (<code>InputManager.Step2.UpdateInputStates.cs</code> line 955) makes its force-feedback cache on first use, runs each slot's rumble through the row's own Force Feedback settings on that slot, takes the strongest across the slots it is on, and folds trigger rumble into the motors. On a change it hands the result to <code>PeripheralOutputs.SetMotors</code> (<code>PeripheralOutputs.cs</code> line 721), which stores the stronger motor over 65535. Identify's pulse train writes the level too, for a row no controller holds (<code>InputService.IdentifyDevice</code>). The engine's silence edges (stop, focus suspend and the crash quiesce) zero the level through <code>PeripheralOutputs.SilenceHaptics</code> (<code>PeripheralOutputs.cs</code> line 770), and the next Step 2 pass sends again the level a game still asks for. The crash path then waits for the worker to render the zero (<code>SensaHapticsService.WaitForSilence</code>), inside the 250 ms <code>PanicQuiesceOutputs</code> gives the peripheral host. The worker marks a tick as in flight before it reads the level and records the level it rendered after the render, so the wait ends on a rendered zero with no tick in flight, at once when no worker runs, or when its time runs out, and it returns whether the worker went quiet.</p>
-<p>The worker reads it through <code>SensaHapticsService.RowAmplitude</code> (<code>SensaHapticsService.cs</code> line 163), which is <code>PeripheralOutputs.AmplitudeOf</code> for the row's id, every <code>tickMs</code> (default 16), clamps it to 0..1, and calls <code>SetEventIntensity</code> only on change. Intensity is the whole translation: one effect, one target, one amplitude. There is no stereo targeting and no pitch mapping.</p>
-<hr />
-<h2 id="the-status-line">The status line<a class="headerlink" href="#the-status-line" title="Permanent link">&para;</a></h2>
-<p>The Force Feedback card's line comes from <code>PeripheralRouteText.Haptics</code> (<code>PeripheralRouteText.cs</code> line 30):</p>
-<table>
+<p>Only the current worker reports. The report closure drops a state from a service the host has already replaced, and the host unsubscribes it before it disposes a worker, so a stopped worker’s last word never lands after its successor’s. The closure maps <code>Active</code> to <code>BackendState.Connected</code> and every other state to <code>Waiting</code> through <code>PeripheralOutputs.<wbr/>SetBackendState</code> (<code>PeripheralOutputs.cs</code> line 630).</p>
+<hr/>
+<h2 id="the-rows-level">The row’s level<a class="headerlink" href="#the-rows-level" title="Permanent link">¶</a></h2>
+<p>Step 2 writes the level. The row is a haptic peripheral (<code>PeripheralOutputs.<wbr/>TakesHaptics</code> (<code>PeripheralOutputs.cs</code> line 489)), so <code>InputManager.<wbr/>ApplyForceFeedback</code> (<code>InputManager.<wbr/>Step2.<wbr/>UpdateInputStates.cs</code> line 955) makes its force-feedback cache on first use, runs each slot’s rumble through the row’s own Force Feedback settings on that slot, takes the strongest across the slots it is on, and folds trigger rumble into the motors. On a change it hands the result to <code>PeripheralOutputs.<wbr/>SetMotors</code> (<code>PeripheralOutputs.cs</code> line 722), which stores the stronger motor over 65535. Identify’s pulse train writes the level too, for a row no controller holds (<code>InputService.<wbr/>IdentifyDevice</code>). The engine’s silence edges (stop, focus suspend and the crash quiesce) zero the level through <code>PeripheralOutputs.<wbr/>SilenceHaptics</code> (<code>PeripheralOutputs.cs</code> line 771), and the next Step 2 pass sends again the level a game still asks for. The crash path then waits for the worker to render the zero (<code>SensaHapticsService.<wbr/>WaitForSilence</code>), inside the 250 ms <code>PanicQuiesceOutputs</code> gives the peripheral host. The worker marks a tick as in flight before it reads the level and records the level it rendered after the render, so the wait ends on a rendered zero with no tick in flight, at once when no worker runs, or when its time runs out, and it returns whether the worker went quiet.</p>
+<p>The worker reads it through <code>SensaHapticsService.<wbr/>RowAmplitude</code> (<code>SensaHapticsService.cs</code> line 163), which is <code>PeripheralOutputs.<wbr/>AmplitudeOf</code> for the row’s id, every <code>tickMs</code> (default 16), clamps it to 0..1, and calls <code>SetEventIntensity</code> only on change. Intensity is the whole translation: one effect, one target, one amplitude. There is no stereo targeting and no pitch mapping.</p>
+<hr/>
+<h2 id="the-status-line">The status line<a class="headerlink" href="#the-status-line" title="Permanent link">¶</a></h2>
+<p>The Force Feedback card’s line comes from <code>PeripheralRouteText.<wbr/>Haptics</code> (<code>PeripheralRouteText.cs</code> line 30):</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
 <tr>
 <th>Condition</th>
@@ -5187,37 +4863,37 @@
 <tbody>
 <tr>
 <td>The row has its path and the state is not <code>Waiting</code></td>
-<td><code>Pad_ForceFeedback_RouteSensa</code>: "Rumble plays on your Razer Sensa HD devices through Razer Synapse."</td>
+<td><code class="pf-long">Pad_<wbr/>ForceFeedback_<wbr/>RouteSensa</code>: “Rumble plays on your Razer Sensa HD devices through Razer Synapse.”</td>
 </tr>
 <tr>
 <td>The row has its path and the state is <code>Waiting</code></td>
-<td><code>Pad_ForceFeedback_RouteSensaWaiting</code>: "Waiting for Sensa HD Haptics in Razer Synapse 4. Set the device’s Haptic Source to Sensa HD Games in Synapse."</td>
+<td><code class="pf-long">Pad_<wbr/>ForceFeedback_<wbr/>Route<wbr/>Sensa<wbr/>Waiting</code>: “Waiting for Sensa HD Haptics in Razer Synapse 4. Set the device’s Haptic Source to Sensa HD Games in Synapse.”</td>
 </tr>
 <tr>
-<td>The row's record says haptics and the row has no path, in an x64 process</td>
-<td><code>Pad_ForceFeedback_RouteSensaWaiting</code></td>
+<td>The row’s record says haptics and the row has no path, in an x64 process</td>
+<td><code class="pf-long">Pad_<wbr/>ForceFeedback_<wbr/>Route<wbr/>Sensa<wbr/>Waiting</code></td>
 </tr>
 <tr>
 <td>The same in an ARM64 process</td>
-<td><code>Common_NotAvailableOnArm64</code></td>
+<td><code class="pf-long">Common_<wbr/>Not<wbr/>Available<wbr/>On<wbr/>Arm64</code></td>
 </tr>
 </tbody>
-</table>
-<p>The first three rows hold while the engine runs (<code>PeripheralOutputs.Running</code>) and the card's slot is live (<code>PeripheralOutputs.SlotLive</code>), and the line is empty otherwise. The ARM64 row shows whatever the engine or the slot does. <code>PeripheralRouteText.Haptics(UserDevice, bool, bool)</code> takes the platform's answer as an argument, which is how the tests reach the ARM64 row.</p>
+</table></div>
+<p>The first three rows hold while the engine runs (<code>PeripheralOutputs.<wbr/>Running</code>) and the card’s slot is live (<code>PeripheralOutputs.<wbr/>SlotLive</code>), and the line is empty otherwise. The ARM64 row shows whatever the engine or the slot does. <code>PeripheralRouteText.<wbr/>Haptics(<wbr/>UserDevice, bool, bool)</code> takes the platform’s answer as an argument, which is how the tests reach the ARM64 row.</p>
 <p><code>SensaServiceState</code> (<code>SensaHapticsService.cs</code> line 10) keeps its four values, <code>Stopped</code>, <code>WaitingForRuntime</code>, <code>Active</code> and <code>Unsupported</code>, and the host folds them into the backend state as above. An ARM64 process never opens the row, so its line comes from the record alone.</p>
-<hr />
-<h2 id="persistence-and-migration">Persistence and migration<a class="headerlink" href="#persistence-and-migration" title="Permanent link">&para;</a></h2>
+<hr/>
+<h2 id="persistence-and-migration">Persistence and migration<a class="headerlink" href="#persistence-and-migration" title="Permanent link">¶</a></h2>
 <p>There is no switch. The row is a device like any other: its assignments and its Force Feedback settings per virtual controller persist with the settings and ride profiles as entries.</p>
-<p>The Razer Sensa section and its switch that PadForge 5 had on its Dashboard are gone, and neither Home nor Extras carries them. <code>AppSettingsData.EnableSensaHaptics</code> (<code>SettingsService.cs</code> line 8354) and the profile's <code>bool?</code> opinion, <code>ProfileData.EnableSensaHaptics</code> (<code>SettingsService.cs</code> line 9773), are read once by <code>PeripheralSwitchMigration</code> and never written, since <code>ShouldSerializeEnableSensaHaptics</code> returns false on both. <code>PeripheralSwitchMigration.Switches</code> (<code>PeripheralSwitchMigration.cs</code> line 49) lists the switch, and <code>PeripheralSwitchMigration.Run</code> (<code>PeripheralSwitchMigration.cs</code> line 193) turns one that was on into an assignment of the Razer Sensa row:</p>
+<p>The Razer Sensa section and its switch that PadForge 5 had on its Dashboard are gone, and neither Home nor Extras carries them. <code>AppSettingsData.<wbr/>EnableSensaHaptics</code> (<code>SettingsService.cs</code> line 8497) and the profile’s <code>bool?</code> opinion, <code>ProfileData.<wbr/>EnableSensaHaptics</code> (<code>SettingsService.cs</code> line 9928), are read once by <code>Peripheral<wbr/>Switch<wbr/>Migration</code> and never written, since <code>Should<wbr/>Serialize<wbr/>Enable<wbr/>Sensa<wbr/>Haptics</code> returns false on both. <code>Peripheral<wbr/>Switch<wbr/>Migration.<wbr/>Switches</code> (<code>Peripheral<wbr/>Switch<wbr/>Migration.cs</code> line 49) lists the switch, and <code>Peripheral<wbr/>Switch<wbr/>Migration.Run</code> (<code>Peripheral<wbr/>Switch<wbr/>Migration.cs</code> line 193) turns one that was on into an assignment of the Razer Sensa row:</p>
 <ul>
-<li>In the live settings when the active profile's opinion, else the global value, was on.</li>
-<li>In the default profile's stored state, while a named profile is active, and in each stored profile, each by its own opinion, else the global value.</li>
-<li>In a profile file exported before #494 and imported on its own (<code>PeripheralSwitchMigration.MigrateImported</code> (<code>PeripheralSwitchMigration.cs</code> line 63)), by its own opinion.</li>
+<li>In the live settings when the active profile’s opinion, else the global value, was on.</li>
+<li>In the default profile’s stored state, while a named profile is active, and in each stored profile, each by its own opinion, else the global value.</li>
+<li>In a profile file exported before #494 and imported on its own (<code>Peripheral<wbr/>Switch<wbr/>Migration.<wbr/>MigrateImported</code> (<code>Peripheral<wbr/>Switch<wbr/>Migration.cs</code> line 63)), by its own opinion.</li>
 </ul>
-<p>The row goes to the first created virtual controller in display order, the slot with the smallest displayed player number (<code>PeripheralSwitchMigration.FirstDisplayedSlot</code> (<code>PeripheralSwitchMigration.cs</code> line 70)). A topology with no created slot gets nothing. The row's record is created offline when the file has none (<code>PeripheralSwitchMigration.NewRowRecord</code> (<code>PeripheralSwitchMigration.cs</code> line 170)), so the assignment exists before the row first opens. Every opinion is cleared once read, so the migration runs once per file. Where the engine cannot load, the switch is not <code>Available</code>: nothing is assigned and the switch only clears.</p>
-<hr />
-<h2 id="diag-lines">Diag lines<a class="headerlink" href="#diag-lines" title="Permanent link">&para;</a></h2>
-<table>
+<p>The row goes to the first created virtual controller in display order, the slot with the smallest displayed player number (<code>Peripheral<wbr/>Switch<wbr/>Migration.<wbr/>FirstDisplayedSlot</code> (<code>Peripheral<wbr/>Switch<wbr/>Migration.cs</code> line 70)). A topology with no created slot gets nothing. The row’s record is created offline when the file has none (<code>Peripheral<wbr/>Switch<wbr/>Migration.<wbr/>NewRowRecord</code> (<code>Peripheral<wbr/>Switch<wbr/>Migration.cs</code> line 170)), so the assignment exists before the row first opens. Every opinion is cleared once read, so the migration runs once per file. Where the engine cannot load, the switch is not <code>Available</code>: nothing is assigned and the switch only clears.</p>
+<hr/>
+<h2 id="diag-lines">Diag lines<a class="headerlink" href="#diag-lines" title="Permanent link">¶</a></h2>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
 <tr>
 <th>Line</th>
@@ -5251,11 +4927,11 @@
 </tr>
 <tr>
 <td><code>SENSA HAR.dll not found</code></td>
-<td><code>DllNotFoundException</code> on <code>Init</code></td>
+<td><code>Dll<wbr/>Not<wbr/>Found<wbr/>Exception</code> on <code>Init</code></td>
 </tr>
 <tr>
 <td><code>SENSA HAR entry point missing</code></td>
-<td><code>EntryPointNotFoundException</code> on <code>Init</code></td>
+<td><code class="pf-long">Entry<wbr/>Point<wbr/>Not<wbr/>Found<wbr/>Exception</code> on <code>Init</code></td>
 </tr>
 <tr>
 <td><code>SENSA HAR.Init =&gt; {bool}</code></td>
@@ -5266,7 +4942,7 @@
 <td>Worker returning without an engine</td>
 </tr>
 <tr>
-<td><code>SENSA AddParametricEffect returned -1</code></td>
+<td><code>SENSA Add<wbr/>Parametric<wbr/>Effect returned -1</code></td>
 <td>Effect creation failed</td>
 </tr>
 <tr>
@@ -5286,11 +4962,11 @@
 <td>The migration assigned the row in a stored or imported profile</td>
 </tr>
 </tbody>
-</table>
-<hr />
-<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+</table></div>
+<hr/>
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">¶</a></h2>
 <p><code>SensaHapticsTests.cs</code> executes the real Razer-shipped engine end to end with no device present. This is the strongest hardware-free evidence available, and preferable to a mock wherever a vendor engine is separable from its device bridge.</p>
-<table>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
 <tr>
 <th>Test</th>
@@ -5299,61 +4975,61 @@
 </thead>
 <tbody>
 <tr>
-<td><code>RealEngine_FullLifecycle</code></td>
+<td><code>RealEngine_<wbr/>FullLifecycle</code></td>
 <td><code>Init</code>, effect creation, targeting, intensity, compute, and <code>Quit</code> against the shipped <code>HAR.dll</code></td>
 </tr>
 <tr>
-<td><code>RealEngine_SurvivesReinit</code></td>
+<td><code class="pf-long">RealEngine_<wbr/>SurvivesReinit</code></td>
 <td><code>Init</code> after <code>Quit</code>, the engine-restart path</td>
 </tr>
 <tr>
-<td><code>Provider_DegradesCleanlyWithoutSynapse</code></td>
+<td><code class="pf-long">Provider_<wbr/>Degrades<wbr/>Cleanly<wbr/>Without<wbr/>Synapse</code></td>
 <td>The provider calls do not throw, with or without Synapse. When <code>ProviderInit</code> succeeds, <code>ProviderClean</code> returns true</td>
 </tr>
 <tr>
-<td><code>Service_StartsTheEngineAndDegradesWithoutRuntime</code></td>
-<td>The engine starts, a state is reported before <code>Stopped</code> (<code>WaitingForRuntime</code> on a bench without Synapse), and at least one provider attempt is made, with the level from an injected source</td>
+<td><code class="pf-long">Service_<wbr/>Starts<wbr/>The<wbr/>Engine<wbr/>And<wbr/>Degrades<wbr/>Without<wbr/>Runtime</code></td>
+<td>The engine starts, a state is reported before <code>Stopped</code> (<code>Waiting<wbr/>For<wbr/>Runtime</code> on a bench without Synapse), and at least one provider attempt is made, with the level from an injected source</td>
 </tr>
 <tr>
-<td><code>WaitForSilence_ReturnsOnceTheZeroIsRendered</code></td>
+<td><code class="pf-long">WaitForSilence_<wbr/>Returns<wbr/>Once<wbr/>The<wbr/>Zero<wbr/>Is<wbr/>Rendered</code></td>
 <td>The crash wait ends once the worker has rendered the zero, and answers false while a level still renders</td>
 </tr>
 <tr>
-<td><code>WaitForSilence_AnswersAtOnceAfterAStopWhoseJoinGaveUp</code></td>
-<td>With a tick held inside its level read and Stop's join given up, the crash wait answers at once</td>
+<td><code class="pf-long">WaitForSilence_<wbr/>Answers<wbr/>At<wbr/>Once<wbr/>After<wbr/>A<wbr/>Stop<wbr/>Whose<wbr/>Join<wbr/>Gave<wbr/>Up</code></td>
+<td>With a tick held inside its level read and Stop’s join given up, the crash wait answers at once</td>
 </tr>
 <tr>
-<td><code>WaitForSilence_HoldsForATickThatReadItsLevelBeforeTheQuiesce</code></td>
+<td><code class="pf-long">WaitForSilence_<wbr/>Holds<wbr/>For<wbr/>A<wbr/>Tick<wbr/>That<wbr/>Read<wbr/>Its<wbr/>Level<wbr/>Before<wbr/>The<wbr/>Quiesce</code></td>
 <td>The crash wait holds for a tick that read its level before the quiesce, until that tick has ended and a later one has rendered the zero</td>
 </tr>
 <tr>
-<td><code>Service_ReportsUnsupportedAndStartsNoWorkerWhereTheEngineCannotLoad</code></td>
-<td>The ARM64 branch: <code>Unsupported</code> raised once on the caller's thread, no worker</td>
+<td><code class="pf-long">Service_<wbr/>Reports<wbr/>Unsupported<wbr/>And<wbr/>Starts<wbr/>No<wbr/>Worker<wbr/>Where<wbr/>The<wbr/>Engine<wbr/>Cannot<wbr/>Load</code></td>
+<td>The ARM64 branch: <code>Unsupported</code> raised once on the caller’s thread, no worker</td>
 </tr>
 <tr>
-<td><code>Service_NextWorkerWaitsForAStragglingPredecessor</code></td>
+<td><code class="pf-long">Service_<wbr/>Next<wbr/>Worker<wbr/>Waits<wbr/>For<wbr/>A<wbr/>Straggling<wbr/>Predecessor</code></td>
 <td>The predecessor-join rule</td>
 </tr>
 <tr>
-<td><code>Service_GivesUpOnAWedgedPredecessorInsteadOfBlockingForever</code></td>
+<td><code class="pf-long">Service_<wbr/>Gives<wbr/>Up<wbr/>On<wbr/>A<wbr/>Wedged<wbr/>Predecessor<wbr/>Instead<wbr/>Of<wbr/>Blocking<wbr/>Forever</code></td>
 <td>The bounded join: the successor quits without starting its engine</td>
 </tr>
 <tr>
-<td><code>Service_AStartAfterATimedOutStop_LeavesTheOldWorkerStopped</code></td>
+<td><code class="pf-long">Service_<wbr/>AStart<wbr/>After<wbr/>A<wbr/>Timed<wbr/>Out<wbr/>Stop_<wbr/>Leaves<wbr/>The<wbr/>Old<wbr/>Worker<wbr/>Stopped</code></td>
 <td>A <code>Start</code> after a <code>Stop</code> whose join gave up leaves the old worker stopped, and the successor runs its own bring-up once that worker has ended</td>
 </tr>
 <tr>
-<td><code>TheWorkerStreamsTheRowsLevel_AndTheGlobalSwitchIsGone</code></td>
-<td>Source pins: the worker reads the row's level, the Step 5 lane is gone, neither <code>HomePage.xaml</code> nor <code>ExtrasPage.xaml</code> holds the switch or its status, the switch's two legs are read-only, and the host tests the row's assignment for the worker</td>
+<td><code class="pf-long">The<wbr/>Worker<wbr/>Streams<wbr/>The<wbr/>Rows<wbr/>Level_<wbr/>And<wbr/>The<wbr/>Global<wbr/>Switch<wbr/>Is<wbr/>Gone</code></td>
+<td>Source pins: the worker reads the row’s level, the Step 5 lane is gone, neither <code>HomePage.xaml</code> nor <code>ExtrasPage.xaml</code> holds the switch or its status, the switch’s two legs are read-only, and the host tests the row’s assignment for the worker</td>
 </tr>
 <tr>
-<td><code>TheKoreanStringsSpellHaptic</code></td>
+<td><code class="pf-long">The<wbr/>Korean<wbr/>Strings<wbr/>Spell<wbr/>Haptic</code></td>
 <td>The Korean Sensa strings spell haptic the way every other Korean string does</td>
 </tr>
 </tbody>
-</table>
-<p><code>PeripheralOutputsTests.cs</code> covers the row's side:</p>
-<table>
+</table></div>
+<p><code>Peripheral<wbr/>Outputs<wbr/>Tests.cs</code> covers the row’s side:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
 <tr>
 <th>Test</th>
@@ -5362,53 +5038,61 @@
 </thead>
 <tbody>
 <tr>
-<td><code>PeripheralLinkingTests.TheSensaRowTakesInterhapticsOnlyWhereTheEngineRuns</code></td>
-<td>The row's <code>sensa</code> path, and none without the engine</td>
+<td><code class="pf-long">Peripheral<wbr/>Linking<wbr/>Tests.<wbr/>The<wbr/>Sensa<wbr/>Row<wbr/>Takes<wbr/>Interhaptics<wbr/>Only<wbr/>Where<wbr/>The<wbr/>Engine<wbr/>Runs</code></td>
+<td>The row’s <code>sensa</code> path, and none without the engine</td>
 </tr>
 <tr>
-<td><code>PeripheralLinkingTests.TheSensaRowOpensOnlyWithTheSensaRuntimeAndTheEngine</code></td>
-<td>Phase 1m's condition: the Sensa runtime and the engine, and never Synapse's Chroma runtime alone</td>
+<td><code class="pf-long">Peripheral<wbr/>Linking<wbr/>Tests.<wbr/>The<wbr/>Sensa<wbr/>Row<wbr/>Opens<wbr/>Only<wbr/>With<wbr/>The<wbr/>Sensa<wbr/>Runtime<wbr/>And<wbr/>The<wbr/>Engine</code></td>
+<td>Phase 1m’s condition: the Sensa runtime and the engine, and never Synapse’s Chroma runtime alone</td>
 </tr>
 <tr>
-<td><code>PeripheralLinkingTests.TheVendorRowsKeepTheirIdentities_AndTheirTypeFollowsTheirOutput</code></td>
-<td>The row's id, product GUID and device type</td>
+<td><code class="pf-long">Peripheral<wbr/>Linking<wbr/>Tests.<wbr/>The<wbr/>Vendor<wbr/>Rows<wbr/>Keep<wbr/>Their<wbr/>Identities_<wbr/>And<wbr/>Their<wbr/>Type<wbr/>Follows<wbr/>Their<wbr/>Output</code></td>
+<td>The row’s id, product GUID and device type</td>
 </tr>
 <tr>
-<td><code>PeripheralOutputsFacadeTests.TheSensaWorkerStreamsItsRowsLevel</code></td>
+<td><code class="pf-long">Peripheral<wbr/>Outputs<wbr/>Facade<wbr/>Tests.<wbr/>The<wbr/>Sensa<wbr/>Worker<wbr/>Streams<wbr/>Its<wbr/>Rows<wbr/>Level</code></td>
 <td><code>RowAmplitude</code> reads what <code>SetMotors</code> stored</td>
 </tr>
 <tr>
-<td><code>PeripheralOutputHostTests.IdentifyRunsTheSensaWorker_ForARowNoControllerHolds</code>, <code>IdentifyStartsTheSensaWorkerAtOnce_NotAtTheNextTimedPass</code></td>
+<td><code class="pf-long">Peripheral<wbr/>Output<wbr/>Host<wbr/>Tests.<wbr/>Identify<wbr/>Runs<wbr/>The<wbr/>Sensa<wbr/>Worker_<wbr/>For<wbr/>A<wbr/>Row<wbr/>No<wbr/>Controller<wbr/>Holds</code>, <code class="pf-long">Identify<wbr/>Starts<wbr/>The<wbr/>Sensa<wbr/>Worker<wbr/>At<wbr/>Once_<wbr/>Not<wbr/>At<wbr/>The<wbr/>Next<wbr/>Timed<wbr/>Pass</code></td>
 <td>Identify starts the worker for a row no controller holds, at once and not at the next timed pass, and a linked row with no Identify starts none</td>
 </tr>
 <tr>
-<td><code>PeripheralOutputsFacadeTests.TheForceFeedbackLineNamesTheDeviceItsRowReaches</code></td>
+<td><code class="pf-long">Peripheral<wbr/>Outputs<wbr/>Facade<wbr/>Tests.<wbr/>The<wbr/>Force<wbr/>Feedback<wbr/>Line<wbr/>Names<wbr/>The<wbr/>Device<wbr/>Its<wbr/>Row<wbr/>Reaches</code></td>
 <td>The Sensa lines, the ARM64 one included</td>
 </tr>
 <tr>
-<td><code>PeripheralSwitchMigrationTests</code></td>
-<td>The switch's migration: the ruling slot, each profile's own value, the live settings, the default topology, a row this PC cannot open, imported profiles</td>
+<td><code class="pf-long">Peripheral<wbr/>Switch<wbr/>Migration<wbr/>Tests</code></td>
+<td>The switch’s migration: the ruling slot, each profile’s own value, the live settings, the default topology, a row this PC cannot open, imported profiles</td>
 </tr>
 <tr>
-<td><code>PeripheralWiringTests.Step2HandsAHapticRowItsLevel_TheSoleWriterWay</code>, <code>EverySilenceEdgeSilencesThePeripheralsToo</code>, <code>ThePanicPathWaitsForTheSensaZero</code></td>
-<td>Step 2's branch, the silence edges, and the crash path's wait for the worker after GameSense's, by source</td>
+<td><code class="pf-long">Peripheral<wbr/>Wiring<wbr/>Tests.<wbr/>Step2<wbr/>Hands<wbr/>A<wbr/>Haptic<wbr/>Row<wbr/>Its<wbr/>Level_<wbr/>TheSoleWriterWay</code>, <code class="pf-long">Every<wbr/>Silence<wbr/>Edge<wbr/>Silences<wbr/>The<wbr/>Peripherals<wbr/>Too</code>, <code class="pf-long">The<wbr/>Panic<wbr/>Path<wbr/>Waits<wbr/>For<wbr/>The<wbr/>Sensa<wbr/>Zero</code></td>
+<td>Step 2’s branch, the silence edges, and the crash path’s wait for the worker after GameSense’s, by source</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Live rendering on Sensa hardware was not verified by the maintainer.</p>
-<hr />
-<p><em>Last updated for PadForge 6.1.0.</em></p>
 
 
 
 
+  <nav class="pf-next" aria-label="Previous and next page">
+    
+      <a class="pf-next__link pf-next__link--previous" href="../steam-controller-haptics-internals/" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">Steam Controller Haptics Internals</span>
+      </a>
+    
+    
+      <a class="pf-next__link pf-next__link--next" href="../wheel-ffb-internals/" rel="next">
+        <span class="pf-next__way">Next</span>
+        <span class="pf-next__title">Wheel Force Feedback Internals</span>
+      </a>
+    
+  </nav>
 
 
-
-
-
-
-
+  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
 
                 
               </article>
@@ -5429,65 +5113,56 @@
       </main>
       
         <footer class="md-footer">
-  
-    
-      
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../peripheral-outputs-internals/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Peripheral Outputs Internals">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Peripheral Outputs Internals
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../vr-controllers-internals/" class="md-footer__link md-footer__link--next" aria-label="Next: Virtual VR Controllers Internals">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Virtual VR Controllers Internals
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
-  
-  <nav class="product-footer-nav md-grid" aria-label="Site sections">
-    <a href="/">Home</a><a href="/press/">Press</a><a href="/specs.html">Specifications</a><a href="/docs/">Documentation</a>
-  </nav>
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  
-    <div class="md-copyright__highlight">
-      PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Screenshots show the Sonic the Hedgehog theme, whose picture is a frame of SEGA's Sonic Frontiers trailer (<a href='https://creativecommons.org/licenses/by/3.0/'>CC BY 3.0</a>, via Wikimedia Commons). Sonic the Hedgehog is a trademark of SEGA.
+  <div class="pf-foot md-grid">
+    <div class="pf-foot__columns">
+      <div class="pf-foot__brand">
+        <img src="../../assets/images/mark.png" alt="" width="32" height="32">
+        <p>Any input. Any controller.<br>Any screen.</p>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul>
+          <li><a href="/">PadForge for Windows</a></li>
+          <li><a href="/embedded/">PadForge Embedded</a></li>
+          <li><a href="/specs.html">Specifications</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../">Documentation</a></li>
+          <li><a href="../../embedded/">Embedded documentation</a></li>
+          <li><a href="../../faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li>
+          <li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li>
+          <li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li>
+          <li><a href="https://hidmaestro.org">HIDMaestro</a></li>
+        </ul>
+      </div>
     </div>
-  
-  
-    Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
-</div>
+    <div class="pf-foot__fine">
+      
+        <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Powered by <a href="https://hidmaestro.org">HIDMaestro</a>.</p>
+      
+        <p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p>
+      
+        <p>Screenshots show the Sonic the Hedgehog theme, whose picture is a frame of SEGA’s Sonic Frontiers trailer (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, via Wikimedia Commons). Sonic the Hedgehog is a trademark of SEGA.</p>
+      
+        <p>The 3D controllers in the pictures and films are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      
+        <p>All other product names and designs belong to their owners. None of these companies makes or endorses PadForge.</p>
       
     </div>
   </div>
@@ -5502,10 +5177,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
       
     
   </body>

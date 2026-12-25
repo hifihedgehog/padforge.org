@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 100" fill="#18202e" fill-opacity=".6" stroke="#eef2f7" stroke-opacity=".62" stroke-width=".9">
+  <!-- The Standard pad of Remote Play's page, at its own places. -->
+  <g transform="translate(5)">
+    <rect x="3" y="2" width="24" height="14" rx="4"/><rect x="29" y="2" width="20" height="12" rx="6"/>
+    <path transform="translate(5 20) scale(.34)" stroke-width="2.6" d="M36 4H64a4 4 0 0 1 4 4V32H92a4 4 0 0 1 4 4V64a4 4 0 0 1-4 4H68V92a4 4 0 0 1-4 4H36a4 4 0 0 1-4-4V68H8a4 4 0 0 1-4-4V36a4 4 0 0 1 4-4H32V8a4 4 0 0 1 4-4Z"/>
+    <circle cx="22" cy="78" r="19"/><circle cx="26" cy="74" r="8.4" fill="#8693a6" fill-opacity=".9" stroke="none"/><circle cx="47" cy="91" r="5.5"/>
+  </g>
+  <g transform="translate(149)">
+    <rect x="5" y="2" width="20" height="12" rx="6"/><rect x="27" y="2" width="24" height="14" rx="4"/>
+    <circle cx="32" cy="24.75" r="6.75"/><circle cx="20.5" cy="36.25" r="6.75"/><circle cx="43.5" cy="36.25" r="6.75"/>
+    <circle cx="32" cy="47.75" r="6.75" fill="#ff6b2c" fill-opacity="1" stroke="none"/>
+    <circle cx="32" cy="78" r="19"/><circle cx="32" cy="78" r="8.4" fill="#8693a6" fill-opacity=".9" stroke="none"/><circle cx="7" cy="91" r="5.5"/>
+  </g>
+</svg>

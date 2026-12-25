@@ -1,0 +1,6017 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Find what you see, then do the steps under it in order. The groups follow the way from the card to the game.">
+      
+      
+      
+        <link rel="canonical" href="https://padforge.org/docs/embedded/troubleshooting/">
+      
+      
+        <link rel="prev" href="../faq/">
+      
+      
+        <link rel="next" href="../reference/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/mark.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    <title>Troubleshooting - PadForge Embedded</title>
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205h16v2H4zm0%204h16v2H4zm0%204h16v2H4zm0%204h10v2H4z%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2011h3v2h-3zM1%2011h3v2H1zM13%201v3h-2V1zM4.92%203.5l2.13%202.14-1.42%201.41L3.5%204.93zm12.03%202.13%202.12-2.13%201.43%201.43-2.13%202.12zM12%206a6%206%200%200%201%206%206c0%202.22-1.21%204.16-3%205.2V19a1%201%200%200%201-1%201h-4a1%201%200%200%201-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6%206%200%200%201%206-6m2%2015v1a1%201%200%200%201-1%201h-2a1%201%200%200%201-1-1v-1zm-3-3h2v-2.13c1.73-.44%203-2.01%203-3.87a4%204%200%200%200-4-4%204%204%200%200%200-4%204c0%201.86%201.27%203.43%203%203.87z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%202%206.5%202%2012s4.5%2010%2010%2010%2010-4.5%2010-10S17.5%202%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m4.59-12.42L10%2014.17l-2.59-2.58L6%2013l4%204%208-8z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2018h2v-2h-2zm1-16A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-14a4%204%200%200%200-4%204h2a2%202%200%200%201%202-2%202%202%200%200%201%202%202c0%202-3%201.75-3%205h2c0-2.25%203-2.5%203-5a4%204%200%200%200-4-4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%201%2021h22M12%206l7.53%2013H4.47M11%2010v4h2v-4m-2%206v2h2v-2%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18C6.47%202%202%206.47%202%2012s4.47%2010%2010%2010%2010-4.47%2010-10S17.53%202%2012%202m2.59%206L12%2010.59%209.41%208%208%209.41%2010.59%2012%208%2014.59%209.41%2016%2012%2013.41%2014.59%2016%2016%2014.59%2013.41%2012%2016%209.41z%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.27%203%203%208.27v7.46L8.27%2021h7.46C17.5%2019.24%2021%2015.73%2021%2015.73V8.27L15.73%203M9.1%205h5.8L19%209.1v5.8L14.9%2019H9.1L5%2014.9V9.1m6%205.9h2v2h-2zm0-8h2v6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%208h-2.81c-.45-.8-1.07-1.5-1.82-2L17%204.41%2015.59%203l-2.17%202.17a6%206%200%200%200-2.83%200L8.41%203%207%204.41%208.62%206c-.75.5-1.36%201.21-1.81%202H4v2h2.09c-.06.33-.09.66-.09%201v1H4v2h2v1c0%20.34.03.67.09%201H4v2h2.81A5.99%205.99%200%200%200%2015%2020.18c.91-.52%201.67-1.28%202.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4%207a4%204%200%200%201-4%204%204%204%200%200%201-4-4v-4a4%204%200%200%201%204-4%204%204%200%200%201%204%204zm-2-5v2h-4v-2zm-4%204h4v2h-4z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1c0-.21-.07-.41-.18-.57L13%208.35V4h-2v4.35L5.18%2018.43c-.11.16-.18.36-.18.57m1%203a3%203%200%200%201-3-3c0-.6.18-1.16.5-1.63L9%207.81V6a1%201%200%200%201-1-1V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v1a1%201%200%200%201-1%201v1.81l5.5%209.56c.32.47.5%201.03.5%201.63a3%203%200%200%201-3%203zm7-6%201.34-1.34L16.27%2018H7.73l2.66-4.61zm-.5-4a.5.5%200%200%201%20.5.5.5.5%200%200%201-.5.5.5.5%200%200%201-.5-.5.5.5%200%200%201%20.5-.5%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2017h3l2-4V7h-6v6h3M6%2017h3l2-4V7H5v6h3z%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+    
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=05485677a5">
+    
+    <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PadForge">
+  <meta property="og:title" content="Troubleshooting - PadForge Embedded">
+  <meta property="og:description" content="Find what you see, then do the steps under it in order. The groups follow the way from the card to the game.">
+  <meta property="og:url" content="https://padforge.org/docs/embedded/troubleshooting/">
+  <meta property="og:image" content="https://padforge.org/assets/social/embedded.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A small computer on a dark desk, one glowing cable running from it to a PC. PadForge on a Pi. Nothing on your PC.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://padforge.org/assets/social/embedded.jpg">
+  <meta name="twitter:image:alt" content="A small computer on a dark desk, one glowing cable running from it to a PC. PadForge on a Pi. Nothing on your PC.">
+  
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#troubleshooting" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="PadForge home"><img src="../assets/images/mark.png" alt="" width="28" height="28"></a>
+    <div class="pf-switch" role="group" aria-label="Documentation for">
+  
+    <a class="pf-switch__part" href="../../troubleshooting/"><span class="pf-switch__more">PadForge for </span>Windows</a>
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge </span>Embedded</span>
+  
+</div>
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      <span class="pf-search-pill__text">Search the Embedded docs</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
+    </label>
+    <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Loading the pages
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+    <a class="pf-site-link pf-site-link--docs" href="../" aria-current="true">Documentation</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/PadForge-Embedded/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../start/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../features/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../devices/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Devices
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Technical Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation for</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
+    <div class="pf-switch" role="group" aria-label="Documentation for">
+  
+    <a class="pf-switch__part" href="../../troubleshooting/"><span class="pf-switch__more">PadForge for </span>Windows</a>
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge </span>Embedded</span>
+  
+</div>
+  </div>
+  <label class="md-nav__title" for="__drawer">PadForge Embedded</label>
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_2" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../start/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Start
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0" aria-label="Pages of Start">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Start">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Start
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/installation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/first-start/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First Start
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/first-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Your First Controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/five-minute-remap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    A Five-Minute Remap
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../guides/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Guides
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0" aria-label="Pages of Guides">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Guides">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          Guides
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_2" >
+      
+        <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Around the Pi
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Around the Pi">
+        <label class="md-nav__title" for="__nav_3_2">
+          <span class="md-nav__icon md-icon"></span>
+          Around the Pi
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/bluetooth/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pair over Bluetooth
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/several-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Several controllers on one cable
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/play-on-a-tv/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Play your PC on a TV
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/play-in-a-browser/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Play your PC in a browser
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/set-up-at-the-display/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set up at the display
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/moving-and-recovery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Another network, a lost code
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_3" >
+      
+        <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Bring your setup
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Bring your setup">
+        <label class="md-nav__title" for="__nav_3_3">
+          <span class="md-nav__icon md-icon"></span>
+          Bring your setup
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/from-windows/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Coming from PadForge on Windows
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/steam-workshop-import/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Import a Steam config
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/profile-import/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Import from reWASD, DS4Windows and DSX
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/starter-profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Start from a starter profile
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_4" >
+      
+        <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Controls and profiles
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Controls and profiles">
+        <label class="md-nav__title" for="__nav_3_4">
+          <span class="md-nav__icon md-icon"></span>
+          Controls and profiles
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/gyro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Motion aiming (Gyro)
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/macros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Macros
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/shift-layers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Shift Layers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/menus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Menus
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Profiles
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/steering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steering with any stick
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/accessibility/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Screen readers and the keyboard
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_5" >
+      
+        <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Phones and other PCs
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Phones and other PCs">
+        <label class="md-nav__title" for="__nav_3_5">
+          <span class="md-nav__icon md-icon"></span>
+          Phones and other PCs
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/web-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Phone as a controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/remote-link/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Link
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../features/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Features
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0" aria-label="Pages of Features">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Features">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Features
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/remote-play/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Play
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_3" >
+      
+        <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    On the page
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="On the page">
+        <label class="md-nav__title" for="__nav_4_3">
+          <span class="md-nav__icon md-icon"></span>
+          On the page
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/the-page/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Page
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/home/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/devices/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/controller-slots/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Slots
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/virtual-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Virtual Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/network/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Network
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/settings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/themes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Themes
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/updates/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Updates
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/controller-database/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Database
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/problem-recorder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Problem Recorder
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_4" >
+      
+        <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Mapping
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Mapping">
+        <label class="md-nav__title" for="__nav_4_4">
+          <span class="md-nav__icon md-icon"></span>
+          Mapping
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/mappings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Button and Axis Mappings
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/visualization/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2D and 3D Visualization
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/stick-deadzones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Stick Deadzones
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/trigger-deadzones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Trigger Deadzones
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/input-precision/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Input Precision
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Test Controller and Replay
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_5" >
+      
+        <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Rumble and haptics
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Rumble and haptics">
+        <label class="md-nav__title" for="__nav_4_5">
+          <span class="md-nav__icon md-icon"></span>
+          Rumble and haptics
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/force-feedback/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Force Feedback
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/adaptive-triggers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adaptive Triggers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/impulse-triggers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Impulse Triggers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/bass-shakers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bass Shakers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_6" >
+      
+        <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Wheels and steering
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Wheels and steering">
+        <label class="md-nav__title" for="__nav_4_6">
+          <span class="md-nav__icon md-icon"></span>
+          Wheels and steering
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/wheel/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheels
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/wheel-centering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheel Centering
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/mouse-steering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mouse Steering
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_7" >
+      
+        <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Motion and touch
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Motion and touch">
+        <label class="md-nav__title" for="__nav_4_7">
+          <span class="md-nav__icon md-icon"></span>
+          Motion and touch
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/touchpad/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touchpad
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/head-tracking/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Head Tracking
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/headset-motion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Headset Head Tracking
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/motion-server/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Motion Server
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_8" >
+      
+        <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Lights and sound
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Lights and sound">
+        <label class="md-nav__title" for="__nav_4_8">
+          <span class="md-nav__icon md-icon"></span>
+          Lights and sound
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/lighting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lighting
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/peripherals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mice, Keyboards and Vendor Rows
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/keyboard-screens/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboard Screens
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/controller-audio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Audio
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_9" >
+      
+        <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    At the display
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="At the display">
+        <label class="md-nav__title" for="__nav_4_9">
+          <span class="md-nav__icon md-icon"></span>
+          At the display
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/the-display/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Display
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/overlays/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overlays
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/screen-overlay/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Screen Overlay
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/connection-overlays/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Connection Overlays
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/crosshair/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Crosshair
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/magnifier/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Magnifier
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/touch-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touch Controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_10" >
+      
+        <label class="md-nav__link" for="__nav_4_10" id="__nav_4_10_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    More inputs
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="More inputs">
+        <label class="md-nav__title" for="__nav_4_10">
+          <span class="md-nav__icon md-icon"></span>
+          More inputs
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/nfc-tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    NFC Tags
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/voice-macros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Voice Macros
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/midi-input/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MIDI Input
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/analog-keyboards/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analog Keyboards
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/bliss-box/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bliss-Box Adapters
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/flydigi-apex/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flydigi Apex Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/novint-falcon/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Novint Falcon
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/twitch-chat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Twitch Chat
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/game-telemetry/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Game Telemetry
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_5" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../devices/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0" aria-label="Pages of Devices">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_5">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/raspberry-pi/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Raspberry Pi Boards
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/supported/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Supported Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/dualshock-3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DualShock 3
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/ps-move/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PlayStation Move
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/spacemouse/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SpaceMouse
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/wii-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wii Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FAQ
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
+          
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active" aria-current="page">
+        
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+  </span>
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#writing-the-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing the card
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Writing the card">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#raspberry-pi-imager-does-not-offer-padforge-embedded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raspberry Pi Imager does not offer PadForge Embedded
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imager-says-storage-capacity-is-not-large-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imager says &ldquo;Storage capacity is not large enough&rdquo;
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-pi-does-not-have-the-name-the-wi-fi-or-the-account-from-imager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Pi does not have the name, the Wi-Fi or the account from Imager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#first-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First start
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="First start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-pi-shows-no-sign-of-life" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Pi shows no sign of life
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#there-is-no-wi-fi-network-named-padforge-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        There is no Wi-Fi network named PadForge-Setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-setup-page-does-not-open-by-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The setup page does not open by itself
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-pi-does-not-join-my-wi-fi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Pi does not join my Wi-Fi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#my-network-is-not-in-the-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        My network is not in the list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-setup-network-shows-no-access-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The setup network shows no access code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The page
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The page">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-page-does-not-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The page does not open
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-browser-asks-for-the-code-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The browser asks for the code again
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-lost-the-access-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I lost the access code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-page-says-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The page says Offline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#my-last-change-is-gone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        My last change is gone
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controllers-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controllers in
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Controllers in">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-controller-does-not-show-up-on-the-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The controller does not show up on the page
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-bluetooth-controller-does-not-pair-or-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A Bluetooth controller does not pair or connect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-virtual-controller-does-not-follow-the-real-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The virtual controller does not follow the real one
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-buttons-have-numbers-in-place-of-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The buttons have numbers in place of names
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-computer-sees-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The computer sees nothing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The computer sees nothing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-computer-does-not-see-the-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The computer does not see the controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-computer-has-the-controller-and-the-game-does-not-react" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The computer has the controller, and the game does not react
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-second-controller-does-not-appear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A second controller does not appear
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#all-controllers-drop-out-for-a-moment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All controllers drop out for a moment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wrong-or-slow-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wrong or slow input
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wrong or slow input">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-buttons-come-out-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The buttons come out wrong
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-stick-drifts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A stick drifts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#each-press-counts-twice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Each press counts twice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-directions-held-together-cancel-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two directions held together cancel out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-macro-does-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A macro does nothing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-shift-layer-does-not-come-on-or-stays-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A shift layer does not come on, or stays on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keys-text-or-the-mouse-do-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys, text or the mouse do nothing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-wrong-letters-arrive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The wrong letters arrive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-pi-is-slow-at-times" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Pi is slow at times
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-pi-starts-again-by-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Pi starts again by itself
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rumble-and-lights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rumble and lights
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rumble and lights">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-controller-does-not-rumble" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The controller does not rumble
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-lights-do-not-do-what-i-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The lights do not do what I set
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sound
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sound">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-controller-plays-nothing-from-the-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The controller plays nothing from the computer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audio-rumble-and-the-lights-that-follow-sound-do-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audio Rumble and the lights that follow sound do nothing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bass-shakers-stay-silent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bass shakers stay silent
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remote-play-and-the-display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote Play and the display
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Remote Play and the display">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nothing-shows-on-the-display-at-the-pi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nothing shows on the display at the Pi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-edges-of-the-picture-are-cut-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The edges of the picture are cut off
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-controller-does-not-move-the-pages-on-the-display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The controller does not move the pages on the display
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#my-pc-is-not-in-the-list-or-watch-is-dimmed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        My PC is not in the list, or Watch is dimmed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-screen-of-my-pc-does-not-come" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The screen of my PC does not come
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-picture-is-there-and-the-controller-does-nothing-in-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The picture is there, and the controller does nothing in the game
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-picture-stutters-or-comes-late" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The picture stutters or comes late
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Network">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-wi-fi-stops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Wi-Fi stops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-have-a-new-router-or-a-new-password" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I have a new router or a new password
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-phone-does-not-reach-the-web-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A phone does not reach the Web Controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remote-link-does-not-find-the-other-padforge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote Link does not find the other PadForge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Updates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-page-cannot-check-for-an-update-or-install-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The page cannot check for an update or install it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-page-does-not-come-back-after-an-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The page does not come back after an update
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tell-us-about-a-fault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tell us about a fault
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../reference/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Technical Reference
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0" aria-label="Pages of Technical Reference">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Technical Reference">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Technical Reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_2" >
+      
+        <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Architecture">
+        <label class="md-nav__title" for="__nav_8_2">
+          <span class="md-nav__icon md-icon"></span>
+          Architecture
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/architecture-overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Architecture Overview
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/windows-layer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Windows Layer
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/settings-and-files/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings and Files
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/logs-and-diagnostics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Logs and Diagnostics
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/build-and-publish/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Build and Publish
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_3" >
+      
+        <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Input and controllers
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Input and controllers">
+        <label class="md-nav__title" for="__nav_8_3">
+          <span class="md-nav__icon md-icon"></span>
+          Input and controllers
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/input-path/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Input Path
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/device-readers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Device Readers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/bluetooth-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bluetooth Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/virtual-controllers-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Virtual Controllers Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/usb-bridge-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    USB Bridge Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/device-outputs-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Outputs to Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_4" >
+      
+        <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    The page and the display
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="The page and the display">
+        <label class="md-nav__title" for="__nav_8_4">
+          <span class="md-nav__icon md-icon"></span>
+          The page and the display
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/page-server-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Page Server Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/page-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Page’s Code
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/display-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Display Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_5" >
+      
+        <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Picture and sound
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Picture and sound">
+        <label class="md-nav__title" for="__nav_8_5">
+          <span class="md-nav__icon md-icon"></span>
+          Picture and sound
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/remote-play-receiver/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Play Receiver
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/video-decoder-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Video Decoder Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/sound-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sound Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_6" >
+      
+        <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Network and services
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Network and services">
+        <label class="md-nav__title" for="__nav_8_6">
+          <span class="md-nav__icon md-icon"></span>
+          Network and services
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/network-services-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Network Services Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/setup-network-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Setup Network Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/services-and-rights/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Services and Rights
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_7" >
+      
+        <label class="md-nav__link" for="__nav_8_7" id="__nav_8_7_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Card, installer and updates
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Card, installer and updates">
+        <label class="md-nav__title" for="__nav_8_7">
+          <span class="md-nav__icon md-icon"></span>
+          Card, installer and updates
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/card-image-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Card Image Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/installer-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installer Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/updates-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Updates and Recovery Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+  </ul>
+  
+  <div class="pf-drawer-foot">
+    <a href="/">padforge.org</a>
+    <a href="/press/">Press</a>
+    <a href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/PadForge-Embedded/releases/latest">Download</a>
+  </div>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#writing-the-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing the card
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Writing the card">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#raspberry-pi-imager-does-not-offer-padforge-embedded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raspberry Pi Imager does not offer PadForge Embedded
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imager-says-storage-capacity-is-not-large-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imager says &ldquo;Storage capacity is not large enough&rdquo;
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-pi-does-not-have-the-name-the-wi-fi-or-the-account-from-imager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Pi does not have the name, the Wi-Fi or the account from Imager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#first-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First start
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="First start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-pi-shows-no-sign-of-life" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Pi shows no sign of life
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#there-is-no-wi-fi-network-named-padforge-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        There is no Wi-Fi network named PadForge-Setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-setup-page-does-not-open-by-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The setup page does not open by itself
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-pi-does-not-join-my-wi-fi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Pi does not join my Wi-Fi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#my-network-is-not-in-the-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        My network is not in the list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-setup-network-shows-no-access-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The setup network shows no access code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The page
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The page">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-page-does-not-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The page does not open
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-browser-asks-for-the-code-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The browser asks for the code again
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-lost-the-access-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I lost the access code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-page-says-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The page says Offline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#my-last-change-is-gone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        My last change is gone
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controllers-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controllers in
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Controllers in">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-controller-does-not-show-up-on-the-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The controller does not show up on the page
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-bluetooth-controller-does-not-pair-or-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A Bluetooth controller does not pair or connect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-virtual-controller-does-not-follow-the-real-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The virtual controller does not follow the real one
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-buttons-have-numbers-in-place-of-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The buttons have numbers in place of names
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-computer-sees-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The computer sees nothing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The computer sees nothing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-computer-does-not-see-the-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The computer does not see the controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-computer-has-the-controller-and-the-game-does-not-react" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The computer has the controller, and the game does not react
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-second-controller-does-not-appear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A second controller does not appear
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#all-controllers-drop-out-for-a-moment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All controllers drop out for a moment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wrong-or-slow-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wrong or slow input
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wrong or slow input">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-buttons-come-out-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The buttons come out wrong
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-stick-drifts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A stick drifts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#each-press-counts-twice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Each press counts twice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-directions-held-together-cancel-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two directions held together cancel out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-macro-does-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A macro does nothing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-shift-layer-does-not-come-on-or-stays-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A shift layer does not come on, or stays on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keys-text-or-the-mouse-do-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys, text or the mouse do nothing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-wrong-letters-arrive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The wrong letters arrive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-pi-is-slow-at-times" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Pi is slow at times
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-pi-starts-again-by-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Pi starts again by itself
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rumble-and-lights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rumble and lights
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rumble and lights">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-controller-does-not-rumble" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The controller does not rumble
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-lights-do-not-do-what-i-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The lights do not do what I set
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sound
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sound">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-controller-plays-nothing-from-the-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The controller plays nothing from the computer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audio-rumble-and-the-lights-that-follow-sound-do-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audio Rumble and the lights that follow sound do nothing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bass-shakers-stay-silent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bass shakers stay silent
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remote-play-and-the-display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote Play and the display
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Remote Play and the display">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nothing-shows-on-the-display-at-the-pi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nothing shows on the display at the Pi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-edges-of-the-picture-are-cut-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The edges of the picture are cut off
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-controller-does-not-move-the-pages-on-the-display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The controller does not move the pages on the display
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#my-pc-is-not-in-the-list-or-watch-is-dimmed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        My PC is not in the list, or Watch is dimmed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-screen-of-my-pc-does-not-come" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The screen of my PC does not come
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-picture-is-there-and-the-controller-does-nothing-in-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The picture is there, and the controller does nothing in the game
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-picture-stutters-or-comes-late" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The picture stutters or comes late
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Network">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-wi-fi-stops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Wi-Fi stops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-have-a-new-router-or-a-new-password" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I have a new router or a new password
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-phone-does-not-reach-the-web-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A phone does not reach the Web Controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remote-link-does-not-find-the-other-padforge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote Link does not find the other PadForge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Updates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-page-cannot-check-for-an-update-or-install-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The page cannot check for an update or install it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-page-does-not-come-back-after-an-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The page does not come back after an update
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tell-us-about-a-fault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tell us about a fault
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+<h1 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h1>
+<p class="pf-lede">Find what you see, then do the steps under it in order. The groups follow the way from the card to the game.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#writing-the-card">Writing the card</a></li><li><a href="#first-start">First start</a></li><li><a href="#the-page">The page</a></li><li><a href="#controllers-in">Controllers in</a></li><li><a href="#the-computer-sees-nothing">The computer sees nothing</a></li><li><a href="#wrong-or-slow-input">Wrong or slow input</a></li><li><a href="#rumble-and-lights">Rumble and lights</a></li><li><a href="#sound">Sound</a></li><li><a href="#remote-play-and-the-display">Remote Play and the display</a></li><li><a href="#network">Network</a></li><li><a href="#updates">Updates</a></li><li><a href="#tell-us-about-a-fault">Tell us about a fault</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p>If the page does not open, start with <a href="#the-page-does-not-open">The page does not open</a>. If it opens, one test tells you where to look. Click your virtual controller in the sidebar, open <strong>Mappings</strong> and press a button on your controller.</p>
+<figure class="pf-figure pf-figure--window" style="--ratio: 1.6000; --most: 1152px; --shot: 2880"><a aria-label="Open the picture: Mappings of a virtual PlayStation controller while Cross is held on the real one. The Cross button in the picture and its label are lit in orange" class="pf-zoom" href="../images/troubleshooting-pressed.webp"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../images/troubleshooting-pressed-800.avif 800w, ../images/troubleshooting-pressed-1600.avif 1600w" type="image/avif"/><img alt="" decoding="async" height="1800" src="../images/troubleshooting-pressed.webp" width="2880"/></picture></a><figcaption>Mappings of a virtual PlayStation controller while Cross is held on the real one. The Cross button in the picture and its label are lit in orange</figcaption></figure>
+<ul>
+<li>The button lights up in the picture. The Pi does its part, and the fault lies between the Pi and the game. Go to <a href="#the-computer-sees-nothing">The computer sees nothing</a>.</li>
+<li>Nothing lights up. The Pi does not read the controller, or no mapping leads from it to this virtual controller. Go to <a href="#controllers-in">Controllers in</a>.</li>
+</ul>
+<hr/>
+<h2 id="writing-the-card">Writing the card<a class="headerlink" href="#writing-the-card" title="Permanent link">¶</a></h2>
+<h3 id="raspberry-pi-imager-does-not-offer-padforge-embedded">Raspberry Pi Imager does not offer PadForge Embedded<a class="headerlink" href="#raspberry-pi-imager-does-not-offer-padforge-embedded" title="Permanent link">¶</a></h3>
+<p>Imager lists it only when you open it with the file <code>padforge-embedded.<wbr/>rpi-imager-manifest</code> from the <a href="https://github.com/hifihedgehog/PadForge-Embedded/releases/latest">latest release</a>. If a double-click on that file does not open Imager, do this:</p>
+<ol>
+<li>Start Imager and press <strong>App Options</strong>.</li>
+<li>Press <strong>Edit</strong> beside <strong>Content Repository</strong>.</li>
+<li>Choose <strong>Use custom file</strong>, find the file with <strong>Browse</strong> and press <strong>Apply &amp; Restart</strong>.</li>
+</ol>
+<p>Imager has to be version 2.0.11 or newer. <a href="../start/installation/">Installation</a> has every step.</p>
+<h3 id="imager-says-storage-capacity-is-not-large-enough">Imager says “Storage capacity is not large enough”<a class="headerlink" href="#imager-says-storage-capacity-is-not-large-enough" title="Permanent link">¶</a></h3>
+<p>The card is too small. PadForge Embedded takes a little more than 9 GB, so a card sold as 8 GB does not hold it. Use one of 16 GB or more.</p>
+<h3 id="the-pi-does-not-have-the-name-the-wi-fi-or-the-account-from-imager">The Pi does not have the name, the Wi-Fi or the account from Imager<a class="headerlink" href="#the-pi-does-not-have-the-name-the-wi-fi-or-the-account-from-imager" title="Permanent link">¶</a></h3>
+<p>Imager writes these settings only when it was opened with the file above. A card that you wrote from the image <code>padforge-embedded.<wbr/>img.zst</code> has none of them. The Pi then opens its setup network, and you <a href="../start/first-start/">give it your Wi-Fi there</a>.</p>
+<p>Linux keeps some user names for itself, such as <code>daemon</code>, <code>users</code> and <code>video</code>. An account with one of these is not set up properly. Write the card again with another name.</p>
+<hr/>
+<h2 id="first-start">First start<a class="headerlink" href="#first-start" title="Permanent link">¶</a></h2>
+<h3 id="the-pi-shows-no-sign-of-life">The Pi shows no sign of life<a class="headerlink" href="#the-pi-shows-no-sign-of-life" title="Permanent link">¶</a></h3>
+<ol>
+<li>Look for a light on the Pi. If there is none, the Pi has no power. Try another port on the computer, and then another cable. A computer that is off or asleep may give its ports no power.</li>
+<li>Pull the cable, take the card out, push it back in until it stops, and connect the cable again.</li>
+<li>Watch the light. If it repeats the same blinks with a pause of two seconds, the Pi cannot start from this card. <a href="https://www.raspberrypi.com/documentation/computers/configuration.html#led-warning-flash-codes">Raspberry Pi’s list</a> says what each pattern means. Write the card again, or take another one.</li>
+<li>Wait two minutes. A Raspberry Pi 5, 500 or 500+ with an older bootloader restarts once by itself on the first start.</li>
+</ol>
+<h3 id="there-is-no-wi-fi-network-named-padforge-setup">There is no Wi-Fi network named PadForge-Setup<a class="headerlink" href="#there-is-no-wi-fi-network-named-padforge-setup" title="Permanent link">¶</a></h3>
+<p>The Pi opens this network only while it has no other.</p>
+<ul>
+<li>If you gave Imager your Wi-Fi, or a network cable is in the Pi, the Pi is on your network already. Open <code>http://NAME.local</code> with the name you gave it. Without a name from you it is called <code>padforge-embedded-</code> and the last four characters of its serial number, and your router’s list of devices shows it.</li>
+<li>A Pi that knows a network looks for it for two minutes before it opens its own.</li>
+<li>While no phone is on the setup network, it goes away for a moment every three minutes. Let your phone search again.</li>
+<li>The setup network is on 2.4 GHz. A phone that is set to 5 GHz alone does not see it.</li>
+<li>If you installed PadForge on a system of your own, the setup network needs NetworkManager there.</li>
+</ul>
+<h3 id="the-setup-page-does-not-open-by-itself">The setup page does not open by itself<a class="headerlink" href="#the-setup-page-does-not-open-by-itself" title="Permanent link">¶</a></h3>
+<p>Open <code>http://10.42.0.1</code> in the phone’s browser. If that does not open either, turn off the phone’s mobile data. The setup network has no internet, and some phones leave such a network without a word.</p>
+<h3 id="the-pi-does-not-join-my-wi-fi">The Pi does not join my Wi-Fi<a class="headerlink" href="#the-pi-does-not-join-my-wi-fi" title="Permanent link">¶</a></h3>
+<p>The setup network comes back when the Pi could not join yours. Put the phone back on it, and the page says why. In these lines, Home Wi-Fi stands for the name of your network.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>What you read</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>PadForge could not join Home Wi-Fi. Check the password and try again.</em></td>
+<td>Type the password again. The eye beside it shows what you typed. If it is right, move the Pi closer to the router.</td>
+</tr>
+<tr>
+<td><em>A Wi-Fi password has 8 to 63 characters.</em></td>
+<td>This one is too short or too long. Look it up on the router.</td>
+</tr>
+<tr>
+<td><em>PadForge reached Home Wi-Fi and got no address from it. Restart the router, or choose another network.</em></td>
+<td>Do what the line says.</td>
+</tr>
+<tr>
+<td><em>PadForge no longer sees Home Wi-Fi.</em></td>
+<td>The router is off or too far away. Move the Pi closer, reload the page and try again. If you typed the name yourself, check it too.</td>
+</tr>
+<tr>
+<td><em>PadForge does not see Home Wi-Fi. Check the name and try again.</em></td>
+<td>You typed the name yourself under <strong>Other Network</strong>. Capital letters count, and so do spaces.</td>
+</tr>
+<tr>
+<td><em>PadForge could not join Home Wi-Fi. Try again.</em></td>
+<td>Try again. If the network has a password, type it anew. If it fails twice, restart the router and the Pi.</td>
+</tr>
+<tr>
+<td><em>PadForge could not save Home Wi-Fi. Try again.</em></td>
+<td>The Pi could not store the network on its card. If the line comes back, write another card.</td>
+</tr>
+<tr>
+<td><em>PadForge cannot join this kind of network.</em></td>
+<td>The Pi takes networks with a WPA password and those without any password. It does not take one that asks for a user name, as schools and offices have them, or an old one with WEP.</td>
+</tr>
+<tr>
+<td><em>PadForge is busy. Try again in a moment.</em></td>
+<td>It is still joining, or another phone asked first. Wait a minute.</td>
+</tr>
+<tr>
+<td><em>PadForge did not answer. Reload this page.</em></td>
+<td>Reload the page. If the line comes back, switch the Pi off and on.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A display at the Pi says the same in its own words. <strong>Wrong Password</strong>, <strong>Network Not Found</strong>, <strong>No Address</strong> and <strong>Could Not Join</strong> each have a line under them that tells you what to do.</p>
+<h3 id="my-network-is-not-in-the-list">My network is not in the list<a class="headerlink" href="#my-network-is-not-in-the-list" title="Permanent link">¶</a></h3>
+<p>The Pi looks for networks when it opens the setup network. The list is as old as that.</p>
+<ol>
+<li>If your router was off or out of reach at that time, take your phone off the setup network, wait three minutes and join it again. The Pi has a new list by then.</li>
+<li>If your network hides its name, pick <strong>Other Network</strong> at the end of the list and type the name.</li>
+<li>If your router has a network on 2.4 GHz and one on 5 GHz, try the one on 2.4 GHz.</li>
+<li>If the page says <em>No Wi-Fi networks found. Move the device PadForge runs on closer to your router and restart it.</em>, do that.</li>
+</ol>
+<h3 id="the-setup-network-shows-no-access-code">The setup network shows no access code<a class="headerlink" href="#the-setup-network-shows-no-access-code" title="Permanent link">¶</a></h3>
+<p>This Pi has been in use before. It keeps the code to itself then, because everybody nearby can join the setup network. The page says one of two things:</p>
+<ul>
+<li><em>Find the access code in Settings in a browser that is already signed in, or on a display connected to the device PadForge runs on.</em> If you know the code, pick your network and go on. If you do not, press <strong>Show the Access Code</strong> there and follow <a href="#with-a-controller-on-a-cable">the steps with a controller</a>.</li>
+<li><em>After PadForge joins, open http://NAME.local:8088/ on that network. The page there shows the access code.</em> Pick your network and do that. The line has your Pi’s name in place of NAME.</li>
+</ul>
+<hr/>
+<h2 id="the-page">The page<a class="headerlink" href="#the-page" title="Permanent link">¶</a></h2>
+<h3 id="the-page-does-not-open">The page does not open<a class="headerlink" href="#the-page-does-not-open" title="Permanent link">¶</a></h3>
+<ol>
+<li>If the card is new, wait two minutes. The first start takes longer than the ones after it.</li>
+<li>Type the address with <code>http://</code> in front, as in <code>http://NAME.local</code>. The Pi does not answer at <code>https://</code>.</li>
+<li>Use the Pi’s <a href="../features/network/#the-pages-address">address in numbers</a> in place of the name. Your router’s list of devices has it, and a display at the Pi shows it. Some phones and networks do not find names that end in <code>.local</code>.</li>
+<li>Check that your phone or computer is on the same network as the Pi. A guest network keeps devices apart, so do not use one.</li>
+<li>Look for a Wi-Fi network named <code>PadForge-Setup-</code> and four digits. If you see it, the Pi is not on your network. <a href="../start/first-start/">Give it your Wi-Fi</a> there.</li>
+<li>Switch the Pi off and on.</li>
+</ol>
+<p>The page can also open and not let you in:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>What you read</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>This page opens only with its access code. Use the full address, code included.</em></td>
+<td>Type the eight digits. If you do not have them, go to <a href="#i-lost-the-access-code">I lost the access code</a>.</td>
+</tr>
+<tr>
+<td><em>Open this page at PadForge’s address on your network, or at its name ending in .local.</em></td>
+<td>You opened the Pi under another name, such as one that your router gave it. Open <code>http://<wbr/>NAME.<wbr/>local</code> or the address in numbers.</td>
+</tr>
+<tr>
+<td><em>PadForge did not hand over its code. Reload this page.</em></td>
+<td>Reload the page. If the Pi asks for the code after that, another browser has opened PadForge’s page since. Go to <a href="#i-lost-the-access-code">I lost the access code</a>.</td>
+</tr>
+<tr>
+<td><em>Too many tries. Wait a minute.</em></td>
+<td>Twenty wrong codes came within a minute. Wait a minute and type the right one. A browser that is signed in is not held up.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-browser-asks-for-the-code-again">The browser asks for the code again<a class="headerlink" href="#the-browser-asks-for-the-code-again" title="Permanent link">¶</a></h3>
+<p>A sign-in belongs to one browser and one address. The page asks again in these cases:</p>
+<ul>
+<li>You opened another address than before, such as the numbers in place of the name.</li>
+<li>Somebody pressed <strong>New Code</strong>. That signs every other browser out.</li>
+<li>The browser forgot the sign-in, as a private window does when it closes.</li>
+</ul>
+<p>Type the code again. It stands in <strong>Settings</strong> under <strong>Access Code</strong> in every browser that is still signed in.</p>
+<h3 id="i-lost-the-access-code">I lost the access code<a class="headerlink" href="#i-lost-the-access-code" title="Permanent link">¶</a></h3>
+<p>Take the first of these that is open to you.</p>
+<ol>
+<li>A browser that is still signed in. Open <strong>Settings</strong> there. The address under <strong>Access Code</strong> ends in the eight digits.</li>
+<li>A display at the Pi. Pick <strong>Show the Access Code</strong> on its first page. The code stays for a minute.</li>
+<li>A controller on a cable, with <a href="#with-a-controller-on-a-cable">the steps below</a>.</li>
+<li><a href="#with-ssh">SSH</a>, if you turned it on in Imager.</li>
+<li><a href="../start/installation/#write-the-card">Writing the card again</a>. The Pi then makes a new code, and everything you set up is gone.</li>
+</ol>
+<p><a href="../guides/moving-and-recovery/#a-lost-access-code">Another network, a lost code</a> goes through each of them.</p>
+<h4 id="with-a-controller-on-a-cable">With a controller on a cable<a class="headerlink" href="#with-a-controller-on-a-cable" title="Permanent link">¶</a></h4>
+<ol>
+<li>Plug a controller into one of the Pi’s USB-A ports. A controller over Bluetooth does not count here.</li>
+<li>Open the Pi’s address. Press <strong>Show the Access Code</strong> on the page that asks for the code. The page <strong>Set Up Wi-Fi</strong> on the setup network has the same button.</li>
+<li>The page shows six buttons in a row. They are <strong>View</strong>, four arrows and <strong>Menu</strong>. Press them on the controller from left to right. The arrows are the D-pad or the left stick. <strong>View</strong> and <strong>Menu</strong> are Create and Options on a DualSense, minus and plus on a Nintendo controller, and Select and Start on many others.</li>
+<li>Each button turns orange once the Pi has heard it. After a wrong one, begin again with <strong>View</strong>.</li>
+<li>The page has the code now. Write it down and press <strong>Open Page</strong>.</li>
+</ol>
+<p>You have two minutes. The page has to stay open that long, so keep your phone’s screen on.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No button turns orange</td>
+<td>Take a controller that worked with PadForge before. One whose buttons have numbers in place of names does not count. Nobody has pressed the six buttons on a real Pi yet, so go on with the next way if no controller helps.</td>
+</tr>
+<tr>
+<td><em>Find the access code in Settings in a browser that is already signed in, or on a display connected to the device PadForge runs on.</em></td>
+<td>A display at the Pi is on. Pick <strong>Show the Access Code</strong> there, or unplug the display.</td>
+</tr>
+<tr>
+<td><em>The engine is stopped, so no controller works. Open PadForge in a browser and start it there.</em></td>
+<td>Switch the Pi off and on. The engine starts with it, unless <strong>Auto-Start Engine on Launch</strong> is off in <strong>Settings</strong>. Then neither a controller nor a display helps, and SSH or a new card is left.</td>
+</tr>
+<tr>
+<td><em>PadForge is busy. Try again in a moment.</em></td>
+<td>Too many browsers ask at once. Close the page in the others, wait ten seconds and press the button again.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="with-ssh">With SSH<a class="headerlink" href="#with-ssh" title="Permanent link">¶</a></h4>
+<p>Log in to the Pi and type this:</p>
+<div class="language-text highlight"><pre><span></span><code>sudo cat /var/lib/padforge-embedded/box.json
+</code></pre></div>
+<p>The code stands after <code>"Code"</code>. The same file holds the key that keeps browsers signed in, so give the line to nobody.</p>
+<h3 id="the-page-says-offline">The page says Offline<a class="headerlink" href="#the-page-says-offline" title="Permanent link">¶</a></h3>
+<p><strong>Offline</strong> at the foot of the sidebar means that this browser has lost the Pi. Your controllers go on working, since the Pi needs no page for them. The page connects by itself as soon as the Pi answers. If it does not, see whether this phone or computer is still on the same network as the Pi. If it is, go to <a href="#the-wi-fi-stops">The Wi-Fi stops</a>.</p>
+<h3 id="my-last-change-is-gone">My last change is gone<a class="headerlink" href="#my-last-change-is-gone" title="Permanent link">¶</a></h3>
+<p>A change is on the card half a minute later at most. If the Pi loses its power before that, it starts with the older settings. Wait half a minute after your last change before you pull the cable or shut the computer down.</p>
+<hr/>
+<h2 id="controllers-in">Controllers in<a class="headerlink" href="#controllers-in" title="Permanent link">¶</a></h2>
+<h3 id="the-controller-does-not-show-up-on-the-page">The controller does not show up on the page<a class="headerlink" href="#the-controller-does-not-show-up-on-the-page" title="Permanent link">¶</a></h3>
+<ol>
+<li>Plug it into one of the Pi’s USB-A ports. The USB-C port belongs to your computer.</li>
+<li>Wait a few seconds, and look at the end of the list on <strong>Devices</strong>. A controller that you hid is under <strong>Hidden</strong>, and one that is off or away is under <strong>Not Connected</strong>.</li>
+<li>Look at the foot of the sidebar. If it says <strong>Stopped</strong>, PadForge reads no controllers. Open <strong>Home</strong> and click the large flame at the top.</li>
+<li>Try another cable. Some cables only charge.</li>
+<li>If the controller works alone and goes away when you plug in a second one, the Pi’s ports give too little power for both. Use a USB hub with a power supply of its own.</li>
+<li>See whether <a href="../devices/supported/">the Pi reads this controller</a>.</li>
+</ol>
+<h3 id="a-bluetooth-controller-does-not-pair-or-connect">A Bluetooth controller does not pair or connect<a class="headerlink" href="#a-bluetooth-controller-does-not-pair-or-connect" title="Permanent link">¶</a></h3>
+<p>The page tells you how far it got. In these lines, Wireless Controller stands for the name of yours.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>What you read</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>No controllers found yet. Make sure the controller is in pairing mode.</em></td>
+<td>Each controller has its own buttons for that. <a href="../guides/bluetooth/#what-to-press">Pair over Bluetooth</a> lists them.</td>
+</tr>
+<tr>
+<td><em>Wireless Controller did not pair. Put it in pairing mode again and press Pair.</em></td>
+<td>Do that, and hold the controller closer.</td>
+</tr>
+<tr>
+<td><em>Paired Wireless Controller, but it did not connect. Turn it off and on again to connect it.</em></td>
+<td>Do that.</td>
+</tr>
+<tr>
+<td><em>No Bluetooth radio found. Connect a Bluetooth adapter and try again.</em></td>
+<td>The Pi’s Bluetooth does not answer. Switch the Pi off and on.</td>
+</tr>
+<tr>
+<td><em>This device cannot connect a DualShock 3 over Bluetooth yet. The controller works on its USB cable.</em></td>
+<td>Leave it on the cable.</td>
+</tr>
+<tr>
+<td><em>This device cannot connect a PlayStation Move or Navigation controller over Bluetooth yet.</em></td>
+<td>A Navigation controller works on its USB cable. The Pi does not read a Move controller at all.</td>
+</tr>
+<tr>
+<td>A question for a PIN or a code</td>
+<td>Answer it within a minute. Many controllers use the PIN 0000.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A Wii Remote pairs, and its connection has not held on a Pi so far. Use a <a href="../devices/wii-controllers/#mayflash-dolphinbar">Mayflash DolphinBar</a> in one of the Pi’s USB-A ports and set it to mode 4. It does the Bluetooth part itself, so its remotes need no pairing on the page.</p>
+<p>A controller that you pair with something else, such as your phone, no longer calls the Pi. Press <strong>Remove</strong> at its name under <strong>Paired Controllers</strong>, and pair it again.</p>
+<h3 id="the-virtual-controller-does-not-follow-the-real-one">The virtual controller does not follow the real one<a class="headerlink" href="#the-virtual-controller-does-not-follow-the-real-one" title="Permanent link">¶</a></h3>
+<ol>
+<li>Open <strong>Devices</strong> and click the real controller. Press a button and watch <strong>Test Inputs</strong>. If nothing moves there, unplug the controller and plug it in again.</li>
+<li>Look at <strong>Used By</strong> on the same page. Your virtual controller has to be lit there. Click it if it is not.</li>
+<li>Open the virtual controller and go to <strong>Mappings</strong>. A control without a source does nothing. <strong>Map All</strong> takes you through all of them, one after the other.</li>
+</ol>
+<p><a href="../features/mappings/">Button and Axis Mappings</a> has the rest.</p>
+<h3 id="the-buttons-have-numbers-in-place-of-names">The buttons have numbers in place of names<a class="headerlink" href="#the-buttons-have-numbers-in-place-of-names" title="Permanent link">¶</a></h3>
+<p>PadForge has no layout for this model. Click the controller on <strong>Devices</strong> and look at the card <strong>SDL Mapping</strong>. It says <em>A joystick. SDL has no mapping for it.</em></p>
+<ol>
+<li>Open <strong>Settings</strong> and find <strong>Controller Database</strong>. Press <strong>Update Now</strong>. The list that comes may know your controller. One that is already assigned to a virtual controller stays as it is.</li>
+<li>If the numbers are still there, go back to the card and press <strong>Find a Mapping…</strong>. The rows for your controller stand at the top. If there are none, search for the controller that yours is a copy of. Pick a row and press <strong>Apply</strong>.</li>
+<li>If no list knows it, press <strong>Guess a Layout</strong>. Then press each button and compare it with <strong>Test Inputs</strong>.</li>
+</ol>
+<p><a href="../features/controller-database/">Controller Database</a> has the steps for each. You can also leave the numbers and map the controller by hand.</p>
+<hr/>
+<h2 id="the-computer-sees-nothing">The computer sees nothing<a class="headerlink" href="#the-computer-sees-nothing" title="Permanent link">¶</a></h2>
+<h3 id="the-computer-does-not-see-the-controller">The computer does not see the controller<a class="headerlink" href="#the-computer-does-not-see-the-controller" title="Permanent link">¶</a></h3>
+<p>The computer gets a controller only from a virtual controller on the page. Open <strong>Home</strong> first and read the word at the top right of its card.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>The card says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>There is no card</td>
+<td><a href="../start/first-controller/">Make a virtual controller</a>.</td>
+</tr>
+<tr>
+<td><strong>Forging</strong></td>
+<td>The Pi presents this controller. Go on with the cable, below.</td>
+</tr>
+<tr>
+<td><strong>Awaiting devices</strong></td>
+<td>The real controller behind it is off or unplugged. The virtual one comes back with it.</td>
+</tr>
+<tr>
+<td><strong>Cold</strong></td>
+<td>No real controller is assigned to it. Click the card and then <strong>Add Device</strong>.</td>
+</tr>
+<tr>
+<td><strong>Disabled</strong></td>
+<td>It is turned off. Click the word to turn it on.</td>
+</tr>
+<tr>
+<td><strong>Engine stopped</strong></td>
+<td>Click the large flame at the top of <strong>Home</strong>.</td>
+</tr>
+<tr>
+<td><strong>Virtual controller failed</strong></td>
+<td>Click the card and read the line at the top of the controller’s page. If it says that the controller cannot share the USB cable, go to <a href="#a-second-controller-does-not-appear">A second controller does not appear</a>. With no such line, turn the controller off and on.</td>
+</tr>
+</tbody>
+</table></div>
+<p>When the card says <strong>Forging</strong>, see what Windows has. Press the Windows key and R together, type <code>joy.cpl</code> and press Enter. If the controller is in that list, the fault is in the game, and <a href="#the-computer-has-the-controller-and-the-game-does-not-react">the next part</a> goes on from there. If the list is empty:</p>
+<ol>
+<li>Check that the cable goes from the Pi’s USB-C port to the computer itself.</li>
+<li>Try another cable. One that only charges runs the Pi, so the page works, and carries no controller.</li>
+<li>Try another port on the computer. The Pi starts again when you do that, because the port is also its power.</li>
+<li>If you installed PadForge on a system of your own, restart the Pi once. Only then does its USB-C port change sides.</li>
+</ol>
+<h3 id="the-computer-has-the-controller-and-the-game-does-not-react">The computer has the controller, and the game does not react<a class="headerlink" href="#the-computer-has-the-controller-and-the-game-does-not-react" title="Permanent link">¶</a></h3>
+<ol>
+<li>Restart the game. Some games look for controllers only when they start.</li>
+<li>Press a button on the controller. Windows shows an Xbox controller as untouched until something on it changes. A Nintendo controller stays still in Windows’ list all the time, because it waits for a program that knows it, such as Steam.</li>
+<li>Pick <strong>Xbox</strong> as the type of the virtual controller. Some games read no other.</li>
+<li>In Steam, look at the game’s properties under Controller. Steam Input can take the controller over and hand the game another one.</li>
+</ol>
+<h3 id="a-second-controller-does-not-appear">A second controller does not appear<a class="headerlink" href="#a-second-controller-does-not-appear" title="Permanent link">¶</a></h3>
+<p>What shares the cable has limits, and the page names them at the top of the controller’s page. The line begins with <em>This controller cannot share the USB cable with the others.</em> and ends in one of three ways:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>The line ends with</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>It can once it is set to DualSense (PS5).</em></td>
+<td>Pick that preset for this controller. If <strong>PlayStation</strong> stands before the preset, change the type first.</td>
+</tr>
+<tr>
+<td><em>It can once Virtual Controller 1 is set to PlayStation, DualShock 4 v2 (CUH-ZCT2).</em></td>
+<td>Pick that type and that preset for the other controller.</td>
+</tr>
+<tr>
+<td><em>Turn one of them off to use it.</em></td>
+<td>No single change helps. Change each Xbox controller to <strong>PlayStation</strong>. With four PlayStation controllers or more, pick the preset DualSense (PS5) for all of them. With seven on the cable, one has to go.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The names in the line are those of your controllers. The controller comes by itself once there is room. An Xbox controller has the cable to itself, so nothing goes beside it. <a href="../guides/several-controllers/">Several controllers on one cable</a> has all the rules.</p>
+<h3 id="all-controllers-drop-out-for-a-moment">All controllers drop out for a moment<a class="headerlink" href="#all-controllers-drop-out-for-a-moment" title="Permanent link">¶</a></h3>
+<p>This happens each time a virtual controller joins the cable or leaves it, because the computer then reads the whole cable anew. Set all of them up before you start a game.</p>
+<ul>
+<li>The keyboard and the mouse that macros type with join a few seconds later than the controllers and cause it too.</li>
+<li>A virtual controller leaves when the real one behind it has been off for a minute, for example with an empty battery. It joins again when the real one is back. To keep it on the cable all the time, set <strong>Inactivity Timeout</strong> to 0. It is in <strong>Settings</strong> under <strong>Input</strong>.</li>
+</ul>
+<hr/>
+<h2 id="wrong-or-slow-input">Wrong or slow input<a class="headerlink" href="#wrong-or-slow-input" title="Permanent link">¶</a></h2>
+<h3 id="the-buttons-come-out-wrong">The buttons come out wrong<a class="headerlink" href="#the-buttons-come-out-wrong" title="Permanent link">¶</a></h3>
+<p>The controller’s own layout and the one that PadForge has for it do not agree.</p>
+<ol>
+<li>Open <strong>Devices</strong>, click the controller and press each button once. <strong>Test Inputs</strong> shows what the Pi reads.</li>
+<li>If a button has the wrong name there, find another layout with <strong>Find a Mapping…</strong> on the card <strong>SDL Mapping</strong>. <a href="../features/controller-database/#find-a-mapping-and-guess-a-layout">Controller Database</a> shows how.</li>
+<li>If the names are right there, open the virtual controller, go to <strong>Mappings</strong> and record the wrong controls again.</li>
+<li>If no layout fits, click the controller on <strong>Devices</strong>, open <strong>Details</strong> and turn on <strong>Force Raw Joystick Mode (Bypass Gamepad Remapping)</strong>. PadForge then takes <a href="../features/devices/#force-raw-joystick-mode">the controller’s own numbers</a>, and you map each control yourself.</li>
+</ol>
+<p>A controller with a switch for its mode, such as X and D, reports different buttons in each. Leave the switch where it was when you mapped.</p>
+<h3 id="a-stick-drifts">A stick drifts<a class="headerlink" href="#a-stick-drifts" title="Permanent link">¶</a></h3>
+<ol>
+<li>Put the controller down and take your hands off its sticks.</li>
+<li>Open the virtual controller, go to <strong>Sticks &amp; Triggers</strong> and press <strong>Calibrate Center</strong>.</li>
+<li>If the stick still moves by itself, raise <strong>Deadzone</strong> by 1% at a time until it stops.</li>
+</ol>
+<p><a href="../features/stick-deadzones/#stop-a-stick-that-drifts">Stick Deadzones</a> explains the numbers beside it.</p>
+<h3 id="each-press-counts-twice">Each press counts twice<a class="headerlink" href="#each-press-counts-twice" title="Permanent link">¶</a></h3>
+<p>Two controllers reach the game.</p>
+<ul>
+<li>The real controller is also connected to the computer. Unplug it there, or remove its pairing, and leave it to the Pi alone.</li>
+<li>The controller goes to the same computer over the cable and over Remote Link. Use one of the two.</li>
+<li>One real controller works two virtual ones. On <strong>Devices</strong>, both are lit beside <strong>Used By</strong>. Click the one that it should not work.</li>
+<li>Steam Input makes a controller of its own beside the Pi’s. Turn it off for this game.</li>
+</ul>
+<h3 id="two-directions-held-together-cancel-out">Two directions held together cancel out<a class="headerlink" href="#two-directions-held-together-cancel-out" title="Permanent link">¶</a></h3>
+<p>Open the virtual controller, go to <strong>Mappings</strong> and look at the card <strong>SOCD</strong> under the picture. <strong>Neutral</strong> sends neither direction. <strong>Off</strong> is the default, and then the Pi sends both and the game decides. <strong>Last Wins (Snap Tap)</strong> sends the one that you pressed last. <a href="../features/mappings/#socd-cleaning">Button and Axis Mappings</a> has every choice.</p>
+<h3 id="a-macro-does-nothing">A macro does nothing<a class="headerlink" href="#a-macro-does-nothing" title="Permanent link">¶</a></h3>
+<ol>
+<li>Open the virtual controller, go to <strong>Macros &amp; Menus</strong> and pick the macro. <strong>Enabled</strong> has to be on.</li>
+<li>Check that its trigger belongs to a real controller that this virtual controller uses.</li>
+<li>If the macro belongs to a shift layer, it runs only while that layer is on.</li>
+<li>If it types or moves the pointer, go to <a href="#keys-text-or-the-mouse-do-nothing">Keys, text or the mouse do nothing</a>.</li>
+</ol>
+<p><a href="../guides/macros/">Macros</a> explains each way of firing.</p>
+<h3 id="a-shift-layer-does-not-come-on-or-stays-on">A shift layer does not come on, or stays on<a class="headerlink" href="#a-shift-layer-does-not-come-on-or-stays-on" title="Permanent link">¶</a></h3>
+<p>A layer that you hold is on while you hold its button. One that toggles stays on until you press the button again. <a href="../guides/shift-layers/">Shift Layers</a> shows where to change that and how to see which layer is on.</p>
+<h3 id="keys-text-or-the-mouse-do-nothing">Keys, text or the mouse do nothing<a class="headerlink" href="#keys-text-or-the-mouse-do-nothing" title="Permanent link">¶</a></h3>
+<p>The keyboard and the mouse that macros type with take room on the USB cable. If there is none, the page says so above the macro:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>What you read</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>An Xbox virtual controller keeps keys, text and mouse input from the computer. Pick a PlayStation or Nintendo controller type to send them.</em></td>
+<td>Do what the line says. An Xbox controller has the cable to itself.</td>
+</tr>
+<tr>
+<td><em>The virtual controllers leave no room for keys, text and mouse input.</em> and a second sentence</td>
+<td>Do what the second sentence says. It names a preset that makes room, or tells you to turn a controller off.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-wrong-letters-arrive">The wrong letters arrive<a class="headerlink" href="#the-wrong-letters-arrive" title="Permanent link">¶</a></h3>
+<p>Open <strong>Settings</strong> and find <strong>Keyboard Layout</strong> under <strong>Input</strong>. Pick the layout that your computer uses. A character that the layout has no key for is left out.</p>
+<h3 id="the-pi-is-slow-at-times">The Pi is slow at times<a class="headerlink" href="#the-pi-is-slow-at-times" title="Permanent link">¶</a></h3>
+<p>The computer’s port may give the Pi too little power. Below 4.63 volts the Pi gets slower until the voltage is back. On a Raspberry Pi 4 Model B the red light goes off or flickers then. The page has no warning for it. If you turned SSH on in Imager, this shows each time it happened since the Pi started:</p>
+<div class="language-text highlight"><pre><span></span><code>sudo journalctl -k | grep -i undervoltage
+</code></pre></div>
+<ol>
+<li>Use a USB-C port of the computer, the strongest one that it has. Then try another cable.</li>
+<li>Unplug what you do not need from the Pi. It all draws from the same port.</li>
+<li>Put a USB hub with a power supply of its own between the Pi and its controllers.</li>
+</ol>
+<p><a href="../devices/raspberry-pi/#one-cable-for-power-and-controllers">Raspberry Pi Boards</a> says what each port gives and what each board takes.</p>
+<p>Do not connect a second power supply to the Pi while the cable goes to a computer. Nobody has tried that, and its current could run back into the computer’s port.</p>
+<h3 id="the-pi-starts-again-by-itself">The Pi starts again by itself<a class="headerlink" href="#the-pi-starts-again-by-itself" title="Permanent link">¶</a></h3>
+<ul>
+<li>The computer cut the power of its port. Some do that when they shut down, sleep or wake up.</li>
+<li>The Pi’s Wi-Fi had stopped, and PadForge restarted the Pi. <a href="#the-wi-fi-stops">The Wi-Fi stops</a> says when it does that.</li>
+<li>An update was installed. PadForge starts again then, and the controllers leave the computer for a moment.</li>
+</ul>
+<hr/>
+<h2 id="rumble-and-lights">Rumble and lights<a class="headerlink" href="#rumble-and-lights" title="Permanent link">¶</a></h2>
+<h3 id="the-controller-does-not-rumble">The controller does not rumble<a class="headerlink" href="#the-controller-does-not-rumble" title="Permanent link">¶</a></h3>
+<p>Open the virtual controller, go to <strong>Rumble &amp; Haptics</strong> and press <strong>Test Rumble</strong>.</p>
+<ul>
+<li>The controller shakes. The Pi does its part, and the game sends nothing. Look for a vibration switch in the game’s settings. Some games send rumble to an Xbox controller alone, so try <strong>Xbox</strong> as the type of the virtual controller.</li>
+<li>It does not shake. Look at <strong>Overall Gain</strong> and, under <strong>More</strong>, at <strong>Left Motor</strong> and <strong>Right Motor</strong>. At 0% the controller stays still. Some controllers rumble on one kind of connection alone or not at all, as <a href="../devices/supported/">Supported Devices</a> says.</li>
+</ul>
+<h3 id="the-lights-do-not-do-what-i-set">The lights do not do what I set<a class="headerlink" href="#the-lights-do-not-do-what-i-set" title="Permanent link">¶</a></h3>
+<p>The lights are under <strong>Lights &amp; Sound</strong> on the controller’s page, on the card <strong>Lighting</strong>.</p>
+<ul>
+<li>A game that sends colors wins as long as it sends them. After its last color your own lighting comes back, in most modes within 15 seconds. In the mode <strong>Player Number (Default)</strong> you pick that time with <strong>Keep the Game’s Color</strong>, and the card says <em>Games take over whenever they write lighting.</em></li>
+<li>To keep games out of the lights of a real DualSense or DualShock 4, take a preset without DualSense in its name, such as <strong>DualShock 4 v2 (CUH-ZCT2)</strong>.</li>
+<li>A keyboard, a mouse or a Flydigi Apex keeps its own lights until you turn on <strong>Control This Device’s Lighting</strong> at the foot of the card.</li>
+</ul>
+<p><a href="../features/lighting/#priority-chain">Lighting</a> has the whole order.</p>
+<hr/>
+<h2 id="sound">Sound<a class="headerlink" href="#sound" title="Permanent link">¶</a></h2>
+<h3 id="the-controller-plays-nothing-from-the-computer">The controller plays nothing from the computer<a class="headerlink" href="#the-controller-plays-nothing-from-the-computer" title="Permanent link">¶</a></h3>
+<p>The Pi hears the computer only through a virtual PlayStation controller that has a sound card.</p>
+<ol>
+<li>Look at the preset of the virtual controller. <strong>DualSense (PS5): Full</strong>, <strong>DualSense Edge (PS5): Full</strong> and <strong>DualShock 4 v2 (CUH-ZCT2): Full</strong> have the sound card.</li>
+<li>On the computer, pick the controller as the sound output. It is in the list like a pair of speakers.</li>
+<li>A real DualSense or DualShock 4 on that virtual controller plays the sound now, with no switch to turn on.</li>
+<li>For any other controller, open the virtual controller, go to <strong>Lights &amp; Sound</strong> and turn on <strong>Mirror System Audio to the Controller Speaker</strong> on the card <strong>Audio</strong>.</li>
+</ol>
+<p>If the card says <em>PadForge has no path to a speaker on the selected device over this connection.</em>, the Pi cannot reach a speaker in the controller you hold. <a href="../features/controller-audio/#when-the-card-shows">Controller Audio</a> lists which controllers play what, on a cable and over Bluetooth.</p>
+<h3 id="audio-rumble-and-the-lights-that-follow-sound-do-nothing">Audio Rumble and the lights that follow sound do nothing<a class="headerlink" href="#audio-rumble-and-the-lights-that-follow-sound-do-nothing" title="Permanent link">¶</a></h3>
+<p>They hear what the computer plays to the virtual PlayStation controller, and nothing else. Give it a preset with a sound card and pick it as the computer’s sound output, as in the steps above.</p>
+<h3 id="bass-shakers-stay-silent">Bass shakers stay silent<a class="headerlink" href="#bass-shakers-stay-silent" title="Permanent link">¶</a></h3>
+<ol>
+<li>Open the virtual controller, go to <strong>Rumble &amp; Haptics</strong> and turn on <strong>Route Rumble to an Audio Output</strong> on the card <strong>Bass Shakers</strong>.</li>
+<li>Open <strong>More</strong> and pick your sound adapter by its name under <strong>Output Device</strong>. <code>vc4-hdmi-0</code> and <code>vc4-hdmi-1</code> are the Pi’s HDMI ports. They play only with a display on them.</li>
+<li>If the card says <em>The selected output device is unavailable. Audio stays off until it returns.</em>, plug the adapter in again.</li>
+<li>Press <strong>Frequency Sweep</strong>. If it plays and a game does not, press <strong>Test Rumble</strong> as in <a href="#the-controller-does-not-rumble">The controller does not rumble</a>.</li>
+</ol>
+<p><a href="../features/bass-shakers/">Bass Shakers</a> explains the rest of the card.</p>
+<hr/>
+<h2 id="remote-play-and-the-display">Remote Play and the display<a class="headerlink" href="#remote-play-and-the-display" title="Permanent link">¶</a></h2>
+<h3 id="nothing-shows-on-the-display-at-the-pi">Nothing shows on the display at the Pi<a class="headerlink" href="#nothing-shows-on-the-display-at-the-pi" title="Permanent link">¶</a></h3>
+<ol>
+<li>Press a button on a controller of the Pi. The pages go black after ten minutes without a press. While something else has the controllers they go black after one minute, and then you hold <strong>View</strong> and <strong>Menu</strong> for a second.</li>
+<li>On the page, open <strong>Extras</strong> and then <strong>Remote Play</strong>. Turn on <strong>Use a Display</strong> if it is off. It starts out off on a system with a desktop.</li>
+<li>Read the line beside that switch. It names the display that is on, with its size and its rate.<ul>
+<li><em>No display is connected.</em> Try another cable and the Pi’s other HDMI port.</li>
+<li><em>A desktop or another program is using the display. PadForge takes it when that program ends.</em> You run PadForge on a system with a desktop. <a href="../features/the-display/#leave-the-display-to-something-else">The Display</a> says how to end it.</li>
+</ul>
+</li>
+<li>If a new resolution left the display dark, wait 15 seconds. The old one comes back by itself unless you picked <strong>Keep It</strong>.</li>
+</ol>
+<h3 id="the-edges-of-the-picture-are-cut-off">The edges of the picture are cut off<a class="headerlink" href="#the-edges-of-the-picture-are-cut-off" title="Permanent link">¶</a></h3>
+<p>Open <strong>Settings</strong> on the display and then <strong>Screen Edges</strong>. Move the two corners in until you see all of the lines.</p>
+<h3 id="the-controller-does-not-move-the-pages-on-the-display">The controller does not move the pages on the display<a class="headerlink" href="#the-controller-does-not-move-the-pages-on-the-display" title="Permanent link">¶</a></h3>
+<p>Something else has the controllers: the computer on the USB cable, a browser that has the page open, a PC over Remote Link, or an emulator. Hold <strong>View</strong> and <strong>Menu</strong> for a second to take them.</p>
+<p>If that changes nothing, look at the controller on <strong>Devices</strong>. One whose buttons have numbers in place of names does not move the pages. One that connected to the Pi without pairing moves them only after you have given it to a virtual controller. <a href="../features/the-display/">The Display</a> has the rule for who has the controllers.</p>
+<h3 id="my-pc-is-not-in-the-list-or-watch-is-dimmed">My PC is not in the list, or Watch is dimmed<a class="headerlink" href="#my-pc-is-not-in-the-list-or-watch-is-dimmed" title="Permanent link">¶</a></h3>
+<p>Open <strong>Extras</strong> and then <strong>Remote Play</strong>. Read the line at the top, and then the one under your PC’s name.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>What you read</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>No PC is paired yet.</em></td>
+<td>Pair the PC with the Pi on the <strong>Remote Link</strong> page.</td>
+</tr>
+<tr>
+<td><em>Remote Link is off, so no PC can be reached.</em></td>
+<td>Turn on Remote Link under <strong>Extras</strong>.</td>
+</tr>
+<tr>
+<td><em>Remote Link is turned on, but it is not running. The Remote Link page says why.</em></td>
+<td>Open that page. The line under the switch at the top has the reason. If it asks for your Remote Link password, turn the switch off and on again and type the password in the window that opens.</td>
+</tr>
+<tr>
+<td><em>The engine is stopped, so no PC can be reached. Start it on the Home page.</em></td>
+<td>Click the large flame at the top of <strong>Home</strong>.</td>
+</tr>
+<tr>
+<td><em>No paired PC can be watched right now.</em></td>
+<td>The line under the PC’s name says why. It is one of the next two.</td>
+</tr>
+<tr>
+<td><strong>Not connected</strong>, and at the dimmed button <em>This PC is not connected. Start PadForge there and check that Remote Link is on.</em></td>
+<td>Do that on the PC.</td>
+</tr>
+<tr>
+<td><em>Connected, but it needs PadForge 7 with Remote Play on.</em></td>
+<td>Update PadForge on the PC, and turn on Remote Play there under <strong>Extras</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-screen-of-my-pc-does-not-come">The screen of my PC does not come<a class="headerlink" href="#the-screen-of-my-pc-does-not-come" title="Permanent link">¶</a></h3>
+<p>The display says why, and so does the picture’s page in a browser. Gaming PC stands for the name of yours. These are the common ones, and <a href="../features/remote-play/#what-the-messages-mean">Remote Play</a> has them all.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>What you read</th>
+<th>What it means, and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Allow It on Gaming PC</strong></td>
+<td>A card on the PC asks whether to show its screen. Press <strong>Allow</strong> there.</td>
+</tr>
+<tr>
+<td><strong>No Answer Yet</strong></td>
+<td>The PC does not answer. The Pi keeps trying. See whether the PC is on and PadForge runs there.</td>
+</tr>
+<tr>
+<td><strong>No Answer</strong></td>
+<td>Nobody pressed a button on the card. Pick <strong>Ask Again</strong>.</td>
+</tr>
+<tr>
+<td><strong>Not Allowed</strong></td>
+<td>Somebody pressed <strong>Don’t Allow</strong>, or the PC blocks this Pi. Open <strong>Extras</strong> and then <strong>Remote Play</strong> in PadForge on the PC, and change it under <strong>Devices</strong>.</td>
+</tr>
+<tr>
+<td><strong>Not Yet</strong></td>
+<td>The PC takes no new request for a while. Pick <strong>Ask Again</strong> when its time is over.</td>
+</tr>
+<tr>
+<td><strong>Remote Play Is Off</strong></td>
+<td>Turn it on in PadForge on the PC, under <strong>Extras</strong>.</td>
+</tr>
+<tr>
+<td><strong>Remote Play Is Paused</strong></td>
+<td>Somebody paused it on the PC. The line below says when it is back.</td>
+</tr>
+<tr>
+<td><strong>PadForge 7 Is Needed</strong></td>
+<td>The PC has an older PadForge. Update it there.</td>
+</tr>
+<tr>
+<td><strong>No Direct Connection</strong></td>
+<td>The PC can only be reached through a relay, which is too slow for a picture. Put both on the same network.</td>
+</tr>
+<tr>
+<td><strong>Waiting for Windows</strong></td>
+<td>The PC shows a security prompt or its lock screen, and Windows keeps those private. The picture comes back afterward.</td>
+</tr>
+<tr>
+<td><strong>Four Devices Are Watching</strong></td>
+<td>The PC shows its screen to four devices at most. Stop one of them.</td>
+</tr>
+<tr>
+<td><strong>No Display</strong></td>
+<td>The PC has no display attached.</td>
+</tr>
+<tr>
+<td><strong>No Picture</strong></td>
+<td>Read the line under it, and the list below.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>No Picture</strong> has more than one cause:</p>
+<ul>
+<li><em>Its firewall may hold it back, or this device is on another network.</em> Let PadForge through the PC’s firewall, and put both on the same network.</li>
+<li><em>If it has an N edition of Windows, install the Media Feature Pack there.</em> Do that on the PC.</li>
+<li><em>This device takes only HEVC video, and Gaming PC could not encode it.</em> The Pi is a Raspberry Pi 5, 500 or 500+, and the PC’s graphics card cannot encode HEVC. <a href="../guides/play-in-a-browser/">Watch in a browser</a> instead.</li>
+<li><em>The video decoder of this device failed again and again.</em> Switch the Pi off and on.</li>
+</ul>
+<h3 id="the-picture-is-there-and-the-controller-does-nothing-in-the-game">The picture is there, and the controller does nothing in the game<a class="headerlink" href="#the-picture-is-there-and-the-controller-does-nothing-in-the-game" title="Permanent link">¶</a></h3>
+<p>Open <strong>Devices</strong> in PadForge on the PC and click the controller. It needs a virtual controller under <strong>Used By</strong>. PadForge 7 makes one by itself when you start to watch, but not in these cases:</p>
+<ul>
+<li>A computer on the Pi’s USB cable has the controllers. If the game runs on another PC, pick the virtual controller yourself.</li>
+<li><strong>Automatic Virtual Controller</strong> is off on the PC. It is under <strong>Extras</strong>, <strong>Remote Play</strong>, <strong>More</strong>.</li>
+<li>You took the controller off its virtual controller while you were watching. Stop the picture and start it again.</li>
+<li>The controller came to the Pi without pairing, as a Switch 2 controller does. It needs <a href="../features/remote-play/#when-no-controller-is-added">two steps once</a>.</li>
+</ul>
+<h3 id="the-picture-stutters-or-comes-late">The picture stutters or comes late<a class="headerlink" href="#the-picture-stutters-or-comes-late" title="Permanent link">¶</a></h3>
+<ol>
+<li>Hold <strong>View</strong> and <strong>Menu</strong> for a second and set <strong>Quality</strong> to <strong>Least Delay</strong>.</li>
+<li>Connect the PC, the Pi or both to the router with a network cable. A picture over Wi-Fi has to pass every wall twice when both are on it.</li>
+<li>Turn on the game mode of the television.</li>
+</ol>
+<hr/>
+<h2 id="network">Network<a class="headerlink" href="#network" title="Permanent link">¶</a></h2>
+<h3 id="the-wi-fi-stops">The Wi-Fi stops<a class="headerlink" href="#the-wi-fi-stops" title="Permanent link">¶</a></h3>
+<p>The page says <strong>Offline</strong> in every browser, and your controllers go on working. The Pi’s Wi-Fi chip can stop answering under heavy use.</p>
+<p>PadForge restarts the Pi by itself then. It waits until the Pi has run for at least half an hour and nobody has used it for 15 minutes. It does not do so while a network cable is plugged in. To get the page back at once, finish your game and switch the Pi off and on. Nothing less brings the chip back.</p>
+<p>If your router was off, the Pi has nothing wrong with it. It opens its setup network after two minutes and goes back to your Wi-Fi when that returns.</p>
+<h3 id="i-have-a-new-router-or-a-new-password">I have a new router or a new password<a class="headerlink" href="#i-have-a-new-router-or-a-new-password" title="Permanent link">¶</a></h3>
+<p>The Pi cannot join with what it knows. Give it three minutes, look for <code>PadForge-Setup-</code> and four digits on your phone, and pick your network there. <a href="../guides/moving-and-recovery/">Another network, a lost code</a> has the steps, also for a Pi that you carry to another place.</p>
+<h3 id="a-phone-does-not-reach-the-web-controller">A phone does not reach the Web Controller<a class="headerlink" href="#a-phone-does-not-reach-the-web-controller" title="Permanent link">¶</a></h3>
+<ol>
+<li>Open <strong>Extras</strong> and turn on <strong>Web Controller</strong>. It runs only while the engine runs.</li>
+<li>Type the address as it stands on that page, with <code>https://</code> and the port. The browser warns about the certificate the first time. Go on past the warning.</li>
+<li>Put the phone on the same network as the Pi. On the setup network the Web Controller answers only if you gave that network a password.</li>
+</ol>
+<p><a href="../guides/web-controller/#network-requirements">Phone as a controller</a> has the rest.</p>
+<h3 id="remote-link-does-not-find-the-other-padforge">Remote Link does not find the other PadForge<a class="headerlink" href="#remote-link-does-not-find-the-other-padforge" title="Permanent link">¶</a></h3>
+<p><strong>Remote Link</strong> has to be on under <strong>Extras</strong> on both sides, and the list shows only what is on the same network. A guest network counts as another one.</p>
+<ol>
+<li>Both are on the same network, and the page still says <em>No unpaired devices nearby.</em> Let PadForge through the firewall of the PC. If that does not help, open <strong>More</strong>, type the PC’s address into <strong>Connect by Address</strong> and press <strong>Pair / Connect</strong>.</li>
+<li>They are on different networks. Each side then needs the code of the other one. <a href="../guides/remote-link/#over-the-internet">Remote Link</a> has the steps.</li>
+</ol>
+<hr/>
+<h2 id="updates">Updates<a class="headerlink" href="#updates" title="Permanent link">¶</a></h2>
+<h3 id="the-page-cannot-check-for-an-update-or-install-it">The page cannot check for an update or install it<a class="headerlink" href="#the-page-cannot-check-for-an-update-or-install-it" title="Permanent link">¶</a></h3>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>What you read</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>GitHub is limiting requests from this network. Try again later.</em></td>
+<td>Wait an hour. Your settings and your controllers do not need the update.</td>
+</tr>
+<tr>
+<td><em>Could not check for updates:</em> and a reason</td>
+<td>See whether the Pi’s network has internet, and press <strong>Check Now</strong> again.</td>
+</tr>
+<tr>
+<td><em>The download did not match the checksum GitHub published for it, so PadForge did not install it.</em></td>
+<td>The file was damaged on its way. Install it again.</td>
+</tr>
+<tr>
+<td><em>PadForge could not install the update:</em> and a reason, or <em>The update to PadForge 7.0.1 did not finish installing.</em></td>
+<td>The version you have goes on running. Try again. If it fails again, <a href="#tell-us-about-a-fault">tell us</a> with the message.</td>
+</tr>
+<tr>
+<td><em>The newest version has no build for this device’s processor yet.</em></td>
+<td>Wait for the next version.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../features/updates/#messages">Updates</a> has all of the messages.</p>
+<h3 id="the-page-does-not-come-back-after-an-update">The page does not come back after an update<a class="headerlink" href="#the-page-does-not-come-back-after-an-update" title="Permanent link">¶</a></h3>
+<p>The card <strong>Updates</strong> says <em>Installing the update. PadForge restarts when it is done, and then this page comes back by itself.</em> That takes about a minute, and longer when newer parts of Debian come along. Your computer has no controller for part of that time.</p>
+<ol>
+<li>Give it ten minutes, and reload the page in your browser.</li>
+<li>Switch the Pi off and on, and leave it on for a few minutes. An installation that the power cut short begins again by itself.</li>
+<li>If you can log in over SSH, run <a href="../start/installation/">the installer</a> of the same release by hand. Your settings stay. What the last install did is in <code>/var/<wbr/>lib/<wbr/>padforge-embedded-update/<wbr/>last-install.log</code>, which you read with <code>sudo</code>.</li>
+<li>Without SSH, <a href="../start/installation/">write the card again</a>. Everything you set up is gone then.</li>
+</ol>
+<hr/>
+<h2 id="tell-us-about-a-fault">Tell us about a fault<a class="headerlink" href="#tell-us-about-a-fault" title="Permanent link">¶</a></h2>
+<p>Our repository opens for questions and reports on January 18, 2027. Record the fault now if you have one, press <strong>Save…</strong> in the review, and keep the file until then.</p>
+<ol>
+<li>Open <strong>Settings</strong>, then <strong>Data &amp; Privacy</strong>, and press <strong>Start Recording</strong> beside <strong>Record a Problem</strong>.</li>
+<li>Make the fault happen, and stop the recording. PadForge shows you what is in it. <a href="../features/problem-recorder/">Problem Recorder</a> says how private values are taken out.</li>
+<li>Press <strong>Save and Post</strong>. It downloads the file, copies a summary and opens the page for a <a href="https://github.com/hifihedgehog/PadForge-Embedded/discussions/new?category=q-a">new question</a>. Paste the summary there and drop the file on it.</li>
+<li>If the answer is that something is broken, open a <a href="https://github.com/hifihedgehog/PadForge-Embedded/issues/new/choose">bug report</a> with the link to your question and the recording. A report without them is closed.</li>
+</ol>
+<p>Tell us which Raspberry Pi you have, which controller, what is at the other end of the USB cable, and which type of virtual controller you picked.</p>
+<p>If the page does not open at all, there is no recording. The Pi’s own log helps then. If you turned SSH on in Imager, type these two lines, one after the other, in a terminal on your computer, with your account on the Pi for USER and the Pi’s name for NAME:</p>
+<div class="language-text highlight"><pre><span></span><code>ssh -t USER@NAME.local "sudo journalctl -b -u padforge-embedded &gt; padforge.log"
+scp USER@NAME.local:padforge.log .
+</code></pre></div>
+<p>The file is now in the folder that the terminal was in. Read it before you send it. It can hold the Pi’s name, the public address of your network, the serial numbers of your controllers and the phrases that voice macros heard.</p>
+<hr/>
+<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../faq/">FAQ</a>: short answers before and after you buy the parts.</li>
+<li><a href="../start/first-start/">First Start</a>: the setup network and the access code.</li>
+<li><a href="../features/network/">Network</a>: the page’s address and the open ports.</li>
+<li><a href="../reference/logs-and-diagnostics/">Logs and Diagnostics</a>: every log that the Pi keeps.</li>
+</ul>
+
+
+
+
+  <nav class="pf-next" aria-label="Previous and next page">
+    
+      <a class="pf-next__link pf-next__link--previous" href="../faq/" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">FAQ</span>
+      </a>
+    
+    
+      <a class="pf-next__link pf-next__link--next" href="../reference/" rel="next">
+        <span class="pf-next__way">Next</span>
+        <span class="pf-next__title">Technical Reference</span>
+      </a>
+    
+  </nav>
+
+
+  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  <div class="pf-foot md-grid">
+    <div class="pf-foot__columns">
+      <div class="pf-foot__brand">
+        <img src="../assets/images/mark.png" alt="" width="32" height="32">
+        <p>Any input. Any controller.<br>Any screen.</p>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul>
+          <li><a href="/">PadForge for Windows</a></li>
+          <li><a href="/embedded/">PadForge Embedded</a></li>
+          <li><a href="/specs.html">Specifications</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../">Documentation</a></li>
+          <li><a href="../">Embedded documentation</a></li>
+          <li><a href="../faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a></li>
+          <li><a href="https://github.com/hifihedgehog/PadForge-Embedded/issues">Issues</a></li>
+          <li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li>
+          <li><a href="https://hidmaestro.org">HIDMaestro</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pf-foot__fine">
+      
+        <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Powered by <a href="https://hidmaestro.org">HIDMaestro</a>.</p>
+      
+        <p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p>
+      
+        <p>The 3D controllers in the pictures and films are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      
+        <p>All other product names and designs belong to their owners. None of these companies makes or endorses PadForge.</p>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,5359 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Aim and steer by moving your controller, or pass its motion on to a game or an emulator.">
+      
+      
+      
+        <link rel="canonical" href="https://padforge.org/docs/embedded/guides/gyro/">
+      
+      
+        <link rel="prev" href="../starter-profiles/">
+      
+      
+        <link rel="next" href="../macros/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/mark.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    <title>Motion aiming (Gyro) - PadForge Embedded</title>
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205h16v2H4zm0%204h16v2H4zm0%204h16v2H4zm0%204h10v2H4z%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2011h3v2h-3zM1%2011h3v2H1zM13%201v3h-2V1zM4.92%203.5l2.13%202.14-1.42%201.41L3.5%204.93zm12.03%202.13%202.12-2.13%201.43%201.43-2.13%202.12zM12%206a6%206%200%200%201%206%206c0%202.22-1.21%204.16-3%205.2V19a1%201%200%200%201-1%201h-4a1%201%200%200%201-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6%206%200%200%201%206-6m2%2015v1a1%201%200%200%201-1%201h-2a1%201%200%200%201-1-1v-1zm-3-3h2v-2.13c1.73-.44%203-2.01%203-3.87a4%204%200%200%200-4-4%204%204%200%200%200-4%204c0%201.86%201.27%203.43%203%203.87z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%202%206.5%202%2012s4.5%2010%2010%2010%2010-4.5%2010-10S17.5%202%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m4.59-12.42L10%2014.17l-2.59-2.58L6%2013l4%204%208-8z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2018h2v-2h-2zm1-16A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-14a4%204%200%200%200-4%204h2a2%202%200%200%201%202-2%202%202%200%200%201%202%202c0%202-3%201.75-3%205h2c0-2.25%203-2.5%203-5a4%204%200%200%200-4-4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%201%2021h22M12%206l7.53%2013H4.47M11%2010v4h2v-4m-2%206v2h2v-2%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18C6.47%202%202%206.47%202%2012s4.47%2010%2010%2010%2010-4.47%2010-10S17.53%202%2012%202m2.59%206L12%2010.59%209.41%208%208%209.41%2010.59%2012%208%2014.59%209.41%2016%2012%2013.41%2014.59%2016%2016%2014.59%2013.41%2012%2016%209.41z%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.27%203%203%208.27v7.46L8.27%2021h7.46C17.5%2019.24%2021%2015.73%2021%2015.73V8.27L15.73%203M9.1%205h5.8L19%209.1v5.8L14.9%2019H9.1L5%2014.9V9.1m6%205.9h2v2h-2zm0-8h2v6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%208h-2.81c-.45-.8-1.07-1.5-1.82-2L17%204.41%2015.59%203l-2.17%202.17a6%206%200%200%200-2.83%200L8.41%203%207%204.41%208.62%206c-.75.5-1.36%201.21-1.81%202H4v2h2.09c-.06.33-.09.66-.09%201v1H4v2h2v1c0%20.34.03.67.09%201H4v2h2.81A5.99%205.99%200%200%200%2015%2020.18c.91-.52%201.67-1.28%202.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4%207a4%204%200%200%201-4%204%204%204%200%200%201-4-4v-4a4%204%200%200%201%204-4%204%204%200%200%201%204%204zm-2-5v2h-4v-2zm-4%204h4v2h-4z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1c0-.21-.07-.41-.18-.57L13%208.35V4h-2v4.35L5.18%2018.43c-.11.16-.18.36-.18.57m1%203a3%203%200%200%201-3-3c0-.6.18-1.16.5-1.63L9%207.81V6a1%201%200%200%201-1-1V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v1a1%201%200%200%201-1%201v1.81l5.5%209.56c.32.47.5%201.03.5%201.63a3%203%200%200%201-3%203zm7-6%201.34-1.34L16.27%2018H7.73l2.66-4.61zm-.5-4a.5.5%200%200%201%20.5.5.5.5%200%200%201-.5.5.5.5%200%200%201-.5-.5.5.5%200%200%201%20.5-.5%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2017h3l2-4V7h-6v6h3M6%2017h3l2-4V7H5v6h3z%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+    
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+    
+    <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PadForge">
+  <meta property="og:title" content="Motion aiming (Gyro) - PadForge Embedded">
+  <meta property="og:description" content="Aim and steer by moving your controller, or pass its motion on to a game or an emulator.">
+  <meta property="og:url" content="https://padforge.org/docs/embedded/guides/gyro/">
+  <meta property="og:image" content="https://padforge.org/assets/social/embedded.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A small computer on a dark desk, one glowing cable running from it to a PC. PadForge on a Pi. Nothing on your PC.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://padforge.org/assets/social/embedded.jpg">
+  <meta name="twitter:image:alt" content="A small computer on a dark desk, one glowing cable running from it to a PC. PadForge on a Pi. Nothing on your PC.">
+  
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gyro" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="PadForge home"><img src="../../assets/images/mark.png" alt="" width="28" height="28"></a>
+    <div class="pf-switch" role="group" aria-label="Documentation for">
+  
+    <a class="pf-switch__part" href="../../../guides/gyro/"><span class="pf-switch__more">PadForge for </span>Windows</a>
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge </span>Embedded</span>
+  
+</div>
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      <span class="pf-search-pill__text">Search the Embedded docs</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
+    </label>
+    <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Loading the pages
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+    <a class="pf-site-link pf-site-link--docs" href="../../" aria-current="true">Documentation</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/PadForge-Embedded/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../start/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../features/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../devices/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Devices
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../troubleshooting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Technical Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation for</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
+    <div class="pf-switch" role="group" aria-label="Documentation for">
+  
+    <a class="pf-switch__part" href="../../../guides/gyro/"><span class="pf-switch__more">PadForge for </span>Windows</a>
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge </span>Embedded</span>
+  
+</div>
+  </div>
+  <label class="md-nav__title" for="__drawer">PadForge Embedded</label>
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_2" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../start/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Start
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0" aria-label="Pages of Start">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Start">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Start
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/installation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-start/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First Start
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Your First Controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/five-minute-remap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    A Five-Minute Remap
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3" checked>
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Guides
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_3" id="__nav_3_label"  aria-label="Pages of Guides">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Guides">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          Guides
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_2" >
+      
+        <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" >
+          
+  
+  <span class="md-ellipsis">
+    Around the Pi
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Around the Pi">
+        <label class="md-nav__title" for="__nav_3_2">
+          <span class="md-nav__icon md-icon"></span>
+          Around the Pi
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bluetooth/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pair over Bluetooth
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../several-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Several controllers on one cable
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../play-on-a-tv/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Play your PC on a TV
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../play-in-a-browser/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Play your PC in a browser
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../set-up-at-the-display/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set up at the display
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../moving-and-recovery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Another network, a lost code
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_3" >
+      
+        <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" >
+          
+  
+  <span class="md-ellipsis">
+    Bring your setup
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Bring your setup">
+        <label class="md-nav__title" for="__nav_3_3">
+          <span class="md-nav__icon md-icon"></span>
+          Bring your setup
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../from-windows/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Coming from PadForge on Windows
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../steam-workshop-import/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Import a Steam config
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../profile-import/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Import from reWASD, DS4Windows and DSX
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../starter-profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Start from a starter profile
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_4" checked>
+      
+        <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" >
+          
+  
+  <span class="md-ellipsis">
+    Controls and profiles
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Controls and profiles">
+        <label class="md-nav__title" for="__nav_3_4">
+          <span class="md-nav__icon md-icon"></span>
+          Controls and profiles
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
+          
+  
+  <span class="md-ellipsis">
+    Motion aiming (Gyro)
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active" aria-current="page">
+        
+  
+  <span class="md-ellipsis">
+    Motion aiming (Gyro)
+  </span>
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-gyro-aiming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up gyro aiming
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Set up gyro aiming">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-the-mouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With the mouse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-the-right-stick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With the right stick
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#to-steer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        To steer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-card-shows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the card shows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motion-passthrough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion Passthrough
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calibration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sensitivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sensitivity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sensitivity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#horizontal-and-vertical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Horizontal and Vertical
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Units
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invert-pitch-y-invert-yaw-x-invert-roll-x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invert Pitch (Y), Invert Yaw (X), Invert Roll (X)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-world-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real-World Calibration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grip
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#engage-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engage gates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Engage gates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#easy-aim-threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Easy Aim Threshold
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#engage-stick-engage-direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engage Stick / Engage Direction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aim-engage-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aim Engage Button
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#engage-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engage Mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gyro-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gyro On
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#response-shaping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response Shaping
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Response Shaping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#acceleration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceleration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-curve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Curve
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference frames
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motion-steering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion Steering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gyro-tilt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gyro Tilt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pitch-and-roll-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pitch and Roll Simulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compass
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#macro-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Macro control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output routing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rate-versus-tilt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rate versus tilt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pairs-of-joy-cons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pairs of Joy-Cons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pairing-with-flick-stick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pairing with Flick Stick
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-mapping-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-mapping tuning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gyro-in-an-imported-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gyro in an imported profile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-settings-belong-to" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the settings belong to
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reset-buttons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reset buttons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#suggested-starting-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suggested starting points
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-something-is-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If something is off
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-has-been-tried" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What has been tried
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../macros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Macros
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shift-layers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Shift Layers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../menus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Menus
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Profiles
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../steering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steering with any stick
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../accessibility/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Screen readers and the keyboard
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_5" >
+      
+        <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" >
+          
+  
+  <span class="md-ellipsis">
+    Phones and other PCs
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Phones and other PCs">
+        <label class="md-nav__title" for="__nav_3_5">
+          <span class="md-nav__icon md-icon"></span>
+          Phones and other PCs
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Phone as a controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-link/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Link
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../features/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Features
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0" aria-label="Pages of Features">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Features">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Features
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/remote-play/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Play
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_3" >
+      
+        <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    On the page
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="On the page">
+        <label class="md-nav__title" for="__nav_4_3">
+          <span class="md-nav__icon md-icon"></span>
+          On the page
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/the-page/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Page
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/home/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/devices/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/controller-slots/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Slots
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/virtual-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Virtual Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/network/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Network
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/settings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/themes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Themes
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/updates/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Updates
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/controller-database/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Database
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/problem-recorder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Problem Recorder
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_4" >
+      
+        <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Mapping
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Mapping">
+        <label class="md-nav__title" for="__nav_4_4">
+          <span class="md-nav__icon md-icon"></span>
+          Mapping
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/mappings/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Button and Axis Mappings
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/visualization/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2D and 3D Visualization
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/stick-deadzones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Stick Deadzones
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/trigger-deadzones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Trigger Deadzones
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/input-precision/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Input Precision
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Test Controller and Replay
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_5" >
+      
+        <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Rumble and haptics
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Rumble and haptics">
+        <label class="md-nav__title" for="__nav_4_5">
+          <span class="md-nav__icon md-icon"></span>
+          Rumble and haptics
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/force-feedback/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Force Feedback
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/adaptive-triggers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adaptive Triggers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/impulse-triggers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Impulse Triggers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/bass-shakers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bass Shakers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_6" >
+      
+        <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Wheels and steering
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Wheels and steering">
+        <label class="md-nav__title" for="__nav_4_6">
+          <span class="md-nav__icon md-icon"></span>
+          Wheels and steering
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/wheel/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheels
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/wheel-centering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheel Centering
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/mouse-steering/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mouse Steering
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_7" >
+      
+        <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Motion and touch
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Motion and touch">
+        <label class="md-nav__title" for="__nav_4_7">
+          <span class="md-nav__icon md-icon"></span>
+          Motion and touch
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/touchpad/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touchpad
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/head-tracking/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Head Tracking
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/headset-motion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Headset Head Tracking
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/motion-server/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Motion Server
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_8" >
+      
+        <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Lights and sound
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Lights and sound">
+        <label class="md-nav__title" for="__nav_4_8">
+          <span class="md-nav__icon md-icon"></span>
+          Lights and sound
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/lighting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lighting
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/peripherals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mice, Keyboards and Vendor Rows
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/keyboard-screens/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboard Screens
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/controller-audio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller Audio
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_9" >
+      
+        <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    At the display
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="At the display">
+        <label class="md-nav__title" for="__nav_4_9">
+          <span class="md-nav__icon md-icon"></span>
+          At the display
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/the-display/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Display
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/overlays/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overlays
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/screen-overlay/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Screen Overlay
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/connection-overlays/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Connection Overlays
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/crosshair/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Crosshair
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/magnifier/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Magnifier
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/touch-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touch Controller
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4_10" >
+      
+        <label class="md-nav__link" for="__nav_4_10" id="__nav_4_10_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    More inputs
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="More inputs">
+        <label class="md-nav__title" for="__nav_4_10">
+          <span class="md-nav__icon md-icon"></span>
+          More inputs
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/nfc-tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    NFC Tags
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/voice-macros/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Voice Macros
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/midi-input/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MIDI Input
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/analog-keyboards/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analog Keyboards
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/bliss-box/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bliss-Box Adapters
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/flydigi-apex/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flydigi Apex Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/novint-falcon/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Novint Falcon
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/twitch-chat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Twitch Chat
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/game-telemetry/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Game Telemetry
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_5" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../devices/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0" aria-label="Pages of Devices">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_5">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/raspberry-pi/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Raspberry Pi Boards
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/supported/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Supported Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/dualshock-3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DualShock 3
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/ps-move/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PlayStation Move
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/spacemouse/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SpaceMouse
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devices/wii-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wii Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FAQ
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../reference/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Technical Reference
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0" aria-label="Pages of Technical Reference">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Technical Reference">
+        <label class="md-nav__title" for="__nav_8">
+          <span class="md-nav__icon md-icon"></span>
+          Technical Reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_2" >
+      
+        <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Architecture">
+        <label class="md-nav__title" for="__nav_8_2">
+          <span class="md-nav__icon md-icon"></span>
+          Architecture
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/architecture-overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Architecture Overview
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/windows-layer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Windows Layer
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/settings-and-files/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Settings and Files
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/logs-and-diagnostics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Logs and Diagnostics
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/build-and-publish/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Build and Publish
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_3" >
+      
+        <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Input and controllers
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Input and controllers">
+        <label class="md-nav__title" for="__nav_8_3">
+          <span class="md-nav__icon md-icon"></span>
+          Input and controllers
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/input-path/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Input Path
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/device-readers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Device Readers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/bluetooth-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bluetooth Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/virtual-controllers-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Virtual Controllers Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/usb-bridge-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    USB Bridge Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/device-outputs-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Outputs to Devices
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_4" >
+      
+        <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    The page and the display
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="The page and the display">
+        <label class="md-nav__title" for="__nav_8_4">
+          <span class="md-nav__icon md-icon"></span>
+          The page and the display
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-server-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Page Server Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/page-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Page’s Code
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/display-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Display Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_5" >
+      
+        <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Picture and sound
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Picture and sound">
+        <label class="md-nav__title" for="__nav_8_5">
+          <span class="md-nav__icon md-icon"></span>
+          Picture and sound
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/remote-play-receiver/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Remote Play Receiver
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/video-decoder-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Video Decoder Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sound-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sound Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_6" >
+      
+        <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Network and services
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Network and services">
+        <label class="md-nav__title" for="__nav_8_6">
+          <span class="md-nav__icon md-icon"></span>
+          Network and services
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/network-services-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Network Services Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/setup-network-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Setup Network Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/services-and-rights/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Services and Rights
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_7" >
+      
+        <label class="md-nav__link" for="__nav_8_7" id="__nav_8_7_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Card, installer and updates
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Card, installer and updates">
+        <label class="md-nav__title" for="__nav_8_7">
+          <span class="md-nav__icon md-icon"></span>
+          Card, installer and updates
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/card-image-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Card Image Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/installer-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installer Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/updates-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Updates and Recovery Internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+  </ul>
+  
+  <div class="pf-drawer-foot">
+    <a href="/">padforge.org</a>
+    <a href="/press/">Press</a>
+    <a href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/PadForge-Embedded/releases/latest">Download</a>
+  </div>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-gyro-aiming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up gyro aiming
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Set up gyro aiming">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-the-mouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With the mouse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-the-right-stick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With the right stick
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#to-steer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        To steer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-card-shows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the card shows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motion-passthrough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion Passthrough
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calibration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sensitivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sensitivity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sensitivity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#horizontal-and-vertical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Horizontal and Vertical
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Units
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invert-pitch-y-invert-yaw-x-invert-roll-x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invert Pitch (Y), Invert Yaw (X), Invert Roll (X)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-world-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real-World Calibration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grip
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#engage-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engage gates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Engage gates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#easy-aim-threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Easy Aim Threshold
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#engage-stick-engage-direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engage Stick / Engage Direction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aim-engage-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aim Engage Button
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#engage-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engage Mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gyro-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gyro On
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#response-shaping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response Shaping
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Response Shaping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#acceleration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceleration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-curve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Curve
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference frames
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motion-steering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion Steering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gyro-tilt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gyro Tilt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pitch-and-roll-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pitch and Roll Simulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compass
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#macro-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Macro control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output routing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rate-versus-tilt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rate versus tilt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pairs-of-joy-cons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pairs of Joy-Cons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pairing-with-flick-stick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pairing with Flick Stick
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-mapping-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-mapping tuning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gyro-in-an-imported-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gyro in an imported profile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-settings-belong-to" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the settings belong to
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reset-buttons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reset buttons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#suggested-starting-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suggested starting points
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-something-is-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If something is off
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-has-been-tried" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What has been tried
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+  <nav class="md-path" aria-label="Breadcrumb">
+    <ol class="md-path__list">
+      
+        
+        
+          <li class="md-path__item"><a href="../" class="md-path__link">Guides</a></li>
+        
+      
+        
+        
+          <li class="md-path__item"><span class="pf-path__group">Controls and profiles</span></li>
+        
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+<h1 id="gyro">Gyro<a class="headerlink" href="#gyro" title="Permanent link">¶</a></h1>
+<p class="pf-lede">Aim and steer by moving your controller, or pass its motion on to a game or an emulator.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#set-up-gyro-aiming">Set up gyro aiming</a></li><li><a href="#when-the-card-shows">When the card shows</a></li><li><a href="#motion-passthrough">Motion Passthrough</a></li><li><a href="#calibration">Calibration</a></li><li><a href="#sensitivity">Sensitivity</a></li><li><a href="#grip">Grip</a></li><li><a href="#engage-gates">Engage gates</a></li><li><a href="#response-shaping">Response Shaping</a></li><li><a href="#reference-frames">Reference frames</a></li><li><a href="#motion-steering">Motion Steering</a></li><li><a href="#gyro-tilt">Gyro Tilt</a></li><li><a href="#pitch-and-roll-simulation">Pitch and Roll Simulation</a></li><li><a href="#compass">Compass</a></li><li><a href="#macro-control">Macro control</a></li><li><a href="#output-routing">Output routing</a></li><li><a href="#rate-versus-tilt">Rate versus tilt</a></li><li><a href="#pairs-of-joy-cons">Pairs of Joy-Cons</a></li><li><a href="#pairing-with-flick-stick">Pairing with Flick Stick</a></li><li><a href="#per-mapping-tuning">Per-mapping tuning</a></li><li><a href="#gyro-in-an-imported-profile">Gyro in an imported profile</a></li><li><a href="#what-the-settings-belong-to">What the settings belong to</a></li><li><a href="#reset-buttons">Reset buttons</a></li><li><a href="#suggested-starting-points">Suggested starting points</a></li><li><a href="#if-something-is-off">If something is off</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<figure class="pf-figure pf-figure--window" style="--ratio: 1.3993; --most: 1007px; --shot: 2264"><a aria-label="Open the picture: The Gyro card of a DualSense on the controller’s page. Motion Passthrough, Calibration and the two sensitivities stand over a horizon and the turning speeds of Pitch, Yaw and Roll. Below are the lines Grip, Engage, Response Shaping, Reference Frame, Motion Steering and Gyro Tilt." class="pf-zoom" href="../../images/gyro-card.webp"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../../images/gyro-card-800.avif 800w, ../../images/gyro-card-1600.avif 1600w" type="image/avif"/><img alt="" decoding="async" height="1618" src="../../images/gyro-card.webp" width="2264"/></picture></a><figcaption>The Gyro card of a DualSense on the controller’s page. Motion Passthrough, Calibration and the two sensitivities stand over a horizon and the turning speeds of Pitch, Yaw and Roll. Below are the lines Grip, Engage, Response Shaping, Reference Frame, Motion Steering and Gyro Tilt.</figcaption></figure>
+<p>The motion of your controller can go two ways, and both at once if you like:</p>
+<ul>
+<li>The game or an emulator reads the motion sensor of the virtual controller. PlayStation controllers have one, and so do most Nintendo ones. PadForge connects your controller’s sensor to it when you assign the controller, so there is nothing to set up. <a href="#motion-passthrough">Motion Passthrough</a> says what the game gets.</li>
+<li>PadForge turns the motion into the movement of a mouse or a stick. The game needs to know nothing about motion. Most of this guide is about that way.</li>
+</ul>
+<h2 id="set-up-gyro-aiming">Set up gyro aiming<a class="headerlink" href="#set-up-gyro-aiming" title="Permanent link">¶</a></h2>
+<h3 id="with-the-mouse">With the mouse<a class="headerlink" href="#with-the-mouse" title="Permanent link">¶</a></h3>
+<p>Use this way when the game accepts a mouse. The pointer follows how far you turn the controller, even in a fast flick.</p>
+<ol>
+<li>Add a virtual controller of the type <strong>Keyboard + Mouse</strong> and assign your controller to it too. <a href="../several-controllers/#add-a-keyboard-and-a-mouse">Add a keyboard and a mouse</a> has the steps and says what fits beside it on the cable.</li>
+<li>Open the page of this virtual controller, go to <strong>Keys &amp; Mouse</strong> and click <strong>List</strong>. Open the row <strong>Mouse X</strong> and pick <strong>Gyro Yaw</strong> as its source. On <strong>Mouse Y</strong>, pick <strong>Gyro Pitch</strong>.</li>
+<li>On the same page, go to <strong>Motion &amp; Touch</strong> and open <strong>Engage</strong> on the card <strong>Gyro</strong>. Pick a button at <strong>Aim Engage Button</strong>, for example the left trigger. The gyro now moves the pointer only while you hold it.</li>
+</ol>
+<p>Turn the controller to the left, and the pointer goes left. Raise its front, and the pointer goes up.</p>
+<h3 id="with-the-right-stick">With the right stick<a class="headerlink" href="#with-the-right-stick" title="Permanent link">¶</a></h3>
+<p>Use this way for a game that accepts only a controller.</p>
+<ol>
+<li>Open the page of your virtual controller, go to <strong>Mappings</strong> and click <strong>List</strong>. Open the row <strong>Right Stick X</strong>, click <strong>Add Source</strong> and pick <strong>Gyro Yaw</strong>. On an Xbox or a PlayStation controller the row is in the group <strong>Right Stick</strong>, which starts folded. On most Extended ones it is called <strong>Stick 2 X</strong>.</li>
+<li>On <strong>Right Stick Y</strong>, add <strong>Gyro Pitch</strong> and turn on its <strong>Invert</strong>. Raising the front then looks up.</li>
+<li>Go to <strong>Motion &amp; Touch</strong> and pick an <strong>Aim Engage Button</strong> as above.</li>
+</ol>
+<p>The stick keeps working, and the stronger of the two counts at each moment. The starter profile <a href="../starter-profiles/#gyro-aim-engages-on-the-left-trigger">Gyro Aim</a> has all of this ready on an Xbox controller.</p>
+<p>A stick follows your hands less closely than the mouse. At 1.00× it is at its end when you turn the controller at 500° a second, and the game decides how fast the view then turns. Slow turns can get lost in two places:</p>
+<ul>
+<li>The deadzone on the <a href="../../features/stick-deadzones/">stick’s card</a> counts for the gyro as well. At a deadzone of 10%, turns below about 50° a second do nothing at 1.00×.</li>
+<li>Many games ignore the first part of a stick’s travel. <a href="../../features/stick-deadzones/#anti-deadzone">Anti-Deadzone X and Y</a> on the same card start the output above that part.</li>
+</ul>
+<h3 id="to-steer">To steer<a class="headerlink" href="#to-steer" title="Permanent link">¶</a></h3>
+<p>Put <strong>Gyro Tilt X</strong> on <strong>Left Stick X</strong> in the same way. The stick then follows how far you tilt the controller to the side. Set <strong>Full Tilt Range</strong> under <a href="#gyro-tilt">Gyro Tilt</a> to 45° to begin with. <a href="../steering/">Steering</a> has the other ways to steer.</p>
+<hr/>
+<h2 id="when-the-card-shows">When the card shows<a class="headerlink" href="#when-the-card-shows" title="Permanent link">¶</a></h2>
+<p>Open the page of the virtual controller and go to <strong>Motion &amp; Touch</strong>. The card <strong>Gyro</strong> is there when the device picked under <strong>Driven by</strong> has a gyroscope or an accelerometer. <a href="../../features/devices/#gyroscope">Devices</a> shows both under <strong>Test Inputs</strong>. A DualSense, a DualShock 4, the Pro Controllers and Joy-Cons of the Switch and the Switch 2, a Steam Controller and <a href="../web-controller/#phone-motion">a phone with the Web Controller</a> have them. <a href="../../features/headset-motion/">Some Sony headphones</a> have a gyroscope alone.</p>
+<p>The live view shows what arrives now, after the calibration and the grip and before the other settings. The three numbers are degrees a second:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="" style='--c2:"The movement";--c3:"A plus sign means"'>
+<thead>
+<tr>
+<th></th>
+<th>The movement</th>
+<th>A plus sign means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pitch</strong></td>
+<td>The front of the controller goes up or down</td>
+<td>Up</td>
+</tr>
+<tr>
+<td><strong>Yaw</strong></td>
+<td>The controller turns flat, like a plate on a table</td>
+<td>To the left</td>
+</tr>
+<tr>
+<td><strong>Roll</strong></td>
+<td>The controller leans to one side, like a steering wheel</td>
+<td>To the left</td>
+</tr>
+</tbody>
+</table></div>
+<p>The horizon and <strong>Live Accelerometer</strong> come from the accelerometer, in g. A controller that lies still reads about 1 g on the axis that points up.</p>
+<p>A device with an accelerometer and no gyroscope, such as a Wii Remote without Motion Plus, cannot measure turning. Its card has only the horizon, <strong>Live Accelerometer</strong>, <strong>Grip</strong>, <strong>Motion Steering</strong> and <strong>Gyro Tilt</strong>.</p>
+<h2 id="motion-passthrough">Motion Passthrough<a class="headerlink" href="#motion-passthrough" title="Permanent link">¶</a></h2>
+<p>This choice decides what a game, an emulator or the <a href="../../features/motion-server/">Motion Server</a> gets from the gyro:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Choice</th>
+<th>What the game gets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Raw</strong></td>
+<td>The motion with the calibration and the grip. The default.</td>
+</tr>
+<tr>
+<td><strong>Tuned</strong></td>
+<td>The motion after your settings on this card: the engage gates, the reference frame, smoothing, deadzone, sensitivities, inverts, curve and acceleration</td>
+</tr>
+</tbody>
+</table></div>
+<p>Leave it at <strong>Raw</strong> when the game has gyro settings of its own, and for every emulator. An emulator adds up how far the controller has turned. <strong>Tuned</strong> takes the deadzone, 3° a second by default, off every turn, and the emulated controller drifts away from the one in your hand.</p>
+<p>The accelerometer is never tuned. With <strong>Player</strong> or <strong>World</strong> as the reference frame, the tuned motion has no roll. Your mappings to a mouse or a stick always use the settings of this card, whatever you pick here.</p>
+<p>PlayStation and Nintendo controllers pass the motion on, and so do the Valve and SInput presets of an Extended controller. <a href="../../features/mappings/#motion-sources">Motion sources</a> has the rows and names the presets that lack it.</p>
+<h2 id="calibration">Calibration<a class="headerlink" href="#calibration" title="Permanent link">¶</a></h2>
+<p>A gyro at rest rarely reads zero, and without a correction the aim creeps. PadForge measures the error by itself. When you assign a controller that it has not measured yet, it reads the sensor for 1.5 seconds. If the controller moves meanwhile, it tries again after 15 seconds, three times in all. So put a new controller down for a moment.</p>
+<p>If the aim creeps later, put the controller on a table and press <strong>Calibrate Gyro</strong>. The line below says <em>Calibrating… hold still</em> and then the time of the last calibration. <em>Couldn’t calibrate. Set the controller down and try again.</em> means that the controller moved. <strong>Reset Calibration</strong> deletes the measurement and starts the automatic one again.</p>
+<ul>
+<li>Put both halves of a pair of Joy-Cons down. One press measures them both.</li>
+<li>A DualShock 3 needs the button once, because its error is often too large for the automatic measurement. The calibration belongs to that one controller, and a second DualShock 3 needs its own.</li>
+<li>On every other controller, PadForge refuses an error above about 8.6° a second, also with the button. If the message comes back although the controller lies still, its sensor is further off than that.</li>
+</ul>
+<h2 id="sensitivity">Sensitivity<a class="headerlink" href="#sensitivity" title="Permanent link">¶</a></h2>
+<h3 id="horizontal-and-vertical">Horizontal and Vertical<a class="headerlink" href="#horizontal-and-vertical" title="Permanent link">¶</a></h3>
+<div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--short pf-table--rows" data-long="2" style='--c2:"Works on";--c3:"Range";--c4:"Default"'>
+<thead>
+<tr>
+<th>Slider</th>
+<th>Works on</th>
+<th>Range</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Horizontal Sensitivity</strong></td>
+<td>Turning left and right and leaning, which is yaw and roll</td>
+<td>0.10× to 10.00×</td>
+<td>1.00×</td>
+</tr>
+<tr>
+<td><strong>Vertical Sensitivity</strong></td>
+<td>Raising and lowering the front, which is pitch</td>
+<td>0.10× to 10.00×</td>
+<td>1.00×</td>
+</tr>
+</tbody>
+</table></div>
+<p>They count for all gyro mappings of this controller on this virtual controller. The tilt sources do not use them.</p>
+<p>On the mouse, 1.00× moves the pointer by about 30 counts for each degree that you turn. A count is the smallest step that a mouse reports, and the game’s own mouse sensitivity decides how far the view goes with it. On a stick, 1.00× is a full push at 500° a second, and 2.00× gets there at 250°.</p>
+<p>The next three are under <strong>More</strong>.</p>
+<h3 id="units">Units<a class="headerlink" href="#units" title="Permanent link">¶</a></h3>
+<p><strong>Units</strong> offers <strong>Multiplier</strong> and <strong>Degrees per Screen Turn</strong>, and it changes nothing: the sliders always show the multiplier. The last two lines under <strong>More</strong> show the other unit, for example <code>≈ 360° per turn</code> at 1.00× and <code>≈ 144° per turn</code> at 2.50×. That is how far you turn the controller for one full turn of the view, in a game that turns once for 10,800 mouse counts.</p>
+<h3 id="invert-pitch-y-invert-yaw-x-invert-roll-x">Invert Pitch (Y), Invert Yaw (X), Invert Roll (X)<a class="headerlink" href="#invert-pitch-y-invert-yaw-x-invert-roll-x" title="Permanent link">¶</a></h3>
+<p>Each of these switches turns one direction around for all gyro mappings of this controller at once. The <strong>Invert</strong> of a source in <strong>Mappings</strong> does it for that source alone. With both on, they cancel each other. <strong>Gyro Horizontal (Yaw + Roll)</strong> follows the switch of yaw or of roll, whichever is faster at the moment.</p>
+<h3 id="real-world-calibration">Real-World Calibration<a class="headerlink" href="#real-world-calibration" title="Permanent link">¶</a></h3>
+<p>This is one more factor on both sensitivities, from 0 to 2, to fit the gyro to one game. 0, the default, and 1.00 change nothing. Turn the controller by a quarter turn and watch the view. If the view turned half as far, set 2.00. If it turned twice as far, set 0.50. For a larger difference, use the two sensitivities.</p>
+<h2 id="grip">Grip<a class="headerlink" href="#grip" title="Permanent link">¶</a></h2>
+<p>PadForge assumes that you hold the controller flat with its front toward the screen. If you hold it another way, open <strong>Grip</strong> and pick it at <strong>Held As</strong>:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th><strong>Held As</strong></th>
+<th>How you hold the controller</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pointing</strong></td>
+<td>Front toward the screen, buttons up. The default, and right for every ordinary gamepad.</td>
+</tr>
+<tr>
+<td><strong>Sideways, Face Up</strong></td>
+<td>Front end to the left, buttons up, like a Wii Remote that is used as a small gamepad</td>
+</tr>
+<tr>
+<td><strong>Wii Wheel, Face Toward You</strong></td>
+<td>Front end to the left, buttons toward you, as in the Wii Wheel</td>
+</tr>
+<tr>
+<td><strong>Upright</strong></td>
+<td>Front end to the ceiling, buttons toward you</td>
+</tr>
+</tbody>
+</table></div>
+<p>The choice turns the gyro, the accelerometer and the tilt together, for your mappings, for the virtual controller and for the <a href="../../features/motion-server/">Motion Server</a>. Turning left and right is <strong>Yaw</strong> in every hold, and steering with the wheel is <strong>Roll</strong>. In the two sideways holds the D-pad turns as well, so that up is up in your hands.</p>
+<p>After a change, hold the controller still for a moment. PadForge takes that position as the new center for <a href="#rate-versus-tilt">lean and tilt</a>. The calibration stays valid. A Nunchuk keeps its own direction, because the other hand holds it.</p>
+<h2 id="engage-gates">Engage gates<a class="headerlink" href="#engage-gates" title="Permanent link">¶</a></h2>
+<figure class="pf-figure pf-figure--window" style="--ratio: 2.8133; --most: 1100px; --shot: 2200"><a aria-label="Open the picture: The line Engage, open on the Gyro card. Aim Engage Button is set to the left trigger and Engage Mode to Hold, and the rows for Easy Aim Threshold, Engage Stick, Engage Direction, Gyro On and Re-Center When Gyro Turns On stand around them." class="pf-zoom" href="../../images/gyro-engage.webp"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../../images/gyro-engage-800.avif 800w, ../../images/gyro-engage-1600.avif 1600w" type="image/avif"/><img alt="" decoding="async" height="782" loading="lazy" src="../../images/gyro-engage.webp" width="2200"/></picture></a><figcaption>The line Engage, open on the Gyro card. Aim Engage Button is set to the left trigger and Engage Mode to Hold, and the rows for Easy Aim Threshold, Engage Stick, Engage Direction, Gyro On and Re-Center When Gyro Turns On stand around them.</figcaption></figure>
+<p>Without a gate the gyro is on all the time. The line <strong>Engage</strong> has three: <strong>Easy Aim Threshold</strong>, <strong>Aim Engage Button</strong> and <strong>Gyro On</strong>. The gyro is on while every gate that you set is open. The gates work on the turning sources and on the motion that <strong>Tuned</strong> passes on. <strong>Gyro Tilt</strong>, <strong>Gyro Lean</strong> and <strong>Motion Lean</strong> ignore them.</p>
+<h3 id="easy-aim-threshold">Easy Aim Threshold<a class="headerlink" href="#easy-aim-threshold" title="Permanent link">¶</a></h3>
+<p>Turns the gyro on while you push a stick. At 0%, the default, the gate is not used. From 1 to 100%, the gyro is on while the stick is pushed at least that far. The stick counts before its deadzone, so a light push that the game ignores can turn the gyro on.</p>
+<p>This works on every type of virtual controller. On one without that stick, PadForge goes by the stick of your own controller.</p>
+<p>If the gyro moves the same stick, its own movement counts too. The gyro then stays on after you let go of the stick, until you turn the controller slowly.</p>
+<h3 id="engage-stick-engage-direction">Engage Stick / Engage Direction<a class="headerlink" href="#engage-stick-engage-direction" title="Permanent link">¶</a></h3>
+<p><strong>Engage Stick</strong> is <strong>Right Stick</strong>, the default, <strong>Left Stick</strong> or <strong>Either Stick</strong>. They are the sticks of the virtual controller, as your mappings move them.</p>
+<p><strong>Engage Direction</strong> is <strong>Full</strong> at first, and every direction counts. <strong>Horizontal (X)</strong> and <strong>Vertical (Y)</strong> count one axis. <strong>Left (X-)</strong>, <strong>Right (X+)</strong>, <strong>Down (Y-)</strong> and <strong>Up (Y+)</strong> count one direction.</p>
+<h3 id="aim-engage-button">Aim Engage Button<a class="headerlink" href="#aim-engage-button" title="Permanent link">¶</a></h3>
+<p>Pick the button that turns the gyro on, or click the record button beside the list and press it on your controller. A trigger counts from half its travel. A virtual controller has one such button for the gyros of all its devices, and one <strong>Gyro On</strong>. If you set one for several devices, the first of them under <strong>Driven by</strong> counts.</p>
+<h3 id="engage-mode">Engage Mode<a class="headerlink" href="#engage-mode" title="Permanent link">¶</a></h3>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th><strong>Engage Mode</strong></th>
+<th>The gyro is on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hold</strong></td>
+<td>While you hold the button. The default.</td>
+</tr>
+<tr>
+<td><strong>Toggle</strong></td>
+<td>From one press to the next. It is off after a start of the Pi and after a change of the profile.</td>
+</tr>
+<tr>
+<td><strong>Release to Aim</strong></td>
+<td>While you do not hold the button. Hold it to bring the controller back to the middle without moving the view, as you lift a mouse.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without an <strong>Aim Engage Button</strong> the mode does nothing and the gyro is on.</p>
+<h3 id="gyro-on">Gyro On<a class="headerlink" href="#gyro-on" title="Permanent link">¶</a></h3>
+<p>This gate can be different on each <a href="../shift-layers/">shift layer</a>.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th><strong>Gyro On</strong></th>
+<th>The gyro is on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Always On</strong></td>
+<td>All the time. The default.</td>
+</tr>
+<tr>
+<td><strong>While Held</strong></td>
+<td>While you hold the buttons</td>
+</tr>
+<tr>
+<td><strong>While Not Held</strong></td>
+<td>While you do not hold them</td>
+</tr>
+<tr>
+<td><strong>Toggle on Each Press</strong></td>
+<td>From one press to the next, and off at first</td>
+</tr>
+<tr>
+<td><strong>Same as Base</strong></td>
+<td>As on Base. Only shift layers offer it, and they start with it.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three choices that use buttons show the list <strong>Gyro On Buttons</strong>. Check the buttons there. <strong>Needs</strong> says whether <strong>Any Button</strong> of them is enough or <strong>Every Button</strong> has to be held. A press counts on any controller that drives this virtual controller. With no button checked, the gyro is always on.</p>
+<p>If the virtual controller has shift layers, <strong>Layer</strong> picks the one whose <strong>Gyro On</strong>, <strong>Gyro On Buttons</strong> and <strong>Needs</strong> you see. Each layer remembers its own toggle.</p>
+<p><strong>Re-Center When Gyro Turns On</strong> is off by default. It takes the way you hold the controller as the new center of <strong>Gyro Tilt</strong> and <strong>Gyro Lean</strong> each time the gyro turns on. A stick that <strong>Motion Lean</strong> steers keeps its center.</p>
+<h2 id="response-shaping">Response Shaping<a class="headerlink" href="#response-shaping" title="Permanent link">¶</a></h2>
+<div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--short pf-table--rows" data-long="2" style='--c3:"Range";--c4:"Default"'>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Range</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Deadzone</strong></td>
+<td>Slower turning does nothing. It is subtracted from faster turning, so there is no jump at its edge.</td>
+<td>0 to 30° a second</td>
+<td>3°</td>
+</tr>
+<tr>
+<td><strong>Tightening</strong></td>
+<td>Below this speed the gyro is averaged, which takes out the trembling of your hands.</td>
+<td>0 to 30° a second</td>
+<td>3°</td>
+</tr>
+<tr>
+<td><strong>Smoothing Threshold</strong></td>
+<td>Above this speed nothing is averaged, so fast turns stay precise. Between the two, PadForge blends.</td>
+<td>0 to 30° a second</td>
+<td>8°</td>
+</tr>
+<tr>
+<td><strong>Smoothing Window</strong></td>
+<td>How long the average is. Longer is calmer and slower to follow.</td>
+<td>10 to 200 ms</td>
+<td>50 ms</td>
+</tr>
+<tr>
+<td><strong>Acceleration</strong></td>
+<td>Strengthens fast turns more than slow ones</td>
+<td>0 to 5</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Output Curve</strong></td>
+<td>Bends the response</td>
+<td>Five curves</td>
+<td><strong>Linear</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>With <strong>Tightening</strong> and <strong>Smoothing Threshold</strong> at 0, nothing is averaged. The order is smoothing, deadzone, sensitivity, curve, acceleration.</p>
+<h3 id="acceleration">Acceleration<a class="headerlink" href="#acceleration" title="Permanent link">¶</a></h3>
+<p>The gyro is multiplied by <code>1 + Acceleration × speed / 500</code>, with the speed in degrees a second at 1.00×. At 2, a turn of 50° a second becomes 1.2 times as strong, and one of 500° a second 3 times.</p>
+<h3 id="output-curve">Output Curve<a class="headerlink" href="#output-curve" title="Permanent link">¶</a></h3>
+<p>All five curves agree at 500° a second at 1.00×. They differ below that:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th><strong>Output Curve</strong></th>
+<th>At 50° a second, compared with <strong>Linear</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Relaxed</strong></td>
+<td>About 3 times</td>
+</tr>
+<tr>
+<td><strong>Wide</strong></td>
+<td>About a third</td>
+</tr>
+<tr>
+<td><strong>Aggressive</strong></td>
+<td>A tenth</td>
+</tr>
+<tr>
+<td><strong>Extra Wide</strong></td>
+<td>About a thirtieth</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reference-frames">Reference frames<a class="headerlink" href="#reference-frames" title="Permanent link">¶</a></h2>
+<p>The line <strong>Reference Frame</strong> has one row, <strong>Space</strong>. It decides what counts as left, right, up and down:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th><strong>Space</strong></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Local</strong></td>
+<td>Goes by the controller itself, so the directions tilt with your hands. The default.</td>
+</tr>
+<tr>
+<td><strong>Player</strong></td>
+<td>Takes left and right from the room. Turning to the left is left, also with the front raised. Up and down stays the controller’s own.</td>
+</tr>
+<tr>
+<td><strong>World</strong></td>
+<td>Takes up and down from the room as well. Up and down fades out when the controller lies on its side.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Try <strong>Player</strong> if the view runs slanted while you hold the controller at an angle. With <strong>Player</strong> and <strong>World</strong>, PadForge takes a few seconds to follow when you change how you hold it, and the source <strong>Gyro Roll</strong> does nothing.</p>
+<h2 id="motion-steering">Motion Steering<a class="headerlink" href="#motion-steering" title="Permanent link">¶</a></h2>
+<p>The source <strong>Motion Lean</strong> steers when you tilt the controller like a wheel. This line has its settings, <strong>Lean Inner Deadzone</strong>, <strong>Lean Outer Deadzone</strong> and <strong>Controller Orientation</strong>. <a href="../steering/#motion-lean">Steering</a> explains them.</p>
+<h2 id="gyro-tilt">Gyro Tilt<a class="headerlink" href="#gyro-tilt" title="Permanent link">¶</a></h2>
+<p>The sources <strong>Gyro Tilt X</strong> and <strong>Gyro Tilt Y</strong> push a stick for as long as you hold the controller tilted.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--short pf-table--rows" data-long="2" style='--c3:"Range";--c4:"Default"'>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Range</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Full Tilt Range</strong></td>
+<td>The tilt that pushes the stick all the way</td>
+<td>1 to 90°</td>
+<td>25°</td>
+</tr>
+<tr>
+<td><strong>Tilt Deadzone</strong></td>
+<td>A tilt up to here does nothing. It is subtracted, so there is no jump at its edge.</td>
+<td>0 to 89°</td>
+<td>0°</td>
+</tr>
+</tbody>
+</table></div>
+<p>The center is the way you held the controller when PadForge first read it after it connected. A change of the profile or of the grip takes a new center, and so does the macro step <a href="../macros/#gyro-recenter">Gyro Recenter</a>.</p>
+<h2 id="pitch-and-roll-simulation">Pitch and Roll Simulation<a class="headerlink" href="#pitch-and-roll-simulation" title="Permanent link">¶</a></h2>
+<p>Only a DualShock 3 has this line. Its gyro measures turning to the left and right and nothing else. The switch on the line works out the other two from the accelerometer, for your mappings, for the virtual controller and for the Motion Server. It is off by default.</p>
+<p>An accelerometer cannot tell a push from a tilt. If you move the controller sideways without turning it, that reads as a short rotation. <strong>Simulation Smoothing</strong> sets how long the sensor is averaged, from 20 to 250 ms, 100 ms by default. Longer is steadier and slower to follow.</p>
+<p>In the holds <strong>Upright</strong> and <strong>Wii Wheel, Face Toward You</strong>, a DualShock 3 cannot measure turning left and right at all. <a href="../../devices/dualshock-3/">DualShock 3</a> has the rest about this controller.</p>
+<h2 id="compass">Compass<a class="headerlink" href="#compass" title="Permanent link">¶</a></h2>
+<p>Only a Joy-Con 2 has this line. PadForge reads its magnetometer. A gyro drifts slowly to one side, and the compass pulls the aim back.</p>
+<ol>
+<li>Open the line and press <strong>Calibrate Magnetometer</strong>.</li>
+<li>Turn the Joy-Con through all directions for about ten seconds, as if you drew figure eights. PadForge does not check that you reached them all.</li>
+<li>Press the button again. It now reads <strong>Finish Calibration</strong>.</li>
+<li>Turn on the switch on the line. It is off by default and does nothing without a calibration.</li>
+</ol>
+<p>The compass corrects left and right in your mappings while <strong>Held As</strong> is <strong>Pointing</strong> or <strong>Sideways, Face Up</strong>. It leaves out readings that something magnetic nearby disturbs. The motion that a game reads itself is not corrected.</p>
+<hr/>
+<h2 id="macro-control">Macro control<a class="headerlink" href="#macro-control" title="Permanent link">¶</a></h2>
+<p>Two steps of a <a href="../macros/">macro</a> work on the gyro:</p>
+<ul>
+<li><a href="../macros/#set-gyro-engaged"><strong>Set Gyro Engaged</strong></a> turns it on or off with <strong>Toggle</strong>, <strong>On</strong> or <strong>Off</strong>. It works beside the <strong>Aim Engage Button</strong>, and the gyro is on when either of the two says so. So pick a button first. Without one the gyro is on anyway, and the step changes nothing. <strong>Off</strong> ends only what a macro has turned on.</li>
+<li><a href="../macros/#gyro-recenter"><strong>Gyro Recenter</strong></a> takes the way you hold the controller now as the new center of <strong>Gyro Tilt</strong>, <strong>Gyro Lean</strong> and <strong>Motion Lean</strong>. It also levels what the rows <a href="../../features/mappings/#motion-pitch-yaw-and-roll">Motion Pitch, Yaw and Roll</a> have turned.</li>
+</ul>
+<p>A change of the profile turns off what a toggle or a macro has turned on.</p>
+<h2 id="output-routing">Output routing<a class="headerlink" href="#output-routing" title="Permanent link">¶</a></h2>
+<p>The card has no switch for the mouse or the stick. The rows in <strong>Mappings</strong> decide where the motion goes, and one source can stand on several rows. These are the directions without <strong>Invert</strong>:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--rows" data-long="" style='--c2:"You";--c3:"Mouse X, Mouse Y";--c4:"A stick"'>
+<thead>
+<tr>
+<th>Source</th>
+<th>You</th>
+<th><strong>Mouse X</strong>, <strong>Mouse Y</strong></th>
+<th>A stick</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gyro Yaw</strong></td>
+<td>turn to the left</td>
+<td>Left</td>
+<td>Left</td>
+</tr>
+<tr>
+<td><strong>Gyro Horizontal (Yaw + Roll)</strong></td>
+<td>turn to the left, holding it flat or upright</td>
+<td>Left</td>
+<td>Left</td>
+</tr>
+<tr>
+<td><strong>Gyro Pitch</strong></td>
+<td>raise the front</td>
+<td>Up</td>
+<td>Down</td>
+</tr>
+<tr>
+<td><strong>Gyro Roll</strong></td>
+<td>lean to the right</td>
+<td>Left</td>
+<td>Left</td>
+</tr>
+<tr>
+<td><strong>Gyro Tilt X</strong>, <strong>Gyro Lean X</strong>, <strong>Motion Lean</strong></td>
+<td>hold it leaned to the right</td>
+<td>Right</td>
+<td>Right</td>
+</tr>
+<tr>
+<td><strong>Gyro Tilt Y</strong>, <strong>Gyro Lean Y</strong></td>
+<td>hold the front raised</td>
+<td>Down</td>
+<td>Down</td>
+</tr>
+</tbody>
+</table></div>
+<p>If a direction is wrong for you, turn on <strong>Invert</strong> for that source in its row.</p>
+<p>When a gate closes, the stick goes back to the center and the pointer stands still. A tilt source moves the pointer at a speed, as a stick does. The gyro can also press a button or a key, at the source’s <a href="../../features/mappings/#axis-to-button-deadzone">Axis-to-Button Deadzone</a>. With <strong>Half</strong> on, one direction alone counts there: the front going up, a turn to the left or a lean to the right. <strong>Invert</strong> picks the other one.</p>
+<h2 id="rate-versus-tilt">Rate versus tilt<a class="headerlink" href="#rate-versus-tilt" title="Permanent link">¶</a></h2>
+<p>There are two kinds of sources:</p>
+<ul>
+<li><strong>Gyro Pitch</strong>, <strong>Gyro Yaw</strong>, <strong>Gyro Roll</strong> and <strong>Gyro Horizontal (Yaw + Roll)</strong> follow how fast you turn. When you stop, the stick goes back to the center and the view stays where it is. Use them to aim.</li>
+<li>The tilt sources follow how far the controller is tilted. The stick stays out as long as you hold the tilt. Use them to steer or to fly.</li>
+</ul>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="" style='--c2:"Full push";--c3:"Its settings"'>
+<thead>
+<tr>
+<th>Tilt source</th>
+<th>Full push</th>
+<th>Its settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gyro Tilt X</strong>, <strong>Gyro Tilt Y</strong></td>
+<td>At 25°</td>
+<td><a href="#gyro-tilt">Gyro Tilt</a></td>
+</tr>
+<tr>
+<td><strong>Gyro Lean X</strong>, <strong>Gyro Lean Y</strong></td>
+<td>At 90°</td>
+<td><strong>Sensitivity</strong> of the source in its row</td>
+</tr>
+<tr>
+<td><strong>Motion Lean</strong></td>
+<td>At 45°</td>
+<td><a href="#motion-steering">Motion Steering</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Gyro Tilt</strong> follows your hands at once on a controller with a gyroscope. <strong>Gyro Lean</strong> and <strong>Motion Lean</strong> are averaged for a long time and need several seconds to reach a new tilt.</p>
+<p>No tilt source follows turning to the left and right. Gravity stays the same when you turn a controller flat.</p>
+<p>Steam has the same two kinds. Its <em>Gyro to Joystick Camera</em> is a turning source on a stick, and its <em>Gyro to Joystick Deflection</em> is <strong>Gyro Tilt</strong>.</p>
+<h2 id="pairs-of-joy-cons">Pairs of Joy-Cons<a class="headerlink" href="#pairs-of-joy-cons" title="Permanent link">¶</a></h2>
+<p>The plain gyro sources read the average of both halves. <strong>Left Joy-Con Gyro Yaw</strong>, <strong>Right Joy-Con Gyro Yaw</strong> and their kin read one half. The settings of this card count for both halves. The numbers in the live view, and the motion that a game reads itself, come from the right half. <a href="../../devices/wii-controllers/#left-joy-con-motion">Left Joy-Con motion</a> has every source and says how to pass on the left half.</p>
+<h2 id="pairing-with-flick-stick">Pairing with Flick Stick<a class="headerlink" href="#pairing-with-flick-stick" title="Permanent link">¶</a></h2>
+<p><a href="../../features/stick-deadzones/#flick-stick">Flick Stick</a> turns the view with a stick and leaves up and down to the gyro. On a <strong>Keyboard + Mouse</strong> controller, put <strong>Flick Stick (Right Stick)</strong> on <strong>Mouse X</strong> and <strong>Gyro Pitch</strong> on <strong>Mouse Y</strong>. Add <strong>Gyro Yaw</strong> to <strong>Mouse X</strong> if the gyro is to aim to the sides as well. The two add up.</p>
+<h2 id="per-mapping-tuning">Per-mapping tuning<a class="headerlink" href="#per-mapping-tuning" title="Permanent link">¶</a></h2>
+<p>A gyro source has a <strong>Sensitivity</strong> of its own in its row, from 0.1 to 10. It is multiplied with the one on the card. Use it when one mapping should feel different from the others.</p>
+<p>Its <strong>Acceleration</strong>, from 0 to 5, comes on top of the card’s. On a mouse row leave it at 0 and use the card’s. The row’s own limits the pointer to the speed of 500° a second at 1.00×, and fast flicks fall short.</p>
+<h2 id="gyro-in-an-imported-profile">Gyro in an imported profile<a class="headerlink" href="#gyro-in-an-imported-profile" title="Permanent link">¶</a></h2>
+<p>Profiles from the <a href="../steam-workshop-import/#gyro">Steam Workshop</a> and from <a href="../profile-import/">other programs</a> bring their gyro along. The settings that belong to your controller, such as the deadzone and the button, move onto this card when you assign the controller. What you have changed there yourself stays. If the gyro of an imported profile does nothing, look at <strong>Engage</strong> first.</p>
+<h2 id="what-the-settings-belong-to">What the settings belong to<a class="headerlink" href="#what-the-settings-belong-to" title="Permanent link">¶</a></h2>
+<p>All settings of the card, the calibration too, belong to one device on one virtual controller, in the current profile. The same controller can feel different on a second virtual controller. If you take the controller off a virtual controller, its settings there are deleted, and a new assignment starts with the defaults.</p>
+<h2 id="reset-buttons">Reset buttons<a class="headerlink" href="#reset-buttons" title="Permanent link">¶</a></h2>
+<p>Each setting has a reset button of its own. <strong>Reset All</strong> stands on the card and on some of its lines:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th><strong>Reset All</strong> on</th>
+<th>What it puts back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The card</td>
+<td><strong>Motion Passthrough</strong>, the two sensitivities and everything under <strong>More</strong>. The calibration and the lines below stay.</td>
+</tr>
+<tr>
+<td><strong>Engage</strong></td>
+<td>All its rows, and <strong>Gyro On</strong> on every layer</td>
+</tr>
+<tr>
+<td><strong>Response Shaping</strong>, <strong>Motion Steering</strong>, <strong>Gyro Tilt</strong>, <strong>Pitch and Roll Simulation</strong></td>
+<td>All rows of that line</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="suggested-starting-points">Suggested starting points<a class="headerlink" href="#suggested-starting-points" title="Permanent link">¶</a></h2>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="" style='--c2:"Aiming with the mouse";--c3:"Aiming with the right stick"'>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Aiming with the mouse</th>
+<th>Aiming with the right stick</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Space</strong></td>
+<td><strong>Player</strong></td>
+<td><strong>Player</strong></td>
+</tr>
+<tr>
+<td><strong>Horizontal Sensitivity</strong></td>
+<td>1.00×</td>
+<td>2.50×</td>
+</tr>
+<tr>
+<td><strong>Vertical Sensitivity</strong></td>
+<td>1.00×</td>
+<td>1.50×</td>
+</tr>
+<tr>
+<td><strong>Deadzone</strong></td>
+<td>3°</td>
+<td>5°</td>
+</tr>
+<tr>
+<td><strong>Tightening</strong></td>
+<td>3°</td>
+<td>5°</td>
+</tr>
+<tr>
+<td><strong>Smoothing Threshold</strong></td>
+<td>8°</td>
+<td>12°</td>
+</tr>
+<tr>
+<td><strong>Acceleration</strong></td>
+<td>0</td>
+<td>0.50</td>
+</tr>
+<tr>
+<td><strong>Output Curve</strong></td>
+<td><strong>Linear</strong></td>
+<td><strong>Wide</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Change one value at a time and watch the view. <strong>Wide</strong> makes slow turns weaker. If they get lost in the game, pick <strong>Linear</strong>.</p>
+<h2 id="if-something-is-off">If something is off<a class="headerlink" href="#if-something-is-off" title="Permanent link">¶</a></h2>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The gyro moves nothing</td>
+<td>Look at <a href="#engage-gates">Engage</a>. Every gate that is set has to be open.</td>
+</tr>
+<tr>
+<td>The view creeps while the controller lies still</td>
+<td><a href="#calibration">Calibrate</a> the gyro</td>
+</tr>
+<tr>
+<td>A direction is wrong</td>
+<td>Turn on <strong>Invert</strong> for that source. See <a href="#output-routing">Output routing</a>.</td>
+</tr>
+<tr>
+<td>The view runs slanted</td>
+<td>Check <a href="#grip">Grip</a>, then try <strong>Player</strong> under <a href="#reference-frames">Reference frames</a></td>
+</tr>
+<tr>
+<td>Slow turns do nothing on a stick</td>
+<td>See <a href="#with-the-right-stick">With the right stick</a></td>
+</tr>
+<tr>
+<td>The controller in an emulator drifts away from yours</td>
+<td>Set <a href="#motion-passthrough">Motion Passthrough</a> to <strong>Raw</strong></td>
+</tr>
+<tr>
+<td>A tilt source rests off center</td>
+<td>Give a button a macro with <a href="../macros/#gyro-recenter">Gyro Recenter</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
+<p>On a Raspberry Pi 400, the settings of this card, the gyro sources and the two macro steps have run with a stand-in, a program that sends what a real controller is documented to send. PadForge measured the gyro of a real DualSense when it was added. Nobody has pressed <strong>Calibrate Gyro</strong> on a Pi yet, or aimed in a game through one with a real controller.</p>
+<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../../features/mappings/">Mappings</a>: all sources, and several of them on one row</li>
+<li><a href="../steering/">Steering</a>: steer by tilting the controller or with a stick</li>
+<li><a href="../../features/stick-deadzones/#flick-stick">Flick Stick</a>: turn the view with a flick of the stick</li>
+<li><a href="../../features/motion-server/">Motion Server</a>: send the motion to an emulator over the network</li>
+<li><a href="../../devices/wii-controllers/">Wii Controllers</a>: holds, the Nunchuk and the Joy-Cons</li>
+</ul>
+
+
+
+  <nav class="pf-next" aria-label="Previous and next page">
+    
+      <a class="pf-next__link pf-next__link--previous" href="../starter-profiles/" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">Start from a starter profile</span>
+      </a>
+    
+    
+      <a class="pf-next__link pf-next__link--next" href="../macros/" rel="next">
+        <span class="pf-next__way">Next</span>
+        <span class="pf-next__title">Macros</span>
+      </a>
+    
+  </nav>
+
+
+  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  <div class="pf-foot md-grid">
+    <div class="pf-foot__columns">
+      <div class="pf-foot__brand">
+        <img src="../../assets/images/mark.png" alt="" width="32" height="32">
+        <p>Any input. Any controller.<br>Any screen.</p>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul>
+          <li><a href="/">PadForge for Windows</a></li>
+          <li><a href="/embedded/">PadForge Embedded</a></li>
+          <li><a href="/specs.html">Specifications</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../../">Documentation</a></li>
+          <li><a href="../../">Embedded documentation</a></li>
+          <li><a href="../../faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a></li>
+          <li><a href="https://github.com/hifihedgehog/PadForge-Embedded/issues">Issues</a></li>
+          <li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li>
+          <li><a href="https://hidmaestro.org">HIDMaestro</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pf-foot__fine">
+      
+        <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Powered by <a href="https://hidmaestro.org">HIDMaestro</a>.</p>
+      
+        <p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p>
+      
+        <p>The 3D controllers in the pictures and films are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      
+        <p>All other product names and designs belong to their owners. None of these companies makes or endorses PadForge.</p>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+      
+    
+  </body>
+</html>
