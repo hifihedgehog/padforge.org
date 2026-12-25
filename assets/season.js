@@ -10,7 +10,7 @@
 (function () {
     "use strict";
 
-    var moves = document.documentElement.classList.contains("move");
+    var is = document.documentElement.classList, moves = is.contains("move") || is.contains("low");
     var DEEP = 0.085;        // the deepest the snow lies, as a share of the letters' size
     var FULL_IN = 75;        // seconds until it lies that deep
     var NONE = 1e5;          // the edge of a column without a letter

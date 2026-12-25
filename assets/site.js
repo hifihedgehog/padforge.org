@@ -5,10 +5,24 @@
     "use strict";
 
     var root = document.documentElement;
-    var moves = root.classList.contains("move");
+    var low = root.classList.contains("low"), moves = low || root.classList.contains("move");
 
     function all(q, from) { return [].slice.call((from || document).querySelectorAll(q)); }
     function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+    /* A stage that sticks has to hold all its words. In a window lower than
+       520 px, such as a phone on its side or a page enlarged four times, it
+       cannot, so html.low stands there in place of html.move and every scene
+       is still. The bars of a phone's browser come and go with the scroll:
+       a change of height as small as theirs alone changes nothing. */
+    var size = [innerWidth, innerHeight];
+    addEventListener("resize", function () {
+        if (!moves || innerWidth === size[0] && Math.abs(innerHeight - size[1]) < 120) return;
+        size = [innerWidth, innerHeight];
+        low = innerHeight < 520;
+        root.classList.toggle("low", low);
+        root.classList.toggle("move", !low);
+    });
 
     /* ── Header ───────────────────────────────────────────────────
        Clear over a page's first picture, away on the way down, back on
@@ -61,7 +75,7 @@
             return way <= 0 ? 1 : clamp((from - r.top) / way, 0, 1);
         }
         function lay() {
-            var on = near && (scrollY >= 1 || at > 0);
+            var on = near && !low && (scrollY >= 1 || at > 0);
             track.classList.toggle("past", !on && track.getBoundingClientRect().bottom <= 0);
             if (on === live) return;
             live = on;
@@ -76,7 +90,7 @@
             phases.forEach(function (p) { track.style.removeProperty(p.name); p.was = -1; });
             css = getComputedStyle(track);
             phases.forEach(function (p) { is[p.name.slice(2)] = parseFloat(css.getPropertyValue(p.name)); });
-            if (onStep) onStep(is, at);
+            if (onStep) onStep(is, at, low);
         }
         function draw() {
             lay();
@@ -129,7 +143,7 @@
         unfolded.forEach(function (d) { d.open = true; });
     });
     addEventListener("afterprint", function () {
-        root.classList.toggle("move", moves);
+        root.classList.toggle("move", moves && !low);
         unfolded.forEach(function (d) { d.open = false; });
     });
 

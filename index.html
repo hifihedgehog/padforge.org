@@ -35,7 +35,7 @@
    clock, or ?season=christmas and ?season=none at any time). */
 (function (c, d, asked) {
     var m = d.getMonth(), day = d.getDate();
-    c.add("js", matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "move");
+    c.add("js", matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : innerHeight < 520 ? "low" : "move");
     if (asked ? asked[1] === "christmas" : (m === 11 && day > 23) || (m === 0 && day < 7)) c.add("christmas");
 })(document.documentElement.classList, new Date(), /[?&]season=(\w+)/.exec(location.search));
 </script>

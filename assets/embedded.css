@@ -34,7 +34,7 @@
 }
 .eh-side { display: grid; gap: 20px; justify-items: start; max-width: 30rem; }
 .eh-side .t-lede { max-width: 21.5em; }
-@media (max-width: 900px) {
+@media (max-width: 900px) and (min-height: 520px), (max-width: 599px) {
     .eh { min-height: 640px; }
     .eh-art {
         --f: 205vw;
@@ -47,6 +47,24 @@
     .eh .t-hero { font-size: min(9.9vw, 5rem); }
     .eh-name { margin-bottom: 8px; }
     .eh-side { gap: 16px; max-width: 34rem; }
+}
+
+/* A phone's own bars leave its window 550 to 750 px. */
+@media (max-width: 480px) and (min-height: 520px) and (max-height: 760px) {
+    .eh { min-height: 540px; }
+    .eh-art { --f: max(172vw, min(205vw, 112svh)); top: calc(50svh - 27px - 0.62 * var(--f) * 9 / 16); }
+    .eh-copy { padding: calc(var(--sh-h) + 18px) 0 20px; }
+    .eh-side { gap: 14px; }
+}
+@media (max-width: 374px) { .eh-side .t-lede { font-size: 1rem; } }
+/* A phone on its side. */
+@media (max-height: 519px) and (min-width: 600px) {
+    .eh { height: max(100svh, 392px); min-height: 0; }
+    .eh .t-hero { font-size: clamp(1.875rem, 10.4svh, 3rem); }
+    .eh-name { margin-bottom: 4px; font-size: 1.125rem; }
+    .eh-copy { padding: calc(var(--sh-h) + 6px) 0 14px; }
+    .eh-side { gap: 10px; }
+    .eh-side .t-lede { max-width: 40vw; font-size: 1rem; line-height: 1.45; }
 }
 
 /* ── In and out ───────────────────────────────────────────────────── */

@@ -138,18 +138,20 @@ h3      { font-size: clamp(1.5rem, 2.2vw, 2.125rem); line-height: 1.12; letter-s
 main { display: block; }
 .home main { margin-top: calc(-1 * var(--sh-h)); }
 
-.film { position: relative; --way: 136svh; --copy: 0; --part: 0; --say: 1; --open: 1; --press: 1; --run: 1; --turn: 1; --more: 1; }
+.film { position: relative; --way: 136svh; --line: 0.62; --copy: 0; --part: 0; --say: 1; --open: 1; --press: 1; --run: 1; --turn: 1; --more: 1; }
 .move .film { height: calc(100svh + var(--way)); overflow-x: clip; }
 .move .film.live { --say: 0; --open: 0; --press: 0; --run: 0; --turn: 0; --more: 0; }
 
 .film-stage {
     /* --h: the headline's size. --copy-h: the room the words take at the
-       foot of the stage. --room: what is left for the picture. */
+       foot of the stage. --room: what is left for the picture. --seam-room
+       and --seam-mid are the hero's own for the line that takes over. */
     --h: clamp(2.5rem, min(6.2vw, 10svh), 7.25rem);
     --copy-h: calc(2.94 * var(--h) + 76px);
-    --room: max(260px, calc(100svh - var(--sh-h) - var(--copy-h)));
+    --room: max(130px, calc(max(100svh, 560px) - var(--sh-h) - var(--copy-h)));
     --mid: calc(var(--sh-h) + var(--room) / 2);
     --u: min(calc(var(--room) / 100), 0.44vw);
+    --seam-mid: var(--mid);
 }
 .move .film-stage { position: sticky; top: 0; height: 100svh; min-height: 560px; }
 .move .live .film-stage { overflow: clip; }
@@ -227,7 +229,7 @@ html:not(.move) .half-l { clip-path: none; }
     background: linear-gradient(var(--ember), #ffe2c8 22%, #fff3e6 50%, #ffe2c8 78%, var(--ember));
     box-shadow: 0 0 18px 3px rgba(255, 107, 44, 0.75), 0 0 80px 22px rgba(255, 107, 44, 0.28);
     opacity: calc(min(1, var(--part) * 8) * (1 - min(1, var(--open) * 3.2)));
-    transform: translateY(-50%) scaleY(calc(0.62 + 0.38 * var(--part)));
+    transform: translateY(calc((1 - var(--part)) * (var(--seam-mid) - var(--mid)) - 50%)) scaleY(calc(1 - (1 - var(--line)) * (1 - var(--part))));
 }
 
 /* ── The four screens ─────────────────────────────────────────────────
@@ -309,6 +311,7 @@ html:not(.move) .half-l { clip-path: none; }
     --to-x: 36;   /* where it goes when the others come */
     --to-y: 39;
     --up: 0.56;   /* its size upright, against its size on its side */
+    --tall: 0.97; /* how much of the room it takes upright */
     --k: calc(var(--up) + (1 - var(--up)) * var(--turn));
     --s: calc(var(--k) * (1 - 0.6 * var(--more)));
     width: min(calc(176 * var(--u)), 90vw);
@@ -325,7 +328,7 @@ html:not(.move) .half-l { clip-path: none; }
 /* Upright it takes the room's height, whatever the window's shape. The
    tangent of an angle made from two lengths is their quotient. */
 @supports (scale: tan(atan2(1px, 1px))) {
-    .phone { --up: min(1.12, tan(atan2(var(--room) * 0.97, min(176 * var(--u), 90vw)))); }
+    .phone { --up: min(1.12, tan(atan2(var(--room) * var(--tall), min(176 * var(--u), 90vw)))); }
 }
 .phone-body { height: 100%; padding: 0.95%; border-radius: 7.05% / 14.8%; background: #000; }
 .phone .screen { height: 100%; border-radius: 6.2% / 13.1%; container-type: size; }
@@ -364,11 +367,19 @@ html:not(.move) .upright { display: none; }
     transform: translate(-50%, -50%);
 }
 
-@media (max-width: 900px) {
-    .film { --way: 150svh; }
+@media (max-width: 900px) and (min-height: 520px), (max-width: 599px) {
+    .film { --way: 150svh; --line: 0.5; }
     .film-stage {
-        --h: clamp(2.375rem, min(11.6vw, 6.6svh), 5rem);
-        --copy-h: calc(2.94 * var(--h) + 268px);
+        --h: clamp(2.125rem, min(11.6vw, 6.6svh), 5rem);
+        --words: 268px;
+        --copy-h: calc(2.94 * var(--h) + var(--words));
+        --u: min(calc(var(--room) / 100), 0.68vw);
+    }
+    /* The second half has fewer words, so its picture gets more room. */
+    .play {
+        --copy-h: calc(1.96 * var(--h) + 0.6 * var(--words));
+        --room: max(260px, calc(max(100svh, 560px) - var(--sh-h) - var(--copy-h)));
+        --mid: calc(var(--sh-h) + var(--room) / 2);
         --u: min(calc(var(--room) / 100), 0.68vw);
     }
     .film-copy { grid-template-columns: 1fr; gap: 16px; bottom: 28px; }
@@ -377,9 +388,12 @@ html:not(.move) .upright { display: none; }
     .tv     { --w: 122; --y: -20; }
     .laptop { --x: -39; --y: 27; --w: 74; }
     .tablet { --x: 45;  --y: 33; --w: 50; }
-    .phone  { --to-x: 12; --to-y: 55; --s: calc(var(--k) * (1 - 0.58 * var(--more))); }
-    /* Still, the four stand one below the other. */
-    .move .film:not(.live) .play { --u: min(calc(var(--room) / 172), 0.98vw); --mid: calc(var(--room) / 2 + 6 * var(--u)); }
+    .phone  { --to-x: 12; --to-y: 55; --tall: 0.91; --s: calc(var(--k) * (1 - 0.58 * var(--more))); }
+    /* Still, the four stand one below the other. What the scroll's way is
+       longer than they are is shared out above, between and below. */
+    .move .film:not(.live) .play { --u: min(calc(var(--room) / 172), 0.98vw); --free: calc((var(--room) - 172 * var(--u)) / 3); --mid: calc(var(--free) + 92 * var(--u)); }
+    .move .film:not(.live) .play-copy { bottom: calc(28px + var(--free)); }
+    html:not(.move) .play { --u: 0.98vw; --room: calc(178 * var(--u)); --mid: calc(92 * var(--u)); height: calc(var(--room) + var(--copy-h)); min-height: 0; }
     .film:not(.live) .tv     { --w: 96; --y: -62; }
     .film:not(.live) .laptop { --x: -14; --y: -11; --w: 68; }
     .film:not(.live) .tablet { --x: 21; --y: 28; --w: 52; }
@@ -389,11 +403,54 @@ html:not(.move) .upright { display: none; }
    buttons above keep one row. */
 .film-side, .eh-side { position: relative; }
 @media (max-width: 480px) {
+    .film-stage { --words: 288px; }
     .actions[data-hold] { gap: 8px; }
     .actions[data-hold] .btn { padding: 0 15px; font-size: 15px; }
     .actions[data-hold] .btn-hold { position: absolute; right: 0; bottom: 0; width: 40px; min-height: 40px; padding: 0; }
     /* Room for the button before the script puts it there. */
     .move .actions[data-hold] + .fine { padding-right: 48px; min-height: 40px; }
+}
+@media (max-width: 389px) {
+    .actions[data-hold] .btn { padding: 0 12px; font-size: 14px; }
+}
+/* A phone's own bars leave its window 660 to 750 px. */
+@media (max-width: 480px) and (max-height: 760px) {
+    .film-stage { --words: 264px; }
+    .film-copy { gap: 12px; bottom: 20px; }
+    .film-side { gap: 14px; }
+}
+@media (max-width: 340px) {
+    .film-stage { --words: 340px; }
+}
+
+/* ── A low window ─────────────────────────────────────────────────────
+   Lower than 520 px nothing sticks (html.low). On a phone on its side the
+   words of the first picture stand at its left. On a page enlarged four
+   times every picture stands above its words. */
+@media (max-height: 519px) and (min-width: 600px) {
+    .film-stage {
+        --h: clamp(1.875rem, 10.4svh, 3rem);
+        --copy-h: calc(1.96 * var(--h) + 96px);
+        --room: calc(540px - var(--sh-h) - var(--copy-h));
+        --u: min(calc(var(--room) / 100), 0.44vw);
+    }
+    .hero { height: max(100svh, 384px); min-height: 0; }
+    .hero .film-copy { right: 46%; bottom: 14px; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .film-side { gap: 10px; }
+    .film-side .t-lede { max-width: 46vw; font-size: 1rem; line-height: 1.45; }
+    .film-side .fine { font-size: 12.5px; }
+    .film-art { --frame: min(64vw, 176svh); left: 77%; top: calc(50% + 18px); }
+    .play { height: 540px; min-height: 0; }
+    .play-copy { grid-template-columns: max-content minmax(0, 27rem); bottom: 24px; gap: 24px 36px; }
+    .actions[data-hold] { gap: 8px; }
+    .actions[data-hold] .btn { min-height: 44px; padding: 0 clamp(11px, 1.9vw, 16px); font-size: clamp(0.875rem, 1.8vw, 0.9375rem); }
+    .actions[data-hold] .btn-hold { position: absolute; right: 0; bottom: 0; width: 40px; min-height: 40px; padding: 0; }
+    .low .actions[data-hold] + .fine { padding-right: 48px; min-height: 40px; }
+}
+@media (max-height: 519px) and (max-width: 599px) {
+    .film-stage { --room: 60vw; }
+    .hero { height: auto; min-height: 0; padding-top: calc(var(--sh-h) + var(--room)); }
+    .hero .film-copy { position: relative; left: auto; right: auto; bottom: auto; margin-inline: var(--gutter); padding-bottom: 24px; }
 }
 
 /* ── Three facts ──────────────────────────────────────────────────── */

@@ -60,13 +60,13 @@
         cap.style.setProperty("--a", ((ROAD[i % 80] * (1 - k) + ROAD[(i + 1) % 80] * k) / 40).toFixed(3));
     } });
 
-    PF.scene(film, function (is, at) {
+    PF.scene(film, function (is, at, still) {
         now = is;
         hero.classList.toggle("film-off", now.part >= 1);
         play.classList.toggle("film-off", now.part <= 0 && now.say <= 0);
-        loop.want(at < 0.012);
-        race.want(at > 0.03);
-        padRace.want(at > 0.25);
+        loop.want(still || at < 0.012);
+        race.want(still || at > 0.03);
+        padRace.want(still || at > 0.25);
         /* Words that do not show take no click. */
         heroCopy.style.pointerEvents = now.copy > 0.6 ? "none" : "";
         playCopy.style.pointerEvents = now.say < 0.4 ? "none" : "";
@@ -74,6 +74,7 @@
     /* The Tab key reaches the words of both halves, and the shot goes to
        where they show. */
     if (PF.moves) film.addEventListener("focusin", function (e) {
+        if (!document.documentElement.classList.contains("move")) return;
         var live = film.classList.contains("live"), to = -1;
         if (heroCopy.contains(e.target) && live && now.copy > 0.1) to = 0;
         if (playCopy.contains(e.target) && !(live && now.say > 0.9)) to = 0.5;
