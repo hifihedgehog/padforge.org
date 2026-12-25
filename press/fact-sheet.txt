@@ -336,8 +336,9 @@ padforge-embedded/padforge-embedded-first-page.jpg: The first page on the displa
 padforge-embedded/padforge-embedded-magnifier.jpg: PadForge over the game. On its own
   display the Pi draws PadForge's magnifier, crosshair and the name of a shift layer over
   the PC's picture. 3840 x 2160 JPEG. Credit: PadForge.
-padforge-embedded/padforge-embedded-film-still.jpg: From the film. The Raspberry Pi 400 in
-  the light of the opened gift. 1920 x 1080 JPEG. Credit: PadForge.
+padforge-embedded/padforge-embedded-film-still.jpg: From the film. Light runs from a
+  DualSense into a Raspberry Pi 400 and out along the cable to the PC. 1920 x 1080 JPEG.
+  Credit: PadForge.
 
 
 LOGO AND ICON
