@@ -36,8 +36,8 @@ PADFORGE 7, THE FACTS
 
 Version: 7.0.0. December 25, 2026.
 Price: Free. No paid version, no ads, no account, no telemetry.
-Runs on: Windows 10 and 11 on x64, Windows 11 on ARM64. One program file that asks for
-  administrator rights when it starts.
+Runs on: Windows 10 and 11 on x64, Windows 11 on ARM64. A zip of 280 MB with one program
+  file, which asks for administrator rights when it starts.
 Remote Play: The PC's screen and sound in a browser. A pad on the screen, a connected
   controller, touch, mouse and keyboard work on the PC. It is off until somebody turns it
   on, and the PC asks before a new device sees anything.
@@ -153,8 +153,9 @@ PADFORGE EMBEDDED, THE FACTS
 
 Version: 7.0.0, the first release. December 25, 2026, built from the code of PadForge 7.
 Price: Free. No subscription, no account, no telemetry.
-Made for: Raspberry Pi 4 Model B, 400, 5, 500 and 500+. One image for all of them.
-  Raspberry Pi Imager 2.0.11 or newer writes it to the card.
+Made for: Raspberry Pi 4 Model B, 400, 5, 500 and 500+, with 2 GB of memory or more. One
+  image for all of them, about 0.7 GB. Raspberry Pi Imager 2.0.11 or newer writes it to
+  the card.
 Also needed: A microSD card of 16 GB or more and a USB-C cable that carries data. The PC's
   port powers the Pi through the same cable.
 On the PC: Nothing is installed. Windows 11 found each type below with drivers of its own.
@@ -171,11 +172,13 @@ Setup: On a web page from the Pi, in 112 languages. Or at a display with a contr
   hand. No keyboard and no terminal.
 Remote Play: A PC's games on a display at the Pi, up to 1080p and 75 frames a second. With
   PadForge 7 on the PC, in one home network. The 4 Model B and the 400 decode HEVC and
-  H.264, the 5, 500 and 500+ HEVC alone.
+  H.264. The 5, 500 and 500+ decode HEVC alone, so the PC's graphics card has to encode
+  it.
 Without the image: Installs on Debian 13 and the 64-bit Raspberry Pi OS based on it.
 License: CC BY-NC-SA 4.0. The source code is on GitHub.
-Power: At a Raspberry Pi 5 or 500 with several controllers on cables, a USB hub with its
-  own power supply. On a PC's port these boards give all their USB ports together 600 mA.
+Power: By their numbers, a 4 Model B and a 400 on a PC's port feed two controllers on
+  cables, a 5, 500 and 500+ one. For more, use Bluetooth or a USB hub with its own power
+  supply.
 Display: Optional, by an HDMI cable with a micro HDMI plug at the Pi's end.
 Updates: The Pi looks for new releases and offers them in Settings. Settings, profiles and
   the access code stay.
