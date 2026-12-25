@@ -265,24 +265,24 @@ To watch and to download: https://padforge.org/press/#film
 
 PICTURES OF PADFORGE 7
 
-The room and the controllers are renderings, the others are screenshots. The race on the
-screens is PadForge's own film.
+The room and the controllers are renderings. The others show the program's own pages. The
+race on the screens is PadForge's own film.
 
 padforge-7/padforge-7-four-screens.jpg: One game on four screens. A rendering of the same
   race on a TV, a laptop, a tablet and a phone. Up to four devices can watch one PC at a
   time. 1920 x 1080 JPEG. Credit: PadForge.
-padforge-7/padforge-7-remote-play-phone.jpg: Remote Play on a phone. A game from the PC in
-  the phone's browser, with the standard pad over the picture. 2622 x 1206 JPEG. Credit:
+padforge-7/padforge-7-remote-play-phone.jpg: Remote Play on a phone. Remote Play in a
+  phone's browser, with the standard pad over the picture. 2402 x 1082 JPEG. Credit:
   PadForge.
 padforge-7/padforge-7-remote-play-page.jpg: The Remote Play page. The QR code and the
-  address that a phone opens, and the devices that may watch. 2560 x 1528 JPEG. Credit:
+  address that a phone opens, and what each device may do. 2560 x 1528 JPEG. Credit:
   PadForge. Theme picture: SEGA, CC BY 3.0.
 padforge-7/padforge-7-allow-card.jpg: The PC asks first. Nobody sees anything before
   somebody presses Allow on the PC. After a minute without an answer it is a no. 2560 x
   1528 JPEG. Credit: PadForge. Theme picture: SEGA, CC BY 3.0.
-padforge-7/padforge-7-another-pc.jpg: Another PC in a window. With PadForge 7 on two PCs,
-  one shows the other's screen and plays it with its own controllers. 2560 x 1528 JPEG.
-  Credit: PadForge. Theme picture: SEGA, CC BY 3.0.
+padforge-7/padforge-7-another-pc.jpg: Another PC in full screen. With PadForge 7 on two
+  PCs, one shows the other's screen and plays it with its own controllers. 2556 x 1438
+  JPEG. Credit: PadForge.
 padforge-7/padforge-7-seam.jpg: One controller becomes another. Half a white DualSense and
   half a dark steel Xbox controller, joined by molten metal. 3840 x 2160 JPEG. Credit:
   PadForge.
@@ -314,7 +314,7 @@ padforge-7/padforge-7-film-still.jpg: From the film. The molten line runs over t
 PICTURES OF PADFORGE EMBEDDED
 
 The pictures with a Raspberry Pi are renderings. The others show the program's own pages,
-menu and overlays.
+menu and overlays. The race on the screens is PadForge's own film.
 
 padforge-embedded/padforge-embedded-one-cable.jpg: Controllers go in, one cable comes out.
   A DualSense and an Xbox controller go into a Raspberry Pi 400. One USB-C cable runs from
