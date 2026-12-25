@@ -1,0 +1,15 @@
+Here's how to play one PC from another. PadForge shows it in a window. You're hearing a generated voice.
+
+PadForge runs on both PCs, and they are paired in Remote Link. On the other PC, Remote Play is on.
+
+On this PC, open Remote Play. On the card called Watch Another PC, click Watch.
+
+The other PC asks. Press Allow there, and its picture comes up in a window.
+
+Click the picture. Now your mouse and your keyboard work on the other PC, and so do the controllers you share over Remote Link.
+
+To get your mouse and keyboard back, press Control, Alt, Shift and Z.
+
+The bar has the sound and its volume. The gear opens Picture Settings, for the quality. Full Screen shows the picture alone.
+
+That's it. Find more guides at padforge.org.

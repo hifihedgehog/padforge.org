@@ -8,6 +8,16 @@ The game runs on your Windows PC. PadForge on the PC streams its screen and its 
 
 Do it next to the PC the first time, because the PC asks you twice. After that you can play wherever your Wi-Fi reaches.
 
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-embedded-your-pc-in-a-browser-poster.jpg"
+       aria-label="Video: your PC, in a browser, with PadForge Embedded 7.0.0">
+<source src="/assets/video/padforge-tutorial-embedded-your-pc-in-a-browser.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-embedded-your-pc-in-a-browser.vtt" default>
+</video>
+<figcaption>Remote Play on the Pi's page, Watch, the PC's picture on a phone, the pad on the screen, and the menu, shown in PadForge Embedded 7.0.0 in 54 seconds. Filmed from the program's own page. The controllers and the PC in it are simulated. The narration is a generated voice, with English captions. <a href="/assets/video/padforge-tutorial-embedded-your-pc-in-a-browser-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+
 ---
 
 ## What you need

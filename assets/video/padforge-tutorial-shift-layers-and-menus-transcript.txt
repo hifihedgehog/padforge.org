@@ -16,6 +16,6 @@ Click a cell's pencil to give it a name and an action. This one says Map.
 
 Open Action, and choose Controller Button. Then pick the button it presses: Back.
 
-With the pad in hand, hold the left shoulder for the layer, and push the right stick to open the menu. Point at a cell, and click the stick to fire it.
+On the pad, hold the left shoulder for the layer, and push the right stick to open the menu. Point at a cell, and click the stick to fire it.
 
 Find more guides at padforge.org.

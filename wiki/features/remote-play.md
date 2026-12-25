@@ -393,6 +393,16 @@ If the two PCs are paired in [Remote Link](../guides/remote-link.md), a controll
 
 ### In PadForge's own window
 
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-remote-play-pc-to-pc-poster.jpg"
+       aria-label="Video: one PC played from another, recorded live in PadForge 7.0.0">
+<source src="/assets/video/padforge-tutorial-remote-play-pc-to-pc.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-remote-play-pc-to-pc.vtt" default>
+</video>
+<figcaption>PadForge's own window for another PC: Watch on the Remote Play page, the other PC's picture, the keyboard and mouse given to it and taken back, the sound, the quality and the full screen, recorded live in PadForge 7.0.0 in 1 minute 7 seconds. Both PCs of the film ran on one computer. The race is our own. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="/assets/video/padforge-tutorial-remote-play-pc-to-pc-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+
 From here on, *your PC* is the one you sit at, and *the other PC* is the one you watch. The window needs this:
 
 - PadForge and its [engine](dashboard.md) run on both PCs, and the two are paired in [Remote Link](../guides/remote-link.md).

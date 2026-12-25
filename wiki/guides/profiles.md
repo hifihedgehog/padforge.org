@@ -9,12 +9,12 @@ Profiles can switch on their own when a game gains focus, from a controller-butt
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-profile-per-game-poster.jpg?v=2"
-       aria-label="Video: one profile per game, recorded live in PadForge 6.1.0">
-<source src="/assets/video/padforge-tutorial-profile-per-game.mp4?v=2" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-profile-per-game.vtt?v=2" default>
+       poster="/assets/video/padforge-tutorial-profile-per-game-poster.jpg?v=3"
+       aria-label="Video: one profile per game, recorded live in PadForge 7.0.0">
+<source src="/assets/video/padforge-tutorial-profile-per-game.mp4?v=3" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-profile-per-game.vtt?v=3" default>
 </video>
-<figcaption>Save As from the active profile's More menu, Character Map added with Add a Running Game, then Switch Profiles by Game loading the profile while Character Map is in front, recorded live in PadForge 6.1.0 in 1 minute 1 second. Character Map, started for the take, stands in for a game. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="/assets/video/padforge-tutorial-profile-per-game-transcript.txt?v=2">Read the transcript</a>.</figcaption>
+<figcaption>Save As from the active profile's More menu, Character Map added with Add a Running Game, then Switch Profiles by Game loading the profile while Character Map is in front, recorded live in PadForge 7.0.0 in 1 minute 2 seconds. The DualSense was simulated. Character Map, started for the take, stands in for a game. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="/assets/video/padforge-tutorial-profile-per-game-transcript.txt?v=3">Read the transcript</a>.</figcaption>
 </figure>
 
 ---

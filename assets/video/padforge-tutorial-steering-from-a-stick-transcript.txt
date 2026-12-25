@@ -10,6 +10,6 @@ Wind Power curves the output. Ease off the stick, and the wheel unwinds toward c
 
 Angle to Axis is the other mode, for X or for Y. The stick's angle sets that axis directly, and letting go drops it to center.
 
-With the pad in hand, turn the stick in circles to steer.
+Now turn the stick in circles to steer.
 
 Find more guides at padforge.org.

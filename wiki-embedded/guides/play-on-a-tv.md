@@ -8,6 +8,16 @@ The game runs on your PC, in whatever room the PC is. PadForge on the PC streams
 
 The first time, somebody has to press a button at the PC twice. It goes best with one person at the TV and one at the PC. After that you only pick the PC on the TV.
 
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-embedded-your-pc-on-your-tv-poster.jpg"
+       aria-label="Video: your PC, on your TV, with PadForge Embedded 7.0.0">
+<source src="/assets/video/padforge-tutorial-embedded-your-pc-on-your-tv.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-embedded-your-pc-on-your-tv.vtt" default>
+</video>
+<figcaption>The list of PCs, the question on the PC, the game's picture, the menu over it with the quality, and Stop, shown in PadForge Embedded 7.0.0 in 56 seconds. Drawn by the program itself, no display was filmed. The controller and the PC are simulated. The narration is a generated voice, with English captions. <a href="/assets/video/padforge-tutorial-embedded-your-pc-on-your-tv-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+
 ---
 
 ## What you need

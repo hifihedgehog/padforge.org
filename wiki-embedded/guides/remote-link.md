@@ -13,6 +13,16 @@ Both work at the same time, and the Pi can be linked with several PCs and Pis at
 
 The computer on the USB cable needs none of this. To see the PC's picture as well, go on with [Remote Play](../features/remote-play.md), which uses the same pairing.
 
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-embedded-remote-link-poster.jpg"
+       aria-label="Video: link the Pi with your PC, with PadForge Embedded 7.0.0">
+<source src="/assets/video/padforge-tutorial-embedded-remote-link.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-embedded-remote-link.vtt" default>
+</video>
+<figcaption>Remote Link turned on, the PC picked, the six digits compared, the pairing, and a controller of the other side given to a virtual controller, shown in PadForge Embedded 7.0.0 in 57 seconds. Filmed from the program's own page. The controllers and the PC in it are simulated. The narration is a generated voice, with English captions. <a href="/assets/video/padforge-tutorial-embedded-remote-link-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+
 ---
 
 ## What comes back

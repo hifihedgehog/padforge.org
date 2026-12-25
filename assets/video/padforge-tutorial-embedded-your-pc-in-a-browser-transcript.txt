@@ -1,0 +1,15 @@
+The Pi's page can show your PC's screen, on a phone, a tablet or a laptop. You're hearing a generated voice.
+
+On the Pi's page, open Extras, and then Remote Play. It says which PC is ready. Press Watch.
+
+A new tab opens, and the PC asks. Press Allow there.
+
+The picture starts by itself. Turn the phone sideways, and tap the picture once for the sound.
+
+The pad on the screen plays, and so do the controllers on the Pi.
+
+The menu has the quality, the sound and the pad. On a slow connection, pick Least Delay.
+
+To touch and type on the PC, check Let It Control This PC Too, on the card where it asks.
+
+That's it. Find more guides at padforge.org.

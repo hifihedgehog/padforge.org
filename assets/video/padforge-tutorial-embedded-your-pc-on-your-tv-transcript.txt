@@ -1,0 +1,15 @@
+Your PC stays where it is, and you play its games on your TV. You're hearing a generated voice.
+
+The Pi goes to the TV with an HDMI cable, and your controller goes into the Pi. On the PC, PadForge 7 has Remote Play turned on.
+
+The TV lists the PCs you have paired. Pick yours, and press the lower face button.
+
+The first time, a card on the PC asks. Check Remember for This Device, and press Allow.
+
+There's your PC, and your controller plays the game.
+
+Hold View and Menu, and the menu opens. Quality goes from Least Delay to Best Picture.
+
+Stop ends the picture. B closes the menu.
+
+That's it. Find more guides at padforge.org.

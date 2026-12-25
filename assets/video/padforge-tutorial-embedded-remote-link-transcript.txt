@@ -1,0 +1,15 @@
+Remote Link connects the Pi with PadForge on your PC, over your own network. You're hearing a generated voice.
+
+On the Pi's page, open Extras, and then Remote Link. Turn on Enable Remote Link Server. Do the same in PadForge on the PC.
+
+The PC is now in the list under Pair Another Device. Press Pair.
+
+Both sides show six digits. When they are the same, press Pair on both.
+
+The PC is paired, and it says Connected.
+
+On Devices, each side now has the other's controllers. Click one, and choose what it plays under Used By.
+
+So a controller at the Pi plays a game on the PC in another room. With Remote Play, PadForge does this step for you.
+
+That's it. Find more guides at padforge.org.

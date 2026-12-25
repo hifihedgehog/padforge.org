@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:05.610
+Remote Link connects the Pi with PadForge on your PC, over your own network.
+
+2
+00:00:06.140 --> 00:00:07.730
+You're hearing a generated voice.
+
+3
+00:00:09.200 --> 00:00:12.220
+On the Pi's page, open Extras, and then Remote Link.
+
+4
+00:00:12.260 --> 00:00:15.190
+Turn on Enable Remote Link Server.
+
+5
+00:00:15.540 --> 00:00:17.630
+Do the same in PadForge on the PC.
+
+6
+00:00:18.825 --> 00:00:21.915
+The PC is now in the list under Pair Another Device.
+
+7
+00:00:22.405 --> 00:00:22.955
+Press Pair.
+
+8
+00:00:24.000 --> 00:00:25.910
+Both sides show six digits.
+
+9
+00:00:26.300 --> 00:00:28.310
+When they are the same, press Pair on both.
+
+10
+00:00:29.350 --> 00:00:31.760
+The PC is paired, and it says Connected.
+
+11
+00:00:32.950 --> 00:00:36.280
+On Devices, each side now has the other's controllers.
+
+12
+00:00:37.010 --> 00:00:39.620
+Click one, and choose what it plays under Used By.
+
+13
+00:00:40.675 --> 00:00:44.915
+So a controller at the Pi plays a game on the PC in another room.
+
+14
+00:00:44.955 --> 00:00:48.125
+With Remote Play, PadForge does this step for you.
+
+15
+00:00:49.675 --> 00:00:50.605
+That's it.
+
+16
+00:00:50.735 --> 00:00:52.825
+Find more guides at padforge.org.

@@ -25,69 +25,69 @@ Click the + beside Macros.
 Click the pencil, and name it Task Manager.
 
 7
-00:00:21.850 --> 00:00:25.880
+00:00:21.976 --> 00:00:26.006
 Under When, open Add from List, and pick Gamepad Left Shoulder.
 
 8
-00:00:26.310 --> 00:00:29.590
+00:00:26.436 --> 00:00:29.716
 Open it again, and add the one just below it, Gamepad Right Shoulder.
 
 9
-00:00:29.630 --> 00:00:32.460
+00:00:29.756 --> 00:00:32.586
 Holding both together is the chord.
 
 10
-00:00:33.800 --> 00:00:36.070
+00:00:33.926 --> 00:00:36.196
 Next, under Do, click Add Action.
 
 11
-00:00:36.620 --> 00:00:39.570
+00:00:36.746 --> 00:00:39.696
 Open its Type list, and scroll down to Keyboard & Text.
 
 12
-00:00:41.695 --> 00:00:42.805
+00:00:42.197 --> 00:00:43.307
 Pick Key Press.
 
 13
-00:00:43.315 --> 00:00:47.585
+00:00:43.817 --> 00:00:48.087
 In Key Combo, type Control, Shift and Escape, each in curly braces.
 
 14
-00:00:48.155 --> 00:00:50.025
+00:00:48.657 --> 00:00:50.527
 That shortcut opens Task Manager.
 
 15
-00:00:51.395 --> 00:00:53.035
+00:00:51.897 --> 00:00:53.537
 Click the + again for a second macro.
 
 16
-00:00:53.075 --> 00:00:54.515
+00:00:53.577 --> 00:00:55.017
 Name it Good Game.
 
 17
-00:00:54.555 --> 00:00:57.865
+00:00:55.057 --> 00:00:58.367
 Then open Add from List, and scroll down.
 
 18
-00:01:01.105 --> 00:01:02.855
+00:01:02.114 --> 00:01:03.864
 Pick Gamepad D-Pad Up.
 
 19
-00:01:04.621 --> 00:01:07.621
+00:01:05.655 --> 00:01:08.655
 Add an action, and open its Type list.
 
 20
-00:01:07.661 --> 00:01:09.031
+00:01:08.695 --> 00:01:10.065
 Scroll to Keyboard & Text.
 
 21
-00:01:10.493 --> 00:01:13.063
+00:01:12.250 --> 00:01:14.820
 Pick Text Block, and type the message here.
 
 22
-00:01:14.218 --> 00:01:17.208
+00:01:15.975 --> 00:01:18.965
 Press up on the pad, and PadForge types it out.
 
 23
-00:01:19.508 --> 00:01:22.038
+00:01:21.542 --> 00:01:24.072
 Find more guides at padforge.org.
