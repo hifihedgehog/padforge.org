@@ -28,7 +28,7 @@ An open row lists its sources one line each, under a head that names the columns
 
 A line under each source holds what that source can be tuned by, and only what applies: the mode's own settings, the [Axis-to-Button Deadzone](#axis-to-button-deadzone), **Flip Output**, **Acceleration** and **Sensitivity**, then the [source shaping](#source-shaping) rows. Under the sources sit **Add Source** and, on a stick axis with one direction mapped, **+ Opposite Direction**. The row's output comes last: **Combine** once there is something to combine (see [Combine modes](#combine-modes)), **Do Not Inherit** on an inheriting shift layer, and the live **Value**.
 
-The row's **Clear** empties its first source: the input, **Invert**, **Half** and **Bidirectional**, the deadzone back to 50%, the device, and **Mode** back to Direct with its keys emptied. Added sources, the combine mode, the custom formula, and the source's dials and shaping stay until you remove them or run **Clear All**.
+The row's **Clear** empties its first source: the input, **Invert**, **Half**, **Bidirectional**, **Moves Relatively** and **Flip Output**, the deadzone back to 50%, the device, and **Mode** back to Direct with its keys emptied. Added sources, the combine mode, the custom formula, and the source's dials and shaping stay until you remove them or run **Clear All**.
 
 > **Tip:** The Value bar reflects deadzone, center offset, max range, and combine math in real time. What you see is what the game gets, apart from the SOCD rule and Keep Controller Awake, which act in the last step before the output is sent.
 
@@ -149,7 +149,7 @@ When an added source that is a button, a D-pad direction, or a touchpad click fe
 
 Toggling **Invert** on the source flips the badge, so it always matches what the press does at runtime. Axis and slider sources carry their own sign and get no badge. Trigger rows get no badge either.
 
-On a stick-axis row where only the positive direction is mapped from a button-class source, a **+ Opposite Direction** button appears beside **Add Source**. One click adds a mirrored second source with **Invert** on, covering the negative direction. The button disappears once the row has a second source.
+On a stick-axis row where only the positive direction is mapped from a button-class source, a **+ Opposite Direction** button appears beside **Add Source**. One click adds a mirrored second source with **Invert** on, covering the negative direction. The button disappears once the row has a second source. A button, a D-pad direction or a touchpad click you record on a line that already holds one keeps that line's direction.
 
 ---
 
@@ -181,7 +181,7 @@ The most common multi-source row: the physical stick for coarse movement, gyro f
 3. The **Combine** picker appears under the sources and auto-selects **Strongest**: whichever source pushes harder wins, so the stick takes over the moment you push it and gyro handles fine aim the rest of the time.
 4. Repeat on **Right Stick Y** with **Gyro Pitch** or **Gyro Tilt Y**.
 
-**Combined** adds the two instead, clipping at full deflection when both push the same way, and **Average** halves both. See the [gyro guide's rate-versus-tilt section](../guides/gyro.md#rate-versus-tilt) for which gyro source fits which feel.
+**Combined** adds the two instead, clipping at full deflection when both push the same way, and **Average** halves both. On **Mouse X** and **Mouse Y** a turning gyro, a touchpad finger and a flick stick count in **Average** and in a formula like any other source, and **Strongest** and **Combined** add them to the stick. See the [gyro guide's rate-versus-tilt section](../guides/gyro.md#rate-versus-tilt) for which gyro source fits which feel.
 
 ### Stick Trim
 

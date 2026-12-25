@@ -972,7 +972,7 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
 .md-typeset .pf-figure--phone .pf-zoom { box-sizing: border-box; padding: 0.28rem; border-radius: 1.45rem; background: #05070b; box-shadow: 0 0 0 1px #3a475a, var(--pf-shadow); }
 .md-typeset .pf-figure--phone img { border-radius: 1.2rem; }
 /* Much higher than wide: the caption beside it. */
-.md-typeset .pf-figure--upright { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 2rem; }
+.md-typeset .pf-figure--upright { display: grid; grid-template-columns: minmax(0, auto) minmax(11rem, 1fr); align-items: center; gap: 0 2rem; }
 .md-typeset .pf-figure--upright figcaption { margin: 0; }
 .md-typeset .pf-pair { display: flex; flex-wrap: wrap; gap: 1.8em 2rem; max-width: 100%; margin: 1.8em 0; }
 .md-typeset .pf-pair .pf-figure { display: block; width: min(var(--most), calc(var(--tall) * var(--ratio))); margin: 0; }

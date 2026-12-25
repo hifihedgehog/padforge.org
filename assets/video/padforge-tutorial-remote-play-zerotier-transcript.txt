@@ -1,0 +1,15 @@
+Here's how to play your PC on your phone when you're away from home, over ZeroTier. You're hearing a generated voice.
+
+ZeroTier puts your PC and your phone into one private network. Install its app on both, and join both to the same network.
+
+On the Remote Play page, the card now has a choice. Pick ZeroTier.
+
+The code and the address are now the PC's in that network. Scan the code with the phone, wherever you are.
+
+For the browser, it's a new address, so it warns once more. And the PC asks once more. Click Allow.
+
+Your game runs at home, and you play it here. On a slow connection, open the menu, and set the quality to Least Delay.
+
+The phone now has two rows under Devices, one for home and one for away. Keep both.
+
+That's it. Find more guides at padforge.org.

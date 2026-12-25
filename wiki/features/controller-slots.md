@@ -247,7 +247,7 @@ A click on the rest of the pill opens the controller's page. Drag a device's row
 
 Click a type chip, on a sidebar pill or a Home card, and the type bar opens with the controller's current type lit: beside the pill, or under the card. Click another type to change the controller. Clicking the current type changes nothing. MIDI and VR carry the same requirements as when you add them, and say why when they cannot be picked.
 
-A type change re-runs auto-mapping for the controller's devices, moves the controller to the end of its type group, resets the Preset to the new type's default and returns the stick and trigger dead zone settings to their defaults. A Preset is not remembered per type. A [profile](../guides/profiles.md) keeps one.
+A type change re-runs auto-mapping for the controller's devices, moves the controller to the end of its type group, resets the Preset to the new type's default and returns the stick and trigger dead zone settings to their defaults. Everything else you set on a device stays: its rumble, trigger routing, sensitivity curves, gyro, touchpad and steering. A Preset is not remembered per type. A [profile](../guides/profiles.md) keeps one.
 
 ---
 

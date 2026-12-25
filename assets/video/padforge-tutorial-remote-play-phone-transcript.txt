@@ -1,0 +1,17 @@
+Here's how to see, hear and play your PC on your phone. There's nothing to install on the phone. You're hearing a generated voice.
+
+Open Extras, and click Remote Play. Turn it on. The card shows a QR code, and this PC's address.
+
+Put the phone on the same network as the PC, and scan the code with its camera.
+
+The first time, the browser shows a warning, because PadForge makes its own certificate. In Edge, open Advanced, then Continue.
+
+Now the phone asks the PC, and a card comes up on the PC's screen. Click Allow.
+
+There's your PC. Start a game on it, and turn the phone sideways. The first tap on the picture turns on the sound.
+
+The pad lies over the picture, and the game sees an Xbox controller. The left stick steers, and the right trigger is the gas.
+
+On the PC, Remote Play shows who is watching, and Stop ends it. When you lock the phone, the PC stops sending, too.
+
+That's it. Find more guides at padforge.org.

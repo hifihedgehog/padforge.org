@@ -3996,7 +3996,7 @@ One source row within a multi-source `MappingItem` (#61). Represents a single `E
 |---------|-------------|
 | `ToggleRecordCommand` | Toggles primary-source recording (raises `StartRecordingRequested` / `StopRecordingRequested`). |
 | `RecordParamUpCommand` / `RecordParamDownCommand` / `RecordParamModifierCommand` | Toggle recording for a specific Param field (raise `StartParamRecordingRequested` with a `ParamRecordTarget`). |
-| `ClearCommand` | Clears the descriptor, `DeviceGuid`, `DeviceLabel`, and the backing selected-input field, and resets the flags and deadzone to their defaults, keeping the row in `ExtraSources`. It leaves `Kind`, the `Param*` fields, the sensitivities, `ParamAccel`, and `InvertOutput` alone. |
+| `ClearCommand` | Clears the descriptor, `DeviceGuid`, `DeviceLabel`, and the backing selected-input field, and resets the flags, `InvertOutput`, `ParamAxisRelative` and the deadzone to their defaults, keeping the row in `ExtraSources`. It leaves `Kind`, the other `Param*` fields, the sensitivities and `ParamAccel` alone. |
 | `ResetDeadZoneCommand`, `ResetGyroSensitivityCommand`, `ResetMouseCursorSensitivityCommand`, `ResetIrPointerSensitivityCommand`, `ResetParamAccelCommand`, `ResetSensitivityCommand` | Per-control resets. |
 
 | Method | Description |

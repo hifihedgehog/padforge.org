@@ -45,37 +45,37 @@ A new version then downloads in the background,
 and goes in the next time PadForge starts.
 
 12
-00:00:41.163 --> 00:00:43.673
+00:00:41.121 --> 00:00:43.631
 Clear the search, and open the Drivers group.
 
 13
-00:00:44.263 --> 00:00:48.013
+00:00:44.221 --> 00:00:47.971
 It holds one card, with a row for each driver: HidHide,
 
 14
-00:00:48.283 --> 00:00:53.753
+00:00:48.241 --> 00:00:53.711
 HIDMaestro, BthPS3 Bluetooth, Windows MIDI Services and SteamVR.
 
 15
-00:00:55.343 --> 00:00:57.453
+00:00:55.121 --> 00:00:57.231
 Uninstall removes a driver.
 
 16
-00:00:58.103 --> 00:01:00.993
+00:00:57.881 --> 00:01:00.771
 HidHide stays locked while a device is still hidden,
 
 17
-00:01:01.203 --> 00:01:06.753
+00:01:00.981 --> 00:01:06.531
 and BthPS3 waits while a PlayStation controller is connected over Bluetooth.
 
 18
-00:01:07.603 --> 00:01:10.893
+00:01:07.381 --> 00:01:10.671
 HIDMaestro's Uninstall first lists what it left on the PC,
 
 19
-00:01:11.323 --> 00:01:14.033
+00:01:11.101 --> 00:01:13.811
 and the next virtual controller installs it again.
 
 20
-00:01:15.492 --> 00:01:18.002
+00:01:15.325 --> 00:01:17.835
 Find more guides at padforge.org.

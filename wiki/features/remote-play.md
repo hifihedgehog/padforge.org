@@ -2,6 +2,16 @@
 
 *See and hear your PC on a phone, a tablet or another computer, and play from there.*
 
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-remote-play-phone-poster.jpg"
+       aria-label="Video: play your PC on your phone, recorded live in PadForge 7.0.0">
+<source src="/assets/video/padforge-tutorial-remote-play-phone.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-remote-play-phone.vtt" default>
+</video>
+<figcaption>Remote Play turned on from its Extras page, its address opened in a browser in the shape of a phone, the browser's warning, the card on the PC and its Allow button, and a race played with the pad on the phone's screen, recorded live in PadForge 7.0.0 in 1 minute 16 seconds. The phone's side ran in Microsoft Edge on the same PC, no phone took part, and the view of its camera is drawn. The race is our own. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="/assets/video/padforge-tutorial-remote-play-phone-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+
 ## Play in five steps
 
 You need PadForge open on your PC and a phone on the same network, such as your home Wi-Fi. There is nothing to install on the phone.
@@ -227,6 +237,16 @@ One device plays on one page at a time. Open the address in a second tab, and th
 ## Away from home
 
 With [ZeroTier](https://www.zerotier.com/) a device can watch from anywhere with an internet connection. ZeroTier puts your PC and your devices into one private network, wherever they are, and the PC has an address of its own in it.
+
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-remote-play-zerotier-poster.jpg"
+       aria-label="Video: Remote Play over ZeroTier, recorded live in PadForge 7.0.0">
+<source src="/assets/video/padforge-tutorial-remote-play-zerotier.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-remote-play-zerotier.vtt" default>
+</video>
+<figcaption>Remote Play over ZeroTier: the choice on the Connect card, the PC's address in the ZeroTier network, the browser's warning and the PC's question at that address, a race on the phone with Least Delay, and the phone's two rows under Devices, recorded live in PadForge 7.0.0 in 1 minute 4 seconds. The phone's side ran in Microsoft Edge on the same PC, at the PC's ZeroTier address. No other network took part, and the view of its camera is drawn. The race is our own. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="/assets/video/padforge-tutorial-remote-play-zerotier-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
 
 1. Make a network at ZeroTier. Install its app on the PC and on the device, and join both to that network. [ZeroTier's guide](https://docs.zerotier.com/start/) shows how.
 2. The **Connect a Phone, Tablet or PC** card now has a choice above its steps, **Same Network** or **ZeroTier**. Pick **ZeroTier**.
