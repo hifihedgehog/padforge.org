@@ -413,7 +413,7 @@ parts:
 | Part | In the source |
 |---|---|
 | Opening line | One sentence in italics under the title. A search engine shows it too. |
-| Picture | Alone in its paragraph. Its alt text is its caption. One that is higher than wide stays within 720px, two of those in a row stand side by side, and a phone's screen is drawn as a phone. |
+| Picture | Alone in its paragraph. Its alt text is its caption. None is higher than 720px or larger than the program shows it. One that is much higher than wide has its caption beside it, two of those in a row stand side by side, and a phone's screen is drawn as a phone. |
 | Table | A Markdown table. On a phone, one with three or more columns shows row by row, each value beside the name of its column. |
 | Facts | Lines that follow one another, each with a bold name: `**File:** ...`. |
 | Callout | A quote that starts with a bold Tip, Note, Important or Warning. The first two have a cold mark, the others stand on the wait well. |

@@ -15,10 +15,11 @@ on the way:
                  beside a code span) is turned here.
   pictures       A picture alone in its paragraph becomes a figure with its
                  alt text as the caption, two small sizes beside the original,
-                 its size stated, and a link that opens the original. One that
-                 is higher than wide keeps to the height of a window, and two
-                 of those in a row stand side by side. The screen of a phone
-                 is drawn as a phone.
+                 its size stated, and a link that opens the original. None is
+                 higher than the window or larger than the program shows it.
+                 One that is much higher than wide has its caption beside it,
+                 and two of those in a row stand side by side. The screen of
+                 a phone is drawn as a phone.
   tables         Get a frame that scrolls and a class with their column count.
                  A phone shows one of three or more columns row by row, each
                  value beside the name of its column.
@@ -137,9 +138,11 @@ OPEN_GROUPS = 20
 # The widths a figure is drawn at: the reading column, and twice that.
 FIGURE_WIDTHS = (800, 1600)
 
-# How high an upright picture stands on the page (extra.css, --tall), and the
-# proportions of a phone's screen, which no window or card has.
+# How high a picture stands on the page at most (extra.css, --tall), how wide
+# one may be that has its caption beside it, and the proportions of a phone's
+# screen, which no window or card has.
 TALL = 720
+BESIDE = 440
 PHONE = (2.1, 2.3)
 AVIF = {"format": "AVIF", "quality": 65, "subsampling": "4:4:4", "speed": 6, "max_threads": 1}
 
@@ -1080,6 +1083,14 @@ def _size(path: str):
         return _state["pictures"][path]
 
 
+def _shown(path: str, width: int):
+    """How wide the program shows what the picture shows, in CSS pixels. A
+    capture of Windows states its scale. One without it is taken at 200%."""
+    with Image.open(path) as image:
+        dpi = image.info.get("dpi", (192,))[0]
+    return round(width * 96 / dpi) if dpi > 97 else width
+
+
 def _wanted(source: str, target: str, width: int, crop=None):
     """Ask for a drawn size. It is made once, after all pages are read."""
     _state["new_files"][target] = (source, width, crop)
@@ -1123,19 +1134,18 @@ def _figures(soup, page, files):
         phone = PHONE[0] <= max(width, height) / min(width, height) <= PHONE[1]
         if phone:
             figure["class"].append("pf-figure--phone")
-        if height > width:
+        most = min(round(TALL * width / height), _shown(file.abs_src_path, width))
+        figure["style"] = "--ratio: %.4f; --most: %dpx" % (width / height, most)
+        if height > width and most <= BESIDE:
             figure["class"].append("pf-figure--upright")
-            figure["style"] = "--ratio: %.4f; --shot: %d" % (width / height, width)
         # A window of the program has square corners in the file and an 8 DIP
         # corner on the screen. The style sheet draws it from this number.
         elif width >= 1600 and not phone:
             figure["class"].append("pf-figure--window")
-            figure["style"] = "--shot: %d" % width
-        elif width < 700:
-            figure["class"].append("pf-figure--small")
+            figure["style"] += "; --shot: %d" % width
         parent.replace_with(figure)
         link = soup.new_tag("a", attrs={"class": "pf-zoom", "href": image["src"]})
-        picture = _picture(soup, image, file, path, page, width, height)
+        picture = _picture(soup, image, file, path, page, width, height, most)
         link.append(picture)
         figure.append(link)
         if image.get("title"):
@@ -1161,7 +1171,7 @@ def _figures(soup, page, files):
         before.append(figure.extract())
 
 
-def _picture(soup, image, file, path, page, width, height):
+def _picture(soup, image, file, path, page, width, height, most):
     """The image with its smaller sizes in front of it."""
     stem = posixpath.splitext(path)[0]
     sizes = [w for w in FIGURE_WIDTHS if w < width]
@@ -1175,7 +1185,7 @@ def _picture(soup, image, file, path, page, width, height):
     picture.append(soup.new_tag("source", attrs={
         "type": "image/avif",
         "srcset": ", ".join("%s %dw" % (posixpath.join(here, posixpath.basename(n)), w) for n, w in names),
-        "sizes": "%dpx" % (TALL * width / height) if height > width else "(min-width: 48em) 750px, 100vw",
+        "sizes": "(min-width: 48em) %dpx, 100vw" % min(750, most),
     }))
     picture.append(image.extract() if image.parent else image)
     return picture

@@ -959,24 +959,23 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
 
 /* ---- Pictures ---- */
 
-.md-typeset .pf-figure { width: auto; margin: 1.8em 0; text-align: left; }
+.md-typeset .pf-figure { --tall: min(36rem, 84vh); width: auto; margin: 1.8em 0; text-align: left; }
 .md-typeset .pf-figure img { display: block; width: 100%; height: auto; margin: 0; }
-.md-typeset .pf-zoom { display: block; width: fit-content; max-width: 100%; border-radius: 6px; cursor: zoom-in; }
+/* Never higher than the window, never larger than the program shows it. */
+.md-typeset .pf-zoom { display: block; width: min(var(--most), calc(var(--tall) * var(--ratio))); max-width: 100%; border-radius: 6px; cursor: zoom-in; }
 .md-typeset .pf-figure img { border-radius: 6px; }
 /* A window of the program: its corner is 8 DIP, which is 16 of the 2560
    pixels of a capture at 200%, so it grows and shrinks with the picture. */
-.md-typeset .pf-figure--window .pf-zoom { container-type: inline-size; width: auto; }
+.md-typeset .pf-figure--window .pf-zoom { container-type: inline-size; }
 .md-typeset .pf-figure--window img { border-radius: calc(1600cqw / var(--shot)); box-shadow: 0 0 0 1px var(--pf-card-edge), var(--pf-shadow); }
-.md-typeset .pf-figure--small img { width: auto; max-width: 100%; }
 /* A phone's screen is drawn as a phone. */
 .md-typeset .pf-figure--phone .pf-zoom { box-sizing: border-box; padding: 0.28rem; border-radius: 1.45rem; background: #05070b; box-shadow: 0 0 0 1px #3a475a, var(--pf-shadow); }
 .md-typeset .pf-figure--phone img { border-radius: 1.2rem; }
-/* Higher than wide: never higher than the window, the caption beside it. */
-.md-typeset .pf-figure--upright { --tall: min(36rem, 84vh); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 2rem; }
-.md-typeset .pf-figure--upright .pf-zoom { width: calc(var(--tall) * var(--ratio)); max-width: calc(var(--shot) * 1px); }
+/* Much higher than wide: the caption beside it. */
+.md-typeset .pf-figure--upright { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 2rem; }
 .md-typeset .pf-figure--upright figcaption { margin: 0; }
 .md-typeset .pf-pair { display: flex; flex-wrap: wrap; gap: 1.8em 2rem; max-width: 100%; margin: 1.8em 0; }
-.md-typeset .pf-pair .pf-figure { display: block; width: calc(var(--tall) * var(--ratio)); margin: 0; }
+.md-typeset .pf-pair .pf-figure { display: block; width: min(var(--most), calc(var(--tall) * var(--ratio))); margin: 0; }
 .md-typeset .pf-pair figcaption { margin-top: 0.8rem; }
 @media screen and (max-width: 44.984375em) {
   .md-typeset .pf-figure--upright { display: block; }
