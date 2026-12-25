@@ -17,7 +17,7 @@ This is the developer-side companion to [Remote Play](../features/remote-play.md
 | The page in the browser | `WebAssets/play.html`, `WebAssets/js/play_client.js`, `play_picture.js`, `play_input.js`, `play_touchpad.js`, `play_mouse.js`, `play_keys.js`, `pad_widgets.js`, `pad_fit.js`, `gamepad_map.js`, `fullscreen.js`, `WebAssets/css/pad_widgets.css` |
 | Each viewer's stream | `RemotePlayHost.cs`, `RemotePlayStream.cs`, `Picture/StreamViewer.cs`, `Picture/PictureRules.cs` |
 | Capture | `Picture/DisplayStream.cs`, `DisplayPictures.cs`, `DisplayDuplication.cs`, `DisplayGraphicsCapture.cs`, `PictureWork.cs`, `CursorShape.cs`, `StreamGpu.cs` |
-| Encoders | `Picture/HardwareEncoder.cs`, `PictureFeed.cs`, `SoftwareEncoder.cs`, `MediaFoundation.cs`, `H264Headers.cs` |
+| Encoders | `Picture/HardwareEncoder.cs`, `PictureFeed.cs`, `SoftwareEncoder.cs`, `MediaFoundation.cs`, `H264Headers.cs`, `HevcHeaders.cs`, `HevcSets.cs`, `SetBits.cs` |
 | Sound and the PC's mute | `Sound/PcSound.cs`, `Sound/SoundCapture.cs`, `Sound/PcMute.cs`, `Sound/PcOutputs.cs` |
 | Touch, mouse and keyboard of a device | `RemotePlayInput.cs`, `RemotePlayDesktop.cs`, `Common/Input/TouchOutput.cs`, `PadForge.Engine/RemotePlay/PlayPageInput.cs`, `PlayKeyPlaces.cs`, `PlayTouch.cs`, `PadForge.Engine/Common/OwnTouch.cs` |
 | Packets and pace | `PadForge.Engine/RemotePlay/Media/` |
@@ -39,7 +39,7 @@ PadForge has no WebRTC library. `Rtc/` is code of its own for one job: it sends 
 4. `RtcPeer` goes through ICE and the DTLS handshake. Then `RemotePlayStream.Start` starts the `MediaSender` and, where the device wants it, the sound.
 5. `DisplayStream` captures the display the device picked. For each viewer `PictureWork` makes an NV12 picture of that viewer's size, on the graphics card.
 6. `StreamViewer` gives it to the viewer's own encoder.
-7. `MediaSender` cuts the H.264 into RTP packets, and `PacketLine` lets them go at the pace `RateControl` sets.
+7. `MediaSender` cuts the picture into RTP packets, HEVC with `RtpH265` and H.264 with `RtpH264`, and `PacketLine` lets them go at the pace `RateControl` sets.
 8. `RtcPeer` seals each packet and `RtcSocket` sends it.
 9. The browser's reports come back on the same port. They change the rate, and the rate changes the size and the quality of the next pictures.
 
@@ -121,12 +121,14 @@ The device says:
 | `type` | Fields | Meaning |
 |---|---|---|
 | `ask` | `name`, `resume`, `pad`, `view`, `viewer`, `controllers` | The first message. `resume` is the token of a session that dropped. `pad` is the name a page without a key gave its pad. `viewer` and `controllers` come from a linked PC alone. |
-| `offer` | `turn`, `sdp`, `width`, `height`, `fps` | A WebRTC offer, the screen in its own pixels, and the most pictures a second it can show. |
-| `view` | `view`, `stream` | `view` is what the user of the device picked in its menu. `stream` has the `width` and `height` the picture has room for now and the most pictures a second, its `rate`. A page sends it when the device [cannot keep up](#a-device-that-cannot-keep-up). A linked PC does so as well, and also when its window has another size or is on a display with another refresh rate. |
+| `offer` | `turn`, `sdp`, `stream` | A WebRTC offer, and the room for the picture as in `view`. Without `stream` that is 1920 by 1080, 60 a second, in H.264. |
+| `view` | `view`, `stream` | `view` is what the user of the device picked in its menu. `stream` has the `width` and `height` the picture has room for now, the most pictures a second, its `rate`, and in `codecs` what the device decodes. A page sends it when the device [cannot keep up](#a-device-that-cannot-keep-up). A linked PC does so as well, and also when its window has another size, another refresh rate or another list of `codecs`. |
 | `rest` | `on` | Nobody looks at the page now, or somebody does again. |
 | `pointer` | | The page asks whether the PC shows its pointer. |
 | `touch`, `mouse`, `button`, `wheel`, `key`, `text`, `hold`, `letGo` | | [Touch, mouse and keyboard](#touch-mouse-and-keyboard) has them. |
 | `leave` | | The device stopped. |
+
+Each entry of `codecs` has `hevc` or `h264` as its `codec`, and the `width` and `height` of the largest picture that the device decodes in it. The one it wants comes first, and HEVC goes only to a device that has it there. `asIs` with `true` beside them says that the decoder takes that size as it is and not turned by 90 degrees. Without the list the device gets H.264 alone.
 
 The PC says:
 
@@ -328,7 +330,11 @@ A capture that is lost is opened again at once. When that fails, the next try co
 | `Balanced` | **Balanced** | 1080 lines, 60 a second, 20 Mbit/s | 720 lines, 60 a second, 10 Mbit/s |
 | `Fastest` | **Least Delay** | 720 lines, 120 a second, 10 Mbit/s | 720 lines, 60 a second, 10 Mbit/s |
 
-These are upper bounds. The picture is never larger than the display or than the device's screen, and no more pictures go out than the device can show.
+These are upper bounds. The picture is never larger than the display, the device's screen or the largest one its decoder takes, and no more pictures go out than the device can show. For an upright display the two sides of the screen and of the decoder's size change places. Where `asIs` says that a decoder turns nothing, its size stays as it is, and the picture of an upright display is no higher than that. A picture in HEVC is at least 384 pixels wide, also for an upright display in a small window, because AMD's newest encoders take none that is narrower (`PictureSize.Fit`).
+
+The page finds out what its device can show with `PlayPicture.most`, once it has asked the PC. Chromium may hold a page for up to three seconds before it says what its graphics card decodes, and that time then passes while the PC's user reads the question. The page asks the browser about HEVC in the size of the screen, in 4096 by 2160 and in 1920 by 1080, and names the first size that gets a yes. It asks about each of them upright as well, because the PC sends an upright display upright. When the named size gets a no there, `asIs` goes with it.
+
+Edge 159 offers no H.265 and gets H.264, which was tried on December 24, 2026. HEVC in Safari and in Chrome has not been tried.
 
 The most bits a second follow the picture's size too (`QualityLimits.RateOf`): 0.2 bits for each pixel of each picture, 0.4 for `Best`, at least 1 Mbit/s and never more than in the table above. At 60 pictures a second that is:
 
@@ -339,40 +345,52 @@ The most bits a second follow the picture's size too (`QualityLimits.RateOf`): 0
 
 `PicturePace` decides when a picture goes. A change goes at once. A display that stands still gets repeats after 100 ms, until the picture is sharp or 2 seconds have passed. After that nothing is sent until something changes.
 
-`PictureLines` picks the size for the rate: 2160, 1440, 1080, 720, 540 or 360 lines, at 0.045 bit a pixel. Fewer lines come after one second of too little rate in motion, more after five seconds of enough. The rate is counted for the pictures that come (`PictureRate.Often`), at 60 a second or more and never above the plan's number. So a game at 30 keeps its lines on a viewer that takes 120. `PictureRate` corrects what the encoder is asked for by what came out of it. `PictureQp` picks how coarse each picture of the software encoder is, since that one takes a number and follows no rate.
+`PictureLines` picks the size for the rate: 2160, 1440, 1080, 720, 540 or 360 lines, at 0.045 bit a pixel in H.264 and 0.028 in HEVC, after libwebrtc's two tables. Fewer lines come after one second of too little rate in motion, more after five seconds of enough. The rate is counted for the pictures that come (`PictureRate.Often`), at 60 a second or more and never above the plan's number. So a game at 30 keeps its lines on a viewer that takes 120. `PictureRate` corrects what the encoder is asked for by what came out of it. `PictureQp` picks how coarse each picture is for an encoder that takes a number and follows no rate. Those are the software encoder and, for HEVC, the card's under Intel's older drivers.
 
 ### A device that cannot keep up
 
 The network can be fine while the device's decoder is too slow, and then the picture comes later and later. The browser alone sees that. `look` in `play_picture.js` compares once a second how many pictures came with how many were decoded. A second counts when more than 20 came, fewer than 95 % of them were decoded, and nothing was lost on the way.
 
-After three such seconds in a row the page asks for less: 60 pictures a second where more than 75 came, else the next smaller picture of 1440, 1080, 720 or 540 lines, on the shorter side. A new size has three seconds before the count begins again. The PC hears it as the `stream` of a `view` message, and `RemotePlayStream.Fit` changes what the viewer gets.
+After three such seconds in a row the page asks for less. While it plays HEVC it leaves that out of its `codecs`, and the PC goes on in H.264 at the same size on the same connection. Chromium on Android says yes to HEVC also where the phone's processor decodes it. In H.264 the page asks for 60 pictures a second where more than 75 came, else for the next smaller picture of 1440, 1080, 720 or 540 lines, on the shorter side. Each change has three seconds before the count begins again. The PC hears it as the `stream` of a `view` message, and `RemotePlayStream.Fit` changes what the viewer gets.
+
+A browser may also say that it decodes HEVC and show nothing of it. When pictures came in three seconds and none was decoded, the page leaves HEVC as well. Losses do not matter there, because `framesReceived` counts a picture only once it is whole and has those it builds on. Seconds without a picture in between do not matter either. HEVC comes back when the page is loaded again.
 
 The page never climbs back by itself. Picking a quality, also the same one again, asks for the full picture (`pick` in `play_client.js`). Nothing of it is saved, so a page that is loaded again starts with the full picture as well.
 
 - A decoder that is less than 5 % too slow is not noticed. `Fastest` helps there.
 - A browser whose `getStats` has no `framesReceived` never steps down.
-- The window that shows another PC has the same rule (`WatchLoad.cs`), and [one more reason to count a second](#the-picture).
+- The window that shows another PC has the same rule (`WatchLoad.cs`), and [one more reason to count a second](#the-picture). It keeps HEVC then, which only its graphics card decodes. When that decoder fails, the window goes on in H.264 and asks for HEVC again later.
 
 ---
 
 ## Encoders
 
-Each viewer has an encoder of its own, so one slow device costs the others nothing. `StreamViewer` makes it on the pool, where opening one takes 50 to 150 ms, while the present one goes on.
+Each viewer has an encoder of its own, so one slow device costs the others nothing. `StreamViewer` makes it on the pool, where opening one takes 80 to 220 ms, while the present one goes on.
 
-`HardwareEncoder` drives the H.264 encoder of the card the display is on, through Media Foundation's asynchronous transform. It asks for constant rate, a buffer that holds the largest picture it is ever asked for (`Buffer`: two pictures' share of the rate, or four under a plan of 120), no B pictures, no key frames but the wanted ones, and speed before quality. An encoder that refuses constrained high (257) or constrained baseline (256) is asked for high (100) or baseline (66), which the same browsers decode. Each property that an encoder refuses is named in the diagnostic log with the encoder's own name. Encoders are activated under one lock. When two threads loaded NVIDIA's for the first time at once, one of them got `E_UNEXPECTED` now and then. One that does not close within 6 seconds is left behind.
+`HardwareEncoder` drives an encoder of the card the display is on, through Media Foundation's asynchronous transform. That is the one for HEVC when the device decodes HEVC in hardware and names it first, else the one for H.264. HEVC goes out in its Main profile with one reference picture. The encoder is asked for constant rate, a buffer that holds the largest picture it is ever asked for (`Buffer`: two pictures' share of the rate, or four under a plan of 120), no B pictures, no key frames but the wanted ones, and speed before quality. One for H.264 that refuses constrained high (257) or constrained baseline (256) is asked for high (100) or baseline (66), which the same browsers decode. Each property that an encoder refuses is named in the diagnostic log with the encoder's own name. Encoders are activated under one lock. When two threads loaded NVIDIA's for the first time at once, one of them got `E_UNEXPECTED` now and then. One that does not close within 6 seconds is left behind.
 
-`SoftwareEncoder` is Windows' own encoder on the processor. It is used when the card has none or keeps failing.
+Intel's HEVC encoder before driver 32.0.101.5762 stops when a constant rate changes. There the encoder is told how coarse each picture becomes (`ModeOf`, `PictureQp`), as in Chromium. An encoder that refuses a new rate keeps the one it has and is asked again with the next picture. The log has the first refusal.
+
+On an RTX 5080 Laptop, at 1920 by 1080 and 60 pictures a second, a picture takes 1.3 ms in HEVC and 1.4 ms in H.264, the median of 600. With a picture that is hard to encode, HEVC has a PSNR that is 0.8 dB higher at 20 Mbit/s, 1.5 dB at 10 and 3.1 dB at 5. Both encoders take a rate that rises from 8 to 99 Mbit/s without being opened again, so no level is named to them. HEVC opens there at 8192 by 4320 and H.264 at 4096 by 2304, and neither one any wider.
+
+`SoftwareEncoder` is Windows' own H.264 encoder on the processor. It is used when the card has no encoder or keeps failing.
 
 The way down and back up:
 
-1. An encoder that fails is made again.
-2. Three failures within a minute, or a card with no encoder: the processor takes over.
-3. Three more there: the session ends with `Failed`.
-4. After 60 seconds the card gets another try, and each further one waits twice as long. A card that has no encoder is not tried again.
+1. HEVC that does not open is tried three times. A card counts an encoder until it has closed, so after a refusal the viewer waits for the end of its own former one, a second at most. Where none is closing it waits 100 and then 200 ms. A refusal while the former one still closes is no try, and the encoder at work goes on meanwhile.
+2. A picture larger than 4096 by 2176 that the card refuses is tried at that size at once, since older cards end there. The whole picture is asked for again after 60 seconds, and each further try waits twice as long.
+3. After three refusals the viewer gets H.264. It gets it at once when the card has no encoder for HEVC, and when one fails at its work or hangs the graphics card. A hang counts against the encoder that was being opened at that moment, else against the one at work.
+4. HEVC gets another try after 60 seconds, a single one while H.264 goes on, and each further one waits twice as long. A card without an encoder for HEVC is not asked again, and neither is one whose encoder for HEVC failed at its work three times. All of this goes by the card (`StreamGpu.Luid`), because a hang ends with a new device of the same card.
+5. An encoder for H.264 that fails is made again.
+6. Three failures within a minute, or a card with no encoder for H.264: the processor takes over.
+7. Three more there: the session ends with `Failed`.
+8. After 60 seconds the card gets another try, and each further one waits twice as long. A card that has no encoder is not tried again.
+
+A linked PC that names HEVC alone gets HEVC or hears `ended` with `failed`. It never gets H.264.
 
 A key frame has to come within three pictures of the request, or the encoder counts as failed. A viewer whose page rests lets go of its encoder. A picture that would only wait in the line is not made at all.
 
-`H264Headers` completes the parameter set the encoder writes: it says that no picture is reordered, so a player waits for none, and names the colors as BT.709.
+`H264Headers` and `HevcHeaders` complete the parameter sets the encoder writes: they say that no picture is reordered, so a player waits for none, and name the colors as BT.709. In HEVC the video parameter set says the first of the two as well, because Safari goes by that one.
 
 Windows N editions have no Media Foundation before the Media Feature Pack is installed. `MediaFoundation.IsHere` is false there, and the session ends with `Failed`.
 
@@ -441,7 +459,7 @@ A gap of more than 30 ms is filled with silence. When the default output changes
 | ICE | It is the lite side with one host candidate, the address the page came in on. No STUN or TURN server is asked. An IPv6 link-local address cannot go into an answer, so `HostAddress` takes the IPv4 address of the same network card. |
 | DTLS | The PC is the server, in version 1.2, the newest BouncyCastle has for datagrams. The certificate is an ECDSA P-256 one, made once for each run of PadForge. The browser's certificate has to have the fingerprint its offer named. |
 | SRTP | `AEAD_AES_128_GCM` where the browser takes it, `AES128_CM_HMAC_SHA1_80` where it does not. |
-| SDP | `SdpOffer` reads the browser's lines and `SdpAnswer` picks from them: H.264 with packetization mode 1 in the best profile offered, Opus, `transport-cc` feedback, and retransmission (`rtx`) where it is offered. |
+| SDP | `SdpOffer` reads the browser's lines and `SdpAnswer` picks from them: H.265 in the Main profile where it is offered, H.264 with packetization mode 1 in the best profile offered, Opus, `transport-cc` feedback, and retransmission (`rtx`) where it is offered. Both codecs stand in one answer, H.265 first. The payload type of each packet names its codec, so a change needs no new answer. |
 
 A peer has 8 seconds to connect and ends after 10 seconds of silence. When none of the browser's checks arrived in the 8 seconds, it ends with `RtcEnd.Unreachable`, and the page says that the picture did not get through. When they did and the handshake failed, that is `NotSecured`, and the session ends with `Failed`. Either one ends the session only when somebody looks at the page: a phone that is locked cannot finish a connection, and it makes a new offer when it is back.
 
@@ -467,9 +485,11 @@ It takes the direct way alone. A relay never carries a picture, because the pict
 
 A linked PC that shows the picture itself gets a stream. One that passes on the page of a browser behind it gets the talk alone, and that browser connects to the watched PC directly. PadForge's own window asks for the stream. The app itself passes no page on.
 
+The watching PC says in `stream.codecs` what it decodes, in the words that a page uses. `HevcDecoder.Most` asks the graphics card for it. Packets of HEVC have payload type 99 and their repairs 100, H.264 has 96 and 97. Both codecs share one count of packets, and a change of codec comes with a key frame.
+
 ### The PC that watches
 
-`LinkWatch` is one request, from the first `ask` to its end. It has no thread: whoever shows the picture calls `Tick`, every 5 ms while a stream runs and [less often in the other states](#the-picture). It looks for the other PC every 100 ms while no request runs, and asks again after a connection was lost, with the `resume` token it has.
+`LinkWatch` is one request, from the first `ask` to its end. It has no thread: whoever shows the picture calls `Tick`, every 5 ms while a stream runs and [less often in the other states](#the-picture). It looks for the other PC every 100 ms while no request runs, and asks again after a connection was lost, with the `resume` token it has. The request says what this PC decodes, so `WatchPlayer` waits with the first `Tick` until the window has its graphics card, half a second at most.
 
 | `LinkWatchState` | Meaning |
 |---|---|
@@ -505,10 +525,16 @@ The watched PC lets go of everything after half a second of silence. A key that 
 The thread of `WatchPlayer` calls `LinkWatch.Tick`, decodes and shows. The interface's thread draws none of it. `WatchHost` is a child window of its own, and `WatchCard` presents into it through a swap chain of the flip model without an interval, so no call waits for the display.
 
 1. A picture waits a quarter of a second for the decoder at most (`MostWait`). When one has waited longer as another comes, all that wait are thrown away and a key frame is asked for. The picture then jumps to what the other PC shows now.
-2. `WindowsDecoder` is the H.264 decoder that comes with Windows, on the graphics card of the display the window is on. Each picture is copied out of the decoder at once, because some drivers show wrong colors when a shader reads the decoder's own textures. The first decoder of a process moves the thread that starts it to every processor, one after another. While another program keeps one of them busy at a higher priority, as a remote desktop server does at times, that took up to six seconds. So `WindowsDecoder.Ahead` makes the thread time critical for the call that starts a decoder and gives it its own priority back afterwards, also when the start fails. Beside such a server the start took 720 ms on the graphics card and 4,207 ms on the processor without this, and takes 41 and 24 ms with it (medians of twelve starts).
+2. `HevcDecoder` decodes HEVC and `WindowsDecoder` H.264, on the graphics card of the display the window is on. Each picture is copied out of the decoder at once, because some drivers show wrong colors when a shader reads the decoder's own textures. `WindowsDecoder` is the decoder that comes with Windows. The first one of a process moves the thread that starts it to every processor, one after another. While another program keeps one of them busy at a higher priority, as a remote desktop server does at times, that took up to six seconds. So `WindowsDecoder.Ahead` makes the thread time critical for the call that starts a decoder and gives it its own priority back afterwards, also when the start fails. Beside such a server the start took 720 ms on the graphics card and 4,207 ms on the processor without this, and takes 41 and 24 ms with it (medians of twelve starts).
 3. `WatchPace` shows a picture at once when none has gone for the coming refresh. Otherwise it waits for that refresh, and a newer one takes its place. After 600 in a row with more than 2 ms to spare one is left out, so the picture is a refresh earlier from then on.
 
-`WatchDecoder` leaves the card for the processor when the card has no decoder for that size, or after two failures within a minute. More than five pictures in a row that bring nothing count as a failure. What fails because the card's driver started again does not (`StreamGpu.Ended`), so the card decodes again once its driver is back. A fault anywhere else in the picture's thread makes the card anew after a second.
+`HevcDecoder` goes straight through Direct3D 11 and needs no extension from the Microsoft Store. `HevcStream` reads the parameter sets and the heads of the slices for it, and the driver does the rest. On an RTX 5080 Laptop a picture of 1920 by 1080 takes 2.2 ms until it can be read, as one in H.264 does. 73 pictures of four test streams, with tiles, a distant reference picture and scaling lists, come out byte for byte as they do from FFmpeg.
+
+The decoders are opened ahead of a window's first picture (`WatchDecoder.Prepare`). The other PC may have no encoder for HEVC, so the one for H.264 is opened also where the card decodes HEVC. It takes up to a tenth of a second, and goes again once a picture in HEVC has been decoded. After a hang of the card it is not opened beside HEVC's, because it may have been the one at fault. The one for HEVC is opened for 1920 by 1080, the usual size, and a stream of another size opens it again in about 2 ms. The first picture on a device still waits for the driver, 31 ms on the RTX 5080 Laptop, and 30 of them go to NVIDIA's first `DecoderBeginFrame`.
+
+`WatchDecoder` leaves HEVC at each failure, and `WatchPlayer` asks the other PC for H.264 before a decoder for that opens here. The card may only have been busy, so the window asks for HEVC again after 60 seconds, and after 120 when it fails again. The third failure is the last on that card. A picture that is larger than the card takes is no failure. It was on its way when the window came to this card from another one, and the next key frame has the right size.
+
+In H.264 the decoder leaves the card for the processor when the card has no decoder for that size, or after two failures within a minute. More than five pictures in a row that bring nothing count as a failure. What fails because the card's driver started again does not (`StreamGpu.Ended`), so the card decodes again once its driver is back. A decoder that hung the card has lost its device too, and `StreamGpu.EndedBy` tells the two apart. At the second hang within a minute HEVC is left for H.264, and H.264 for the processor, until the window comes to another card. A fault anywhere else in the picture's thread makes the card anew after a second.
 
 Two ends have the title **This PC Cannot Show It** and words of their own below it. `NoDecoder` comes when the processor failed twice as well, and names Windows' decoder and the Media Feature Pack. `NoGraphics` comes after ten faults of the card in a row, names its driver, and offers **Try Again**.
 
@@ -563,7 +589,7 @@ Its limits:
 - Num Lock acts on both PCs, because this PC's Num Lock decides what the keys of its number pad are.
 - A Z with Ctrl or Alt held waits 40 ms for the rest of the shortcut.
 - What a controller types through its mapping goes on working here, since PadForge's own output passes.
-- An N edition of Windows shows no other PC before the Media Feature Pack is installed.
+- An N edition of Windows without the Media Feature Pack shows only a PC that sends HEVC.
 
 ### What is remembered
 
@@ -622,7 +648,7 @@ Every part writes to `SdlDiagLog` under `REMOTE PLAY` and a word of its own. [Lo
 | Line | From |
 |---|---|
 | `picture:` | Capture: which way opened a display, what went wrong, and why a display gives no picture |
-| `encoder:` | The encoder's name, size, rate and profile, how long its first picture took, the properties it refused, and why one was given up |
+| `encoder:` | The encoder's name, size, rate, codec and profile, how long its first picture took, the properties it refused, and why one was given up |
 | `sound:` | Whether it hears the default output, all programs or all but PadForge, and what failed |
 | `mute:` | An output that could not be muted or turned on |
 | `touch:` | The error with which Windows refused a touch, once for several in a row |
@@ -631,7 +657,7 @@ Every part writes to `SdlDiagLog` under `REMOTE PLAY` and a word of its own. [Lo
 | `handshake:`, `closed:` | A fault in PadForge's own code there. A browser that does not connect or goes away writes nothing. |
 | `stream:`, `talk:`, `link:`, `input:` | Faults on Remote Link's side |
 | `watching another PC:` | Each state of a window's request, the reason of its end, and what a PC that is too slow takes from then on |
-| `decoder:` | Which decoder a window has, and why one was given up |
+| `decoder:` | Up to which size the window's graphics card takes HEVC, which decoder a window has, and why one was given up |
 | `watch:`, `speaker:` | Faults of a window's picture and sound. At the end `watch:` has how many pictures were shown and left out, how often waiting ones were thrown away, and how often the thread woke. |
 
 None of these lines has a device's name, address or key. The web listener's line about a pad that went silent says `WEBGP deadline Remote Play` for one of these. The engine's line about any device that goes, `DEV -`, has the pad's name, and that is the watching device's. The Problem Recorder leaves device names and hashes out of a recording.
@@ -654,6 +680,7 @@ The tests are in `PadForge.Tests`. None of them opens a real browser, plays or r
 | `RemotePlayRtcTests` | The RFCs' test vectors, and a whole connection on loopback |
 | `RemotePlayRateTests` | Simulated networks and time |
 | `RemotePlayMediaTests` | A made-up path that keeps every packet |
+| `RemotePlayHevcTests` | Parameter sets and heads of slices that the test writes bit by bit, and a made-up video device |
 | `RemotePlayPictureTests`, `RemotePlayViewerTests` | Windows' software renderer, made-up encoders and a made-up display |
 | `RemotePlaySoundTests` | A made-up sound |
 | `RemotePlaySoundCircleTests` | Two and three made-up PCs that watch each other in a ring |

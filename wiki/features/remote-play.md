@@ -12,6 +12,8 @@ You need three things:
 - A phone, a tablet or another computer on the same network as the PC, the same Wi-Fi for example. [Away from home](#away-from-home) it takes ZeroTier on both.
 - A browser that can show the picture: Safari from version 15.4, Chrome or Edge from version 87, or Firefox from version 132.
 
+The picture is HEVC video where the PC's graphics card can make it and the device has hardware that plays it. Everywhere else it is H.264 video. PadForge picks by itself, so there is nothing to set. Safari has HEVC for this from version 18 and Chrome from version 136, and neither one has been tried with it. Firefox and Edge 159 have none for this and get H.264.
+
 Up to four devices can watch at the same time. Each one that plays has a controller of its own on the PC.
 
 ---
@@ -286,7 +288,7 @@ The small button with two sliders on it opens the menu. With the pad on the scre
 
 Each device keeps its own picks for the next visit.
 
-A device that is too slow for the picture gets fewer pictures a second or a smaller picture. The menu then says under **Quality**: **This device could not keep up, so the PC sends it less. Pick a quality to try the full picture again.** The same quality counts too, and so does loading the page again.
+A device that is too slow for HEVC video gets H.264 in its place, and nothing on the page changes. One that is too slow for that gets fewer pictures a second or a smaller picture. The menu then says under **Quality**: **This device could not keep up, so the PC sends it less. Pick a quality to try the full picture again.** The same quality counts too, and so does loading the page again.
 
 ---
 
@@ -433,7 +435,7 @@ Most of its words mean the same as [on a device](#what-the-words-on-the-device-m
 | **GAMING-PC Needs a Newer PadForge** | Update PadForge on the other PC. |
 | **No Direct Connection** | The two PCs reach each other only through a relay, and a relay does not carry the picture. Put both on one network, or join both to one ZeroTier network. PadForge goes on by itself. |
 | **Stopped on GAMING-PC** | Somebody ended the picture there. **Watch Again** asks again. |
-| **This PC Cannot Show It**, **Windows’ own decoder for H.264 video does not work here. On an N edition of Windows, install the Media Feature Pack.** | An N edition of Windows comes without the decoder. Microsoft's Media Feature Pack adds it. |
+| **This PC Cannot Show It**, **Windows’ own decoder for H.264 video does not work here. On an N edition of Windows, install the Media Feature Pack.** | The other PC sends H.264 video, and an N edition of Windows comes without the decoder for it. Microsoft's Media Feature Pack adds it. |
 | **This PC Cannot Show It**, **The graphics card here failed again and again. Updating its driver can help.** | Update the driver of your PC's graphics card and press **Try Again**. |
 
 ---
