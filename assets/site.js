@@ -109,34 +109,47 @@
     /* ── Loops ────────────────────────────────────────────────────
        A film without sound that plays over its still picture. It is fetched
        once the page has loaded and the picture is in view, never with
-       reduced motion or a data saver. loop(box, {name, small}) returns
-       want(on) for a page that has reasons of its own to stop it. */
+       reduced motion or a data saver. loop(box, options) returns want(on)
+       for a page that has reasons of its own to stop it.
+         name    the files, without what follows the name (or data-loop)
+         small   [width of a second set of files, below how many pixels of
+                 the window it is taken]
+         from    where in the film its still picture stands, in seconds
+         paint   called for every picture instead of showing the film itself
+         wait    true: nothing happens before the first want(true) */
     var held = false;
+    var KINDS = [[".webm", 'video/webm; codecs="av01.0.08M.10"'], ["-hevc.mp4", 'video/mp4; codecs="hvc1.2.4.L123.B0"'], [".mp4", "video/mp4"]];
     function loop(box, opt) {
         opt = opt || {};
         var name = opt.name || (box && box.getAttribute("data-loop")), saves = navigator.connection && navigator.connection.saveData;
         if (!name || !moves || saves) return { want: function () {} };
-        var v = document.createElement("video"), wanted = true, seen = false, ready = document.readyState === "complete";
+        var v = document.createElement("video"), wanted = !opt.wait, seen = false, there = false, ready = document.readyState === "complete";
         v.muted = v.loop = v.playsInline = true;
         v.setAttribute("aria-hidden", "true");
         v.tabIndex = -1;
-        v.addEventListener("playing", function () { v.classList.toggle("on", wanted); });
+        function next() {
+            if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(show); else requestAnimationFrame(show);
+        }
+        function show() { opt.paint(v); if (!v.paused) next(); }
+        v.addEventListener("playing", function () { if (opt.paint) next(); else v.classList.toggle("on", wanted); });
+        if (opt.from) v.addEventListener("loadedmetadata", function () { v.currentTime = opt.from; }, { once: true });
         function fetchIt() {
-            var small = opt.small && innerWidth * Math.min(2, devicePixelRatio || 1) < 1500 ? "-" + opt.small : "";
-            [["webm", 'video/webm; codecs="av01.0.08M.08"'], ["mp4", "video/mp4"]].forEach(function (k) {
+            var small = opt.small && innerWidth * Math.min(2, devicePixelRatio || 1) < opt.small[1] ? "-" + opt.small[0] : "";
+            there = true;
+            KINDS.forEach(function (k) {
                 var s = document.createElement("source");
-                s.src = name + small + "." + k[0];
+                s.src = name + small + k[0];
                 s.type = k[1];
                 v.appendChild(s);
             });
-            box.appendChild(v);
+            if (opt.paint) v.load(); else box.appendChild(v);
         }
         function run() {
             if (wanted && seen && ready && !held && !document.hidden) {
-                if (!v.parentNode) fetchIt();
+                if (!there) fetchIt();
                 var p = v.play();
                 if (p && p.catch) p.catch(function () {});
-            } else if (v.parentNode) v.pause();
+            } else if (there) v.pause();
         }
         new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; run(); }).observe(box);
         if (!ready) addEventListener("load", function () { ready = true; run(); });
@@ -145,7 +158,9 @@
         holdable();
         return {
             want: function (on) {
+                if (on === wanted) return;
                 wanted = on;
+                if (opt.paint) { run(); return; }
                 if (on) { v.currentTime = 0; run(); return; }
                 v.classList.remove("on");
                 setTimeout(function () { if (!wanted) v.pause(); }, 600);

@@ -6,7 +6,7 @@
     var PF = window.PF, clamp = PF.clamp;
     function $(id) { return document.getElementById(id); }
 
-    PF.loop($("ehArt"), { small: 1280 });
+    PF.loop($("ehArt"), { small: [1280, 1500] });
     PF.all("[data-clip]").forEach(function (el) { PF.loop(el, { name: el.getAttribute("data-clip") }); });
 
     /* ── In and out ───────────────────────────────────────────────

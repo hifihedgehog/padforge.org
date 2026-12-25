@@ -10,63 +10,50 @@
     function watch(el, margin, fn) {
         new IntersectionObserver(function (es) { fn(es[es.length - 1].isIntersecting); }, { rootMargin: margin }).observe(el);
     }
-    function saving() { return !!(navigator.connection && navigator.connection.saveData); }
 
     /* ── The opening shot ─────────────────────────────────────────
        The hero's loop plays over its still picture while the page rests at
        the top. The first scroll lets the picture take over again, since the
        two halves are cut from it. */
     var film = document.querySelector(".film"), hero = film.querySelector(".hero"), play = film.querySelector(".play");
-    var loop = PF.loop($("heroArt"), { small: 1280 }), atRest = true;
-    PF.scene(film, function (now, at) {
+    var loop = PF.loop($("heroArt"), { small: [1280, 1500] }), now = { turn: 1, more: 1 };
+
+    /* ── The four screens ─────────────────────────────────────────
+       One race plays, and every screen copies its picture, so all of them
+       show the same moment. Without the film each keeps the still, which is
+       the race at its fourth second. The stick on the phone follows the road:
+       its place four times a second, in fortieths, over one lap of 20 s. */
+    var ROAD = [13, 6, -2, -9, -13, -14, -12, -7, 1, 10, 19, 26, 30, 32, 32, 31, 27, 20, 12, 2, -9, -17, -24, -29, -31, -32, -32, -31, -28, -24, -20, -15, -10, -7, -3, 1, 5, 11, 17, 24,
+                29, 33, 35, 36, 36, 34, 31, 25, 17, 8, -2, -12, -20, -27, -32, -35, -36, -37, -36, -35, -31, -26, -19, -12, -6, -2, 0, 1, 1, 1, 2, 3, 5, 8, 12, 16, 19, 20, 20, 18];
+    var art = play.querySelector(".play-art"), cap = $("padCap"), pens = null;
+    function copyOver(img) {
+        var c = document.createElement("canvas"), alone = !!img.closest(".game");
+        c.width = alone || img.closest(".tv") ? 960 : 640;
+        c.height = c.width * 9 / 16;
+        img.after(c);
+        return { on: c.getContext("2d", { alpha: false }), w: c.width, h: c.height, upright: !!img.closest(".upright"), alone: alone };
+    }
+    var race = PF.loop(art, { small: [640, 1100], from: 4, wait: true, paint: function (v) {
+        pens = pens || all('img[src$="/play/game.jpg"]', art).map(copyOver);
+        pens.forEach(function (p) {
+            var seen = p.upright ? now.turn < 1 : p.alone ? now.turn > 0 : now.more > 0;
+            if (seen || !p.used) p.on.drawImage(v, 0, 0, p.w, p.h);
+            p.used = true;
+        });
+        var x = v.currentTime * 4, i = Math.floor(x), k = x - i;
+        cap.style.setProperty("--a", ((ROAD[i % 80] * (1 - k) + ROAD[(i + 1) % 80] * k) / 40).toFixed(3));
+    } });
+
+    PF.scene(film, function (is, at) {
+        now = is;
         hero.classList.toggle("film-off", now.part >= 1);
         play.classList.toggle("film-off", now.part <= 0);
-        var still = at < 0.012;
-        if (still !== atRest) { atRest = still; loop.want(still); }
+        loop.want(at < 0.012);
+        race.want(at > 0.03);
         /* Nothing in the hidden half of the shot takes the keyboard. */
         hero.querySelector(".film-copy").inert = now.copy > 0.6;
         play.querySelector(".film-copy").inert = now.say < 0.4;
     });
-
-    /* ── The four screens ─────────────────────────────────────────
-       One video plays, and the other screens copy its picture, so all four
-       show the same moment. Without a video each one keeps the picture. */
-    var stageArt = film.querySelector(".play-art"), shots = all(".screen img", stageArt).filter(function (i) { return !i.closest(".ask"); });
-    var game = null, gameName = stageArt.getAttribute("data-loop"), shown = false;
-    function screens(on) {
-        shown = on;
-        stageArt.classList.toggle("live", on);
-        if (!game) {
-            if (!on || !gameName || !PF.moves || saving()) return;
-            game = document.createElement("video");
-            game.muted = game.loop = game.playsInline = true;
-            game.preload = "auto";
-            [["webm", 'video/webm; codecs="av01.0.05M.08"'], ["mp4", "video/mp4"]].forEach(function (k) {
-                var s = document.createElement("source");
-                s.src = gameName + "." + k[0];
-                s.type = k[1];
-                game.appendChild(s);
-            });
-            var pens = shots.map(function (img) {
-                var c = document.createElement("canvas");
-                c.width = img.closest(".phone") ? 960 : 640;
-                c.height = c.width * 9 / 16;
-                c.hidden = true;
-                img.after(c);
-                return c.getContext("2d", { alpha: false });
-            });
-            var paint = function () {
-                pens.forEach(function (p) { p.drawImage(game, 0, 0, p.canvas.width, p.canvas.height); p.canvas.hidden = false; });
-                if (shown) next();
-            };
-            var next = function () {
-                if (game.requestVideoFrameCallback) game.requestVideoFrameCallback(paint); else requestAnimationFrame(paint);
-            };
-            game.addEventListener("playing", next);
-        }
-        if (on) { var p = game.play(); if (p && p.catch) p.catch(function () {}); } else game.pause();
-    }
-    watch(film, "0px", screens);
 
     /* ── The line between two controllers ─────────────────────── */
     var swap = $("swap"), stage = $("swapStage"), range = $("swapRange"), sparks = $("swapSparks"), touched = false;

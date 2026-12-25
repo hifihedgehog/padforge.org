@@ -17,7 +17,7 @@ costs seconds.
 gets. Run it after every capture pass.
 
 A loop is hero/seam-loop.mp4 or a folder hero/seam-loop/ with numbered PNG
-frames (30 a second).
+frames (30 a second). --loops makes the small files the pages play.
 """
 import argparse, glob, json, os, shutil, subprocess, sys
 
@@ -50,6 +50,10 @@ PICTURES = {
     "chapters/aim":        ((1600, 900), 1600, 62),
     "chapters/light":      ((2560, 1600, 900), 1600, 62),
     "play/game":           ((1600, 960, 480), 960, 60),
+    "play/page-open":      ((824, 520), 824, 62),
+    "play/page-pressed":   ((824, 520), 824, 62),
+    "play/page-up":        ((824, 520), 824, 62),
+    "play/pad-side":       ((2400, 1500, 900), 1500, 62),
 }
 WALL = ((640, 420), 640, 58)
 
@@ -155,13 +159,14 @@ def icons():
 
 
 def loop(name, sizes, args):
-    """<name>.mp4 or a folder of frames becomes AV1 and H.264 files."""
+    """<name>.mp4 or a folder of frames becomes an AV1, an HEVC and an H.264 file.
+    AV1 is the smallest. Safari plays HEVC on every iPhone and Mac."""
     src = None
     for base in (args.src, args.fallback):
         if not base:
             continue
         for ext in (".mp4", ".mov", ".mkv"):
-            p = os.path.join(base, *name.split("/")) + ext
+            p = os.path.join(base, *FILMS.get(name, name).split("/")) + ext
             if os.path.exists(p):
                 src = src or ["-i", p]
         frames = sorted(glob.glob(os.path.join(base, *name.split("/"), "*.png")))
@@ -176,25 +181,31 @@ def loop(name, sizes, args):
         return
     base = os.path.join(ASSETS, *name.split("/"))
     os.makedirs(os.path.dirname(base), exist_ok=True)
-    for w, crf1, crf4 in sizes:
-        vf = "scale=%d:-2:flags=lanczos,format=yuv420p" % w
+    for w, crf1, crf5, crf4 in sizes:
         tail = "" if w == sizes[0][0] else "-%d" % w
-        run = [shutil.which("ffmpeg") or "ffmpeg", "-y", "-v", "error"] + src + ["-an", "-vf", vf]
-        subprocess.run(run + ["-c:v", "libsvtav1", "-preset", "4", "-crf", str(crf1),
-                              "-svtav1-params", "tune=0:film-grain=6", "-pix_fmt", "yuv420p10le",
-                              base + tail + ".webm"], check=True)
-        subprocess.run(run + ["-c:v", "libx264", "-preset", "slow", "-crf", str(crf4), "-profile:v", "high",
-                              "-movflags", "+faststart", base + tail + ".mp4"], check=True)
-        print("  %s%s  webm %.0f KB  mp4 %.0f KB" % (name, tail, os.path.getsize(base + tail + ".webm") / 1024,
-                                                     os.path.getsize(base + tail + ".mp4") / 1024))
+        run = [shutil.which("ffmpeg") or "ffmpeg", "-y", "-v", "error"] + src + ["-an", "-vf", "scale=%d:-2:flags=lanczos" % w]
+        color = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
+        quiet = dict(os.environ, SVT_LOG="1")
+        subprocess.run(run + ["-c:v", "libsvtav1", "-preset", "4", "-crf", str(crf1), "-g", "300", "-svtav1-params", "tune=0",
+                              "-pix_fmt", "yuv420p10le"] + color + [base + tail + ".webm"], check=True, env=quiet)
+        subprocess.run(run + ["-c:v", "libx265", "-preset", "slow", "-crf", str(crf5), "-x265-params", "log-level=none",
+                              "-tag:v", "hvc1", "-pix_fmt", "yuv420p10le", "-movflags", "+faststart"] + color +
+                       [base + tail + "-hevc.mp4"], check=True)
+        subprocess.run(run + ["-c:v", "libx264", "-preset", "slow", "-crf", str(crf4), "-profile:v", "high", "-pix_fmt", "yuv420p",
+                              "-movflags", "+faststart"] + color + [base + tail + ".mp4"], check=True)
+        print("  %s%s  %s" % (name, tail, "  ".join("%s %.0f KB" % (k, os.path.getsize(base + tail + k) / 1024)
+                                                    for k in (".webm", "-hevc.mp4", ".mp4"))))
 
 
+# loop: (width, AV1, HEVC and H.264 quality), the largest first
 LOOPS = {
-    "hero/seam-loop":     ((2560, 36, 21), (1280, 36, 22)),
-    "embedded/hero-loop": ((2560, 36, 21), (1280, 36, 22)),
-    "play/game-loop":     ((960, 36, 24),),
-    "embedded/page-phone-loop": ((600, 40, 26),),
+    "hero/seam-loop":     ((2560, 38, 25, 21), (1280, 38, 26, 22)),
+    "embedded/hero-loop": ((2560, 38, 25, 21), (1280, 38, 26, 22)),
+    "play/game-loop":     ((960, 49, 32, 29), (640, 48, 31, 28)),
+    "embedded/page-phone-loop": ((600, 40, 28, 26),),
 }
+# Where a loop's film has another name than its files here.
+FILMS = {"play/game-loop": "game"}
 
 
 def main():

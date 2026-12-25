@@ -71,7 +71,7 @@
      halves stays where they part, and it is the edge of the phone that turns
      toward the reader. assets/site.js moves it with the scroll. Without the
      script, or with reduced motion, it is two still pictures. -->
-<div class="film" id="top" data-scene="copy:.01-.13 part:.04-.34 say:.13-.27 open:.32-.48 turn:.5-.66 more:.7-.95">
+<div class="film" id="top" data-scene="copy:.01-.12 part:.04-.3 say:.12-.25 open:.28-.41 press:.42-.45 run:.46-.5 turn:.53-.68 more:.72-.95">
   <div class="film-stage">
 
     <section class="hero" aria-labelledby="hero-h" data-snow data-star="87 17" data-heat="50 20 79">
@@ -102,7 +102,7 @@
     </section>
 
     <section class="play" aria-labelledby="play-h">
-      <div class="play-art" aria-hidden="true">
+      <div class="play-art" aria-hidden="true" data-loop="/assets/play/game-loop">
         <div class="film-line"></div>
 
         <div class="dev tv">
@@ -119,42 +119,19 @@
           <div class="dev phone">
             <div class="phone-body">
               <div class="screen">
-                <div class="ask">
-                  <p class="ask-bar">192.168.1.100:8080/play</p>
-                  <div class="ask-card">
-                    <span class="ask-mark"><img src="/assets/icon-64.png" width="30" height="30" alt=""></span>
-                    <b>Allow It on Your PC</b>
-                    <span class="ask-no">Cancel</span>
-                  </div>
+                <!-- The page of Remote Play itself: upright with its Play
+                     button, then with the game over its pad, then the same
+                     page sideways with the pad over the game. -->
+                <div class="upright">
+                  <div class="up-game"><img src="/assets/play/game.jpg" srcset="/assets/play/game-480.avif 480w, /assets/play/game-960.avif 960w" sizes="(max-width: 900px) 60vw, 320px" width="960" height="540" alt="" loading="lazy"></div>
+                  <img class="up-page" src="/assets/play/page-up.webp" srcset="/assets/play/page-up-520.avif 520w, /assets/play/page-up-824.avif 824w" sizes="(max-width: 900px) 60vw, 320px" width="824" height="1784" alt="" loading="lazy">
+                  <img class="up-page up-open" src="/assets/play/page-open.jpg" srcset="/assets/play/page-open-520.avif 520w, /assets/play/page-open-824.avif 824w" sizes="(max-width: 900px) 60vw, 320px" width="824" height="1784" alt="" loading="lazy">
+                  <img class="up-page up-pressed" src="/assets/play/page-pressed.jpg" srcset="/assets/play/page-pressed-520.avif 520w, /assets/play/page-pressed-824.avif 824w" sizes="(max-width: 900px) 60vw, 320px" width="824" height="1784" alt="" loading="lazy">
                 </div>
                 <div class="game">
-                  <img src="/assets/play/game.jpg" srcset="/assets/play/game-480.avif 480w, /assets/play/game-960.avif 960w, /assets/play/game-1600.avif 1600w" sizes="(max-width: 900px) 90vw, 880px" width="960" height="540" alt="" loading="lazy">
-                  <!-- The Standard pad of Remote Play's page, at its own places
-                       (play_client.js, STANDARD): hundredths of the screen's
-                       shorter side, each hand at its own edge. -->
-                  <svg class="pad pad-l" viewBox="0 0 54 100" preserveAspectRatio="xMinYMid meet">
-                    <rect class="g" x="3" y="2" width="24" height="14" rx="4"/><text x="15" y="10.8">LT</text>
-                    <rect class="g" x="29" y="2" width="20" height="12" rx="6"/><text x="39" y="9.8">LB</text>
-                    <g transform="translate(5 20) scale(.34)"><path class="g" vector-effect="non-scaling-stroke" d="M36 4H64a4 4 0 0 1 4 4V32H92a4 4 0 0 1 4 4V64a4 4 0 0 1-4 4H68V92a4 4 0 0 1-4 4H36a4 4 0 0 1-4-4V68H8a4 4 0 0 1-4-4V36a4 4 0 0 1 4-4H32V8a4 4 0 0 1 4-4Z"/><path class="t" d="M50 12L58 24H42ZM88 50L76 58V42ZM50 88L42 76H58ZM12 50L24 42V58Z"/></g>
-                    <circle class="g" cx="22" cy="78" r="19"/><circle class="k k-l" cx="22" cy="78" r="8.4"/>
-                    <circle class="g" cx="47" cy="91" r="5.5"/><text class="s" x="47" y="92.5">LS</text>
-                  </svg>
-                  <svg class="pad pad-m" viewBox="0 0 76 16" preserveAspectRatio="xMidYMin meet">
-                    <circle class="g" cx="5" cy="8" r="5"/><circle class="g" cx="38" cy="8" r="5"/><circle class="g" cx="71" cy="8" r="5"/>
-                    <g class="n" transform="translate(2.3 5.3) scale(.225)"><rect x="4" y="4" width="11" height="11" rx="2.5"/><path d="M19 9v7.5a2.5 2.5 0 0 1-2.5 2.5H9"/></g>
-                    <g class="n" transform="translate(35.3 5.3) scale(.225)"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></g>
-                    <g class="n" transform="translate(68.3 5.3) scale(.225)"><path d="M5 7h14M5 12h14M5 17h14"/></g>
-                  </svg>
-                  <svg class="pad pad-r" viewBox="0 0 54 100" preserveAspectRatio="xMaxYMid meet">
-                    <rect class="g" x="5" y="2" width="20" height="12" rx="6"/><text x="15" y="9.8">RB</text>
-                    <rect class="g" x="27" y="2" width="24" height="14" rx="4"/><rect class="p" x="27.4" y="5.6" width="23.2" height="10" rx="3.6"/><text x="39" y="10.8">RT</text>
-                    <circle class="g" cx="32" cy="24.75" r="6.75"/><text x="32" y="26.5">Y</text>
-                    <circle class="g" cx="20.5" cy="36.25" r="6.75"/><text x="20.5" y="38">X</text>
-                    <circle class="g" cx="43.5" cy="36.25" r="6.75"/><text x="43.5" y="38">B</text>
-                    <circle class="g on" cx="32" cy="47.75" r="6.75"/><text class="ink" x="32" y="49.5">A</text>
-                    <circle class="g" cx="32" cy="78" r="19"/><circle class="k" cx="32" cy="78" r="8.4"/>
-                    <circle class="g" cx="7" cy="91" r="5.5"/><text class="s" x="7" y="92.5">RS</text>
-                  </svg>
+                  <img src="/assets/play/game.jpg" srcset="/assets/play/game-480.avif 480w, /assets/play/game-960.avif 960w, /assets/play/game-1600.avif 1600w" sizes="(max-width: 900px) 80vw, 900px" width="960" height="540" alt="" loading="lazy">
+                  <img class="pad" src="/assets/play/pad-side.webp" srcset="/assets/play/pad-side-900.avif 900w, /assets/play/pad-side-1500.avif 1500w, /assets/play/pad-side-2400.avif 2400w" sizes="(max-width: 900px) 90vw, 1080px" width="1500" height="693" alt="" loading="lazy">
+                  <i class="cap" id="padCap"></i>
                 </div>
               </div>
             </div>
@@ -349,12 +326,15 @@
 <section class="import wrap" id="import" aria-labelledby="im-h">
   <div class="import-copy">
     <h2 class="t-1" id="im-h">Bring your profiles.</h2>
-    <p class="t-lede">PadForge reads reWASD, DS4Windows and DSX profiles, and the layouts of Steam’s community. You see every binding before anything changes.</p>
+    <p class="t-lede">Give PadForge the file another tool saved, or pick one of the layouts of Steam’s community. You see every binding before anything changes.</p>
     <p class="more"><a href="/docs/guides/profile-import/">How the import works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
   </div>
-  <button type="button" class="shot rise" data-zoom="/assets/screenshot-import-preview.jpg">
-    <img src="/assets/screenshot-import-preview.jpg" srcset="/assets/shots/import-preview-800.avif 800w, /assets/shots/import-preview-1280.avif 1280w, /assets/shots/import-preview-1920.avif 1920w" sizes="(max-width: 900px) 92vw, 780px" width="2560" height="1528" alt="The preview of an imported reWASD config in PadForge: every binding with its status, before the import" loading="lazy">
-  </button>
+  <ul class="from">
+    <li>reWASD <span>.rewasd</span></li>
+    <li>DS4Windows <span>.xml</span></li>
+    <li>DSX <span>.dsx</span></li>
+    <li>Steam <span>community layouts</span></li>
+  </ul>
   <details class="fold compare" id="compare">
     <summary>PadForge beside reWASD, DS4Windows and Steam Input</summary>
     <div class="cmp-scroll" tabindex="0" role="region" aria-label="Comparison table">
