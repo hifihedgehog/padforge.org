@@ -1,0 +1,128 @@
+# What the two documentation sites share. mkdocs.yml (PadForge for
+# Windows, into docs/) and mkdocs-embedded.yml (PadForge Embedded, into
+# docs/embedded/) inherit this file and add their name, address and pages.
+#
+# Build both with tools/build_docs.py. A build empties its folder first, and
+# the second site lives inside the first one's.
+
+repo_url: ""
+edit_uri: ""
+
+theme:
+  name: material
+  # The header, the navigation, the article's foot, the site's foot and the
+  # script of both sites. The style sheet is wiki/stylesheets/extra.css.
+  custom_dir: wiki/overrides
+  logo: assets/images/mark.png
+  favicon: assets/images/mark.png
+  # No web font: the docs use the system's Segoe UI Variable, as the app
+  # and the landing page do (stylesheets/extra.css). The theme's own Google
+  # Fonts loader stays off, and wiki/overrides/main.html loads nothing.
+  font: false
+  icon:
+    previous: material/arrow-left
+    next: material/arrow-right
+    admonition:
+      note: material/information-outline
+      abstract: material/text-long
+      info: material/information-outline
+      tip: material/lightbulb-on-outline
+      success: material/check-circle-outline
+      question: material/help-circle-outline
+      warning: material/alert-outline
+      failure: material/close-circle-outline
+      danger: material/alert-octagon-outline
+      bug: material/bug-outline
+      example: material/flask-outline
+      quote: material/format-quote-close
+  # Both schemes take the app's brushes, set in stylesheets/extra.css. The
+  # reader's system chooses the first one shown.
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+
+extra:
+  # The last lines of every page, the same as on padforge.org.
+  fine_print:
+    - PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Powered by <a href="https://hidmaestro.org">HIDMaestro</a>.
+    - Raspberry Pi is a trademark of Raspberry Pi Ltd.
+    - Screenshots show the Sonic the Hedgehog theme, whose picture is a frame of SEGA’s Sonic Frontiers trailer (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, via Wikimedia Commons). Sonic the Hedgehog is a trademark of SEGA.
+    - All other product names belong to their owners. They say what PadForge works with.
+  # One memory for both sites, so the reader's choice of light or dark holds
+  # on the other side of the switch.
+  scope: /docs/
+  generator: false
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - path: assets/javascripts/docs.js
+    defer: true
+
+hooks:
+  - tools/docs_hooks.py
+
+plugins:
+  - search:
+      # An apostrophe parts two words, straight or curly, so "what's" typed
+      # on any keyboard finds the page's own.
+      separator: "[\\s\\-'’]+"
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      title: On this page
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  # Straight quotes in the pages, curly ones on the site. Dashes and dots
+  # stay as they are typed.
+  - smarty:
+      smart_quotes: true
+      smart_dashes: false
+      smart_ellipses: false
+
+# A dead link, a dead anchor or a page nobody can reach fails the build.
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: relative_to_docs
+    unrecognized_links: warn

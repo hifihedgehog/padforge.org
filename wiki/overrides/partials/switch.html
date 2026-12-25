@@ -1,0 +1,12 @@
+{#- PadForge for Windows and PadForge Embedded: one switch on every page of
+    both sites. It leads to the same page of the other one, or to the
+    nearest page there is (tools/docs_hooks.py). -#}
+<div class="pf-switch" role="group" aria-label="Documentation for">
+  {% if config.extra.product == "windows" %}
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge for </span>Windows</span>
+    <a class="pf-switch__part" href="{{ switch_to(page) }}"><span class="pf-switch__more">PadForge </span>Embedded</a>
+  {% else %}
+    <a class="pf-switch__part" href="{{ switch_to(page) }}"><span class="pf-switch__more">PadForge for </span>Windows</a>
+    <span class="pf-switch__part pf-switch__part--on" aria-current="true"><span class="pf-switch__more">PadForge </span>Embedded</span>
+  {% endif %}
+</div>

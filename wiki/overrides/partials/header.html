@@ -1,0 +1,28 @@
+{#- The header of padforge.org (assets/shell.css, .sh) in the theme's frame:
+    the mark, the two products, then what only the documentation has (search
+    and the color scheme), then the site's links and the download. A change
+    to one is a change to both. -#}
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="PadForge home"><img src="{{ config.theme.logo | url }}" alt="" width="28" height="28"></a>
+    {% include "partials/switch.html" %}
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      {% include ".icons/material/magnify.svg" %}
+      <span class="pf-search-pill__text">{{ config.extra.search_placeholder }}</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
+    </label>
+    {% include "partials/search.html" %}
+    {% include "partials/palette.html" %}
+    {% include "partials/javascripts/palette.html" %}
+    {# Without a choice of the reader's, the first paint takes the system's scheme. #}
+    <script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
+    <a class="pf-site-link pf-site-link--docs" href="{{ home_link(page) }}" aria-current="{{ 'page' if page and page.is_homepage else 'true' }}">Documentation</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="{{ config.extra.repository }}">GitHub</a>
+    <a class="pf-get" href="{{ config.extra.repository }}/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
+</header>

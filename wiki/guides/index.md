@@ -1,25 +1,81 @@
 # Guides
 
-Each guide walks one task from start to finish. Pick the thing you want to
-do. Every page assumes nothing beyond an installed PadForge and a connected
-device, except Remote Link, which needs PadForge on both PCs.
+*Each guide walks one task from start to finish. Pick the thing you want to do.*
 
-| Guide | What you end up with |
-| --- | --- |
-| [Import a Steam config](steam-workshop-import.md) | A community Steam Input profile running in PadForge, every supported setting editable |
-| [Start from a starter profile](starter-profiles.md) | A ready-made genre archetype saved as an ordinary profile you can edit |
-| [Phone as a controller](web-controller.md) | Your phone's browser acting as a touch gamepad |
-| [Motion aiming](gyro.md) | Gyro-to-mouse or gyro-to-stick aiming with calibration and an engage button |
-| [Macros](macros.md) | Multi-step sequences on a button, with timing, loops, and layer scoping |
-| [Shift Layers](shift-layers.md) | A second (or eighth) set of mappings behind a held or toggled button |
-| [Menus](menus.md) | A Radial Ring, Touch Grid, Hotbar or on-screen keyboard driven by a stick, touchpad or buttons |
-| [Per-game Profiles](profiles.md) | Mappings that switch when a game gains focus, on a controller combo, or on a command from your launcher |
-| [Remote Link](remote-link.md) | A controller on one PC driving games on another, on your network or across the internet |
-| [Steering with any stick](steering.md) | Winding-wheel steering on a stick, d-pad, or motion |
-| [Screen readers and the keyboard](accessibility.md) | PadForge spoken by NVDA, and the keys for the custom controls |
-| [Import from reWASD, DS4Windows and DSX](profile-import.md) | A reWASD, DS4Windows or DSX profile file turned into a PadForge profile in one step |
-| [Switching from another tool](switching.md) | A setup from Steam Input, DS4Windows, reWASD or SimHub rebuilt in PadForge, with a way back |
+<div class="pf-cards pf-cards--large" markdown>
+
+- <span class="pf-phone"><img src="/assets/play/game.jpg" alt=""></span>
+
+    **[Play your PC on your phone](remote-play.md)**
+
+    Remote Play in a phone’s browser, from the first connection to the first game.
+
+- ![](../images/pad-macros.png){ crop="17.4 22 50" draw="900" }
+
+    **[Macros](macros.md)**
+
+    Several steps on one button, with timing, loops and layers.
+
+- ![](../images/profiles.png){ crop="17 12 50" draw="900" }
+
+    **[Per-game Profiles](profiles.md)**
+
+    A setup for each game that loads when the game gains focus.
+
+</div>
+
+<div class="pf-index" markdown>
+
+## Bring your setup
+
+- **[Import a Steam config](steam-workshop-import.md)**
+  A community Steam Input profile in PadForge, with every supported setting editable.
+- **[Import from reWASD, DS4Windows and DSX](profile-import.md)**
+  A profile file turned into a PadForge profile, after a preview.
+- **[Switching from another tool](switching.md)**
+  A setup from Steam Input, DS4Windows, reWASD or SimHub rebuilt here, with a way back.
+- **[Start from a starter profile](starter-profiles.md)**
+  A ready-made layout for a whole genre, saved as a profile you can edit.
+
+</div>
+
+<div class="pf-index" markdown>
+
+## Controls and profiles
+
+- **[Motion aiming (Gyro)](gyro.md)**
+  Gyro to the mouse or a stick, with calibration and a button that turns it on.
+- **[Macros](macros.md)**
+  Several steps on one button, with timing, loops and layers.
+- **[Shift Layers](shift-layers.md)**
+  A second set of mappings, or an eighth, behind a held or toggled button.
+- **[Menus](menus.md)**
+  A ring, a grid, a hotbar or a keyboard on the screen, driven by a stick, a touchpad or buttons.
+- **[Per-game Profiles](profiles.md)**
+  Mappings that switch with the game, on a controller combo, or on a command from your launcher.
+- **[Steering with any stick](steering.md)**
+  Winding-wheel steering on a stick, a D-pad, or motion.
+- **[Screen readers and the keyboard](accessibility.md)**
+  PadForge spoken by NVDA, and the keys for its own controls.
+
+</div>
+
+<div class="pf-index" markdown>
+
+## Phones and other PCs
+
+- **[Play your PC on your phone](remote-play.md)**
+  Remote Play in a phone’s browser, from the first connection to the first game.
+- **[Phone as a controller](web-controller.md)**
+  A phone’s browser as a touch gamepad, with its motion sensors.
+- **[Remote Link](remote-link.md)**
+  A controller on one PC driving games on another, on your network or across the internet.
+
+</div>
+
+Every guide assumes an installed PadForge and a connected device. Remote Link
+also needs PadForge on the other PC.
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

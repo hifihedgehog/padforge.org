@@ -1,12 +1,18 @@
-site_name: PadForge Documentation
+# PadForge for Windows: padforge.org/docs/, from wiki/.
+#
+#   python -I -X utf8 tools/build_docs.py                 both sites, into docs/
+#   python -I -X utf8 tools/build_docs.py --out <folder>  both, to look at
+#
+# The look, the features and the extensions are in mkdocs-base.yml. The
+# addresses of these pages are fixed: the program links to them. A page may
+# change its group here, never its file.
+INHERIT: mkdocs-base.yml
+
+site_name: PadForge for Windows
 site_url: https://padforge.org/docs/
 site_description: >-
-  PadForge turns any input device into a virtual controller Windows games
-  can use. These docs cover everything from first install to wire protocols.
-repo_url: https://github.com/hifihedgehog/PadForge
-repo_name: hifihedgehog/PadForge
-edit_uri: ""
-copyright: "PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Screenshots show the Sonic the Hedgehog theme, whose picture is a frame of SEGA's Sonic Frontiers trailer (<a href='https://creativecommons.org/licenses/by/3.0/'>CC BY 3.0</a>, via Wikimedia Commons). Sonic the Hedgehog is a trademark of SEGA."
+  Set up PadForge for Windows, use every feature, and read how it works
+  inside, from the first install to the wire protocols.
 
 docs_dir: wiki
 site_dir: docs
@@ -14,63 +20,20 @@ site_dir: docs
 # themselves out of the published site.
 exclude_docs: |
   /overrides/
+# Two old addresses that lead on to the page that took their place.
+not_in_nav: |
+  /features/lightbar-mirrors.md
+  /reference/lightbar-mirrors-internals.md
 
-theme:
-  name: material
-  custom_dir: wiki/overrides
-  logo: assets/logo.png
-  favicon: assets/icon.png
-  # No web font: the docs use the system's Segoe UI Variable, as the app
-  # and the landing page do (stylesheets/extra.css). Material's own Google
-  # Fonts loader stays off, and wiki/overrides/main.html loads nothing.
-  font: false
-  # Both schemes take the app's brushes, set in stylesheets/extra.css.
-  palette:
-    # Light
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-night
-        name: Dark mode
-    # Dark
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-sunny
-        name: Light mode
-  features:
-    - navigation.tabs
-    - navigation.sections
-    - navigation.top
-    - navigation.footer
-    - navigation.indexes
-    - toc.follow
-    - search.suggest
-    - search.highlight
-    - content.code.copy
-    - content.tabs.link
-
-extra_css:
-  - stylesheets/extra.css
-
-markdown_extensions:
-  - admonition
-  - attr_list
-  - md_in_html
-  - tables
-  - toc:
-      permalink: true
-  - pymdownx.details
-  - pymdownx.superfences
-  - pymdownx.highlight:
-      anchor_linenums: true
-  - pymdownx.inlinehilite
-  - pymdownx.tabbed:
-      alternate_style: true
+extra:
+  product: windows
+  # The picture a link to these pages shows (assets/social).
+  preview:
+    address: https://padforge.org/assets/social/padforge.jpg
+    alt: Half a white DualSense and half a dark Xbox controller joined by a line of molten metal. Any input. Any controller. Any screen.
+  product_name: Windows
+  search_placeholder: Search the Windows docs
+  repository: https://github.com/hifihedgehog/PadForge
 
 nav:
   - Home: index.md
@@ -81,76 +44,90 @@ nav:
       - A Five-Minute Remap: start/five-minute-remap.md
   - Guides:
       - guides/index.md
-      - Import a Steam config: guides/steam-workshop-import.md
-      - Import from reWASD, DS4Windows and DSX: guides/profile-import.md
-      - Start from a starter profile: guides/starter-profiles.md
-      - Phone as a controller: guides/web-controller.md
-      - Motion aiming (Gyro): guides/gyro.md
-      - Macros: guides/macros.md
-      - Shift Layers: guides/shift-layers.md
-      - Menus: guides/menus.md
-      - Per-game Profiles: guides/profiles.md
-      - Remote Link: guides/remote-link.md
-      - Steering with any stick: guides/steering.md
-      - Screen readers and the keyboard: guides/accessibility.md
-      - Switching from another tool: guides/switching.md
+      - Bring your setup:
+          - Import a Steam config: guides/steam-workshop-import.md
+          - Import from reWASD, DS4Windows and DSX: guides/profile-import.md
+          - Switching from another tool: guides/switching.md
+          - Start from a starter profile: guides/starter-profiles.md
+      - Controls and profiles:
+          - Motion aiming (Gyro): guides/gyro.md
+          - Macros: guides/macros.md
+          - Shift Layers: guides/shift-layers.md
+          - Menus: guides/menus.md
+          - Per-game Profiles: guides/profiles.md
+          - Steering with any stick: guides/steering.md
+          - Screen readers and the keyboard: guides/accessibility.md
+      - Phones and other PCs:
+          - Play your PC on your phone: guides/remote-play.md
+          - Phone as a controller: guides/web-controller.md
+          - Remote Link: guides/remote-link.md
   - Features:
       - features/index.md
-      - Home: features/dashboard.md
-      - Devices: features/devices.md
-      - Controller Slots: features/controller-slots.md
-      - Virtual Controllers: features/virtual-controllers.md
-      - Button and Axis Mappings: features/mappings.md
-      - On-Screen Keyboard: features/on-screen-keyboard.md
-      - Stick Deadzones: features/stick-deadzones.md
-      - Trigger Deadzones: features/trigger-deadzones.md
-      - Touchpad: features/touchpad.md
-      - Force Feedback: features/force-feedback.md
-      - Adaptive Triggers: features/adaptive-triggers.md
-      - Impulse Triggers: features/impulse-triggers.md
-      - Lighting: features/lighting.md
-      - Screen Color: features/screen-color.md
-      - Mice, Keyboards and Vendor Rows: features/peripherals.md
-      - Controller Audio: features/controller-audio.md
-      - Bass Shakers: features/bass-shakers.md
-      - Wheels: features/wheel.md
-      - Wheel Centering: features/wheel-centering.md
-      - Mouse Steering: features/mouse-steering.md
-      - NFC Tags: features/nfc-tags.md
-      - Voice Macros: features/voice-macros.md
-      - Handheld PC Buttons: features/handheld-buttons.md
-      - MIDI Input: features/midi-input.md
-      - Logitech G-Keys: features/logitech-g-keys.md
-      - Analog Keyboards: features/analog-keyboards.md
-      - Bliss-Box Adapters: features/bliss-box.md
-      - Flydigi Apex Controllers: features/flydigi-apex.md
-      - Keyboard Screens: features/keyboard-screens.md
       - Remote Play: features/remote-play.md
-      - Screen Overlay: features/screen-overlay.md
-      - Touch Controller: features/touch-controller.md
-      - Connection Overlays: features/connection-overlays.md
-      - Crosshair: features/crosshair.md
-      - Magnifier: features/magnifier.md
-      - Twitch Chat: features/twitch-chat.md
-      - Novint Falcon: features/novint-falcon.md
-      - Game Mods: features/game-mods.md
-      - Game Telemetry: features/game-telemetry.md
-      - Virtual VR Controllers: features/vr-controllers.md
-      - Headset Head Tracking: features/headset-motion.md
-      - Head Tracking: features/head-tracking.md
-      - VR Controller Input: features/vr-controller-input.md
-      - 2D and 3D Visualization: features/visualization.md
-      - Input Precision: features/input-precision.md
-      - Automation: features/automation.md
-      - Assistants: features/assistants.md
-      - Plugins: features/plugins.md
-      - Scripts: features/scripts.md
-      - Problem Recorder: features/problem-recorder.md
-      - Controller Database: features/controller-database.md
-      - Driver Management: features/driver-management.md
-      - Settings: features/settings.md
-      - Themes: features/themes.md
-      - Updates: features/updates.md
+      - In the app:
+          - Home: features/dashboard.md
+          - Devices: features/devices.md
+          - Controller Slots: features/controller-slots.md
+          - Virtual Controllers: features/virtual-controllers.md
+          - Settings: features/settings.md
+          - Themes: features/themes.md
+          - Updates: features/updates.md
+          - Driver Management: features/driver-management.md
+          - Controller Database: features/controller-database.md
+          - Problem Recorder: features/problem-recorder.md
+      - Mapping:
+          - Button and Axis Mappings: features/mappings.md
+          - 2D and 3D Visualization: features/visualization.md
+          - Stick Deadzones: features/stick-deadzones.md
+          - Trigger Deadzones: features/trigger-deadzones.md
+          - Input Precision: features/input-precision.md
+      - Rumble and haptics:
+          - Force Feedback: features/force-feedback.md
+          - Adaptive Triggers: features/adaptive-triggers.md
+          - Impulse Triggers: features/impulse-triggers.md
+          - Bass Shakers: features/bass-shakers.md
+      - Wheels and steering:
+          - Wheels: features/wheel.md
+          - Wheel Centering: features/wheel-centering.md
+          - Mouse Steering: features/mouse-steering.md
+      - Motion and touch:
+          - Touchpad: features/touchpad.md
+          - Touch Controller: features/touch-controller.md
+          - Headset Head Tracking: features/headset-motion.md
+          - Head Tracking: features/head-tracking.md
+      - Lights and sound:
+          - Lighting: features/lighting.md
+          - Screen Color: features/screen-color.md
+          - Mice, Keyboards and Vendor Rows: features/peripherals.md
+          - Keyboard Screens: features/keyboard-screens.md
+          - Controller Audio: features/controller-audio.md
+      - On the screen:
+          - On-Screen Keyboard: features/on-screen-keyboard.md
+          - Screen Overlay: features/screen-overlay.md
+          - Connection Overlays: features/connection-overlays.md
+          - Crosshair: features/crosshair.md
+          - Magnifier: features/magnifier.md
+      - More inputs:
+          - NFC Tags: features/nfc-tags.md
+          - Voice Macros: features/voice-macros.md
+          - Handheld PC Buttons: features/handheld-buttons.md
+          - MIDI Input: features/midi-input.md
+          - Logitech G-Keys: features/logitech-g-keys.md
+          - Analog Keyboards: features/analog-keyboards.md
+          - Bliss-Box Adapters: features/bliss-box.md
+          - Flydigi Apex Controllers: features/flydigi-apex.md
+          - Novint Falcon: features/novint-falcon.md
+          - Twitch Chat: features/twitch-chat.md
+      - Games and VR:
+          - Game Mods: features/game-mods.md
+          - Game Telemetry: features/game-telemetry.md
+          - Virtual VR Controllers: features/vr-controllers.md
+          - VR Controller Input: features/vr-controller-input.md
+      - Automation:
+          - Automation: features/automation.md
+          - Assistants: features/assistants.md
+          - Plugins: features/plugins.md
+          - Scripts: features/scripts.md
   - Devices:
       - devices/index.md
       - Supported Devices: devices/supported.md
@@ -162,52 +139,60 @@ nav:
   - Troubleshooting: troubleshooting.md
   - Technical Reference:
       - reference/index.md
-      - Architecture Overview: reference/architecture-overview.md
-      - Input Pipeline: reference/input-pipeline.md
-      - Engine Library: reference/engine-library.md
-      - Services Layer: reference/services-layer.md
-      - ViewModels: reference/viewmodels.md
-      - XAML Views: reference/xaml-views.md
-      - Themes Internals: reference/themes-internals.md
-      - Settings and Serialization: reference/settings-and-serialization.md
-      - SDL3 Integration: reference/sdl3-integration.md
-      - HIDMaestro Deep Dive: reference/hidmaestro-deep-dive.md
-      - Driver Installation Internals: reference/driver-installation-internals.md
-      - Updates Internals: reference/updates-internals.md
-      - DSU Motion Server: reference/dsu-motion-server.md
-      - DSU Protocol: reference/dsu-protocol.md
-      - Remote Link Internals: reference/remote-link-internals.md
-      - Remote Play Internals: reference/remote-play-internals.md
-      - External Control Internals: reference/external-control-internals.md
-      - Command Line: reference/command-line.md
-      - Steam Workshop Import Internals: reference/steam-workshop-import-internals.md
-      - Profile Import Internals: reference/profile-import-internals.md
-      - On-Screen Keyboard Internals: reference/on-screen-keyboard-internals.md
-      - Screen Color Internals: reference/screen-color-internals.md
-      - Crosshair and Magnifier Internals: reference/crosshair-magnifier-internals.md
-      - Touch Controller Internals: reference/touch-controller-internals.md
-      - Twitch Chat Internals: reference/twitch-chat-internals.md
-      - Controller Audio Internals: reference/controller-audio-internals.md
-      - Steam Controller Haptics Internals: reference/steam-controller-haptics-internals.md
-      - Peripheral Outputs Internals: reference/peripheral-outputs-internals.md
-      - Sensa Haptics Internals: reference/sensa-haptics-internals.md
-      - Virtual VR Controllers Internals: reference/vr-controllers-internals.md
-      - Headset Head Tracking Internals: reference/headset-motion-internals.md
-      - Head Tracking Internals: reference/head-tracking-internals.md
-      - OpenXR Input Internals: reference/openxr-input-internals.md
-      - Wheel Force Feedback Internals: reference/wheel-ffb-internals.md
-      - Wheel Centering Internals: reference/wheel-centering-internals.md
-      - MIDI Input Internals: reference/midi-input-internals.md
-      - Logitech G-Keys Internals: reference/logitech-g-keys-internals.md
-      - Analog Keyboards Internals: reference/analog-keyboards-internals.md
-      - Bliss-Box Internals: reference/bliss-box-internals.md
-      - Flydigi Apex Internals: reference/flydigi-apex-internals.md
-      - Keyboard Screens Internals: reference/keyboard-screens-internals.md
-      - Novint Falcon Internals: reference/novint-falcon-internals.md
-      - Game Mods Internals: reference/game-mods-internals.md
-      - Game Telemetry Internals: reference/game-telemetry-internals.md
-      - Wii Controllers Internals: reference/wii-controllers-internals.md
-      - Handheld PC Buttons Internals: reference/handheld-buttons-internals.md
-      - 2D Overlay System: reference/2d-overlay-system.md
-      - 3D Model System: reference/3d-model-system.md
-      - Build and Publish: reference/build-and-publish.md
+      - Architecture:
+          - Architecture Overview: reference/architecture-overview.md
+          - Input Pipeline: reference/input-pipeline.md
+          - Engine Library: reference/engine-library.md
+          - Services Layer: reference/services-layer.md
+          - ViewModels: reference/viewmodels.md
+          - XAML Views: reference/xaml-views.md
+          - Themes Internals: reference/themes-internals.md
+          - Settings and Serialization: reference/settings-and-serialization.md
+          - Build and Publish: reference/build-and-publish.md
+      - Drivers and libraries:
+          - SDL3 Integration: reference/sdl3-integration.md
+          - HIDMaestro Deep Dive: reference/hidmaestro-deep-dive.md
+          - Driver Installation Internals: reference/driver-installation-internals.md
+          - Updates Internals: reference/updates-internals.md
+      - Network and control:
+          - Remote Play Internals: reference/remote-play-internals.md
+          - Remote Link Internals: reference/remote-link-internals.md
+          - DSU Motion Server: reference/dsu-motion-server.md
+          - DSU Protocol: reference/dsu-protocol.md
+          - External Control Internals: reference/external-control-internals.md
+          - Command Line: reference/command-line.md
+          - Twitch Chat Internals: reference/twitch-chat-internals.md
+      - Import:
+          - Steam Workshop Import Internals: reference/steam-workshop-import-internals.md
+          - Profile Import Internals: reference/profile-import-internals.md
+      - On the screen:
+          - On-Screen Keyboard Internals: reference/on-screen-keyboard-internals.md
+          - Crosshair and Magnifier Internals: reference/crosshair-magnifier-internals.md
+          - Touch Controller Internals: reference/touch-controller-internals.md
+          - 2D Overlay System: reference/2d-overlay-system.md
+          - 3D Model System: reference/3d-model-system.md
+      - Rumble, sound and light:
+          - Controller Audio Internals: reference/controller-audio-internals.md
+          - Steam Controller Haptics Internals: reference/steam-controller-haptics-internals.md
+          - Sensa Haptics Internals: reference/sensa-haptics-internals.md
+          - Wheel Force Feedback Internals: reference/wheel-ffb-internals.md
+          - Wheel Centering Internals: reference/wheel-centering-internals.md
+          - Peripheral Outputs Internals: reference/peripheral-outputs-internals.md
+          - Screen Color Internals: reference/screen-color-internals.md
+          - Keyboard Screens Internals: reference/keyboard-screens-internals.md
+      - Devices:
+          - Wii Controllers Internals: reference/wii-controllers-internals.md
+          - Handheld PC Buttons Internals: reference/handheld-buttons-internals.md
+          - MIDI Input Internals: reference/midi-input-internals.md
+          - Logitech G-Keys Internals: reference/logitech-g-keys-internals.md
+          - Analog Keyboards Internals: reference/analog-keyboards-internals.md
+          - Bliss-Box Internals: reference/bliss-box-internals.md
+          - Flydigi Apex Internals: reference/flydigi-apex-internals.md
+          - Novint Falcon Internals: reference/novint-falcon-internals.md
+      - Games and VR:
+          - Game Mods Internals: reference/game-mods-internals.md
+          - Game Telemetry Internals: reference/game-telemetry-internals.md
+          - Virtual VR Controllers Internals: reference/vr-controllers-internals.md
+          - OpenXR Input Internals: reference/openxr-input-internals.md
+          - Headset Head Tracking Internals: reference/headset-motion-internals.md
+          - Head Tracking Internals: reference/head-tracking-internals.md
