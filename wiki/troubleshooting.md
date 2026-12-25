@@ -363,7 +363,7 @@ iOS Safari kills WebSocket connections when the page loses focus. The web contro
 **A second PC runs Remote Link but does not show on this PC's Remote Link page, which says "No unpaired PCs nearby."**
 
 1. Turn on **Remote Link** on both PCs, from its page in Extras. A PC only announces itself while it is on.
-2. Both PCs must be on the same local network. Discovery is a same-subnet broadcast, so a separate guest network, VLAN, or Wi-Fi band hides them from each other.
+2. Both PCs must be on the same local network. PadForge looks on every network a PC is in, by cable and by Wi-Fi, but a broadcast stays inside its own subnet. So a guest network or a VLAN hides the PCs from each other, and so does a router that keeps its Wi-Fi devices apart.
 3. Some networks block broadcast. Under **More**, open **Connect by Address**, enter the other PC's address and port, and click **Pair / Connect**.
 4. Allow PadForge through the firewall on each PC. For per-port rules, open UDP 27501 for discovery and TCP 27500 (or your changed listening port) for the connection.
 5. For play across the internet, swap connection codes. Copy **This PC’s Code** on the Remote Link page, have the other person paste it into their **Connect by Address** box while you paste theirs, then you both click **Pair / Connect**. That opens a direct path with no VPN and no port forwarding. Broadcast discovery does not cross the internet, so the code is how the two PCs find each other. If PadForge warns that the network cannot make direct connections (a mobile hotspot or carrier-grade NAT), the link runs through a relay, which adds delay. To avoid that, join both PCs to one ZeroTier network and connect by address, or use home broadband.

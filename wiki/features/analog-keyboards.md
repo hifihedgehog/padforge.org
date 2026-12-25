@@ -108,7 +108,7 @@ Assigned to a virtual controller, the analog row of a Razer, SteelSeries or Logi
 
 ## Supported keyboards
 
-PadForge reads every keyboard below. The families and how each one is read are in [Analog Keyboards Internals](../reference/analog-keyboards-internals.md).
+PadForge reads every keyboard below, more than 370 models from 101 brands, with Wooting, Razer, Keychron and NuPhy among them. The families and how each one is read are in [Analog Keyboards Internals](../reference/analog-keyboards-internals.md).
 
 | Brand | Models |
 |---|---|

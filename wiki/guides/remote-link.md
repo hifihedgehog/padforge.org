@@ -28,7 +28,7 @@ Feedback travels the other way too. When the game on the consumer drives the sha
 
 A wheel shared from the den shakes in the den while the race runs on the PC in the office, and a DualSense lights its bar and buzzes its triggers on the couch while the game plays upstairs.
 
-A shared device's **Device Dossier** on the [Devices](../features/devices.md) page shows the owner's firmware and revision text, because the copy has no open device to read them from. The copy of a DualShock 4 also learns whether the owner's pad is on a cable or on Bluetooth. That decides whether a first-model pad on a cable gets speaker audio, which it cannot play. An owner running a build before 5.3.0 sends none of this, and the copy's rows stay as they were.
+The **Details** card of a shared device on the [Devices](../features/devices.md) page shows the owner's firmware and revision text, because the copy has no open device to read them from. The copy of a DualShock 4 also learns whether the owner's pad is on a cable or on Bluetooth. That decides whether a first-model pad on a cable gets speaker audio, which it cannot play. An owner running a build before 5.3.0 sends none of this, and the copy's rows stay as they were.
 
 ---
 
@@ -53,7 +53,7 @@ Open **Extras** in the sidebar and click the **Remote Link** tile, in the **Send
 
 ### 2. Find the other PC
 
-On the same network, a PC running Remote Link shows up in the **Pair Another PC** card with its name and address. Click its **Pair** button. With none in sight the card reads *No unpaired PCs nearby.*
+On the same network, a PC running Remote Link shows up in the **Pair Another PC** card with its name and address. PadForge looks on every network your PC is in, by cable and by Wi-Fi. Click the PC's **Pair** button. With none in sight the card reads *No unpaired PCs nearby.*
 
 On different networks, or when discovery is blocked, use codes. The same card shows **This PC’s Code** once it is made, a dash-grouped string like `A7K2M-...`, with **Copy** beside it. Copy yours and send it to the other person over any chat. Paste theirs into **Connect by Address**, under the page's **More** fold. You both click **Pair / Connect**, and the two PCs find each other with no VPN and no port forward. A code lasts 24 hours and re-mints itself when this PC's public address moves, so copy it fresh at connect time.
 
@@ -62,6 +62,8 @@ The same box still takes a plain address. Type `192.168.1.20:27500` to name a ho
 ### 3. Pair with a six-digit code
 
 Start pairing from one side. Both screens show a six-digit code. Check that the two codes match, then confirm on both. The code is derived from the key exchange itself, so a match rules out anyone sitting in the middle of it.
+
+The question closes when nobody answers it within two minutes. Three can wait at once. After three noes in a row, PadForge turns new questions away for 30 seconds, and for twice as long after each further no, up to 32 minutes. A pairing that you start on this PC is never turned away.
 
 Pairing only happens once per pair of PCs. To add another PC, pair it the same way. A PC can hold many trusted peers at once.
 
@@ -133,7 +135,7 @@ Remote Link finds other PCs on your **local network** automatically. Discovery i
 
 | Requirement | Details |
 |---|---|
-| Discovery | UDP broadcast on port 27501 (same subnet only) |
+| Discovery | UDP broadcast on port 27501, into every network the PC is in (same subnet only) |
 | Connection | Direct PC-to-PC on port 27500 by default, encrypted end to end. The port carries both a TCP listener (the handshake when you dial an address) and a UDP socket (the input and feedback stream, Remote Play's picture and sound, and hole punching). |
 | Listening port | 27500 by default. Change it per PC as **Remote Link Port**, under the Remote Link page's **More** fold (any port from 1024 to 65535). The reset button next to the field restores 27500. |
 | Internet reach | Outbound only. The public-address probe and the relay fallback both dial out, so no inbound rule and no port forward. |
@@ -185,4 +187,4 @@ Pairing runs a fresh key exchange and signs the whole exchange with each PC's lo
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
