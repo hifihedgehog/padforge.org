@@ -367,7 +367,7 @@ html:not(.move) .upright { display: none; }
     transform: translate(-50%, -50%);
 }
 
-@media (max-width: 900px) and (min-height: 520px), (max-width: 599px) {
+@media screen and (max-width: 900px) and (min-height: 520px), screen and (max-width: 599px) {
     .film { --way: 150svh; --line: 0.5; }
     .film-stage {
         --h: clamp(2.125rem, min(11.6vw, 6.6svh), 5rem);
@@ -427,7 +427,7 @@ html:not(.move) .upright { display: none; }
    Lower than 520 px nothing sticks (html.low). On a phone on its side the
    words of the first picture stand at its left. On a page enlarged four
    times every picture stands above its words. */
-@media (max-height: 519px) and (min-width: 600px) {
+@media screen and (max-height: 519px) and (min-width: 600px) {
     .film-stage {
         --h: clamp(1.875rem, 10.4svh, 3rem);
         --copy-h: calc(1.96 * var(--h) + 96px);
@@ -447,7 +447,7 @@ html:not(.move) .upright { display: none; }
     .actions[data-hold] .btn-hold { position: absolute; right: 0; bottom: 0; width: 40px; min-height: 40px; padding: 0; }
     .low .actions[data-hold] + .fine { padding-right: 48px; min-height: 40px; }
 }
-@media (max-height: 519px) and (max-width: 599px) {
+@media screen and (max-height: 519px) and (max-width: 599px) {
     .film-stage { --room: 60vw; }
     .hero { height: auto; min-height: 0; padding-top: calc(var(--sh-h) + var(--room)); }
     .hero .film-copy { position: relative; left: auto; right: auto; bottom: auto; margin-inline: var(--gutter); padding-bottom: 24px; }
@@ -1025,11 +1025,11 @@ dialog { color: var(--text-sub); }
     .snow, .snow-lies, .btn-hold, .swap-knob, .swap-range, .swap-sparks, .picks, .find, .found, .sf-cols, dialog { display: none !important; }
     .christmas [data-snow] h1, .xmas-line { color: inherit; }
     .hero, .play, .film-stage { height: auto; min-height: 0; overflow: visible; }
-    .film-stage { --room: 90mm; --u: 0.8mm; --mid: 44mm; }
+    .film-stage { --room: 90mm; --u: 0.68mm; --mid: 34mm; }
     .film-off { visibility: visible !important; }
     .hero { padding-top: 59%; }
-    .play { margin-top: 14mm; padding-top: 112mm; break-inside: avoid; }
-    .film-copy { position: static; }
+    .play { margin-top: 14mm; padding-top: 82mm; break-inside: avoid; }
+    .film-copy { position: static; grid-template-columns: 1fr; }
     .film-art { top: 0; width: 100%; transform: translateX(-50%); }
     .pi-stage { min-height: 0; }
     .pi-art { position: relative; left: 0; bottom: 0; width: 100%; margin-top: 8mm; transform: none; }

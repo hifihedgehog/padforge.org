@@ -122,3 +122,16 @@ html:not(.js) .sp-find { visibility: hidden; }
 }
 
 .sp-end { display: grid; gap: 18px; padding: clamp(72px, 7vw, 112px) 0; }
+
+/* On paper: two columns of features, and nothing to click. */
+@media print {
+    .sp-bar { display: none; }
+    .sp { padding-top: 9mm; }
+    .sp-h { font-size: 20pt; }
+    .sp-in { display: block; }
+    .sp-in > .sp-h { margin-bottom: 3mm; }
+    .sp-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8mm; }
+    .sp-rows .sp-row { padding: 2.4mm 0 3.2mm; break-inside: avoid; }
+    .sp-row h3 { font-size: 10.5pt; }
+    .sp-row p, .folds .sp-row p { margin-top: 0.8mm; font-size: 9pt; line-height: 1.42; }
+}
