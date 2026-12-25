@@ -66,7 +66,7 @@ A control's input is a `KeyboardInput` record struct: `Descriptor`, `DeviceGuid`
 3. The window's commands (`OskCommand`: `ClickKey`, `ClickWheel`, `Close`). A click carries the `OskView.ShapeOf` shape of the keys it landed on and types nothing when the shape has changed since.
 4. `ApplyOwnerSettings`: the owner menu's layout, function row, suggestions, symbols and steering deadzone as a new `OskSettings` when one changed.
 5. `ReadControls` for the owner menu. A key control that rose this poll and whose input holds every input of Opens With (`OskSources.HoldsOpen`) takes Opens With's press.
-6. `ReadMenuInputs`: each menu's Opens With and layer, queued as open or close requests.
+6. `ReadMenuInputs`: each menu's Opens With and layer, queued as open or close requests. An Open Menu (#630) queues its own before that: `RequestKeyboardOpen` for a keyboard it names, `RequestKeyboardClose` when another menu of the slot opens. Each drops what was queued for the slot, so the last Open Menu of a poll counts.
 7. `ReadTextFocus`, then the requests.
 8. `DropStaleMasks` (a masked device Step 2 has not read for `OskStaleMs`, 300 ms, went offline), `TrackOwned`, and the restricted-slot check.
 9. `OskEngine.Tick`, the hold-to-move delta, and a close the engine asked for.
@@ -76,7 +76,7 @@ Every time here is on `MenuClock`.
 
 ### Opening and closing
 
-`ReadMenuInputs` reads Opens With with `InputHeld` and acts once per press by the mode's rule, cited against the macro trigger's evaluators in `InputManager.Step4b.EvaluateMacros.cs` (`EvaluateHoldForMsTrigger`, `EvaluateShortPressTrigger`, `EvaluateDoublePressTrigger`, `EvaluateTriplePressTrigger`, `EvaluateSinglePressTrigger`). A single press acts up to `OskSinglePressGraceMs` (250 ms) past its window. An input held when the record is first seen waits for its release. An act on the owner menu closes the keyboard unless a control took the press, and an act on another menu opens it for that menu, when `IsMenuLayerOpen` passes.
+`ReadMenuInputs` reads Opens With with `InputHeld` and acts once per press by the mode's rule, cited against the macro trigger's evaluators in `InputManager.Step4b.EvaluateMacros.cs` (`EvaluateHoldForMsTrigger`, `EvaluateShortPressTrigger`, `EvaluateDoublePressTrigger`, `EvaluateTriplePressTrigger`, `EvaluateSinglePressTrigger`). A single press acts up to `OskSinglePressGraceMs` (250 ms) past its window. An input held when the record is first seen waits for its release. An act on the owner menu closes the keyboard unless a control took the press, and an act on another menu opens it for that menu, when `IsMenuLayerOpen` passes. A While Held keyboard opens on the press and closes on the release. One that an Open Menu opened closes on the release of the next press.
 
 With `LayerHoldsOpen` on a named layer, the layer's rise opens and its fall closes. A fall within `OskLayerSettleMs` (100 ms) of the open sets `_oskLayerIgnored`: the keyboard held the activator at rest, so the layer ended because of the keyboard and the keyboard stays open.
 

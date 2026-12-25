@@ -1579,13 +1579,14 @@ public sealed class MenuItemDefinition
     [XmlAttribute] public int XboxButtons { get; set; }     // direct Xbox mask
     [XmlAttribute] public int ExtendedButton { get; set; }  // direct raw button number
     [XmlAttribute] public string MacroName { get; set; } = "";  // #390 macro cell
+    [XmlAttribute] public int OpenMenuId { get; set; }          // #630 Open Menu cell: the other menu's number
     [XmlAttribute] public string Icon { get; set; } = "";       // pficon://, path, or Steam name
     [XmlAttribute] public int IconScalePercent { get; set; } = 100;  // #413 per-cell icon size, 25..200
     public static bool IsValidIconName(string name);
 }
 ```
 
-The new attributes are append-only and take their defaults when absent from an older file: empty for `MacroName` and `Icon`, 100 for `IconScalePercent` (added in 4.5.0, #413). `MenuDefinitionEntry.Clone()` copies them, and the menus clipboard serializes the live entry list with `System.Text.Json` (`InputService.BuildMenusSnapshotJson`), so new public properties ride the copy and paste wire with no DTO change.
+The new attributes are append-only and take their defaults when absent from an older file: empty for `MacroName` and `Icon`, 100 for `IconScalePercent` (added in 4.5.0, #413), 0 for `OpenMenuId` (added in 7.0.0, #630, and written only when set). `MenuDefinitionEntry.Clone()` copies them, and the menus clipboard serializes the live entry list with `System.Text.Json` (`InputService.BuildMenusSnapshotJson`), so new public properties ride the copy and paste wire with no DTO change.
 
 ### Macro cells: an additional trigger source
 
@@ -1601,7 +1602,7 @@ A macro cell is not a separate execution path. The cell is one more trigger sour
 
 Identity is the macro name. Macros carry no id and names are not unique on a slot, so an undeclared name is an inert no-op, the same convention the Switch Layer action uses for a stale layer mask. Renames retag: `MacroItem.Name`'s setter raises the static `MacroItem.Renamed` event (`PadForge.App/ViewModels/MacroItem.cs`), each `PadViewModel` subscribes once and the event holds it weakly (`WeakHandlers`, since a strong hook kept every pad view model alive), and `OnMacroRenamed` (`PadForge.App/ViewModels/PadViewModel.cs`) filters on `PadIndex`, rewrites the slot's cells, refreshes the editors, and marks the config dirty.
 
-Editor side (`PadForge.App/ViewModels/MenuEditorItem.cs`): binding kinds are `0` none, `1` key, `2` button, `3` the read-only row-bound sentinel, `4` macro (`MacroKind`). `BindingKindOptions` offers **Macro** only while `MacroNamesProvider` returns at least one name or the cell already carries a `MacroName`. `MacroOptions` is built per read from the slot's macro names and appends a stale name as a marked entry (`Menu_Macro_Missing_Format`, "{0} (no such macro)") so the selection never lies. Setting `SelectedMacroName` clears `VirtualKey`, `XboxButtons`, and `ExtendedButton`, and setting any of those clears `MacroName`. `DropItemIfEmpty` counts `MacroName` as data. The picker's XAML lives in `PadForge.App/Views/PadPage.xaml` next to the key and button pickers, bound to `ShowMacroPicker` and `Menu_MacroPicker_Tip`.
+Editor side (`PadForge.App/ViewModels/MenuEditorItem.cs`): binding kinds are `0` none, `1` key, `2` button, `3` the read-only row-bound sentinel, `4` macro (`MacroKind`), `5` another menu (`OpenMenuKind`, #630). `BindingKindOptions` offers **Macro** only while `MacroNamesProvider` returns at least one name or the cell already carries a `MacroName`. `MacroOptions` is built per read from the slot's macro names and appends a stale name as a marked entry (`Menu_Macro_Missing_Format`, "{0} (no such macro)") so the selection never lies. Setting `SelectedMacroName` clears `VirtualKey`, `XboxButtons`, `ExtendedButton` and `OpenMenuId`, and setting any of those clears `MacroName`. `DropItemIfEmpty` counts `MacroName` and `OpenMenuId` as data. An Open Menu cell is no trigger source: the menu runtime opens the other menu when the cell fires ([Input Pipeline](input-pipeline.md#open-menu)). The picker's XAML lives in `PadForge.App/Views/PadPage.xaml` next to the key and button pickers, bound to `ShowMacroPicker` and `Menu_MacroPicker_Tip`.
 
 ### IconPackageManager
 

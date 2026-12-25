@@ -79,7 +79,7 @@ With **Layer Holds the Menu Open** on and a named layer picked, entering the lay
 
 A cell of another menu on the slot opens the keyboard when its **Action** is **Open Menu** and the box beside it names the keyboard. [Open Menu cells](../guides/menus.md#open-menu-cells) has the steps. In a macro, the [Open Menu](../guides/macros.md#open-menu) action does the same. The menu you were in closes as the keyboard opens.
 
-The keyboard needs no **Opens With** for this. While that is empty, the line under it names the menu whose cell opens the keyboard, as in **A cell of Combat Wheel opens the menu**.
+The keyboard needs no **Opens With** for this. While that is empty, the line under it names the menu whose cell opens the keyboard, as in **A cell of Combat Wheel opens the menu**. A keyboard that its layer holds open reads **Layer Holds the Menu Open** there.
 
 Close the keyboard with the **Close** control, the close button, or **Opens With** if you set one. When **Opens On** is **While Held**, press that input and let it go.
 

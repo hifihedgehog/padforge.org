@@ -157,6 +157,7 @@ PadForge.App/
     BidiText.cs                       # Text and tooltips that keep a Latin name and its brackets together in right-to-left text
     ControllerIcons.cs                # SVG path data for controller type icons (Xbox, PlayStation, Nintendo, Extended, MIDI, KB+M)
     CurveLut.cs                       # Sensitivity curve LUT generation (per-axis response curves)
+    DecimalComma.cs                   # Takes a comma typed or pasted into a decimal number's box as the point
     DriverInstaller.cs                # HidHide install, Windows MIDI Services runtime install and uninstall, SteamVR install without Steam (steamcmd). Legacy ViGEmBus / vJoy uninstall
     HidHideController.cs              # HidHide IOCTL API: blacklist/whitelist/cloaking via \\.\HidHide
     MappingDisplayResolver.cs         # Descriptor → grid display label, including the contextual aux-motion labels
@@ -194,6 +195,7 @@ PadForge.App/
       InputManager.Step5.VirtualDevices.cs      # HIDMaestro + MIDI + KBM virtual controller lifecycle (HM lifecycle on thread pool)
       InputManager.Step6.PublishSteeringAngles.cs # Steering angle frame per slot
       InputManager.MenuRuntime.cs     # Radial / touch menu runtime: per-(slot, device, menu) hover-commit contexts (#9)
+      InputManager.OpenMenu.cs        # Open Menu: a cell, a phone's tile or a macro opens another menu of the slot (#630)
       HMaestroVirtualController.cs    # IVirtualController for HIDMaestro (Xbox, PlayStation, Nintendo, Extended)
       HMaestroVRController.cs         # IVirtualController for the VR slot type (#49): one HMVRController drives both SteamVR hands
       HMaestroProfileCatalog.cs       # HIDMaestro profile lookup (HMProfile per VC subtype)
@@ -494,6 +496,8 @@ PadForge.Engine/
     MenuDefinitionEntry.cs      # (v4.1) XML-serializable menu definition: kind (radial/grid), host surface, fire type, items with optional direct bindings (#9)
     MenuEvaluator.cs            # (v4.1) Hover-commit state machine: engage, hover, Click / ClickRelease / TouchRelease / Always fire types (#9)
     MenuSelectionMath.cs        # (v4.1) Pure radial-wedge / grid-cell selection math on the shipped #88 radial-zone convention (#9)
+    MenuLinks.cs                # (7.0.0) Which menu a cell opens, and which of two menus a shared push or press belongs to (#630)
+    MenuPush.cs                 # (7.0.0) One push on a menu's Steer With, from its start until it is let go (#630)
 
   Touchpad/
     GestureRecognizer.cs        # (v3.3) Per-tick touchpad recognizer: Tier 1 (swipes/radial/taps/longpress), Tier 2 (pinch/rotate/multi-finger), Tier 3 (shape matches via ShapeRecognizer + angular-margin)
@@ -618,7 +622,7 @@ The `Common/Input/`, `Services/`, `Engine/Data/`, and `Engine/RemoteLink/` trees
 
 **Engine namespaces**
 
-- `Haptics/` (`HapticToneEncoder`, `HapticToneReducer`, `WiiSpeakerAdpcm`, and since 4.4.0 `TritonPcmEncoder` for the 2026 Steam Controller's native PCM haptics, #381). Since 4.1.0: `Menus/` (`MenuDefinitionEntry`, `MenuEvaluator`, `MenuSelectionMath`) and `Touchpad/SwipeHapticsEvaluator.cs`, joined by `Touchpad/ClickHapticsEvaluator.cs` (#622). The `RemoteLink/` subtree is listed in full above.
+- `Haptics/` (`HapticToneEncoder`, `HapticToneReducer`, `WiiSpeakerAdpcm`, and since 4.4.0 `TritonPcmEncoder` for the 2026 Steam Controller's native PCM haptics, #381). Since 4.1.0: `Menus/` (`MenuDefinitionEntry`, `MenuEvaluator`, `MenuSelectionMath`, and since 7.0.0 `MenuLinks` and `MenuPush`) and `Touchpad/SwipeHapticsEvaluator.cs`, joined by `Touchpad/ClickHapticsEvaluator.cs` (#622). The `RemoteLink/` subtree is listed in full above.
 
 New `InputDeviceType` values `Touchpad = 26`, `Midi = 27`, `Nfc = 28`, `ConsumerControl = 29` (append-only, serialized as ints in `PadForge.xml`) make NFC readers, Consumer Control collections, and MIDI devices device sources. Later cycles appended `HeadsetMotion = 30`, `Microphone = 31`, `HandheldButtons = 32`, `SystemMotion = 33`, `HeadTracker = 34`, `Tablet = 35`, `VrController = 36`, `LogitechGKeys = 37`, `AnalogKeyboard = 38`, `WebMenus = 39`, the vendor rows' `PeripheralLighting = 40` and `PeripheralHaptics = 41` (#494), `KeyboardScreenKeys = 42` (#519), `NovintFalcon = 43` (#521), `GameTelemetry = 44` (#531), `TwitchChat = 45` (#555) and `Program = 46` (a device a script, assistant or plugin adds over the Automation pipe, #600) under the same rule. A Remote Link peer's shared controller surfaces through `RemotePeerDevice` (an `ISdlInputDevice`), carrying the peer's own device type.
 
@@ -629,7 +633,7 @@ The 4.1.0 cycle's Workshop import (#9) and its discussion spin-offs added:
 - **Flick stick (#225)**. `SourceKindRuntime.TickFlickStick` turns stick rotation into calibrated mouse counts on the dedicated `KbmRawState.MouseFlickX` lane, resolved layer-aware off the `KbmMouseX` row and forwarded 1:1 by the KBM VC (no `MouseSensitivity`, no velocity accumulator)
 - **Absolute touchpad pointer (#9 B-15)**. A "Touchpad N Pointer" source family that claims the `MouseAbsX/Y` absolute-cursor lane while a finger is engaged (Steam's `mouse_region` behavior). The KBM VC positions the cursor via `SetCursorPos` on the primary monitor
 - **Touchpad swipe haptics (#219)**. `Engine/Touchpad/SwipeHapticsEvaluator.cs` accumulates finger travel into per-detent ticks. `TouchpadPulseService.cs` delivers 80 ms pulses through the Sony dispatcher's rumble bytes, `HapticToneService.QueueTouchpadPulse` covers the Steam Controller family. Click haptics (#622) add `Engine/Touchpad/ClickHapticsEvaluator.cs`, which turns each pad's click into a click on press and on release through the same two lanes, `HapticToneService.QueueTouchpadClick` for the Steam Controller family
-- **Radial / touch menus (#9 B-17)**. `Engine/Menus/` (definition model on the slot's `MappingSet`), `InputManager.MenuRuntime.cs` (per-(slot, device, menu) hover-commit runtime), `MenuEditorItem.cs` (the menu editor's VM in Macros & Menus), `MenuOverlayWindow.xaml(.cs)` (click-through HUD)
+- **Radial / touch menus (#9 B-17)**. `Engine/Menus/` (definition model on the slot's `MappingSet`), `InputManager.MenuRuntime.cs` (per-(slot, device, menu) hover-commit runtime), `InputManager.OpenMenu.cs` (one menu opens another, #630), `MenuEditorItem.cs` (the menu editor's VM in Macros & Menus), `MenuOverlayWindow.xaml(.cs)` (click-through HUD)
 - **Mouse-gesture Custom activation (#216)**. A sixth gesture-activation session armed by a recorded cross-device input (keyboard key, gamepad button, wheel pedal) held while gesturing
 - **Switch HOME LED (#226)**. `SwitchHomeLedSetter.cs`, the third #209 Guide LED lane (see the writer list above)
 - **Nintendo virtual controllers (#215/#246)**. `VirtualControllerType.Nintendo`, a fourth HM-backed slot family. A console-family face like Xbox / PlayStation (own group, icon, Nintendo button lettering) riding the Extended raw-HID data path on a catalog profile (`switch-pro` by default, with the Switch 2 Pro's `switch2-pro-controller` and `switch2-pro-controller-composite` also in the picker). No Customize surface: the slot always deploys the catalog profile as-is
@@ -693,6 +697,7 @@ A mouse, keyboard, lit unit or vendor row assigned to a virtual controller is an
 - `PeripheralOutputRow.cs`. The Razer Chroma, Logitech LIGHTSYNC, SteelSeries GG and Razer Sensa rows, synthetic devices with no inputs
 - `PeripheralUnitRow.cs`. The row of a lit unit no mouse or keyboard row reaches: a headset, a mousepad or a light strip that Windows lists as a HID LampArray
 - `PeripheralLightingColor.cs` / `GameLightbarCapture.cs`. One device's color for one slot under the game's lightbar, and that lightbar as a DualShock 4 or DualSense virtual controller receives it
+- `GameColorHold.cs` / `GameProgramWatch.cs`, in `Common/Input/`. How long a device keeps a game's color (#629): the lengths, which one counts for a device, and when one is over. The second says which program the game is and whether it has closed
 - `PeripheralRouteText.cs`. The line the Lighting and Force Feedback groups show: where the output goes, and why it does not show
 - `PeripheralProductIds.cs`. Product IDs that name a Razer or SteelSeries device's kind
 - `HidppBackend.cs` / `HidppUnits.cs` / `HidppLightPlan.cs`. The Logitech HID++ worker: unit discovery, receiver pairing tables, battery reads, feature 0x19B0 waveforms, and the light plans for features 0x8070 and 0x8071 with their per-key partners 0x8080 and 0x8081
@@ -866,6 +871,8 @@ Engine `Common/Tablets/` holds the pen tablet capture (`WindowsTabletDevice`, `T
 
 **Menu opener** (#603). Engine `Menus/MenuOpener.cs` keeps Opens With's press state for each menu on each slot.
 
+**Open Menu** (#630). A menu cell, a cell's tile on a phone or a macro step opens another menu of its slot. Engine `Menus/MenuLinks.cs` says which menu a cell opens and which of two menus a shared push or press belongs to, `Menus/MenuPush.cs` follows one push until it is let go, and `InputManager.OpenMenu.cs` opens the one menu and closes the others. The number of the menu is in `MenuItemDefinition.OpenMenuId` and `MacroAction.OpenMenuId`. See [Input Pipeline](input-pipeline.md#open-menu).
+
 **Polling rate levels.** `Common/Input/PollingRateLevels.cs` names the rates and picks one for a PC from what a pass costs there, measured by `InputManager.RatePick.cs` and `Services/InputService.RatePick.cs`. `ViewModels/SettingsViewModel.PollingRate.cs`, `Resources/PollingRateList.xaml`, `Controls/PollingRateListKeys.cs` and `Converter/PollingRateMsConverter.cs` draw the list.
 
 **Engine cost.** `InputManager.ReadGate.cs` stops reading a keyboard, mouse, touchpad, microphone or consumer control that nothing reads, and stops Raw Input's mouse listening while no mouse is read. `InputManager.SlotQuiet.cs` reuses Step 3's result for a slot whose devices did not move. `Services/InputService.UiPark.cs` slows the UI timer while the window cannot render, and `Services/UiWake.cs` asks for a UI pass when one is needed. `Common/Input/DeviceWalkPacer.cs` paces the device watch loops. `InputManager.PollQos.cs` opts the process out of Windows' power throttling, and `InputManager.QuietCount.cs`, `InputManager.PollPin.cs` and Engine `Common/LoopWakes.cs` serve bench switches (`PADFORGE_DIAG`, `PADFORGE_POLL_PIN`) and do nothing while those are unset.
@@ -1030,12 +1037,13 @@ The engine thread reads `SettingsManager` without referencing the WPF-dependent 
 
 ## InputManager Partial Class Split
 
-`InputManager` is a `partial class` split across 46 files for **pipeline stage isolation**. Each file owns one stage's fields, helpers, and state. This avoids a 5000+ line monolith while keeping stages in a single class (they share per-slot arrays and virtual controller references).
+`InputManager` is a `partial class` split across 47 files for **pipeline stage isolation**. Each file owns one stage's fields, helpers, and state. This avoids a 5000+ line monolith while keeping stages in a single class (they share per-slot arrays and virtual controller references).
 
 | File | Stage | Responsibility |
 |---|---|---|
 | `InputManager.cs` | Core | Fields, constants, `Start()`/`Stop()`, `PollingLoop(int generation, int pollRun)`, `IDisposable`, motion snapshots, DSU broadcast |
 | `InputManager.MenuRuntime.cs` | Steps 2–4b | Radial / touch menu runtime (#9): per-(slot, device, menu) hover-commit contexts ticked in Step 2, fired items read by Step 3 rows / activators / macro triggers, direct bindings delivered in Step 4b |
+| `InputManager.OpenMenu.cs` | Steps 2, 4b | Open Menu (#630): a cell or a phone's tile opens another menu in Step 2, a macro step in Step 4b |
 | `InputManager.Step1.UpdateDevices.cs` | Step 1 | SDL device enumeration, open/close, HIDMaestro filtering, `UserDevices`/`UserSettings` collection classes |
 | `InputManager.KeyboardScreens.cs` | Step 1 | Keyboard screens (#519), Phase 1j2: a row per screen the screen host publishes, with the keys beside it |
 | `InputManager.Falcon.cs` | Steps 1, 2 | Novint Falcon (#521), Phase 1j3: the worker sweep that opens Falcons, their rows, and Step 2's hand-off of each Falcon's combined force to its haptic thread |
@@ -1210,7 +1218,7 @@ Injected input is processed synchronously: it traverses every process's low-leve
 
 ### 11. Bass Shakers WASAPI Render (RumbleAudioService, on demand)
 
-`RumbleAudioService` (issue #236) renders each slot's inbound game feedback as low-frequency sine tones. Players are keyed by audio endpoint, not by slot: every slot routed to one endpoint shares a single NAudio `WasapiOut` (shared mode, event-sync, 30 ms buffers), one sample clock, and one composite limiter. Each `WasapiOut` runs its own render thread, and a 5-second reconcile `Timer` resolves configured endpoints and prunes dead players. The poll loop's `UpdateRumbleAudioLane` publishes a packed four-voice `LfeOutputState` long per slot each tick (`Volatile.Write`). `RumbleAudioSampleProvider` reads it on the render thread (`Volatile.Read`). On a composite DualSense persona the lane also merges the loudness of the persona's haptic channels, which HIDMaestro's pacing thread follows in `AudioPassthroughService.FollowPersonaHaptics` (discussion #522). The slot's rumble readers take the same level through `InputManager.WithPersonaHaptics`. Silence is an explicit edge, never an inference from callback inactivity: idle entry, engine stop, and slot delete publish it synchronously. A configured-but-unresolved endpoint fails closed (no fallback device).
+`RumbleAudioService` (issue #236) renders each slot's inbound game feedback as low-frequency sine tones. Players are keyed by audio endpoint, not by slot: every slot routed to one endpoint shares a single NAudio `WasapiOut` (shared mode, event-sync, 30 ms buffers), one sample clock, and one composite limiter. Each `WasapiOut` runs its own render thread, and a 5-second reconcile `Timer` resolves configured endpoints and prunes dead players. The poll loop's `UpdateRumbleAudioLane` publishes a packed four-voice `LfeOutputState` long per slot each tick (`Volatile.Write`). `RumbleAudioSampleProvider` reads it on the render thread (`Volatile.Read`) and aims each voice at `minimum + (gain - minimum) * rumble^curve`, or at silence without rumble (`TargetFor`, #631). On a composite DualSense persona the lane also merges the loudness of the persona's haptic channels, which HIDMaestro's pacing thread follows in `AudioPassthroughService.FollowPersonaHaptics` (discussion #522). The slot's rumble readers take the same level through `InputManager.WithPersonaHaptics`. Silence is an explicit edge, never an inference from callback inactivity: idle entry, engine stop, and slot delete publish it synchronously. A configured-but-unresolved endpoint fails closed (no fallback device).
 
 ### 12. Peripheral Outputs (PeripheralOutputHost, with the engine)
 
@@ -1248,7 +1256,7 @@ Remote Play has threads only while a device watches: one for each display it cap
 | `UserSettings.Items` | UI thread | Engine (Steps 2–5) | `SyncRoot` lock |
 | `UserDevice.InputState` | Engine (Step 2) | UI timer | Atomic ref swap |
 | `CombinedOutputStates[]` | Engine (Steps 4, 4b) | Engine (Steps 5, 6), UI timer | Single-thread write, value copy (struct) on the UI read |
-| `VibrationStates[]` | HIDMaestro callbacks, UI test rumble, Step 5 publication, reorder and teardown | Engine (Step 2) | Volatile fields |
+| `VibrationStates[]` | HIDMaestro callbacks, UI test rumble, Step 5 publication, reorder and teardown | Engine (Step 2) | None. The motor speeds are plain 16-bit values, each written and read whole |
 | `MacroSnapshots[]` | UI timer | Engine (Step 4b) | Atomic ref swap |
 | `SlotControllerTypes[]` | UI timer | Engine (Step 5) | Volatile read |
 | `MotionSnapshots[]` / `DsuMotionSnapshots[]` | Engine (loop) | Step 5 / DSU broadcast | Same thread |
@@ -1540,6 +1548,8 @@ WPF updates all bound text when `ChangeCulture()` fires `PropertyChanged`.
 Chinese, Japanese and Korean share their characters, and WPF picks the font for one from the language its text is declared in: Microsoft YaHei UI under `zh-Hans`, Microsoft JhengHei UI under `zh-Hant`, Yu Gothic UI under `ja`, Malgun Gothic under `ko`. Text with no declared language is `en-US`, which takes the last row of WPF's fallback font table, where the Japanese font comes first. Until this was added, a Simplified Chinese interface was drawn in Yu Gothic UI (#504).
 
 Only those three languages are declared. A window's language is also the culture its bindings format and parse numbers in, and the pad page has hundreds of number boxes that read and write the en-US notation. Declared German would read a typed `0.5` as 5. The Chinese, Japanese and Korean cultures write numbers as en-US does. `UiLanguageTests` checks that against every number format in the markup and every such culture .NET knows.
+
+A comma typed into a decimal number's box is the decimal point. `Common/DecimalComma.cs`, started by `UiLanguage.Start()`, listens to every TextBox and acts on those whose Text is bound to a double, a float or a decimal, or shows a byte as a percent through `BytePercentConverter`, as the start, the end and the strength of an adaptive trigger do. It types a point in the comma's place, and gives pasted text with one comma and no point the point too. A pasted `1,000` stays a thousand. Boxes for text and whole numbers keep their commas, and so do WPF-UI's `NumberBox` and the counts of Travel to Full Lock, which read the notation Windows is set to.
 
 Each row of the language picker declares its own language through `CultureLanguageConverter`, so each language's name is drawn in its own font whatever language the interface is in. The binding names `ConverterCulture`, because WPF refuses a binding on `Language` that would take its culture from the property being set.
 

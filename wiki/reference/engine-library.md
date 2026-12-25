@@ -79,7 +79,7 @@ graph TB
 | `PadForge.Engine.Haptics` | (v3.6) HD haptic tone path (#147): `HapticToneEncoder` (per-family wire bytes), `HapticToneReducer` (PCM to tone), `WiiSpeakerAdpcm` (Yamaha 4-bit ADPCM, off the live path). (v4.4) `TritonPcmEncoder` (Steam Controller 2026 PCM stream reports, #381) |
 | `PadForge.Engine.Touchpad` | (v3.3) Touchpad gesture pipeline: `GestureRecognizer` (Tier 1/2/3 detector), `ShapeRecognizer` (canonical $Q point-cloud matcher), `ShapeTemplate`, `AngularMarginRecognizer`, `InBoxShapeTemplates`, `TouchpadCustomGesture`, `TouchpadGestureContext`, `TouchpadGestureSettings`, `TouchpadSettingsEntry`, `TouchpadGestureAutoArm`, (v4.1) `SwipeHapticsEvaluator` (swipe-haptic distance detents, #219), `ClickHapticsEvaluator` (the click-haptics debounce, #622) |
 | `PadForge.Engine.Mouse` | (v4) Mouse-gesture pipeline (#200): `MouseGestureRecognizer` (per-button flick classifier), `MouseGestureContext`, `MouseGestureSettings`, `MouseGestureSettingsEntry` |
-| `PadForge.Engine.Menus` | (v4.1) Radial / touch menus (#9 B-17): `MenuDefinitionEntry` (+ `MenuItemDefinition` and enums `MenuKind` / `MenuFireType` in the same file), `MenuSelectionMath`, `MenuEvaluator`, `MenuRuntimeState`. (5.3.0) `MenuHotbar` (the Hotbar style) and `KeyboardMenu.cs` (the On-Screen Keyboard's menu types, #566). (6.1.0) `MenuOpener` (+ `MenuOpenerState`, Opens With on a ring or grid, #603) and `MenuClock` |
+| `PadForge.Engine.Menus` | (v4.1) Radial / touch menus (#9 B-17): `MenuDefinitionEntry` (+ `MenuItemDefinition` and enums `MenuKind` / `MenuFireType` in the same file), `MenuSelectionMath`, `MenuEvaluator`, `MenuRuntimeState`. (5.3.0) `MenuHotbar` (the Hotbar style) and `KeyboardMenu.cs` (the On-Screen Keyboard's menu types, #566). (6.1.0) `MenuOpener` (+ `MenuOpenerState`, Opens With on a ring or grid, #603) and `MenuClock`. (7.0.0) `MenuLinks` and `MenuPush` (Open Menu, #630) |
 | `PadForge.Engine.RemoteLink` | (v4) Device sharing between PCs (#138): `LinkDiscovery`, `LinkServer`, `LinkConnection` (+ `ILinkControlChannel`), `LinkSession`, `LinkHandshake`, `PeerCrypto`, `PeerIdentity`, `IdentityProtector`, `PeerTrust` / `PeerTrustStore`, `RemotePeerDevice`, `CustomInputStateCodec`, `OutputEffectCodec`, `AntiReplayWindow`, `TcpControlChannel`, and the (#294 internet) lane: `LinkCode`, `IrohRelayClient`, `StunClient`, `NatProfile`, `PortPredictor`, `HolePuncher`, `PunchedConnection`, `UdpControlChannel`, plus the `Dht/` folder. `LinkAdmissionCoordinator.cs`, `LinkAssignments.cs` (`LinkAssignmentCodec`, `LinkAssignmentContext`, `LinkAssignmentChannel`), `LinkConnectionLifetime.cs` (`LinkConnectionLifetime`, `LinkDeviceInventory`) and `OwnedLinkCallbacks.cs` sit beside them. See [Remote Link Internals](remote-link-internals.md) |
 | `PadForge.Engine.RemotePlay`, `.Media`, `.Rtc`, `.Link` | (`RemotePlay/`) The parts of Remote Play that touch no display, no sound output and no window. `RemotePlay` itself: what a device does on the picture, with `PlayPageInput`, `PlayTouch` and `PlayKeyPlaces`. `Media`: packets, pace and rate, with `MediaSender`, `PacketLine`, `RateControl`, `RtpH264`, `RtpH265`, `RtpOpus`, `SendHistory` and `TransportFeedback` among them. `Rtc`: the WebRTC connection to a browser, with `RtcPeer`, `RtcSocket`, `SdpOffer`, `SdpAnswer`, `DtlsSrtpServer` and `SrtpContext`. `Link`: the talk and the stream between paired PCs, with `LinkTalk`, `LinkTalks`, `LinkStream`, `LinkCarrier`, `LinkWatch`, `StreamReceiver`, `SoundQueue` and the keyboard and mouse of the PC that watches, `PlayInputSender` and `PlayInputReceiver`. See [Remote Play Internals](remote-play-internals.md) |
 | `PadForge.Engine.Common.OpenXr` | (v4.5) OpenXR headset and motion controller input (#403): `OpenXrSession`, `OpenXrInterop` (structs, constants and the negotiation entry point), `OpenXrActions` (action set and suggested bindings), `OpenXrHeadPoseSource`, `OpenXrRuntimeCatalog`, `OpenXrHandState` (+ `OpenXrHand`). PadForge talks to the runtime directly rather than through the Khronos loader. See [OpenXR Input Internals](openxr-input-internals.md) |
@@ -155,6 +155,8 @@ graph TB
 - [MenuEvaluator](#menuevaluator) (Menus/MenuEvaluator.cs)
 - [MenuHotbar](#menuhotbar) (Menus/MenuHotbar.cs)
 - [MenuOpener](#menuopener) (Menus/MenuOpener.cs)
+- [MenuLinks](#menulinks) (Menus/MenuLinks.cs)
+- [MenuPush](#menupush) (Menus/MenuPush.cs)
 - [KeyboardMenu types](#keyboardmenu-types) (Menus/KeyboardMenu.cs)
 - [PadSetting](#padsetting) (Data/PadSetting.cs)
 - [RawMappingEntry](#rawmappingentry) (Data/PadSetting.cs)
@@ -3561,7 +3563,7 @@ All fields are `[XmlAttribute]` except `Items` and `KeyboardControls`:
 | `MenuId` | `1` | Stable id unique within the owning slot's menu list. Rides the fired descriptor grammar `Menu {MenuId} Item {k}`. |
 | `Name` | `""` | Display name. |
 | `Kind` | `Radial` | Layout family. |
-| `HostDescriptor` | `"Gamepad RightStick"` | The input surface driving the menu: an abstract stick (`Gamepad LeftStick` / `Gamepad RightStick`), the button-pair hosts `Gamepad DPad` and `Gamepad Diamond` (the face buttons: north Y, south A, west X, east B), a touchpad (`Touchpad 0`..`Touchpad 2`), or `"Custom"` with the two raw axis descriptors below. On a Radial Ring or Touch Grid the editor names it Steer With (#603): it steers the highlight, and opens the menu only while Opens With (`OpenDescriptor`) is empty and no layer holds the menu open. A hotbar's host row reads Opens With and fills its empty controls with its directions. Sticks engage on deflection past `EngageDeadzonePercent`. Touchpads engage on touch. Button-pair hosts engage on a press. A keyboard menu reads none of it. A hotbar reads it only for its default controls (`MenuHotbar.DefaultControl`). |
+| `HostDescriptor` | `"Gamepad RightStick"` | The input surface driving the menu: an abstract stick (`Gamepad LeftStick` / `Gamepad RightStick`), the button-pair hosts `Gamepad DPad` and `Gamepad Diamond` (the face buttons: north Y, south A, west X, east B), a touchpad (`Touchpad 0`..`Touchpad 2`), or `"Custom"` with the two raw axis descriptors below. On a Radial Ring or Touch Grid the editor names it Steer With (#603): it steers the highlight, and opens the menu only while Opens With (`OpenDescriptor`) is empty, no layer holds the menu open, and the push belongs to no other menu (#630, [MenuLinks](#menulinks)). A hotbar's host row reads Opens With and fills its empty controls with its directions. Sticks engage on deflection past `EngageDeadzonePercent`. Touchpads engage on touch. Button-pair hosts engage on a press. A keyboard menu reads none of it. A hotbar reads it only for its default controls (`MenuHotbar.DefaultControl`). |
 | `HostHalf` | `0` | Horizontal half-window for single-physical-pad hosts (DS4 / DualSense trackpad halves): 0 = whole surface, 1 = left half, 2 = right half. Sticks are always 0. |
 | `CustomXDescriptor` / `CustomYDescriptor` | `""` | Raw axis descriptors (`"Axis 3"`, `"Slider 0"`, ...) that steer the menu when `HostDescriptor` is `"Custom"`. This is what makes joysticks, wheels, and other non-gamepad devices first-class openers, since "Left/Right Stick" means nothing on them. Engage follows the same deadzone rule as sticks. |
 | `ClickDescriptor` | `""` | Assignable Click input for the Click / Click Release fire modes, any button-family descriptor. Empty = the host's default (stick click for stick hosts, pad click for touchpads, none for Custom). |
@@ -3642,7 +3644,7 @@ Pure selection math for radial / grid menus. Inputs are in the SDL frame both st
 
 The per-menu commit state machine. `MenuRuntimeState` (same file) is one menu's runtime state, one instance per `(slot, device, menu id)`, owned by the poll thread: `Engaged` / `Clicked` (last-frame edges), `PhysicalEngaged` (stay-open menus only: the surface was physically engaged last frame while the menu was open), `HoveredIndex` (`-1` = none), `AssertedIndex` (item held by the hold-shaped fire types), `PulsedIndex` + `PulseUntilMs` (item fired by the one-shot fire types), `PulseSeq` (counts every commit pulse and never resets, so a reader can tell a pulse armed this frame from one still running), `StepIndex` (button-pair grid stepped selection, &minus;1 = nothing selected yet, persisting across presses), `PrevStepMask` (previous frame's direction bools for the stepping edge detector, bit 0 up, 1 down, 2 left, 3 right, or a hotbar's own bits, below), the hotbar's `HotbarShown`, `HotbarHeld` (&minus;1 = none), `HotbarReleaseAtMs` and `HotbarArmed`, and `Reset()`, which clears all of them.
 
-`Update(state, def, surfaceActive, clicked, dx, dy, nx, ny, nowMs)` advances one surface-mode menu per poll frame. `surfaceActive` = physically engaged AND the hosting layer active, so a layer ending lands as a release edge, which is exactly Steam's mode-shift-end commit. `ComputeSurfaceActive(def, physical, layerOk)` decides whether a menu is open: the layer gate alone for a stay-open menu (`LayerHoldsOpen` on a real layer, #413), the layer gate AND physical engagement otherwise. The (#603) overload `ComputeSurfaceActive(def, physical, layerOk, openerSet, openerOpen)` takes Opens With: with it set, the menu is open while `MenuOpener` holds it open, in the surface's place, so the surface only steers, and the layer gate still applies. A layer that holds the menu open holds it either way. Stay-open menus advance through `UpdateLayerEngaged(state, def, menuActive, physical, clicked, centerAtRest, dx, dy, nx, ny, nowMs)` instead, where Touch Release commits on the physical lift or re-center while the menu stays open, and the layer ending commits only an interaction still in progress. Hover comes from `MenuSelectionMath`: radial menus use the center-relative deflection `(dx, dy)`, grids the absolute normalized position `(nx, ny)`. Fire-type semantics are grounded on Valve's shipped configurator strings ("Touch Menu Activation Style" / "Radial Menu Button Type"):
+`Update(state, def, surfaceActive, clicked, dx, dy, nx, ny, nowMs)` advances one surface-mode menu per poll frame. `surfaceActive` = physically engaged AND the hosting layer active, so a layer ending lands as a release edge, which is exactly Steam's mode-shift-end commit. `ComputeSurfaceActive(def, physical, layerOk)` decides whether a menu is open: the layer gate alone for a stay-open menu (`LayerHolds(def)`: `LayerHoldsOpen` on a named layer, #413, and never on a hotbar), the layer gate AND physical engagement otherwise. The (#603) overload `ComputeSurfaceActive(def, physical, layerOk, openerSet, openerOpen)` takes Opens With: with it set, the menu is open while `MenuOpener` holds it open, in the surface's place, so the surface only steers, and the layer gate still applies. A layer that holds the menu open holds it either way. Stay-open menus advance through `UpdateLayerEngaged(state, def, menuActive, physical, clicked, centerAtRest, dx, dy, nx, ny, nowMs)` instead, where Touch Release commits on the physical lift or re-center while the menu stays open, and the layer ending commits only an interaction still in progress. Hover comes from `MenuSelectionMath`: radial menus use the center-relative deflection `(dx, dy)`, grids the absolute normalized position `(nx, ny)`. Fire-type semantics are grounded on Valve's shipped configurator strings ("Touch Menu Activation Style" / "Radial Menu Button Type"):
 
 | Fire type | Shape | Behavior |
 |---|---|---|
@@ -3654,6 +3656,8 @@ The per-menu commit state machine. `MenuRuntimeState` (same file) is one menu's 
 One-shot commits pulse for `CommitPulseMs` = 100 ms, matching the gesture engine's fired-set latch, so downstream readers see a stable fire long enough to pick up the rising edge at any reasonable polling rate. The pulse and the 250 ms stale windows run on `MenuClock` (`PadForge.Engine.Menus`), the system tick count unless a test sets its internal `Source`. `IsItemFired(state, index, nowMs)` is the read side: true while the item is asserted by a hold-shaped fire type or within a one-shot commit's pulse window.
 
 `StepButtonPairGrid(state, def, layerActive, up, down, left, right, nowMs)` is the second entry point, for a Touch Grid whose host is the D-pad or the face buttons. It is not Steam's hotbar, which is the Hotbar style and runs through [MenuHotbar](#menuhotbar). Direction presses step a persistent selection instead of composing a hover vector, because four bools can only ever reach a grid's edge cells. Rising Right or Down moves +1, rising Left or Up moves &minus;1, clamped to the cell range, the first press from no selection going to the first or the last cell, and entering a cell commits it as a one-shot pulse. Selection persists while the menu stays live so repeated presses walk the grid, and `layerActive` going false freezes it rather than resetting it.
+
+`Close(state, fired, nowMs)` (#630) closes a menu from outside its own input, because another one opens in its place. Nothing commits, and a pulse that runs goes on. `fired` is the cell that closed the menu, or &minus;1. A cell that its click held goes with the menu, so it stays readable as one commit of `CommitPulseMs`, and a row or a macro on the same cell still sees it. A hotbar's pressed cell lets go by itself.
 
 The App-side runtime (`InputManager.MenuRuntime.cs`) ticks these contexts from Step 2 beside the gesture contexts and exposes fires through `SourceCoercion.MenuItemFiredProvider`, read by mapping rows, shift activators, and macro descriptor triggers. Items carrying a direct binding deliver through `CollectMenuDirectOutputs` in the Step 4b pass. When a step arms a new pulse (`PulseSeq` moved) while the menu's own named layer gate is closed, the commit came from that layer ending, and the runtime records it with the layer for the length of the pulse, so the departed layer's rows and macros, and the activators it hosts, read it (see [Input Pipeline](input-pipeline.md#shift-layer-activators-and-the-cycle-cursor)).
 
@@ -3669,12 +3673,15 @@ The App-side runtime (`InputManager.MenuRuntime.cs`) ticks these contexts from S
 | Member | Value / behavior |
 |---|---|
 | `HoldMs` | 1000 / 30 ms. A fired cell is held at least this long, and under `Always` two cells are this far apart. |
+| `FireBit` / `ShowBit` / `NextBit` / `PreviousBit` | 1 / 2 / 4 / 8, Steam's direction bits: north, south, east and west. `Step` keeps the held controls in this form in `PrevStepMask`. |
 | `SteamDeadzonePercent` | 61, Steam's hotbar dead zone of 20000 / 32767. The editor applies it when a menu turns into a hotbar with the radial default 25 still set. |
 | `IsCellBound(def, index)` | True when `Items` holds an entry for the cell. Stepping skips cells without one. |
 | `Step(state, def, layerActive, show, previous, next, fire, nowMs)` | Advances one poll. Below. |
 | `DefaultControl(def, control)` | The control's input when the menu names none. Below. |
 | `ControlDescriptor(def, control)` | The menu's own descriptor for the control, else `DefaultControl`. A Show or Hide set in Opens With is read there instead. |
 | `ShowInput(def)` | (#603) Show or Hide as an input: Opens With when it is set, one input or two held together, else the `HotbarShowDescriptor` saved before Opens With took it. Empty when neither is set, and the control then reads the host's down direction. |
+| `HostBits(def)` | (#630) The controls that read the host's own directions, as bits: each one the menu names no input for. 0 for a `Custom` host. |
+| `HostReach(def)` | (#630) How far a stick is pushed, from 0 to 1, when a direction of the host can be held. A push counts from there. |
 
 `Step` resets the state and returns when `layerActive` is false or `CellCount` is 0, so the bar starts over hidden with nothing held. Otherwise the selection starts at `StepIndex`, or at `CellCount / 2` when there is none. Edges come from a mask of Steam's direction bits (Fire 1, Show 2, Next 4, Previous 8) against `PrevStepMask`. A rising Show toggles `HotbarShown`, and hiding this way drops the selection, so the bar opens on the middle cell next time whatever `HotbarRecenter` says. While shown, a rising Next and a rising Previous each step from the selection the poll began with (`TryStep`: one cell at a time, at most a lap, to the next bound cell, stopping at an end unless `HotbarWrap`), Previous applied last.
 
@@ -3700,7 +3707,7 @@ After the fire step, a held Fire with `HotbarDismissOnFire` hides the bar, and a
 **File:** `PadForge.Engine/Menus/MenuOpener.cs`
 **Namespace:** `PadForge.Engine.Menus`
 
-(#603) Opens With on a Radial Ring or a Touch Grid: a press of the menu's own input opens and closes it, and Steer With then only moves the highlight. `MenuOpenerState` (same file) is one menu's press state on one slot, the fields the Keyboard menu keeps for its own Opens With: `Seen`, `Was`, `Fired`, `Open`, `DownMs`, `LastPressMs` and `Streak`. `Reset()` clears them.
+(#603) Opens With on a Radial Ring or a Touch Grid: a press of the menu's own input opens and closes it, and Steer With then only moves the highlight. `MenuOpenerState` (same file) is one menu's press state on one slot, the fields the Keyboard menu keeps for its own Opens With: `Seen`, `Was`, `Fired`, `Open`, `DownMs`, `LastPressMs` and `Streak`. `Reset()` clears them. `Set(open)` (#630) opens or closes the menu from outside its input and starts the press over, so an Opens With held now has had its act. Its release still closes a While Held menu.
 
 `Step(MenuOpenerState s, KeyboardOpenPress press, int ms, bool held, bool layerOk, long now)` advances one poll and returns whether the menu is open. `held` is this poll's press of Opens With, `ms` the hold time or press window (`KeyboardMenuDefaults.OpenPressMs`), and `layerOk` the menu's layer gate:
 
@@ -3712,6 +3719,41 @@ After the fire step, a held Fire with `HotbarDismissOnFire` hides the bar, and a
 The App keeps one `MenuOpenerState` per (slot, menu) (`InputManager.StepSharedOpener`), so an "(Any Device)" Opens With reads as held while any controller that runs the menu holds it, and a slot's controllers share one open state. An edit of Opens With starts the press over.
 
 `MenuClock` (`Menus/MenuClock.cs`) is the menu runtime's clock in milliseconds, `Environment.TickCount64` unless a test holds it (`Source`). Every time the runtime writes down, and every "now" it is weighed against, comes from `MenuClock.NowMs`.
+
+---
+
+## MenuLinks
+
+**File:** `PadForge.Engine/Menus/MenuLinks.cs`
+**Namespace:** `PadForge.Engine.Menus`
+
+(7.0.0, #630) The links that Open Menu cells make between the menus of one slot. The menu runtime reads them when a cell fires, when a push starts, and when Opens With, Show or Hide or a layer opens a menu. The editor reads them for the line under Opens With.
+
+| Member | Returns |
+|---|---|
+| `InUse` | Whether a cell or a macro step has named a menu to open since PadForge started. Until one has, no menu can open another, so the runtime follows no push for it. `MenuItemDefinition` and the macro step call `Named(menuId)` before they keep the number. |
+| `Find(menus, menuId)` | The menu with this number, or null. |
+| `TargetOf(def, index)` | The number of the menu a cell opens, or 0. |
+| `Opens(from, menuId)` | Whether a cell of one menu opens another. A cell past the menu's shape keeps its data and opens nothing. A keyboard has no cells. |
+| `Leads(menus, from, to, runs)` | Whether cells lead from one menu to another, straight or through other enabled menus of the slot. `runs`, when given, says which menus in between count. |
+| `WaitsFor(menus, def, other, runs)` | Whether a push that would open `def` belongs to `other`: a menu that another one leads to waits for its cell. In a circle of menus the one that stands first in the slot's list keeps its push. |
+| `SteerAlike(a, b)` | Whether one push steers both: the same stick, pad, buttons or pair of axes. The two halves of a pad are two surfaces. A keyboard never does, and a hotbar only while one of its controls reads the host (`MenuHotbar.HostBits`). |
+| `OpenAlike(a, b)` | Whether one press opens both: the same input, or the same two held together, at the same moment. A hotbar and a While Held menu open as the input is pressed. |
+
+---
+
+## MenuPush
+
+**File:** `PadForge.Engine/Menus/MenuPush.cs`
+**Namespace:** `PadForge.Engine.Menus`
+
+(7.0.0, #630) One push on a menu's Steer With, followed from its start until it is let go: a stick past the Engage Deadzone, a finger on a touchpad, a direction of the D-pad or a face button. A push belongs to one menu until then, so the one that opened a menu, or closed it, counts in no other. `On` says a push counts and is not let go, and `Taken` that it steers this menu, or did until the menu closed on it.
+
+`Step(past, travel, deadzone, nowMs)` follows the push for one poll and returns whether one starts now. A push is let go when one of these is true, measured from the lower of the two deadzones when it came along from another menu:
+
+- the stick is under `LetGoShare` (0.7) of the deadzone,
+- it has been under the deadzone for `RestMs` (150 ms), as a worn stick that comes to rest short of the middle does,
+- it has fallen by `AgainShare` (0.25) of its travel and risen by as much again. That is the only way a stick that rests past the deadzone can push anew.
 
 ---
 
