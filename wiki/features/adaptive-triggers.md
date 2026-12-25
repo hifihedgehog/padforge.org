@@ -176,4 +176,4 @@ The rule is in the SDL fork's `SDL_hidapi_ps_trigger.h`, and [SDL3 Integration](
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
