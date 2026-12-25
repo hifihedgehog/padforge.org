@@ -29,6 +29,8 @@ The whole MIDI namespace is always available: all 128 notes, all 128 CC numbers,
 
 Channel pressure, polyphonic aftertouch and program change are not mapped. Endless-encoder support covers the binary-offset style (sometimes labeled "Relative 2"). Two's-complement encoders read as absolute jumps. A signed-bit encoder is misread: one direction fires the up button and the other reads as absolute jumps. Fast encoder spins are capped at about 28 steps per second.
 
+When you press **Record** and turn a control, a fader or a knob with ends is taken once it has moved about a tenth of its way. Turn an endless encoder slowly by a step and let it rest, and that step is taken as its up or down button.
+
 ---
 
 ## Live preview

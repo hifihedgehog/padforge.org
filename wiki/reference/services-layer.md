@@ -1232,7 +1232,7 @@ Shortcut combo recording is implemented in `PadForge.App/Views/ProfilesPage.xaml
 1. Updates the countdown display via `RecordingCountdown`.
 2. Honors the row's `TriggerDeviceGuid` filter: with a filter set, every other device is skipped. With none set, merged `aggregate://` devices are skipped.
 3. Scans buttons and hats, and scans axes through the device's sparse `CapAxisIndices` (falling back to `CapAxeCount`, then the array length) so a device that populates only specific slots does not surface phantom axes.
-4. Detects an axis on a normalized delta of at least `AxisRecordDeltaThreshold` (0.25), then stores a per-entry `AxisThreshold` derived from the recorded position clamped away from center: `max(0.6, position - 0.05)` for a positive push, `min(0.4, position + 0.05)` for a negative one.
+4. Detects an axis on a normalized delta of at least `AxisRecordDeltaThreshold` (0.25), then stores a per-entry `AxisThreshold` derived from the recorded position clamped away from center: `max(0.6, position - 0.05)` for a positive push, `min(0.4, position + 0.05)` for a negative one. An axis that rests at 0, such as a trigger (`InputManager.AxisRestsAtZero`), stores `min(0.6, position - 0.05)`, and one pulled farther while it is held takes the point along, up to 0.6.
 5. Builds `TriggerButtonEntry[]` with per-button device tracking (`DeviceInstanceGuid`, `DeviceProductGuid`, `IsAxis`, `AxisIndex`, `AxisThreshold`, `AxisDirection`, `PovIndex`, `PovAngle`) and sets them on the ViewModel for live display. `RecordedCombo` keeps what was held together: letting go one after another takes nothing out, and the first press after the last one is up starts anew. The macro recorder uses the same class.
 6. Auto-stops after `RecordTimeoutSeconds` (5 seconds).
 
@@ -1665,9 +1665,13 @@ KBM is checked before the triggers, so a KBM row never falls through to the trig
 | `MotionRecordGyroRadPerSec` | 1.5 | Change in gyro rate from the reading at the start that records a Motion Gyro row (#475) |
 | `MotionRecordAccelMs2` | 0.5 × 9.80665 | Accelerometer change from the baseline that records a Motion Accelerometer row (#475) |
 | `AnalogKeyRecordDepth` | 0.5 | Analog key travel that records (#468) |
-| `MidiCcThreshold` | 10 | Minimum CC delta before a MIDI CC counts |
 | `MidiPitchThreshold` | 6000 | Minimum pitch-bend delta |
-| `MidiRelativeBand` | 16 | Band around center that reads a CC as relative |
+| `RecordedKnobs.Threshold` | 10 | How far a MIDI CC moves (0 to 127) before it is taken |
+| `RecordedKnobs.StepBand` | 16 | An endless encoder's steps lie this near 64 |
+| `RecordedKnobs.SlowStep` | 3 | The largest step of an endless encoder turned slowly |
+| `RecordedKnobs.RestLooks` | 9 | Looks without a change after which a CC is at rest, 300 ms at one every 33 |
+
+`RecordedKnobs` tells a fader or a knob with ends from an endless encoder, for this recorder and the macro recorder. Both send values near 64. A CC that leaves the band, meets 64 or has come more than the threshold when it stops has ends, and is recorded as the CC. A pulse on a value that stands still, or a small step the CC stopped on, is recorded as its Up or Down.
 
 ### RecorderService All Public Methods
 

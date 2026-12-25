@@ -258,7 +258,7 @@ Each button of the combo shows as a key. The clear button empties the combo, and
 ### Recording details
 
 - Buttons and the D-pad. Press one or more at the same time to make a combo. What you held together counts, however unevenly you let go.
-- Axes. Triggers and sticks count as inputs, with direction (left-stick-left can be Previous, left-stick-right can be Next).
+- Axes. Triggers and sticks count as inputs, with direction (left-stick-left can be Previous, left-stick-right can be Next). A trigger recorded with a light pull fires from a light pull, and one recorded with a full pull from 60% of its way.
 - Cross-device combos. With **Any Connected Device**, buttons from different controllers can combine into one shortcut. One recorded across two gamepads fires from those two.
 - Other devices. With **Any Connected Device**, a keyboard's shortcut fires from every keyboard and a mouse's from every mouse. A shortcut of any other device, such as a button box, fires from every one of the same model.
 

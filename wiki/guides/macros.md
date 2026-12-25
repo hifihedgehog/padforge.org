@@ -74,6 +74,8 @@ An Assigned Devices trigger does not have to name a specific device. Entries pic
 
 Buttons and D-pad directions count as you held them together, however unevenly you let go. The first press after all of them are up starts a new combination.
 
+On **Assigned Devices**, recording also hears a MIDI device: its notes, its pedals, faders and knobs, and an endless encoder's steps. All but the notes stay once they are listed.
+
 ### Trigger input types
 
 | Type | Behavior |
