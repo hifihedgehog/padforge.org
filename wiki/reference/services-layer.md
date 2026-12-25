@@ -990,7 +990,7 @@ The reorder model rests on five rules:
 - **Same-profile reorders are zero-flicker.** Pointer swap in `_virtualControllers[]` plus `FeedbackPadIndex` update on the moved VC. Per-VC state arrays move with the VC.
 - **Different-profile positions destroy + recreate.** Only the specific positions whose profile changed. Matching positions in the same reorder still pointer-swap.
 
-Per-pad state (`_slotInactiveCounter`, `_createFailed`, `_createFailedType`, `_createFailedProfile`, `_hmInactivityFired`, `_slotInitializing`, `_pendingDisposeTask`, `_pendingConnectTask`) describes the pad's lifecycle and stays at the pad index. `_createFailedType` / `_createFailedProfile` record the type and profile the latch was set for, so Pass 1 can clear it once the slot is reconfigured. Per-VC state (`_extendedAppliedProductString`, `_extendedAppliedLayout`, `_extendedAppliedFfbEnabled`, `_extendedAppliedVendorId`, `_extendedAppliedProductId`, `_oemOverrideClaimedVidPid`, `_lastAppliedOemLabel`) moves with the VC.
+Per-pad state (`_slotInactiveCounter`, `_createFailed`, `_createFailedType`, `_createFailedProfile`, `_hmInactivityFired`, `_slotInitializing`, `_pendingDisposeTask`, `_pendingConnectTask`) describes the pad's lifecycle and stays at the pad index. `_createFailedType` / `_createFailedProfile` record the type and profile the latch was set for, so Pass 1 can clear it once the slot is reconfigured. Per-VC state (`_extendedAppliedProductString`, `_extendedAppliedLayout`, `_extendedAppliedFfbEnabled`, `_extendedAppliedVendorId`, `_extendedAppliedProductId`, `_oemOverrideClaimedVidPid`, `_lastAppliedOemLabel`, its motors in `VibrationStates`) moves with the VC.
 
 #### `SwapSlots(int padIndexA, int padIndexB)` (public)
 
@@ -1016,7 +1016,7 @@ Three-step implementation:
 
 1. **Decide per position.** For each visual position V, compare the profile of the VC at `oldOrder[V]` against `SlotProfileIds[newOrder[V]]`. Same profile: the VC at V is reused. Different profile: the old VC is queued for destruction. An out-of-range `newPad` queues the old VC for destruction. A position whose `newPad` has no VC and is not active is skipped entirely, so the old VC is neither reused nor destroyed and the kernel VC simply stays at its old pad index. While walking, snapshot the per-VC state at each `oldPad` so it can travel with the VC.
 2. **Destroy mismatched VCs.** Each goes through `DestroyVirtualController(oldPad, asyncDispose: true)`, which releases OEM override claims and queues HIDMaestro teardown to the thread pool. Per-pad state at these old pads is cleared.
-3. **Re-route reused VCs.** For each reused VC, write the VC pointer plus its per-VC state snapshot into the destination pad's slot in the engine arrays, and update `FeedbackPadIndex` so vibration callbacks land in the right `VibrationStates[]` entry. Per-VC state cleared at the old pad if it differs from the new pad. Then `hm.RetargetToPad(newPad, _deviceSlotConfigs[newPad])` re-points the VC's effect dispatchers. They capture their pad in a readonly field and resolve physical targets from it, so without this a moved VC keeps driving the old pad's physical controllers.
+3. **Re-route reused VCs.** For each reused VC, write the VC pointer plus its per-VC state snapshot, its motors (its element of `VibrationStates[]`) among it, into the destination pad's slot in the engine arrays, and update `FeedbackPadIndex`. Per-VC state cleared at the old pad if it differs from the new pad. Then `hm.RetargetToPad(newPad, _deviceSlotConfigs[newPad])` re-points the VC's effect dispatchers. They capture their pad in a readonly field and resolve physical targets from it, so without this a moved VC keeps driving the old pad's physical controllers.
 
 The method runs on the UI thread and allocates its own `UserSetting[64]` scan buffer for the activity check. `IsSlotActive`'s parameterless overload reads the poll thread's preallocated scratch buffer, so any other thread must pass its own or the read races the poll thread's reuse. One allocation per reorder, and a reorder is a user action, not a tick.
 
@@ -1044,7 +1044,7 @@ Afterward the method compacts pad indices via `CompactSlotsForGaps()` so the con
 
 #### `SendTestRumble(int padIndex, Guid? deviceGuid)` (public)
 
-Sets both main motors to 65535 (full-scale). Optional device GUID filter. Clears after 500 ms via a one-shot `DispatcherTimer`, generation-gated in two tiers: each motor field clears only if no newer pulse wrote that same field, while the shared state (the device filter and the directional block) clears only for the newest pulse on the slot. The two-argument overload delegates to the four-argument form with `left: true, right: true`.
+Sets both main motors to 65535 (full-scale). Optional device GUID filter. Clears after 500 ms via a one-shot `DispatcherTimer`, generation-gated in two tiers. Each motor field and the directional block clears only if no newer pulse wrote that same field of the same motors. Those generations are kept with the motors (`_testPulseMotorGenerations`), so a pulse ends on the motors it set, wherever a reorder has put them. The device filter clears only for the newest pulse on the slot. The two-argument overload delegates to the four-argument form with `left: true, right: true`.
 
 ```csharp
 // Overload for selective motors
@@ -1408,7 +1408,7 @@ Counts Xbox/PlayStation/Nintendo/Extended/MIDI/KBM/VR slots and sets the topolog
 | `LoadMacroFromData` | `static MacroItem LoadMacroFromData(MacroData md, VirtualControllerType outputType, int? extendedButtonCount, string extendedProfileId = null)` | Builds a live `MacroItem` from its serialized form |
 | `BuildMacroDataForMacro` | `static MacroData BuildMacroDataForMacro(MacroItem macro, int padIndex)` | The reverse |
 | `BuildMacroAction` / `BuildActionData` | `static MacroAction BuildMacroAction(ActionData ad)` / `static ActionData BuildActionData(MacroAction a)` | The per-action halves of the same pair |
-| `SerializeMacrosToClipboard` | `static string SerializeMacrosToClipboard(MacroData[] macros)` | Macro clipboard envelope writer |
+| `SerializeMacrosToClipboard` | `static string SerializeMacrosToClipboard(MacroData[] macros, IReadOnlyList<MenuDefinitionEntry> menus = null)` | Macro clipboard envelope writer. `menus` is the source slot's, of which it names the ones the macros open |
 | `TryParseMacroClipboard` | `static MacroClipboardEnvelope TryParseMacroClipboard(string json)` | Reader. Returns null on anything unparseable |
 | `GetUserProfileRows` | `IReadOnlyList<ImportedProfileRow> GetUserProfileRows()` | The imported-HIDMaestro-profile rows behind Manage Profiles, each with the `Problem` line of a profile HIDMaestro left out of the pickers |
 | `AddUserProfile` | `string AddUserProfile(string extractedJson, out string problem)` | Imports a user profile from JSON, suffixing its id. Returns the stored id, or null with the reason in `problem` when `HMaestroProfileCatalog.CheckUserProfile` finds HIDMaestro would refuse it or it has no HID descriptor, in which case nothing is stored |

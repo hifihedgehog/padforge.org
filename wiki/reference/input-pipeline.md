@@ -205,7 +205,7 @@ public partial class InputManager : IDisposable
 | `SlotRawTouchpadClick` | `bool[MaxPads]` | Step 3 (engine) | InputReactive lightbar | Raw physical touchpad click OR'd across the slot's devices, independent of VC type and click mapping |
 | `FinalVibrationStates` | `Vibration[MaxPads]` | Step 2 (engine) | Combined Joy-Con pair tone sink | Per-slot post-processed vibration, each motor the max across the slot's devices with each device's own tuning applied. `HapticToneService.SlotRumbleActiveProvider` reads its body motors for the combined Joy-Con pair (discussion #223) |
 | `SelectedDeviceVibrationStates` | `Vibration[MaxPads]` | Step 2 (engine) | UI | Per-slot vibration scaled by the tuning of the device selected in the controller page's Rumble & Haptics section. Drives the Output bars of that section's Motor Activity meter, beside the Raw bars that read `VibrationStates` |
-| `VibrationStates` | `Vibration[MaxPads]` | HIDMaestro output threads, UI (test rumble), Step 5 (teardown) | Step 2 (engine) | Per-slot rumble from games. **Cross-thread**: `HMController.OutputReceived` and, on Sony profiles, `OutputDecoded` write it (registered through `IVirtualController.RegisterFeedbackCallback`), and a VR slot's `HMVRController.HapticReceived` does the same. Test Rumble writes it from the UI thread, and Step 5 zeroes it when a controller is torn down. |
+| `VibrationStates` | `Vibration[MaxPads]` | HIDMaestro output threads, UI (test rumble), Step 5 (publication, teardown) | Step 2 (engine) | Per-slot rumble from games. **Cross-thread**: `HMController.OutputReceived` and, on Sony profiles, `OutputDecoded` write it (registered through `IVirtualController.RegisterFeedbackCallback`), and a VR slot's `HMVRController.HapticReceived` does the same. Test Rumble writes it from the UI thread. The element of a slot with a HIDMaestro controller is that controller's own: it comes with the publication and moves with the controller in a reorder. A teardown puts a new element at rest in its place. |
 | `MotionSnapshots` | `MotionSnapshot[MaxPads]` | Engine (after Step 2, or after Step 4b on a slot the Motion Pitch, Yaw and Roll rows drive) | Step 5, UI | Per-slot gyro and accel reconciled from the slot's motion mapping rows, grip applied, sent with the virtual controller's report. On a slot the Motion Pitch, Yaw and Roll rows drive, the motion stage composes their model onto it. The DSU broadcast reads the internal `DsuMotionSnapshots` (four slots), which combines every assigned sensor when a slot has no motion rows. |
 | `CombinedMotionRows` | `MotionRowValues[MaxPads]` | Step 4 (engine) | Motion stage, UI | The slot's Motion Pitch, Yaw and Roll values for the current pass, -1 to +1, combined across its devices (#475) |
 | `CombinedPressureStates` | `ButtonPressureState[MaxPads]` | Step 4 (engine) | Step 5, UI | The slot's button pressure, 0 to 255 per button, the harder press across its devices (discussion #476) |
@@ -537,7 +537,7 @@ The reuse acts only while the window is hidden and no program session is live (`
 
 ### Slot Reorder
 
-Pad indices are data identity. A slot's mappings, profile, devices, and settings live at its pad index and never move. Visual position is the kernel-slot anchor: in an HM-backed group the VC at visual position V holds kernel slot V. There is no per-slot data-array shuffle. Nothing in `InputManager` swaps `SlotControllerTypes[]`, `VibrationStates[]`, or the `Combined*States` arrays between pad indices, and there is no `SwapSlots` / `SwapSlotData` method on `InputManager`.
+Pad indices are data identity. A slot's mappings, profile, devices, and settings live at its pad index and never move. Visual position is the kernel-slot anchor: in an HM-backed group the VC at visual position V holds kernel slot V. There is no per-slot data-array shuffle. Nothing in `InputManager` swaps `SlotControllerTypes[]` or the `Combined*States` arrays between pad indices, and there is no `SwapSlots` / `SwapSlotData` method on `InputManager`. What belongs to a VC goes with it: its applied Extended snapshot, its OEM-name claim and its motors, the element of `VibrationStates[]` its game writes to.
 
 The UI-facing reorder verbs live on `InputService`: `SwapSlots(int, int)` (`InputService.cs`), `MoveSlot(int, int)`, and `MoveSlotToGroupTail(int)`. `SwapSlots` and `MoveSlot` mutate `SettingsManager.SlotOrders` for the new visual order, then route through `InputService.RebuildKernelOrderAfterReorder` to the sole `InputManager` reorder entry point. `MoveSlotToGroupTail` changes only the group order (see below):
 
@@ -548,7 +548,7 @@ public void RerouteVirtualControllersForReorder(
 
 `InputManager.Step5.VirtualDevices.cs`. It runs on the UI thread under the VC lifecycle lock. Intra-group only, and only for the four HM-backed groups (Xbox / PlayStation / Nintendo / Extended). It early-returns for any other group and for null or length-mismatched orders. For each visual position V it decides per position:
 
-- **Same profile at V**: reuse the kernel VC in place. The pad-index pointer in `_virtualControllers[]` moves so the new pad-at-position-V feeds V's kernel slot, and `FeedbackPadIndex` is updated on the surviving VC so the rumble callback writes the right `VibrationStates[]` entry. No teardown.
+- **Same profile at V**: reuse the kernel VC in place. The pad-index pointer in `_virtualControllers[]` moves so the new pad-at-position-V feeds V's kernel slot. The VC's motors move with it, so a running rumble continues on the new slot's devices, and `FeedbackPadIndex` is updated on the surviving VC. No teardown.
 - **Different profile at V**: destroy the old VC via the regular async-dispose path. Pass 2's visual-order gate plus `ApplyAscendingIndexPreemption` recreate it with the new pad's profile at the lowest free kernel slot, which is V because every surviving VC at positions below V keeps its slot.
 - **Inactive pad at V**: when the new pad at V has no VC and no online assigned device, the position is skipped and the old VC stays at its pad index. A VC displaced by that skip is destroyed before a reused VC takes its index.
 
@@ -2566,6 +2566,7 @@ public sealed class MacroClipboardEnvelope
     public string Type { get; set; }      // "PadForgeMacro"
     public int Version { get; set; }       // 1
     public MacroData[] Macros { get; set; }
+    public MacroClipboardMenu[] Menus { get; set; }   // the menus the macros open, or left out
 }
 ```
 
@@ -2574,8 +2575,9 @@ public sealed class MacroClipboardEnvelope
 | `Type` | `"PadForgeMacro"` (const `MacroClipboardType`) | Discriminator. Paste rejects clipboard text whose `Type` is anything else. |
 | `Version` | `1` | Schema version stamp for forward compatibility. |
 | `Macros` | `MacroData[]` | One or more serialized macro snapshots. Copy writes a single-element array. |
+| `Menus` | `MacroClipboardMenu[]` | The menus the macros' Open Menu steps open, each with its `MenuId`, `Kind` and `Name` on the slot the macros were copied from (#630). Left out when no step names a menu. Text without it leaves the steps' numbers as they are. |
 
-`SerializeMacrosToClipboard(MacroData[])` wraps the snapshots in the envelope and calls `System.Text.Json.JsonSerializer.Serialize`. `TryParseMacroClipboard(string)` is the matching reader and **never throws**: it returns `null` on null/whitespace input, on any deserialization exception, when `Type` is not `"PadForgeMacro"` (ordinal compare), or when `Macros` is null. Arbitrary clipboard contents (a copied PadSetting JSON, plain text, anything) never fault the paste handler in `MainWindow.xaml.cs`: `OnPasteMacro` adds nothing and shows the status "Clipboard does not contain a copied macro." `TryParseMacroClipboard` never reads `Version`.
+`SerializeMacrosToClipboard(MacroData[], IReadOnlyList<MenuDefinitionEntry>)` wraps the snapshots in the envelope, names the menus they open and calls `System.Text.Json.JsonSerializer.Serialize`. `TryParseMacroClipboard(string)` is the matching reader and **never throws**: it returns `null` on null/whitespace input, on any deserialization exception, when `Type` is not `"PadForgeMacro"` (ordinal compare), or when `Macros` is null. Arbitrary clipboard contents (a copied PadSetting JSON, plain text, anything) never fault the paste handler in `MainWindow.xaml.cs`: `OnPasteMacro` adds nothing and shows the status "Clipboard does not contain a copied macro." `TryParseMacroClipboard` never reads `Version`.
 
 **Deep-copy roundtrip.** Copy/Paste, Duplicate, and cross-pad transfer all reuse one serialize-then-rebuild pair so a pasted macro is an independent object rebound to the destination pad:
 
@@ -2587,8 +2589,10 @@ Copy uses only the serialize half. Paste and Duplicate run the full roundtrip an
 | Path | Site | Flow |
 |---|---|---|
 | Copy | `OnCopyMacro` (`MainWindow.xaml.cs`) | `BuildMacroDataForMacro` -> `SerializeMacrosToClipboard` -> `Clipboard.SetText` |
-| Paste | `OnPasteMacro` (`MainWindow.xaml.cs`) | `TryParseMacroClipboard` -> per-`MacroData` `LoadMacroFromData(.., padVm.OutputType, padVm.ExtendedConfig?.ButtonCount, padVm.ProfileId)` -> set `PadIndex` -> clear `LayerMask` unless `DestinationDeclaresLayer` -> add |
+| Paste | `OnPasteMacro` (`MainWindow.xaml.cs`) | `TryParseMacroClipboard` -> per-`MacroData` `LoadMacroFromData(.., padVm.OutputType, padVm.ExtendedConfig?.ButtonCount, padVm.ProfileId)` -> set `PadIndex` -> clear `LayerMask` unless `DestinationDeclaresLayer` -> `PadViewModel.SettleOpenMenus` -> add |
 | Duplicate | `DuplicateMacroCommand` (`PadViewModel.cs` ~5732) | `BuildMacroDataForMacro` -> `LoadMacroFromData` -> set `PadIndex` + copy name |
+
+A menu's number counts from 1 on every slot, so `SettleOpenMenus` gives an Open Menu step the number of the destination's menu of the same kind and name. Where there is none, the step keeps a number that no menu there has, and it opens nothing. **Copy From…** and a slot's Paste run the same step.
 
 `LoadMacroFromData` rebinds only the display side to the destination: button naming (`ButtonStyle`), the custom-button width, and the raw profile id. Trigger and action button values travel verbatim, so an Xbox-slot macro copied into an Extended slot keeps its Xbox bitmask and reads as inert until it is re-bound.
 
@@ -2800,7 +2804,7 @@ private void UpdateVirtualDevices()
 
 **Called by:** `PollingLoop(int generation, int pollRun)` every active cycle. It also runs once on the idle entry edge (`BeginIdlePoll`) and while focus-suspended (`ApplyFocusSuspension`: the suspend edge and every suspended iteration, about 10 Hz), with the combined outputs neutralized.
 
-**Thread safety:** `UpdateVirtualDevices` holds `_vcLifecycleLock` for the whole cycle. `SlotControllerTypes[]` written by UI at 30 Hz, read at the polling rate. Single-word enum writes are torn-write-safe on x64. Slot reorder never shuffles per-slot data arrays: pad indices are data identity, and `RerouteVirtualControllersForReorder` rotates the `_virtualControllers[]` pointers plus each surviving VC's `FeedbackPadIndex` so the rumble callback still targets the right slot. See [Slot Reorder](#slot-reorder).
+**Thread safety:** `UpdateVirtualDevices` holds `_vcLifecycleLock` for the whole cycle. `SlotControllerTypes[]` written by UI at 30 Hz, read at the polling rate. Single-word enum writes are torn-write-safe on x64. Slot reorder never shuffles per-slot data arrays: pad indices are data identity, and `RerouteVirtualControllersForReorder` rotates the `_virtualControllers[]` pointers, moves each surviving VC's motors in `VibrationStates[]` with it and updates its `FeedbackPadIndex`, so its game's rumble still reaches the right slot. See [Slot Reorder](#slot-reorder).
 
 **Error handling:** Pass 3 (report submission) wraps each slot in try/catch. A submission failure for one slot is logged but does not abort the cycle for the remaining slots.
 
@@ -3039,8 +3043,8 @@ Runs on the Pass 2 worker. The type, profile slug, Extended build and Keyboard +
    - `CreateKeyboardMouseController(padIndex, in kbm)` for Keyboard + Mouse slots. A slot whose two halves are on Windows input gets `KeyboardMouseVirtualController(padIndex)`. A half on a keyboard or mouse model sets up the HIDMaestro context first, resolves the profile (`_hmaestroContext.GetProfile`, then `HMaestroProfileCatalog.GetProfileById`), and passes context and profiles to the controller, whose `Connect()` makes the virtual devices. See [Virtual keyboards and mice](../features/virtual-controllers.md#virtual-keyboards-and-mice)
    - `HMaestroVRController()` for VR slots. Takes no pad index at construction. `RegisterFeedbackCallback` supplies it afterward, the same as every other type
 3. An Extended slot with the OEM-name override on claims the DirectInput OEM-name entry under the profile's vendor ID and HID product ID (`ProfileHidProductId`), then the create calls `vc.Connect()`. While a controller that brings up a HID device connects (`BringsUpHidDevice`: a HIDMaestro controller, or a Keyboard + Mouse controller on a virtual keyboard or mouse), every row counts as dropped by PadForge's own work (`OwnDrops.Begin` and `End`), since the new device's arrival can drop a physical Xbox pad for a moment (#600). HIDMaestro's `CreateController` runs `SetupController`, which waits in `WaitForHidChild` and `WaitForDeviceStarted` and, on profiles that use xinputhid or the XUSB companion, polls up to 500 ms for the new XInput slot, so there is no consumer-side mask snapshot or spin-wait. A VR slot's `Connect()` throws when `HMVR.IsSteamVRInstalled` is false or `HMVR.EnsureDriverRegistered()` fails, since the OpenVR driver has no host to register with. The create catches it, raises an error, and returns null
-4. Register feedback callback: `vc.RegisterFeedbackCallback(padIndex, VibrationStates)`. An HM VC subscribes `HMController.OutputDecoded` (Sony and Switch Pro decoded motors) and `HMController.OutputReceived` (XUSB, Xbox HID rumble and impulse triggers, Steam Deck haptics, PID FFB) and writes `VibrationStates[padIndex]`. A DualSense virtual also starts its pass-through dispatcher. A VR VC routes `HMVRController.HapticReceived` pulses into the same entry
-5. Publication, in the worker: `TryPublishCreatedController` takes `_vcLifecycleLock` and installs the VC only if the slot is still empty. It registers effects (`PrepareDeviceEffectsForPublication` on an HM VC, or a new `UserEffectsDispatcher` in `_nonHmDispatchers` for a KBM, MIDI, or VR VC when the slot has a `DeviceSlotConfig`, so a Sony pad mapped to it still receives effect packets) and, when the controller exposes USB audio, the composite-persona feed (`AudioPassthroughService.RegisterPersonaFeed`). After publication the worker runs `RequestPersonaReconcile`, `StartDeferredEffects`, and, for HM, `FinalizeNames`. No counters are incremented
+4. Register feedback callback: `vc.RegisterFeedbackCallback(padIndex, VibrationStates)`. An HM VC subscribes `HMController.OutputDecoded` (Sony and Switch Pro decoded motors) and `HMController.OutputReceived` (XUSB, Xbox HID rumble and impulse triggers, Steam Deck rumble and haptics, PID FFB) and writes to motors it makes here, its own. A DualSense virtual also starts its pass-through dispatcher. A VR VC writes `HMVRController.HapticReceived` pulses to `VibrationStates[padIndex]`
+5. Publication, in the worker: `TryPublishCreatedController` takes `_vcLifecycleLock` and installs the VC only if the slot is still empty. It puts an HM VC's motors at `VibrationStates[padIndex]` and registers effects (`PrepareDeviceEffectsForPublication` on an HM VC, or a new `UserEffectsDispatcher` in `_nonHmDispatchers` for a KBM, MIDI, or VR VC when the slot has a `DeviceSlotConfig`, so a Sony pad mapped to it still receives effect packets) and, when the controller exposes USB audio, the composite-persona feed (`AudioPassthroughService.RegisterPersonaFeed`). After publication the worker runs `RequestPersonaReconcile`, `StartDeferredEffects`, and, for HM, `FinalizeNames`. No counters are incremented
 
 ### Virtual Controller Destruction
 
@@ -3049,8 +3053,8 @@ private void DestroyVirtualController(int padIndex)   // => (padIndex, asyncDisp
 private void DestroyVirtualController(int padIndex, bool asyncDispose)
 ```
 
-1. Retire the slot's persona audio feed and silence its rumble-audio lane. On an HM VC, `UnregisterFeedback()` parks `FeedbackPadIndex` at -1 so late driver callbacks do nothing.
-2. Zero all four motors and the PID FFB fields in `VibrationStates[padIndex]`, reset the slot's button SOCD, dispose a non-HM effects dispatcher, release OEM-name claims, and clear the applied Extended snapshot.
+1. Retire the slot's persona audio feed and silence its rumble-audio lane. On an HM VC, `UnregisterFeedback()` parks `FeedbackPadIndex` at -1 and drops the VC's motors, so late driver callbacks do nothing.
+2. Put a new `Vibration` at `VibrationStates[padIndex]`, with all four motors at rest and no PID force, reset the slot's button SOCD, dispose a non-HM effects dispatcher, release OEM-name claims, and clear the applied Extended snapshot.
 3. With `asyncDispose` (always used for MIDI), run `vc.Disconnect()` + `vc.Dispose()` on a thread-pool task, record it in `_pendingDisposeTask[padIndex]`, then set `_virtualControllers[padIndex] = null`. Pass 2 creates nothing until every pending dispose finishes.
 4. Without it, call `vc.Disconnect()` and `vc.Dispose()` inline, best effort. The caller clears `_virtualControllers[padIndex]`.
 
@@ -3106,7 +3110,7 @@ Main threads that share pipeline state:
 
 | Thread | Role | Writes | Reads |
 |---|---|---|---|
-| **Engine** (`PadForge.InputManager`, AboveNormal) | 6-step pipeline at the polling rate (60 to 10000 Hz) | All `Combined*States`, `CombinedMotionRows`, `MotionSnapshots`, device InputState, VCs, and `VibrationStates` zeroing on VC teardown plus PID re-evaluation (`TickFfb`) | `MacroSnapshots`, `SlotControllerTypes`, `VibrationStates`, `IsIdle`, `PollingRateHz` |
+| **Engine** (`PadForge.InputManager`, AboveNormal) | 6-step pipeline at the polling rate (60 to 10000 Hz) | All `Combined*States`, `CombinedMotionRows`, `MotionSnapshots`, device InputState, VCs, and new motors in `VibrationStates` on VC teardown plus PID re-evaluation (`TickFfb`) | `MacroSnapshots`, `SlotControllerTypes`, `VibrationStates`, `IsIdle`, `PollingRateHz` |
 | **UI** (WPF Dispatcher, 33 ms timer, parked at 1 s while the window cannot render) | Read output for display, write config | `MacroSnapshots`, `SlotControllerTypes`, `SlotCustomLayouts`, `SlotExtended*`, `TestRumbleTargetGuid`, `IsIdle`, and `_virtualControllers` under `_vcLifecycleLock` (reorder, bubble-down cascade, inactivity teardown) | `Combined*States`, `CurrentFrequency`, device InputState |
 | **Read-pause scan** (thread pool) | Decide which devices' reads pause | The plan, through one volatile field the poll thread takes only while its key still holds | Copies of the configuration taken on the poll thread |
 | **VC lifecycle workers** (thread pool) | Pass 2 creates, async disposes | `_virtualControllers` (publication under `_vcLifecycleLock`), `_slotInitializing`, `_createFailed` | `SettingsManager` slot flags, `SlotControllerTypes` |

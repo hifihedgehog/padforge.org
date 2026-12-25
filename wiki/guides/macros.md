@@ -681,7 +681,7 @@ Opens one of the slot's [menus](menus.md). Pick it under **Menu**. A new step st
 - After a **Switch Layer** action, it can open a menu of the new layer.
 - A **Hotbar** shows on every controller that can use it, and the first one you use keeps it.
 - Nothing opens when the menu was removed, is switched off or is on a layer that is not active, or when no connected controller on the slot has the stick, touchpad or buttons it is steered with. A **Keyboard** menu needs no controller, but a slot fed by a [Remote Link](remote-link.md) peer whose devices are restricted cannot open one.
-- Renaming the menu updates the action. The action holds the menu's number, so after you copy a macro to another controller, check its **Menu**. It opens the menu with that number there.
+- Renaming the menu updates the action. A copy of the macro on another controller opens the menu of the same **Style** and name there. Where that controller has none, **Menu** reads, for example, **Menu 3 (no such menu)** and the action opens nothing.
 
 ### Set Gyro Engaged
 

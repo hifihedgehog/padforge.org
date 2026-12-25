@@ -42,7 +42,7 @@ With **Opens With** set, **Steer With** only moves the highlight, so a stick tha
 
 While **Opens With** is empty, the line under the picker says what opens the menu: pushing the stick, pressing the D-pad or the face buttons, or touching the touchpad. On a menu that a layer holds open, the line reads **Layer Holds the Menu Open**.
 
-The line can also name another menu, as in **A cell of Combat Wheel opens the menu**. That happens when both menus have the same **Steer With** and an [Open Menu](#open-menu-cells) cell of Combat Wheel leads to this one. This menu then waits for that cell, and its **Steer With** input no longer opens it.
+The line can also name another menu, as in **A cell of Combat Wheel opens the menu**. That happens when an [Open Menu](#open-menu-cells) cell of Combat Wheel leads to this one, and the two have the same **Steer With** or are held open by one layer. This menu then waits for that cell. Neither its **Steer With** input nor the layer opens it.
 
 ### Steer With
 
@@ -151,7 +151,7 @@ Renaming the macro updates every cell that names it. A cell whose macro no longe
 
 <!-- SCREENSHOT: menu-open-menu-cell (a cell of a ring with its Action on Open Menu and another menu of the slot picked in the box beside it) -->
 
-One stick can run both menus. Give them the same **Steer With** and leave **Opens With** empty on both. A push opens the first menu, and its cell opens the second, which stays on screen with nothing held. Your next push picks a cell there, and letting go closes the menu. With **Fire Mode** on **On Touch Release** in both rings, that takes two flicks of the stick. A second menu with a different **Steer With** also opens by that input, without the cell.
+One stick can run both menus. Give them the same **Steer With** and leave **Opens With** empty on both. A push opens the first menu, and its cell opens the second, which stays on screen with nothing held. Your next push picks a cell there, and letting go closes the menu. With **Fire Mode** on **On Touch Release** in both rings, that takes two flicks of the stick. A second menu with a different **Steer With** also opens by that input, without the cell. The first menu then stays open.
 
 The cell acts when the **Fire Mode** of its menu fires it, once per press. On **While Hovered** that is the moment the cell is highlighted. On a Touch Grid steered with the D-pad or the face buttons it is the step onto the cell, so put such a cell last. [Mapping rows and macro triggers](#cells-as-sources) that read the cell see the press as well.
 
@@ -167,7 +167,7 @@ Whatever you hold when the new menu opens, a stick, a finger or a button, does n
 
 A ring, a grid or a hotbar on a named **Layer** also closes when that layer ends. A Touch Grid steered with the D-pad or the face buttons closes after one step when **Open Menu** opened it. Set its **Opens With** to keep it open for more steps.
 
-Menus do not stack. **Open Menu** closes every other menu that is open on the slot, and PadForge does not remember which one you came from. For a way back, give the second menu an **Open Menu** cell that opens the first. When two menus with the same **Steer With** lead to each other, that input opens the one that stands first in the **Menus** list.
+Menus do not stack. **Open Menu** closes every other menu that is open on the slot, and PadForge does not remember which one you came from. For a way back, give the second menu an **Open Menu** cell that opens the first. A ring, a grid or a hotbar that opens by its **Opens With**, its **Show or Hide** or its layer closes the open menus whose **Open Menu** cells lead to it, and those that its own cells lead to. When one press would open two such menus, only the one whose cells lead to the other opens. When they lead to each other, that is the one that stands first in the **Menus** list. A push on a **Steer With** that both have follows the same rule.
 
 The cell opens nothing, and the menu you are in goes on as after any other cell, when:
 
@@ -232,7 +232,7 @@ While a menu is engaged, a click-through overlay draws the ring or grid at the c
 
 Per-menu appearance controls: **Show Labels**, **Screen Position** (X and Y percent, default centered), **Size** (10–400%), and **Opacity** (5–100%, default 90).
 
-The overlay itself is optional. The **Overlays** page under **Extras** carries a **Menu Overlay** switch, on by default. Turn it off and menus still hover and fire, just without the picture, which suits layouts you know by muscle memory. One menu shows at a time: the first one engaged wins until it disengages. A menu that [Open Menu](#open-menu-cells) opens takes over at once from the one it replaces. A menu open on another slot keeps the screen until it closes.
+The overlay itself is optional. The **Overlays** page under **Extras** carries a **Menu Overlay** switch, on by default. Turn it off and menus still hover and fire, just without the picture, which suits layouts you know by muscle memory. One menu shows at a time: the first one engaged wins until it disengages. A menu that opens [in place of another](#open-menu-cells) takes over at once. A menu open on another slot keeps the screen until it closes.
 
 ---
 
@@ -250,7 +250,7 @@ Each menu carries a **Layer** picker naming the [shift layer](shift-layers.md) t
 
 **Layer Holds the Menu Open** changes how the menu opens. Without it, a menu opens by its [Opens With](#opens-with) input, or, while that is empty, the way the line under it says. With this on, the named layer opens it: the menu appears the moment the layer goes active and stays up for as long as it is held, and **Steer With** moves the highlight while it is open. That input is read from the controllers assigned to the slot, and what each cell fires still comes from the cell's own binding. **Any Layer** and **Base** open the menu the way its [Opens With](#opens-with) rows set, so the toggle only does something on a named layer.
 
-An [Open Menu](#open-menu-cells) cell or macro action can put another menu in the place of the one the layer holds open. The closed menu stays closed until you enter the layer again, or until a cell or a macro opens it.
+An [Open Menu](#open-menu-cells) cell or macro action can put another menu in the place of the one the layer holds open. The closed menu stays closed until you enter the layer again, or until a cell or a macro opens it. Where a layer holds two menus open and a cell of one leads to the other, the layer opens only the one with the cell.
 
 The fire modes read a little differently in this mode. **On Click** holds the highlighted cell's binding while the click input is held, and a highlighted radial center can fire with the stick at rest. **On Click Release** fires once when the click input releases, falling back to the previous selection if the surface releases in the same instant. **On Touch Release** fires when you lift off or return inside the engage deadzone while the menu stays open, and leaving the layer also commits a selection still being steered.
 

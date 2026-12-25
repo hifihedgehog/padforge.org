@@ -533,11 +533,11 @@ public interface IVirtualController : IDisposable
 |--------|------|-------------|
 | `Type` | `VirtualControllerType` | Virtual controller type |
 | `IsConnected` | `bool` | Whether the VC is connected |
-| `FeedbackPadIndex` | `int` | Slot index for feedback callbacks into `VibrationStates[]`. Rewritten by `RerouteVirtualControllersForReorder` when a reorder moves a surviving VC's pad-index pointer, so the rumble callback still lands on the right slot |
+| `FeedbackPadIndex` | `int` | The slot the VC is at, for its feedback callbacks. Rewritten by `RerouteVirtualControllersForReorder` when a reorder moves a surviving VC's pad-index pointer |
 | `Connect()` | `void` | Creates and plugs in the VC |
 | `Disconnect()` | `void` | Unplugs and destroys the VC |
 | `SubmitGamepadState(Gamepad)` | `void` | Sends gamepad state to the VC |
-| `RegisterFeedbackCallback(int, Vibration[])` | `void` | Registers a callback writing rumble to `VibrationStates[]` at the given index |
+| `RegisterFeedbackCallback(int, Vibration[])` | `void` | Registers the callback that takes the game's rumble for the slot at the given index. A VR controller writes it to `VibrationStates[]` at its index. A HIDMaestro controller writes to motors of its own, which Step 5 puts there when the controller wins the slot |
 
 ---
 

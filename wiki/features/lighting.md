@@ -53,7 +53,7 @@ The card is per pad per slot. Pick a different device under **Driven by** and th
 
 A [web controller](../guides/web-controller.md) showing the DualShock 4 or DualSense layout gets this card too, and it behaves the same: the phone draws the pad's own lightbar in whatever color and mode you pick, animations included. The DualSense layout also carries its player indicator row.
 
-On a virtual DualSense, game writes always win at packet level. A virtual DualShock 4 does not forward the game's lightbar writes to the physical pad, so the settings on this card stay in charge there. Macro lightbar overrides beat user settings. The Input Reactive overlay layers on top of the base mode. User settings apply when nothing else is driving the lightbar. While the mode is Player Number and the overlay is off, a line at the foot of the mode rows reads *Games take over whenever they write lighting.*
+On a virtual DualSense, game writes always win at packet level. A virtual DualShock 4 does not forward the game's lightbar writes to the physical pad, so the settings on this card stay in charge there. Macro lightbar overrides beat user settings. The Input Reactive overlay layers on top of the base mode. User settings apply when nothing else is driving the lightbar. While the mode is Player Number and the overlay is off, a line at the foot of the mode rows reads *Games take over whenever they write lighting.* It shows for a device that a game's color reaches, as the [Keep the Game’s Color](#keep-the-games-color) row above it does.
 
 A [game mod made for DSX](game-mods.md) sets the lightbar on a DualSense or DualShock 4, and the player lights and mute light on a DualSense, below a game's own writes and above macro overrides and this card's settings. An orange line above the card names the program while it does. When the mod's effects end, this card's settings return.
 
@@ -85,7 +85,7 @@ Sub-sections below the picker show only the controls the active mode needs (peri
 
 ### Keep the Game’s Color
 
-How long a device keeps the lighting a game set, counted from the game's last output of any kind, rumble included. The row is on the Lighting card while Lighting Mode is Player Number and Input Reactive is off, for a DualSense, DualSense Edge or DualShock 4 on a DualSense virtual controller, and for a lit mouse, keyboard or lighting device on any PlayStation virtual controller. Each device on each virtual controller has its own time.
+How long a device keeps the lighting a game set, counted from the game's last output of any kind, rumble included. The row is on the Lighting card while Lighting Mode is Player Number and Input Reactive is off, for a DualSense, DualSense Edge or DualShock 4 on a DualSense virtual controller, and for a lit mouse, keyboard or lighting device on a DualShock 4 or DualSense virtual controller. Each device on each virtual controller has its own time.
 
 The choices are 1, 2, 5, 10, 15 and 30 seconds, 1, 2, 5, 10, 15, 30 and 60 minutes, and **Until the Game Closes**. 15 seconds is the default.
 

@@ -1248,7 +1248,7 @@ Remote Play has threads only while a device watches: one for each display it cap
 | `UserSettings.Items` | UI thread | Engine (Steps 2–5) | `SyncRoot` lock |
 | `UserDevice.InputState` | Engine (Step 2) | UI timer | Atomic ref swap |
 | `CombinedOutputStates[]` | Engine (Steps 4, 4b) | Engine (Steps 5, 6), UI timer | Single-thread write, value copy (struct) on the UI read |
-| `VibrationStates[]` | HIDMaestro callbacks, UI test rumble, Step 5 teardown | Engine (Step 2) | Volatile fields |
+| `VibrationStates[]` | HIDMaestro callbacks, UI test rumble, Step 5 publication, reorder and teardown | Engine (Step 2) | Volatile fields |
 | `MacroSnapshots[]` | UI timer | Engine (Step 4b) | Atomic ref swap |
 | `SlotControllerTypes[]` | UI timer | Engine (Step 5) | Volatile read |
 | `MotionSnapshots[]` / `DsuMotionSnapshots[]` | Engine (loop) | Step 5 / DSU broadcast | Same thread |
@@ -1351,7 +1351,7 @@ Game sends rumble via XInput / DirectInput FFB
   ▼
 HIDMaestro feedback packet (UMDF2 driver → HMController.OutputReceived)
   │  HMaestroFfbDecoder parses packet → Vibration / FFB state
-  │  Writes to VibrationStates[slotIndex]
+  │  Writes to the controller's own motors, the slot's entry of VibrationStates[]
   │
   ▼
 Step 2: ApplyForceFeedback() (engine thread)

@@ -227,8 +227,6 @@ if (!isHMaestro && vc != null && HmInactivityTimeoutSeconds > 0
     // ordering concern, so destroy inline.
     DestroyVirtualController(padIndex);
     _virtualControllers[padIndex] = null;
-    VibrationStates[padIndex].LeftMotorSpeed = 0;
-    VibrationStates[padIndex].RightMotorSpeed = 0;
 }
 else if (isHMaestro && vc != null && HmInactivityTimeoutSeconds > 0
          && !_hmInactivityFired[padIndex])
