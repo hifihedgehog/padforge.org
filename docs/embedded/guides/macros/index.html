@@ -5980,7 +5980,7 @@
 </ol>
 <p>On a PlayStation virtual controller the two buttons are called Cross and Circle.</p>
 <p>Your game no longer gets the left shoulder button itself, because a new macro hides its trigger. <a href="#consume-trigger-buttons">Turn that off</a> under <strong>More</strong> if the game should see it too.</p>
-<p><strong>Enabled</strong> at the top turns a macro off without deleting it. A macro that you turn off stops at once, and its toggles and held axes let go.</p>
+<p><strong>Enabled</strong> at the top turns a macro off without deleting it. A macro that you turn off stops at once, and its toggles and held axes let go. The macros of a virtual controller that is turned off rest too, except one with a step that can turn a controller on again.</p>
 <h2 id="manage-macros">Manage macros<a class="headerlink" href="#manage-macros" title="Permanent link">¶</a></h2>
 <p>The commands are in two menus behind three dots (<strong>More</strong>). One stands beside <strong>Macros</strong>, over the list. The other stands at the top of the open macro.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="3" style='--c2:"Menu"'>
@@ -6784,7 +6784,7 @@
 <p>Moves the headphone volume by 10 points per fire, from 0 to 100, on every controller assigned to this virtual controller. It is the same value as <strong>Headphone Volume</strong> on the controller’s page.</p>
 <h3 id="set-gyro-engaged">Set Gyro Engaged<a class="headerlink" href="#set-gyro-engaged" title="Permanent link">¶</a></h3>
 <p>Turns gyro aiming on or off. <strong>Mode</strong> is <strong>Toggle</strong>, which a new step has, <strong>On</strong> or <strong>Off</strong>.</p>
-<p>The step works beside the <a href="../gyro/#aim-engage-button"><strong>Aim Engage Button</strong></a>, and either of the two can turn the gyro on. So set such a button first. Without one the gyro is on anyway, and this step changes nothing. The other <a href="../gyro/#engage-gates">gates of the gyro</a> still count. A change of profile turns off what the step has turned on.</p>
+<p>The step works beside the <a href="../gyro/#aim-engage-button"><strong>Aim Engage Button</strong></a>, and either of the two can turn the gyro on. Without such a button the gyro is on until this step first runs, and from then on the step decides, so <strong>Toggle</strong> turns it off first. The other <a href="../gyro/#engage-gates">gates of the gyro</a> still count. A change of profile turns off what the step has turned on. Without an <strong>Aim Engage Button</strong> it turns the gyro on again, and so does a restart.</p>
 <h3 id="gyro-recenter">Gyro Recenter<a class="headerlink" href="#gyro-recenter" title="Permanent link">¶</a></h3>
 <p>Starts the gyro anew. The way you hold the controller now becomes the center of <strong>Motion Lean</strong>, <strong>Gyro Lean</strong> and <strong>Gyro Tilt</strong>. What <strong>Motion Pitch</strong>, <strong>Motion Yaw</strong> and <strong>Motion Roll</strong> have turned goes back to level.</p>
 <h3 id="switch-layer">Switch Layer<a class="headerlink" href="#switch-layer" title="Permanent link">¶</a></h3>
@@ -6847,12 +6847,12 @@
 </tr>
 </tbody>
 </table></div>
-<p>A controller on a cable stays. Two Switch 2 controllers, such as a pair of Joy-Con 2, turn off one at a time. Fire the macro again after three seconds for the second one.</p>
+<p>A controller on a cable stays. A pair of Joy-Con 2 turns off together.</p>
 <h3 id="axis-source-for-continuous-actions">Axis source for continuous actions<a class="headerlink" href="#axis-source-for-continuous-actions" title="Permanent link">¶</a></h3>
 <p><strong>Mouse Move</strong> and <strong>Mouse Scroll</strong> have a choice <strong>Axis From</strong>:</p>
 <ul>
 <li><strong>Virtual Controller</strong>, which a new step has, is what the virtual controller sends, after your dead zones and curves.</li>
-<li><strong>Assigned Devices</strong> is one axis of one device, before them. The pointer then moves sideways only, whichever axis you pick. Pick a stick axis. A trigger rests at one end of its travel and would push the pointer all the time.</li>
+<li><strong>Assigned Devices</strong> is one axis of one device, before them. The pointer then moves sideways only, whichever axis you pick. A stick axis moves it both ways. A trigger moves it one way, from nothing at rest to full speed all the way down.</li>
 </ul>
 <h2 id="macros-from-a-pc">Macros from a PC<a class="headerlink" href="#macros-from-a-pc" title="Permanent link">¶</a></h2>
 <p>A profile from PadForge on Windows brings its macros along. The Pi keeps every step, so the profile still works on the PC. These parts do not work on the Pi:</p>
@@ -6890,7 +6890,7 @@
 </tr>
 <tr>
 <td>Screen Color as a light mode</td>
-<td>The light stays dark. Pick another mode.</td>
+<td>The light stays dark, and the step shows <strong>Off</strong>. Pick another mode.</td>
 </tr>
 <tr>
 <td>A menu in the Keyboard style, the on-screen keyboard</td>

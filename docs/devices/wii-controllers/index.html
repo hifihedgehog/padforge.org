@@ -4921,7 +4921,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>Attach or detach a Nunchuk while the remote stays connected and PadForge re-identifies the controller without a restart. The mappings stay as they are, though. Plug the Nunchuk in before you assign the remote, or map its stick, C and Z yourself afterward.</p>
+<p>Attach or detach a Nunchuk while the remote stays connected and PadForge re-identifies the controller without a restart. The first Nunchuk or Classic Controller you plug into a remote that is on a virtual controller already is mapped then: its sticks, shoulder buttons and triggers. What you mapped or cleared yourself stays. A remote that was mapped with one of the two keeps those rows when the other one takes its place. Take the remote off the virtual controller and assign it again to map the new one.</p>
+<p>With a Classic Controller, a guitar or another extension in it, the remote’s own buttons stay usable as extra buttons. A, B, 1, 2, +, - and Home are <strong>Button 32</strong> to <strong>Button 38</strong> in that order, and the remote’s D-pad is <strong>Button 22</strong> to <strong>Button 25</strong> for up, down, left and right. A Nunchuk changes nothing: the remote’s buttons keep their places beside it.</p>
 <h3 id="guitars-drums-and-other-extensions">Guitars, drums and other extensions<a class="headerlink" href="#guitars-drums-and-other-extensions" title="Permanent link">¶</a></h3>
 <p>A Wii Remote also reads these extensions:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
@@ -5054,11 +5055,12 @@
 <p>The Wii Balance Board pairs the same way as any other Wii controller and exposes three sources:</p>
 <ul>
 <li><strong>Balance Total Weight</strong>: the weight on the board, computed in real kilograms and scaled across a 0 to 150 kg range.</li>
-<li><strong>Balance Lean X</strong>: the left-right weight shift, as a ratio. No calibration needed.</li>
-<li><strong>Balance Lean Y</strong>: the front-back weight shift, as a ratio. No calibration needed.</li>
+<li><strong>Balance Lean X</strong>: the left-right weight shift, as a ratio.</li>
+<li><strong>Balance Lean Y</strong>: the front-back weight shift, as a ratio.</li>
 </ul>
-<p>The board’s factory calibration is read automatically, so weight reads in real kilograms without setup. The weight zero-point (tare) is not adjustable in the app yet, so <strong>Balance Total Weight</strong> reads without a tare offset.</p>
-<p>Assigning the board also puts its four corner sensors on the two sticks, because it counts as a gamepad with stick axes. Clear the four stick rows, or give them the sources above. Otherwise both sticks move with your weight.</p>
+<p>Both leans rest in the middle while the board carries 5 kg or less, and they reach their end when all the weight is on one side.</p>
+<p>The board’s factory calibration is read automatically, so weight reads in real kilograms without setup. A board shared over <a href="../../guides/remote-link/">Remote Link</a> sends its calibration along and reads the same on the other PC, when both PCs run PadForge 7. The weight zero-point (tare) is not adjustable in the app yet, so <strong>Balance Total Weight</strong> reads without a tare offset.</p>
+<p>Assigning the board maps nothing by itself. Give a stick, a trigger or a button one of the three sources above. On a MIDI controller its four corner sensors have a control change each: 0, 1, 3 and 4.</p>
 <figure class="pf-figure pf-figure--window" style="--ratio: 1.6754; --most: 1206px; --shot: 2560"><a aria-label="Open the picture: Balance Board sources in the mapping picker" class="pf-zoom" href="../../images/wii-balance-sources.png"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../../images/wii-balance-sources-800.avif 800w, ../../images/wii-balance-sources-1600.avif 1600w" type="image/avif"/><img alt="" decoding="async" height="1528" loading="lazy" src="../../images/wii-balance-sources.png" width="2560"/></picture></a><figcaption>Balance Board sources in the mapping picker</figcaption></figure>
 <hr/>
 <h2 id="speaker">Speaker<a class="headerlink" href="#speaker" title="Permanent link">¶</a></h2>
@@ -5111,7 +5113,7 @@
 </ul>
 <h3 id="one-slot-for-every-joy-con-grip">One slot for every Joy-Con grip<a class="headerlink" href="#one-slot-for-every-joy-con-grip" title="Permanent link">¶</a></h3>
 <p>A Joy-Con set shows up as three separate devices over its lifetime: the combined pair, the left half alone, and the right half alone. Assignments are per device and persist while a device is offline, so you can assign all three to the same virtual controller slot, each with mappings that fit its grip (sideways single, upright pair). Whichever identity is currently connected feeds the slot. Splitting the pair or rejoining it switches mapping sets on its own, with nothing to reconfigure.</p>
-<p>For a sideways single Joy-Con, build the half’s mapping set with the grip rotated in mind. On a sideways left Joy-Con, stick up points right, so map the stick’s physical Y axis to the virtual left stick’s X and the physical X axis to Y (invert to taste with each row’s <strong>Invert</strong> toggle), put SL and SR on the bumpers, and use the face of the D-pad as the four action buttons. The right half mirrors this with the opposite rotation. Save each grip as its own <a href="../../guides/profiles/">profile</a>, or put the alternate grip behind a <a href="../../guides/shift-layers/">shift layer</a> to switch hold modes live without touching the device list.</p>
+<p>A single Joy-Con held sideways needs no rows of its own for that grip. PadForge reads a half as a small gamepad on its side: its stick already counts in the turned grip, SL and SR are the bumpers, and its four buttons are the action buttons. For another layout, save each grip as its own <a href="../../guides/profiles/">profile</a>, or put the alternate grip behind a <a href="../../guides/shift-layers/">shift layer</a> to switch hold modes live without touching the device list.</p>
 <hr/>
 <h2 id="joy-con-ir-brightness">Joy-Con IR brightness<a class="headerlink" href="#joy-con-ir-brightness" title="Permanent link">¶</a></h2>
 <p>The right Joy-Con’s IR camera reports a single brightness value, exposed as a source called <strong>IR Brightness</strong>. Cover the sensor and it reads bright. Uncover it and it reads dark. It works on the standalone right Joy-Con and on a combined pair, where the right half’s camera feeds the source, so a split-pair grip can use the cover gesture too. The left Joy-Con alone does not have it, and neither does a Joy-Con 2 (its inner edge carries the optical mouse instead).</p>

@@ -4743,7 +4743,7 @@
 <p>Each trigger’s three sliders sit under its row while it has an effect. They hide while the mode is Off. Range and Strength read in percent. PadForge stores each as the byte the trigger firmware takes, 0 to 255, and shows it as the nearest whole percent.</p>
 <h3 id="range-start-and-end">Range (start and end)<a class="headerlink" href="#range-start-and-end" title="Permanent link">¶</a></h3>
 <p>A dual-thumb slider from 0% to 100%, with a box for each end. 0% is fully released. 100% is fully pressed. Start sets where the effect begins. End sets where it stops.</p>
-<p>Some modes use only the start thumb. Feedback uses start. Vibration uses start. The preview shows which thumb is active.</p>
+<p>Some modes use only the start thumb. Feedback uses start. Vibration uses start. The preview draws both from the start to the end of the pull.</p>
 <h3 id="strength">Strength<a class="headerlink" href="#strength" title="Permanent link">¶</a></h3>
 <p>A 0% to 100% slider for how hard the effect pushes back, or how strong the buzz is on the vibration modes. The default is 78% (the byte 200, firm but not maxed). Setting strength to 0 blanks the preview. Multiple-Position Feedback, Slope Feedback, and Multiple-Position Vibration then send Off. Feedback, Weapon, and Vibration send their effect with a zero force byte.</p>
 <h3 id="frequency-hz">Frequency (Hz)<a class="headerlink" href="#frequency-hz" title="Permanent link">¶</a></h3>

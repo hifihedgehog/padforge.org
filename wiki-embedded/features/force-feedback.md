@@ -65,9 +65,7 @@ The gains also apply to rumble from sound, steering, Constant Force and macros.
 
 ### A DualSense on a virtual DualSense
 
-In one case a game's rumble does not follow these settings. If the virtual controller is a DualSense to your computer and a real DualSense or DualSense Edge drives it, the rumble goes to the controller as the game sent it. **Overall Gain**, the two motors' gains, the swap and the redirect of [Trigger Routing](#trigger-routing) do not change it, though **Test Rumble** and the **Output** bars follow them.
-
-To make a game's rumble weaker there, use the game's own setting. Or make the virtual controller an **Xbox** one, or give it a DualShock 4 preset. The game's trigger effects are lost with both.
+If the virtual controller is a DualSense to your computer and a real DualSense or DualSense Edge drives it, the game's rumble follows **Overall Gain**, the two motors' gains and the swap, as on any other controller. The redirect of [Trigger Routing](#trigger-routing) does not silence the main motors there.
 
 PadForge's own rumble waits there while the game sends rumble, and for a second and a half after that.
 
@@ -189,6 +187,8 @@ A game's own force goes first. Rumble waits while it plays.
 
 A force from a game has a direction, and PadForge keeps it. A stick with motors for both axes pushes the way the game says. A wheel gets the part of the force that turns it. If the device cannot play the kind of force that the game sends, it gets rumble instead.
 
+Each effect plays at the strength that the game gave it, and after its start delay. A wave begins where the game set it, and swings around the steady force that the game put under it.
+
 ## Condition effects
 
 Some forces depend on how you move the wheel or the stick. Racing and flight games use them.
@@ -200,7 +200,7 @@ Some forces depend on how you move the wheel or the stick. Racing and flight gam
 | Friction | It resists every movement the same. |
 | Inertia | It resists when you start, stop or turn around. |
 
-**Overall Gain** sets their strength. A controller with motors rumbles in their place. If the game keeps a spring on, that rumble does not stop.
+**Overall Gain** sets their strength, and that of a force that plays beside them. A controller with motors rumbles in their place. If the game keeps a spring on, that rumble does not stop.
 
 ## Extended force feedback
 
@@ -248,7 +248,6 @@ Every setting has a reset button beside it. **Reset All** at the top of the card
 | Nothing rumbles in a game. | Watch **Raw**. If it stays empty, look for a vibration switch in the game. Some games rumble only an Xbox controller, so try **Xbox** as the type of the virtual controller. |
 | **Raw** moves and the controller stays still. | See whether **Overall Gain** or a motor is at 0%, and press **Test Rumble**. If that does nothing, the controller may have no motors. |
 | The rumble is too strong. | Lower **Overall Gain**. If only the buzzing bothers you, set **Right Motor** to 60 to 80%. |
-| **Overall Gain** does nothing in a game. | A DualSense on a virtual DualSense plays the game's rumble as it comes. See [what you can do](#a-dualsense-on-a-virtual-dualsense). |
 | The rumble does not follow the sound. | Watch **Level** while music plays. If it stays empty, pick the PlayStation controller as the computer's sound output. If it hardly moves, raise **Sensitivity**. |
 | The controller rumbles all through the music. | Lower **Sensitivity** or **Bass Cutoff (Hz)**. |
 | A wheel pulls to one side all the time. | Turn off **Apply Constant Force**. |

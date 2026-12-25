@@ -5271,7 +5271,7 @@
 </tr>
 <tr>
 <td><strong>Invert</strong>, <strong>Half</strong>, <strong>Bidirectional</strong></td>
-<td>Three switches, each with a reset. A dimmed one does nothing for this source. See <a href="#modifiers">Modifiers</a>.</td>
+<td>Three switches, each with a reset. The row does not read a dimmed one from this source. See <a href="#modifiers">Modifiers</a>.</td>
 </tr>
 <tr>
 <td><strong>Remove</strong></td>
@@ -5310,7 +5310,7 @@
 </tr>
 <tr>
 <td>Mouse</td>
-<td>At a quick movement. One notch of the wheel is too little.</td>
+<td>At a quick movement, or at one notch of the wheel</td>
 </tr>
 <tr>
 <td>Key of an <a href="../analog-keyboards/">analog keyboard</a></td>
@@ -5326,7 +5326,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Without an input, the recording ends after 10 seconds and changes nothing. <strong>Stop</strong> ends it earlier, and so does a second click on the same control or cell. In the picture, a click beside the controller ends it too.</p>
+<p>Without an input, the recording ends after 10 seconds and changes nothing. The page then says that it timed out. <strong>Stop</strong> ends it earlier, and so does a second click on the same control or cell. If you pick an input from the list or press <strong>Clear</strong> meanwhile, the recording ends and your pick stays. In the picture, a click beside the controller ends it too.</p>
 <p>A recording also sets the switches:</p>
 <ul>
 <li>For a stick row, push the stick right on X and up on Y. It then covers both directions. A push the other way turns on <strong>Invert</strong>.</li>
@@ -5399,7 +5399,7 @@
 </tr>
 <tr>
 <td><strong>Acceleration</strong></td>
-<td>Strengthens fast movement: the value is multiplied by 1 plus this number times the value. 0 changes nothing. It acts on sticks, triggers, other axes and the gyro’s turning sources, and on a touchpad finger on the scroll rows alone. It does not change when a button or a key presses.</td>
+<td>Strengthens fast movement: the value is multiplied by 1 plus this number times the value. 0 changes nothing. It shows on sticks, triggers, other axes and the gyro’s turning sources, on a touchpad finger on the scroll rows alone, and on a button or key row in <strong>Rapid Trigger</strong> alone. A fast turn on <strong>Mouse X</strong> or <strong>Mouse Y</strong> has no upper end.</td>
 <td>0 to 5, 0</td>
 </tr>
 <tr>
@@ -5452,7 +5452,7 @@
 </table></div>
 <p>Sticks and triggers have no <strong>Sensitivity</strong> here. Bend them on the cards in <strong>Sticks &amp; Triggers</strong> (<a href="../stick-deadzones/">Stick Deadzones</a>, <a href="../trigger-deadzones/">Trigger Deadzones</a>) or with the <a href="#source-shaping">shaping rows</a>. <strong>Mouse Speed</strong> and <strong>Mouse Travel</strong> have more settings, which stand in <a href="../mouse-steering/#the-settings-on-the-sources-line">Mouse Steering</a>.</p>
 <h3 id="direction-badges">Direction badges<a class="headerlink" href="#direction-badges" title="Permanent link">¶</a></h3>
-<p>A button on a stick row pushes the stick to one side. On Xbox and PlayStation controllers, and on the <a href="#motion-pitch-yaw-and-roll">motion rows</a>, a badge beside the device’s name shows which:</p>
+<p>A button, a MIDI note or one step of a MIDI knob on a stick row pushes the stick to one side. On Xbox and PlayStation controllers, and on the <a href="#motion-pitch-yaw-and-roll">motion rows</a>, a badge beside the device’s name shows which:</p>
 <ul>
 <li><code>→ +</code> pushes right on X and down on Y.</li>
 <li><code>← −</code> pushes left on X and up on Y.</li>
@@ -6003,7 +6003,7 @@
 <p>Turns the value around: up becomes down, and a trigger at rest reads as pulled. On a stick with <strong>Half</strong> turned on it picks the other side instead.</p>
 <h3 id="half-half-axis">Half (Half-axis)<a class="headerlink" href="#half-half-axis" title="Permanent link">¶</a></h3>
 <p>Reads one side of the center only: right on X and down on Y, or left and up with <strong>Invert</strong> turned on. Use it to put the two sides of a stick on two buttons, and to pull a trigger with a stick. Without <strong>Half</strong>, a stick on a trigger row rests at half a pull.</p>
-<p>On the gyro’s turning sources (<strong>Pitch</strong>, <strong>Yaw</strong>, <strong>Roll</strong> and <strong>Horizontal</strong>) it acts on button rows alone. It counts one direction there: the front going up, a turn to the left or a lean to the right. <strong>Invert</strong> picks the other one. On a touchpad finger’s X, Y and pressure <strong>Half</strong> does nothing.</p>
+<p>On the gyro’s turning sources (<strong>Pitch</strong>, <strong>Yaw</strong>, <strong>Roll</strong> and <strong>Horizontal</strong>) it acts on button rows alone. It counts one direction there: the front going up, a turn to the left or a lean to the right. <strong>Invert</strong> picks the other one. On a touchpad finger’s X, Y and pressure <strong>Half</strong> is dimmed.</p>
 <h3 id="bidirectional">Bidirectional<a class="headerlink" href="#bidirectional" title="Permanent link">¶</a></h3>
 <p>Can be turned on while <strong>Half</strong> is on. Both sides of the center then count, so a button presses when the stick moves either way. <strong>Invert</strong> has no effect meanwhile.</p>
 <h3 id="flip-output">Flip Output<a class="headerlink" href="#flip-output" title="Permanent link">¶</a></h3>
@@ -6127,9 +6127,9 @@
 </tr>
 </tbody>
 </table></div>
-<p>The five shaping rows stand on every source that can take <strong>Half</strong>, except the tilt sources. On the stick and trigger rows of an Xbox or PlayStation controller they show only when one of them holds a value, because the cards in <strong>Sticks &amp; Triggers</strong> do the same there. They do not change when a button or a key presses, and they do nothing on <strong>Mouse Motion</strong>, on a touchpad’s pressure and on a finger that moves <strong>Mouse X</strong> or <strong>Mouse Y</strong>.</p>
+<p>A source shows the shaping rows that its row reads. A button or key row asks only whether the input is past its deadzone, so it has them in <strong>Rapid Trigger</strong> alone. A finger that moves <strong>Mouse X</strong> or <strong>Mouse Y</strong> has none. On the stick and trigger rows of an Xbox or PlayStation controller they show only when one of them holds a value, because the cards in <strong>Sticks &amp; Triggers</strong> do the same there.</p>
 <p><strong>Only While</strong> and <strong>And While</strong> show only where an <a href="../../guides/profile-import/">import</a> set them. <strong>Change Input</strong> puts another input there, and the reset takes the condition away.</p>
-<p>PadForge applies the shape with its inner deadzone and outer range first, then the curve, then the anti-deadzone. A shape acts on sticks, triggers, other axes and the travel sources, and only while <strong>Half</strong> is off. Elsewhere leave it <strong>Off</strong>, or <strong>Outer Range</strong> stops working too.</p>
+<p>PadForge applies the shape with its inner deadzone and outer range first, then the curve, then the anti-deadzone. <strong>Deadzone Shape</strong> and <strong>Inner Deadzone</strong> show on sticks, triggers, other axes and the travel sources while <strong>Half</strong> is off. A value that a row does not read is kept, and it shows again on a row that reads it.</p>
 <h2 id="shift-layers">Shift layers<a class="headerlink" href="#shift-layers" title="Permanent link">¶</a></h2>
 <p>A shift layer is a second table for the same controller. A button, a chord or another activator switches it on. Click <strong>Add Layer</strong> in the list to make one.</p>
 <p>An empty row on a layer sends nothing while the layer is active, unless the layer’s <strong>Unmapped Controls</strong> are set to <strong>Fall Through to Base</strong>. On such a layer an open row has <strong>Do Not Inherit</strong>, which keeps this one control off.</p>
@@ -6722,10 +6722,6 @@
 </tr>
 </tbody>
 </table></div>
-<div class="admonition note">
-<p class="admonition-title">Touchpad Pointer sources do not move the pointer</p>
-<p>The picker also lists <strong>Touchpad 1 Pointer X</strong> and <strong>Touchpad 1 Pointer Y</strong>, which jump to the place of the finger on a Windows PC. The Pi sends movements and cannot place the pointer on your computer’s screen, so these two do nothing on the mouse rows.</p>
-</div>
 <p>A key row presses at the source’s <strong>Axis-to-Button Deadzone</strong>, so a trigger can press a key halfway down.</p>
 <h2 id="midi-rows">MIDI rows<a class="headerlink" href="#midi-rows" title="Permanent link">¶</a></h2>
 <p>A MIDI controller has a row for each CC and for each of its notes. <strong>MIDI Output</strong> under the picture sets how many there are. All but the channel stand under <strong>More</strong>:</p>
@@ -6771,7 +6767,7 @@
 <h2 id="nintendo-virtual-controllers">Nintendo virtual controllers<a class="headerlink" href="#nintendo-virtual-controllers" title="Permanent link">¶</a></h2>
 <p>The rows have the places of the other controllers and Nintendo’s names: B, A, Y, X, L, R, <strong>Minus</strong>, <strong>Plus</strong>, <strong>Home</strong>, <strong>Capture</strong>, the stick clicks, the D-pad, <strong>ZL</strong>, <strong>ZR</strong>, the sticks and the motion rows. The two Switch 2 Pro presets add C, <strong>GL</strong> and <strong>GR</strong>.</p>
 <p><strong>ZL</strong> and <strong>ZR</strong> are buttons. While the <strong>Axis-to-Button Deadzone</strong> of the row is at its default of 50%, a trigger presses them as soon as it leaves its rest, as it does with <strong>L2</strong> and <strong>R2</strong> on a PlayStation controller. Any other value is the point at which they press. For a press at half of the pull, set 49% or 51%.</p>
-<p>When you change from one Switch preset to another, every row moves to the control of the same name. A control that the new preset lacks loses its row. PadForge then gives each empty row its usual input, also one that you had emptied.</p>
+<p>When you change from one Switch preset to another, every row moves to the control of the same name. A control that the new preset lacks loses its row. PadForge then gives each new control its usual input. A row that you emptied stays empty.</p>
 <h2 id="custom-directinput-mappings">Custom DirectInput mappings<a class="headerlink" href="#custom-directinput-mappings" title="Permanent link">¶</a></h2>
 <p>An Extended controller has the rows of its preset, with numbers: <strong>Stick 1 X</strong>, <strong>Trigger 1</strong>, <strong>Button 1</strong>, <strong>D-Pad</strong>. To change how many there are, turn on <strong>Customize</strong> on the <strong>Extended Controller</strong> card under the picture:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
@@ -6814,7 +6810,7 @@
 <tbody>
 <tr>
 <td>Steam Deck</td>
-<td><strong>L1</strong>, <strong>R1</strong>, <strong>View</strong>, <strong>Menu</strong>, <strong>Steam</strong>, <strong>Quick Access</strong>, <strong>L3</strong>, <strong>R3</strong>, <strong>L4</strong>, <strong>R4</strong>, <strong>L5</strong>, <strong>R5</strong>, a touch row for each stick, two trackpads</td>
+<td><strong>L1</strong>, <strong>R1</strong>, <strong>View</strong>, <strong>Menu</strong>, <strong>Steam</strong>, <strong>Quick Access</strong>, <strong>L3</strong>, <strong>R3</strong>, <strong>L4</strong>, <strong>R4</strong>, <strong>L5</strong>, <strong>R5</strong>, a touch row for each stick, two trackpads. The preset <strong>Steam Deck Controller</strong> has only the clicks of the trackpads.</td>
 </tr>
 <tr>
 <td>Steam Controller</td>
@@ -6827,7 +6823,7 @@
 </tbody>
 </table></div>
 <p>Each trackpad has a row for X, Y, touch and click. The SInput preset has named rows too.</p>
-<p>When you change from one of these presets to another, every row moves to the control with the same role, on every layer. PadForge then gives each empty row its usual input.</p>
+<p>When you change from one of these presets to another, every row moves to the control with the same role, on every layer. PadForge then gives each new control its usual input. A row that you emptied stays empty.</p>
 <p>Between a preset with numbers and one with names, PadForge maps each device again whose rows are all as it made them. If you have changed one row of a device, all its rows keep their numbers, so a shoulder button can land on the D-pad. Then take that device off the controller and assign it again.</p>
 <h3 id="clone-device-11">Clone Device 1:1<a class="headerlink" href="#clone-device-11" title="Permanent link">¶</a></h3>
 <p><strong>Clone Device 1:1</strong> sets an Extended controller up as a copy of a real device. Every axis, button and hat goes to the output with the same number.</p>
@@ -6861,7 +6857,7 @@
 </tr>
 <tr>
 <td>Tap a control in the picture</td>
-<td>Records for it, like a click. A finger that slides turns the 3D model.</td>
+<td>Records for it, like a click, in 2D and in 3D. A finger that slides turns the 3D model.</td>
 </tr>
 <tr>
 <td>Put a finger on the list and move it sideways</td>

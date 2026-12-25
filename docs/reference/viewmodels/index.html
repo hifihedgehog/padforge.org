@@ -12552,8 +12552,8 @@
 <td>Writes the message line with an explicit class. <code>persist: true</code> (failures, prompts a later write always terminates) exempts the message from the decay sweep until the next write.</td>
 </tr>
 <tr>
-<td><code>Clear<wbr/>Menu<wbr/>Recordings()</code></td>
-<td>Runs on <code class="pf-long">RecorderService.<wbr/>Recording<wbr/>Canceled</code>. Clears <code>HostRecording</code>, <code>Recording<wbr/>Keyboard<wbr/>Row</code> and <code>Keyboard<wbr/>Map<wbr/>All<wbr/>Active</code> on every menu of every pad, because a cancel drops the callback that would have cleared them (#566).</td>
+<td><code>Clear<wbr/>Record<wbr/>Buttons()</code></td>
+<td>Runs on <code class="pf-long">RecorderService.<wbr/>Recording<wbr/>Canceled</code>. Leaves the Recording state of every Record button that is no mapping row’s: the ones beside a picker (gyro activation, trigger routes, mouse gestures, the audio mirror), and <code>HostRecording</code>, <code>Recording<wbr/>Keyboard<wbr/>Row</code> and <code>Keyboard<wbr/>Map<wbr/>All<wbr/>Active</code> on every menu of every pad. A cancel drops the callback that would have cleared them (#566).</td>
 </tr>
 <tr>
 <td><code>Clear<wbr/>Decayed<wbr/>Status()</code></td>
@@ -17306,7 +17306,7 @@
 <tr>
 <td><code>Batch<wbr/>Toggle<wbr/>Slot<wbr/>Command</code></td>
 <td><code>RelayCommand<wbr/>&lt;int&gt;</code></td>
-<td>A batch chip: every picked device onto the controller, or, while all of them are on it, all of them off. Raises <code>Batch<wbr/>Slot<wbr/>Requested</code> with the slot, assign or unassign, and the devices’ GUIDs, and <code>DeviceService</code> does it for each device. Enabled only while several are picked.</td>
+<td>A batch chip: every picked device onto the controller, or, while all of them are on it, all of them off. Raises <code>Batch<wbr/>Slot<wbr/>Requested</code> with the slot, assign or unassign, and the devices’ GUIDs, and <code>DeviceService</code> does it for each device. Taking them off asks <code>ConfirmUnassign</code> first. Enabled only while several are picked.</td>
 </tr>
 <tr>
 <td><code>CanHidePicked</code> / <code>CanShowPicked</code></td>
@@ -17924,7 +17924,7 @@
 <tr>
 <td><code>Toggle<wbr/>Slot<wbr/>Command</code></td>
 <td><code>Has<wbr/>Selected<wbr/>Device</code></td>
-<td><code>RelayCommand<wbr/>&lt;int&gt;</code>. Raises <code>Toggle<wbr/>Slot<wbr/>Requested</code> with the slot index, then <code>Refresh<wbr/>Slot<wbr/>Buttons()</code>.</td>
+<td><code>RelayCommand<wbr/>&lt;int&gt;</code>. Raises <code>Toggle<wbr/>Slot<wbr/>Requested</code> with the slot index, then <code>Refresh<wbr/>Slot<wbr/>Buttons()</code>. A chip of a controller the device is on asks <code>ConfirmUnassign</code> first, which the page sets to the question of the controller page’s X (<code class="pf-long">DevicesPage.<wbr/>AskToUnassign</code>, <code>PadPage.<wbr/>ConfirmUnassign</code>), and on no the chip reads its state again (<code>RaiseAssigned</code>).</td>
 </tr>
 <tr>
 <td><code>Remove<wbr/>Device<wbr/>Command</code></td>
@@ -24044,19 +24044,25 @@
 <td><code>MagCalibrating</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>True while the figure-8 magnetometer capture runs (drives the Calibrate button’s label swap).</td>
+<td>Read-only. True while the figure-8 magnetometer capture runs for the selected device (drives the Calibrate button’s label swap).</td>
+</tr>
+<tr>
+<td><code>Mag<wbr/>Calibration<wbr/>Label</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>How the selected device’s capture ended: when its calibration was stored, or that it was not done. Empty while one runs and until one ends.</td>
 </tr>
 <tr>
 <td><code>Mag<wbr/>Calibration<wbr/>Toggle</code></td>
-<td><code>Func&lt;Guid, bool&gt;</code> (static)</td>
+<td><code>Func&lt;Guid, bool?&gt;</code> (static)</td>
 <td>-</td>
-<td>Wired by InputService: toggles the magnetometer calibration capture for a device GUID, returns true while capturing.</td>
+<td>Wired by InputService: toggles the magnetometer calibration capture for a device GUID. Null while the capture goes on, and at its end whether a calibration was stored.</td>
 </tr>
 <tr>
 <td><code>Mag<wbr/>Calibrate<wbr/>Command</code></td>
 <td><code>RelayCommand</code></td>
 <td>-</td>
-<td>Starts or stops the magnetometer capture for <code>Selected<wbr/>Mapped<wbr/>Device</code> through <code>Mag<wbr/>Calibration<wbr/>Toggle</code>, and sets <code>MagCalibrating</code> from the answer.</td>
+<td>Starts or stops the magnetometer capture for <code>Selected<wbr/>Mapped<wbr/>Device</code> through <code>Mag<wbr/>Calibration<wbr/>Toggle</code>, and sets <code>MagCalibrating</code> and <code>Mag<wbr/>Calibration<wbr/>Label</code> from the answer.</td>
 </tr>
 <tr>
 <td><code>GyroInvertYaw</code></td>
@@ -26163,7 +26169,7 @@
 <td><code>Is<wbr/>Invert<wbr/>Applicable</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>Computed: <code>Is<wbr/>Primary<wbr/>Descriptor &amp;&amp; !(IsHalfAxis &amp;&amp; IsBidirectional)</code>. Mirroring around center already covers both directions, and a primary of a key kind (Incremental, Ramp, Invert on Hold) saves its own holder and leaves the row’s flag out.</td>
+<td>Computed: <code class="pf-long">Is<wbr/>Primary<wbr/>Descriptor &amp;&amp; !(<wbr/>IsBidirectional &amp;&amp; Is<wbr/>Bidirectional<wbr/>Applicable)</code>. Mirroring around center already covers both directions, and a primary of a key kind (Incremental, Ramp, Invert on Hold) saves its own holder and leaves the row’s flag out.</td>
 </tr>
 <tr>
 <td><code>InvertOutput</code></td>
@@ -26175,13 +26181,25 @@
 <td><code>Is<wbr/>Invert<wbr/>Output<wbr/>Applicable</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>Computed by the engine’s own <code class="pf-long">Invert<wbr/>Consumed<wbr/>By<wbr/>Half<wbr/>Axis<wbr/>Read</code> predicate against the prefix-stripped primary. Gates the <strong>Flip Output</strong> switch.</td>
+<td>Computed by the engine’s own answer (<code class="pf-long">SourceSwitches.<wbr/>Reads<wbr/>Invert<wbr/>Output</code>) for the prefix-stripped primary on this row. Gates the <strong>Flip Output</strong> switch.</td>
+</tr>
+<tr>
+<td><code class="pf-long">Is<wbr/>Bidirectional<wbr/>Applicable</code></td>
+<td><code>bool</code></td>
+<td>-</td>
+<td><code class="pf-long">SourceSwitches.<wbr/>Reads<wbr/>Bidirectional</code>: <strong>Half</strong> is on and the row reads both.</td>
+</tr>
+<tr>
+<td><code>Reads</code></td>
+<td><code>RowRead</code> (internal)</td>
+<td>-</td>
+<td>What the row makes of its sources, the question every one of these switches is asked with: <code>Press</code> for a button, a direction, a key or a note, <code>Pull</code> for a trigger, a grip or a button’s pressure, <code>Axis</code> for everything else.</td>
 </tr>
 <tr>
 <td><code>ParamAccel</code></td>
 <td><code>double</code></td>
 <td><code>0</code></td>
-<td>Per-row acceleration exponent, clamped 0.0–5.0. Has <code>Reset<wbr/>Param<wbr/>Accel<wbr/>Command</code>. Gated by <code>Is<wbr/>Param<wbr/>Accel<wbr/>Applicable</code>, which excludes the gravity-tilt family, position reads whose engine path applies only the curve / range channel (#292), and a Mouse Travel primary, whose wheel takes none (#600).</td>
+<td>Per-row acceleration exponent, clamped 0.0–5.0. Has <code>Reset<wbr/>Param<wbr/>Accel<wbr/>Command</code>. Gated by <code>Is<wbr/>Param<wbr/>Accel<wbr/>Applicable</code>: a continuous source on a row that reads it (<code class="pf-long">SourceSwitches.<wbr/>Reads<wbr/>Acceleration</code>). The gravity-tilt family, position reads whose engine path applies only the curve / range channel (#292), and a Mouse Travel primary, whose wheel takes none (#600), never have it.</td>
 </tr>
 <tr>
 <td><code>GyroSensitivity</code></td>
@@ -26661,7 +26679,7 @@
 <td><code>Is<wbr/>Half<wbr/>Axis<wbr/>Applicable</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>True when the <strong>Half</strong> switch (and the dependent <strong>Bidirectional</strong>) is meaningful for this row’s source. Half-axis only applies to continuous-range sources: Axis, Slider, Touchpad X/Y/Pressure, and Gyro Pitch/Yaw/Roll. Discrete sources (Button, POV direction, Touchpad Click / Finger Down) have no upper or lower half to pick.</td>
+<td>True when the <strong>Half</strong> switch (and the dependent <strong>Bidirectional</strong>) is meaningful for this row’s source: a continuous one, on a row that reads its Half (<code>SourceSwitches.<wbr/>ReadsHalf</code>). Discrete sources (Button, POV direction, Touchpad Click / Finger Down) have no upper or lower half to pick.</td>
 </tr>
 <tr>
 <td><code>Cleared</code></td>
@@ -27081,7 +27099,7 @@
 <td><code>IsShapingShown</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>The five shaping dials show where the source holds a value, and on a continuous source or a Mouse Travel source (#600) of a row whose output has no device card (a mouse axis, a raw axis), where they are the only shaping there is. A stick or trigger output’s shaping lives on the device’s own card, which takes an import’s at assignment.</td>
+<td>The shaping dials show where the row reads them (<code class="pf-long">SourceSwitches.<wbr/>ReadsCurve</code>) and the source holds a value, and on a continuous source or a Mouse Travel source (#600) of a row whose output has no device card (a mouse axis, a raw axis), where they are the only shaping there is. A stick or trigger output’s shaping lives on the device’s own card, which takes an import’s at assignment. <code>Is<wbr/>Dead<wbr/>Zone<wbr/>Shaping<wbr/>Shown</code> asks the same for Deadzone Shape and Inner Deadzone (<code class="pf-long">SourceSwitches.<wbr/>Reads<wbr/>Dead<wbr/>Zone<wbr/>Shape</code>).</td>
 </tr>
 <tr>
 <td><code>GateDescriptor</code></td>
@@ -27446,7 +27464,7 @@
 <td><code>Is<wbr/>Param<wbr/>Accel<wbr/>Applicable</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>Computed: gates the per-source Acceleration slider. The continuous-source family minus the gravity-tilt pairs, whose engine path never applies <code>ParamAccel</code> (#292), and minus a Mouse Travel source (#600).</td>
+<td>Computed: gates the per-source Acceleration slider. The continuous-source family minus the gravity-tilt pairs, whose engine path never applies <code>ParamAccel</code> (#292), and minus a Mouse Travel source (#600), on a row that reads it (<code class="pf-long">SourceSwitches.<wbr/>Reads<wbr/>Acceleration</code>).</td>
 </tr>
 <tr>
 <td><code>Is<wbr/>Button<wbr/>Class<wbr/>Descriptor</code></td>
@@ -27489,7 +27507,7 @@
 <td><code>Is<wbr/>Half<wbr/>Axis<wbr/>Applicable</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>Computed: Half applies to continuous-range sources (Axis, Slider, Touchpad X/Y/Pressure, Gyro, Mouse Motion).</td>
+<td>Computed: a continuous source on a row that reads its Half (<code>SourceSwitches.<wbr/>ReadsHalf</code>). <code class="pf-long">Is<wbr/>Bidirectional<wbr/>Applicable</code> asks for Half on as well.</td>
 </tr>
 <tr>
 <td><code>Bidirectional</code></td>
@@ -27634,7 +27652,7 @@
 <td><code>InvertOutput</code></td>
 <td><code>bool</code></td>
 <td><code>false</code></td>
-<td>Flip Output: invert what this source writes. Gated by <code>Is<wbr/>Invert<wbr/>Output<wbr/>Applicable</code>, the engine’s <code class="pf-long">Invert<wbr/>Consumed<wbr/>By<wbr/>Half<wbr/>Axis<wbr/>Read</code> predicate.</td>
+<td>Flip Output: invert what this source writes. Gated by <code>Is<wbr/>Invert<wbr/>Output<wbr/>Applicable</code>, the engine’s own answer (<code class="pf-long">SourceSwitches.<wbr/>Reads<wbr/>Invert<wbr/>Output</code>).</td>
 </tr>
 </tbody>
 </table></div>
@@ -27825,7 +27843,7 @@
 <td><code>Is<wbr/>Invert<wbr/>Applicable</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>Whether the <strong>Invert</strong> switch actually does anything in the current combination: with <strong>Half</strong> and <strong>Bidirectional</strong> both on, the engine reads absolute deflection and Invert is documented inert. Mirrors MappingItem.IsInvertApplicable on the grid-row twin.</td>
+<td>Whether the <strong>Invert</strong> switch actually does anything in the current combination: with <strong>Half</strong> and <strong>Bidirectional</strong> both on and read by the row, the engine reads absolute deflection and Invert is documented inert. Mirrors MappingItem.IsInvertApplicable on the grid-row twin.</td>
 </tr>
 <tr>
 <td><code>Param<wbr/>Record<wbr/>Event<wbr/>Args</code></td>
@@ -28107,7 +28125,7 @@
 <td><code>IsShapingShown</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>The five shaping dials show where the source holds a value, and on a continuous source or a Mouse Travel source (#600) of a row whose output has no device card (a mouse axis, a raw axis), where they are the only shaping there is. A stick or trigger output’s shaping lives on the device’s own card, which takes an import’s at assignment.</td>
+<td>The shaping dials show where the row reads them (<code class="pf-long">SourceSwitches.<wbr/>ReadsCurve</code>) and the source holds a value, and on a continuous source or a Mouse Travel source (#600) of a row whose output has no device card (a mouse axis, a raw axis), where they are the only shaping there is. A stick or trigger output’s shaping lives on the device’s own card, which takes an import’s at assignment. <code>Is<wbr/>Dead<wbr/>Zone<wbr/>Shaping<wbr/>Shown</code> asks the same for Deadzone Shape and Inner Deadzone (<code class="pf-long">SourceSwitches.<wbr/>Reads<wbr/>Dead<wbr/>Zone<wbr/>Shape</code>).</td>
 </tr>
 <tr>
 <td><code>GateDescriptor</code></td>
@@ -32112,7 +32130,7 @@
 </tr>
 <tr>
 <td><code>Recording<wbr/>Keyboard<wbr/>Row</code>, <code>Keyboard<wbr/>Map<wbr/>All<wbr/>Active</code>, <code>MapAllText</code></td>
-<td>The row that is recording, and the Map All run that steps through every row. <code class="pf-long">MainViewModel.<wbr/>Clear<wbr/>Menu<wbr/>Recordings</code> clears them on a recording cancel.</td>
+<td>The row that is recording, and the Map All run that steps through every row. <code class="pf-long">MainViewModel.<wbr/>Clear<wbr/>Record<wbr/>Buttons</code> clears them on a recording cancel.</td>
 </tr>
 </tbody>
 </table></div>
@@ -32599,7 +32617,7 @@
 <td><code>Begin<wbr/>Record<wbr/>After<wbr/>Start</code></td>
 <td>method (internal)</td>
 <td>-</td>
-<td>Runs <code>start</code>, which starts the recorder and says whether it runs, and arms <code>target</code> only then. The start cancels any recording another record button left running, and that cancel clears every menu’s Recording state (MainViewModel.ClearMenuRecordings), so the state is set after it. With no device to record from, nothing is armed.</td>
+<td>Runs <code>start</code>, which starts the recorder and says whether it runs, and arms <code>target</code> only then. The start cancels any recording another record button left running, and that cancel clears every such button’s Recording state (MainViewModel.ClearRecordButtons), so the state is set after it. With no device to record from, nothing is armed.</td>
 </tr>
 <tr>
 <td><code>StopGlyph</code></td>

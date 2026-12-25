@@ -4512,7 +4512,7 @@
 </table></div>
 <p>The numbers give each axis in the stick’s own units and in percent, with 50% at the center. On the Y axis the two lines count in opposite directions: when you push up, <strong>Raw</strong> goes to 0% and <strong>Output</strong> to 100%.</p>
 <p>Inside the deadzone the <strong>Output</strong> dot waits at the center, and then it starts at the deadzone’s edge. The numbers beside it are the exact output.</p>
-<p>On Xbox and PlayStation controllers, the view and both calibrations read the left and right stick of the picked controller itself, whatever your mappings send there. If you swapped the sticks in <strong>Mappings</strong>, set the offsets by hand. For the other types they read what the mappings send.</p>
+<p>The view and both calibrations read what your mappings take from the picked device for this stick, also with swapped sticks, a wheel or a joystick. When several devices move one stick, the card shows the picked device’s share.</p>
 <h3 id="what-the-preview-tells-you">What the preview tells you<a class="headerlink" href="#what-the-preview-tells-you" title="Permanent link">¶</a></h3>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
@@ -4599,7 +4599,7 @@
 <h2 id="mouse-and-scroll-speed">Mouse and scroll speed<a class="headerlink" href="#mouse-and-scroll-speed" title="Permanent link">¶</a></h2>
 <p>On a Keyboard + Mouse controller the two cards are <strong>Mouse Movement</strong> and <strong>Scroll Wheel</strong>. Their output is a speed: a full push moves the mouse by 1,200 counts a second and turns the wheel by about 33 notches a second. The mouse settings of your computer decide how far the pointer goes for a count.</p>
 <p><strong>Speed</strong> (0.1 to 5.0 ×, default 1.0 ×) multiplies the output, which cannot go past those two limits. At 2.0 × the pointer is at its top speed with the stick about halfway. At 0.5 × its top speed is 600 counts a second.</p>
-<p><strong>Mouse Movement</strong> always has a deadzone, because a drifting stick would keep the pointer moving. While <strong>Deadzone</strong> shows 0%, a deadzone of 10% is at work, and the live view does not show it. Any value above 0% replaces it. <strong>Scroll Wheel</strong> has no hidden deadzone, and the center offset does nothing on it.</p>
+<p><strong>Mouse Movement</strong> always has a deadzone, because a drifting stick would keep the pointer moving. While <strong>Deadzone</strong> shows 0%, a deadzone of 10% is at work, and the live view does not show it. Any value above 0% replaces it. <strong>Scroll Wheel</strong> has no hidden deadzone.</p>
 <p>Two more rows stand under <strong>More</strong> on <strong>Mouse Movement</strong>:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--short pf-table--rows" data-long="4" style='--c2:"Range";--c3:"Default"'>
 <thead>

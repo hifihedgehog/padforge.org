@@ -35,7 +35,6 @@ While the switch is on, the page, its tile and the row on the Devices page show 
 | **Waiting for a game on UDP port 20777.** | The Pi listens. In the last second nothing has come that PadForge can read. |
 | **Listening on UDP port 20777. F1 25 from** and an address | A game sends. The line names it and the address it sends from. |
 | **UDP port 20777 is in use by another program.** | Something else on the Pi has that port. PadForge tries again every few seconds. Pick another port if the line stays, and enter it in the game too. |
-| **Waiting for Assetto Corsa or Assetto Corsa Competizione.** | You picked two games that [cannot reach the Pi](#games-that-cannot-reach-the-pi). |
 | **Stopped** | The switch is off, or PadForge's engine does not run. |
 
 With a [forward port](#forward-to-port) set, the line ends with *Forwarding to port 20778.*
@@ -75,12 +74,12 @@ Where the game or its file has 127.0.0.1, enter the Pi's IPv4 address, since tha
 
 ### Games that cannot reach the Pi
 
-Four games stand in the **Game** list and never send to another device:
+PadForge on a PC reads four more games. They never send to another device, so the Pi's **Game** list leaves them out:
 
 - Assetto Corsa and Assetto Corsa Competizione keep their telemetry in the memory of the PC they run on.
 - For Euro Truck Simulator 2 and American Truck Simulator, PadForge reads MrHokss's plugin [ets2-telemetry-udp](https://github.com/MrHokss/ets2-telemetry-udp). It sends only to the PC it runs on.
 
-PadForge on that PC reads all four. Turn on [Game Telemetry](https://padforge.org/docs/features/game-telemetry/) there and connect the PC with [Remote Link](../guides/remote-link.md#4-share-and-assign). Its Game Telemetry row then stands on the Pi's Devices page, and you map it like a controller. The shift lights, Vehicle mode and the source **Game Telemetry** in a Custom Expression read only what reaches the Pi itself.
+To use them, run PadForge on that PC. Turn on [Game Telemetry](https://padforge.org/docs/features/game-telemetry/) there and connect the PC with [Remote Link](../guides/remote-link.md#4-share-and-assign). Its Game Telemetry row then stands on the Pi's Devices page, and you map it like a controller. The shift lights, Vehicle mode and the source **Game Telemetry** in a Custom Expression read only what reaches the Pi itself.
 
 ---
 

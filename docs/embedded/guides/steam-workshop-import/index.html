@@ -4552,8 +4552,8 @@
 <p>Some configs press keys only in macros, for example with a double press. They bring no <strong>Keyboard + Mouse</strong> controller, and <strong>PlayStation</strong> under <strong>Becomes</strong> is all they need. The Pi adds <a href="../macros/#keys-text-and-mouse-steps">a keyboard and a mouse for macros</a> by itself, and these two fit beside a PlayStation controller with the preset it starts with. Beside an Xbox controller they do not, and then the keys go nowhere.</p>
 <hr/>
 <h2 id="what-needs-the-pc">What needs the PC<a class="headerlink" href="#what-needs-the-pc" title="Permanent link">¶</a></h2>
-<p>A few bindings work on the PC’s own screen or with the Steam program. On the Pi they do nothing, and <strong>What Comes Across</strong> does not warn you:</p>
-<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="3" style='--c2:"The pane says";--c3:"On the Pi"'>
+<p>A few bindings work on the PC’s own screen or with the Steam program. On the Pi they do nothing. <strong>What Comes Across</strong> marks most of them:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2 3" style='--c2:"The pane says";--c3:"On the Pi"'>
 <thead>
 <tr>
 <th>In the config</th>
@@ -4564,17 +4564,17 @@
 <tbody>
 <tr>
 <td>A button that puts the pointer in a certain place</td>
-<td><strong>Clean</strong></td>
-<td>Nothing happens. A USB mouse can move the pointer, but it cannot place it.</td>
+<td><strong>Skipped</strong>: <em>A virtual mouse moves the pointer. It cannot put it in a place or keep it in an area.</em></td>
+<td>Nothing happens.</td>
 </tr>
 <tr>
 <td>A mouse region on a touchpad</td>
-<td><strong>Clean</strong></td>
+<td><strong>Skipped</strong>, with the same reason</td>
 <td>The pointer stands still. <a href="../starter-profiles/#the-stick-moves-the-pointer">Two changes</a> let your finger move it as on a laptop.</td>
 </tr>
 <tr>
 <td>A mouse region on a stick or a trigger</td>
-<td><strong>Partial</strong></td>
+<td><strong>Skipped</strong>, with the same reason</td>
 <td>Nothing happens. <a href="../../features/mappings/#keyboard-and-mouse-rows">Map the stick to the pointer</a> yourself.</td>
 </tr>
 <tr>
@@ -4584,8 +4584,8 @@
 </tr>
 <tr>
 <td>A button that opens Steam’s keyboard</td>
-<td>Nothing</td>
-<td>Nothing happens. The Pi has no such keyboard. To type a text, use a macro with a <a href="../macros/#text-block"><strong>Text Block</strong></a>.</td>
+<td><strong>Skipped</strong>: <em>PadForge has no on-screen keyboard on this device.</em></td>
+<td>Nothing happens. To type a text, use a macro with a <a href="../macros/#text-block"><strong>Text Block</strong></a>.</td>
 </tr>
 </tbody>
 </table></div>

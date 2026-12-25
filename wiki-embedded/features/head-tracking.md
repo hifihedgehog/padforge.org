@@ -53,7 +53,7 @@ Use it where one axis is harder to move than the others. Most people turn their 
 
 ### UDP Port
 
-**UDP Port**, also under **More**, is the number that OpenTrack sends to. The default is 4242, as in OpenTrack. The new number works about a second after you press Enter, or at once when you click elsewhere. Pick one from 1024 up. The page accepts a lower one, but the Pi does not let PadForge use it. The port rests while **Enable UDP Tracking Input** is off.
+**UDP Port**, also under **More**, is the number that OpenTrack sends to. The default is 4242, as in OpenTrack. The new number works about a second after you press Enter, or at once when you click elsewhere. It can be any number from 1024 to 65535. The port rests while **Enable UDP Tracking Input** is off.
 
 ---
 

@@ -36,7 +36,7 @@ To keep the system that your Pi already runs, go to [Raspberry Pi OS or Debian](
 1. Install [Raspberry Pi Imager](https://www.raspberrypi.com/software/) on the computer with the card reader. It has to be version 2.0.11 or newer.
 2. Download `padforge-embedded.rpi-imager-manifest` from the [latest release](https://github.com/hifihedgehog/PadForge-Embedded/releases/latest). This small file tells Imager where to find PadForge Embedded.
 3. Put the microSD card in the card reader.
-4. Open the file you downloaded. Imager starts and lists two boards, **Raspberry Pi 5** and **Raspberry Pi 4**.
+4. Open the file you downloaded. Imager starts, and the title of its window names the file.
 5. Pick your board and press **Next**. **Raspberry Pi 4** is for the 4 Model B and the 400. **Raspberry Pi 5** is for the 5, the 500 and the 500+.
 6. Pick **PadForge Embedded** and press **Next**.
 7. Pick your card and press **Next**. Check its name and size first, because Imager erases what you pick.

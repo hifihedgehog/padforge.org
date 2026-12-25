@@ -151,7 +151,7 @@ You have two minutes. The page has to stay open that long, so keep your phone's 
 |---|---|
 | No button turns orange | Take a controller that worked with PadForge before. One whose buttons have numbers in place of names does not count. Nobody has pressed the six buttons on a real Pi yet, so go on with the next way if no controller helps. |
 | *Find the access code in Settings in a browser that is already signed in, or on a display connected to the device PadForge runs on.* | A display at the Pi is on. Pick **Show the Access Code** there, or unplug the display. |
-| *The engine is stopped, so no controller works. Open PadForge in a browser and start it there.* | Switch the Pi off and on. The engine starts with it, unless **Auto-Start Engine on Launch** is off in **Settings**. Then neither a controller nor a display helps, and SSH or a new card is left. |
+| *The engine is stopped, so no controller works. Open PadForge in a browser and start it there.* | **Show the Access Code** starts a stopped engine. If this line comes all the same, load the page again and press the button once more. If that does not help, switch the Pi off and on. |
 | *PadForge is busy. Try again in a moment.* | Too many browsers ask at once. Close the page in the others, wait ten seconds and press the button again. |
 
 #### With SSH
@@ -263,7 +263,7 @@ What shares the cable has limits, and the page names them at the top of the cont
 | *It can once Virtual Controller 1 is set to PlayStation, DualShock 4 v2 (CUH-ZCT2).* | Pick that type and that preset for the other controller. |
 | *Turn one of them off to use it.* | No single change helps. Change each Xbox controller to **PlayStation**. With four PlayStation controllers or more, pick the preset DualSense (PS5) for all of them. With seven on the cable, one has to go. |
 
-The names in the line are those of your controllers. The controller comes by itself once there is room. An Xbox controller has the cable to itself, so nothing goes beside it. [Several controllers on one cable](guides/several-controllers.md) has all the rules.
+The names in the line are those of your controllers. The preset is the one that the other controllers have when that one fits, and otherwise the nearest that does. The controller comes by itself once there is room. An Xbox controller has the cable to itself, so nothing goes beside it. [Several controllers on one cable](guides/several-controllers.md) has all the rules.
 
 ### All controllers drop out for a moment
 
@@ -400,7 +400,7 @@ They hear what the computer plays to the virtual PlayStation controller, and not
 
 1. Open the virtual controller, go to **Rumble & Haptics** and turn on **Route Rumble to an Audio Output** on the card **Bass Shakers**.
 2. Open **More** and pick your sound adapter by its name under **Output Device**. `vc4-hdmi-0` and `vc4-hdmi-1` are the Pi's HDMI ports. They play only with a display on them.
-3. If the card says *The selected output device is unavailable. Audio stays off until it returns.*, plug the adapter in again.
+3. If the card says *The selected output device is unavailable. Audio stays off until it returns.*, plug the adapter in again. *This device has no sound output. Connect a display with speakers or a USB sound adapter.* means that the Pi finds none at all.
 4. Press **Frequency Sweep**. If it plays and a game does not, press **Test Rumble** as in [The controller does not rumble](#the-controller-does-not-rumble).
 
 [Bass Shakers](features/bass-shakers.md) explains the rest of the card.
@@ -526,7 +526,7 @@ The Pi cannot join with what it knows. Give it three minutes, look for `PadForge
 | *GitHub is limiting requests from this network. Try again later.* | Wait an hour. Your settings and your controllers do not need the update. |
 | *Could not check for updates:* and a reason | See whether the Pi's network has internet, and press **Check Now** again. |
 | *The download did not match the checksum GitHub published for it, so PadForge did not install it.* | The file was damaged on its way. Install it again. |
-| *PadForge could not install the update:* and a reason, or *The update to PadForge 7.0.1 did not finish installing.* | The version you have goes on running. Try again. If it fails again, [tell us](#tell-us-about-a-fault) with the message. |
+| *PadForge could not install the update:* and a reason, or *The update to PadForge 7.0.1 did not finish installing.* | The version you have goes on running. *This device’s storage is full.* means that the card has no room for the update. With any other reason, try again. If it fails again, [tell us](#tell-us-about-a-fault) with the message. |
 | *The newest version has no build for this device's processor yet.* | Wait for the next version. |
 
 [Updates](features/updates.md#messages) has all of the messages.

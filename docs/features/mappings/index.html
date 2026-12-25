@@ -5551,7 +5551,7 @@
 </tr>
 <tr>
 <td><strong>Invert</strong>, <strong>Half</strong>, <strong>Bidirectional</strong></td>
-<td>The three switches, each with its reset. A switch that cannot act on the source is dimmed. Bidirectional can be set only while Half is on. See <a href="#per-source-options">Per-source options</a>.</td>
+<td>The three switches, each with its reset. A switch the row does not read from the source is dimmed. Bidirectional can be set only while Half is on. See <a href="#per-source-options">Per-source options</a>.</td>
 </tr>
 <tr>
 <td><strong>Remove</strong></td>
@@ -5571,7 +5571,7 @@
 <p>The fastest way to assign one source.</p>
 <ol>
 <li>Click <strong>Record</strong> on the source line, click a cell of the row in the List view, or click the control in the Picture view.</li>
-<li>The Record button turns into a stop button and its name reads “Recording…”. In the List view the row flashes. In the Picture view the line under the picture reads “Listening for A. Press the input on your device.”</li>
+<li>The Record button turns into a stop button and its name reads “Recording…”. Picking the input from the list, clearing it, or pressing another Record button ends the recording, and what you picked stays. In the List view the row flashes. In the Picture view the line under the picture reads “Listening for A. Press the input on your device.”</li>
 <li>Press the button or move the axis on any physical controller assigned to this slot.</li>
 <li>PadForge detects the input, fills in the source, and stops recording.</li>
 </ol>
@@ -5669,7 +5669,7 @@
 </tr>
 <tr>
 <td><strong>Half</strong></td>
-<td>Treats a bipolar axis source as half-range (one side of center only).</td>
+<td>Treats a bipolar axis source as half-range (one side of center only). Dimmed where the row reads the source whole: a touchpad finger’s place and pressure on every row, a gyro’s turn on a stick, mouse or trigger row, and a slider anywhere but on the Motion Pitch, Yaw and Roll rows.</td>
 </tr>
 <tr>
 <td><strong>Bidirectional</strong></td>
@@ -5685,7 +5685,7 @@
 </tr>
 <tr>
 <td><strong>Acceleration</strong></td>
-<td>Slider 0–5 with a reset button, shown on continuous sources (the family that can take <strong>Half</strong>), except the gravity-tilt pairs <strong>Gyro Lean X / Y</strong> and <strong>Gyro Tilt X / Y</strong>, whose engine path never reads it. Fast motion is amplified: the value scales by 1 + acceleration × |value|, then re-clamps to range. 0 (the default) keeps the response flat. <a href="../../guides/steam-workshop-import/">Steam Workshop imports</a> land Steam’s mouse acceleration here on stick-hosted rows.</td>
+<td>Slider 0–5 with a reset button, shown on a stick, a trigger, a slider and a gyro’s turn wherever the row reads how far or how fast the input is: an axis, a trigger, or a button in Rapid Trigger. A touchpad finger has it on the scroll rows, and on <strong>Mouse X</strong> and <strong>Mouse Y</strong> the finger takes the pad’s own <a href="../touchpad/">Acceleration</a> instead. Fast motion is amplified: the value scales by 1 + acceleration × |value|, then re-clamps to range. A gyro on <strong>Mouse X</strong> or <strong>Mouse Y</strong> has no range to clamp to. 0 (the default) keeps the response flat. <a href="../../guides/steam-workshop-import/">Steam Workshop imports</a> land Steam’s mouse acceleration here on stick-hosted rows.</td>
 </tr>
 <tr>
 <td><strong>Sensitivity</strong></td>
@@ -6077,7 +6077,7 @@
 </tbody>
 </table></div>
 <p>Each row has a reset. On <strong>Only While</strong> and <strong>And While</strong> the reset removes the gate, so the source counts again whatever that input does. Neither row can be added by hand: they show only on a source that already waits on an input, which is how an import builds a chord or a stick zone.</p>
-<p>The five shaping rows show on a source that holds a shaping value, and on every analog source of a row whose output has no shaping card of its own, such as a mouse axis, a key or a raw Extended axis. The stick axis and trigger rows keep them hidden until one holds a value, because those six outputs are shaped on the device’s cards in the <strong>Sticks &amp; Triggers</strong> section (<a href="../stick-deadzones/">Stick Deadzones</a>, <a href="../trigger-deadzones/">Trigger Deadzones</a>), which take an import’s shaping when the device is assigned.</p>
+<p>The five shaping rows show on a source that holds a shaping value, and on every analog source of a row whose output has no shaping card of its own, such as a mouse axis or a raw Extended axis. A button or key row asks only whether the input is past its deadzone, so it shows them in Rapid Trigger alone, and a touchpad finger on <strong>Mouse X</strong> or <strong>Mouse Y</strong> has none, since its travel is counted there. <strong>Deadzone Shape</strong> and <strong>Inner Deadzone</strong> show on a stick, a trigger and a mouse’s position with <strong>Half</strong> off. A value on a source that moves to such a row is kept and shows again on a row that reads it. The stick axis and trigger rows keep them hidden until one holds a value, because those six outputs are shaped on the device’s cards in the <strong>Sticks &amp; Triggers</strong> section (<a href="../stick-deadzones/">Stick Deadzones</a>, <a href="../trigger-deadzones/">Trigger Deadzones</a>), which take an import’s shaping when the device is assigned.</p>
 <p>PadForge applies them in this order:</p>
 <ol>
 <li><strong>Deadzone Shape</strong>, when it is Axial or Radial: travel at or under the <strong>Inner Deadzone</strong> reads 0, and the travel from there to the <strong>Outer Range</strong> stretches over the whole output. Radial tests the X and Y axes of the stick together and keeps the stick’s direction. An axis with no partner tests on its own. A <strong>Half</strong> read is not shaped this way, and <strong>Inner Deadzone</strong> does nothing while the shape is Off.</li>
@@ -6499,7 +6499,7 @@
 <p>Once one of the three rows has a stick, trigger, button, or key on it, the virtual controller sends motion all the time, as a real one does. At rest it reads as a controller lying level and still.</p>
 <p>The <a href="../../guides/macros/#gyro-recenter">Gyro Recenter</a> macro action levels a Speed turn. A held lean stays, because the stick still holds it. A profile switch, Paste, Copy From, or a deleted slot starts the pose over. When the controller driving a turn disconnects, the turn stops, and with no controller left on the slot the motion stream pauses with the pose kept for its return.</p>
 <p>The <a href="../../reference/dsu-motion-server/">DSU Motion Server</a> sends the motion the virtual controller reports, stick turns included. Cemu and eden slowly subtract a held turn slower than about 20°/s as gyro drift, whether they read the virtual controller or the DSU server, so set <strong>Start Speed</strong> above that for slow held turns there.</p>
-<p>The <strong>Nintendo Switch 2 Pro Controller</strong> and <strong>Steam Deck Controller</strong> presets have no motion in their reports. Their Motion rows say so in a note, and the DSU server still gets the motion on slots 1 to 4. The <strong>Nintendo Switch 2 Pro Controller: Full</strong> preset carries the gyro and the accelerometer. Both DualShock 3 presets, <strong>DualShock 3 (SIXAXIS)</strong> and <strong>DualShock 3 (SIXAXIS): Full</strong>, carry the accelerometer and the yaw gyro, the one gyro axis a DualShock 3 has. Their Motion Pitch and Roll rows in Speed mode carry a note too: they reach the game only as tilt, and only while no accelerometer feeds the Motion Accelerometer row.</p>
+<p>The <strong>Nintendo Switch 2 Pro Controller</strong> and <strong>Steam Deck Controller</strong> presets have no motion in their reports. Their Motion rows say so in a note, and the DSU server still gets the motion if the virtual controller is one of the first four you added. The <strong>Nintendo Switch 2 Pro Controller: Full</strong> preset carries the gyro and the accelerometer. Both DualShock 3 presets, <strong>DualShock 3 (SIXAXIS)</strong> and <strong>DualShock 3 (SIXAXIS): Full</strong>, carry the accelerometer and the yaw gyro, the one gyro axis a DualShock 3 has. Their Motion Pitch and Roll rows in Speed mode carry a note too: they reach the game only as tilt, and only while no accelerometer feeds the Motion Accelerometer row.</p>
 <h3 id="turn-a-stick-into-motion">Turn a stick into motion<a class="headerlink" href="#turn-a-stick-into-motion" title="Permanent link">¶</a></h3>
 <ol>
 <li>Open the controller’s <strong>Mappings</strong> section in the <strong>List</strong> view. On the <strong>Motion Pitch</strong> row, click <strong>Record</strong> and push the stick up, or pick its Y axis in the source dropdown.</li>
@@ -6661,7 +6661,7 @@
 <li><strong>Translates.</strong> Rows already bound move to the index that means the same control on the new wire, on every shift layer, and the slot’s SOCD pairs and each row’s own deadzone move with them. Where two controls of the old wire are one control of the new one, as the Deck’s R3 and Right Pad Click are the 2015 Steam Controller’s Right Pad Click, the first of the two rows that has a binding keeps it. Without it, Steam sat on raw button 10, which is the left grip on the 2015 Steam Controller, and a left pad click sat on raw button 16, past the end of that 14-button wire.</li>
 <li><strong>Fills what the new wire adds.</strong> Translation moves what exists. It cannot bind a control the outgoing wire never had, so auto-mapping fills those rows in. The 2026 pad’s D-pad is four discrete buttons at indices 18-21 and the Deck’s wire stops at 17.</li>
 </ul>
-<p>Both steps run only on a live profile change you make. Loading a profile, applying one, or importing one leaves the rows alone, including any row you deliberately cleared. Switching between a lettered profile and a numbered one translates nothing, because a numbered wire has no roles to match.</p>
+<p>Both steps run only on a live profile change you make. Loading a profile, applying one, or importing one leaves the rows alone. A row you cleared yourself stays empty when you pick another preset too: the fill leaves out every control that the old preset maps by default and that your rows no longer hold. Switching between a lettered profile and a numbered one translates nothing, because a numbered wire has no roles to match.</p>
 <h3 id="clone-device-11">Clone Device 1:1<a class="headerlink" href="#clone-device-11" title="Permanent link">¶</a></h3>
 <p><strong>Clone Device 1:1</strong> maps a physical device straight through in one click. Every axis, button, and hat on the selected device binds to the same-numbered virtual output, and the layout resizes to match the device.</p>
 

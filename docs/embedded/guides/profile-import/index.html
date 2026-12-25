@@ -4088,7 +4088,7 @@
 <tbody>
 <tr>
 <td><em>That file is not a PadForge, reWASD, DS4Windows or DSX profile.</em></td>
-<td>It is something else, such as the <code>Actions.xml</code> of DS4Windows, or it is damaged.</td>
+<td>It is something else, or it is damaged.</td>
 </tr>
 <tr>
 <td><em>That file is not in the reWASD format PadForge reads, schema 3.</em></td>
@@ -4136,7 +4136,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Clean</strong> is no promise that it works on the Pi. <a href="#what-needs-the-pc">What needs the PC</a> lists the parts that come across cleanly and then do nothing.</p>
+<p><strong>Clean</strong> is no promise that it works on the Pi. <a href="#what-needs-the-pc">What needs the PC</a> lists the parts that need a PC.</p>
 <p>The note can say:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
@@ -4252,7 +4252,7 @@
 <p><a href="../several-controllers/">Several controllers on one cable</a> has the whole rule.</p>
 <hr/>
 <h2 id="what-needs-the-pc">What needs the PC<a class="headerlink" href="#what-needs-the-pc" title="Permanent link">¶</a></h2>
-<p>The three programs run on the computer that has the game. The Pi does not, so these parts have nothing to work on. The preview counts them as <strong>Clean</strong> all the same.</p>
+<p>The three programs run on the computer that has the game. The Pi does not, so these parts have nothing to work on. The preview counts reWASD’s mouse regions, Absolute Mouse and a shift that gives the keyboard back to Windows as <strong>Skipped</strong> and says why. It counts the others as <strong>Clean</strong> all the same.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
 <tr>
@@ -4275,7 +4275,7 @@
 </tr>
 <tr>
 <td>reWASD’s mouse regions</td>
-<td>The pointer moves over the whole screen.</td>
+<td>The pointer moves over the whole screen. The preview says <em>A virtual mouse moves the pointer. It cannot put it in a place or keep it in an area.</em></td>
 </tr>
 <tr>
 <td>The touchpad as Absolute Mouse, from DS4Windows</td>
@@ -4291,7 +4291,7 @@
 <hr/>
 <h2 id="a-config-for-keyboard-and-mouse">A config for keyboard and mouse<a class="headerlink" href="#a-config-for-keyboard-and-mouse" title="Permanent link">¶</a></h2>
 <p>A reWASD config can turn a keyboard and a mouse into a controller. Plug both into the Pi, not into your computer. The profile takes every keyboard and mouse at the Pi by itself, as <strong>All Keyboards (Merged)</strong> and <strong>All Mice (Merged)</strong>, so there is nothing to click on <strong>Devices</strong>.</p>
-<p>On the PC, a key that the config did not map still typed. Here it does nothing, because only what the profile maps goes to your computer. The same is true in a shift that gives the keyboard or the mouse back to Windows: while it is on, they do nothing. If you want to type during a game, leave a second keyboard at the computer. Or give the keys you need <a href="../../features/mappings/#keyboard-and-mouse-rows">rows of their own</a> on a <strong>Keyboard + Mouse</strong> controller, if the cable has room for it.</p>
+<p>On the PC, a key that the config did not map still typed. Here it does nothing, because only what the profile maps goes to your computer. The same is true in a shift that gives the keyboard or the mouse back to Windows: while it is on, they do nothing. The preview says <em>What is connected to this device reaches the computer only where it is mapped.</em> If you want to type during a game, leave a second keyboard at the computer. Or give the keys you need <a href="../../features/mappings/#keyboard-and-mouse-rows">rows of their own</a> on a <strong>Keyboard + Mouse</strong> controller, if the cable has room for it.</p>
 <p>A macro whose name starts with <em>Block</em> kept a key from Windows. You can delete it.</p>
 <hr/>
 <h2 id="from-rewasd">From reWASD<a class="headerlink" href="#from-rewasd" title="Permanent link">¶</a></h2>
@@ -4377,7 +4377,7 @@
 </tr>
 <tr>
 <td>Special actions</td>
-<td>Only Disconnect Controller. <a href="#special-actions-of-ds4windows">Read on</a> for the others.</td>
+<td>Disconnect Controller comes across by itself. The others need <a href="#special-actions-of-ds4windows">one more file</a>.</td>
 </tr>
 <tr>
 <td>Gyro</td>
@@ -4410,12 +4410,13 @@
 </tbody>
 </table></div>
 <h3 id="special-actions-of-ds4windows">Special actions of DS4Windows<a class="headerlink" href="#special-actions-of-ds4windows" title="Permanent link">¶</a></h3>
-<p>DS4Windows keeps its special actions in one file for all profiles, <code>Actions.xml</code>, a folder above <code>Profiles</code>. The page gets the profile alone, so PadForge never sees that file. Each special action reads <strong>Skipped</strong>, with <em>This profile names a special action missing from Actions.xml beside its Profiles folder</em>. Disconnect Controller comes across without the file.</p>
-<p>There are two ways to get them back:</p>
-<ul>
-<li>Build the few you use as <a href="../macros/">macros</a>.</li>
-<li>Import the profile in PadForge on the PC, which finds <code>Actions.xml</code> where it is. Then press <strong>More</strong> on the new card there, pick <strong>Export…</strong>, and give the <code>.pfprofile</code> file to the Pi.</li>
-</ul>
+<p>DS4Windows keeps its special actions in one file for all profiles, <code>Actions.xml</code>, in the folder above <code>Profiles</code>. Give the Pi that file first:</p>
+<ol>
+<li>Import <code>Actions.xml</code> like a profile. The page says <em>PadForge has read the special actions. Now import the profile that uses them.</em></li>
+<li>Import the profile.</li>
+</ol>
+<p>You can also pick or drop both files together, and PadForge reads <code>Actions.xml</code> first. The Pi keeps the file for the profiles that follow, until it restarts.</p>
+<p>Without the file, each special action reads <strong>Skipped</strong>, with <em>This profile uses a special action from DS4Windows’ Actions.xml</em> and its name. Disconnect Controller comes across without it.</p>
 <hr/>
 <h2 id="from-dsx">From DSX<a class="headerlink" href="#from-dsx" title="Permanent link">¶</a></h2>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
@@ -4540,7 +4541,7 @@
 <td>Map the wheel in <strong>Mappings</strong>.</td>
 </tr>
 <tr>
-<td><em>This profile names a special action missing from Actions.xml …</em></td>
+<td><em>This profile uses a special action from DS4Windows’ Actions.xml: … Import that file first, then this profile.</em></td>
 <td>See <a href="#special-actions-of-ds4windows">Special actions of DS4Windows</a>.</td>
 </tr>
 <tr>

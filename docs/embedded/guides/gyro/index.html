@@ -4760,7 +4760,7 @@
 <p>On the mouse, 1.00× moves the pointer by about 30 counts for each degree that you turn. A count is the smallest step that a mouse reports, and the game’s own mouse sensitivity decides how far the view goes with it. On a stick, 1.00× is a full push at 500° a second, and 2.00× gets there at 250°.</p>
 <p>The next three are under <strong>More</strong>.</p>
 <h3 id="units">Units<a class="headerlink" href="#units" title="Permanent link">¶</a></h3>
-<p><strong>Units</strong> offers <strong>Multiplier</strong> and <strong>Degrees per Screen Turn</strong>, and it changes nothing: the sliders always show the multiplier. The last two lines under <strong>More</strong> show the other unit, for example <code>≈ 360° per turn</code> at 1.00× and <code>≈ 144° per turn</code> at 2.50×. That is how far you turn the controller for one full turn of the view, in a game that turns once for 10,800 mouse counts.</p>
+<p><strong>Units</strong> offers <strong>Multiplier</strong>, the default, and <strong>Degrees per Screen Turn</strong>. With <strong>Degrees per Screen Turn</strong> the number box beside each sensitivity slider shows and takes the degrees that you turn the controller for one full turn, 36 to 3600. The sliders always move the multiplier. The last two lines under <strong>More</strong> show the other unit, for example <code>≈ 360° per turn</code> at 1.00× and <code>≈ 144° per turn</code> at 2.50×. That is how far you turn the controller for one full turn of the view, in a game that turns once for 10,800 mouse counts.</p>
 <h3 id="invert-pitch-y-invert-yaw-x-invert-roll-x">Invert Pitch (Y), Invert Yaw (X), Invert Roll (X)<a class="headerlink" href="#invert-pitch-y-invert-yaw-x-invert-roll-x" title="Permanent link">¶</a></h3>
 <p>Each of these switches turns one direction around for all gyro mappings of this controller at once. The <strong>Invert</strong> of a source in <strong>Mappings</strong> does it for that source alone. With both on, they cancel each other. <strong>Gyro Horizontal (Yaw + Roll)</strong> follows the switch of yaw or of roll, whichever is faster at the moment.</p>
 <h3 id="real-world-calibration">Real-World Calibration<a class="headerlink" href="#real-world-calibration" title="Permanent link">¶</a></h3>
@@ -4801,7 +4801,7 @@
 <h3 id="easy-aim-threshold">Easy Aim Threshold<a class="headerlink" href="#easy-aim-threshold" title="Permanent link">¶</a></h3>
 <p>Turns the gyro on while you push a stick. At 0%, the default, the gate is not used. From 1 to 100%, the gyro is on while the stick is pushed at least that far. The stick counts before its deadzone, so a light push that the game ignores can turn the gyro on.</p>
 <p>This works on every type of virtual controller. On one without that stick, PadForge goes by the stick of your own controller.</p>
-<p>If the gyro moves the same stick, its own movement counts too. The gyro then stays on after you let go of the stick, until you turn the controller slowly.</p>
+<p>A gyro on the same stick does not count as a push, so the aim ends when you let go of the stick. A tilt or a lean on that stick does count.</p>
 <h3 id="engage-stick-engage-direction">Engage Stick / Engage Direction<a class="headerlink" href="#engage-stick-engage-direction" title="Permanent link">¶</a></h3>
 <p><strong>Engage Stick</strong> is <strong>Right Stick</strong>, the default, <strong>Left Stick</strong> or <strong>Either Stick</strong>. They are the sticks of the virtual controller, as your mappings move them.</p>
 <p><strong>Engage Direction</strong> is <strong>Full</strong> at first, and every direction counts. <strong>Horizontal (X)</strong> and <strong>Vertical (Y)</strong> count one axis. <strong>Left (X-)</strong>, <strong>Right (X+)</strong>, <strong>Down (Y-)</strong> and <strong>Up (Y+)</strong> count one direction.</p>
@@ -4830,7 +4830,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Without an <strong>Aim Engage Button</strong> the mode does nothing and the gyro is on.</p>
+<p>Without an <strong>Aim Engage Button</strong> the mode does nothing. The gyro is then on until a macro <a href="#macro-control">turns it off</a>.</p>
 <h3 id="gyro-on">Gyro On<a class="headerlink" href="#gyro-on" title="Permanent link">¶</a></h3>
 <p>This gate can be different on each <a href="../shift-layers/">shift layer</a>.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
@@ -4865,7 +4865,7 @@
 </table></div>
 <p>The three choices that use buttons show the list <strong>Gyro On Buttons</strong>. Check the buttons there. <strong>Needs</strong> says whether <strong>Any Button</strong> of them is enough or <strong>Every Button</strong> has to be held. A press counts on any controller that drives this virtual controller. With no button checked, the gyro is always on.</p>
 <p>If the virtual controller has shift layers, <strong>Layer</strong> picks the one whose <strong>Gyro On</strong>, <strong>Gyro On Buttons</strong> and <strong>Needs</strong> you see. Each layer remembers its own toggle.</p>
-<p><strong>Re-Center When Gyro Turns On</strong> is off by default. It takes the way you hold the controller as the new center of <strong>Gyro Tilt</strong> and <strong>Gyro Lean</strong> each time the gyro turns on. A stick that <strong>Motion Lean</strong> steers keeps its center.</p>
+<p><strong>Re-Center When Gyro Turns On</strong> is off by default. It takes the way you hold the controller as the new center of <strong>Gyro Tilt</strong>, <strong>Gyro Lean</strong> and <strong>Motion Lean</strong> each time the gyro turns on.</p>
 <h2 id="response-shaping">Response Shaping<a class="headerlink" href="#response-shaping" title="Permanent link">¶</a></h2>
 <div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--short pf-table--rows" data-long="2" style='--c3:"Range";--c4:"Default"'>
 <thead>
@@ -5009,7 +5009,7 @@
 <ol>
 <li>Open the line and press <strong>Calibrate Magnetometer</strong>.</li>
 <li>Turn the Joy-Con through all directions for about ten seconds, as if you drew figure eights. PadForge does not check that you reached them all.</li>
-<li>Press the button again. It now reads <strong>Finish Calibration</strong>.</li>
+<li>Press the button again. It now reads <strong>Finish Calibration</strong>. The line beside it then gives the time of the calibration, or says <strong>Not done</strong> when too little came in from the magnetometer. The calibration before it stays then.</li>
 <li>Turn on the switch on the line. It is off by default and does nothing without a calibration.</li>
 </ol>
 <p>The compass corrects left and right in your mappings while <strong>Held As</strong> is <strong>Pointing</strong> or <strong>Sideways, Face Up</strong>. It leaves out readings that something magnetic nearby disturbs. The motion that a game reads itself is not corrected.</p>
@@ -5017,10 +5017,10 @@
 <h2 id="macro-control">Macro control<a class="headerlink" href="#macro-control" title="Permanent link">¶</a></h2>
 <p>Two steps of a <a href="../macros/">macro</a> work on the gyro:</p>
 <ul>
-<li><a href="../macros/#set-gyro-engaged"><strong>Set Gyro Engaged</strong></a> turns it on or off with <strong>Toggle</strong>, <strong>On</strong> or <strong>Off</strong>. It works beside the <strong>Aim Engage Button</strong>, and the gyro is on when either of the two says so. So pick a button first. Without one the gyro is on anyway, and the step changes nothing. <strong>Off</strong> ends only what a macro has turned on.</li>
+<li><a href="../macros/#set-gyro-engaged"><strong>Set Gyro Engaged</strong></a> turns it on or off with <strong>Toggle</strong>, <strong>On</strong> or <strong>Off</strong>. It works beside the <strong>Aim Engage Button</strong>, and the gyro is on when either of the two says so. With a button, <strong>Off</strong> ends only what a macro has turned on. Without one the gyro is on until the step first runs, and from then on the step decides.</li>
 <li><a href="../macros/#gyro-recenter"><strong>Gyro Recenter</strong></a> takes the way you hold the controller now as the new center of <strong>Gyro Tilt</strong>, <strong>Gyro Lean</strong> and <strong>Motion Lean</strong>. It also levels what the rows <a href="../../features/mappings/#motion-pitch-yaw-and-roll">Motion Pitch, Yaw and Roll</a> have turned.</li>
 </ul>
-<p>A change of the profile turns off what a toggle or a macro has turned on.</p>
+<p>A change of the profile turns off what a toggle or a macro has turned on. Without an <strong>Aim Engage Button</strong> it turns the gyro on again.</p>
 <h2 id="output-routing">Output routing<a class="headerlink" href="#output-routing" title="Permanent link">¶</a></h2>
 <p>The card has no switch for the mouse or the stick. The rows in <strong>Mappings</strong> decide where the motion goes, and one source can stand on several rows. These are the directions without <strong>Invert</strong>:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--rows" data-long="" style='--c2:"You";--c3:"Mouse X, Mouse Y";--c4:"A stick"'>
@@ -5114,7 +5114,7 @@
 <p><a href="../../features/stick-deadzones/#flick-stick">Flick Stick</a> turns the view with a stick and leaves up and down to the gyro. On a <strong>Keyboard + Mouse</strong> controller, put <strong>Flick Stick (Right Stick)</strong> on <strong>Mouse X</strong> and <strong>Gyro Pitch</strong> on <strong>Mouse Y</strong>. Add <strong>Gyro Yaw</strong> to <strong>Mouse X</strong> if the gyro is to aim to the sides as well. The two add up.</p>
 <h2 id="per-mapping-tuning">Per-mapping tuning<a class="headerlink" href="#per-mapping-tuning" title="Permanent link">¶</a></h2>
 <p>A gyro source has a <strong>Sensitivity</strong> of its own in its row, from 0.1 to 10. It is multiplied with the one on the card. Use it when one mapping should feel different from the others.</p>
-<p>Its <strong>Acceleration</strong>, from 0 to 5, comes on top of the card’s. On a mouse row leave it at 0 and use the card’s. The row’s own limits the pointer to the speed of 500° a second at 1.00×, and fast flicks fall short.</p>
+<p>Its <strong>Acceleration</strong>, from 0 to 5, comes on top of the card’s. On a mouse row a faster turn always moves the pointer farther, also with an <strong>Anti-Deadzone</strong> in the row. An <strong>Outer Range</strong> there is where the pointer reaches its full speed, that of a turn of 500° a second at 1.00×.</p>
 <h2 id="gyro-in-an-imported-profile">Gyro in an imported profile<a class="headerlink" href="#gyro-in-an-imported-profile" title="Permanent link">¶</a></h2>
 <p>Profiles from the <a href="../steam-workshop-import/#gyro">Steam Workshop</a> and from <a href="../profile-import/">other programs</a> bring their gyro along. The settings that belong to your controller, such as the deadzone and the button, move onto this card when you assign the controller. What you have changed there yourself stays. If the gyro of an imported profile does nothing, look at <strong>Engage</strong> first.</p>
 <h2 id="what-the-settings-belong-to">What the settings belong to<a class="headerlink" href="#what-the-settings-belong-to" title="Permanent link">¶</a></h2>

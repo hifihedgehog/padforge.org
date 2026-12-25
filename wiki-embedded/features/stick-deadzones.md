@@ -165,7 +165,7 @@ The numbers give each axis in the stick's own units and in percent, with 50% at 
 
 Inside the deadzone the **Output** dot waits at the center, and then it starts at the deadzone's edge. The numbers beside it are the exact output.
 
-On Xbox and PlayStation controllers, the view and both calibrations read the left and right stick of the picked controller itself, whatever your mappings send there. If you swapped the sticks in **Mappings**, set the offsets by hand. For the other types they read what the mappings send.
+The view and both calibrations read what your mappings take from the picked device for this stick, also with swapped sticks, a wheel or a joystick. When several devices move one stick, the card shows the picked device's share.
 
 ### What the preview tells you
 
@@ -200,7 +200,7 @@ On a Keyboard + Mouse controller the two cards are **Mouse Movement** and **Scro
 
 **Speed** (0.1 to 5.0 ×, default 1.0 ×) multiplies the output, which cannot go past those two limits. At 2.0 × the pointer is at its top speed with the stick about halfway. At 0.5 × its top speed is 600 counts a second.
 
-**Mouse Movement** always has a deadzone, because a drifting stick would keep the pointer moving. While **Deadzone** shows 0%, a deadzone of 10% is at work, and the live view does not show it. Any value above 0% replaces it. **Scroll Wheel** has no hidden deadzone, and the center offset does nothing on it.
+**Mouse Movement** always has a deadzone, because a drifting stick would keep the pointer moving. While **Deadzone** shows 0%, a deadzone of 10% is at work, and the live view does not show it. Any value above 0% replaces it. **Scroll Wheel** has no hidden deadzone.
 
 Two more rows stand under **More** on **Mouse Movement**:
 

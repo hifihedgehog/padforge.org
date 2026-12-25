@@ -4226,7 +4226,7 @@
 <p>A device with two touchpads shows the number of the pad before a gesture or a stick, as in <strong>Touchpad 2: Swipe Up</strong>.</p>
 <div class="admonition note">
 <p class="admonition-title">The Pi cannot place the pointer</p>
-<p>PadForge on Windows can put the pointer where your finger is on the pad. The Pi sends movements like any mouse, so its card has no settings for that. <strong>Touchpad 1 Pointer X</strong> and <strong>Touchpad 1 Pointer Y</strong> are in the list all the same. On <strong>Mouse X</strong> and <strong>Mouse Y</strong> they do nothing.</p>
+<p>PadForge on Windows can put the pointer where your finger is on the pad. The Pi sends movements like any mouse, so its card has no settings for that, and the rows <strong>Mouse X</strong> and <strong>Mouse Y</strong> do not offer <strong>Touchpad 1 Pointer X</strong> and <strong>Touchpad 1 Pointer Y</strong>.</p>
 </div>
 <hr/>
 <h2 id="mouse-output">Mouse Output<a class="headerlink" href="#mouse-output" title="Permanent link">¶</a></h2>
@@ -4356,7 +4356,7 @@
 <td><strong>Acceleration</strong></td>
 <td>0 to 5</td>
 <td>0</td>
-<td>Strengthens fast movements. Even 5 adds only a few percent to a quick slide. If you want a pointer that speeds up, pick <strong>Trackpad</strong>. With <strong>Simple</strong> only.</td>
+<td>A fast finger moves the pointer farther. At 1 a quick flick goes twice as far, at 5 six times. With <strong>Simple</strong> only.</td>
 </tr>
 </tbody>
 </table></div>
@@ -4618,7 +4618,7 @@
 <li>A double tap sends <strong>Tap</strong> at the first touch and then <strong>Double Tap</strong>. A triple tap sends all three.</li>
 </ul>
 <p>The swipes and taps of one finger on <strong>Touchpad 1</strong> are also there as <strong>(Left Half)</strong> and <strong>(Right Half)</strong>. The half where the finger landed counts.</p>
-<p>With <strong>8-Way Swipes (Adds Diagonals)</strong> on, swipe straight when you use two or more fingers. A slanted one then does nothing.</p>
+<p>The diagonals are for one finger. A slanted swipe with two or more fingers counts for the nearest of the four directions.</p>
 <p>The limits stand under their switches:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--short pf-table--rows" data-long="4" style='--c2:"Range";--c3:"Default"'>
 <thead>
@@ -4715,7 +4715,7 @@
 <figure class="pf-figure pf-figure--window" style="--ratio: 1.6444; --most: 1184px; --shot: 2960"><a aria-label="Open the picture: The window Record a Gesture with an S drawn on its surface, the line Drawing… with 1 / 3 samples, and S Shape in the field Name" class="pf-zoom" href="../../images/touchpad-recorder.webp"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../../images/touchpad-recorder-800.avif 800w, ../../images/touchpad-recorder-1600.avif 1600w" type="image/avif"/><img alt="" decoding="async" height="1800" loading="lazy" src="../../images/touchpad-recorder.webp" width="2960"/></picture></a><figcaption>The window Record a Gesture with an S drawn on its surface, the line Drawing… with 1 / 3 samples, and S Shape in the field Name</figcaption></figure>
 <ol>
 <li>Turn on <strong>Enable Gestures on This Touchpad</strong>, open <strong>Custom Gestures</strong> and click <strong>+ Record New Gesture</strong>.</li>
-<li>Draw the gesture on the controller’s touchpad. The window shows the stroke as you draw. Use one finger or more, but the same number each time. A tap is not enough.</li>
+<li>Draw the gesture on the controller’s touchpad. The window shows the stroke as you draw. Use one finger or more, but the same number each time. With another number the window says “Finger count changed. Samples cleared.” and starts over. A tap is not enough.</li>
 <li>Draw it again until the window says “All samples captured. Name the gesture and click Save.”</li>
 <li>Type a <strong>Name</strong> and click <strong>Save</strong>.</li>
 </ol>

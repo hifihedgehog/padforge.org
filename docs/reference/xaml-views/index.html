@@ -8655,13 +8655,13 @@
 <td>Deadzone Shape</td>
 <td><code class="pf-long">Mapping_<wbr/>Source<wbr/>Dead<wbr/>Zone<wbr/>Shape</code></td>
 <td><code>Param<wbr/>Stick<wbr/>Dead<wbr/>Zone<wbr/>Shape</code></td>
-<td><code>IsShapingShown</code></td>
+<td><code>Is<wbr/>Dead<wbr/>Zone<wbr/>Shaping<wbr/>Shown</code></td>
 </tr>
 <tr>
 <td>Inner Deadzone</td>
 <td><code class="pf-long">Mapping_<wbr/>Source<wbr/>Inner<wbr/>Deadzone</code></td>
 <td><code class="pf-long">Param<wbr/>Stick<wbr/>Dead<wbr/>Zone<wbr/>Inner<wbr/>Percent</code></td>
-<td><code>IsShapingShown</code></td>
+<td><code>Is<wbr/>Dead<wbr/>Zone<wbr/>Shaping<wbr/>Shown</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -9375,8 +9375,8 @@
 <h2 id="settingspage">SettingsPage<a class="headerlink" href="#settingspage" title="Permanent link">¶</a></h2>
 <div class="pf-facts"><dl><div><dt>Files</dt><dd><code>Views/SettingsPage.xaml</code>, <code>Views/<wbr/>SettingsPage.<wbr/>xaml.cs</code>, with <code>Controls/SettingRow.cs</code>, <code>Controls/SettingItem.cs</code> and <code>Controls/<wbr/>SettingSearch.cs</code>. Its <code>DataContext</code> is <code>SettingsViewModel</code>.</dd></div></dl></div>
 <h3 id="layout-structure_4">Layout Structure<a class="headerlink" href="#layout-structure_4" title="Permanent link">¶</a></h3>
-<div class="pf-tree"><ul><li><div class="pf-tree__row"><code>ScrollViewer</code></div><ul><li><div class="pf-tree__row"><code>PageColumn (StackPanel, Margin 36,26,36,36, MaxWidth 1040, HorizontalAlignment Left)</code></div><ul><li><div class="pf-tree__row"><code>SettingsTitle (heading 1) + SettingsSearchBox (Settings_<wbr/>Search, SettingsSearchText)</code></div></li><li><div class="pf-tree__row"><code>Grid: GroupList (190) | gap | GroupsHost (822)</code></div><ul><li><div class="pf-tree__row"><code>GroupList: GroupGeneral, GroupInput, GroupHardware, GroupDrivers, GroupData</code></div></li><li><div class="pf-tree__row"><code>GroupsHost: GeneralGroup, InputGroup, HardwareGroup, DriversGroup, DataGroup, SearchNoneLine (Settings_<wbr/>SearchNone)</code></div></li></ul></li></ul></li></ul></li></ul></div>
-<p>The page reads in one column of 1040 at the page’s start, a <code>StackPanel</code> with <code>MaxWidth</code> rather than a capped star column, which takes a device pixel past its cap under layout rounding. The group list’s five buttons (AutomationIds <code>Settings_Group_General</code>, <code>_Input</code>, <code>_Hardware</code>, <code>_Drivers</code>, <code>_Data</code>) each carry an icon through the attached <code>SettingsPage.GroupIcon</code> (<code>NavSettingsGeometry</code>, <code>NavDevicesGeometry</code>, <code>ChipLineGeometry</code>, <code>DownloadLineGeometry</code>, <code>ShieldLineGeometry</code>) and the sidebar’s ember pick bar. <code>Group_Checked</code> shows one group, and <code>SyncGroupButtons</code> keeps the buttons in step.</p>
+<div class="pf-tree"><ul><li><div class="pf-tree__row"><code>ScrollViewer</code></div><ul><li><div class="pf-tree__row"><code>PageColumn (StackPanel, Margin 36,26,36,36, MaxWidth 1040, HorizontalAlignment Left)</code></div><ul><li><div class="pf-tree__row"><code>SettingsHead: SettingsTitle (heading 1) + SettingsSearchBox (Settings_<wbr/>Search, SettingsSearchText)</code></div></li><li><div class="pf-tree__row"><code>Grid: GroupList (190) | gap | GroupsHost (822)</code></div><ul><li><div class="pf-tree__row"><code>GroupList: GroupGeneral, GroupInput, GroupHardware, GroupDrivers, GroupData</code></div></li><li><div class="pf-tree__row"><code>GroupsHost: GeneralGroup, InputGroup, HardwareGroup, DriversGroup, DataGroup, SearchNoneLine (Settings_<wbr/>SearchNone)</code></div></li></ul></li></ul></li></ul></li></ul></div>
+<p>The page reads in one column of 1040 at the page’s start, a <code>StackPanel</code> with <code>MaxWidth</code> rather than a capped star column, which takes a device pixel past its cap under layout rounding. The search box ends where the cards do. While a theme’s picture lies behind the page’s top, <code>PlaceSearchBox</code> moves it to the page’s end, where the other pages have their buttons, so that on a wide window it leaves the picture’s logo free. The group list’s five buttons (AutomationIds <code>Settings_Group_General</code>, <code>_Input</code>, <code>_Hardware</code>, <code>_Drivers</code>, <code>_Data</code>) each carry an icon through the attached <code>SettingsPage.GroupIcon</code> (<code>NavSettingsGeometry</code>, <code>NavDevicesGeometry</code>, <code>ChipLineGeometry</code>, <code>DownloadLineGeometry</code>, <code>ShieldLineGeometry</code>) and the sidebar’s ember pick bar. <code>Group_Checked</code> shows one group, and <code>SyncGroupButtons</code> keeps the buttons in step.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="3" style='--c2:"Panel";--c3:"Cards"'>
 <thead>
 <tr>

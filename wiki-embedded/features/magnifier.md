@@ -18,7 +18,7 @@ On [the page](the-page.md), open **Extras** and then **Magnifier**, in the group
 2. Turn on **Show Magnifier**. It is off at first. The tile under **Extras** has the same switch.
 3. Pick a **Mode**.
 
-The card under the head says **Running** even while no PC's picture is there to enlarge.
+Until a PC's picture is on the display, the card under the head says **Shows once a PC’s picture is on this device’s own display.**
 
 The card **What It Shows** has the rows that the modes share:
 
@@ -49,7 +49,7 @@ A lens shows the part of the picture around its center larger.
 
 These are pixels of the display. On a display with more than 1920 × 1200 pixels they are pixels of a drawing of 1920 × 1080, which the display enlarges.
 
-The edge of a round lens has small steps, because the Pi puts it together from rectangles. A border hides them when it is about 3% as wide as the lens, which is 12 pixels for a lens of 400.
+The edge of a round lens has small steps, because the Pi puts it together from rectangles. Where the border is too narrow to hide them, the lens stands in a black rim that does. Without a border you see the steps.
 
 A lens stays on the PC's picture. Near an edge it moves in, and a circle that is higher than the picture becomes an ellipse.
 

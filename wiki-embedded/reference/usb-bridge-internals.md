@@ -93,7 +93,7 @@ One bridge serves the whole port. A USB device cannot get new interfaces while i
 
 To stop the bridge, the program sends `SIGTERM` and repeats it every 200 ms until the script has ended. After 5 seconds it sends `SIGKILL`. A bridge that an earlier run of the program left behind is stopped the same way at the start.
 
-A bridge that ends by itself is started again after 1 second, up to five times in a minute. If it ends once more in that minute, the port stays empty until a controller joins, leaves or changes.
+A bridge that ends by itself is started again after 1 second. If that happens five times in a row, each time before it has run for a minute, the program starts it once a minute from then on. A bridge that has run for a minute counts from the beginning again, and so does a change of the controllers.
 
 ## The socket
 
@@ -268,7 +268,7 @@ For tests, Linux can be host and device at once through its driver `dummy_hcd`. 
 
 When the port refuses a device, PadForge marks the controller as failed and says in its message line that it could not be created. The devices on the port stay as they are. From then on `CableRoom` looks at such controllers twice a second.
 
-It searches for one change of preset that gives every device room. The controller that was left out is tried first, then each controller on the port. For each it tries two presets at most, and leaves out the one that the controller has already:
+It searches for one change of preset that gives every device room. The controller that was left out is tried first, then each controller on the port. For an Xbox, PlayStation or Nintendo controller it first tries the presets that the others have. The cable has one pair of IDs, so a game that goes by them then takes each controller for what it is. After that come two presets at most, without the one that the controller has already:
 
 | The controller has | First | Then |
 |---|---|---|

@@ -4318,7 +4318,7 @@
 </tbody>
 </table></div>
 <p>A mouse, a keyboard and a Flydigi Apex keep their own lights until you turn on <strong>Control This Device’s Lighting</strong> at the foot of the card.</p>
-<p>The Pi does not read a PlayStation Move wand itself. A wand that comes <a href="../../devices/ps-move/#a-move-wand-through-a-pc">through a PC</a> has the card, but nothing on it reaches the wand. Its sphere shows the number of the virtual controller: 1 blue, 2 red, 3 green, 4 pink, and from 5 on the same again.</p>
+<p>The Pi does not read a PlayStation Move wand itself. A wand that comes <a href="../../devices/ps-move/#a-move-wand-through-a-pc">through a PC</a> has the card, and its sphere takes the color. Both sides need PadForge 7 for that. While a virtual controller on the PC lights the sphere, that one keeps it.</p>
 <hr/>
 <h2 id="priority-chain">Priority chain<a class="headerlink" href="#priority-chain" title="Permanent link">¶</a></h2>
 <p>Several things can want the same light. The first of these sets it:</p>
@@ -4585,7 +4585,7 @@
 <p><strong>Player Number (Default)</strong> lights the pattern for the number of the virtual controller. <strong>Battery Level</strong> lights one of the five from the left for each fifth of the charge, and all five if the charge is not known.</p>
 <p><strong>Follow Audio Device</strong> follows a sound device of the Pi, such as a USB headset plugged into it. The Pi does not know whether your computer is muted.</p>
 <p>A game that sets these lights on a virtual DualSense wins over the rows. With <strong>Player Number (Default)</strong>, the game’s player lights stay for as long as <strong>Keep the Game’s Color</strong> says. With another pattern, yours comes back after 1.5 seconds.</p>
-<p>The line shows for a phone with a DualSense layout too, but the lights on the phone always show the number of the virtual controller.</p>
+<p>The line shows for a phone with a DualSense layout too. The phone draws the player lights and the mute light as you set them here.</p>
 <hr/>
 <h2 id="dualshock-4">DualShock 4<a class="headerlink" href="#dualshock-4" title="Permanent link">¶</a></h2>
 <p>A DualShock 4 has one light. It takes every mode and the overlay, and has no line <strong>Indicator LEDs</strong>. A game colors it only through a virtual DualSense or DualSense Edge, as the <a href="#priority-chain">Priority chain</a> says.</p>

@@ -31,7 +31,7 @@ PadForge drives the Logitech, Fanatec and Thrustmaster wheels below with their m
 
 ### Logitech
 
-These work: G29 with its switch at PS3, G27, G25, Driving Force GT, Driving Force Pro, Driving Force, MOMO Racing, MOMO Force and WingMan Formula Force GP.
+These work: G923 for PlayStation and PC, G29 with its switch at PS3 or PS4, G27, G25, Driving Force GT, Driving Force Pro, Driving Force, MOMO Racing, MOMO Force and WingMan Formula Force GP.
 
 A G29, G27, G25, Driving Force GT or Driving Force Pro can start up as a plain Driving Force. The Pi switches it to its own mode when it connects. The wheel drops off for a moment and comes back under its own name.
 
@@ -39,12 +39,8 @@ These get no force, no rotation range and no shift lights from the Pi:
 
 | Wheel | Why |
 |---|---|
-| G29 with its switch at PS4 | The Pi's Linux has no force feedback for that mode. Move the switch to PS3 and plug the wheel in again. |
-| G923 for PlayStation and PC | The Pi's Linux has no force feedback for it. |
 | G920, and the G923 for Xbox | They start in a mode for the Xbox, and nothing on the Pi switches them to the one for a PC. |
 | RS50 and the G PRO wheels | The Pi's Linux has no force feedback for them. |
-
-For the first two the page still shows the Wheel and Centering cards, and their settings do nothing.
 
 ### Fanatec
 
@@ -167,7 +163,7 @@ With [Remote Link](../guides/remote-link.md), a wheel can be plugged into one Pa
 - The game's force, the range, centering and the shift lights cross the link, and so does the rumble of Fanatec pedals.
 - A wheel of another make gets the game's force over the link, and no centering.
 
-A wheel that the Pi cannot drive, such as a G923 or a TX, can be plugged into that PC instead. A Thrustmaster wheel needs Thrustmaster's driver there.
+A wheel that the Pi cannot drive, such as a G920 or a TX, can be plugged into that PC instead. A Thrustmaster wheel needs Thrustmaster's driver there.
 
 ---
 

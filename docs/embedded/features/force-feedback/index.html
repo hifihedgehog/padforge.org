@@ -4353,8 +4353,7 @@
 </table></div>
 <p>The gains also apply to rumble from sound, steering, Constant Force and macros.</p>
 <h3 id="a-dualsense-on-a-virtual-dualsense">A DualSense on a virtual DualSense<a class="headerlink" href="#a-dualsense-on-a-virtual-dualsense" title="Permanent link">¶</a></h3>
-<p>In one case a game’s rumble does not follow these settings. If the virtual controller is a DualSense to your computer and a real DualSense or DualSense Edge drives it, the rumble goes to the controller as the game sent it. <strong>Overall Gain</strong>, the two motors’ gains, the swap and the redirect of <a href="#trigger-routing">Trigger Routing</a> do not change it, though <strong>Test Rumble</strong> and the <strong>Output</strong> bars follow them.</p>
-<p>To make a game’s rumble weaker there, use the game’s own setting. Or make the virtual controller an <strong>Xbox</strong> one, or give it a DualShock 4 preset. The game’s trigger effects are lost with both.</p>
+<p>If the virtual controller is a DualSense to your computer and a real DualSense or DualSense Edge drives it, the game’s rumble follows <strong>Overall Gain</strong>, the two motors’ gains and the swap, as on any other controller. The redirect of <a href="#trigger-routing">Trigger Routing</a> does not silence the main motors there.</p>
 <p>PadForge’s own rumble waits there while the game sends rumble, and for a second and a half after that.</p>
 <h2 id="test-rumble">Test Rumble<a class="headerlink" href="#test-rumble" title="Permanent link">¶</a></h2>
 <p><strong>Test Rumble</strong> runs both motors at full strength for half a second. Under <strong>More</strong>, <strong>Test</strong> beside <strong>Left Motor</strong> or <strong>Right Motor</strong> runs that motor alone. The gains apply, and only the picked device plays.</p>
@@ -4581,6 +4580,7 @@
 <p>A game’s own force goes first. Rumble waits while it plays.</p>
 <h3 id="directional-forces">Directional forces<a class="headerlink" href="#directional-forces" title="Permanent link">¶</a></h3>
 <p>A force from a game has a direction, and PadForge keeps it. A stick with motors for both axes pushes the way the game says. A wheel gets the part of the force that turns it. If the device cannot play the kind of force that the game sends, it gets rumble instead.</p>
+<p>Each effect plays at the strength that the game gave it, and after its start delay. A wave begins where the game set it, and swings around the steady force that the game put under it.</p>
 <h2 id="condition-effects">Condition effects<a class="headerlink" href="#condition-effects" title="Permanent link">¶</a></h2>
 <p>Some forces depend on how you move the wheel or the stick. Racing and flight games use them.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
@@ -4609,7 +4609,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Overall Gain</strong> sets their strength. A controller with motors rumbles in their place. If the game keeps a spring on, that rumble does not stop.</p>
+<p><strong>Overall Gain</strong> sets their strength, and that of a force that plays beside them. A controller with motors rumbles in their place. If the game keeps a spring on, that rumble does not stop.</p>
 <h2 id="extended-force-feedback">Extended force feedback<a class="headerlink" href="#extended-force-feedback" title="Permanent link">¶</a></h2>
 <p>An <strong>Extended</strong> virtual controller takes the forces that games send to wheels and flight sticks. A new one does so from the start. <a href="../virtual-controllers/#force-feedback-of-an-extended-controller">Virtual Controllers</a> shows the switch that turns this off, and what other presets do. For a wheel, follow <a href="../wheel/#setup">Setup</a> on the page Wheels.</p>
 <p>A controller with motors plays the same forces as rumble. A push that the game aims to the left plays in the left motor, and one to the right in the right motor. A push forward or back, or one without a direction, plays in both at half strength.</p>
@@ -4684,10 +4684,6 @@
 <tr>
 <td>The rumble is too strong.</td>
 <td>Lower <strong>Overall Gain</strong>. If only the buzzing bothers you, set <strong>Right Motor</strong> to 60 to 80%.</td>
-</tr>
-<tr>
-<td><strong>Overall Gain</strong> does nothing in a game.</td>
-<td>A DualSense on a virtual DualSense plays the game’s rumble as it comes. See <a href="#a-dualsense-on-a-virtual-dualsense">what you can do</a>.</td>
 </tr>
 <tr>
 <td>The rumble does not follow the sound.</td>

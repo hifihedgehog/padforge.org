@@ -31,7 +31,7 @@ On a PlayStation virtual controller the two buttons are called Cross and Circle.
 
 Your game no longer gets the left shoulder button itself, because a new macro hides its trigger. [Turn that off](#consume-trigger-buttons) under **More** if the game should see it too.
 
-**Enabled** at the top turns a macro off without deleting it. A macro that you turn off stops at once, and its toggles and held axes let go.
+**Enabled** at the top turns a macro off without deleting it. A macro that you turn off stops at once, and its toggles and held axes let go. The macros of a virtual controller that is turned off rest too, except one with a step that can turn a controller on again.
 
 ## Manage macros
 
@@ -618,7 +618,7 @@ Moves the headphone volume by 10 points per fire, from 0 to 100, on every contro
 
 Turns gyro aiming on or off. **Mode** is **Toggle**, which a new step has, **On** or **Off**.
 
-The step works beside the [**Aim Engage Button**](gyro.md#aim-engage-button), and either of the two can turn the gyro on. So set such a button first. Without one the gyro is on anyway, and this step changes nothing. The other [gates of the gyro](gyro.md#engage-gates) still count. A change of profile turns off what the step has turned on.
+The step works beside the [**Aim Engage Button**](gyro.md#aim-engage-button), and either of the two can turn the gyro on. Without such a button the gyro is on until this step first runs, and from then on the step decides, so **Toggle** turns it off first. The other [gates of the gyro](gyro.md#engage-gates) still count. A change of profile turns off what the step has turned on. Without an **Aim Engage Button** it turns the gyro on again, and so does a restart.
 
 ### Gyro Recenter
 
@@ -693,14 +693,14 @@ Ends the Bluetooth link of a controller, so that it can go to sleep.
 | **All Devices on This Slot** | Every Bluetooth device assigned to this virtual controller |
 | **All Bluetooth Devices** | Every Bluetooth device of the Pi |
 
-A controller on a cable stays. Two Switch 2 controllers, such as a pair of Joy-Con 2, turn off one at a time. Fire the macro again after three seconds for the second one.
+A controller on a cable stays. A pair of Joy-Con 2 turns off together.
 
 ### Axis source for continuous actions
 
 **Mouse Move** and **Mouse Scroll** have a choice **Axis From**:
 
 - **Virtual Controller**, which a new step has, is what the virtual controller sends, after your dead zones and curves.
-- **Assigned Devices** is one axis of one device, before them. The pointer then moves sideways only, whichever axis you pick. Pick a stick axis. A trigger rests at one end of its travel and would push the pointer all the time.
+- **Assigned Devices** is one axis of one device, before them. The pointer then moves sideways only, whichever axis you pick. A stick axis moves it both ways. A trigger moves it one way, from nothing at rest to full speed all the way down.
 
 ## Macros from a PC
 
@@ -714,7 +714,7 @@ A profile from PadForge on Windows brings its macros along. The Pi keeps every s
 | Set Pointer Mode, Cycle Pointer Modes | Set the pointer of a Wii Remote on the controller's page. See [Wii Controllers](../devices/wii-controllers.md). |
 | Show or Hide PadForge in **Profile Shortcut** | Leave it out. |
 | Script Value in a formula | It reads 0, and **Source** is empty in its row. |
-| Screen Color as a light mode | The light stays dark. Pick another mode. |
+| Screen Color as a light mode | The light stays dark, and the step shows **Off**. Pick another mode. |
 | A menu in the Keyboard style, the on-screen keyboard | Use **Text Block**. [Such a menu](menus.md#style) does not open on the Pi. |
 
 The list **Type** leaves these kinds out. A step that came from a PC still shows its own.

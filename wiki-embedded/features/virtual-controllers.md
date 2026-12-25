@@ -42,7 +42,7 @@ The controller in your hands has no part in this. Any device can drive any type,
 
 Many games for Windows look for controllers through XInput, which lists Xbox controllers and nothing else. Such a game does not react to the other types by itself. Steam translates them for its games when Steam Input is on for the controller.
 
-PadForge has a seventh type, **VR**. It works with SteamVR on the PC that runs PadForge, so the Pi shows it in gray and you cannot pick it. PadForge's own page [VR Controllers](https://padforge.org/docs/features/vr-controllers/) describes it.
+PadForge has a seventh type, **VR**. It works with SteamVR on the PC that runs PadForge, so the Pi shows it in gray with the words **Needs SteamVR.**, and you cannot pick it. PadForge's own page [VR Controllers](https://padforge.org/docs/features/vr-controllers/) describes it.
 
 ---
 
@@ -68,7 +68,6 @@ A new controller has the preset Xbox Series X|S Controller (Bluetooth). On the c
 | Xbox 360 Controller (Wired), Xbox 360 Controller Type 2 | The wired Xbox 360 controller |
 | Xbox 360 Arcade Stick, Xbox 360 Dance Pad, Xbox 360 Flight Stick, Xbox 360 Guitar Controller v1 and v2, Xbox 360 Racing Wheel v1 and v2 | A wired Xbox 360 controller that tells the game which kind it is. Take one for a game that asks for a guitar or a dance pad. |
 | Xbox One S Controller (Bluetooth): Full | The Xbox One S controller as it is over Bluetooth. Your computer takes it for a plain game controller and not for an Xbox one. |
-| Xbox 360 Wireless Controller | The receiver for wireless Xbox 360 controllers. It needs more connections than the USB port of the Pi has, so take Xbox 360 Controller (Wired). |
 
 Change the preset only when something asks for it. If an older game does not react to the Series controller, try Xbox 360 Controller (Wired).
 
@@ -282,7 +281,7 @@ Steam and games with SDL know these controllers by name. All but the last have n
 | Preset | Motion and trackpads | Good to know |
 |---|---|---|
 | Steam Deck Controller (Composite) | Yes | It has to be the only controller on the cable. Rumble comes back. |
-| Steam Deck Controller | No | A plain gamepad with the USB numbers of a Steam Deck. The rows for its trackpads and its motion reach no game. |
+| Steam Deck Controller | No | A plain gamepad with the USB numbers of a Steam Deck. It has no rows for trackpads, and its motion rows reach no game. |
 | Steam Controller (Composite), Steam Controller (Wired) | Yes | The model of 2015. Take the one with (Composite), which is the complete controller. Programs with SDL read no other. No rumble comes back. |
 | Steam Controller (2026) | Yes | No rumble comes back. |
 | SInput Gamepad | Yes | Rumble comes back, and the game sees the battery of your device. |
@@ -410,7 +409,7 @@ A program can tell controllers apart by their name and by two USB numbers, the v
 
 | Preset | Name that your computer reads |
 |---|---|
-| Xbox presets, except Xbox One S Controller (Bluetooth): Full and Xbox 360 Wireless Controller | Controller |
+| Xbox presets, except Xbox One S Controller (Bluetooth): Full | Controller |
 | DualSense (PS5) and DualSense (PS5): Full | DualSense Wireless Controller |
 | DualSense Edge (PS5) and DualSense Edge (PS5): Full | DualSense Edge Wireless Controller |
 | DualShock 4 presets | Wireless Controller |
@@ -527,7 +526,7 @@ You can set up 16 virtual controllers. The USB port of the Pi holds fewer at a t
 | Keyboard + Mouse, DualShock 4 v2 (CUH-ZCT2): Full, the four Nintendo Switch Joy-Con presets with (L) or (R) in their name | Each counts as two of the seven |
 | Steam Controller (Composite) | Counts as three of the seven |
 
-PadForge changes nothing by itself when one more does not fit. The new controller stays off the cable, and the head of its page says why and what would fit, for example "This controller cannot share the USB cable with the others. It can once it is set to DualSense (PS5)." As soon as there is room, it joins by itself.
+PadForge changes nothing by itself when one more does not fit. The new controller stays off the cable, and the head of its page says why and names a change that makes room, for example "This controller cannot share the USB cable with the others. It can once it is set to DualSense (PS5)." As soon as there is room, it joins by itself.
 
 [Several controllers on one cable](../guides/several-controllers.md) goes through the sets that work.
 

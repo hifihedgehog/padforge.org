@@ -85,10 +85,10 @@ The controller layouts are drawings of real controllers, the same ones as the fl
 | **Switch 2 Pro** | Capture button, C button and two back paddles |
 | **Steam Deck** | Two trackpads and four grips |
 | **Steam Controller** | Two trackpads and two grips |
-| **Touchpad** | One touch surface and a **Click** button |
+| **Touchpad** | A touch surface with a **Click** button |
 | **Browser Gamepad** | A controller that is connected to the phone |
 | **Web Menus** | A controller's Touch Grid menus as tiles |
-| **Build Your Own** | The controls you put on it |
+| **Build Your Own** | Your own controls where you want them |
 
 To change the layout, go back to the first page.
 
@@ -108,7 +108,7 @@ Xbox 360, Xbox Series X|S, DualShock 4 and DualSense come in several colors. Whe
 
 ### Lights on the phone
 
-The DualShock 4 layout draws the lightbar, and the DualSense and DualSense Edge layouts draw the lightbar and the five player lights. The lightbar shows the color, mode or animation that you pick for the phone on the card **Lighting**, under **Lights & Sound** on the controller's page, and never the game's color. The player lights show the number of the virtual controller. [Lighting](../features/lighting.md) explains the card. The other layouts draw no lights.
+The DualShock 4 layout draws the lightbar, and the DualSense and DualSense Edge layouts draw the lightbar, the five player lights and the light of the mute button. The lightbar shows the color, mode or animation that you pick for the phone on the card **Lighting**, under **Lights & Sound** on the controller's page, and never the game's color. The player lights show the number of the virtual controller until you change them. **Player Pattern**, **LED Brightness** and **Mute LED Mode** under [**Indicator LEDs**](../features/lighting.md#indicator-leds-dualsense) work on the phone too. [Lighting](../features/lighting.md) explains the card. The other layouts draw no lights.
 
 ![The DualSense layout on a phone held sideways, with a blue lightbar and the Motion button in the lower right corner](../images/web-controller-dualsense.webp)
 

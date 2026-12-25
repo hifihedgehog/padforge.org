@@ -4929,7 +4929,7 @@
 <p>With <strong>Open for Text Boxes</strong> on, the keyboard opens when focus moves into a text box in a Windows app or a browser, and closes when focus leaves text boxes. Moving from one text box to another opens it again if you closed it in the first. It leaves alone a keyboard that opened another way. A text box is an edit control or a document that is not read-only.</p>
 <p>It is off by default. PadForge learns where focus is through UI Automation, and a focus watcher makes every program that answers UI Automation report each focus change. That costs the browser CPU on every focus change, and Firefox answers through a slow proxy (Mozilla bug 1777875). PadForge listens only while at least one enabled keyboard menu has this on.</p>
 <p>Games draw their own text boxes, which UI Automation cannot see. In a game, open the keyboard with <strong>Opens With</strong>, <a href="#from-a-menu-cell-or-a-macro">from a menu cell or a macro</a>, or with its layer when <strong>Layer Holds the Menu Open</strong> is on.</p>
-<p>When several menus ask for text boxes, the first enabled one in slot order, and in each slot’s menu order, whose layer is open takes it.</p>
+<p>When several menus ask for text boxes, the first enabled one on a controller that is on, in slot order and in each slot’s menu order, whose layer is open takes it.</p>
 <h3 id="layer-and-layer-holds-the-menu-open">Layer and Layer Holds the Menu Open<a class="headerlink" href="#layer-and-layer-holds-the-menu-open" title="Permanent link">¶</a></h3>
 <p>The <strong>Layer</strong> picker works as it does on every <a href="../../guides/menus/#menus-and-shift-layers">menu</a>. <strong>Opens With</strong>, text-box opening and <strong>Open Menu</strong> act only while the menu’s layer is open.</p>
 <p>With <strong>Layer Holds the Menu Open</strong> on and a named layer picked, entering the layer opens the keyboard and leaving it closes the keyboard. The keyboard holds its controllers at rest the moment it opens (see below), which ends a layer held by a button on one of them. A layer that ends within 100 ms of the opening is that, not you leaving it, so the keyboard stays open until it is closed another way.</p>
@@ -4946,6 +4946,7 @@
 <li>The menu is turned off, removed, or switched to another style.</li>
 <li>A <a href="../../guides/remote-link/">Remote Link</a> peer whose devices are restricted starts feeding the slot. A slot such a peer feeds cannot open the keyboard, because the keyboard types on this PC.</li>
 </ul>
+<p>A controller that is turned off cannot open the keyboard. A keyboard that is open when you turn its controller off stays open.</p>
 <hr/>
 <h2 id="the-controller-at-rest">The controller at rest<a class="headerlink" href="#the-controller-at-rest" title="Permanent link">¶</a></h2>
 <p>While the keyboard is open, the controllers that drive its menu drive only the keyboard. Everything else reads them at rest: mapping rows, macros, other menus, touchpad gestures and layer holds, in every slot those controllers feed. A game sees the virtual controller sitting still. Each axis holds at its rest: a gamepad’s sticks centered and triggers released, a mouse’s motion still. An axis with no rest PadForge can name, such as a flight stick’s throttle, holds where it was when the keyboard opened.</p>

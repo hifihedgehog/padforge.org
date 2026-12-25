@@ -149,7 +149,7 @@ This is what **Layout** writes when you pick **Gamepad interface alone**. **Four
 
 A sound package (`.pfsounds`) and an icon package (`.pficons`) are zip files. PadForge reads them where they lie and never unpacks them. A theme (`.pftheme`) is a zip file when it has a picture, and plain JSON when it has only colors. `PadForge.xml` holds a name and a path for each.
 
-The buttons **Add Package…**, **Create Package…** and **Add Theme…** put the file into the program's folder under its own name. If another file has that name, the new one gets ` (2)` after it. If the very same file is there already, PadForge uses that one. **Remove** takes it off the list and leaves the file where it is.
+The buttons **Add Package…**, **Create Package…** and **Add Theme…** put the file into the program's folder under its own name. If another file has that name, the new one gets ` (2)` after it. If the very same file is there already, PadForge uses that one. The X on a theme's tile deletes its file. **Remove** takes a package off the list and leaves the file, and the next start of PadForge deletes every package and theme here that no list and no setting names.
 
 PadForge finds a sound by the name of its package. A sound from a missing package is silent. If the picked theme is missing, the page is **Dark** until the file is back.
 

@@ -34,7 +34,7 @@ What kind of file it is, PadForge reads from its contents. If it cannot use a fi
 
 | Message | When |
 |---|---|
-| *That file is not a PadForge, reWASD, DS4Windows or DSX profile.* | It is something else, such as the `Actions.xml` of DS4Windows, or it is damaged. |
+| *That file is not a PadForge, reWASD, DS4Windows or DSX profile.* | It is something else, or it is damaged. |
 | *That file is not in the reWASD format PadForge reads, schema 3.* | Its `schemaVersion` is not 3. |
 | *That file is too large to be a profile.* | It has more than 16 MB. Or it is a reWASD file with more than 64 shifts, more than 5,000 entries in one table or more than four inputs in one combination. |
 | *That file declares a document type, which a profile never needs, so PadForge did not read it.* | An `.xml` file with a `DOCTYPE` in it. |
@@ -57,7 +57,7 @@ From the top, the window **Import Profile** has:
 | **Partial** | It came across with a difference, or it needs one step from you. The reason says which. |
 | **Skipped** | It did not come across. The reason says why. |
 
-**Clean** is no promise that it works on the Pi. [What needs the PC](#what-needs-the-pc) lists the parts that come across cleanly and then do nothing.
+**Clean** is no promise that it works on the Pi. [What needs the PC](#what-needs-the-pc) lists the parts that need a PC.
 
 The note can say:
 
@@ -133,14 +133,14 @@ Keys in [macros](macros.md#keys-text-and-mouse-steps) need the cable too. They g
 
 ## What needs the PC
 
-The three programs run on the computer that has the game. The Pi does not, so these parts have nothing to work on. The preview counts them as **Clean** all the same.
+The three programs run on the computer that has the game. The Pi does not, so these parts have nothing to work on. The preview counts reWASD's mouse regions, Absolute Mouse and a shift that gives the keyboard back to Windows as **Skipped** and says why. It counts the others as **Clean** all the same.
 
 | In the file | On the Pi |
 |---|---|
 | Programs that a button or the profile starts | Nothing starts. In Windows, a shortcut to a program can have a key combination of its own, and a macro on the Pi can press that. |
 | reWASD's commands that log off, shut down, restart or put the PC to sleep | Nothing happens. |
 | reWASD's command that shows its window | Nothing happens. |
-| reWASD's mouse regions | The pointer moves over the whole screen. |
+| reWASD's mouse regions | The pointer moves over the whole screen. The preview says *A virtual mouse moves the pointer. It cannot put it in a place or keep it in an area.* |
 | The touchpad as Absolute Mouse, from DS4Windows | The pointer stands still. [Three steps](starter-profiles.md#the-stick-moves-the-pointer) let a finger move it as on a laptop. |
 | The mute light that follows the PC's microphone, from DSX | It follows a [sound device of the Pi](../features/lighting.md#indicator-leds-dualsense). |
 
@@ -152,7 +152,7 @@ Some settings are not needed. reWASD can hide your controller from games and hol
 
 A reWASD config can turn a keyboard and a mouse into a controller. Plug both into the Pi, not into your computer. The profile takes every keyboard and mouse at the Pi by itself, as **All Keyboards (Merged)** and **All Mice (Merged)**, so there is nothing to click on **Devices**.
 
-On the PC, a key that the config did not map still typed. Here it does nothing, because only what the profile maps goes to your computer. The same is true in a shift that gives the keyboard or the mouse back to Windows: while it is on, they do nothing. If you want to type during a game, leave a second keyboard at the computer. Or give the keys you need [rows of their own](../features/mappings.md#keyboard-and-mouse-rows) on a **Keyboard + Mouse** controller, if the cable has room for it.
+On the PC, a key that the config did not map still typed. Here it does nothing, because only what the profile maps goes to your computer. The same is true in a shift that gives the keyboard or the mouse back to Windows: while it is on, they do nothing. The preview says *What is connected to this device reaches the computer only where it is mapped.* If you want to type during a game, leave a second keyboard at the computer. Or give the keys you need [rows of their own](../features/mappings.md#keyboard-and-mouse-rows) on a **Keyboard + Mouse** controller, if the cable has room for it.
 
 A macro whose name starts with *Block* kept a key from Windows. You can delete it.
 
@@ -184,7 +184,7 @@ A macro whose name starts with *Block* kept a key from Windows. You can delete i
 | Buttons, keys and macros | Rows, or macros. `HoldMacro` and `RepeatMacro` repeat while the button is held. |
 | Extras | Rumble and a light color while the control is held |
 | Shift modifiers | One layer for each button that shifts, held. Its name is *Shift* and the button. |
-| Special actions | Only Disconnect Controller. [Read on](#special-actions-of-ds4windows) for the others. |
+| Special actions | Disconnect Controller comes across by itself. The others need [one more file](#special-actions-of-ds4windows). |
 | Gyro | Mouse, Mouse Joystick, Controls, Directional Swipe, and Passthru to a DualShock 4 output |
 | Touchpad | Mouse with its click regions, Mouse Joystick, and Passthru to a DualShock 4 output. Trackball mode is the touchpad's **Momentum**. PS and a touch turn the pointer off and on. |
 | Light bar | One color, the rainbow, or the battery light |
@@ -195,12 +195,14 @@ A macro whose name starts with *Block* kept a key from Windows. You can delete i
 
 ### Special actions of DS4Windows
 
-DS4Windows keeps its special actions in one file for all profiles, `Actions.xml`, a folder above `Profiles`. The page gets the profile alone, so PadForge never sees that file. Each special action reads **Skipped**, with *This profile names a special action missing from Actions.xml beside its Profiles folder*. Disconnect Controller comes across without the file.
+DS4Windows keeps its special actions in one file for all profiles, `Actions.xml`, in the folder above `Profiles`. Give the Pi that file first:
 
-There are two ways to get them back:
+1. Import `Actions.xml` like a profile. The page says *PadForge has read the special actions. Now import the profile that uses them.*
+2. Import the profile.
 
-- Build the few you use as [macros](macros.md).
-- Import the profile in PadForge on the PC, which finds `Actions.xml` where it is. Then press **More** on the new card there, pick **Export…**, and give the `.pfprofile` file to the Pi.
+You can also pick or drop both files together, and PadForge reads `Actions.xml` first. The Pi keeps the file for the profiles that follow, until it restarts.
+
+Without the file, each special action reads **Skipped**, with *This profile uses a special action from DS4Windows’ Actions.xml* and its name. Disconnect Controller comes across without it.
 
 ---
 
@@ -242,7 +244,7 @@ The preview gives each reason in full. The table has those that leave something 
 | *A macro cannot press …. A row under Mappings can.* | Add the row in **Mappings**. |
 | *These did not come across. Set them under Motion & Touch.* | Set scrolling and tapping of the touchpad there. |
 | *Steering wheel emulation did not come across. …* | Map the wheel in **Mappings**. |
-| *This profile names a special action missing from Actions.xml …* | See [Special actions of DS4Windows](#special-actions-of-ds4windows). |
+| *This profile uses a special action from DS4Windows’ Actions.xml: … Import that file first, then this profile.* | See [Special actions of DS4Windows](#special-actions-of-ds4windows). |
 | *DSX gives no unit for this, so PadForge uses its own.* | Try the speed or the strength, and change it on the controller's page. |
 | *DSX does not publish which way its motion axes turn. …* | If a direction is the wrong way round, turn on **Invert** for its row. |
 | *DSX does not publish how its turbo times each press, …* | Change the **Interval** of the macro if the turbo is too fast or too slow. |

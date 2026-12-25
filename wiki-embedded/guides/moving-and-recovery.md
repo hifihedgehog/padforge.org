@@ -86,7 +86,7 @@ Each button turns orange once the Pi has heard it. After a wrong one, begin agai
 |---|---|
 | No button turns orange | Take another controller. PadForge has to know it as a gamepad with a View and a Menu button. |
 | *Find the access code in Settings in a browser that is already signed in, or on a display connected to the device PadForge runs on.* | If this comes in place of the six buttons, a display at the Pi is on. Pick **Show the Access Code** there, or unplug the display. |
-| *The engine is stopped, so no controller works.* | Unplug the Pi and plug it in again. PadForge's engine starts with it, unless **Auto-Start Engine on Launch** is off in **Settings**. Then only the next two ways are left. |
+| *The engine is stopped, so no controller works.* | **Show the Access Code** starts a stopped engine. If this line comes all the same, load the page again and press the button once more. If that does not help, unplug the Pi and plug it in again. |
 | *PadForge is busy. Try again in a moment.* | Too many browsers ask at once. Close the page in the others and wait ten seconds. |
 
 ### Over SSH

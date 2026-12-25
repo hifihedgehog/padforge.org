@@ -310,7 +310,6 @@ PadForge lights more than a thousand keyboards, mice, headsets, mousepads, monit
 | Keyboard of Rock Band 3 for the PlayStation 3 or the Wii | Leave its receiver out, and connect the keyboard's MIDI jack with a USB MIDI cable. |
 | MOGA controllers in Mode A | Switch to Mode B, if the controller has it. |
 | Zeemote JS1, Chainpus BGP100, the Phonejoy controllers of 2011 | There is no way. They use an old kind of Bluetooth connection that the Pi has no reader for. |
-| Copies of the Xbox 360 wireless receiver that have the USB number `05C6:9244` | They get no row. Use a receiver by Microsoft. |
 
 ---
 

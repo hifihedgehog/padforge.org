@@ -145,7 +145,8 @@ A check asks `api.github.com`, and the file comes from `github.com` and its down
 | *The download did not match the checksum GitHub published for it, so PadForge did not install it.* | The file was damaged on its way. Press **Install and Restart** to download it again. |
 | *PadForge could not install the update: The download stopped responding.* | Nothing arrived for 60 seconds. Press **Install and Restart** again. |
 | *PadForge could not install the update: The download is a different build from the one this update names.* | The version was being replaced on GitHub. Press **Check Now** and install it then. |
-| *PadForge could not install the update:* and another reason | The version you have goes on running. The reasons of the Pi's installer are in English in every language. |
+| *PadForge could not install the update: This device’s storage is full.* | There is no room on the card for the update. Over SSH you can make some, or [write a larger card](../guides/moving-and-recovery.md#a-new-card-with-the-old-settings). |
+| *PadForge could not install the update:* and another reason | The version you have goes on running. |
 | *The update to PadForge 7.0.1 did not finish installing. Install it from Settings to try again.* | The power went, or the installer ended with an error. The old version runs. |
 
 What the last installation did is in a file on the Pi, which you can read over SSH:

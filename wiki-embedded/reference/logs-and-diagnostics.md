@@ -334,11 +334,11 @@ The sets in this table work with controllers, PCs and files that they make up. T
 Leave the others alone on a Pi that somebody uses:
 
 - `--cross`, `--kbm`, `--room`, `--pages`, and `--screenlink` with the path of SDL's library start PadForge's services a second time, and so does that path as the first argument. They use settings of their own. Stop PadForge first with `sudo systemctl stop padforge-embedded`.
-- `--wifi` checks the setup at the display. It writes [the file of your computer's keyboard layout](settings-and-files.md#keyboard-layoutjson) and leaves the US layout in it. Name another settings file first: `PADFORGE_SETTINGS_FILE=/tmp/check/PadForge.xml`, in a folder that exists.
+- `--wifi` checks the setup at the display. It works with a settings file of its own, so your keyboard layout stays as it is.
 - `--pair` takes a message bus of its own.
 - `--sound`, `--peer-sound`, `--cards`, `--capture`, `--outputs`, `--host-sound`, `--show`, `--hid`, `--screen`, `--serial`, `--apex4`, `--presets` and `--link` need a real sound card, display or device, or a stand-in for one. Some of them play a sound or write to the device. Stop PadForge before `--show`, because [two decoders at once can stop the Pi](video-decoder-internals.md#trying-the-decoders-by-themselves).
 
-The first lines of each file in `tools/box/corecheck` say what a set does and what it takes. [Build and Publish](build-and-publish.md#the-programs-own-checks) shows how to run them on a computer.
+`CoreCheck --help` lists all of them. The first lines of each file in `tools/box/corecheck` say what a set does and what it takes. [Build and Publish](build-and-publish.md#the-programs-own-checks) shows how to run them on a computer.
 
 ## What has been tried
 

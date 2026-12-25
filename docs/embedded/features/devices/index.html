@@ -5081,7 +5081,7 @@
 <figure class="pf-figure pf-figure--window" style="--ratio: 1.6000; --most: 1152px; --shot: 2880"><a aria-label="Open the picture: Three devices are picked in the list. The panel shows their tiles, three devices selected, the chips beside Used By, and the buttons Hide from List, Copy Details and Remove Devices" class="pf-zoom" href="../../images/devices-several.webp"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../../images/devices-several-800.avif 800w, ../../images/devices-several-1600.avif 1600w" type="image/avif"/><img alt="" decoding="async" height="1800" loading="lazy" src="../../images/devices-several.webp" width="2880"/></picture></a><figcaption>Three devices are picked in the list. The panel shows their tiles, three devices selected, the chips beside Used By, and the buttons Hide from List, Copy Details and Remove Devices</figcaption></figure>
 <p>With more than one row picked, the panel has one card for all of them.</p>
 <ul>
-<li>A chip beside <strong>Used By</strong> is filled when all of the devices are on that virtual controller, and has an orange edge when some are. A click puts all of them on it. A click on a filled chip takes all of them off.</li>
+<li>A chip beside <strong>Used By</strong> is filled when all of the devices are on that virtual controller, and has an orange edge when some are. A click puts all of them on it. A click on a filled chip takes all of them off, after a question.</li>
 <li><strong>Hide from List</strong> and <strong>Show in List</strong> move all of them.</li>
 <li><strong>Copy Details</strong> copies the details of each, one after the other.</li>
 <li><strong>Remove Devices</strong> asks once and removes all of them.</li>
@@ -5093,7 +5093,7 @@
 <p>The panel begins with a picture of the device, gray while it is not connected, and its name and type. For some devices a line says more, for example which controller is in a port of a <a href="../bliss-box/">Bliss-Box</a> or whether <a href="../twitch-chat/">Twitch Chat</a> is being read.</p>
 <p><strong>Test Rumble</strong> makes the controller rumble, so that you can tell which of two you have in your hand. A device without rumble has no such button.</p>
 <h3 id="used-by">Used By<a class="headerlink" href="#used-by" title="Permanent link">¶</a></h3>
-<p>Each virtual controller has a chip here with its type and number, such as <code>PlayStation #1</code>. Click a chip to put the device on that virtual controller, and click it again to take the device off. A lit chip means that it is on. More than one can be lit. See <a href="#assigning-devices-to-controllers">Assigning devices to controllers</a>.</p>
+<p>Each virtual controller has a chip here with its type and number, such as <code>PlayStation #1</code>. Click a chip to put the device on that virtual controller, and click a lit chip to take the device off. PadForge then asks first, and <strong>Unassign</strong> goes on. A lit chip means that the device is on. More than one can be lit. See <a href="#assigning-devices-to-controllers">Assigning devices to controllers</a>.</p>
 <h3 id="test-inputs">Test Inputs<a class="headerlink" href="#test-inputs" title="Permanent link">¶</a></h3>
 <p><strong>Test Inputs</strong> shows what the device sends at this moment, before any mapping. A gamepad shows its two sticks, its triggers in percent and the names of the buttons that you hold. The names are those of an Xbox controller, so Cross on a PlayStation controller shows as <strong>A</strong>. <strong>More</strong> opens every axis, button and sensor under it. Any other device shows all of that right away. <a href="#raw-input">Raw input</a> explains the numbers.</p>
 <p>This is the first place to look when something does not work. If a button does nothing here, the fault is in the controller, its cable or its layout. If it does something here and nothing in the game, look at <a href="../mappings/">Mappings</a>.</p>
@@ -5266,6 +5266,10 @@
 <td><code>5.5</code> and <code>3.72</code></td>
 </tr>
 <tr>
+<td>Xbox controllers over Bluetooth</td>
+<td><code>5.23.6.0</code></td>
+</tr>
+<tr>
 <td>All others</td>
 <td>The bare number, such as <code>0x0123</code></td>
 </tr>
@@ -5295,7 +5299,7 @@
 <p><strong>Use It</strong> on a row and <strong>New Controller</strong> in the panel open the choice of controller types. Pick one, and PadForge creates a virtual controller of that type with this device on it. Both are missing once you have 16 virtual controllers.</p>
 <h3 id="what-happens-on-assignment">What happens on assignment<a class="headerlink" href="#what-happens-on-assignment" title="Permanent link">¶</a></h3>
 <p>A gamepad works at once, because PadForge knows its layout and fills in the mappings. A joystick, a wheel, a keyboard or a mouse starts without mappings, and you make them yourself. <a href="../mappings/#auto-mapping">Auto-mapping</a> has the few exceptions.</p>
-<p>When you take a device off a virtual controller, its mappings there are gone. Put it back, and it starts over.</p>
+<p>When you take a device off a virtual controller, PadForge asks first, because its mappings there are gone then. Put it back, and it starts over.</p>
 <p>For a controller that is new to PadForge, <a href="../home/#the-offer">Home</a> asks what games should see, so you can do the first assignment there.</p>
 <hr/>
 <h2 id="multi-controller-assignment">Multi-controller assignment<a class="headerlink" href="#multi-controller-assignment" title="Permanent link">¶</a></h2>

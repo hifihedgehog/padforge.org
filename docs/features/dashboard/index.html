@@ -5019,7 +5019,7 @@
 <tbody>
 <tr>
 <td><strong>Flame</strong></td>
-<td>Starts and stops the engine. Its tooltip reads “Engine running. Click to stop.”, “Engine idle. Click to stop.”, “Engine stopped. Click to start.” or “Stopping…”.</td>
+<td>Starts and stops the engine. Its tooltip reads “Engine running. Click to stop.”, “Engine idle. Click to stop.”, “Engine stopped. Click to start.” or “Stopping…”. A click while it reads “Stopping…” starts the engine again once the stop is through.</td>
 </tr>
 <tr>
 <td><strong>State</strong></td>
@@ -5345,7 +5345,7 @@
 <h3 id="remote-link">Remote Link<a class="headerlink" href="#remote-link" title="Permanent link">¶</a></h3>
 <p>The page’s switch is <strong>Enable Remote Link Server</strong>. <strong>Paired PCs</strong> lists your pairings, each with <strong>Pair / Connect</strong>, <strong>Watch</strong>, <strong>Assign Shared Devices</strong>, <strong>Rename</strong>, <strong>Revoke</strong> and <strong>Allow Remote Assignment Changes</strong>, plus <strong>Revoke All</strong>. <strong>Pair Another PC</strong> lists unpaired PCs nearby and shows <strong>This PC’s Code</strong> with <strong>Copy</strong>. <strong>More</strong> holds <strong>Auto-Reconnect</strong>, <strong>Remote Link Port</strong> (default <code>27500</code>), <strong>Pairing Identity</strong> (Secure: This PC Only, Portable: Password Protected, Portable: No Password) and <strong>Connect by Address</strong>. See <a href="../../guides/remote-link/">Remote Link</a>.</p>
 <h3 id="motion-server">Motion Server<a class="headerlink" href="#motion-server" title="Permanent link">¶</a></h3>
-<p>The page’s switch is <strong>Enable DSU Motion Server (CemuHook Motion Provider Protocol)</strong>. <strong>More</strong> holds <strong>Motion Server Port</strong>, default <code>26760</code>. The DSU protocol has 4 slots, so only the first 4 virtual controllers send motion. See <a href="../../reference/dsu-motion-server/">DSU Motion Server</a>.</p>
+<p>The page’s switch is <strong>Enable DSU Motion Server (CemuHook Motion Provider Protocol)</strong>. <strong>More</strong> holds <strong>Motion Server Port</strong>, default <code>26760</code>. The DSU protocol has 4 slots, so only the first 4 virtual controllers you added send motion. See <a href="../../reference/dsu-motion-server/">DSU Motion Server</a>.</p>
 <h3 id="game-mods">Game Mods<a class="headerlink" href="#game-mods" title="Permanent link">¶</a></h3>
 <p>The page’s switch is <strong>Accept DSX Game Mods</strong>. It listens only while the engine runs. <strong>More</strong> holds <strong>Game Mod Port</strong> (default <code>6969</code>, the port DSX and the mods use) and <strong>Run a DSX.exe Stand-In</strong>, for mods that stay silent unless a program named DSX is running. While the server listens, PadForge writes its port where the mods look for it. See <a href="../game-mods/">Game Mods</a>.</p>
 <h3 id="overlays">Overlays<a class="headerlink" href="#overlays" title="Permanent link">¶</a></h3>

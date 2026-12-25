@@ -56,7 +56,7 @@ A device with one touchpad also has parts of the pad as inputs of their own. **T
 A device with two touchpads shows the number of the pad before a gesture or a stick, as in **Touchpad 2: Swipe Up**.
 
 !!! note "The Pi cannot place the pointer"
-    PadForge on Windows can put the pointer where your finger is on the pad. The Pi sends movements like any mouse, so its card has no settings for that. **Touchpad 1 Pointer X** and **Touchpad 1 Pointer Y** are in the list all the same. On **Mouse X** and **Mouse Y** they do nothing.
+    PadForge on Windows can put the pointer where your finger is on the pad. The Pi sends movements like any mouse, so its card has no settings for that, and the rows **Mouse X** and **Mouse Y** do not offer **Touchpad 1 Pointer X** and **Touchpad 1 Pointer Y**.
 
 ---
 
@@ -103,7 +103,7 @@ With **Simple**, the pointer goes as far as the finger, at any speed. **Trackpad
 |---|---|---|---|
 | **Speed Threshold** | 20 to 600 mm/s | 130 | From this speed on, the pointer goes farther. With **Trackpad** only. |
 | **Pad Width** | 20 to 150 mm | 69 | The real width of your pad. PadForge works out the finger's speed from it. With a number that is too large, the pointer speeds up too early. With **Trackpad** only. |
-| **Acceleration** | 0 to 5 | 0 | Strengthens fast movements. Even 5 adds only a few percent to a quick slide. If you want a pointer that speeds up, pick **Trackpad**. With **Simple** only. |
+| **Acceleration** | 0 to 5 | 0 | A fast finger moves the pointer farther. At 1 a quick flick goes twice as far, at 5 six times. With **Simple** only. |
 
 ### Momentum
 
@@ -227,7 +227,7 @@ How long a gesture lasts:
 
 The swipes and taps of one finger on **Touchpad 1** are also there as **(Left Half)** and **(Right Half)**. The half where the finger landed counts.
 
-With **8-Way Swipes (Adds Diagonals)** on, swipe straight when you use two or more fingers. A slanted one then does nothing.
+The diagonals are for one finger. A slanted swipe with two or more fingers counts for the nearest of the four directions.
 
 The limits stand under their switches:
 
@@ -254,7 +254,7 @@ The limits stand under their switches:
 ![The window Record a Gesture with an S drawn on its surface, the line Drawing… with 1 / 3 samples, and S Shape in the field Name](../images/touchpad-recorder.webp)
 
 1. Turn on **Enable Gestures on This Touchpad**, open **Custom Gestures** and click **+ Record New Gesture**.
-2. Draw the gesture on the controller's touchpad. The window shows the stroke as you draw. Use one finger or more, but the same number each time. A tap is not enough.
+2. Draw the gesture on the controller's touchpad. The window shows the stroke as you draw. Use one finger or more, but the same number each time. With another number the window says "Finger count changed. Samples cleared." and starts over. A tap is not enough.
 3. Draw it again until the window says "All samples captured. Name the gesture and click Save."
 4. Type a **Name** and click **Save**.
 

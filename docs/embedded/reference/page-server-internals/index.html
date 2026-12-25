@@ -4546,7 +4546,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>A picture under <code>/picture/</code> or <code>/theme-picture/</code> may stay in the browser for a year, since its address never shows another one. Art and models may stay for an hour. The page’s own files go out with <code>no-cache</code>, so the browser fetches them again at each load. <code>/words.js</code>, transfers and every refusal are <code>no-store</code>.</p>
+<p>A picture under <code>/picture/</code> or <code>/theme-picture/</code> may stay in the browser for a year, since its address never shows another one. Art and models may stay for an hour. The page’s own files go out with <code>no-cache</code> and an <code>ETag</code>, a hash of their bytes. So the browser asks for each of them at every load, and one that it has already gets the answer 304 without a body. <code>/words.js</code>, transfers and every refusal are <code>no-store</code>.</p>
 <h2 id="signing-in">Signing in<a class="headerlink" href="#signing-in" title="Permanent link">¶</a></h2>
 <h3 id="the-code">The code<a class="headerlink" href="#the-code" title="Permanent link">¶</a></h3>
 <p>The access code has eight random digits. The program makes it at its first start and keeps it in <code>box.json</code>. It counts only when the request’s <code>Host</code> is an IPv4 address, the Pi’s own name, a name that ends in <code>.local</code>, or <code>localhost</code>. At any other name the page says where to open it instead.</p>
@@ -4569,7 +4569,7 @@
 <li><code>AtBox.cs</code> looks at the controllers every 10 ms. It takes only those on a USB cable at the Pi that may also move the display’s pages. A wrong button starts the row over.</li>
 <li>Once the six were pressed in order, the next answer sets the cookie and brings the code.</li>
 </ol>
-<p>An ask lives for two minutes and ends when its page is silent for 10 seconds. Eight browsers can ask at once, two of them from one address. While a display at the Pi is lit the buttons count for nothing, since the display shows the code itself. While the engine is stopped no controller is read.</p>
+<p>An ask lives for two minutes and ends when its page is silent for 10 seconds. Eight browsers can ask at once, two of them from one address. While a display at the Pi is lit the buttons count for nothing, since the display shows the code itself. The engine reads the controllers, so an ask starts one that is stopped, and it stays on after that. If it does not run within 10 seconds, the page says that it is stopped.</p>
 <h3 id="the-state-file">The state file<a class="headerlink" href="#the-state-file" title="Permanent link">¶</a></h3>
 <p><code>box.json</code> holds the code, the cookie’s key, whether the code has been used, the mark of the last join, the first browser’s language and the time zone of the browser that opened the page last. The program writes a second file, waits until it is on the card, and renames it, so a power cut leaves the old file or the new one. <a href="../settings-and-files/">Settings and Files</a> lists the rest of the folder.</p>
 <h2 id="the-socket">The socket<a class="headerlink" href="#the-socket" title="Permanent link">¶</a></h2>

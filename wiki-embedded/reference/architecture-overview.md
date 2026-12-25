@@ -11,27 +11,33 @@ A path begins at the root of the repository. One that begins with `PadForge.App/
 ```mermaid
 graph TB
     PADS[controllers]
-    HID["Linux kernel<br/>hidraw nodes, input events, USB devices"]
-    subgraph "PadForge"
-        SDL["SDL and the readers around it"]
-        LOOP["input loop<br/>1,000 passes a second"]
-        HM["HIDMaestro's emulated USB devices"]
-        MODEL["model thread<br/>settings, view models"]
-        PAGE["page server"]
-        SCREEN["display"]
+    subgraph KIN["Linux kernel"]
+        HID["hidraw nodes, input events,<br/>USB devices"]
     end
-    BRIDGE["the bridge, usbip-gadget<br/>a thread for each endpoint"]
-    RAW["Linux kernel<br/>Raw Gadget"]
+    subgraph "CoreCheck"
+        SDL["SDL and the readers<br/>around it"]
+        LOOP["input loop<br/>1,000 passes a second"]
+        HM["HIDMaestro's emulated<br/>USB devices"]
+        MODEL["model thread<br/>settings, view models"]
+        PAGE[page server]
+        SCREEN[display]
+    end
+    subgraph "usbip-gadget"
+        THREADS["a thread for<br/>each endpoint"]
+    end
+    subgraph KOUT["Linux kernel"]
+        RAW[Raw Gadget]
+    end
     PC[your computer]
     BROWSER["browser, port 8088"]
-    HDMI["screen at the HDMI port"]
+    HDMI["screen at the<br/>HDMI port"]
 
     PADS <-->|"USB, Bluetooth, radio adapter"| HID
     HID <--> SDL
     SDL <--> LOOP
     LOOP <--> HM
-    HM <-->|"USB/IP on a Unix socket"| BRIDGE
-    BRIDGE <--> RAW
+    HM <-->|"USB/IP on a Unix socket"| THREADS
+    THREADS <--> RAW
     RAW <-->|USB cable| PC
     MODEL --> PAGE
     MODEL --> SCREEN
@@ -158,7 +164,7 @@ Step 3 may take two minutes. If PadForge's services do not run by then, the prog
 
 At `SIGTERM` the page server stops first, then the display. Then PadForge closes as its window would on Windows: it saves its settings and stops the engine, which takes the virtual controllers off your computer. The program waits up to 35 seconds for that, and the unit allows 40.
 
-If the program ends with an error, systemd starts it again after 3 seconds. If only the bridge ends, the program starts it again after 1 second. When it ends for the sixth time within a minute, the port stays empty until a controller joins, leaves or changes.
+If the program ends with an error, systemd starts it again after 3 seconds. If only the bridge ends, the program starts it again after 1 second. After five such ends in a row it tries once a minute.
 
 ## What is PadForge's and what is the Pi's own
 

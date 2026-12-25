@@ -127,9 +127,9 @@ PadForge builds the reports for these wheels itself:
 
 A force is sent when it changes, and the wheel holds it until the next one. The rotation range, the auto-center strength and the shift lights are sent when they change too. When a wheel refuses a report, PadForge waits 100 ms and then sends the wheel its whole state again.
 
-SDL names a wheel by its event node. `HidrawOf` in `BoundaryHidWrite.cs` follows `/sys/class/input/eventN/device/device/hidraw` to the hidraw node of the same device. The Pi's kernel has no driver of its own for the Fanatec and Thrustmaster wheels in the table, nor for Fanatec's pedals. SDL then sees no force feedback on them, and PadForge leaves such a device out. So `sdlbox.c` reports rumble for each of them.
+SDL names a wheel by its event node. `HidrawOf` in `BoundaryHidWrite.cs` follows `/sys/class/input/eventN/device/device/hidraw` to the hidraw node of the same device. The Pi's kernel has no driver of its own for the Fanatec and Thrustmaster wheels in the table, nor for Fanatec's pedals. SDL then sees no force feedback on them, and PadForge leaves such a device out. So `sdlbox.c` reports rumble for each of them. The kernel has no force feedback for the G923 either, nor for a G29 with its switch at PS4. PadForge knows both by their IDs and drives them without that report.
 
-Some wheels in the table still get nothing from the Pi. The T248, TX, TS-XW and TS-PC start in a mode that the kernel's `hid-thrustmaster` does not switch. The kernel has no force feedback for the G923, nor for a G29 with its switch at PS4, and `sdlbox.c` reports no rumble for them. [Wheels](../features/wheel.md#supported-wheels) lists what works.
+Some wheels in the table still get nothing from the Pi. The T248, TX, TS-XW and TS-PC start in a mode that the kernel's `hid-thrustmaster` does not switch. [Wheels](../features/wheel.md#supported-wheels) lists what works.
 
 ### Opening a wheel
 

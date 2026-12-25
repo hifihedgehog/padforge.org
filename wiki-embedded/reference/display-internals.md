@@ -230,7 +230,7 @@ A page stands on a background of its own, on the last picture darkened, or as a 
 
 ### The first page
 
-It lists the paired PCs, each with **Offline**, **Connected** or **Needs PadForge 7**. The pick begins at the PC that was watched last, or at the first one that is connected. Below stand the rows of the page groups. At the right is the address of PadForge's page, as text and as a QR code for a phone. Until the access code has opened the page once or a PC is paired, the code stands there too and is part of the QR code. If PadForge's engine is stopped, the rows are gone, and a line says to start it in a browser.
+It lists the paired PCs, each with **Offline**, **Connected** or **Needs PadForge 7**. The pick begins at the PC that was watched last, or at the first one that is connected. Below stand the rows of the page groups. At the right is the address of PadForge's page, as text and as a QR code for a phone. Until the access code has opened the page once or a PC is paired, the code stands there too and is part of the QR code. While the Pi has no network, both stay away. A PC that has just been paired joins the list once it is connected or the attempt to connect is over. If PadForge's engine is stopped, a line says to start it in a browser. The rows of the page groups stay, and a keyboard or a finger picks them.
 
 ### A PC's picture
 
@@ -246,7 +246,7 @@ A page group is an `IScreenPart`. It adds rows to the first page, can come up by
 
 | Group | Its row on the first page | Comes up by itself |
 |---|---|---|
-| Pairing | **Pair Another Device** | For a pairing question, also over another group's page |
+| Pairing | **Pair a Device**, and **Pair Another Device** once one is paired | For a pairing question, also over another group's page |
 | Wi-Fi | **Wi-Fi** | On a Pi without a network |
 | Access code | **Show the Access Code** | Never |
 | Settings | **Settings** | Never |

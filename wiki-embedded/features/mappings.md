@@ -49,7 +49,7 @@ An open row has a line for each of its sources. All lines are alike, the first o
 | **Device** | The device of the input, with a light that is lit while the device sends. A source without an input reads **Unassigned**. A device that is away is dimmed, and the source keeps its settings. |
 | **Mode** | How the source is read. See [Source kinds](#source-kinds). |
 | **Source** | The input itself, with **Record** and **Clear** beside the picker. A mode with keys of its own shows **Up** and **Down** or **Modifier** here instead. |
-| **Invert**, **Half**, **Bidirectional** | Three switches, each with a reset. A dimmed one does nothing for this source. See [Modifiers](#modifiers). |
+| **Invert**, **Half**, **Bidirectional** | Three switches, each with a reset. The row does not read a dimmed one from this source. See [Modifiers](#modifiers). |
 | **Remove** | Takes the source off the row |
 
 Under each line stands what the source can be tuned by: the settings of its mode, its [own options](#per-source-options) and the [shaping rows](#source-shaping).
@@ -76,12 +76,12 @@ PadForge listens to every connected device of the virtual controller, and the fi
 |---|---|
 | Button, key, D-pad, MIDI note | At the first press |
 | Stick, trigger or another axis | When it has moved by more than a quarter of its range and stays there for about a tenth of a second |
-| Mouse | At a quick movement. One notch of the wheel is too little. |
+| Mouse | At a quick movement, or at one notch of the wheel |
 | Key of an [analog keyboard](analog-keyboards.md) | At half of its travel |
 | MIDI control | When it has moved by more than 10 of its 127 steps |
 | Touch gesture | When the finger lifts, and only for gestures that are turned on in **Motion & Touch** |
 
-Without an input, the recording ends after 10 seconds and changes nothing. **Stop** ends it earlier, and so does a second click on the same control or cell. In the picture, a click beside the controller ends it too.
+Without an input, the recording ends after 10 seconds and changes nothing. The page then says that it timed out. **Stop** ends it earlier, and so does a second click on the same control or cell. If you pick an input from the list or press **Clear** meanwhile, the recording ends and your pick stays. In the picture, a click beside the controller ends it too.
 
 A recording also sets the switches:
 
@@ -151,7 +151,7 @@ Open a row and click **Add Source**. The new line works like the first one. A ro
 | **Mode** | How the source is read. See [Source kinds](#source-kinds). | **Direct** |
 | **Invert**, **Half**, **Bidirectional**, **Flip Output** | See [Modifiers](#modifiers) | Off |
 | **Axis-to-Button Deadzone** | How far the input moves before a button presses. See [Axis-to-Button Deadzone](#axis-to-button-deadzone). | 1 to 100%, 50% |
-| **Acceleration** | Strengthens fast movement: the value is multiplied by 1 plus this number times the value. 0 changes nothing. It acts on sticks, triggers, other axes and the gyro's turning sources, and on a touchpad finger on the scroll rows alone. It does not change when a button or a key presses. | 0 to 5, 0 |
+| **Acceleration** | Strengthens fast movement: the value is multiplied by 1 plus this number times the value. 0 changes nothing. It shows on sticks, triggers, other axes and the gyro's turning sources, on a touchpad finger on the scroll rows alone, and on a button or key row in **Rapid Trigger** alone. A fast turn on **Mouse X** or **Mouse Y** has no upper end. | 0 to 5, 0 |
 | **Moves Relatively** | For a trackball or a spinner that reports itself as a joystick. Leave it off on sticks, triggers and pedals. See [Mouse Steering](mouse-steering.md#a-trackball-or-a-spinner). | Off |
 | **Sensitivity** | Multiplies the source. Only the sources in the next table have it. | 1.0 |
 
@@ -167,7 +167,7 @@ Sticks and triggers have no **Sensitivity** here. Bend them on the cards in **St
 
 ### Direction badges
 
-A button on a stick row pushes the stick to one side. On Xbox and PlayStation controllers, and on the [motion rows](#motion-pitch-yaw-and-roll), a badge beside the device's name shows which:
+A button, a MIDI note or one step of a MIDI knob on a stick row pushes the stick to one side. On Xbox and PlayStation controllers, and on the [motion rows](#motion-pitch-yaw-and-roll), a badge beside the device's name shows which:
 
 - `→ +` pushes right on X and down on Y.
 - `← −` pushes left on X and up on Y.
@@ -418,7 +418,7 @@ Turns the value around: up becomes down, and a trigger at rest reads as pulled. 
 
 Reads one side of the center only: right on X and down on Y, or left and up with **Invert** turned on. Use it to put the two sides of a stick on two buttons, and to pull a trigger with a stick. Without **Half**, a stick on a trigger row rests at half a pull.
 
-On the gyro's turning sources (**Pitch**, **Yaw**, **Roll** and **Horizontal**) it acts on button rows alone. It counts one direction there: the front going up, a turn to the left or a lean to the right. **Invert** picks the other one. On a touchpad finger's X, Y and pressure **Half** does nothing.
+On the gyro's turning sources (**Pitch**, **Yaw**, **Roll** and **Horizontal**) it acts on button rows alone. It counts one direction there: the front going up, a turn to the left or a lean to the right. **Invert** picks the other one. On a touchpad finger's X, Y and pressure **Half** is dimmed.
 
 ### Bidirectional
 
@@ -464,11 +464,11 @@ A source can have a curve and a deadzone of its own. They act on this one source
 | **Only While** | The source counts only while this input is pressed too. An axis counts past half. | Set by an import |
 | **And While** | A second input that has to be pressed | Set by an import |
 
-The five shaping rows stand on every source that can take **Half**, except the tilt sources. On the stick and trigger rows of an Xbox or PlayStation controller they show only when one of them holds a value, because the cards in **Sticks & Triggers** do the same there. They do not change when a button or a key presses, and they do nothing on **Mouse Motion**, on a touchpad's pressure and on a finger that moves **Mouse X** or **Mouse Y**.
+A source shows the shaping rows that its row reads. A button or key row asks only whether the input is past its deadzone, so it has them in **Rapid Trigger** alone. A finger that moves **Mouse X** or **Mouse Y** has none. On the stick and trigger rows of an Xbox or PlayStation controller they show only when one of them holds a value, because the cards in **Sticks & Triggers** do the same there.
 
 **Only While** and **And While** show only where an [import](../guides/profile-import.md) set them. **Change Input** puts another input there, and the reset takes the condition away.
 
-PadForge applies the shape with its inner deadzone and outer range first, then the curve, then the anti-deadzone. A shape acts on sticks, triggers, other axes and the travel sources, and only while **Half** is off. Elsewhere leave it **Off**, or **Outer Range** stops working too.
+PadForge applies the shape with its inner deadzone and outer range first, then the curve, then the anti-deadzone. **Deadzone Shape** and **Inner Deadzone** show on sticks, triggers, other axes and the travel sources while **Half** is off. A value that a row does not read is kept, and it shows again on a row that reads it.
 
 ## Shift layers
 
@@ -744,9 +744,6 @@ What to put on the mouse rows:
 | **Touchpad 1 Finger 1 X**, **Touchpad 1 Finger 1 Y** | Follows the finger like the touchpad of a laptop. See [Touchpad](touchpad.md#mouse-output). |
 | A button | Moves right or down at full speed, and left or up with **Invert** on |
 
-!!! note "Touchpad Pointer sources do not move the pointer"
-    The picker also lists **Touchpad 1 Pointer X** and **Touchpad 1 Pointer Y**, which jump to the place of the finger on a Windows PC. The Pi sends movements and cannot place the pointer on your computer's screen, so these two do nothing on the mouse rows.
-
 A key row presses at the source's **Axis-to-Button Deadzone**, so a trigger can press a key halfway down.
 
 ## MIDI rows
@@ -776,7 +773,7 @@ The rows have the places of the other controllers and Nintendo's names: B, A, Y,
 
 **ZL** and **ZR** are buttons. While the **Axis-to-Button Deadzone** of the row is at its default of 50%, a trigger presses them as soon as it leaves its rest, as it does with **L2** and **R2** on a PlayStation controller. Any other value is the point at which they press. For a press at half of the pull, set 49% or 51%.
 
-When you change from one Switch preset to another, every row moves to the control of the same name. A control that the new preset lacks loses its row. PadForge then gives each empty row its usual input, also one that you had emptied.
+When you change from one Switch preset to another, every row moves to the control of the same name. A control that the new preset lacks loses its row. PadForge then gives each new control its usual input. A row that you emptied stays empty.
 
 ## Custom DirectInput mappings
 
@@ -799,13 +796,13 @@ The presets of the Steam Deck, the Steam Controller and the Steam Controller of 
 
 | Preset | Its rows besides A, B, X, Y, D-pad, sticks and triggers |
 |---|---|
-| Steam Deck | **L1**, **R1**, **View**, **Menu**, **Steam**, **Quick Access**, **L3**, **R3**, **L4**, **R4**, **L5**, **R5**, a touch row for each stick, two trackpads |
+| Steam Deck | **L1**, **R1**, **View**, **Menu**, **Steam**, **Quick Access**, **L3**, **R3**, **L4**, **R4**, **L5**, **R5**, a touch row for each stick, two trackpads. The preset **Steam Deck Controller** has only the clicks of the trackpads. |
 | Steam Controller | **L1**, **R1**, **Back**, **Start**, **Steam**, **L3**, **Left Grip**, **Right Grip**, two trackpads. **Right Pad Click** is also the click of the right stick. |
 | Steam Controller of 2026 | The rows of the Steam Deck, and **Left Grip Touch** and **Right Grip Touch** |
 
 Each trackpad has a row for X, Y, touch and click. The SInput preset has named rows too.
 
-When you change from one of these presets to another, every row moves to the control with the same role, on every layer. PadForge then gives each empty row its usual input.
+When you change from one of these presets to another, every row moves to the control with the same role, on every layer. PadForge then gives each new control its usual input. A row that you emptied stays empty.
 
 Between a preset with numbers and one with names, PadForge maps each device again whose rows are all as it made them. If you have changed one row of a device, all its rows keep their numbers, so a shoulder button can land on the D-pad. Then take that device off the controller and assign it again.
 
@@ -828,7 +825,7 @@ The table works like the one in a program, with these differences:
 | Press Ctrl+F | The cursor goes to **Filter outputs and inputs**, once you have clicked into the section. Before that, your browser opens its own search. |
 | Press Esc | Lets go of the control that you picked in the picture. It does not end a recording. **Stop** does. |
 | Right-click a layer | PadForge's menu opens, not your browser's. A finger that rests on the layer for a moment opens it too. |
-| Tap a control in the picture | Records for it, like a click. A finger that slides turns the 3D model. |
+| Tap a control in the picture | Records for it, like a click, in 2D and in 3D. A finger that slides turns the 3D model. |
 | Put a finger on the list and move it sideways | Slides the device columns |
 | Drag a chip of the formula editor | Works with a mouse only. Tap the chip with a finger. |
 | Open a row on a phone | Its parts stand under each other |

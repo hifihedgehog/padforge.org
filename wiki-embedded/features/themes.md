@@ -58,17 +58,17 @@ A theme file ends in `.pftheme`.
 
 **Add Theme…** takes a theme file from the phone or computer in front of you and puts it on. It can come from a friend, from another Pi or [from PadForge on a PC](../guides/from-windows.md#themes).
 
-The Pi keeps a copy of its own. If you change your file later, add it again. The changed file gets a second tile, and you can take the first one off the list.
+The Pi keeps a copy of its own. If you change your file later, add it again. The changed file gets a second tile, and you can delete the first one.
 
 **Save a Copy…** gives your browser the picked theme as a file that you can keep, change or share. The copy of a starter theme has its picture. With **System Default**, **Light** or **Dark** picked, the file has the four colors of that look.
 
 The tile of a theme file has two small buttons at its corner. They show while the mouse is over the tile and as long as it is picked:
 
 - The pencil opens the theme in the [builder](#build-a-theme). On the keyboard, that is Enter.
-- The X takes the theme off the list and asks nothing. On the keyboard, that is Delete.
+- The X deletes the theme from the Pi, after a question. On the keyboard, that is Delete.
 
 !!! warning "A theme that you built is only on the Pi"
-    Pick it and press **Save a Copy…** before you press its X. The page cannot bring it back afterward. The file is then still [in PadForge's folder](../reference/settings-and-files.md#packages-and-themes), but you reach it only over SSH.
+    Pick it and press **Save a Copy…** before you press its X. Nothing can bring it back afterward.
 
 ### If a theme file does not work
 
@@ -79,7 +79,7 @@ The tile of a theme file has two small buttons at its corner. They show while th
 | **File not found** on a tile | The file is gone from the Pi, for example because you moved the settings to a new card without it. |
 | **Can't be read** or **Not a theme** on a tile | The file on the Pi is damaged. |
 
-While a tile with a fault is picked, the page is **Dark**, and a line under the gallery says why. Take the tile off the list and add the theme again.
+While a tile with a fault is picked, the page is **Dark**, and a line under the gallery says why. Delete the tile with its X and add the theme again.
 
 ---
 

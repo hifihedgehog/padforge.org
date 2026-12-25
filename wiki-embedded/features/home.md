@@ -40,7 +40,7 @@ PadForge picks its polling rate by itself when the engine starts for the first t
 |---|---|---|
 | **Forging** | Orange, in a ring that glows | PadForge's word for running. A virtual controller has a connected device, or a PC is connected over [Remote Link](../guides/remote-link.md). |
 | **Idle** | Gold | The engine is on, and no virtual controller that is turned on has a connected device. After the last one has left, the [Inactivity Timeout](settings.md#inactivity-timeout) passes first. PadForge then looks for input about 20 times a second, until one connects. |
-| **Stopping…** | Gold, flashing | It takes a moment to end |
+| **Stopping…** | Gold, flashing | It takes a moment to end. If you click the flame meanwhile, the engine starts again after that. |
 | **Stopped** | An outline | Your computer has no virtual controllers |
 
 The engine starts by itself when the Pi gets power. That is the switch **Auto-Start Engine on Launch** in [Settings](settings.md). If you turn it off, the Pi gives your computer no controller until somebody opens the page and clicks the flame.

@@ -19,7 +19,7 @@ The Pi has no microphone of its own. A phrase shows up on the device that hears 
 | DualSense or DualSense Edge over Bluetooth | On the controller's row |
 | DualShock 4 over Bluetooth, with a headset in its jack | On the controller's row |
 
-A **Microphone** row has the button **Any Phrase** and one for each phrase. A controller has **Any Voice Phrase** and one **Voice Phrase** for each.
+A **Microphone** row has the button **Any Phrase** and one for each phrase. A controller has **Any Voice Phrase** and one **Voice Phrase** for each. **Any Phrase** and **Any Voice Phrase** react to each of your phrases when you say it whole.
 
 PadForge does not hear the microphone of your computer or of the phone that shows the page. A device that a PC shares over [Remote Link](../guides/remote-link.md) is heard on that PC. Register the same phrases in the same order on both sides.
 
@@ -83,7 +83,6 @@ Pick the microphone or the controller on the Devices page. Under **Test Inputs**
 
 - The Pi knows about 150,000 English words. It refuses a phrase with any other word, such as an invented name or a number in digits, and names that word.
 - A phrase is one short press of 175 ms. You cannot hold it by speaking longer.
-- **Any Phrase** and **Any Voice Phrase** also react to single words of your phrases.
 - A virtual PlayStation controller can pass your controller's microphone on to the [computer](controller-audio.md#the-computers-sound). Whoever listens there hears the phrases too.
 
 ---

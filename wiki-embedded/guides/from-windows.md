@@ -35,7 +35,7 @@ The Pi runs PadForge's own code. A setting has the name you know and does what i
 A profile is one file. It holds the virtual controllers, their mappings and tuning, the macros, and the sound and icon packages that these use. A single sound or picture that you picked from your own files does not come along, and neither do your profile shortcuts.
 
 1. In PadForge on the PC, open **Profiles**. Press **More** on a profile's card and pick **Export…**. What you set up without a profile of its own is in the card **Default**.
-2. Plug the controllers you play with into the Pi, or [pair them](bluetooth.md). Give each one to a virtual controller, whichever type it is. The profile finds a controller by its model, and only among those that have been given to one.
+2. Plug the controllers you play with into the Pi, or [pair them](bluetooth.md). The profile finds a controller by its model and puts it where it was on the PC, also when it connects later for the first time. Keyboards, mice and touchpads you assign yourself.
 3. On the Pi's page, open **Profiles** and press **Get Profiles**. Pick **Import a File** and choose the file. You can also drop it onto the cards.
 4. Press **Load** on the new card.
 5. Open a virtual controller, pick **Picture** under **Mappings** and press a button. If nothing lights up, open the real controller on **Devices** and click the virtual one under **Used By**.
@@ -91,7 +91,7 @@ These need the computer the game runs on: its screen, its programs or its Window
 |---|---|
 | Profiles that load with their game | A [shortcut on the controller](profiles.md), a macro step or the page |
 | [Game Mods](https://padforge.org/docs/features/game-mods/) made for DSX | Nothing |
-| Telemetry from Assetto Corsa and Assetto Corsa Competizione | [Games that send it over the network](../features/game-telemetry.md) |
+| Telemetry from Assetto Corsa, Assetto Corsa Competizione, Euro Truck Simulator 2 and American Truck Simulator | [Games that send it over the network](../features/game-telemetry.md) |
 | Macro steps that start a program | Nothing |
 | Macro steps that set the volume | A **Key Press** with **Volume Up**, **Volume Down** or **Volume Mute** |
 | [Plugins](https://padforge.org/docs/features/plugins/) from other makers | [Test Controller and Replay](../features/plugins.md), which come with PadForge |

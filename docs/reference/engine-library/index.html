@@ -9701,7 +9701,7 @@
 </tr>
 <tr>
 <td><code class="pf-long">PadForge.<wbr/>Engine.<wbr/>Common.<wbr/>Mapping</code></td>
-<td>(v3.2) Multi-source mapping helpers: <code>CombineHelper</code>, <code>SourceEvaluator</code>, <code>SourceCoercion</code>, <code>Source<wbr/>Kind<wbr/>Runtime</code>, <code>TargetKind</code>, <code>Mapping<wbr/>Expression</code></td>
+<td>(v3.2) Multi-source mapping helpers: <code>CombineHelper</code>, <code>SourceEvaluator</code>, <code>SourceCoercion</code>, <code>Source<wbr/>Kind<wbr/>Runtime</code>, <code>TargetKind</code>, <code>Mapping<wbr/>Expression</code>. (7.0.0) <code>SourceSwitches</code> says which settings of a source the row it stands on reads (<code>ReadsHalf</code>, <code>Reads<wbr/>Bidirectional</code>, <code>Reads<wbr/>Invert<wbr/>Output</code>, <code>Reads<wbr/>Acceleration</code>, <code>ReadsCurve</code>, <code>Reads<wbr/>Dead<wbr/>Zone<wbr/>Shape</code>), and a page shows no other. <code>RowRead</code> is what the row makes of its sources: <code>Press</code>, <code>Axis</code> or <code>Pull</code></td>
 </tr>
 <tr>
 <td><code>PadForge.<wbr/>Engine.<wbr/>Haptics</code></td>
@@ -10603,6 +10603,7 @@
 <span class="w">    </span><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">TouchpadFingerCounts</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Array</span><span class="p">.</span><span class="n">Empty</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">();</span><span class="w">   </span><span class="c1">// per-pad finger counts</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">CapSenseChannelMask</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                       </span><span class="c1">// SDL_GAMEPAD_CAPSENSE_* bits</span>
 <span class="w">    </span><span class="kt">bool?</span><span class="w"> </span><span class="n">OwnerHasVoicePhrases</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">null</span><span class="p">;</span><span class="w">                 </span><span class="c1">// Remote Link owner's answer</span>
+<span class="w">    </span><span class="kt">string</span><span class="w"> </span><span class="n">BalanceCalibration</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">null</span><span class="p">;</span><span class="w">                  </span><span class="c1">// a Wii Balance Board's corners at 0, 17 and 34 kg (#146)</span>
 <span class="w">    </span><span class="kt">bool?</span><span class="w"> </span><span class="n">TouchpadPressureSupported</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">null</span><span class="p">;</span><span class="w">            </span><span class="c1">// null = unknown</span>
 <span class="w">    </span><span class="kt">bool?</span><span class="w"> </span><span class="n">TouchpadClickSupported</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">null</span><span class="p">;</span><span class="w">               </span><span class="c1">// null = unknown</span>
 <span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">IsAttached</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
@@ -10789,6 +10790,11 @@
 <td><code>Owner<wbr/>Has<wbr/>Voice<wbr/>Phrases</code></td>
 <td><code>bool?</code></td>
 <td>Whether the pad carries voice phrases, as the PC that owns it answers over Remote Link. Default-interface member returning <code>null</code>, which leaves the device’s own record (<code class="pf-long">UserDevice.<wbr/>HasVoicePhrases</code>) to decide</td>
+</tr>
+<tr>
+<td><code>Balance<wbr/>Calibration</code></td>
+<td><code>string</code></td>
+<td>(7.0.0) A Wii Balance Board’s own calibration in 48 hex digits: what each corner counts at 0, 17 and 34 kg. Default-interface member returning <code>null</code>, which also means that the driver has not read it yet. The SDL wrapper reads it from the joystick’s property, and a peer’s copy has its owner’s</td>
 </tr>
 <tr>
 <td><code class="pf-long">Touchpad<wbr/>Pressure<wbr/>Supported</code> / <code>Touchpad<wbr/>Click<wbr/>Supported</code></td>
@@ -11844,9 +11850,9 @@
 <td>(#402) A raw forwarded pad: each axis rests where <code>Set<wbr/>Raw<wbr/>Axis<wbr/>Rest(int axis, int value)</code> put it, center until told otherwise. The stock shape and a built pad rest their trigger axes at zero.</td>
 </tr>
 <tr>
-<td><code>SetLed</code> / <code>SetPlayerNumber</code> / <code>ResendIdentity</code></td>
+<td><code>SetLed</code> / <code>SetPlayerNumber</code> / <code>SetIndicatorLeds</code> / <code>ResendIdentity</code></td>
 <td>methods</td>
-<td>Raise <code>LedChanged</code> and <code>Player<wbr/>Index<wbr/>Changed</code> (below).</td>
+<td>Raise <code>LedChanged</code>, <code>Player<wbr/>Index<wbr/>Changed</code> and <code>Indicator<wbr/>Leds<wbr/>Changed</code> (below).</td>
 </tr>
 </tbody>
 </table></div>
@@ -11878,7 +11884,12 @@
 <tr>
 <td><code>Player<wbr/>Index<wbr/>Changed</code></td>
 <td><code>Action&lt;int&gt;</code></td>
-<td>1-based player number for the browser’s player pips (#296), change-detected in <code>SetPlayerNumber</code>. <code>ResendIdentity</code> re-emits both after a reconnect.</td>
+<td>1-based player number for the browser’s player pips (#296), change-detected in <code>SetPlayerNumber</code>.</td>
+</tr>
+<tr>
+<td><code>Indicator<wbr/>Leds<wbr/>Changed</code></td>
+<td><code>Action&lt;byte, byte, byte&gt;</code></td>
+<td>The player light row, its brightness and the microphone light of a DualSense family pad, change-detected in <code>SetIndicatorLeds</code>. <code>Shows<wbr/>Indicator<wbr/>Leds</code> is true while any of them is lit. <code>ResendIdentity</code> re-emits all three events after a reconnect.</td>
 </tr>
 <tr>
 <td><code>MenusFeedChanged</code></td>
@@ -12572,7 +12583,7 @@
 <tr>
 <td><code>_cached<wbr/>Directional</code></td>
 <td><code>Directional<wbr/>Snapshot?</code></td>
-<td>Last directional or condition effect delivered: effect type, signed magnitude, direction, period, device and overall gain, both motor speeds, a copy of up to two condition axes, and the force beside them. Cached only after a successful write</td>
+<td>Last directional or condition effect delivered: effect type, signed magnitude, direction, period, the wave’s phase, device and overall gain, both motor speeds, a copy of up to two condition axes, and the force beside them. Cached only after a successful write</td>
 </tr>
 <tr>
 <td><code>_forceSent</code> / <code>_conditionAsked</code></td>
@@ -12658,7 +12669,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Static helpers for the native wheel writers: <code>Compute<wbr/>Wheel<wbr/>Steering<wbr/>Level</code> (gain-scaled magnitude projected onto the steering axis, sampled through the periodic waveform), <code>Compute<wbr/>Wheel<wbr/>Steering<wbr/>Peak</code> (the same projection without the waveform, for firmware periodic effects), <code>ComputeWheelRumbleLevel</code> (rumble turned into a steering-axis buzz, 120 ms period for the heavy channel and 40 ms for the light one), <code>IsPeriodicEffect</code>, <code>Is<wbr/>Generic<wbr/>Wheel<wbr/>Spring<wbr/>Capable</code> (haptic handle, spring support, and <code>InputDeviceType.Driving</code>, shared with the Centering card’s gate), <code>Is<wbr/>Generic<wbr/>Wheel<wbr/>Vehicle<wbr/>Capable</code> (haptic handle, constant-force support, and <code>InputDeviceType.Driving</code>: a wheel routed through SDL that can run Vehicle mode), and <code>Fold<wbr/>Triggers<wbr/>For<wbr/>Direct<wbr/>Writer</code> (max-folds the trigger levels into the body motors for a direct writer without trigger motors, the Padix converter or a Bliss-Box port, when <code>TriggerRumbleFold</code> is on). <code>CenteringLevelStep</code> (8) is the least change in the centering force’s level that is written, a 4000th of the range.</p>
+<p>Static helpers for the native wheel writers: <code>Compute<wbr/>Wheel<wbr/>Steering<wbr/>Level</code> (gain-scaled magnitude projected onto the steering axis, sampled through the periodic waveform, with the wave’s offset on top), <code>Compute<wbr/>Wheel<wbr/>Steering<wbr/>Peak</code> (the same projection without the waveform, for firmware periodic effects), <code>Compute<wbr/>Wheel<wbr/>Steering<wbr/>Offset</code> (a wave’s offset on the same axis), <code>ComputeWheelRumbleLevel</code> (rumble turned into a steering-axis buzz, 120 ms period for the heavy channel and 40 ms for the light one), <code>IsPeriodicEffect</code>, <code>Is<wbr/>Generic<wbr/>Wheel<wbr/>Spring<wbr/>Capable</code> (haptic handle, spring support, and <code>InputDeviceType.Driving</code>, shared with the Centering card’s gate), <code>Is<wbr/>Generic<wbr/>Wheel<wbr/>Vehicle<wbr/>Capable</code> (haptic handle, constant-force support, and <code>InputDeviceType.Driving</code>: a wheel routed through SDL that can run Vehicle mode), and <code>Fold<wbr/>Triggers<wbr/>For<wbr/>Direct<wbr/>Writer</code> (max-folds the trigger levels into the body motors for a direct writer without trigger motors, the Padix converter or a Bliss-Box port, when <code>TriggerRumbleFold</code> is on). <code>CenteringLevelStep</code> (8) is the least change in the centering force’s level that is written, a 4000th of the range.</p>
 <h3 id="private-methods">Private Methods<a class="headerlink" href="#private-methods" title="Permanent link">¶</a></h3>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
@@ -12674,7 +12685,7 @@
 </tr>
 <tr>
 <td><code class="pf-long">Set<wbr/>Directional<wbr/>Haptic<wbr/>Forces(<wbr/>device, v, overallGain)</code></td>
-<td>Directional constant/periodic force. Single-axis (wheels): projects via <code>sin(angle)</code>. Multi-axis: full 2D polar. Falls back to scalar if unsupported.</td>
+<td>Directional constant/periodic force. Single-axis (wheels): projects via <code>sin(angle)</code>. Multi-axis: full 2D polar. Falls back to scalar if unsupported. A wave is told its phase and its offset.</td>
 </tr>
 <tr>
 <td><code class="pf-long">Set<wbr/>Condition<wbr/>Haptic<wbr/>Forces(<wbr/>device, v, overallGain)</code></td>
@@ -12837,6 +12848,7 @@
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">short</span><span class="w"> </span><span class="n">SignedMagnitude</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">        </span><span class="c1">// -10000 to +10000</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">ushort</span><span class="w"> </span><span class="n">Direction</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">             </span><span class="c1">// Polar 0-32767 (0=North)</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">uint</span><span class="w"> </span><span class="n">Period</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">                  </span><span class="c1">// ms, for periodic effects</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">WavePlacement</span><span class="w"> </span><span class="n">WavePlacement</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c1">// a wave's phase, start and offset</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="n">DeviceGain</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">255</span><span class="p">;</span><span class="w">       </span><span class="c1">// 0-255, device-level gain</span>
 
 <span class="w">    </span><span class="c1">// Condition effect fields (spring/damper/friction/inertia)</span>
@@ -12920,6 +12932,12 @@
 <td>Period in ms (periodic effects)</td>
 </tr>
 <tr>
+<td><code>WavePlacement</code></td>
+<td><code>WavePlacement</code></td>
+<td>default</td>
+<td>Where a periodic effect’s wave lies. <code>Phase</code> is where in its cycle it begins, in hundredths of a degree (0 to 35999). <code>At</code> is the <code>Environment.<wbr/>TickCount64</code> of its start, after the effect’s delay. <code>Offset</code> is the steady force it swings around, in the units of <code>SignedMagnitude</code>. A device that runs the wave itself takes the phase and the offset, and a wave that PadForge samples needs all three. <code>At</code> is 0 where nothing tells it, as in a linked PC’s frame, and the wave then runs by the clock</td>
+</tr>
+<tr>
 <td><code>DeviceGain</code></td>
 <td><code>byte</code></td>
 <td>255</td>
@@ -12978,7 +12996,7 @@
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">uint</span><span class="w"> </span><span class="n">NegativeSaturation</span><span class="p">;</span><span class="w">      </span><span class="c1">// 0–10000</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><code>Vibration.Beside</code> is made of three small types in the same file. <code>WheelEffects</code> names the kind of the effect in <code>ConditionAxes</code> and holds a <code>ConditionSet</code> and a <code>ForceEffect</code>. <code>ConditionSet</code> is the steering axis of one spring, one damper and one friction effect, with inertia in the damper’s place where no damper plays, since a Logitech and a Thrustmaster wheel take it as one. <code>ForceEffect</code> is the strongest constant, ramp or periodic effect: its type, signed magnitude, direction and period.</p>
+<p><code>Vibration.Beside</code> is made of three small types in the same file. <code>WheelEffects</code> names the kind of the effect in <code>ConditionAxes</code> and holds a <code>ConditionSet</code> and a <code>ForceEffect</code>. <code>ConditionSet</code> is the steering axis of one spring, one damper and one friction effect, with inertia in the damper’s place where no damper plays, since a Logitech and a Thrustmaster wheel take it as one. <code>ForceEffect</code> is the strongest constant, ramp or periodic effect: its type, signed magnitude, direction, period and, for a wave, its <code>WavePlacement</code>.</p>
 <hr/>
 <h2 id="inputhookmanager">InputHookManager<a class="headerlink" href="#inputhookmanager" title="Permanent link">¶</a></h2>
 <div class="pf-facts"><dl><div><dt>File</dt><dd><code>PadForge.<wbr/>Engine/<wbr/>Common/<wbr/>InputHookManager.cs</code></dd></div><div><dt>Namespace</dt><dd><code>PadForge.Engine.Common</code></dd></div></dl></div>
@@ -16470,7 +16488,7 @@
 <td><code class="pf-long">Bliss<wbr/>Box<wbr/>Owed<wbr/>Mapping</code></td>
 <td><code>[XmlElement]</code> <code class="pf-long">[Default<wbr/>Value(None)]</code></td>
 <td><code>None</code></td>
-<td>What a Bliss-Box port still owes this slot (#469): <code>Default</code> (1), the port’s default mapping, owed by an assignment or a live profile change’s fill, and <code>Pressure</code> (2), the ten button pressure rows of a change to DualShock 3 (SIXAXIS): Full. Flags, filled where the slot’s fields are empty once the port can be placed (<code class="pf-long">DeviceService.<wbr/>Auto<wbr/>Map<wbr/>Identified<wbr/>Port</code>). Clear All, a paste, Copy From and Force Raw Joystick Mode drop it</td>
+<td>What a Bliss-Box port still owes this slot (#469): <code>Default</code> (1), the port’s default mapping, owed by an assignment or a live profile change’s fill, and <code>Pressure</code> (2), the ten button pressure rows of a change to DualShock 3 (SIXAXIS): Full. A Wii Remote assigned with nothing plugged in owes <code>Default</code> the same way, for the rows its first extension adds (<code class="pf-long">BlissBoxRuntime.<wbr/>ExtensionOwed</code>). Flags, filled where the slot’s fields are empty once the port can be placed (<code class="pf-long">DeviceService.<wbr/>Auto<wbr/>Map<wbr/>Identified<wbr/>Port</code>). Clear All, a paste, Copy From and Force Raw Joystick Mode drop it</td>
 </tr>
 <tr>
 <td><code class="pf-long">Bliss<wbr/>Box<wbr/>Kept<wbr/>Targets</code></td>
@@ -18505,7 +18523,7 @@
 <p><code>EnableJoystickOutput</code>, <code>JoystickMaxRadius</code>, <code>JoystickInnerDeadzone</code>, <code>JoystickDPadMode</code> (<code>"Off"</code> / <code>"FourWay"</code> / <code>"EightWay"</code>), <code>Joystick<wbr/>D<wbr/>Pad<wbr/>Activation<wbr/>Threshold</code>. Independent of the gesture-engine master toggle so users who want only stick / D-pad output can leave gestures disabled.</p>
 <h3 id="mouse-output">Mouse output<a class="headerlink" href="#mouse-output" title="Permanent link">¶</a></h3>
 <p><code>MouseSensitivityX</code>, <code>MouseSensitivityY</code>, <code>MouseInvertX</code>, <code>MouseInvertY</code>. Per-axis multiplier (both default <code>1.0</code>, where a sweep across the whole pad sends 960 mouse counts, <code>TouchCountsPerPadWidth</code>) and per-axis invert. The Touchpad card’s slider, in the Motion &amp; Touch section, spans 0.05 to 10. Applied when a touchpad-finger source is bound to a KBM virtual controller mouse axis.</p>
-<p>The same class carries the rest of the touchpad-to-pointer lane: the trackball momentum family (<code>MouseMomentum</code>, <code>MouseMomentumDecay</code> <code>0.90</code>, <code>MouseMomentumMaxSpeed</code>, <code>MouseMomentumMinLift</code> <code>0.286</code>, <code>MouseMomentumFlingGain</code> <code>1.0</code>, <code>MouseMomentumStacking</code>), <code>MouseJitterReduction</code> (default <code>true</code>), <code>MouseAcceleration</code>, the pointer-response block (<code>PointerResponse</code> default <code>"Simple"</code>, <code>Trackpad<wbr/>Threshold<wbr/>Mm<wbr/>Per<wbr/>Sec</code> <code>130</code>, <code>TrackpadPadWidthMm</code> <code>69</code>), the pointer-region block (<code>PointerRegionSizeX/Y</code> <code>1.0</code>, <code>PointerRegionCenterX/Y</code> <code>0.5</code>, <code>PointerRegionAuthored</code>, <code>RegionSchema</code>, <code>PointerStretchX/Y</code>), the swipe-haptics pair (<code>EnableSwipeHaptics</code>, <code>SwipeHapticsIntensity</code> <code>0.5</code>), and the click-haptics pair (#622, <code>EnableClickHaptics</code> <code>false</code>, <code>ClickHapticsIntensity</code> <code>0.5</code>). On the Steam Controller 2026 a click intensity of 1.0 plays the pad’s own lizard-mode click level and 0.5 plays 0 dB (<code>HapticToneEncoder.<wbr/>TritonGainDb</code>). <code>Clone</code> carries both pairs.</p>
+<p>The same class carries the rest of the touchpad-to-pointer lane: the trackball momentum family (<code>MouseMomentum</code>, <code>MouseMomentumDecay</code> <code>0.90</code>, <code>MouseMomentumMaxSpeed</code>, <code>MouseMomentumMinLift</code> <code>0.286</code>, <code>MouseMomentumFlingGain</code> <code>1.0</code>, <code>MouseMomentumStacking</code>), <code>MouseJitterReduction</code> (default <code>true</code>), <code>MouseAcceleration</code> with <code>AccelerationSchema</code> (0 in a file from before 7.0.0, whose acceleration is read on the old scale, 1 once it is on the new one), the pointer-response block (<code>PointerResponse</code> default <code>"Simple"</code>, <code>Trackpad<wbr/>Threshold<wbr/>Mm<wbr/>Per<wbr/>Sec</code> <code>130</code>, <code>TrackpadPadWidthMm</code> <code>69</code>), the pointer-region block (<code>PointerRegionSizeX/Y</code> <code>1.0</code>, <code>PointerRegionCenterX/Y</code> <code>0.5</code>, <code>PointerRegionAuthored</code>, <code>RegionSchema</code>, <code>PointerStretchX/Y</code>), the swipe-haptics pair (<code>EnableSwipeHaptics</code>, <code>SwipeHapticsIntensity</code> <code>0.5</code>), and the click-haptics pair (#622, <code>EnableClickHaptics</code> <code>false</code>, <code>ClickHapticsIntensity</code> <code>0.5</code>). On the Steam Controller 2026 a click intensity of 1.0 plays the pad’s own lizard-mode click level and 0.5 plays 0 dB (<code>HapticToneEncoder.<wbr/>TritonGainDb</code>). <code>Clone</code> carries both pairs.</p>
 <h3 id="per-pad-resolution">Per-pad resolution<a class="headerlink" href="#per-pad-resolution" title="Permanent link">¶</a></h3>
 <p><code>ResolveEntryForPad(<wbr/>entries, guidStr, padIdx)</code> returns the entry whose <code>DeviceGuid</code> and <code>TouchpadIndex</code> match the pad, or null, and repairs its region schema on the way (<code>RepairRegionSchema</code>, a no-op once <code>RegionSchema</code> is 1). <code>ResolveForPad</code> returns that entry’s settings or <code>Default()</code>. A pad with no entry of its own reads the defaults and never borrows another pad’s entry, so Click Haptics turned on for one pad of a Steam Controller 2026 clicks on that pad alone.</p>
 <hr/>

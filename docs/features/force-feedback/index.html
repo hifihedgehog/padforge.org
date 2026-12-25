@@ -5134,7 +5134,6 @@
 <li><strong>PadForge</strong> forwards the adjusted rumble to your physical controller.</li>
 </ol>
 <p>PadForge applies this on every polling cycle, 1,000 times a second at the default polling rate. DualSense and DualShock 4 pads take it in their combined effect update, about 30 times a second.</p>
-<p>A DualSense that drives a DualSense virtual controller gets a game’s rumble without step 3. See <a href="#rumble-settings">Rumble settings</a>.</p>
 <p>The same slot rumble reaches a haptic mouse or the Razer Sensa row assigned to the slot. See <a href="#haptic-mice-and-the-razer-sensa-row">Haptic mice and the Razer Sensa row</a>.</p>
 <h3 id="multi-slot-rumble">Multi-slot rumble<a class="headerlink" href="#multi-slot-rumble" title="Permanent link">¶</a></h3>
 <p>When one physical controller is assigned to several virtual slots, PadForge takes the highest motor value from any active slot. No rumble signals are lost.</p>
@@ -5193,7 +5192,6 @@
 </tr>
 </tbody>
 </table></div>
-<p>A real DualSense or DualSense Edge on a DualSense virtual controller is the exception. PadForge passes the game’s reports on to it as the game wrote them, so Overall Gain, the motor strengths and the swap do not change a game’s rumble there, although the Output bars follow them. They do set Test Rumble and audio rumble, which play while the game sends no rumble. For a weaker rumble, lower the vibration in the game’s own settings or pick another type of virtual controller.</p>
 <hr/>
 <h2 id="steering-angle-rumble">Steering Angle Rumble<a class="headerlink" href="#steering-angle-rumble" title="Permanent link">¶</a></h2>
 <p><strong>Steering Angle Rumble</strong>, under the Force Feedback card’s <strong>More</strong>, adds continuous feedback as the selected virtual stick axis moves away from center. It works with a non-FFB wheel mapped to a virtual Xbox or PlayStation controller. Select the wheel in the Driven by row, turn on <strong>Enable Steering Angle Rumble</strong>, and select the virtual axis used for steering. Its settings show while it is on.</p>
@@ -5336,7 +5334,7 @@
 <h2 id="extended-force-feedback">Extended force feedback<a class="headerlink" href="#extended-force-feedback" title="Permanent link">¶</a></h2>
 <p>When a slot uses <strong>Extended</strong> output, force feedback flows through the DirectInput pipeline.</p>
 <ul>
-<li>Games send DirectInput effects (constant force, sine, ramp, sawtooth, condition effects) to the Extended virtual controller. A ramp moves from its start to its end, and an effect fades in and out as the game set it.</li>
+<li>Games send DirectInput effects (constant force, sine, ramp, sawtooth, condition effects) to the Extended virtual controller. A ramp moves from its start to its end, and an effect fades in and out as the game set it. Each effect plays at the strength the game gave it and after its own start delay. A wave begins where the game set it and swings around the steady force the game put under it.</li>
 <li>PadForge turns those effects into rumble or haptic output on your physical controller.</li>
 <li>Overall Gain applies to every effect. Left Motor, Right Motor, and Swap Left and Right Motors apply when an effect reaches the pad as rumble. Directional and condition forces on a wheel or force feedback stick use Overall Gain alone.</li>
 </ul>
@@ -5737,7 +5735,7 @@
 </tr>
 <tr>
 <td>Vibration too strong</td>
-<td>Lower Overall Gain or per-motor sliders. On a DualSense that drives a DualSense virtual controller, lower it in the game.</td>
+<td>Lower Overall Gain or per-motor sliders.</td>
 </tr>
 <tr>
 <td>Rumble feels reversed</td>

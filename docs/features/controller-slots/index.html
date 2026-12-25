@@ -5324,7 +5324,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Every profile carries Left Stick X / Y, Right Stick X / Y, Left Trigger, Right Trigger, both trackpads as Left Pad X, Left Pad Y, Left Pad Touch, Right Pad X, Right Pad Y, Right Pad Touch, the Motion Gyro and Motion Accelerometer rows, and the Motion Pitch, Motion Yaw, and Motion Roll rows. The virtual pad carries one finger per trackpad, so the left pad follows the slot’s first touch finger and the right pad the second.</p>
+<p>Every profile but the plain <strong>Steam Deck Controller</strong> carries both trackpads, as Left Pad X, Left Pad Y, Left Pad Touch, Right Pad X, Right Pad Y and Right Pad Touch. The plain one has no place for them in its report. Every profile carries Left Stick X / Y, Right Stick X / Y, Left Trigger, Right Trigger, the Motion Gyro and Motion Accelerometer rows, and the Motion Pitch, Motion Yaw, and Motion Roll rows. The virtual pad carries one finger per trackpad, so the left pad follows the slot’s first touch finger and the right pad the second.</p>
 <p>Assign a Steam Deck, a Steam Controller, or any other gamepad and the slot auto-maps it: the face buttons, bumpers, sticks, triggers, View / Menu, Steam, and Quick Access from the pad’s buttons, the rear buttons from SDL’s four paddle positions (the two grips on the 2015 wire), the D-Pad from the device’s hat, each trackpad from the device’s matching touchpad (a one-pad device lands on the left pad), the pad clicks from the click buttons the device advertises, gyro and accelerometer from the device’s sensors, and the stick and grip touch sensors from the ones the pad has. A Steam Deck lists its two stick tops and a 2026 Steam Controller its stick tops and grips under the pad’s own name in the source picker. Over the preview, a row of capsules shows each sensor the slot’s pad carries: a capsule lights while its output is on, and a click on it records its row.</p>
 <p>Switching one Valve profile to another moves every binding to the same control on the new pad, drops bindings for controls the new pad lacks, and auto-maps the controls the old pad never had, such as the 2026 pad’s D-Pad buttons after a Steam Deck. A profile restored at launch changes nothing. The same rule covers the two Nintendo presets.</p>
 <h4 id="presets-for-a-controller-padforge-does-not-ship">Presets for a controller PadForge does not ship<a class="headerlink" href="#presets-for-a-controller-padforge-does-not-ship" title="Permanent link">¶</a></h4>
@@ -5521,11 +5521,12 @@
 </ul>
 <p><strong>Tip:</strong> For more than 4 local-multiplayer gamepads, mix Xbox with PlayStation or Nintendo slots, or use Extended (no 4-controller cap).</p>
 <h3 id="dsucemuhook-4-slot-limit">DSU/Cemuhook 4-slot limit<a class="headerlink" href="#dsucemuhook-4-slot-limit" title="Permanent link">¶</a></h3>
-<p>The <a href="../../reference/dsu-motion-server/">DSU/Cemuhook motion protocol</a> supports a maximum of <strong>4 slots</strong>. Only the first 4 broadcast motion data. Slots 5 to 16 work normally for gamepad output but skip DSU. This is a protocol limit.</p>
+<p>The <a href="../../reference/dsu-motion-server/">DSU/Cemuhook motion protocol</a> supports a maximum of <strong>4 slots</strong>. Only the first 4 virtual controllers you added broadcast motion data, whatever numbers Home gives them. The others work normally for gamepad output but skip DSU. This is a protocol limit.</p>
 <hr/>
 <h2 id="enable-disable-delete">Enable, disable, delete<a class="headerlink" href="#enable-disable-delete" title="Permanent link">¶</a></h2>
 <h3 id="enable-and-disable">Enable and disable<a class="headerlink" href="#enable-and-disable" title="Permanent link">¶</a></h3>
 <p>Click the power flame on a controller’s sidebar pill, or the state pill on its <a href="../dashboard/#controller-state">Home</a> card, to turn it on or off. The page header’s power button does the same, with the state word beside it. The flame’s fill and glow show the controller’s state.</p>
+<p>A controller that is turned off sends nothing. Its <a href="../../guides/macros/">macros</a> and the keys of its <a href="../../guides/menus/">menus</a> rest with it, also while another controller is on. A macro with a <strong>Profile Shortcut</strong> step goes on, so that it can turn the controllers on again.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
 <tr>
@@ -5716,7 +5717,7 @@
 </ul>
 <h3 id="how-to-assign">How to assign<a class="headerlink" href="#how-to-assign" title="Permanent link">¶</a></h3>
 <ol>
-<li><strong><a href="../devices/">Devices</a> page.</strong> A device’s panel lists a chip for each controller under <strong>Used By</strong>. Click a chip to assign or unassign.</li>
+<li><strong><a href="../devices/">Devices</a> page.</strong> A device’s panel lists a chip for each controller under <strong>Used By</strong>. Click a chip to assign or unassign. Unassigning asks first.</li>
 <li><strong>Sidebar.</strong> Drag a device’s row onto a controller’s pill.</li>
 <li><strong>The offer band.</strong> With <a href="../settings/#assignment-prompts">Assignment Prompts</a> on, a controller’s page shows a band under <strong>Driven by</strong> when a game-input device is online and not yet on that controller: “<em>Device name</em> just connected. Assign it to this virtual controller?” with <strong>Assign</strong> and <strong>Not Now</strong>. Two settings decide who is offered, both on by default. <strong>Offer New Devices to the Open Virtual Controller</strong> covers devices PadForge has never seen before. <strong>Offer Any Connecting Device When the Open Virtual Controller Has No Devices</strong> covers any device, new or known, while the open controller has nothing assigned. The band is a standing condition, not a one-shot event: it appears whether the device connected before or after you opened the page, and it stays until you assign the device, click Not Now (which dismisses that device for that controller for the rest of the session), or the device goes offline. Keyboards, mice, touchpads and media-key devices are never offered, and nothing is offered on the first device walk after the engine starts.</li>
 </ol>

@@ -22,7 +22,7 @@ For a game on the PC that is all. PadForge on the PC adds [a virtual controller]
 
 If the Pi also sends controllers to that PC over the USB-C cable, the PC [adds none](remote-play.md#when-no-controller-is-added). Then open **Devices** on the Pi, pick **Touch Controller** and click a virtual controller beside [**Used By**](devices.md#used-by-chips). All pads share that row, so one mapping serves them all.
 
-The card under the head names the pad that shows, or says why none does. It names the pad even while no PC's picture is on the display, and then you see no pad.
+The card under the head names the pad that shows, or says why none does. Until a PC's picture is on the display, it says **Shows once a PC’s picture is on this device’s own display.**
 
 You can build your pads before the touch screen is there.
 
@@ -136,7 +136,7 @@ The small mark at the top in the middle, or where you put it in Arrange, is the 
 | **Press Sound** | A short click at each press. It plays on the controllers of the same virtual controller that can play sound, or else on [the Pi's own output](controller-audio.md#macro-sounds). | Off |
 | **Press Rumble** | A short pulse at each press, on the controllers of the same virtual controller | Off |
 
-Four settings count only while the Touch Controller is on a virtual controller on the Pi: **Follow Mapping**, **Fade While Another Device Plays**, **Press Sound** and **Press Rumble**. If you only play on a PC, [add a virtual controller](controller-slots.md) on the Pi and put **Touch Controller** on it.
+Three settings count only while the Touch Controller is on a virtual controller on the Pi: **Follow Mapping**, **Fade While Another Device Plays** and **Press Rumble**. **Press Sound** plays on the Pi's own output without one. If you only play on a PC and want the three, [add a virtual controller](controller-slots.md) on the Pi and put **Touch Controller** on it.
 
 **Reset All** on **Look** and on **Feel** puts that card back to how it was at first.
 

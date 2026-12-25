@@ -6812,7 +6812,7 @@
 <li>Add one or more <strong>actions</strong>. The steps that run when the trigger fires.</li>
 <li>Pick a <strong>fire mode</strong> and a <strong>repeat mode</strong>.</li>
 </ol>
-<p>Each macro has an <strong>Enabled</strong> switch at the top of its editor. A macro switched off stays in your settings but does not fire.</p>
+<p>Each macro has an <strong>Enabled</strong> switch at the top of its editor. A macro switched off stays in your settings but does not fire. The macros of a virtual controller that is <a href="../../features/controller-slots/#enable-and-disable">turned off</a> rest too, except one with a <strong>Profile Shortcut</strong> step.</p>
 <hr/>
 <h2 id="manage-macros">Manage macros<a class="headerlink" href="#manage-macros" title="Permanent link">¶</a></h2>
 <p>The <strong>More</strong> button beside <strong>Macros</strong> and the selected macro’s own <strong>More</strong> button move macros around.</p>
@@ -7301,7 +7301,7 @@
 </table></div>
 <p>A key and a click go down and up at once. Buttons and axes are held for 50 ms. On an Extended or a Nintendo controller the <code>B</code> and <code>A</code> parts do nothing.</p>
 <h3 id="profile-shortcut">Profile Shortcut<a class="headerlink" href="#profile-shortcut" title="Permanent link">¶</a></h3>
-<p>Does what a <a href="../profiles/">profile shortcut</a> does. The <strong>Profile Shortcut</strong> list picks <strong>Specific Profile</strong>, <strong>Next Profile</strong>, <strong>Previous Profile</strong>, <strong>Show or Hide PadForge</strong> or <strong>Turn Virtual Controllers On or Off</strong>. Specific Profile adds a box for the profile’s name, matched without regard to case. A name no profile has does nothing. The action runs once and the macro moves on.</p>
+<p>Does what a <a href="../profiles/">profile shortcut</a> does. The <strong>Profile Shortcut</strong> list picks <strong>Specific Profile</strong>, <strong>Next Profile</strong>, <strong>Previous Profile</strong>, <strong>Show or Hide PadForge</strong> or <strong>Turn Virtual Controllers On or Off</strong>. Specific Profile adds a box for the profile’s name, matched without regard to case. A name no profile has does nothing. The action runs once and the macro moves on. A macro with this step also runs while its own controller is turned off, except for <strong>Show or Hide PadForge</strong>.</p>
 <h3 id="problem-recording">Problem Recording<a class="headerlink" href="#problem-recording" title="Permanent link">¶</a></h3>
 <p>Starts or stops a <a href="../../features/problem-recorder/">problem recording</a>, marks the one that runs, or saves the last 60 seconds, without leaving the game. The <strong>Problem Recording</strong> list picks <strong>Start or Stop Recording</strong>, <strong>Mark the Recording</strong> or <strong>Save the Last 60 Seconds</strong>. A mark lands at the moment the macro fires. Saving the last 60 seconds needs <a href="../../features/problem-recorder/#keep-the-last-60-seconds">Keep the Last 60 Seconds</a> on.</p>
 <h3 id="run-program">Run Program<a class="headerlink" href="#run-program" title="Permanent link">¶</a></h3>
@@ -7643,7 +7643,7 @@
 </tbody>
 </table></div>
 <p>Per slot, volatile (resets on profile switch and app restart). Lets a macro hold gyro on for one trigger pull then release it without rebinding the engage button. Combines with the Aim Engage button via OR. Either source can engage. Both must release to disengage.</p>
-<p>Without an <strong>Aim Engage Button</strong> the gyro counts as engaged all the time, so this action changes nothing. To turn the gyro on from macros alone, set the <strong>Aim Engage Button</strong> to an input you never press.</p>
+<p>Without an <strong>Aim Engage Button</strong> the gyro is on until this action first runs, and from then on the action decides, so <strong>Toggle</strong> turns the gyro off first. A profile switch or a restart of PadForge turns it on again. To start with the gyro off, set the <strong>Aim Engage Button</strong> to an input you never press.</p>
 <h3 id="gyro-recenter">Gyro Recenter<a class="headerlink" href="#gyro-recenter" title="Permanent link">¶</a></h3>
 <p>Zeroes the pad’s accumulated gyro aim references on press. Smoothing history clears, the Motion Lean neutral re-captures, and the gravity estimate re-seeds from the controller’s current pose. Imported Steam configs use it for their camera-reset bindings.</p>
 <p>It also levels the turn the <a href="../../features/mappings/#motion-pitch-yaw-and-roll">Motion Pitch, Yaw and Roll</a> rows built with <strong>Speed</strong>. A lean an <strong>Angle</strong> row holds stays, because the stick still holds it.</p>

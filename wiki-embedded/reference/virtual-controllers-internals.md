@@ -98,7 +98,7 @@ All of them are interrupt endpoints with 32 bytes. The headset and the modules b
 
 With **Layout** set to **Gamepad interface alone**, your computer gets interface 0 and nothing else. HIDMaestro's device stays the same then, and the bridge leaves the other three out.
 
-**Xbox 360 Wireless Controller** gives your computer the receiver, 045E:0719, with eight interfaces and one controller on its first place. It has eight endpoints each way, one more than the port, so `BoxGadget` refuses it.
+**Xbox 360 Wireless Controller** gives your computer the receiver, 045E:0719, with eight interfaces and one controller on its first place. It has eight endpoints each way, one more than the port. So `BoxGadget` refuses it, and the page's list leaves it out (`CableRoom.TooLarge`). It shows only for a controller that has it already, from a PC's settings.
 
 ### Xbox One, Elite and Series controllers
 

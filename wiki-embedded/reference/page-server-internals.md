@@ -103,7 +103,7 @@ An error in a handler ends in status 500 and a line in the log.
 | `/img/...`, `/models/...` | Flat art and packed 3D models from the assets folder |
 | Any other path | A file of the web folder, if it ends in `html`, `js`, `css`, `png`, `jpg`, `svg`, `bin`, `json`, `txt` or `ttf`. Otherwise 404. |
 
-A picture under `/picture/` or `/theme-picture/` may stay in the browser for a year, since its address never shows another one. Art and models may stay for an hour. The page's own files go out with `no-cache`, so the browser fetches them again at each load. `/words.js`, transfers and every refusal are `no-store`.
+A picture under `/picture/` or `/theme-picture/` may stay in the browser for a year, since its address never shows another one. Art and models may stay for an hour. The page's own files go out with `no-cache` and an `ETag`, a hash of their bytes. So the browser asks for each of them at every load, and one that it has already gets the answer 304 without a body. `/words.js`, transfers and every refusal are `no-store`.
 
 ## Signing in
 
@@ -142,7 +142,7 @@ The page that asks for the code has a button, **Show the Access Code**, for some
 3. `AtBox.cs` looks at the controllers every 10 ms. It takes only those on a USB cable at the Pi that may also move the display's pages. A wrong button starts the row over.
 4. Once the six were pressed in order, the next answer sets the cookie and brings the code.
 
-An ask lives for two minutes and ends when its page is silent for 10 seconds. Eight browsers can ask at once, two of them from one address. While a display at the Pi is lit the buttons count for nothing, since the display shows the code itself. While the engine is stopped no controller is read.
+An ask lives for two minutes and ends when its page is silent for 10 seconds. Eight browsers can ask at once, two of them from one address. While a display at the Pi is lit the buttons count for nothing, since the display shows the code itself. The engine reads the controllers, so an ask starts one that is stopped, and it stays on after that. If it does not run within 10 seconds, the page says that it is stopped.
 
 ### The state file
 

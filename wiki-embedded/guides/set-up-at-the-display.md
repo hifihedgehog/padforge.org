@@ -116,7 +116,7 @@ If the edges are cut off, as on many TVs:
 
     You see **Ready. Nobody is watching.**
 
-2. On the Pi's display, pick **Pair Another Device**. If the page says **Remote Link Is Off**, pick **Turn On**.
+2. On the Pi's display, pick **Pair a Device**. If the page says **Remote Link Is Off**, pick **Turn On**.
 
     You see your PC in the list, with its address.
 

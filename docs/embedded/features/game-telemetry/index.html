@@ -4114,10 +4114,6 @@
 <td>Something else on the Pi has that port. PadForge tries again every few seconds. Pick another port if the line stays, and enter it in the game too.</td>
 </tr>
 <tr>
-<td><strong>Waiting for Assetto Corsa or Assetto Corsa Competizione.</strong></td>
-<td>You picked two games that <a href="#games-that-cannot-reach-the-pi">cannot reach the Pi</a>.</td>
-</tr>
-<tr>
 <td><strong>Stopped</strong></td>
 <td>The switch is off, or PadForge’s engine does not run.</td>
 </tr>
@@ -4178,12 +4174,12 @@
 </tbody>
 </table></div>
 <h3 id="games-that-cannot-reach-the-pi">Games that cannot reach the Pi<a class="headerlink" href="#games-that-cannot-reach-the-pi" title="Permanent link">¶</a></h3>
-<p>Four games stand in the <strong>Game</strong> list and never send to another device:</p>
+<p>PadForge on a PC reads four more games. They never send to another device, so the Pi’s <strong>Game</strong> list leaves them out:</p>
 <ul>
 <li>Assetto Corsa and Assetto Corsa Competizione keep their telemetry in the memory of the PC they run on.</li>
 <li>For Euro Truck Simulator 2 and American Truck Simulator, PadForge reads MrHokss’s plugin <a href="https://github.com/MrHokss/ets2-telemetry-udp">ets2-telemetry-udp</a>. It sends only to the PC it runs on.</li>
 </ul>
-<p>PadForge on that PC reads all four. Turn on <a href="../../../features/game-telemetry/">Game Telemetry</a> there and connect the PC with <a href="../../guides/remote-link/#4-share-and-assign">Remote Link</a>. Its Game Telemetry row then stands on the Pi’s Devices page, and you map it like a controller. The shift lights, Vehicle mode and the source <strong>Game Telemetry</strong> in a Custom Expression read only what reaches the Pi itself.</p>
+<p>To use them, run PadForge on that PC. Turn on <a href="../../../features/game-telemetry/">Game Telemetry</a> there and connect the PC with <a href="../../guides/remote-link/#4-share-and-assign">Remote Link</a>. Its Game Telemetry row then stands on the Pi’s Devices page, and you map it like a controller. The shift lights, Vehicle mode and the source <strong>Game Telemetry</strong> in a Custom Expression read only what reaches the Pi itself.</p>
 <hr/>
 <h2 id="the-game-telemetry-row">The Game Telemetry row<a class="headerlink" href="#the-game-telemetry-row" title="Permanent link">¶</a></h2>
 <p>While the switch is on, the <a href="../devices/">Devices</a> page lists <strong>Game Telemetry</strong>. The row stays with no game running, so you can map it before you start one. If you remove it, it comes back. Pick it, and <strong>Test Inputs</strong> moves with the car.</p>

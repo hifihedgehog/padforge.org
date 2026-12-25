@@ -35,7 +35,7 @@ In the lists the buttons are called **Any NFC Tag** and **NFC Tag:** with the ta
 ## Registering a tag
 
 1. On the **Devices** page, pick the reader or the Switch controller.
-2. In its **Settings** card, click **Register / Manage NFC Tags**. The window **NFC Tags** opens. It says *Tap a tag on the reader.* for a controller too.
+2. In its **Settings** card, click **Register / Manage NFC Tags**. The window **NFC Tags** opens. It says *Tap a tag on the reader.* while a USB reader is plugged in, and *Tap a tag on your Switch controller…* without one.
 3. Tap the tag. Its number shows in the line at the top.
 4. Type a name into **Name**.
 5. Click **Register** or press Enter.

@@ -161,7 +161,7 @@ To take one in:
 
 1. Press **Get Profiles** and open the tab **Import a File**, or press **Drop a profile file here** after the last card.
 2. Press **Import…** and pick the file from the device in front of you.
-3. The profile gets a card. Press **Load** to use it.
+3. The profile gets a card. Press **Load** to use it. A controller of a model that the profile knows takes its place by itself, now or when it first connects. Keyboards, mice and touchpads you [assign yourself](../features/devices.md#assigning-devices-to-controllers).
 
 A name that is taken gets a number, such as `Racing (2)`.
 
@@ -226,6 +226,7 @@ A shortcut switches the profile when you press certain buttons on your controlle
 - With **Any Connected Device** you can also combine two devices, such as a key and a controller's button. Each button in the row then names its device, and the shortcut needs both devices.
 - A shortcut of one device in the list answers that device alone.
 - When you pick another device in the row, record the buttons again.
+- A shortcut to a profile that you deleted does nothing.
 
 It fires once, as the last of its buttons goes down. The buttons keep doing what they are mapped to, so the game gets them too. Pick two that the game does not use together.
 

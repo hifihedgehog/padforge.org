@@ -230,7 +230,7 @@ These lines stand on the **Updates** card. **About** repeats them under PadForge
 | The hash is wrong | *The download did not match the checksum GitHub published for it, so PadForge did not install it.* |
 | Something else failed | *PadForge could not install the update:* and the reason |
 
-The reason in the last line is PadForge's own, such as *The download stopped responding.*, or a sentence of the update helper. The helper's are in English in every language, for example *the download is older than what is installed*.
+The reason in the last line is PadForge's own, such as *The download stopped responding.*, in the language of the page. The update helper answers with a mark for each of these cases: a wrong checksum, another build, a download that stalled, too many questions, a full storage. The page then has PadForge's sentence for it, or *This device’s storage is full.* A few refusals that should never come up are in English in every language, for example *the download is older than what is installed*.
 
 After a download the card stays at *Downloading the update: 100%* until the update helper has checked and unpacked the file.
 

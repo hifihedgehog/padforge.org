@@ -175,15 +175,15 @@ Some configs press keys only in macros, for example with a double press. They br
 
 ## What needs the PC
 
-A few bindings work on the PC's own screen or with the Steam program. On the Pi they do nothing, and **What Comes Across** does not warn you:
+A few bindings work on the PC's own screen or with the Steam program. On the Pi they do nothing. **What Comes Across** marks most of them:
 
 | In the config | The pane says | On the Pi |
 |---|---|---|
-| A button that puts the pointer in a certain place | **Clean** | Nothing happens. A USB mouse can move the pointer, but it cannot place it. |
-| A mouse region on a touchpad | **Clean** | The pointer stands still. [Two changes](starter-profiles.md#the-stick-moves-the-pointer) let your finger move it as on a laptop. |
-| A mouse region on a stick or a trigger | **Partial** | Nothing happens. [Map the stick to the pointer](../features/mappings.md#keyboard-and-mouse-rows) yourself. |
+| A button that puts the pointer in a certain place | **Skipped**: *A virtual mouse moves the pointer. It cannot put it in a place or keep it in an area.* | Nothing happens. |
+| A mouse region on a touchpad | **Skipped**, with the same reason | The pointer stands still. [Two changes](starter-profiles.md#the-stick-moves-the-pointer) let your finger move it as on a laptop. |
+| A mouse region on a stick or a trigger | **Skipped**, with the same reason | Nothing happens. [Map the stick to the pointer](../features/mappings.md#keyboard-and-mouse-rows) yourself. |
 | Steam's icons on the cells of a menu | **Clean** | The cells show their names. You can pick [other icons](menus.md#cell-icons). |
-| A button that opens Steam's keyboard | Nothing | Nothing happens. The Pi has no such keyboard. To type a text, use a macro with a [**Text Block**](macros.md#text-block). |
+| A button that opens Steam's keyboard | **Skipped**: *PadForge has no on-screen keyboard on this device.* | Nothing happens. To type a text, use a macro with a [**Text Block**](macros.md#text-block). |
 
 ---
 

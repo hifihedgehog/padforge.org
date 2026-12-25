@@ -28,7 +28,7 @@ This page uses the names on an Xbox controller. The four face buttons count by t
 
 In the eight profiles for keyboard and mouse, a stick moves the pointer. It is the left stick in **Point and Click** and **Isometric RPG**, and the right one in the others.
 
-If your controller has a touchpad, keep your finger off it. The same rows also read the touchpad, as a place on a Windows PC's screen, and the Pi has no way to put your computer's pointer at a place. While a finger rests there, the pointer stands still. Two changes let the touchpad move the pointer as on a laptop:
+The same rows also read the touchpad, as a place on a Windows PC's screen. The Pi has no way to put your computer's pointer at a place, so that line does nothing. Two changes let the touchpad move the pointer as on a laptop:
 
 1. Open the controller's page. In its first section, **Keys & Mouse**, click **List**.
 2. Click the name **Mouse X** to open that row. On the line with **Touchpad 1 Pointer X**, pick **Touchpad 1 Finger 1 X** under **Source**.

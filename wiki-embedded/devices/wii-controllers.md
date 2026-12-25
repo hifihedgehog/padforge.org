@@ -38,8 +38,7 @@ PadForge fills in this layout when you assign the controller to a virtual Xbox c
 
 The motor of a Wii Remote is on or off, so weak and strong rumble feel the same. The four lights show the number of the virtual controller.
 
-!!! note "Plug in the extension first"
-    PadForge fills in the layout at the moment when you assign the controller, and only for what the controller has then. If you plug in a Nunchuk or a Classic Controller later, its sticks and shoulder buttons are in the list of inputs, but nothing uses them. Map them by hand. Or take the remote off the virtual controller under **Used By** and put it back. That fills in the whole layout and undoes what you had changed.
+A Nunchuk or a Classic Controller can come later. The first one that you plug into an assigned remote gets its layout then, and what you have mapped or cleared yourself stays. If the other one takes its place, the rows stay as they are. To map that one, take the remote off the virtual controller under **Used By** and put it back. That fills in the whole layout and undoes what you had changed.
 
 ### Guitars, drums and other extensions
 
@@ -59,7 +58,7 @@ The others have numbers in place of names. Nothing is mapped until you do it, fo
 | Guitar Hero World Tour drums, Band Hero drums | Button 0 to 5 are green, red, blue, yellow, the bass pedal and orange. Axis 6 to 11 tell how hard each of them was hit, in the same order. Axis 12 is the hi-hat pedal. |
 | uDraw GameTablet, Drawsome tablet | Axis 0 and 1 are the place of the pen, and Axis 2 is its pressure. Button 2 is on while the tablet sees the pen. Button 0 and 1 are the two buttons on the pen of a uDraw. |
 
-While a Classic Controller, a guitar, a drum, a turntable or the Shinkansen controller is plugged in, the buttons of the remote itself do nothing. Its D-pad still works, as Button 22 to 25.
+With a Classic Controller, a guitar or another extension in it, the remote's own buttons are extra inputs. A, B, 1, 2, Plus, Minus and Home are **Button 32** to **Button 38** in that order, and the D-pad is **Button 22** to **Button 25** for up, down, left and right. Beside a Nunchuk the remote's buttons keep the layout above.
 
 ### D-pad mapping
 
@@ -185,10 +184,9 @@ Pair the Balance Board like a Wii Remote. It has three sources:
 | **Balance Lean X** | How far your weight is to the right or to the left |
 | **Balance Lean Y** | How far your weight is to the front or to the back |
 
-Lean is a ratio, so it does not depend on what you weigh. If a direction comes out the wrong way, turn on **Invert** for that source. The weight cannot be set to zero with something on the board.
+Lean is a ratio of the kilograms on the board's sides, so it does not depend on what you weigh. It rests in the middle while the board carries 5 kg or less. If a direction comes out the wrong way, turn on **Invert** for that source. The weight cannot be set to zero with something on the board.
 
-!!! warning "Clear the stick rows first"
-    PadForge takes the board for a gamepad and puts its four corner sensors on the two sticks when you assign it. A game then sees two sticks that do not rest. In **Mappings**, press the × at the end of the rows **Left Stick X**, **Left Stick Y**, **Right Stick X** and **Right Stick Y**. Then add the sources above to the rows that you want.
+Assigning the board maps nothing by itself. In **Mappings**, add the sources above to the rows that you want. On a MIDI controller each of the four corner sensors has a CC of its own.
 
 ---
 

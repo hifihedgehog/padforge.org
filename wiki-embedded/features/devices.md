@@ -76,7 +76,7 @@ Hide what you never map, such as the media keys of a keyboard. The [overlay for 
 
 With more than one row picked, the panel has one card for all of them.
 
-- A chip beside **Used By** is filled when all of the devices are on that virtual controller, and has an orange edge when some are. A click puts all of them on it. A click on a filled chip takes all of them off.
+- A chip beside **Used By** is filled when all of the devices are on that virtual controller, and has an orange edge when some are. A click puts all of them on it. A click on a filled chip takes all of them off, after a question.
 - **Hide from List** and **Show in List** move all of them.
 - **Copy Details** copies the details of each, one after the other.
 - **Remove Devices** asks once and removes all of them.
@@ -95,7 +95,7 @@ The panel begins with a picture of the device, gray while it is not connected, a
 
 ### Used By
 
-Each virtual controller has a chip here with its type and number, such as `PlayStation #1`. Click a chip to put the device on that virtual controller, and click it again to take the device off. A lit chip means that it is on. More than one can be lit. See [Assigning devices to controllers](#assigning-devices-to-controllers).
+Each virtual controller has a chip here with its type and number, such as `PlayStation #1`. Click a chip to put the device on that virtual controller, and click a lit chip to take the device off. PadForge then asks first, and **Unassign** goes on. A lit chip means that the device is on. More than one can be lit. See [Assigning devices to controllers](#assigning-devices-to-controllers).
 
 ### Test Inputs
 
@@ -166,6 +166,7 @@ Under the lines is the switch **Force Raw Joystick Mode (Bypass Gamepad Remappin
 |---|---|
 | DualSense and other Sony controllers | `2.24` |
 | Xbox and Nintendo controllers | `5.5` and `3.72` |
+| Xbox controllers over Bluetooth | `5.23.6.0` |
 | All others | The bare number, such as `0x0123` |
 
 **Revision** is the version of the device itself, such as `0x0100`. Both lines show only while the device is connected, and only when it reports them. Some controllers report their firmware a few seconds after they connect.
@@ -211,7 +212,7 @@ Drag the row onto a controller in the sidebar. With several rows picked, all of 
 
 A gamepad works at once, because PadForge knows its layout and fills in the mappings. A joystick, a wheel, a keyboard or a mouse starts without mappings, and you make them yourself. [Auto-mapping](mappings.md#auto-mapping) has the few exceptions.
 
-When you take a device off a virtual controller, its mappings there are gone. Put it back, and it starts over.
+When you take a device off a virtual controller, PadForge asks first, because its mappings there are gone then. Put it back, and it starts over.
 
 For a controller that is new to PadForge, [Home](home.md#the-offer) asks what games should see, so you can do the first assignment there.
 

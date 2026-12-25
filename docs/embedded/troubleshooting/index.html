@@ -5387,7 +5387,7 @@
 </tr>
 <tr>
 <td><em>The engine is stopped, so no controller works. Open PadForge in a browser and start it there.</em></td>
-<td>Switch the Pi off and on. The engine starts with it, unless <strong>Auto-Start Engine on Launch</strong> is off in <strong>Settings</strong>. Then neither a controller nor a display helps, and SSH or a new card is left.</td>
+<td><strong>Show the Access Code</strong> starts a stopped engine. If this line comes all the same, load the page again and press the button once more. If that does not help, switch the Pi off and on.</td>
 </tr>
 <tr>
 <td><em>PadForge is busy. Try again in a moment.</em></td>
@@ -5552,7 +5552,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>The names in the line are those of your controllers. The controller comes by itself once there is room. An Xbox controller has the cable to itself, so nothing goes beside it. <a href="../guides/several-controllers/">Several controllers on one cable</a> has all the rules.</p>
+<p>The names in the line are those of your controllers. The preset is the one that the other controllers have when that one fits, and otherwise the nearest that does. The controller comes by itself once there is room. An Xbox controller has the cable to itself, so nothing goes beside it. <a href="../guides/several-controllers/">Several controllers on one cable</a> has all the rules.</p>
 <h3 id="all-controllers-drop-out-for-a-moment">All controllers drop out for a moment<a class="headerlink" href="#all-controllers-drop-out-for-a-moment" title="Permanent link">¶</a></h3>
 <p>This happens each time a virtual controller joins the cable or leaves it, because the computer then reads the whole cable anew. Set all of them up before you start a game.</p>
 <ul>
@@ -5669,7 +5669,7 @@
 <ol>
 <li>Open the virtual controller, go to <strong>Rumble &amp; Haptics</strong> and turn on <strong>Route Rumble to an Audio Output</strong> on the card <strong>Bass Shakers</strong>.</li>
 <li>Open <strong>More</strong> and pick your sound adapter by its name under <strong>Output Device</strong>. <code>vc4-hdmi-0</code> and <code>vc4-hdmi-1</code> are the Pi’s HDMI ports. They play only with a display on them.</li>
-<li>If the card says <em>The selected output device is unavailable. Audio stays off until it returns.</em>, plug the adapter in again.</li>
+<li>If the card says <em>The selected output device is unavailable. Audio stays off until it returns.</em>, plug the adapter in again. <em>This device has no sound output. Connect a display with speakers or a USB sound adapter.</em> means that the Pi finds none at all.</li>
 <li>Press <strong>Frequency Sweep</strong>. If it plays and a game does not, press <strong>Test Rumble</strong> as in <a href="#the-controller-does-not-rumble">The controller does not rumble</a>.</li>
 </ol>
 <p><a href="../features/bass-shakers/">Bass Shakers</a> explains the rest of the card.</p>
@@ -5862,7 +5862,7 @@
 </tr>
 <tr>
 <td><em>PadForge could not install the update:</em> and a reason, or <em>The update to PadForge 7.0.1 did not finish installing.</em></td>
-<td>The version you have goes on running. Try again. If it fails again, <a href="#tell-us-about-a-fault">tell us</a> with the message.</td>
+<td>The version you have goes on running. <em>This device’s storage is full.</em> means that the card has no room for the update. With any other reason, try again. If it fails again, <a href="#tell-us-about-a-fault">tell us</a> with the message.</td>
 </tr>
 <tr>
 <td><em>The newest version has no build for this device’s processor yet.</em></td>

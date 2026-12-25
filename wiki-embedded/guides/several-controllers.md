@@ -64,7 +64,6 @@ The Pi's USB port has seven places, on each of the five boards. Add up what you 
 | Steam Controller (Composite) | 3 |
 | DualSense (PS5): Full, DualSense Edge (PS5): Full | 2, and only beside each other |
 | The **Xbox** presets, Nintendo Switch 2 Pro Controller: Full, Steam Deck Controller (Composite) | The whole cable |
-| Xbox 360 Wireless Controller | More than the cable has, so it never joins |
 
 The two DualSense presets with sound run at a higher USB speed than nearly all other presets, and everything on the cable has to run at the same one. That is why nothing else fits beside them, even with places to spare.
 
@@ -86,15 +85,14 @@ The new controller stays off the cable, and the others go on as before. Its card
 
 ![The top of a Nintendo controller's page with the state Virtual controller failed. The yellow line below Driven by says: This controller cannot share the USB cable with the others. It can once Virtual Controller 1 is set to DualSense (PS5).](../images/several-controllers-no-room.webp)
 
-The number in the line is the one beside the controller in the sidebar.
+The number in the line is the one beside the controller in the sidebar. PadForge names the preset that the other controllers have when that one fits, so that the numbers of the cable are right for all. Otherwise it names the nearest one that fits.
 
 | The line ends with | What to do |
 |---|---|
-| *It can once it is set to DualSense (PS5).* | Set **Preset** on this page to DualSense (PS5). |
-| *It can once it is set to PlayStation, DualShock 4 v2 (CUH-ZCT2).* | This controller needs the whole cable, as every Xbox one does. Change its type. |
-| *It can once it is set to Xbox 360 Controller (Wired).* | Its preset is Xbox 360 Wireless Controller, which never fits. Set the one that the line names. |
-| *It can once Virtual Controller 1 is set to DualSense (PS5).* | Set that preset on controller 1. It loses its sound card. |
-| *It can once Virtual Controller 1 is set to PlayStation, DualShock 4 v2 (CUH-ZCT2).* | The controller that the line names needs the whole cable, as every Xbox one does. Change its type. For two players, give both the same type and preset, whichever model the line names. |
+| *It can once it is set to DualSense (PS5).* | Set **Preset** on this page to the one that the line names. |
+| *It can once it is set to PlayStation, DualShock 4 v2 (CUH-ZCT2).* | A type stands before the preset. This controller needs the whole cable, as every Xbox one does. Change its type, then its preset. |
+| *It can once Virtual Controller 1 is set to DualSense (PS5).* | Set that preset on controller 1. A preset without **Full** in its name has no sound card. |
+| *It can once Virtual Controller 1 is set to PlayStation, DualShock 4 v2 (CUH-ZCT2).* | The controller that the line names needs the whole cable, as every Xbox one does. Change its type, then its preset. |
 | *Turn one of them off to use it.* | No single change helps. With four PlayStation controllers, set DualSense (PS5) on all of them. If there are Xbox controllers, change each one to **PlayStation**. With seven on the cable, one has to go. |
 
 PadForge changes no preset and turns no controller off by itself. A controller that was left out joins without a click as soon as there is room.

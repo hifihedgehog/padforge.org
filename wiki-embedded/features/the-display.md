@@ -29,14 +29,14 @@ The page has the title **PadForge**. Your paired PCs are in a list, each with **
 
 | Row | What it opens |
 |---|---|
-| **Pair Another Device** | [Linking the Pi with a PC](#link-a-pc), and ending a pairing |
+| **Pair a Device** | [Linking the Pi with a PC](#link-a-pc), and ending a pairing. Once a PC is paired, the row reads **Pair Another Device**. |
 | **Wi-Fi** | [The networks in range](#wi-fi). The row shows the one the Pi is on. |
 | **Show the Access Code** | [The code that opens the Pi's page](#the-access-code), for a minute |
 | **Settings** | [The edges, the resolution and the rest](#settings) |
 
-At the right are the address of the Pi's page and a code for a phone's camera. A phone on the same network opens the page with it. A line on the page says how many controllers are connected.
+At the right are the address of the Pi's page and a code for a phone's camera. A phone on the same network opens the page with it. Both are there once the Pi is on a network. A line on the page says how many controllers are connected.
 
-If the page says that the engine is stopped, no controller works and the rows are gone. Open **Home** on the Pi's page and click the flame beside **Input Engine**.
+If the page says that the engine is stopped, no controller works. Open **Home** on the Pi's page and click the flame beside **Input Engine**. A keyboard or a finger still picks the rows here, such as **Wi-Fi** and **Show the Access Code**.
 
 ### The buttons
 
@@ -81,7 +81,7 @@ Only controllers on the Pi itself move these pages. Those of a paired PC do not,
 To play a PC's games, the PC needs PadForge 7. An older PadForge can still [share controllers](../guides/remote-link.md) with the Pi.
 
 1. In PadForge on the PC, open **Extras** and then **Remote Link**. Turn on **Enable Remote Link Server**.
-2. On the display, pick **Pair Another Device**. If the page says **Remote Link Is Off**, pick **Turn On**.
+2. On the display, pick **Pair a Device**. If the page says **Remote Link Is Off**, pick **Turn On**.
 3. Pick the PC. The list has every device with PadForge on your network that the Pi is not paired with, each with its name and its address.
 4. Both sides now show six digits. Compare them.
 5. If they are the same, press **Pair** in PadForge on the PC, and then pick **Pair** on the display.
@@ -154,7 +154,7 @@ If the Pi was on another network before, it goes back to that one.
 
 ## The access code
 
-A browser asks for the [access code](the-page.md#signing-in-from-another-device) before it opens the Pi's page. Until somebody has used the code or a PC is paired, it stands on the first page, under the address. The code for the camera has it in it, so a phone opens the page without typing.
+A browser asks for the [access code](the-page.md#signing-in-from-another-device) before it opens the Pi's page. Until somebody has used the code or a PC is paired, it stands on the first page, under the address. The code for the camera has it in it, so a phone opens the page without typing. Before the Pi is on a network, the first page shows neither the address nor the code.
 
 After that, the row **Show the Access Code** shows it for one minute.
 

@@ -70,7 +70,7 @@ If the TV cuts off the edges of the page, pick **Settings** and then [**Screen E
 
 You do this once. From then on the PC and the Pi know each other.
 
-1. Go to **Pair Another Device** with the D-pad or the left stick, and pick it with the lower face button. That is A on an Xbox controller, Cross on a PlayStation controller and B on a Nintendo controller. If the page says **Remote Link Is Off**, pick **Turn On**.
+1. Go to **Pair a Device** with the D-pad or the left stick, and pick it with the lower face button. That is A on an Xbox controller, Cross on a PlayStation controller and B on a Nintendo controller. If the page says **Remote Link Is Off**, pick **Turn On**.
 
     You see your PC in the list, with its address.
 
@@ -158,7 +158,7 @@ The Pi cannot wake a PC that sleeps. While somebody watches, PadForge keeps the 
 | What you see | What to do |
 |---|---|
 | The TV stays dark | Check the TV's input and press a button on the controller. Then try the Pi's other HDMI port. More under [Troubleshooting](../troubleshooting.md#nothing-shows-on-the-display-at-the-pi). |
-| The PC is not in the list under **Pair Another Device** | Check that **Enable Remote Link Server** is on in PadForge on the PC, and that both are in the same network. A guest network counts as another one. |
+| The PC is not in the list under **Pair a Device** | Check that **Enable Remote Link Server** is on in PadForge on the PC, and that both are in the same network. A guest network counts as another one. |
 | **No Connection** | PadForge does not answer on the PC, or a firewall there holds the Pi back. Allow PadForge in the firewall, or press **Pair** beside the Pi on the PC's **Remote Link** page. |
 | **Offline** beside the PC | The PC is off or asleep, or PadForge does not run there. |
 | **No Answer** | Nobody pressed **Allow** within a minute. Pick **Ask Again**. |

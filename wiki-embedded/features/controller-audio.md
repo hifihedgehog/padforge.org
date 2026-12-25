@@ -59,7 +59,7 @@ Switch 2 controllers have no **Audio** card, since no known method plays a tone 
 - a controller that plays sound as vibration
 - a PlayStation controller that is assigned to another virtual controller than the one your computer plays to
 
-Leave it off for a PlayStation controller on the virtual controller your computer plays to. That controller has the sound already, and the mirror would play it a second time.
+A PlayStation controller on the virtual controller your computer plays to has the sound already. The mirror does not play it a second time.
 
 | Control | What it does |
 |---|---|
@@ -244,7 +244,7 @@ A Steam Controller 2026 on a cable or its dongle and a Flydigi Apex 6 Pro play t
 ## Sound macros and packages on this card
 
 - **Sound Macros** lists the macros of this virtual controller that play a sound. **New Sound Macro** makes one and opens it under **Macros & Menus**. Click a row to open its macro there.
-- **Sound Packages** are files that hold many sounds. **Add Package…** copies a `.pfsounds` file to the Pi. **Create Package…** makes one from sound files you pick, keeps it on the Pi and downloads a copy in your browser. **Remove** takes a package off the list and leaves its file on the Pi.
+- **Sound Packages** are files that hold many sounds. **Add Package…** copies a `.pfsounds` file to the Pi. **Create Package…** makes one from sound files you pick, keeps it on the Pi and downloads a copy in your browser. **Remove** takes a package off the list, and its file leaves the Pi the next time PadForge starts.
 
 A [shared profile](../guides/profiles.md) carries the packages its macros use. It does not carry a sound file that you picked for a step by itself.
 

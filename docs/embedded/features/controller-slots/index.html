@@ -4528,7 +4528,7 @@
 </ul>
 <p>If you open it for one device, <strong>Driven By</strong> has that device and <strong>Choose Later</strong>.</p>
 <h3 id="tiles-that-cannot-be-used">Tiles that cannot be used<a class="headerlink" href="#tiles-that-cannot-be-used" title="Permanent link">¶</a></h3>
-<p><strong>VR</strong> is always gray, because it needs SteamVR on the machine that runs PadForge. PadForge’s page <a href="../../../features/vr-controllers/">VR Controllers</a> is about the Windows program, which can use it.</p>
+<p><strong>VR</strong> is always gray, and its tile says <strong>Needs SteamVR.</strong> That program would have to run on the Pi beside PadForge. PadForge’s page <a href="../../../features/vr-controllers/">VR Controllers</a> is about the Windows program, which can use it.</p>
 <p>With 16 controllers all tiles are gray, and the window says <em>PadForge has 16 controllers, the most it can run. Delete one to add another.</em></p>
 <hr/>
 <h2 id="pick-a-type">Pick a type<a class="headerlink" href="#pick-a-type" title="Permanent link">¶</a></h2>
@@ -4679,14 +4679,14 @@
 <h2 id="enable-disable-delete">Enable, disable, delete<a class="headerlink" href="#enable-disable-delete" title="Permanent link">¶</a></h2>
 <h3 id="enable-and-disable">Enable and disable<a class="headerlink" href="#enable-and-disable" title="Permanent link">¶</a></h3>
 <p>Three switches do the same: the flame in the sidebar, the flame with the state on Home’s card, and the one at the top of the controller’s page.</p>
-<p>When you turn a controller off, it leaves your computer at once and keeps all of its settings. If a controller reads <strong>Virtual controller failed</strong> and its page gives no reason, turn it off and on. PadForge then tries again.</p>
+<p>When you turn a controller off, it leaves your computer at once and keeps all of its settings. Its <a href="../../guides/macros/">macros</a> and the keys of its <a href="../../guides/menus/">menus</a> rest too, but for a macro with a <strong>Profile Shortcut</strong> step, which can turn it on again. If a controller reads <strong>Virtual controller failed</strong> and its page gives no reason, turn it off and on. PadForge then tries again.</p>
 <p>A controller also leaves when the last of its devices has been away for 60 seconds, and it comes back with the device. <a href="../home/#controller-state">Controller state</a> says how to change that time.</p>
 <h3 id="delete">Delete<a class="headerlink" href="#delete" title="Permanent link">¶</a></h3>
 <p>Click the X on the controller’s entry or card, or <strong>Delete virtual controller</strong> in <strong>More</strong>, the three dots at the top of its page. PadForge does not ask first, and there is no way back.</p>
 <ul>
 <li>All settings of the controller are gone, with its mappings, macros and menus.</li>
 <li>Its devices stay in PadForge and on every other controller that they drive.</li>
-<li>The controllers after it move up by one number.</li>
+<li>The controllers after it move up by one number. A page that shows one of them stays with it.</li>
 </ul>
 <p>Turn the controller off if you may need it again.</p>
 <hr/>
@@ -4937,7 +4937,7 @@
 <h3 id="how-to-assign">How to assign<a class="headerlink" href="#how-to-assign" title="Permanent link">¶</a></h3>
 <ol>
 <li>Open <a href="../devices/">Devices</a> and select the device. <strong>Add Device</strong> on a controller’s page opens <strong>Devices</strong> too.</li>
-<li>Beside <strong>Used By</strong> there is a chip for each virtual controller, such as <code>PlayStation #1</code>. Click one to assign the device to it. Another click takes the device off again, and its mappings on this controller are gone.</li>
+<li>Beside <strong>Used By</strong> there is a chip for each virtual controller, such as <code>PlayStation #1</code>. Click one to assign the device to it. A click on a lit chip takes the device off again. PadForge asks first, because its mappings on this controller are gone then.</li>
 </ol>
 <p>With a mouse you can also drag the device’s row onto a controller’s entry in the sidebar, or the entry onto the row. A device that you assign to one more controller keeps the ones it drove before.</p>
 <p>While a controller’s page is open, PadForge offers a device that connects: <em>DualSense Wireless Controller just connected. Assign it to this virtual controller?</em> Press <strong>Assign</strong> or <strong>Not Now</strong>. After <strong>Not Now</strong> this controller does not ask for the device again until PadForge restarts.</p>

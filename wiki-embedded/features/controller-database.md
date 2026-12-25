@@ -30,7 +30,7 @@ Open **Devices** and pick a gamepad, a joystick, a wheel or a flight control. Th
 
 | **Read as** says | What it means |
 |---|---|
-| *A gamepad, “Xbox Wireless Controller”* | It has a mapping. The name is the one in the mapping and can be that of another model. |
+| *A gamepad, “Xbox Wireless Controller”* | It has a mapping. The name is the one in the mapping and can be that of another model. For a mapping that SDL worked out itself, it is the controller's own name. |
 | **A joystick. SDL has no mapping for it.** | Its buttons and axes have numbers and no names. Give it a mapping here, or map it by hand on the virtual controller. |
 | **A joystick. PadForge reads it raw, so SDL’s mapping is not used.** | Either [Force Raw Joystick Mode](devices.md#force-raw-joystick-mode) is on, or the controller is in a [Bliss-Box](bliss-box.md), or you assigned it as a joystick before there was a mapping for it. In the last case your own mappings stay as they are. To use the new one, apply it with **Find a Mapping…**. |
 | **The device is not connected. SDL reads it once it is.** | Connect the controller |
@@ -177,7 +177,7 @@ Press **Copy SDL Mapping** to copy the row, and **Community Database Page** unde
 
 **Submit Device Mapping** tells PadForge's own project about a controller it does not know. It is in the fold **Details** of a controller that PadForge does not take for a gamepad.
 
-It opens a form on GitHub in your browser. The controller's name, its IDs and the numbers of axes, buttons and hats are filled in. Choose Linux as the platform, and write down which number belongs to which button. Nothing is sent until you press the button on GitHub's own page, and you need a GitHub account for that.
+It opens a form on GitHub in your browser. The controller's name, its IDs and the numbers of axes, buttons and hats are filled in. Write down which number belongs to which button, and mention that the controller is on the Pi. Nothing is sent until you press the button on GitHub's own page, and you need a GitHub account for that.
 
 ---
 

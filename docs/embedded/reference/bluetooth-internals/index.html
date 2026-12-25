@@ -4505,7 +4505,7 @@
 <p>Two of the program’s own checks play BlueZ on a private D-Bus, so no radio and no controller takes part. Their sources are <code>PairCheck.cs</code> and <code>LinkCheck.cs</code> in <code>tools/box/corecheck</code>.</p>
 <ul>
 <li><code>CoreCheck --pair</code> presses <strong>Pair</strong> while BlueZ answers, stays silent or asks for a code. It takes the adapter away and brings it back, and it looks at the window’s families with an older and a newer BlueZ.</li>
-<li><code>CoreCheck --link</code> creates controllers through <code>/dev/uhid</code> and lets them sit idle, charge and play sound. It also runs the macro step. After each case it prints what BlueZ was asked. It needs to run as <code>root</code>.</li>
+<li><code>CoreCheck --link</code> creates controllers through <code>/dev/uhid</code> and lets them sit idle, charge and play sound. It also runs the macro step and reads the <strong>Firmware</strong> line of a Low Energy controller. After each case it prints what BlueZ was asked. It needs to run as <code>root</code>.</li>
 </ul>
 <p><a href="../build-and-publish/#the-programs-own-checks">Build and Publish</a> shows how to start the first one.</p>
 <h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>

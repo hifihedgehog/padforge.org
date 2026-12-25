@@ -100,7 +100,7 @@ The next three are under **More**.
 
 ### Units
 
-**Units** offers **Multiplier** and **Degrees per Screen Turn**, and it changes nothing: the sliders always show the multiplier. The last two lines under **More** show the other unit, for example `≈ 360° per turn` at 1.00× and `≈ 144° per turn` at 2.50×. That is how far you turn the controller for one full turn of the view, in a game that turns once for 10,800 mouse counts.
+**Units** offers **Multiplier**, the default, and **Degrees per Screen Turn**. With **Degrees per Screen Turn** the number box beside each sensitivity slider shows and takes the degrees that you turn the controller for one full turn, 36 to 3600. The sliders always move the multiplier. The last two lines under **More** show the other unit, for example `≈ 360° per turn` at 1.00× and `≈ 144° per turn` at 2.50×. That is how far you turn the controller for one full turn of the view, in a game that turns once for 10,800 mouse counts.
 
 ### Invert Pitch (Y), Invert Yaw (X), Invert Roll (X)
 
@@ -137,7 +137,7 @@ Turns the gyro on while you push a stick. At 0%, the default, the gate is not us
 
 This works on every type of virtual controller. On one without that stick, PadForge goes by the stick of your own controller.
 
-If the gyro moves the same stick, its own movement counts too. The gyro then stays on after you let go of the stick, until you turn the controller slowly.
+A gyro on the same stick does not count as a push, so the aim ends when you let go of the stick. A tilt or a lean on that stick does count.
 
 ### Engage Stick / Engage Direction
 
@@ -157,7 +157,7 @@ Pick the button that turns the gyro on, or click the record button beside the li
 | **Toggle** | From one press to the next. It is off after a start of the Pi and after a change of the profile. |
 | **Release to Aim** | While you do not hold the button. Hold it to bring the controller back to the middle without moving the view, as you lift a mouse. |
 
-Without an **Aim Engage Button** the mode does nothing and the gyro is on.
+Without an **Aim Engage Button** the mode does nothing. The gyro is then on until a macro [turns it off](#macro-control).
 
 ### Gyro On
 
@@ -175,7 +175,7 @@ The three choices that use buttons show the list **Gyro On Buttons**. Check the 
 
 If the virtual controller has shift layers, **Layer** picks the one whose **Gyro On**, **Gyro On Buttons** and **Needs** you see. Each layer remembers its own toggle.
 
-**Re-Center When Gyro Turns On** is off by default. It takes the way you hold the controller as the new center of **Gyro Tilt** and **Gyro Lean** each time the gyro turns on. A stick that **Motion Lean** steers keeps its center.
+**Re-Center When Gyro Turns On** is off by default. It takes the way you hold the controller as the new center of **Gyro Tilt**, **Gyro Lean** and **Motion Lean** each time the gyro turns on.
 
 ## Response Shaping
 
@@ -246,7 +246,7 @@ Only a Joy-Con 2 has this line. PadForge reads its magnetometer. A gyro drifts s
 
 1. Open the line and press **Calibrate Magnetometer**.
 2. Turn the Joy-Con through all directions for about ten seconds, as if you drew figure eights. PadForge does not check that you reached them all.
-3. Press the button again. It now reads **Finish Calibration**.
+3. Press the button again. It now reads **Finish Calibration**. The line beside it then gives the time of the calibration, or says **Not done** when too little came in from the magnetometer. The calibration before it stays then.
 4. Turn on the switch on the line. It is off by default and does nothing without a calibration.
 
 The compass corrects left and right in your mappings while **Held As** is **Pointing** or **Sideways, Face Up**. It leaves out readings that something magnetic nearby disturbs. The motion that a game reads itself is not corrected.
@@ -257,10 +257,10 @@ The compass corrects left and right in your mappings while **Held As** is **Poin
 
 Two steps of a [macro](macros.md) work on the gyro:
 
-- [**Set Gyro Engaged**](macros.md#set-gyro-engaged) turns it on or off with **Toggle**, **On** or **Off**. It works beside the **Aim Engage Button**, and the gyro is on when either of the two says so. So pick a button first. Without one the gyro is on anyway, and the step changes nothing. **Off** ends only what a macro has turned on.
+- [**Set Gyro Engaged**](macros.md#set-gyro-engaged) turns it on or off with **Toggle**, **On** or **Off**. It works beside the **Aim Engage Button**, and the gyro is on when either of the two says so. With a button, **Off** ends only what a macro has turned on. Without one the gyro is on until the step first runs, and from then on the step decides.
 - [**Gyro Recenter**](macros.md#gyro-recenter) takes the way you hold the controller now as the new center of **Gyro Tilt**, **Gyro Lean** and **Motion Lean**. It also levels what the rows [Motion Pitch, Yaw and Roll](../features/mappings.md#motion-pitch-yaw-and-roll) have turned.
 
-A change of the profile turns off what a toggle or a macro has turned on.
+A change of the profile turns off what a toggle or a macro has turned on. Without an **Aim Engage Button** it turns the gyro on again.
 
 ## Output routing
 
@@ -310,7 +310,7 @@ The plain gyro sources read the average of both halves. **Left Joy-Con Gyro Yaw*
 
 A gyro source has a **Sensitivity** of its own in its row, from 0.1 to 10. It is multiplied with the one on the card. Use it when one mapping should feel different from the others.
 
-Its **Acceleration**, from 0 to 5, comes on top of the card's. On a mouse row leave it at 0 and use the card's. The row's own limits the pointer to the speed of 500° a second at 1.00×, and fast flicks fall short.
+Its **Acceleration**, from 0 to 5, comes on top of the card's. On a mouse row a faster turn always moves the pointer farther, also with an **Anti-Deadzone** in the row. An **Outer Range** there is where the pointer reaches its full speed, that of a turn of 500° a second at 1.00×.
 
 ## Gyro in an imported profile
 

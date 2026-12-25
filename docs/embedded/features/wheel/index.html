@@ -4104,7 +4104,7 @@
 <h2 id="supported-wheels">Supported wheels<a class="headerlink" href="#supported-wheels" title="Permanent link">¶</a></h2>
 <p>PadForge drives the Logitech, Fanatec and Thrustmaster wheels below with their makers’ own commands. They get the game’s force, the rotation range, centering and the shift lights, and you install nothing for them.</p>
 <h3 id="logitech">Logitech<a class="headerlink" href="#logitech" title="Permanent link">¶</a></h3>
-<p>These work: G29 with its switch at PS3, G27, G25, Driving Force GT, Driving Force Pro, Driving Force, MOMO Racing, MOMO Force and WingMan Formula Force GP.</p>
+<p>These work: G923 for PlayStation and PC, G29 with its switch at PS3 or PS4, G27, G25, Driving Force GT, Driving Force Pro, Driving Force, MOMO Racing, MOMO Force and WingMan Formula Force GP.</p>
 <p>A G29, G27, G25, Driving Force GT or Driving Force Pro can start up as a plain Driving Force. The Pi switches it to its own mode when it connects. The wheel drops off for a moment and comes back under its own name.</p>
 <p>These get no force, no rotation range and no shift lights from the Pi:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
@@ -4116,14 +4116,6 @@
 </thead>
 <tbody>
 <tr>
-<td>G29 with its switch at PS4</td>
-<td>The Pi’s Linux has no force feedback for that mode. Move the switch to PS3 and plug the wheel in again.</td>
-</tr>
-<tr>
-<td>G923 for PlayStation and PC</td>
-<td>The Pi’s Linux has no force feedback for it.</td>
-</tr>
-<tr>
 <td>G920, and the G923 for Xbox</td>
 <td>They start in a mode for the Xbox, and nothing on the Pi switches them to the one for a PC.</td>
 </tr>
@@ -4133,7 +4125,6 @@
 </tr>
 </tbody>
 </table></div>
-<p>For the first two the page still shows the Wheel and Centering cards, and their settings do nothing.</p>
 <h3 id="fanatec">Fanatec<a class="headerlink" href="#fanatec" title="Permanent link">¶</a></h3>
 <p>These bases work: CSL Elite and its version for the PlayStation 4, CSL DD, Gran Turismo DD Pro, ClubSport DD, ClubSport V2 and V2.5, Podium DD1 and DD2, CSR Elite, and Porsche 911 GT3 RS.</p>
 <p>ClubSport V3, CSL Elite, CSL Loadcell and CSL LC V2 pedals on a USB cable of their own get rumble. The strong motor’s rumble shakes the brake pedal and the light motor’s the throttle pedal. This needs no setting. On an Extended controller, the game’s steering force counts as rumble for them too. <strong>Overall Gain</strong> on the <a href="../force-feedback/">Force Feedback</a> card sets how strong it is, with the pedals picked in the <strong>Driven by</strong> row.</p>
@@ -4351,7 +4342,7 @@
 <li>The game’s force, the range, centering and the shift lights cross the link, and so does the rumble of Fanatec pedals.</li>
 <li>A wheel of another make gets the game’s force over the link, and no centering.</li>
 </ul>
-<p>A wheel that the Pi cannot drive, such as a G923 or a TX, can be plugged into that PC instead. A Thrustmaster wheel needs Thrustmaster’s driver there.</p>
+<p>A wheel that the Pi cannot drive, such as a G920 or a TX, can be plugged into that PC instead. A Thrustmaster wheel needs Thrustmaster’s driver there.</p>
 <hr/>
 <h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
 <p>No real wheel has been connected to a Pi yet, and no wheel has been tried over Remote Link. On a Raspberry Pi 400, stand-ins for a Logitech G29, a Thrustmaster T300RS and a Fanatec CSL DD took the force, the range and centering that PadForge sent them. A stand-in is a program that takes what the real wheel is documented to take. Windows and Linux both recognized the Extended controller as one with force feedback, and a test program’s force came through it to a stand-in wheel.</p>

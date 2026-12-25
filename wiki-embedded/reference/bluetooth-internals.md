@@ -229,7 +229,7 @@ PadForge's own lines about the Wii pairing are kept out of the log, because they
 Two of the program's own checks play BlueZ on a private D-Bus, so no radio and no controller takes part. Their sources are `PairCheck.cs` and `LinkCheck.cs` in `tools/box/corecheck`.
 
 - `CoreCheck --pair` presses **Pair** while BlueZ answers, stays silent or asks for a code. It takes the adapter away and brings it back, and it looks at the window's families with an older and a newer BlueZ.
-- `CoreCheck --link` creates controllers through `/dev/uhid` and lets them sit idle, charge and play sound. It also runs the macro step. After each case it prints what BlueZ was asked. It needs to run as `root`.
+- `CoreCheck --link` creates controllers through `/dev/uhid` and lets them sit idle, charge and play sound. It also runs the macro step and reads the **Firmware** line of a Low Energy controller. After each case it prints what BlueZ was asked. It needs to run as `root`.
 
 [Build and Publish](build-and-publish.md#the-programs-own-checks) shows how to start the first one.
 

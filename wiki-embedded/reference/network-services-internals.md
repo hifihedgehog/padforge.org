@@ -229,7 +229,7 @@ PadForge on Windows has two more sources, FreeTrack and OpenXR. Both hand a pose
 
 ## Game Telemetry
 
-One port takes the data of the game that you picked. The default, 20777, is the port of F1, the Codemasters games and EA SPORTS WRC. Two picks bring a port of their own, because their senders know no other: Project CARS 2 and Automobilista 2 use 5606, and the plugin for the truck simulators uses 49001. When you leave one of these games, the port goes back to 20777. A port that you typed yourself stays.
+One port takes the data of the game that you picked. The default, 20777, is the port of F1, the Codemasters games and EA SPORTS WRC. One pick brings a port of its own, because its games know no other: Project CARS 2 and Automobilista 2 use 5606. When you leave it, the port goes back to 20777. A port that you typed yourself stays. The list leaves out Assetto Corsa, Assetto Corsa Competizione and the truck simulators, whose data stays on the PC. A profile from a PC that has one of them keeps it.
 
 ### Forward to Port
 

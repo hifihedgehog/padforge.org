@@ -45,7 +45,7 @@ If you open it for one device, **Driven By** has that device and **Choose Later*
 
 ### Tiles that cannot be used
 
-**VR** is always gray, because it needs SteamVR on the machine that runs PadForge. PadForge's page [VR Controllers](https://padforge.org/docs/features/vr-controllers/) is about the Windows program, which can use it.
+**VR** is always gray, and its tile says **Needs SteamVR.** That program would have to run on the Pi beside PadForge. PadForge's page [VR Controllers](https://padforge.org/docs/features/vr-controllers/) is about the Windows program, which can use it.
 
 With 16 controllers all tiles are gray, and the window says *PadForge has 16 controllers, the most it can run. Delete one to add another.*
 
@@ -158,7 +158,7 @@ A controller that is turned off takes no room. You can keep more of them than th
 
 Three switches do the same: the flame in the sidebar, the flame with the state on Home's card, and the one at the top of the controller's page.
 
-When you turn a controller off, it leaves your computer at once and keeps all of its settings. If a controller reads **Virtual controller failed** and its page gives no reason, turn it off and on. PadForge then tries again.
+When you turn a controller off, it leaves your computer at once and keeps all of its settings. Its [macros](../guides/macros.md) and the keys of its [menus](../guides/menus.md) rest too, but for a macro with a **Profile Shortcut** step, which can turn it on again. If a controller reads **Virtual controller failed** and its page gives no reason, turn it off and on. PadForge then tries again.
 
 A controller also leaves when the last of its devices has been away for 60 seconds, and it comes back with the device. [Controller state](home.md#controller-state) says how to change that time.
 
@@ -168,7 +168,7 @@ Click the X on the controller's entry or card, or **Delete virtual controller** 
 
 - All settings of the controller are gone, with its mappings, macros and menus.
 - Its devices stay in PadForge and on every other controller that they drive.
-- The controllers after it move up by one number.
+- The controllers after it move up by one number. A page that shows one of them stays with it.
 
 Turn the controller off if you may need it again.
 
@@ -313,7 +313,7 @@ A device can drive several virtual controllers at once, and several devices can 
 ### How to assign
 
 1. Open [Devices](devices.md) and select the device. **Add Device** on a controller's page opens **Devices** too.
-2. Beside **Used By** there is a chip for each virtual controller, such as `PlayStation #1`. Click one to assign the device to it. Another click takes the device off again, and its mappings on this controller are gone.
+2. Beside **Used By** there is a chip for each virtual controller, such as `PlayStation #1`. Click one to assign the device to it. A click on a lit chip takes the device off again. PadForge asks first, because its mappings on this controller are gone then.
 
 With a mouse you can also drag the device's row onto a controller's entry in the sidebar, or the entry onto the row. A device that you assign to one more controller keeps the ones it drove before.
 

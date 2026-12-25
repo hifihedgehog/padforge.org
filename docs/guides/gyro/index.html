@@ -5377,7 +5377,7 @@
 <h2 id="sensitivity">Sensitivity<a class="headerlink" href="#sensitivity" title="Permanent link">¶</a></h2>
 <p>Top-level scaling and axis inversion. <strong>Horizontal Sensitivity</strong> and <strong>Vertical Sensitivity</strong> sit on the Gyro card. Units, the Invert switches and Real-World Calibration are under its <strong>More</strong>. Every gyro mapping on this device inherits these values.</p>
 <h3 id="units">Units<a class="headerlink" href="#units" title="Permanent link">¶</a></h3>
-<p>The <strong>Units</strong> dropdown offers <strong>Multiplier</strong> (the default) and <strong>Degrees per Screen Turn</strong>. It is a saved preference only: neither choice changes how the sliders read. Both sensitivity sliders always take a multiplier, and <strong>More</strong> shows each one’s Steam-style equivalent at all times, as “≈ N° per turn”. 1.0× reads ≈ 360° per turn, 2.5× reads ≈ 144° per turn.</p>
+<p>The <strong>Units</strong> dropdown offers <strong>Multiplier</strong> (the default) and <strong>Degrees per Screen Turn</strong>. With <strong>Degrees per Screen Turn</strong> the box beside each sensitivity slider shows and takes the degrees the controller turns for one full turn, 36 to 3600. The sliders always move a multiplier, and <strong>More</strong> shows each one’s Steam-style equivalent at all times, as “≈ N° per turn”. 1.0× reads ≈ 360° per turn, 2.5× reads ≈ 144° per turn.</p>
 <h3 id="horizontal-and-vertical">Horizontal and Vertical<a class="headerlink" href="#horizontal-and-vertical" title="Permanent link">¶</a></h3>
 <div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
 <thead>
@@ -5435,7 +5435,7 @@
 <p>A <strong>Compass</strong> line appears at the foot of the Gyro card, and only on a controller that carries a magnetometer. Anchoring yaw to magnetic north removes the slow horizontal drift gyro aiming accumulates.</p>
 <ul>
 <li><strong>Anchor Yaw to Compass.</strong> Off by default. Turn it on after calibrating.</li>
-<li><strong>Calibrate Magnetometer.</strong> Press it, rotate the controller through every orientation in a figure-8 for a few seconds, then press again. The button reads <strong>Finish Calibration</strong> while the sweep runs.</li>
+<li><strong>Calibrate Magnetometer.</strong> Press it, rotate the controller through every orientation in a figure-8 for a few seconds, then press again. The button reads <strong>Finish Calibration</strong> while the sweep runs. A line beside it then says when the calibration was stored, or <strong>Not done</strong> when too little came in from the magnetometer. The calibration before it stays then.</li>
 </ul>
 <p>The correction is measured on the body’s yaw axis, so it applies only while <a href="#grip">Held As</a> leaves yaw on the yaw lane (Pointing or Sideways, Face Up). Wii Wheel and Upright feed yaw from another body axis and skip it.</p>
 <p>The line has a reset beside its switch and no Reset All.</p>
@@ -5534,7 +5534,7 @@
 <p>Above the threshold the gyro signal passes through. Below it the gyro output goes to zero, which recenters any virtual stick the gyro is bound to.</p>
 <p>The threshold reads the stick’s raw deflection, before the stick’s own deadzone. So you can set the gyro-engage threshold lower than the stick deadzone. A tiny stick nudge the game itself ignores still arms the gyro.</p>
 <p>A virtual controller without that stick (Keyboard + Mouse, MIDI, or an Extended controller with fewer sticks) goes by the stick of the gamepad you hold. When no assigned gamepad has the stick either, the gate stays open.</p>
-<p>The stick is read after the mappings, so a gyro mapped to the same stick counts as deflection too and holds its own gate open until the turn slows down. For a clean stop, set <strong>Engage Stick</strong> to the other stick, or use the <strong>Aim Engage Button</strong>.</p>
+<p>The stick is read after the mappings, and a gyro mapped to the same stick does not count as a push, so the aim ends when you let go of the stick. A lean or a tilt mapped to that stick does count.</p>
 <h3 id="engage-stick-engage-direction">Engage Stick / Engage Direction<a class="headerlink" href="#engage-stick-engage-direction" title="Permanent link">¶</a></h3>
 <p>Two dropdowns under the Easy Aim threshold pick what deflection arms the gyro.</p>
 <p><strong>Engage Stick</strong> picks which stick counts.</p>
@@ -5663,7 +5663,7 @@
 </tr>
 <tr>
 <td>Re-Center When Gyro Turns On</td>
-<td>Off by default. Takes the controller’s pose as the resting point of Gyro Lean and Gyro Tilt each time the gyro turns on. The center of Motion Lean and the turn of the Motion Pitch, Yaw and Roll rows stay. The <a href="../macros/#gyro-recenter">Gyro Recenter</a> macro action resets those too.</td>
+<td>Off by default. Takes the controller’s pose as the resting point of Gyro Lean, Gyro Tilt and Motion Lean each time the gyro turns on. The turn of the Motion Pitch, Yaw and Roll rows stays. The <a href="../macros/#gyro-recenter">Gyro Recenter</a> macro action resets that too.</td>
 </tr>
 </tbody>
 </table></div>
@@ -5674,7 +5674,7 @@
 <h2 id="macro-control">Macro control<a class="headerlink" href="#macro-control" title="Permanent link">¶</a></h2>
 <p>Two actions in the <a href="../macros/">macro editor</a> drive gyro directly.</p>
 <ul>
-<li><strong>Set Gyro Engaged</strong> sets the slot’s engage state, with a Toggle / On / Off mode. It OR-combines with the Aim Engage button at the evaluator, so either source can engage and both must release to disengage. Without an Aim Engage Button the gyro counts as engaged all the time, so the action changes nothing. Gyro On applies on top of both. Details on <a href="../macros/#set-gyro-engaged">Set Gyro Engaged</a>.</li>
+<li><strong>Set Gyro Engaged</strong> sets the slot’s engage state, with a Toggle / On / Off mode. It OR-combines with the Aim Engage button at the evaluator, so either source can engage and both must release to disengage. Without an Aim Engage Button the gyro is on until the action first runs, and from then on the action decides. Gyro On applies on top of both. Details on <a href="../macros/#set-gyro-engaged">Set Gyro Engaged</a>.</li>
 <li><strong>Gyro Recenter</strong> (new in 4.1.0) zeroes the pad’s accumulated gyro aim references on press. Smoothing history clears, the Motion Lean neutral re-captures, the gravity estimate re-seeds from the controller’s current pose, and the turn the <a href="../../features/mappings/#motion-pitch-yaw-and-roll">Motion Pitch, Yaw and Roll</a> rows built levels. Details on <a href="../macros/#gyro-recenter">Gyro Recenter</a>.</li>
 </ul>
 <hr/>
@@ -5762,7 +5762,7 @@
 <h2 id="per-mapping-tuning">Per-mapping tuning<a class="headerlink" href="#per-mapping-tuning" title="Permanent link">¶</a></h2>
 <p>Every mapping row whose source is a Gyro axis carries its own <strong>Sensitivity</strong> dial (0.1×–10×, shown only on gyro-source rows). 1.0 is the engine’s default 500°/s → ±1 deflection scale. The per-row multiplier composes with the device-level Horizontal and Vertical sensitivities on this card.</p>
 <p>Use the per-row dial when one mapping needs to feel different from the rest. A camera bind at 1.0× alongside a steering bind at 0.3× lets you keep the camera fast while taming the wheel.</p>
-<p>Since 4.1.0, rows with a continuous source also carry an <strong>Acceleration</strong> control (0–5). Fast motion on that row’s input is amplified, slow motion passes through unchanged, and 0 keeps the response flat. On a gyro row it applies after this card’s Acceleration, so the two compose. On a <strong>Mouse X</strong> or <strong>Mouse Y</strong> row any value above 0 also caps the pointer at the speed of a 500°/s turn at 1.0×, where a row at 0 has no cap. Steam Workshop imports carry Steam’s mouse acceleration here on stick-hosted rows.</p>
+<p>Since 4.1.0, rows with a continuous source also carry an <strong>Acceleration</strong> control (0–5). Fast motion on that row’s input is amplified, slow motion passes through unchanged, and 0 keeps the response flat. On a gyro row it applies after this card’s Acceleration, so the two compose. On a <strong>Mouse X</strong> or <strong>Mouse Y</strong> row the pointer has no full speed to end at, so a faster turn always moves it faster, with an Acceleration or an <strong>Anti-Deadzone</strong> as well. An <strong>Outer Range</strong> on such a row is where the pointer reaches its full speed, that of a 500°/s turn at 1.0×. Steam Workshop imports carry Steam’s mouse acceleration here on stick-hosted rows.</p>
 <hr/>
 <h2 id="gyro-in-an-imported-profile">Gyro in an imported profile<a class="headerlink" href="#gyro-in-an-imported-profile" title="Permanent link">¶</a></h2>
 <p>A <a href="../steam-workshop-import/">Steam Workshop import</a> carries Steam’s gyro scales and ratios onto the mapping rows, and its gyro activation onto <a href="#gyro-on">Gyro On</a>. An older gyro mode whose axis is yaw plus roll joins the two the way Steam does: the signed length of the two rates when their signs agree or the yaw rate is larger, otherwise the roll rate’s sign with the difference of their squares. The join rides the row’s Custom combine, so the row no longer sums yaw and roll, which ran up to 1.41 times Steam’s speed on a diagonal turn.</p>

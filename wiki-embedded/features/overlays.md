@@ -144,6 +144,8 @@ It needs a touch screen that is connected to the Pi by HDMI and by USB, and it s
 1. Open **Extras** and then **Touchpad Overlay**, and turn on **Enable Touchpad Overlay**.
 2. Give it to a virtual controller that has a touchpad, such as a PlayStation one. On the Pi, open **Devices**, pick **Touchpad Overlay** and choose the virtual controller under **Used By**. For a game on the PC you watch, do the same in PadForge on that PC, where the overlay is in the list too.
 
+Until a PC's picture is on the display, the card under the head says **Shows once a PC’s picture is on this device’s own display.**
+
 On the touch screen:
 
 | Do this | What happens |

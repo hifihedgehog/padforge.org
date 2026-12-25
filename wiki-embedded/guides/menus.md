@@ -88,6 +88,8 @@ The control keeps its own mappings while a menu is open. A stick that turns the 
 
 ## Fire Mode
 
+The cells press nothing while their virtual controller is turned off. A cell can still start a macro or open another menu then.
+
 **Fire Mode** is under **More**. The line below it explains the mode that you picked.
 
 | Mode | When a cell fires |
@@ -208,7 +210,7 @@ An icon package is one file with many pictures. The **Icon Packages** card stand
 |---|---|
 | **Add Package…** | Takes a `.pficons` file from the device in front of you and keeps a copy on the Pi. |
 | **Create Package…** | Makes a package from the pictures that you pick, adds it, and hands it to your browser as a download. |
-| **Remove** | Takes the selected package off the list. The file stays on the Pi. |
+| **Remove** | Takes the selected package off the list. Its file leaves the Pi the next time PadForge starts. |
 
 A package is a zip file with another ending. Its name comes from a `manifest.json` in it, such as `{"name": "My Icons"}`, and otherwise from the file. A second package with the same name gets a number, as in `My Icons (2)`.
 

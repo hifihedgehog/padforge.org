@@ -108,7 +108,7 @@ PadForge puts the on-board memory mode back when it lets go of the device. It ca
 
 PadForge lights each key or zone by itself. It never changes the brightness that is set in the device, so a device whose brightness is at 0 stays dark.
 
-- The Orochi (Wired) and the first Tartarus take a color only after it has stayed the same for a second. A mode that keeps changing the color does not show on them, and neither does a [Set Chroma Color](#set-chroma-color) that is shorter than a second.
+- The Orochi (Wired) and the first Tartarus take a color only after it has stayed the same for a second. A mode that keeps changing the color does not show on them, and neither does a [Set Chroma Color](#set-chroma-color) that is shorter than a second. A line above the **Lighting** card says so.
 - A mouse that is paired with a Mouse Dock Pro is lit through the dock. The dock's own lights have a row of their own.
 
 ### SteelSeries devices
@@ -203,7 +203,7 @@ A line in the accent color says where the colors or the rumble go, and why they 
 | *... Its on-board memory mode is off while it is lit.* | The third choice of [Lighting Hold](#lighting-hold) is on |
 | *... It stores each picture in its own memory, so changing colors, such as a color cycle or colors that follow sound, do not show. A color that stays the same does.* | Pick a mode with one steady color, such as **Static Color** |
 | *... The first picture writes over the effects saved on the keyboard, and the old ones do not come back.* | The same, for [the two keyboards](#the-other-families) that lose their stored effects |
-| *... Changing colors, such as a color cycle or colors that follow sound, do not reach it. A color that stays the same does.* | The same, for an Arctis Nova 3 or a Siberia 350 |
+| *... Changing colors, such as a color cycle or colors that follow sound, do not reach it. A color that stays the same does.* | The same, for an Arctis Nova 3, a Siberia 350, an Orochi (Wired) or the first Tartarus |
 | *... Changing colors go through its Dynamic Lighting interface.* | The device is lit both ways. If changing colors do not show, that interface is turned off in the device |
 | *This device is connected and did not take PadForge's colors. PadForge tries again each minute.* | PadForge reaches the device, and the device refused |
 | *This device has not answered yet. Its colors show once it wakes up.* | The device is asleep, turned off or not connected |

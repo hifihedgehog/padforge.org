@@ -26,7 +26,7 @@ The card is there for a device whose lights PadForge can set. It holds only what
 
 A mouse, a keyboard and a Flydigi Apex keep their own lights until you turn on **Control This Device's Lighting** at the foot of the card.
 
-The Pi does not read a PlayStation Move wand itself. A wand that comes [through a PC](../devices/ps-move.md#a-move-wand-through-a-pc) has the card, but nothing on it reaches the wand. Its sphere shows the number of the virtual controller: 1 blue, 2 red, 3 green, 4 pink, and from 5 on the same again.
+The Pi does not read a PlayStation Move wand itself. A wand that comes [through a PC](../devices/ps-move.md#a-move-wand-through-a-pc) has the card, and its sphere takes the color. Both sides need PadForge 7 for that. While a virtual controller on the PC lights the sphere, that one keeps it.
 
 ---
 
@@ -197,7 +197,7 @@ A DualSense and a DualSense Edge have the line **Indicator LEDs** at the foot of
 
 A game that sets these lights on a virtual DualSense wins over the rows. With **Player Number (Default)**, the game's player lights stay for as long as **Keep the Game's Color** says. With another pattern, yours comes back after 1.5 seconds.
 
-The line shows for a phone with a DualSense layout too, but the lights on the phone always show the number of the virtual controller.
+The line shows for a phone with a DualSense layout too. The phone draws the player lights and the mute light as you set them here.
 
 ---
 

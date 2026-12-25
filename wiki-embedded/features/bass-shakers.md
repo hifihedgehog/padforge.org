@@ -52,7 +52,8 @@ The line under the picker says how it stands:
 | --- | --- |
 | *Audio output is not running.* | The switch is off, or PadForge's engine is stopped. |
 | *Playing to* and a name | The tones go to that output. |
-| *The selected output device is unavailable. Audio stays off until it returns.* | The output you picked is gone, for example because its adapter or display was unplugged, and the list shows it as **(Unavailable Device)**. PadForge looks for it every five seconds and plays on no other output in the meantime. With **System Default** picked, the line means that the Pi has no output that works. |
+| *The selected output device is unavailable. Audio stays off until it returns.* | The output you picked is gone, for example because its adapter or display was unplugged, and the list shows it as **(Unavailable Device)**. PadForge looks for it every five seconds and plays on no other output in the meantime. |
+| *This device has no sound output. Connect a display with speakers or a USB sound adapter.* | The Pi has no output at all. |
 
 Several virtual controllers can use one output, and so can the sounds of your [macros](../guides/macros.md). PadForge mixes them.
 

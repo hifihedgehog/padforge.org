@@ -4947,14 +4947,14 @@
 </ol>
 <p>A page stands on a background of its own, on the last picture darkened, or as a card at the right edge with the picture still running.</p>
 <h3 id="the-first-page">The first page<a class="headerlink" href="#the-first-page" title="Permanent link">¶</a></h3>
-<p>It lists the paired PCs, each with <strong>Offline</strong>, <strong>Connected</strong> or <strong>Needs PadForge 7</strong>. The pick begins at the PC that was watched last, or at the first one that is connected. Below stand the rows of the page groups. At the right is the address of PadForge’s page, as text and as a QR code for a phone. Until the access code has opened the page once or a PC is paired, the code stands there too and is part of the QR code. If PadForge’s engine is stopped, the rows are gone, and a line says to start it in a browser.</p>
+<p>It lists the paired PCs, each with <strong>Offline</strong>, <strong>Connected</strong> or <strong>Needs PadForge 7</strong>. The pick begins at the PC that was watched last, or at the first one that is connected. Below stand the rows of the page groups. At the right is the address of PadForge’s page, as text and as a QR code for a phone. Until the access code has opened the page once or a PC is paired, the code stands there too and is part of the QR code. While the Pi has no network, both stay away. A PC that has just been paired joins the list once it is connected or the attempt to connect is over. If PadForge’s engine is stopped, a line says to start it in a browser. The rows of the page groups stay, and a keyboard or a finger picks them.</p>
 <h3 id="a-pcs-picture">A PC’s picture<a class="headerlink" href="#a-pcs-picture" title="Permanent link">¶</a></h3>
 <p>After a press on a PC, one page shows how far the request is: the call to the PC, the question there with the time that is left, the start of the picture. A state that passes within 120 milliseconds is not shown. After 5 seconds without an answer the page says <strong>No Answer Yet</strong>. Once the first picture is on the display, the page goes away and the controllers play on the PC.</p>
 <p>If the line breaks, the last picture stays, darkened, until it comes back. When a picture ends, a page gives the reason and offers another try.</p>
 <p>The menu is a card over the running picture. Its rows are <strong>Keep Playing</strong>, <strong>Quality</strong>, <strong>Display</strong>, <strong>Sound</strong>, <strong>Pointer Size</strong> and <strong>Stop</strong>. <strong>Display</strong> is left out for a PC with one display. What is chosen for a PC is kept for the next time.</p>
 <h3 id="page-groups">Page groups<a class="headerlink" href="#page-groups" title="Permanent link">¶</a></h3>
 <p>A page group is an <code>IScreenPart</code>. It adds rows to the first page, can come up by itself, hands out its page and hears the presses on it.</p>
-<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="" style='--c2:"Its row on the first page";--c3:"Comes up by itself"'>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="2" style='--c2:"Its row on the first page";--c3:"Comes up by itself"'>
 <thead>
 <tr>
 <th>Group</th>
@@ -4965,7 +4965,7 @@
 <tbody>
 <tr>
 <td>Pairing</td>
-<td><strong>Pair Another Device</strong></td>
+<td><strong>Pair a Device</strong>, and <strong>Pair Another Device</strong> once one is paired</td>
 <td>For a pairing question, also over another group’s page</td>
 </tr>
 <tr>

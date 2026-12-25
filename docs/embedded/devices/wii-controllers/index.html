@@ -4245,10 +4245,7 @@
 </tbody>
 </table></div>
 <p>The motor of a Wii Remote is on or off, so weak and strong rumble feel the same. The four lights show the number of the virtual controller.</p>
-<div class="admonition note">
-<p class="admonition-title">Plug in the extension first</p>
-<p>PadForge fills in the layout at the moment when you assign the controller, and only for what the controller has then. If you plug in a Nunchuk or a Classic Controller later, its sticks and shoulder buttons are in the list of inputs, but nothing uses them. Map them by hand. Or take the remote off the virtual controller under <strong>Used By</strong> and put it back. That fills in the whole layout and undoes what you had changed.</p>
-</div>
+<p>A Nunchuk or a Classic Controller can come later. The first one that you plug into an assigned remote gets its layout then, and what you have mapped or cleared yourself stays. If the other one takes its place, the rows stay as they are. To map that one, take the remote off the virtual controller under <strong>Used By</strong> and put it back. That fills in the whole layout and undoes what you had changed.</p>
 <h3 id="guitars-drums-and-other-extensions">Guitars, drums and other extensions<a class="headerlink" href="#guitars-drums-and-other-extensions" title="Permanent link">¶</a></h3>
 <p>These three have a place on a gamepad, so PadForge fills in a layout for them as well:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
@@ -4296,7 +4293,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>While a Classic Controller, a guitar, a drum, a turntable or the Shinkansen controller is plugged in, the buttons of the remote itself do nothing. Its D-pad still works, as Button 22 to 25.</p>
+<p>With a Classic Controller, a guitar or another extension in it, the remote’s own buttons are extra inputs. A, B, 1, 2, Plus, Minus and Home are <strong>Button 32</strong> to <strong>Button 38</strong> in that order, and the D-pad is <strong>Button 22</strong> to <strong>Button 25</strong> for up, down, left and right. Beside a Nunchuk the remote’s buttons keep the layout above.</p>
 <h3 id="d-pad-mapping">D-pad mapping<a class="headerlink" href="#d-pad-mapping" title="Permanent link">¶</a></h3>
 <p>The D-pad comes as one POV, POV 0, whose four directions you can map one by one. In the two <a href="#holds">sideways holds</a> the directions turn with the remote.</p>
 <hr/>
@@ -4471,11 +4468,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>Lean is a ratio, so it does not depend on what you weigh. If a direction comes out the wrong way, turn on <strong>Invert</strong> for that source. The weight cannot be set to zero with something on the board.</p>
-<div class="admonition warning">
-<p class="admonition-title">Clear the stick rows first</p>
-<p>PadForge takes the board for a gamepad and puts its four corner sensors on the two sticks when you assign it. A game then sees two sticks that do not rest. In <strong>Mappings</strong>, press the × at the end of the rows <strong>Left Stick X</strong>, <strong>Left Stick Y</strong>, <strong>Right Stick X</strong> and <strong>Right Stick Y</strong>. Then add the sources above to the rows that you want.</p>
-</div>
+<p>Lean is a ratio of the kilograms on the board’s sides, so it does not depend on what you weigh. It rests in the middle while the board carries 5 kg or less. If a direction comes out the wrong way, turn on <strong>Invert</strong> for that source. The weight cannot be set to zero with something on the board.</p>
+<p>Assigning the board maps nothing by itself. In <strong>Mappings</strong>, add the sources above to the rows that you want. On a MIDI controller each of the four corner sensors has a CC of its own.</p>
 <hr/>
 <h2 id="speaker">Speaker<a class="headerlink" href="#speaker" title="Permanent link">¶</a></h2>
 <p>A Wii Remote plays macro sounds from its own speaker, at 2,000 samples a second. That is enough for beeps and short cues, and too little for music. The card <strong>Audio</strong> in <strong>Lights &amp; Sound</strong> has the volume. See <a href="../../features/controller-audio/">Controller Audio</a>.</p>
