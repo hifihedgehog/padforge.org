@@ -53,7 +53,7 @@ After the first refusal PadForge offers no package of its own until it starts ag
 
 The clone Xbox 360 receivers and the Guitar Hero Live dongle have no route there, because Windows' own xusb22.inf does not name them. They stay without a driver, unread, and the automatic bind does not try them again until PadForge starts again. **Use Only in PadForge** on a keyboard or mouse has no route either, since the task that gives a taken keyboard or mouse back after a crash can only remove PadForge's package. On such a PC the switch fails.
 
-On a device whose entry offers **Restore the Windows Driver**, that button undoes such a bind. **Uninstall** on the **BthPS3 Bluetooth** row undoes it for a DualShock 3 or a Navigation controller. A controller PadForge binds on its own, such as the GameCube adapter, has no button that undoes it, as on PadForge's package. No controller has been run through this route on ARM64 yet.
+On a device whose entry offers **Restore the Windows Driver**, that button undoes such a bind. **Uninstall** on the **BthPS3 Bluetooth** row undoes it for a DualShock 3 or a Navigation controller. A controller PadForge binds on its own, such as the GameCube adapter, has no button that undoes it, as on PadForge's package. A DualShock 3 has run this way on an ARM64 Surface Pro with Memory integrity on, over USB and, once paired, over Bluetooth. No other controller has.
 
 ---
 
@@ -432,4 +432,4 @@ The slot guards read your saved slots, not what the engine is running, so they h
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

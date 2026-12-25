@@ -297,7 +297,7 @@ Where Windows MIDI Services does not run (Windows 10, Windows 11 before 24H2, Le
 
 **PadForge uses significant CPU, causing fan noise or slowdowns.**
 
-1. Lower the **Polling Rate (Unless a Profile Overrides It)** on the **Input Engine** card in [Settings](features/settings.md). It is in passes a second, 60 to 10000, and 1000 by default. Try 250 or 125 for casual use. A profile with its own polling rate overrides this value while it is active.
+1. Lower the **Polling Rate (Unless a Profile Overrides It)** on the **Input Engine** card in [Settings](features/settings.md). It is in passes a second, and PadForge picks at most 1000 by itself. Try **Light** (250 Hz) or **Power saver** (125 Hz) for casual use. A profile with its own polling rate overrides this value while it is active.
 2. Disable **"Continue Polling When Window Loses Focus"** if PadForge is only needed during gameplay.
 3. Delete virtual controllers you do not use.
 4. Turn off **Audio Rumble** on controllers that do not need it. It runs WASAPI capture and real-time DSP.

@@ -85,7 +85,7 @@ Sub-sections below the picker show only the controls the active mode needs (peri
 
 ### Keep the Game’s Color
 
-How long a device keeps the lighting a game set, counted from the game's last output of any kind, rumble included. The row is on the Lighting card while Lighting Mode is Player Number and Input Reactive is off, for a DualSense, DualSense Edge or DualShock 4 on a DualSense virtual controller, and for a lit mouse, keyboard or lighting device on a DualShock 4 or DualSense virtual controller. Each device on each virtual controller has its own time.
+How long a device keeps the lighting a game set, counted from the game's last output of any kind, rumble included. The row is on the Lighting card while the mode is Player Number and Input Reactive is off, for a DualSense, DualSense Edge or DualShock 4 on a DualSense virtual controller, and for a lit mouse, keyboard or lighting device on a DualShock 4 or DualSense virtual controller. Each device on each virtual controller has its own time.
 
 The choices are 1, 2, 5, 10, 15 and 30 seconds, 1, 2, 5, 10, 15, 30 and 60 minutes, and **Until the Game Closes**. 15 seconds is the default.
 
@@ -373,14 +373,14 @@ While these run, PadForge leaves their devices to them, and the line above the L
 | OMEN Gaming Hub | HP Omen laptop keyboards |
 | Bazecor | The Dygma Raise |
 | MasterPlus | Cooler Master keyboards, mice, mousepads and controllers |
-| NGENUITY | HyperX keyboards |
-| Alienware Command Center | Dell G series laptops and Alienware keyboards |
+| NGENUITY | HyperX keyboards, mice, mousepads and microphones |
+| Alienware Command Center | Dell G series laptops, and Alienware laptops, keyboards, mice and monitors |
 | ROCCAT Swarm | Roccat keyboards, mice, mousepads and headsets |
-| Turtle Beach Swarm II | The Command Series KP7 keypad, the Vulcan II keyboards and the AIMO Pad Wide |
+| Turtle Beach Swarm II | The Command Series KP7 keypad, the Vulcan II keyboards, the AIMO Pad Wide, and the Kone XP Air with its Air Dock |
 | XPG Prime | The XPG Summoner |
 | Glorious CORE | The Glorious Model I, the Model O and Model D Wireless and the Model O Eternal |
 | AORUS ENGINE, RGB Fusion | The Gigabyte Aorus M2 |
-| NZXT CAM | The NZXT Lift |
+| NZXT CAM | The NZXT Lift and NZXT's Function keyboards |
 | Viper Gaming Mouse | The Patriot Viper V550 |
 | Skydimo | Skydimo's headset stand and light strips |
 | HYTE Nexus | The HYTE CNVS mousepad |
@@ -419,4 +419,4 @@ Some devices of the first table's makers are left to the program the same way wh
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

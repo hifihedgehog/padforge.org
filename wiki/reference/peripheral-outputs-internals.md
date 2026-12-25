@@ -22,7 +22,7 @@ The user-facing page is [Mice, Keyboards and Vendor Rows](../features/peripheral
 | `PadForge.App/Common/Input/Peripherals/LampArrayBackend.cs`, `LampArrayProtocol.cs`, `WindowsLightingState.cs` | The HID LampArray worker, its reports and descriptor checks, and whether Windows Dynamic Lighting lights a collection |
 | `PadForge.App/Common/Input/Peripherals/RazerDirectBackend.cs`, `RazerDirectProtocol.cs`, `RazerDirectTable.cs`, `RazerGuard.cs` | The Razer worker, the 90-byte report, the product table, and the lock third-party Razer tools share |
 | `PadForge.App/Common/Input/Peripherals/SteelSeriesDirectBackend.cs`, `SteelSeriesDirectProtocol.cs` | The SteelSeries worker, and the frames of each command family |
-| `PadForge.App/Common/Input/Peripherals/HidLightingBackend.cs`, `HidLightingFamily.cs`, `HidFamilies/*.cs` | The shared HID lighting worker, the family and model contract, and the 118 families it serves |
+| `PadForge.App/Common/Input/Peripherals/HidLightingBackend.cs`, `HidLightingFamily.cs`, `HidFamilies/*.cs` | The shared HID lighting worker, the family and model contract, and the 120 families it serves |
 | `PadForge.App/Common/Input/Peripherals/HidFamilies/OpenRgbRegistrations.g.cs`, `PluginDevices*.cs`, `PluginDeviceLighting.cs` | OpenRGB's detector registrations, and the products of SignalRGB's plugins with the frames each sends |
 | `PadForge.App/Common/Input/Peripherals/VendorPrograms.cs` | The programs a shared-worker family stands aside for |
 | `PadForge.App/Common/Input/Peripherals/OpenRgbBackend.cs`, `OpenRgbClient.cs`, `OpenRgbProtocol.cs`, `OpenRgbServerPort.cs` | The OpenRGB SDK Server route |
@@ -649,7 +649,7 @@ No device was written to while these paths were built: no Razer, SteelSeries, La
 
 ## The shared HID lighting worker
 
-`HidLightingBackend` (`HidLightingBackend.cs`) lights every device of the families in `HidLightingFamilies.All` (`HidLightingFamily.cs`), 118 of them, on one thread, `PeripheralHidLighting`, in the shape of `SteelSeriesDirectBackend`. A family supplies only what differs between families: which collections are its own, its lights, and how a session reads, writes and hands back. The worker does the rest the same way for every family: the scan, the open, when a picture goes out, the failure and the crash path. Its paths are `OutputFamily.HidLightingUnit`.
+`HidLightingBackend` (`HidLightingBackend.cs`) lights every device of the families in `HidLightingFamilies.All` (`HidLightingFamily.cs`), 120 of them, on one thread, `PeripheralHidLighting`, in the shape of `SteelSeriesDirectBackend`. A family supplies only what differs between families: which collections are its own, its lights, and how a session reads, writes and hands back. The worker does the rest the same way for every family: the scan, the open, when a picture goes out, the failure and the crash path. Its paths are `OutputFamily.HidLightingUnit`.
 
 ### Families and models
 

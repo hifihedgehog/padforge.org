@@ -14,7 +14,7 @@ A mouse or keyboard assigned to a virtual controller becomes one of its output d
 
 Settings belong to one virtual controller and one device, so a keyboard on two virtual controllers keeps separate settings for each. Assignments and both cards' settings belong to the active [profile](../guides/profiles.md), as a gamepad's do. The row that **Read Analog Keyboards** adds for an analog keyboard counts as a keyboard here.
 
-A lit device that no mouse or keyboard row stands for, such as a headset, a mousepad, a monitor, a dock, a speaker or a light strip, gets a row of its own on the Devices page about five seconds after PadForge finds it. The row has no inputs and no **Lighting Control** line. Assigned to a virtual controller, it takes that controller's lighting on its Lighting card.
+A lit device that no mouse or keyboard row stands for, such as a headset, a mousepad, a monitor, a dock, a speaker or a light strip, gets a row of its own on the Devices page about five seconds after PadForge finds it. The row has no inputs and no **Lighting Control** line. Assigned to a virtual controller, it takes that controller's lighting on its Lighting card. PadForge's own virtual controllers, keyboards and mice get no such row, also where OpenRGB lists them.
 
 ---
 
@@ -27,7 +27,7 @@ PadForge lights these devices itself, with no maker's program running. The [supp
 | Logitech | Over HID++, for any mouse, keyboard or other device that reports lighting feature 0x8070, 0x8071, 0x8080 or 0x8081, with no model list. The G600 mouse and the X56 HOTAS through their own reports |
 | Razer | Through the device's own 90-byte feature reports for 222 product IDs, read out of OpenRazer and OpenRGB. The Kraken headsets, the Hanbo Chroma cooler, the Chroma ARGB controller, the Charging Pad Chroma and the other accessories OpenRGB and SignalRGB's plugins light, through their own reports |
 | SteelSeries | Through the device's own control collection, for 102 product IDs, read out of rivalcfg, OpenRGB and SignalRGB's plugins |
-| The OpenRGB families | 54 keyboard families and 44 families of mice, mousepads, microphones, speakers, keypads, gamepads, monitors, laptop light bars, desk lights and strips, ported from OpenRGB's controllers with the frames OpenRGB sends: Corsair, ASUS Aura, Cooler Master, HyperX, Roccat, Wooting, MSI, Dell and Alienware, Lenovo, HP Omen, Gigabyte Aorus, EVGA, Cherry, Das Keyboard, QMK and many more |
+| The OpenRGB families | 55 keyboard families and 45 families of mice, mousepads, headsets, microphones, speakers, keypads, gamepads, monitors, laptop light bars, desk lights and strips, ported from OpenRGB's controllers with the frames OpenRGB sends: Corsair, ASUS Aura, Cooler Master, HyperX, Roccat, Wooting, MSI, Dell and Alienware, Lenovo, HP Omen, Gigabyte Aorus, EVGA, Cherry, Das Keyboard, QMK and many more |
 | SignalRGB's plugins | Every product SignalRGB's plugins light that OpenRGB does not, with the frames each plugin sends, Keychron and other QMK keyboards among them |
 | Other projects | What only G-Helper, ckb-next, libratbag, alienfx-tools, asusctl, tuxedo-drivers and their kin drive: more ASUS laptops, the ROG Falchion Ace 75 HE keyboard, Corsair, Logitech and Alienware devices, and TUXEDO light bars |
 | Any brand | Over HID LampArray, for a device Windows Dynamic Lighting can drive, while Dynamic Lighting is turned off for it |
@@ -165,7 +165,7 @@ While SteelSeries GG is closed, PadForge lights a SteelSeries mouse, keyboard, h
 
 Every other family lights through the reports its reference sends, ported from OpenRGB at commit a4d6ce27, from SignalRGB's plugins, or from the project that drives it. PadForge opens the device's lighting collection, reads what the reference reads first, and sends each picture the way the reference does. A family that needs a keep-alive gets one at the reference's interval, and one whose reference reads the device again before each picture does too.
 
-- A device that stores each picture in its own memory, such as a Lenovo Legion Gen 10 keyboard or a mouse lit through a stored Static mode, takes a picture only once it has held for a moment and no faster than its reference writes. A color that keeps changing, a color cycle or colors that follow sound, does not show on it, and the line above the Lighting card says so. On a few, the first picture writes over the effects stored on the device, and the tab says those do not come back.
+- A device that stores each picture in its own memory, such as a Lenovo Legion Gen 10 keyboard or a mouse lit through a stored Static mode, takes a picture only once it has held for a moment and no faster than its reference writes. A color that keeps changing, a color cycle or colors that follow sound, does not show on it, and the line above the Lighting card says so. On a few, the first picture writes over the effects stored on the device, and the same line says those do not come back.
 - A keyboard whose stored lighting PadForge writes over, such as a Lenovo Legion or Corsair keyboard, has that lighting read and saved in PadForge.xml first, and put back at the hand-back. A run that ends without one, as a forced kill does, puts it back at the next start.
 - A device that another program has open, or one Windows holds as a keyboard or mouse and that refuses the report that sets its colors, is named so above its Lighting card. A device that is connected and refuses PadForge's colors is tried again each minute.
 - A laptop keyboard lit through its firmware, and a strip or keyboard on a USB serial port, such as Skydimo's strips, the BlinkyTape and the Dygma Raise, light the same way.
@@ -215,7 +215,7 @@ If PadForge is ended by force, a device it lit on its own keeps the last color u
 
 ## Rumble
 
-A mouse that can vibrate takes its virtual controller's rumble through the Force Feedback card a gamepad gets, and [Force Feedback](force-feedback.md) covers its settings. Macro rumble reaches it too, and **Test Rumble** plays on the selected device. Each of these devices plays one strength at a time: the stronger of the left and right motors, after the tab's settings. The card leaves out **Swap Left and Right Motors** for them and for the Razer Sensa row, since swapping the two changes nothing. A device on several virtual controllers takes the strongest rumble among them.
+A mouse that can vibrate takes its virtual controller's rumble through the Force Feedback card a gamepad gets, and [Force Feedback](force-feedback.md) covers its settings. Macro rumble reaches it too, and **Test Rumble** plays on the selected device. Each of these devices plays one strength at a time: the stronger of the left and right motors, after the card's settings. The card leaves out **Swap Left and Right Motors** for them and for the Razer Sensa row, since swapping the two changes nothing. A device on several virtual controllers takes the strongest rumble among them.
 
 | Rumble strength | MX Master 4 | Rival 500, 700 and 710 |
 |---|---|---|
@@ -383,4 +383,4 @@ The ARM64 build has no Razer Sensa row, because Razer ships no ARM64 engine. Log
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
