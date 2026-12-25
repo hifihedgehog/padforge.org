@@ -107,11 +107,10 @@ Vehicle mode waits for the wheel to come to rest: within 5° of one place for 0.
 
 Friction and damping run in the wheel's own firmware, and PadForge sets them from the first poll. The car's torque curve is a constant force PadForge sets each poll. Once the Release Test has measured the wheel's own spring, that spring carries the steep part of the curve near center and the PC adds the rest.
 
-While Vehicle mode runs, the wheel's own centering spring from Spring mode rests, so the two never add. A game's own force adds to the centering force:
+While Vehicle mode runs, the wheel's own centering spring from Spring mode rests, so the two never add. A game's own spring, damper or friction takes the place of centering's effect of that kind while it plays. A game's own force adds to the centering force:
 
-- **Logitech**: the game's constant force and the centering force share the wheel's first force slot. While a game plays its own spring, damper or friction effect, which takes that slot, the centering force moves to the fourth slot and Friction rests.
-- **Fanatec**: a game's spring, damper or friction takes that kind's slot on the base while it plays, and centering's own effect of that kind rests until it ends. The centering force stays in the constant force slot beside the game's effect.
-- **Thrustmaster**: centering has effects of its own beside the game's, and the wheel adds them.
+- **Logitech and Fanatec**: PadForge adds the two and sends them as one constant force.
+- **Thrustmaster**: the centering force is an effect of its own, and the wheel adds it to the game's.
 - **A wheel routed through SDL**: centering's effects are made ahead of the game's force and rumble. A wheel whose driver holds one effect gives it to centering, and the game's force and rumble wait.
 
 A wheel on another PC over [Remote Link](../guides/remote-link.md) gets Vehicle mode when it is a Logitech, Fanatec or Thrustmaster wheel. A wheel routed through SDL on another PC gets no centering.
@@ -150,13 +149,12 @@ A test that cannot finish says why:
 
 ## Limits
 
-- No wheel has run wheel centering. Every stability result and every Release Test result comes from a simulated wheel. A constant force in a Logitech wheel's fourth slot has run on no wheel either.
+- No wheel has run wheel centering. Every stability result and every Release Test result comes from a simulated wheel.
 - Thrustmaster publishes no torque figure for the wheels PadForge drives. A Thrustmaster wheel starts at 25.0 N·m, so its forces are weak until you enter the wheel's own figure.
 - A wheel on another PC over Remote Link gets centering only when it is a Logitech, Fanatec or Thrustmaster wheel.
 - The Codemasters games that send the flat format (DiRT and GRID) and the OutGauge games (BeamNG.drive and Live for Speed) send no surface, so Grip set to From the Game uses Dry there. A game with no telemetry uses Fixed Speed.
 - The force comes in only once the wheel has been at rest for 0.3 seconds, then over one second.
 - The runaway stop has one false trip: a wheel at rest more than 3° off center when the force starts, then turned farther out by hand at over 200° a second within 1.3 seconds. Setting Mode again, or running the Release Test, clears it.
-- On a Logitech wheel, a game's own spring, damper or friction effect takes the first slot. While it plays, the centering force is a constant force in the fourth slot and Friction rests.
 - On a Fanatec base, Spring mode's slider and Vehicle mode's spring use the base's one spring slot, which belongs to whichever mode is on.
 - The Release Test keeps no loop delay under 10 ms on a wheel whose step crossed fewer than 150 counts of its steering axis. A 15° step on a 900° wheel crosses 68 counts of a 12-bit axis.
 - The model is steady cornering, read from the wheel's angle, the speed and the grip. Road texture and curbs come from the game's own force, which adds to the centering force.

@@ -84,6 +84,8 @@ The game decides which effects to send. What reaches the wheel depends on what t
 | Periodic (sine, square, triangle, sawtooth) | host-sampled into constant force | host-sampled into constant force | firmware-rendered |
 | Auto centering (Spring mode) | firmware spring | software spring | firmware spring |
 
+A game's force plays together with its spring, damper and friction. A Logitech or Thrustmaster wheel takes one effect of each of the three kinds, and an inertia effect in the damper's place while no damper plays. A Fanatec base takes one of these effects at a time beside the force. No Logitech or Thrustmaster wheel has run them side by side yet.
+
 Thrustmaster wheels have an onboard periodic generator. Logitech and Fanatec do not, so a periodic effect is sampled each frame and sent as a moving constant force, which feels the same at PadForge's polling rate.
 
 Overall force strength is set by the gain controls on the [Force Feedback](force-feedback.md) card. The Wheel card does not duplicate them.
@@ -128,10 +130,11 @@ On a wheel driven through the generic path, Spring mode's centering spring has a
 
 ## Over Remote Link
 
-A supported wheel plugged into another PC and shared over [Remote Link](../guides/remote-link.md) keeps the whole native pipeline. The PC running the game decodes the game's force-feedback effects exactly as it does for a local wheel. Instead of writing to the wheel, it ships the steering parameters across the link: constant force, the condition effects, the periodic waveform, rotation range, auto centering, Vehicle mode's centering, and the RPM LED state. The wheel's PC re-encodes them with its own vendor writer, so the wheel firmware receives the same commands a local wheel would.
+A supported wheel plugged into another PC and shared over [Remote Link](../guides/remote-link.md) keeps the whole native pipeline. The PC running the game decodes the game's force-feedback effects exactly as it does for a local wheel. Instead of writing to the wheel, it ships the steering parameters across the link: constant force, the condition effects, the periodic waveform, rotation range, auto centering, Vehicle mode's centering, and the RPM LED state. The wheel's PC re-encodes them with its own vendor writer, so the wheel gets its own native commands, as a local wheel does.
 
 - The Wheel and Centering cards appear on the PC running the game, as they do for a local wheel, and their settings apply across the link.
 - Telemetry for the RPM shift LEDs and for Vehicle mode is read on the game PC, where the sim runs. Only the resolved LED pattern and the centering frame cross the link.
+- A game's force crosses the link with one of its spring, damper, friction and inertia effects at a time.
 - Fanatec pedal rumble crosses the link too.
 - The Thrustmaster driver requirement follows the wheel: install it on the PC the wheel is plugged into.
 - A wheel outside the supported list is driven through its DirectInput haptic effects over the link, with rumble as the last fallback. It gets no centering from the other PC.

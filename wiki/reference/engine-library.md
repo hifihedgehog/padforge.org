@@ -1532,6 +1532,7 @@ public class Vibration
     public bool HasConditionData { get; set; }
     public ConditionAxisData[] ConditionAxes { get; set; }
     public int ConditionAxisCount { get; set; }       // 1 for wheels, 2 for joysticks
+    public WheelEffects Beside { get; set; }          // the effects by kind, for a wheel
 
     // Vehicle mode's centering (#588), composed in the force feedback pass
     public bool CenteringActive { get; set; }
@@ -1560,6 +1561,7 @@ public class Vibration
 | `HasConditionData` | `bool` | `false` | Per-axis condition data available |
 | `ConditionAxes` | `ConditionAxisData[]` | `null` | Per-axis coefficients (0=X, 1=Y) |
 | `ConditionAxisCount` | `int` | 0 | Valid entries (1 = wheel, 2 = joystick) |
+| `Beside` | `WheelEffects` | default | The game's effects by kind while a condition effect plays, for a wheel, which runs them side by side. The members above hold the strongest effect of all and one condition effect, for a device that plays one of the two |
 | `CenteringActive` | `bool` | `false` | (#588) Vehicle mode's centering for a wheel routed through SDL. Not active lets go of whatever centering the wheel holds |
 | `Centering` | `CenteringFrame` | default | The centering frame while `CenteringActive` (see [Steering](#steering)) |
 
@@ -1573,8 +1575,9 @@ public class Vibration
 Per-axis condition parameters for spring/damper/friction/inertia effects.
 
 ```csharp
-public struct ConditionAxisData
+public record struct ConditionAxisData
 {
+    public readonly bool Plays { get; }  // a coefficient other than 0
     public short PositiveCoefficient;    // 0–10000, force when displacement > center
     public short NegativeCoefficient;    // 0–10000, force when displacement < center
     public short Offset;                 // -10000 to +10000, center offset
@@ -1583,6 +1586,8 @@ public struct ConditionAxisData
     public uint NegativeSaturation;      // 0–10000
 }
 ```
+
+`Vibration.Beside` is made of three small types in the same file. `WheelEffects` names the kind of the effect in `ConditionAxes` and holds a `ConditionSet` and a `ForceEffect`. `ConditionSet` is the steering axis of one spring, one damper and one friction effect, with inertia in the damper's place where no damper plays, since a Logitech and a Thrustmaster wheel take it as one. `ForceEffect` is the strongest constant, ramp or periodic effect: its type, signed magnitude, direction and period.
 
 ---
 

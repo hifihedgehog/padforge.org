@@ -52,7 +52,7 @@ So game force feedback reaches vendor wheels, scalar rumble devices, and bass-sh
 
 `Apply(Vibration vib)` finds the dominant effect (the largest magnitude after its own effect gain), writes that effect's type, signed magnitude, direction, and period along with the device gain, splits the polar direction into left and right motor scalars so rumble-only devices still feel directional force, and copies the spring, damper, inertia, and friction coefficients into the vibration's condition axes.
 
-The `Vibration` carrier lives in `PadForge.Engine/Common/ForceFeedbackState.cs` with scalar motor fields, directional fields (`EffectType`, `SignedMagnitude`, `Direction`, `Period`, `DeviceGain`), and condition fields.
+The `Vibration` carrier lives in `PadForge.Engine/Common/ForceFeedbackState.cs` with scalar motor fields, directional fields (`EffectType`, `SignedMagnitude`, `Direction`, `Period`, `DeviceGain`), and condition fields. While a condition effect plays, `Beside` holds the game's effects by kind for a wheel, which runs them side by side: one spring, one damper and one friction (`ConditionSet`, with inertia in the damper's place where no damper plays) and the strongest constant, ramp or periodic effect (`ForceEffect`).
 
 ---
 
@@ -67,6 +67,8 @@ The `Vibration` carrier lives in `PadForge.Engine/Common/ForceFeedbackState.cs` 
 - Bliss-Box adapter ports take the `BlissBoxRuntime.SetRumble` path while **Read Bliss-Box Adapters** is on.
 - Logitech, Fanatec, and Thrustmaster wheels and Fanatec pedals (gated by `IsLogitechWheel` / `IsFanatecWheel` / `IsThrustmasterWheel` / `IsFanatecPedal`) take the vendor-writer block.
 - Everything else falls to `ForceFeedbackState.SetDeviceForces` (the SDL path).
+
+A game's force and its condition effects play at once. `WheelCenteringWriter.WriteGameForce` writes them to a Logitech or a Thrustmaster wheel: the force in the first slot or ID, and the spring, the damper and the friction each in the one its kind has. `WriteFanatecGameForce` writes a Fanatec base's force and one condition effect, in its kind's slot. Each effect goes out only when it changed.
 
 Per-frame force is throttled by a change-detection struct cached in `_appliedWheelFfb`, because re-sending an unchanged force every poll is a blocking HID write that halves the poll rate with a wheel attached.
 
@@ -92,7 +94,7 @@ Every wheel and pedal command goes out on report 0x01 (`CommandReportId`), the f
 
 ### Thrustmaster (`ThrustmasterRawHidWriter`, VID 0x044F)
 
-`IsThrustmasterWheel` gates the T300RS variants, T-GT II, T248, TX, TS-XW, and TS-PC. The T150 uses a separate driver and is excluded. This writer is stateful and multi-packet (upload, play, update, stop), with an armed-kind cache per effect ID so switching effect kind re-uploads while the same kind updates live. The wheel holds sixteen effects by ID, the header's ID byte being the effect ID plus one (hid-tmt300rs.c `t300rs_fill_header`). The game's force has ID 0 (`GameEffect`), and Vehicle mode's centering has IDs 1 to 4 (`CenteringSpring`, `CenteringDamper`, `CenteringFriction`, `CenteringForce`). It is the only writer with `WritePeriodic`, a firmware-native periodic generator (`WaveformCode` maps square, triangle, sine, and the two sawtooths). It takes the un-sampled peak, not the host-sampled level. `WriteAutocenter` and `WriteRange` are firmware-native. `WriteRpmLeds` writes fifteen LEDs.
+`IsThrustmasterWheel` gates the T300RS variants, T-GT II, T248, TX, TS-XW, and TS-PC. The T150 uses a separate driver and is excluded. This writer is stateful and multi-packet (upload, play, update, stop), with an armed-kind cache per effect ID so switching effect kind re-uploads while the same kind updates live. The wheel holds sixteen effects by ID, the header's ID byte being the effect ID plus one (hid-tmt300rs.c `t300rs_fill_header`). The game's force has ID 0 (`GameEffect`), the spring, the damper and the friction have IDs 1 to 3 (`Spring`, `Damper`, `Friction`), and Vehicle mode's centering force has ID 4 (`CenteringForce`). It is the only writer with `WritePeriodic`, a firmware-native periodic generator (`WaveformCode` maps square, triangle, sine, and the two sawtooths). It takes the un-sampled peak, not the host-sampled level. `WriteAutocenter` and `WriteRange` are firmware-native. `WriteRpmLeds` writes fifteen LEDs.
 
 ---
 
