@@ -347,6 +347,8 @@ PadForge knows a device by its browser. Another browser on the same phone, a pri
 
 You can watch a PC from another PC in two ways. A browser works on any computer. When PadForge runs on both PCs and they are paired, PadForge shows the other one in a window of its own.
 
+A TV or a monitor at a Raspberry Pi with PadForge Embedded can show the PC as well, once the two are paired over [Remote Link](../guides/remote-link.md). [Its Remote Play page](https://padforge.org/docs/embedded/features/remote-play/) has the steps. That was tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. A real TV has not been tried yet.
+
 ### In a browser
 
 The computer connects as a phone does. Open the address in its browser. A controller connected to that computer plays through the page.
