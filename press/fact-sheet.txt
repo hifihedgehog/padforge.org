@@ -329,10 +329,10 @@ padforge-embedded/padforge-embedded-page-mappings.jpg: The page on a computer. T
 padforge-embedded/padforge-embedded-pi.jpg: PadForge on a Pi. A Raspberry Pi 400 from
   behind. The cable in its USB-C port brings power from the PC and takes the controllers
   there. 2816 x 1584 JPEG. Credit: PadForge.
-padforge-embedded/padforge-embedded-boards.jpg: The two shapes of a Raspberry Pi. A
-  Raspberry Pi 5 is a bare board, a Raspberry Pi 400 a computer in a keyboard. One image
-  is made for the 4 Model B, 400, 5, 500 and 500+. It has run on the 400 so far. 3200 x
-  1200 JPEG. Credit: PadForge.
+padforge-embedded/padforge-embedded-boards.jpg: The five it is made for. At the back a
+  Raspberry Pi 500 and a 500+, in front a 4 Model B, a 400 and a 5. One image for the
+  memory card is made for all five. It has run on the 400 so far. 3200 x 1200 JPEG.
+  Credit: PadForge.
 padforge-embedded/padforge-embedded-tv.jpg: The PC's game on the TV. A rendering: the PC
   stands in another room and runs PadForge 7, and the Pi brings its game to the TV. A real
   TV has not been tried yet. 3200 x 1600 JPEG. Credit: PadForge.
