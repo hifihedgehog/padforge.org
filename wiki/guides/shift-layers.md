@@ -145,8 +145,8 @@ Each shift-layer chip carries the layer's color as a dot. The selected chip is t
 
 Right-click a chip for per-layer operations:
 
-- **Configure Activator…** Reopens the Shift Layer window above, or **Configure Base** on the Base chip.
-- **Rename Layer…** Edits the display name without breaking the link between each row and its layer. Your other controllers' layers of the same name take the new one too, except on a controller that already has a layer called that.
+- **Configure Activator…** Reopens the Shift Layer window above, or **Configure Base** on the Base chip. A new **Name** given there goes to the layer of the same name on your other controllers too, except on a controller that already has a layer called that.
+- **Rename Layer…** Edits the display name on this controller, without breaking the link between each row and its layer.
 - **Copy Layer Rows.** Copies every row on this layer to an in-app clipboard that lasts until PadForge closes.
 - **Paste Rows into Layer.** Replaces this layer's rows with the copied ones, re-tagging them to it. Rows already on the destination layer are removed first.
 - **Clear Layer Rows.** Removes every row on this layer. The layer itself stays.
