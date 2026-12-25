@@ -388,7 +388,7 @@ The way down and back up:
 
 A linked PC that names HEVC alone gets HEVC or hears `ended` with `failed`. It never gets H.264.
 
-A key frame has to come within three pictures of the request, or the encoder counts as failed. A viewer whose page rests lets go of its encoder. A picture that would only wait in the line is not made at all.
+A key frame has to come within three pictures of the request, or the encoder counts as failed. A viewer whose page rests lets go of its encoder. A picture that would only wait in the line is not encoded at all.
 
 `H264Headers` and `HevcHeaders` complete the parameter sets the encoder writes: they say that no picture is reordered, so a player waits for none, and name the colors as BT.709. In HEVC the video parameter set says the first of the two as well, because Safari goes by that one.
 
