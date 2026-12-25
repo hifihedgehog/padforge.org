@@ -46,7 +46,7 @@ The report type is the Workshop importer's: `TranslationReport` and `Translation
 | `MaxFileBytes` | 16 MB. `ReadCapped` checks `FileInfo.Length` before reading a byte. |
 | Kind | `Detect` skips a UTF-8 BOM and whitespace. `{` is JSON: DSX when the root holds `profile_type` and a `controller_general` object, reWASD otherwise. Otherwise the bytes must parse as XML whose root local name is `DS4Windows`. The extension never decides. |
 | JSON | `JsonDocument.Parse` with `MaxDepth = 64`, trailing commas allowed, comments skipped. |
-| XML | `DtdProcessing.Prohibit`, `XmlResolver = null`, `MaxCharactersFromEntities = 1024`, `MaxCharactersInDocument = MaxFileBytes`. A DTD refusal is reported as `FileHasDtd`, so a hostile file is not called merely unrecognized. |
+| XML | `DtdProcessing.Prohibit`, `XmlResolver = null`, `MaxCharactersFromEntities = 1024`, `MaxCharactersInDocument = MaxFileBytes`, and 64 elements inside each other at most, as in JSON. A DTD refusal is reported as `FileHasDtd`, so a hostile file is not called merely unrecognized. |
 | Siblings | `TryReadSibling` reads a file one folder above the profile's folder (`Actions.xml`, `Auto Profiles.xml`) through the same cap and parser. Absent or malformed means the extra data is not there. |
 
 `ForeignConfigImporter.Translate(bytes, path)` wraps `TranslateCore` and turns `InvalidOperationException`, `FormatException`, `ArgumentException`, `KeyNotFoundException`, `IndexOutOfRangeException`, `NullReferenceException` and `OverflowException` into a `FileNotConfig` refusal. The wrong-kind sweep tests call `TranslateCore` directly, so the guard cannot hide a throw.
