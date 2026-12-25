@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.530
+Here's how to put PadForge Embedded on a card for your Raspberry Pi.
+
+2
+00:00:05.000 --> 00:00:06.750
+You're hearing a generated voice.
+
+3
+00:00:08.225 --> 00:00:14.555
+You need a Raspberry Pi 4, 400, 5 or 500 with at least 2 gigabytes of memory,
+
+4
+00:00:15.045 --> 00:00:20.655
+a microSD card of 16 gigabytes or more, and a USB-C cable that carries data.
+
+5
+00:00:21.750 --> 00:00:24.840
+Install Raspberry Pi Imager on your computer.
+
+6
+00:00:25.390 --> 00:00:29.880
+Then download this file from PadForge Embedded's latest release on GitHub.
+
+7
+00:00:31.575 --> 00:00:35.765
+Open the file, and Imager starts with PadForge Embedded on its list.
+
+8
+00:00:36.355 --> 00:00:37.685
+First, pick your board.
+
+9
+00:00:38.135 --> 00:00:40.785
+A Raspberry Pi 400 counts as a 4.
+
+10
+00:00:41.775 --> 00:00:44.505
+Pick PadForge Embedded, and then your card.
+
+11
+00:00:44.955 --> 00:00:46.565
+Everything on the card will be erased.
+
+12
+00:00:47.675 --> 00:00:49.225
+You can skip the settings.
+
+13
+00:00:49.655 --> 00:00:52.705
+Or fill in your Wi-Fi here, and the Pi joins it when it starts.
+
+14
+00:00:53.800 --> 00:00:54.810
+Press Write.
+
+15
+00:00:55.120 --> 00:00:58.740
+Imager downloads about 600 megabytes, and writes the card.
+
+16
+00:00:58.780 --> 00:00:59.970
+Then put it in the Pi.
+
+17
+00:01:01.600 --> 00:01:02.530
+That's it.
+
+18
+00:01:02.660 --> 00:01:04.750
+Find more guides at padforge.org.

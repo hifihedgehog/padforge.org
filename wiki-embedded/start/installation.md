@@ -23,10 +23,20 @@ To keep the system that your Pi already runs, go to [Raspberry Pi OS or Debian](
 
 ## Write the card
 
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-embedded-write-the-card-poster.jpg"
+       aria-label="Video: write the card, with PadForge Embedded 7.0.0">
+<source src="/assets/video/padforge-tutorial-embedded-write-the-card.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-embedded-write-the-card.vtt" default>
+</video>
+<figcaption>What you need, the file that opens Raspberry Pi Imager with PadForge Embedded on its list, the board, the card, the settings you may skip, and the writing itself, shown in PadForge Embedded 7.0.0 in 1 minute 8 seconds. Recorded in Raspberry Pi Imager on Windows 11. The narration is a generated voice, with English captions. <a href="/assets/video/padforge-tutorial-embedded-write-the-card-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+
 1. Install [Raspberry Pi Imager](https://www.raspberrypi.com/software/) on the computer with the card reader. It has to be version 2.0.11 or newer.
 2. Download `padforge-embedded.rpi-imager-manifest` from the [latest release](https://github.com/hifihedgehog/PadForge-Embedded/releases/latest). This small file tells Imager where to find PadForge Embedded.
 3. Put the microSD card in the card reader.
-4. Open the file you downloaded. Imager starts, and the title of its window names the file.
+4. Open the file you downloaded. Imager starts and lists two boards, **Raspberry Pi 5** and **Raspberry Pi 4**.
 5. Pick your board and press **Next**. **Raspberry Pi 4** is for the 4 Model B and the 400. **Raspberry Pi 5** is for the 5, the 500 and the 500+.
 6. Pick **PadForge Embedded** and press **Next**.
 7. Pick your card and press **Next**. Check its name and size first, because Imager erases what you pick.
