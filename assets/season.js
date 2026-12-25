@@ -14,6 +14,7 @@
     var DEEP = 0.085;        // the deepest the snow lies, as a share of the letters' size
     var FULL_IN = 75;        // seconds until it lies that deep
     var NONE = 1e5;          // the edge of a column without a letter
+    var UP = 0.4, DOWN = 0.94, SIDE = 0.3;   // how far the star's rays reach, as a share of half its size
 
     [].forEach.call(document.querySelectorAll("[data-snow]"), function (host) {
         var words = host.querySelector("h1"), hot = host.querySelector("[data-hot]");
@@ -28,7 +29,7 @@
            the headline goes. */
         pile.className = "snow-lies";
 
-        var W = 0, H = 0, scale = 1, flakes = [], lies = [], letter = 100, glow = null;
+        var W = 0, H = 0, scale = 1, flakes = [], lies = [], letter = 100, glow = null, shines = null;
         var frame = 0, before = 0, inView = true, held = false, melt = null, mouse = null;
 
         /* ── The ground of the snow: the upper edge of every letter ── */
@@ -100,6 +101,10 @@
                 melt = { x: a.left - box.left + a.width * heat[0] / 100, y1: a.top - box.top + a.height * heat[1] / 100, y2: a.top - box.top + a.height * heat[2] / 100 };
             }
             glow = drawStar();
+            shines = glow && placeStar([].map.call(lines.length ? lines : [words], function (line) {
+                var r = line.getBoundingClientRect(), x = rest.x + r.left - own.left, y = rest.y + r.top - own.top;
+                return { left: x - 6, right: x + r.width + 6, top: y, bottom: y + r.height };
+            }));
             var many = Math.round(Math.min(260, Math.max(80, W * H / 5600)));
             while (flakes.length < many) flakes.push(flake(true));
             flakes.length = many;
@@ -122,6 +127,17 @@
         }
 
         /* ── The star ─────────────────────────────────────────────── */
+        /* No light of it crosses the headline. Where a ray would, the star
+           stands below the last line. */
+        function placeStar(rows) {
+            var half = glow.size / 2, x = W * star[0] / 100, y = H * star[1] / 100;
+            var crosses = rows.some(function (r) {
+                return (x > r.left && x < r.right && y - half * UP < r.bottom && y + half * DOWN > r.top) ||
+                       (y > r.top && y < r.bottom && x - half * SIDE < r.right && x + half * SIDE > r.left);
+            });
+            if (crosses) y = Math.max.apply(null, rows.map(function (r) { return r.bottom; })) + half * UP + 4;
+            return { x: x - half, y: y - half };
+        }
         function drawStar() {
             if (star.length !== 2) return null;
             var s = document.createElement("canvas"), size = Math.round(Math.min(W, H) * 0.62), g = s.getContext("2d"), m = size / 2;
@@ -137,7 +153,7 @@
             g.fillRect(0, 0, size, size);
             g.globalCompositeOperation = "lighter";
             /* Its rays: the angle and how far each end reaches. The long one points down. */
-            [[0, 0.3, 0.3], [Math.PI / 2, 0.4, 0.94], [Math.PI / 4, 0.12, 0.12], [-Math.PI / 4, 0.12, 0.12]].forEach(function (ray) {
+            [[0, SIDE, SIDE], [Math.PI / 2, UP, DOWN], [Math.PI / 4, 0.12, 0.12], [-Math.PI / 4, 0.12, 0.12]].forEach(function (ray) {
                 var up = m * ray[1], down = m * ray[2];
                 g.save();
                 g.translate(m, m);
@@ -170,7 +186,7 @@
             pen.clearRect(0, 0, W, H);
             if (glow) {
                 pen.globalAlpha = 0.92 + 0.08 * Math.sin(time * 0.0013) * Math.sin(time * 0.0037 + 1);
-                pen.drawImage(glow, W * star[0] / 100 - glow.size / 2, H * star[1] / 100 - glow.size / 2, glow.size, glow.size);
+                pen.drawImage(glow, shines.x, shines.y, glow.size, glow.size);
                 pen.globalAlpha = 1;
             }
             flakes.forEach(function (f) {

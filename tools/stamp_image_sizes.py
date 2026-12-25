@@ -8,7 +8,9 @@ browser keeps the image's shape free from the start. The stylesheet's
 usage: python tools/stamp_image_sizes.py [--check] page.html [page.html ...]
 
 Run it after the screenshots change. --check changes nothing and exits 1 when
-a tag lacks its size or carries a stale one.
+a tag lacks its size or carries a stale one. A tag that states another size of
+the same shape is right: an icon of 64 pixels shown at 28, or a picture whose
+srcset holds the larger files.
 """
 import io
 import os
@@ -20,6 +22,7 @@ from PIL import Image
 IMG = re.compile(rb"<img\b[^>]*>")
 SRC = re.compile(rb'\bsrc="([^"]*)"')
 SIZE = re.compile(rb'\s+(?:width|height)="[^"]*"')
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 
 def stamped(tag, page_dir):
@@ -30,13 +33,15 @@ def stamped(tag, page_dir):
     src = m.group(1).decode("utf-8")
     if not src or "://" in src or src.startswith("data:") or src.lower().endswith(".svg"):
         return tag
-    path = os.path.normpath(os.path.join(page_dir, src.split("?")[0]))
+    src = src.split("?")[0]
+    path = os.path.normpath(os.path.join(ROOT, src[1:]) if src.startswith("/") else os.path.join(page_dir, src))
     if not os.path.isfile(path):
         raise SystemExit("no such image: %s" % path)
     with Image.open(path) as im:
         width, height = im.size
     stated = {name: int(value) for name, value in re.findall(rb'\b(width|height)="(\d+)"', tag)}
-    if stated == {b"width": width, b"height": height}:
+    w, h = stated.get(b"width"), stated.get(b"height")
+    if w and h and abs(w * height - h * width) <= 0.01 * h * width:
         return tag
     bare = SIZE.sub(b"", tag)
     at = SRC.search(bare).end()
@@ -57,9 +62,6 @@ def main():
 
         def swap(m):
             nonlocal changed
-            # An icon shown at a fixed size keeps the size its tag states.
-            if b"icon.png" in m.group(0) and SIZE.search(m.group(0)):
-                return m.group(0)
             new = stamped(m.group(0), page_dir)
             if new != m.group(0):
                 changed += 1

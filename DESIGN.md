@@ -5,9 +5,8 @@ two, measured directly. reWASD is the footprint to outmaneuver, never to
 copy. Dalit Designs is a reference for craft, ranked below the first two.
 
 This guide exists so future edits extend the system instead of eroding
-it. The previous site died by a thousand additions, each individually
-reasonable: another card, another paragraph, another grid. Read this
-before adding anything.
+it. A site dies by additions that are each reasonable: another card,
+another paragraph, another grid. Read this before adding anything.
 
 ---
 
@@ -15,126 +14,108 @@ before adding anything.
 
 **Show the product. Say less. Prove it elsewhere.**
 
-Every decision below follows from that. When a change is proposed, ask in
-order:
+When a change is proposed, ask in order:
 
 1. Does it make the product more visible, or less?
 2. Can it be shown instead of described?
-3. If it is detail, does it belong on `specs.html` rather than here?
-
-A "yes, but it's only a small paragraph" is how the last site got to
-6,656 words on a landing page.
+3. If it is detail, does it belong in the specifications or the
+   documentation rather than here?
 
 ---
 
-## 2. The two-surface split
+## 2. The pages
 
-| Surface | Job | Voice | Density |
-|---|---|---|---|
-| `index.html` | Sell. Make someone want it. | Short, confident, concrete. | Sparse. One idea per viewport. |
-| `specs.html` | Prove. Answer everything. | Plain, complete, unhurried. | Dense, but structured. |
-| `/docs/` | Teach. How to actually do it. | Instructional. | Whatever the topic needs. |
+| Page | Job | Voice |
+|---|---|---|
+| `index.html` | PadForge for Windows, told in large pictures. | Short, plain, concrete. |
+| `embedded/index.html` | PadForge Embedded. The same rank, the same shell. | The same. |
+| `specs.html` | Everything both products do, with numbers and limits. | Plain, complete. |
+| `press/` | Texts, pictures and films to take away. | Neutral. |
+| `docs/` | How to do it. Two sites, one for each product. | Instructional. |
+| `404.html` | Every address without a page. | One line. |
 
-This is Apple's own split (product page → tech specs) and it is the
-release valve that keeps the product page clean. **When new detail
-arrives, it goes to `specs.html` by default.** It only earns a place on
-the product page if it changes what the product *is*.
+When new detail arrives, it goes to the specifications or the
+documentation. It earns a place on a product page only when it changes
+what the product is.
 
-`specs.html` is generated. Do not hand-edit it. See section 9.
+**One header and one footer.** They are written in `index.html` and
+styled in `assets/shell.css`. `tools/build_specs.py` copies them into
+`specs.html` and `404.html`, the documentation carries them in its own
+templates. Change them in `index.html` first.
+
+`specs.html`, `404.html` and the comparison on the home page are
+generated. See section 9.
 
 ---
 
 ## 3. Type
 
-One family, the system's own: Segoe UI Variable, the face PadForge 6 uses
-in the app. No web font loads anywhere on the site or in the docs.
+One family, the system's own: Segoe UI Variable, the face of the app. No
+web font loads anywhere on the site or in the docs.
 
 ```
 --font:         'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif
 --font-display: 'Segoe UI Variable Display', then the --font stack
 ```
 
-Text takes the Text cut. Anything 18px and larger may take the Display
-cut, which is drawn for size. On a machine without Segoe UI Variable the
-stack falls to the platform's own interface face.
-
-The scale is deliberately extreme. Tracking tightens and leading
-compresses as size grows:
+Large type takes the Display cut, the rest the Text cut. Tracking
+tightens and leading closes as the size grows:
 
 | Class | Size | Weight | Tracking | Leading | Use |
 |---|---|---|---|---|---|
-| `.display-xl` | 3.2 → 9rem | 700 | -0.03em | 0.95 | Hero only. Once per page. |
-| `.display-l` | 2.6 → 6rem | 600 | -0.025em | 0.98 | Section headline. |
-| `.display-m` | 2 → 3.6rem | 600 | -0.02em | 1.04 | Moment headline inside a section. |
-| `.display-s` | 1.5 → 2.1rem | 600 | -0.012em | 1.15 | Spec block heading. |
-| `.lede` | 1.1 → 1.45rem | 400 | n/a | 1.5 | The **one** paragraph under a headline. |
+| `.t-hero` | 44 to 120px | 600 | -0.038em | 0.98 | The headline over a full picture. |
+| `.t-1` | 36 to 92px | 600 | -0.034em | 1.02 | A section's headline. |
+| `h3` | 24 to 34px | 600 | -0.022em | 1.12 | The name of a tile or a card. |
+| `.t-lede` | 18 to 24px | 400 | -0.008em | 1.42 | The paragraph under a headline. |
+| body | 17px | 400 | none | 1.5 | Everything else. |
+| `.fine` | 14px | 400 | none | 1.5 | The small line under two buttons. |
 
 Rules, from the app's type rules of 2026-11-17:
 
-- **No monospace for labels, numbers or eyebrows.** Numbers that change or
-  stand in columns take tabular figures (`font-variant-numeric:
-  tabular-nums`): the stats, the figures, the compare table, run times,
-  file sizes. Code in the docs is code and stays monospace (Cascadia Mono,
-  then Consolas).
-- **No capitals or letter-spacing for emphasis.** Labels are words in
-  sentence or title case, as written in the markup. `text-transform:
+- **No monospace for labels, numbers or eyebrows.** Code in the docs is
+  code and stays monospace.
+- **No capitals or letter-spacing for emphasis.** `text-transform:
   uppercase` appears in no stylesheet.
-- **12px is the smallest text, 13px the value size.** On the site that is
-  0.75rem and 0.8125rem. In the docs the root is 20px, so 0.6rem and
-  0.65rem.
+- **12px is the smallest text.** In the docs the root is 20px, so 0.6rem.
 - **Curly quotes and the one-character ellipsis** in text.
-- `.lede` is capped at `56ch` and is meant to be the only body paragraph
-  in a section. If you need a second, you need `specs.html` or a
-  `<details>`.
-- `.kicker` (`.eyebrow` on the press page, `.pf-kicker` in the docs) is
-  one word or a short phrase in the body face, 16px semibold, in ember.
-  It names the section. It is not a sentence.
+- Every headline of the size of `.t-1` ends with a full stop.
+- A headline that stands on two lines is broken by its own sentences, in
+  spans, never by a `<br>` in the middle of one.
 
 ---
 
 ## 4. Color
 
-Every color is one of the app's brushes, defined once in `:root` and
-named beside its value, the same names `PadForge.App/WebAssets/css/
-padforge.css` uses for the web controller. Do not introduce a color that
-is not an app brush.
+Every color is one of the app's brushes, defined once in `:root` of
+`assets/shell.css` and named beside its value. Do not introduce a color
+that is not an app brush. The one exception is the light of the seam and
+of the season, which goes from ember to a warm white.
 
-The landing, specs and press pages are dark. The docs have a light and a
-dark scheme, each from the app's theme of the same name.
+The site is dark. The docs have a light and a dark scheme, each from the
+app's theme of the same name.
 
 ### Dark (the site, and the docs' dark scheme)
 
 | Token | Value | App brush | Use |
 |---|---|---|---|
-| `--ground` | `#0a0e15` | SteelGroundBrush | The page. |
-| `--band` | `#0f1520` | SteelBandBrush | Alternate sections. |
-| `--card` | `#121925` | CardBackgroundFillColorDefaultBrush | Cards, tables, chips, callouts. |
-| `--card-lift` | `#161e2b` | SteelCardHoverBrush | A card under the pointer. |
-| `--raised` | `#18202e` | SteelRaisedBrush | Buttons, table headers, a steel chapter band. |
-| `--raised-lift` | `#212c3d` | SteelLiftBrush | A raised button under the pointer. |
+| `--ground` | `#0a0e15` | SteelGroundBrush | The page, the tiles, and the border of every render. |
+| `--band` | `#0f1520` | SteelBandBrush | A section that holds tiles. |
+| `--card` | `#121925` | CardBackgroundFillColorDefaultBrush | A card with words only. |
+| `--raised` | `#18202e` | SteelRaisedBrush | The second button, the knob of the seam. |
+| `--lift` | `#212c3d` | SteelLiftBrush | A raised button under the pointer. |
 | `--segment` | `#263142` | SteelSegmentBrush | The chosen segment of a switch. |
-| `--field` | `#0d131d` | SteelFieldBrush | A text field. |
-| `--card-edge` | `#263142` | SteelPillLineBrush | A card's edge. |
-| `--card-edge-top` | `#2c374a` | EmberTheme.CardEdgeTop | The lit top of a card's edge. |
+| `--field` | `#0d131d` | SteelFieldBrush | A text field, the ground of a switch. |
+| `--edge` / `--edge-top` | `#263142` / `#2c374a` | SteelPillLineBrush / EmberTheme.CardEdgeTop | A card's edge and its lit top. |
 | `--line` | `#2a3546` | SteelLineBrush | A control's edge. |
-| `--line-soft` | `#1e2734` | SteelLineSoftBrush | Rules between rows and sections. |
+| `--line-soft` | `#1e2734` | SteelLineSoftBrush | Rules between rows. |
 | `--text-1` | `#eef2f7` | TextFillColorPrimaryBrush | Headlines, names, values. |
 | `--text-sub` | `#cfd7e3` | SubRowTextBrush | Body copy. |
-| `--text-2` | `#a9b4c4` | TextFillColorSecondaryBrush | Ledes, descriptions, labels. |
-| `--text-3` | `#8693a6` | TextFillColorTertiaryBrush | Quiet notes, placeholders. |
-| `--selected` | `#ffffff` | SelectedTextBrush | Text on the chosen segment. |
-| `--ember` | `#ff6b2c` | EmberBrush | What is live or picked, and the kicker. |
-| `--ember-lift` / `--ember-press` | `#ff8450` / `#e85f25` | EmberLiftBrush / EmberPressBrush | The primary button's hover and press. |
-| `--ember-hot` | `#ff8a57` | EmberHotBrush | Inline links. |
+| `--text-2` | `#a9b4c4` | TextFillColorSecondaryBrush | Ledes, descriptions. |
+| `--text-3` | `#8693a6` | TextFillColorTertiaryBrush | Quiet notes, and the first half of a headline in two tones. |
+| `--ember` | `#ff6b2c` | EmberBrush | What is live or picked, and the seam. |
+| `--ember-lift` / `--ember-press` | `#ff8450` / `#e85f25` | EmberLiftBrush / EmberPressBrush | The main button's hover and press. |
 | `--ember-ink` | `#160a03` | EmberInkBrush | Text on ember. |
-| `--ember-pick` / `--ember-edge` | `#1d1611` / `#4a2c1a` | EmberPickBrush / EmberEdgeBrush | A picked card. |
-| `--ember-tint` / `--ember-wash` / `--ember-ring` | ember at 10%, 5%, 30% | EmberTintBrush / EmberWashBrush / EmberRingFaintBrush | A hotspot's halo, the PadForge column, a hotspot's ring. |
-| `--ember-glow` | ember at 30% | the light around a lit tile (padforge.css) | The main download button, the picked hotspot. |
-| `--link-hover` | `#ffb08a` | LinkHoverBrush | A link under the pointer. |
 | `--focus` | `#7cc7ea` | ColdBrush | Focus. |
-| `--cold-tint` | cold at 10% | ColdTintBrush | The halo of a focused field. |
-| (docs) wait | `#f2b84b` | WaitBrush | Warnings and code strings in the docs. |
-| `--veil` | ground at 82% | the ground over a picture (padforge.css) | The nav once the page scrolls. |
 
 The docs page is a step over the pane, as in the app:
 ApplicationBackgroundBrush `#0b1018` for the page, SteelPaneBrush
@@ -169,343 +150,172 @@ the link hover brown), comments and punctuation the secondary text, names
 the primary text. Code sits on the card in the dark scheme and on the
 well in the light one, inside the card edge.
 
-### Old names
-
-The PadForge 5 tokens map onto the brushes like this. A stylesheet that
-still names an old token is out of date.
-
-| Old token | Old value | Now |
-|---|---|---|
-| `--bg` | `#06080c` | `--ground` `#0a0e15` |
-| `--bg-raise` | `#0a0d12` | `--card` `#121925` (the compare table) |
-| `--bg-alt` | `#0d1117` | `--band` `#0f1520` |
-| `--panel` | `#12171f` | `--card` `#121925` |
-| `--panel-hi` | `#171d27` | `--card-lift` `#161e2b` |
-| `--border` | `#212a36` | `--card-edge` `#263142`, or `--line` `#2a3546` on a control |
-| `--border-soft` | `#19202a` | `--line-soft` `#1e2734` |
-| `--hairline` | white at 7% | `--line-soft` `#1e2734` |
-| `--ember` | `#f2652a` | `--ember` `#ff6b2c` |
-| `--ember-bright` | `#ff7d3d` | `--ember-lift` `#ff8450` for fills, `--ember-hot` `#ff8a57` for links |
-| `--ember-deep` | `#d9531c` | `--ember-press` `#e85f25` |
-| `--ember-glow` | `#f2652a` at 38% | `--ember-glow`, ember at 30% |
-| `--ember-glow-soft` | `#f2652a` at 12% | `--ember-tint`, ember at 10% |
-| `--grad-ember` | a three-stop gradient | flat `--ember` |
-| `--telemetry` | `#6fc3d6` | `--focus` `#7cc7ea` (ColdBrush), for focus only |
-| `--telemetry-dim` | `#4d8a9a` | `--text-3` `#8693a6` |
-| `--brand-xbox`, `--brand-ps`, `--brand-nin`, `--brand-steam` | four brand colors | removed: a manifest row is a card with no colored bar |
-| `--text-hi` | `#f7f9fc` | `--text-1` `#eef2f7` |
-| `--text` | `#d4dae3` | `--text-sub` `#cfd7e3` |
-| `--text-muted` | `#929fb0` | `--text-2` `#a9b4c4` |
-| `--text-dim` | `#5d6877` | `--text-3` `#8693a6` (the old value failed AA) |
-| `--font-body`, `--font-display`, `--font-mono` | Instrument Sans, Archivo, JetBrains Mono | `--font`, `--font-display`, no monospace |
-
-**Color in a product shot comes from the product**, never from a filter
-or an overlay.
+---
 
 ## 5. Shapes and light
 
-**Shapes.** A button is a pill whose corner is half its height (the app's
-sidebar controller pill is 38 tall with corner 19). `--pill` is `999px`,
-which a browser clamps to exactly half the height. Cards sit on `--card`
-with the card edge and its lit top (`--card-edge-top`), corner `--radius`
-12px. A panel that holds a table or a card's worth of copy takes
-`--radius-lg` 16px. Buttons are raised steel with one flat edge
-(`.btn-ghost`). The primary button is filled ember with ember ink
-(`.btn-primary`), the app's primary button. A picked card takes ember
-pick on an ember edge (`.dg-step.on`). The chosen segment of a switch
-takes the segment steel with white text (`.film-pick.on`). A search field
-is a pill on the field steel.
-
-**Light means something.** Ember marks what is live or picked, cold blue
-marks focus, and nothing else is colored:
-
-- A glow sits only on a live or picked thing: the main download button
-  (`.btn-primary`, not the small one in the nav) and the picked hotspot
-  (`.hot.on`). Nothing else on the site glows.
-- No colored bloom behind a product, a diagram or the download section.
-  The app's screens carry their own light, the forging pills and the
-  title bar's warmth, and that is the only light on them.
-- Depth comes from the card edge, the lit top of an edge, and a long, soft
-  contact shadow under a staged screen. Never a hard drop shadow.
+- A button is a pill. The main one is ember with ember ink
+  (`.btn-ember`), the other raised steel (`.btn-steel`). One main button
+  in a view.
+- A tile (`.tile`) has corners of 28px, 22px on a phone, and lies on the
+  band in the ground's own color, so a render runs to its edge without a
+  border.
+- A switch (`.picks`) is a pill in the field's color with the chosen part
+  in segment steel.
+- **Ember means something.** It marks what is live or picked, the seam
+  between two controllers and the cable of PadForge Embedded. Nothing
+  else on the site glows.
+- Depth comes from the renders. No blurred color behind a picture, no
+  glass, no gradient on a button.
 - Focus is a 2px cold outline, 3px clear of the control, on every
   focusable thing.
 
 ---
 
-## 6. Rhythm and composition
+## 6. The order
 
-**The failure mode this replaced: five identical chapters in a row.**
-Kicker, headline, one screenshot, three columns of gray text, repeat. It
-made a rich product read as a spec dump.
+**No two consecutive sections share a shape.** The home page is one
+story:
 
-The rule now: **no two consecutive sections share a shape.** The current
-order alternates deliberately:
+1. The seam: half a DualSense and half an Xbox controller, joined by
+   molten metal, over the headline. The scroll parts them.
+2. Remote Play: the line that stays between the halves is the edge of a
+   phone. It turns to the reader, starts the game, lies down to play, and
+   a laptop, a TV and a tablet join it.
+3. The seam to drag, with the controller the game sees to pick.
+4. PadForge Embedded: the light runs along the cable as the page scrolls.
+5. Six chapters, as tiles of different sizes.
+6. The device search between two rows of controllers.
+7. The import, with the comparison closed.
+8. The numbers.
+9. Softpedia and the voices.
+10. The download, both products.
+11. The questions, the invitation, the footer.
 
-1. Hero: centered headline, one large staged program screen
-2. Manifest: sticky copy left, a long list of capability cards right, the names in one column
-3. Chapter band: one word, full bleed, poster scale
-4. Finishes: centered, the program screen morphing its finish
-5. The controller: asymmetric two-column, copy left / diagram right
-6. Stats: typographic band, four figures across and the fifth centered under them
-7. Remap: split, copy left / media bleeding off the right edge
-8. Feel: centered headline, full-bleed media
-9. Motion: split, **flipped** (media bleeding off the left)
-10. Anywhere: centered, full-bleed media
-11. Compare: table
-12. Gallery: grid
-13. Download: centered
-14. FAQ: list
-
-Chapter bands (`.chapter`) separate the acts: MAP, FEEL, MOVE, REACH.
-One word at poster scale on a full-bleed band. `.chapter-ember` is flat
-ember with ember ink, the forge's own color. `.chapter-raised` is raised
-steel and `.chapter-steel` is the card on its edge, both with the word in
-the primary text. They are the reason a long scroll reads as chapters
-rather than an unbroken list, and the ember band is the one place a full
-field of accent color is correct.
+PadForge Embedded: the Pi and its cable, in and out, four steps, what the
+PC finds, the PC you can't install anything on, the page on a phone, the
+TV, the boards, the image, the questions.
 
 If you add a section, look at its neighbors and pick a shape neither of
-them uses.
-
-Vertical rhythm comes from `--pad-section` (6-13rem). Do not reduce it to
-fit more in. Whitespace is the luxury signal. Crowding is the tell.
-
-**Nothing may be absolutely positioned against the hero's bottom edge.**
-The hero carries `min-height: 100svh`, but its content (headline, lede,
-buttons, a full-width staged screen, the trust strip) is much taller than that on
-every real viewport, so the hero's bottom is nowhere near the fold. A
-"Scroll" cue pinned there did not sit at the fold where it would have
-meant something. It landed on top of the trust strip and printed as
-ghosted, overlapping text that reads exactly like a font bug. The cue is
-gone, and the rule stands: the hero overflows the fold on purpose, which
-is itself the invitation to scroll.
+them uses. Whitespace is the luxury signal. Crowding is the tell.
 
 ---
 
-## 7. Imagery
+## 7. Pictures
 
-This is where the biggest win came from, and it is the easiest thing to
-regress.
+**A render lies on the ground.** Its outer four percent are exactly
+`#0a0e15`, so it needs no frame and no mask. A render that misses this
+shows as a faint box on the page.
 
-**The rig** is how every app screen is presented. PadForge's product is
-the application, so the application gets photographed like hardware:
-the WHOLE window, staged on a lit surface, turned slightly toward the
-reader.
+**`tools/build_media.py` makes every file the pages load** from the
+masters: AVIF in several widths, a JPEG, or a WebP where the master has
+transparency. Never put a hand-made size beside them. Loops become an
+AV1, an HEVC and an H.264 file. A loop begins on its own still picture,
+so the change from one to the other cannot be seen.
 
-The rig is `.rig` / `.rig-in` in `style.css`, and it is made of three
-things, none of which are optional. Drop one and it stops reading as an
-object:
+**The app is shown whole.** Never crop a window to one panel, never clip
+it to make it larger. A screenshot opens to its full size on a click
+(`data-zoom`). Screenshots carry the Sonic theme, and the footer of the
+page credits its picture.
 
-1. **Perspective, not a flat rectangle.** `rotateY(-13deg) rotateX(5deg)`
-   on a 2400px perspective. `.rig-r` mirrors it, `.rig-soft` halves it.
-   Under 900px the angle stands down and the screen goes flat, because
-   the angle is a presentation device and never a legibility tax.
-2. **A rim.** The card edge all the way around, `--card-edge`, with its lit
-   top `--card-edge-top` as an inset line. PadForge's UI is nearly the
-   same value as the page, so without a rim the window dissolves into the
-   ground.
-3. **A contact shadow and a long floor throw.** Two shadows, not one.
+**Nothing that contains a picture moves on hover or click.** Hover
+changes color or brightness. A choice cross-fades.
 
-The PadForge 5 rig also carried a glass sheen and an ember bloom behind
-it. Both were light used as decoration, and PadForge 6 keeps light for
-what is live or picked, so both are gone, and `.stage-cy` with them. `.stage`
-stays in the markup as a wrapper and draws nothing.
+**Every picture says what it shows** in its `alt` text. The second copy
+of a picture that only makes an effect has an empty one.
 
-**Never crop the app down to one panel.** The version this replaced
-lifted the 3D controller preview out of the window, blurred a backdrop
-in behind it, and shipped that as the product shot. The owner's verdict
-was "hamfisted with blurred features, it looks like trash", and it was
-right: cropping to one control throws away the product in order to
-feature a piece of it, and the blur announces that something was
-removed. Show the whole program screen. If it is too small to read, the
-layout is wrong, not the screenshot. Split moments bleed their media
-column past the container edge for exactly this reason.
-
-**Match the window's real curvature, and let it scale.** The captures are
-taken at 200% display scale, which is measurable rather than assumed: a
-1 DIP UI hairline is exactly 2px wide in the source. So the window is
-1280 logical px across, and Windows 11's 8 DIP corner is 16px of a
-2560px image, or 0.625% of the width. `.rig-in` therefore rounds at
-`0.625cqw` with `container-type: inline-size` on `.rig`, which holds that
-ratio at every displayed size. A fixed pixel radius cannot: the old 14px
-was too round everywhere and grotesquely too round on the gallery tiles,
-which display the same window at half the size. Verified by rendering the
-same shot at 1280px and 640px and measuring the rendered arc: 8px and
-4px.
-
-Note the captures themselves have SQUARE corners, because the harness
-grabs the window rect and the trim removes the invisible resize border.
-The curvature is ours to draw, which is exactly why it has to be right.
-
-**Trim the capture margin before staging anything.** The harness bakes an
-11px pure-black margin around each window on the left, right and top. It
-is invisible on a dark page right up until the screen is staged as an
-object: the rig rounds its own box and draws a rim light on it, so with
-the margin present that rim traces the edge of the BLACK BORDER rather
-than the edge of the window, and you get a rounded frame with a square
-window floating 11px inside it. `tools/trim_shots.py` measures and crops
-it, is idempotent, and must be run after every capture pass.
-
-**A capture must contain one window and nothing else.** The two browser
-shots included a strip of the PadForge window sitting behind them, which
-is invisible in a flat thumbnail and reads as a second window bleeding
-out of the first once staged. Crop a desktop capture to its own window
-border before it goes near a rig.
-
-**A machine is never cut to buy size.** An earlier version let the split
-moments bleed past the viewport edge to win pixels, which sliced the
-right third off the window and threw away the exact thing the staging
-exists to show. Size comes from a wider column and a wider container,
-and detail comes from click-to-zoom. Nothing on the page may clip a
-window.
-
-**Chips** (`.rig-chip`) pin a short line onto a staged screen. A chip is a pill on the card. They must
-sit over dead space, never over the UI they describe, and they must say
-something the screenshot cannot say on its own. A chip that repeats a
-number already legible in the screenshot is noise on the product: the
-hero originally had three, all repeating the dashboard's own readouts,
-and removing them made it stronger.
-
-**Rotated planes project wider than their layout box.** Every stage that
-holds a rig needs bounded width with real margin, or the near edge runs
-off the viewport. This has been fixed twice: once on the hero, once on
-the finishes section.
-
-**The schematic plate** (`assets/render/dualsense-plate-dark.png`):
-generated from the app's light-mode 2D overlay art by inverting luminance
-onto a steel ramp. It belongs to the dark canvas. The raw white art does
-not, and dropping the white plate onto the page punches a hole in it.
-
-**App screenshots**: every one is **clickable** (`.zoom` plus the
-lightbox), which is what resolves the old tension between showing a
-screenshot large enough to read and keeping the page calm. Show it at a
-comfortable size, let the reader open it for detail.
-
-Cropping rules:
-
-- A crop takes the **full width of the content pane** (0.155 to 0.998) and
-  only trims vertically. Cropping horizontally chops cards off at their
-  right edge, which reads as broken.
-- **If a tab has little content, do not crop it at all.** The Wheel tab
-  is one small card in a large empty pane: any crop is either a letterbox
-  strip or mostly emptiness, so it ships as the whole window.
-- Detail crops live in `assets/detail/`.
-
-Rule of thumb: **if a crop would cut through anything, widen it or ship
-the whole window.**
+`tools/stamp_image_sizes.py` writes each picture's shape onto its tag, so
+the page does not grow under the reader. `tools/trim_shots.py` takes the
+capture's black margin off a new screenshot.
 
 ---
 
-## 8. The annotated controller
+## 8. The scenes
 
-`#controller` is the centerpiece and the answer to "show, don't tell".
+A scene is taller than the window and its stage sticks while it passes.
+`data-scene` in the markup names its phases, `assets/site.js` turns each
+into a number from 0 to 1, and the style sheet does the rest. The page
+always scrolls at the reader's own pace.
 
-- Hotspot positions are **derived from the app's own generated overlay
-  geometry** (`PadForge.App/Models2D/ControllerOverlayLayout.cs`, base
-  1467×816). They are percentages of that base, so a ring sits exactly on
-  the control it names. If the art changes, re-derive. Do not eyeball.
-- **One callout is visible at a time.** That is what lets each label sit
-  near its own control without colliding.
-- Callouts point **inward**. A label that points outward escapes the
-  diagram box and lands in the copy column.
-- The label sits on a card with its edge so it stays legible over the
-  product as well as over the backdrop. Never rely on what happens to be
-  behind.
-- Below 780px the callouts stand down. The caption list already carries
-  the same text.
+**Every scene has a whole still layout**, and both take the same height:
+
+| Case | What the page shows |
+|---|---|
+| Somebody scrolls through | The scene (`.live`) |
+| Before the first scroll, away from the window, after a jump past it | The first picture and the last one, laid out (`.move` without `.live`) |
+| Reduced motion, scripts off | The same pictures, each in a window's height |
+| Print | Dark words on white, every scene in its end state, every question open |
+
+No headline waits for a motion. No text is readable only in the middle of
+one.
+
+**The season.** From December 24 through January 6, by the reader's own
+clock, the home page and PadForge Embedded have snow, a star and one line
+(`assets/season.js`). `?season=christmas` and `?season=none` show either
+one at any time. It leaves by itself, and the page is complete without
+it.
 
 ---
 
-## 9. Content rules
+## 9. Content
 
-- **`specs.html` is generated** by `tools/build_specs.py` from
-  `_features.json`, `_rails.json`, `_faq.json`, and `_cmp_full.html`.
-  Edit the data or the generator, then re-run. Hand edits get overwritten.
-- **Nothing is deleted to make room.** When the product page tightens,
-  the text moves to `specs.html` or a `<details>`. The check that matters
-  is the retention diff in section 11.
-- **Progressive disclosure** (`.details` / `.detail`) is the tool for
-  keeping depth on the product page without paying for it visually.
-- No inventory labels in UI copy. A toggle says what it opens, never how
-  many rows it holds.
-- House prose rules apply: no em-dash pseudo-colons, no stray semicolons,
-  no rule-of-three padding, no "not just X but Y", American English.
-- **Claims are the owner's to confirm.** Example already corrected: most
-  games *do* need HidHide, and saying otherwise reads as advice to skip a
-  driver most people want.
+- **Figures stand once, in `_facts.json`.** In a page they carry
+  `data-fact`. `python tools/stamp_facts.py` writes them into every page,
+  `python tools/stamp_facts.py size="280 MB"` changes one.
+- **`tools/build_specs.py` writes `specs.html`, `404.html` and the
+  comparison on the home page** from `tools/data/specs.md`,
+  `tools/data/compare.md` and the shell of `index.html`. It stops at an
+  unknown figure and at two entries that say the same thing. Run it after
+  any of these change. Hand edits are overwritten.
+- **Nothing true gets lost.** When a page tightens, the text moves to the
+  specifications or the documentation, and the change says where.
+- **Limits are said once, plainly,** in the questions or the
+  specifications. A feature line does not carry a test note.
+- The comparison names what another tool's own documentation says and the
+  day it was read. A dash means that the documentation does not list the
+  feature.
+- House prose rules apply: plain words, short sentences, no em dash as a
+  colon, no semicolon as a period, no list of three for the rhythm, no
+  "not just X but Y", American English, sentence case.
+- **Claims are the owner's to confirm.**
+- The footer of a page credits what the page shows: the Sonic theme's
+  picture, the 3D models, the trademarks.
 
 ---
 
 ## 10. Motion
 
-- Easing is `cubic-bezier(0.16, 1, 0.3, 1)` at ~0.9s. Slow and eased
-  reads expensive. Fast reads cheap.
-- **Nothing that contains an image may move on hover or click.** Lifting
-  a screenshot on hover, or zooming a product render on selection, reads
-  as the page twitching. Hover changes color, border, or brightness.
-  Selection cross-fades opacity only. Small chips (swatches) may scale
-  slightly. Images never do.
-- Reveal-on-scroll is staggered with `data-d="1..5"` (90ms steps).
-- **`.reveal` is gated on `.js`.** Content is visible by default and JS
-  opts into animating it. The opposite order ships a blank page the one
-  time a script fails. Never invert this.
-- `prefers-reduced-motion` is honored. Keep it that way.
-- Auto-advancing components (colorway morph, diagram tour) pause when
-  off-screen and stop on interaction.
+- Easing is `cubic-bezier(0.16, 1, 0.3, 1)`.
+- Only `transform`, `opacity`, `clip-path` and masks move. Nothing that
+  moves changes the layout.
+- A scene follows the scroll itself. Nothing takes the scroll away from
+  the reader.
+- A loop runs only in view, never with reduced motion or a data saver,
+  and one button beside the first picture's others stops all motion.
 
 ---
 
 ## 11. Before you ship
 
-1. **Look at it.** Render and open the image. A capture harness proves
-   nothing on its own.
-   ```
-   msedge --headless=new --disable-gpu --hide-scrollbars \
-          --window-size=1512,13000 --virtual-time-budget=6000 \
-          --screenshot=out.png file:///.../\_capture.html
-   ```
-   Use `_capture.html` (`tools/make_capture.py`), because a `100svh`
-   hero fills a tall capture window and reads as an empty page. The
-   harness neutralizes the hero's `min-height`, forces the `.reveal`
-   state, and freezes every transition, animation, and `will-change`, so
-   a transition photographed mid-flight cannot masquerade as a layout
-   bug. **The harness collapses the hero, so anything positioned against
-   the hero's bottom edge moves under capture.** When a capture shows
-   overlapping text, rule that out before blaming fonts: retag the
-   suspect strings with sentinels (`QQQ+ WWWWWW XXXXXXXX`) and
-   re-capture. The overlapping glyphs then spell out which element is
-   actually on top, which is how the "Scroll" collision was found after
-   font-swap, compositing, and device-scale theories had all been
-   disproved.
-2. **Check every asset resolves and states its size.** No broken `src`.
-   After the screenshots change, run
-   `python tools/stamp_image_sizes.py index.html specs.html press/index.html`:
-   each `<img>` carries its file's width and height, so a lazy image
-   holds its room before it arrives and the page does not grow under
-   the reader. `--check` reports a stale tag and changes nothing.
-3. **Run the retention diff** if you removed or moved copy: extract the
-   visible text of the previous commit and of the new `index.html` +
-   `specs.html`, and compare word counts and distinctive terms. Loss must
-   be deliberate and stated, never accidental.
-4. **Check div balance** after any structural edit. An unbalanced tag
-   silently nests a column inside its neighbor and the layout collapses
-   to one column, which looks like a CSS bug and is not.
-5. **Check it at 780px and 400px.** The callouts stand down, the diagram
-   moves above the copy, the nav links collapse. Nothing may scroll
-   sideways at 400px, and no text may run past the 16px gutter.
-6. **Check contrast.** Every text token on every ground it sits on meets
-   WCAG AA, 4.5:1, and the focus ring meets 3:1. Compute the ratio, do not
-   judge it by eye. A new token or a new ground adds its row to the check.
-7. **Check it with reduced motion and with scripts off.** Every section
-   must show in both. `.reveal` is gated on `.js`, and reduced motion
-   forces it visible.
-8. **Check the docs in both schemes.** Code blocks, tables, notes, the
-   search box with results open, and the navigation tabs, in light and
-   in dark. Build into a scratch folder with `python -m mkdocs build -d
-   <scratch>`, never into `docs/` for a look.
-9. **Sweep the type rules.** No `text-transform: uppercase`, no
-   `letter-spacing` on a label, no monospace outside code, nothing under
-   12px, no web font link in any page or in `wiki/overrides/main.html`.
+1. **Look at it**, at 1440, 1920, 1024, 780 and 390px, and open the
+   pictures at full size. A script that ran proves nothing.
+2. **Look at the still cases**: reduced motion, scripts off, print, a
+   picture of the full page, and the page after the End key.
+3. **Measure**: no layout shift, nothing scrolls sideways, the first view
+   under 1.5 MB.
+4. **Use the keyboard**: every control is reached in order and shows its
+   focus, Escape closes what opened.
+5. **Compute the contrast** of a new text color on every ground it sits
+   on. 4.5:1 for text, 3:1 for large type and the focus ring.
+6. **Run the tools once more**: `python tools/build_specs.py`, `python
+   tools/stamp_facts.py` (each line says 0 changed) and `python
+   tools/stamp_image_sizes.py --check index.html embedded/index.html
+   specs.html press/index.html 404.html`.
+7. **Check the docs in both schemes.** Code blocks, tables, notes, the
+   search box with results open, and the navigation, in light and in
+   dark.
+8. **Check the link previews.** Each page names a JPEG of 1200x630 with
+   its width, height and description.
 
 ---
 
@@ -513,31 +323,19 @@ the whole window.**
 
 Every item here has already happened once.
 
-- Do not add a grid of text cards. That is what the rebuild removed.
-- Do not put a full app window in a small figure.
-- Do not use the light 2D plate art on a dark section.
-- Do not let a second paragraph creep in under a `.lede`.
-- Do not introduce a color, a font, or an easing curve that is not in
-  `:root`, and no color that is not an app brush.
-- Do not load a web font. The family is the system's Segoe UI Variable.
-- Do not set a label, a number or an eyebrow in monospace, and do not
-  uppercase or letter-space a word for emphasis.
-- Do not put text under 12px.
-- Do not glow anything that is not live or picked, and do not put a
-  colored bloom behind a product.
+- Do not add a grid of text cards.
+- Do not let a second paragraph creep in under a `.t-lede`.
+- Do not introduce a color, a font or an easing curve that is not in
+  `:root`.
+- Do not load a web font.
+- Do not glow anything that is not live, picked or the seam.
 - Do not color a row, a bar or a chip to tell it apart from its
-  neighbors. Color says live, picked, focus or waiting.
-- Do not use a gradient for a button or a band. Ember is flat.
-- Do not hand-edit `specs.html`.
-- Do not hide content behind JS by default.
+  neighbors.
+- Do not hand-edit a generated page.
+- Do not hide content behind a script.
 - Do not repeat the previous section's shape.
 - Do not move an image on hover or click.
-- Do not crop a screenshot horizontally through its content.
-- Do not crop the app down to one panel and blur the rest.
-- Do not put a chip over the UI it is describing.
-- Do not put a rig in a stage without bounded width.
-- Do not stage an untrimmed screenshot.
-- Do not round a window with a fixed pixel radius.
-- Do not stage a capture with another window visible in it.
-- Do not clip a window to make it bigger.
-- Do not anchor anything to the hero's bottom edge.
+- Do not crop the app, and do not clip a window to make it bigger.
+- Do not stage a screenshot with another window visible in it.
+- Do not put a render on the page whose border is not the ground.
+- Do not leave an empty stretch where a scene is not running.

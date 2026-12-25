@@ -196,13 +196,15 @@ main { display: block; }
     transform: translate(-50%, -52%);
 }
 .half { position: absolute; inset: 0; }
-.half img, .film-art video, .film-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.half img, .film-art video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.half canvas { position: absolute; left: 0; top: 0; width: 50%; height: 100%; }
+.half-r canvas { left: 50%; }
 .half-l { clip-path: inset(0 50% 0 0); }
 .half-r { clip-path: inset(0 0 0 50%); }
 .move .half-l { transform: translateX(calc(var(--part) * -62vw)) rotate(calc(var(--part) * -7deg)); }
 .move .half-r { transform: translateX(calc(var(--part) * 62vw)) rotate(calc(var(--part) * 7deg)); }
-.film-art video { opacity: 0; transition: opacity 0.5s linear; }
-.film-art video.on { opacity: 1; }
+.film-art video { opacity: 0; }
+.film-art video.on { opacity: 1; transition: opacity 0.5s linear; }
 html:not(.move) .half-r { display: none; }
 html:not(.move) .half-l { clip-path: none; }
 
@@ -382,7 +384,8 @@ html:not(.move) .upright { display: none; }
     .actions[data-hold] { gap: 8px; }
     .actions[data-hold] .btn { padding: 0 15px; font-size: 15px; }
     .actions[data-hold] .btn-hold { position: absolute; right: 0; bottom: 0; width: 40px; min-height: 40px; padding: 0; }
-    .actions[data-hold]:has(.btn-hold) + .fine { padding-right: 56px; min-height: 40px; }
+    /* Room for the button before the script puts it there. */
+    .move .actions[data-hold] + .fine { padding-right: 48px; min-height: 40px; }
 }
 
 /* ── Three facts ──────────────────────────────────────────────────── */

@@ -18,6 +18,13 @@ gets. Run it after every capture pass.
 
 A loop is hero/seam-loop.mp4 or a folder hero/seam-loop/ with numbered PNG
 frames (30 a second). --loops makes the small files the pages play.
+
+The renders stand on the page's own ground, #0a0e15, and nobody should see
+where a picture ends. Eight bits cannot hold that color in a picture or a
+film, so both are written with ten. The files say that they are sRGB, which
+the renders are: a film marked BT.709 comes out at #03060d in Edge. The
+nudges to the color channels put the ground in the middle of the step that
+browsers round to.
 """
 import argparse, glob, json, os, shutil, subprocess, sys
 
@@ -75,10 +82,21 @@ def master(name, args):
     return None
 
 
+FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
+SRGB = "setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=bt709:range="
+
+
 def put(im, dst, quality, alpha):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    if dst.endswith(".avif"):
+    if dst.endswith(".avif") and alpha:
         im.save(dst, quality=quality, subsampling="4:4:4", speed=4)
+    elif dst.endswith(".avif"):
+        im = im.convert("RGB")
+        chain = "zscale=matrixin=gbr:rangein=full:matrix=709:range=full,format=yuv444p10le,lutyuv=y=val:u=val+1:v=val+1," + SRGB + "pc"
+        subprocess.run([FFMPEG, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % im.size, "-i", "-",
+                        "-vf", chain, "-frames:v", "1", "-c:v", "libaom-av1", "-still-picture", "1", "-b:v", "0",
+                        "-crf", str(round((100 - quality) * 0.63)), "-cpu-used", "4", "-row-mt", "1", "-tiles", "2x1", dst],
+                       input=im.tobytes(), check=True)
     elif dst.endswith(".webp"):
         im.save(dst, quality=84, method=6)
     else:
@@ -160,7 +178,7 @@ def icons():
 def loop(name, sizes, args):
     """<name>.mp4 or a folder of frames becomes an AV1, an HEVC and an H.264 file.
     AV1 is the smallest. Safari plays HEVC on every iPhone and Mac."""
-    src, rgb = None, ""
+    src, matrix, nudge, tune = None, "", "", "tune=0"
     for base in (args.src, args.fallback):
         if not base:
             continue
@@ -175,9 +193,10 @@ def loop(name, sizes, args):
                 for p in frames:
                     f.write("file '%s'\nduration %.8f\n" % (os.path.basename(p), 1 / 30))
             src = ["-f", "concat", "-safe", "0", "-r", "30", "-i", lst]
-            # Frames are RGB. Said here, so that the page's own ground stays
-            # that color in the film.
-            rgb = ":out_color_matrix=bt709:out_range=tv"
+            matrix = ":out_color_matrix=bt709:out_range=tv"
+            nudge = ",lutyuv=y=val:u=val+2:v=val+2"
+            # Without this a thin spark over the dark ground loses its color.
+            tune += ":enable-variance-boost=1:variance-boost-strength=2"
     if not src:
         print("  no loop:", name)
         return
@@ -185,24 +204,23 @@ def loop(name, sizes, args):
     os.makedirs(os.path.dirname(base), exist_ok=True)
     for w, crf1, crf5, crf4 in sizes:
         tail = "" if w == sizes[0][0] else "-%d" % w
-        run = [shutil.which("ffmpeg") or "ffmpeg", "-y", "-v", "error"] + src + ["-an", "-vf", "scale=%d:-2:flags=lanczos%s" % (w, rgb)]
-        color = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
-        quiet = dict(os.environ, SVT_LOG="1")
-        subprocess.run(run + ["-c:v", "libsvtav1", "-preset", "4", "-crf", str(crf1), "-g", "300", "-svtav1-params", "tune=0",
-                              "-pix_fmt", "yuv420p10le"] + color + [base + tail + ".webm"], check=True, env=quiet)
-        subprocess.run(run + ["-c:v", "libx265", "-preset", "slow", "-crf", str(crf5), "-x265-params", "log-level=none",
-                              "-tag:v", "hvc1", "-pix_fmt", "yuv420p10le", "-movflags", "+faststart"] + color +
-                       [base + tail + "-hevc.mp4"], check=True)
-        subprocess.run(run + ["-c:v", "libx264", "-preset", "slow", "-crf", str(crf4), "-profile:v", "high", "-pix_fmt", "yuv420p",
-                              "-movflags", "+faststart"] + color + [base + tail + ".mp4"], check=True)
+        size = "scale=%d:-2:flags=lanczos%s,format=" % (w, matrix)
+        run = [FFMPEG, "-y", "-v", "error"] + src + ["-an", "-vf"]
+        ten, eight = [size + "yuv420p10le" + nudge + "," + SRGB + "tv"], [size + "yuv420p," + SRGB + "tv"]
+        subprocess.run(run + ten + ["-c:v", "libsvtav1", "-preset", "4", "-crf", str(crf1), "-g", "300", "-svtav1-params", tune,
+                                    base + tail + ".webm"], check=True, env=dict(os.environ, SVT_LOG="1"))
+        subprocess.run(run + ten + ["-c:v", "libx265", "-preset", "slow", "-crf", str(crf5), "-x265-params", "log-level=none",
+                                    "-tag:v", "hvc1", "-movflags", "+faststart", base + tail + "-hevc.mp4"], check=True)
+        subprocess.run(run + eight + ["-c:v", "libx264", "-preset", "slow", "-crf", str(crf4), "-profile:v", "high",
+                                      "-movflags", "+faststart", base + tail + ".mp4"], check=True)
         print("  %s%s  %s" % (name, tail, "  ".join("%s %.0f KB" % (k, os.path.getsize(base + tail + k) / 1024)
                                                     for k in (".webm", "-hevc.mp4", ".mp4"))))
 
 
 # loop: (width, AV1, HEVC and H.264 quality), the largest first
 LOOPS = {
-    "hero/seam-loop":     ((2560, 38, 25, 21), (1280, 38, 26, 22)),
-    "embedded/hero-loop": ((2560, 38, 25, 21), (1280, 38, 26, 22)),
+    "hero/seam-loop":     ((2560, 35, 24, 21), (1280, 34, 24, 21)),
+    "embedded/hero-loop": ((2560, 35, 24, 21), (1280, 34, 24, 21)),
     "play/game-loop":     ((960, 49, 32, 29), (640, 48, 31, 28)),
     "embedded/page-phone-loop": ((860, 38, 27, 24),),
     "embedded/page-start-loop": ((860, 38, 27, 24),),
