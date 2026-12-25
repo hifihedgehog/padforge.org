@@ -27,7 +27,7 @@ Bluetooth needs a one-time pairing. The controller has to be on a USB cable for 
 2. Connect the DualShock 3 to the PC with a USB cable.
 3. Click **Pair a Controller**, at the top of the page. The pairing dialog opens.
 4. Set **Controller Family** to **Sony DualShock 3**. The dialog's title changes to **Pair a DualShock 3**.
-5. Click **Pair** in the dialog. The status line shows each step. The first time, PadForge's bundled PlayStation Bluetooth driver installs on its own.
+5. Click **Pair** in the dialog. The status line shows each step. The first time, PadForge's bundled PlayStation Bluetooth driver installs on its own. While it runs, Bluetooth devices disconnect for a few seconds, and sound may stop for a moment.
 6. When it finishes, unplug the controller and press the **PS** button. It connects over Bluetooth and appears in the device list.
 7. Click **Done** to close.
 
@@ -126,7 +126,7 @@ The **Record** button won't find these for you. Pressing a face button during a 
 
 ## Removing the controller
 
-Remove the controller from the [Devices](../features/devices.md) list, with the X at the end of its row, and the Bluetooth pairing of every DualShock 3 on this PC clears too, so none of them reconnects on its own later. To use one again, run the pairing above once more.
+Remove the controller from the [Devices](../features/devices.md) list, with the X at the end of its row, and the Bluetooth pairing of every DualShock 3 on this PC clears too, so none of them reconnects on its own later. Bluetooth restarts for that. If Windows refuses the restart, a controller that is connected at that moment stays connected until you turn it off. To use one again, run the pairing above once more.
 
 ---
 
@@ -180,4 +180,4 @@ When PadForge starts and finds a PlayStation Bluetooth driver older than the one
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

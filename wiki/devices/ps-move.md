@@ -17,7 +17,7 @@ Both connect over Bluetooth through the same bundled PlayStation Bluetooth drive
 
 1. Open the [Devices](../features/devices.md) page and click **Pair a Controller**.
 2. Set **Controller Family** to **PlayStation Move / Navigation**. The dialog's title changes to **Pair a Move or Navigation Controller**.
-3. Connect the controller with a USB cable and click **Pair**. PadForge writes this PC's address into the controller and, on a wand, saves its motion calibration.
+3. Connect the controller with a USB cable and click **Pair**. PadForge writes this PC's address into the controller and, on a wand, saves its motion calibration. While it runs, Bluetooth devices disconnect for a few seconds, and sound may stop for a moment. If Windows refuses to restart Bluetooth, the dialog says so and the pairing is not finished ([A Bluetooth radio that is not on USB](dualshock-3.md#a-bluetooth-radio-that-is-not-on-usb)).
 4. Unplug and press the controller's **PS** button. It connects over Bluetooth.
 
 Docking an original Move or a Navigation controller over USB also runs this on its own when the controller does not already hold this PC's address, so a controller that has never been paired pairs the first time you plug it in.
@@ -93,4 +93,4 @@ The wheel's face buttons, Start and Select, and the Sharp Shooter's Move button,
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
