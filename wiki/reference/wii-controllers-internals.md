@@ -378,4 +378,4 @@ A fork patch would read the block once after activation, use the per-axis zero a
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

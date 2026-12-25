@@ -44,4 +44,6 @@ The CadMouse and Keyboard Pro families share 3Dconnexion's vendor ID but are poi
 
 3Dconnexion's own driver can stay installed. PadForge opens the puck shared, and Windows delivers every report to each program that has it open, so PadForge and 3DxWare read the same motion side by side. CAD keeps working while a game takes the mapped output.
 
-*Last updated for PadForge 6.1.0.*
+---
+
+*Last updated for PadForge 7.0.0.*

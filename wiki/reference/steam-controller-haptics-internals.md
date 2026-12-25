@@ -225,4 +225,4 @@ The requester (discussion #371) ran the shipped stream on hardware: native PCM w
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
