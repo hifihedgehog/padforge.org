@@ -133,8 +133,9 @@ Remote Play has been played on a phone, at home and over ZeroTier, from a Window
 laptop with an NVIDIA card. Windows 10, Windows on ARM, graphics cards of AMD, Intel and
 Qualcomm, HDR displays, and Safari and Firefox on a Mac are still to be tried. So far
 every browser took H.264, and none has shown HEVC. The window for another PC has not run
-with a second real PC. None of the controllers that are new in 7.0.0 has been tried on
-hardware, and neither have the menus that open other menus and the new shaker sliders.
+with a second real PC. None of the controllers and lit devices that are new in 7.0.0 has
+been tried on hardware, and neither have the menus that open other menus and the new
+shaker sliders.
 
 
 PADFORGE EMBEDDED, THE NEWS
@@ -189,8 +190,8 @@ PADFORGE EMBEDDED, STEP BY STEP
 3. Pick the board, PadForge Embedded and the card, and write it.
 4. Put the card in the Pi and run a cable from its USB-C port to the PC. The first start
   takes a few minutes.
-5. Where Imager got no Wi-Fi, join the network PadForge-Setup- and a number with a phone.
-  The setup page opens by itself.
+5. Without Wi-Fi from Imager, the Pi opens a network of its own. Its name starts with
+  PadForge-Setup. Join it with a phone, and the setup page opens by itself.
 
 What to know:
 - An Xbox controller has the cable to itself. A keyboard or a mouse beside it needs one of
@@ -251,12 +252,6 @@ PICTURES OF PADFORGE 7
 padforge-7/padforge-7-four-screens.jpg: One game on four screens. The same race on a TV, a
   laptop, a tablet and a phone. Up to four devices can watch one PC at a time. 1920 x 1080
   JPEG. Credit: PadForge.
-padforge-7/padforge-7-seam.jpg: One controller becomes another. Half a white DualSense and
-  half a dark steel Xbox controller, joined by molten metal. 3840 x 2160 JPEG. Credit:
-  PadForge.
-padforge-7/padforge-7-motion.jpg: Aim with motion. A controller in the middle of a turn.
-  Its gyro can aim with a stick or a mouse in the game. 2400 x 1500 JPEG. Credit:
-  PadForge.
 padforge-7/padforge-7-remote-play-phone.jpg: Remote Play on a phone. A game from the PC in
   the phone's browser, with the standard pad over the picture. 2622 x 1206 JPEG. Credit:
   PadForge.
@@ -269,6 +264,15 @@ padforge-7/padforge-7-allow-card.jpg: The PC asks first. Nobody sees anything be
 padforge-7/padforge-7-another-pc.jpg: Another PC in a window. With PadForge 7 on two PCs,
   one shows the other's screen and plays it with its own controllers. 2560 x 1528 JPEG.
   Credit: PadForge. Theme picture: SEGA, CC BY 3.0.
+padforge-7/padforge-7-seam.jpg: One controller becomes another. Half a white DualSense and
+  half a dark steel Xbox controller, joined by molten metal. 3840 x 2160 JPEG. Credit:
+  PadForge.
+padforge-7/padforge-7-motion.jpg: Aim with motion. A Switch 2 Pro Controller in the middle
+  of a turn. Its gyro can aim with a stick or a mouse in the game. 1920 x 1200 JPEG.
+  Credit: PadForge.
+padforge-7/padforge-7-controllers.jpg: The controllers you own. DualShock 3 and 4,
+  DualSense, DualSense Edge, Xbox and Switch 2 Pro. PadForge reads each of them by cable
+  or over Bluetooth. 3840 x 1920 JPEG. Credit: PadForge.
 padforge-7/padforge-7-home.jpg: Home. Each virtual controller with its picture and its
   state, and the extras that are on. 2560 x 1528 JPEG. Credit: PadForge. Theme picture:
   SEGA, CC BY 3.0.
@@ -292,16 +296,16 @@ PICTURES OF PADFORGE EMBEDDED
 
 padforge-embedded/padforge-embedded-one-cable.jpg: Controllers go in, one cable comes out.
   A DualSense and an Xbox controller go into a Raspberry Pi 400. One USB-C cable runs from
-  there to the PC that plays. 3200 x 1600 JPEG. Credit: PadForge.
+  there to the PC that plays. 3040 x 1300 JPEG. Credit: PadForge.
 padforge-embedded/padforge-embedded-page-phone.jpg: The page on a phone. The Pi serves
-  this page. The player picks here what the PC should see. 1206 x 2622 JPEG. Credit:
+  this page. The player picks here what the PC should see. 1290 x 2796 JPEG. Credit:
   PadForge.
 padforge-embedded/padforge-embedded-page-mappings.jpg: The page on a computer. A
   controller with its picture, its mappings and the choice of what the PC sees. 2560 x
   1528 JPEG. Credit: PadForge.
 padforge-embedded/padforge-embedded-pi.jpg: PadForge on a Pi. A Raspberry Pi 400 from
   behind. The cable in its USB-C port brings power from the PC and takes the controllers
-  there. 3840 x 2160 JPEG. Credit: PadForge.
+  there. 2400 x 1350 JPEG. Credit: PadForge.
 padforge-embedded/padforge-embedded-boards.jpg: The two shapes of a Raspberry Pi. A bare
   board and a computer in a keyboard. One image is made for the 4 Model B, 400, 5, 500 and
   500+. 3200 x 1200 JPEG. Credit: PadForge.
