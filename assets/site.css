@@ -462,7 +462,9 @@ html:not(.move) .upright { display: none; }
 
 /* ── The seam to drag ─────────────────────────────────────────────── */
 
-.swap { --x: 50; padding-top: clamp(88px, 8.2vw, 144px); overflow: clip; }
+/* --pic: the width of the pictures. In a low, wide window the controllers
+   grow with its height, so that none is cut at the top. */
+.swap { --x: 50; --pic: min(100vw, 165svh); padding-top: clamp(88px, 8.2vw, 144px); overflow: clip; }
 .swap-h {
     position: relative;
     z-index: 1;
@@ -482,7 +484,7 @@ html:not(.move) .upright { display: none; }
     position: relative;
     container-type: inline-size;
     height: min(56.25vw, 82svh);
-    margin-top: -2vw;
+    margin-top: calc(-1 * min(2vw, 3.2svh));
     overflow: hidden;
     touch-action: pan-y;
     cursor: ew-resize;
@@ -490,7 +492,7 @@ html:not(.move) .upright { display: none; }
     user-select: none;
 }
 .swap-stage picture { position: absolute; inset: 0; }
-.swap-stage img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.swap-stage img { position: absolute; left: 50%; top: 50%; width: var(--pic); max-width: none; height: auto; aspect-ratio: 16 / 9; transform: translate(-50%, -50%); pointer-events: none; }
 .swap-under picture { opacity: 0; transition: opacity 0.55s linear; }
 .swap-under picture.on { opacity: 1; }
 .swap-under { position: absolute; inset: 0; clip-path: inset(0 0 0 calc(var(--x) * 1%)); }
@@ -563,7 +565,8 @@ html:not(.move) .upright { display: none; }
 @media (max-width: 900px) {
     .swap-h { grid-template-columns: 1fr; text-align: center; gap: 6px; }
     .swap-h .mine { text-align: center; }
-    .swap-stage { height: 84vw; margin-top: -4vw; }
+    .swap { --pic: min(149.4vw, 165svh); }
+    .swap-stage { height: min(84vw, 82svh); margin-top: calc(-1 * min(4vw, 3.2svh)); }
     .swap-knob { width: 46px; height: 46px; margin-left: -23px; }
     .picks { flex-wrap: wrap; border-radius: 26px; width: auto; }
     .picks span { padding: 11px 14px; font-size: 14px; }
@@ -598,7 +601,8 @@ html:not(.move) .upright { display: none; }
 .pi-copy .t-1 span { color: var(--text-3); }
 .pi-copy .t-lede { margin-top: 10px; }
 .pi-copy .actions { margin-top: 24px; }
-.pi-art { position: absolute; left: 50%; bottom: 0; width: max(100%, 1100px); aspect-ratio: 2 / 1; transform: translateX(-50%); }
+/* Not so large in a low, wide window that the laptop reaches the headline. */
+.pi-art { position: absolute; left: 50%; bottom: 0; width: max(1100px, min(100%, (100svh - 300px) * 3.1)); aspect-ratio: 2 / 1; transform: translateX(-50%); }
 .pi-art picture, .pi-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* The cable goes from 29 to 66 percent of the picture. Its light runs along
    it, and then the screen at its end comes on. */
