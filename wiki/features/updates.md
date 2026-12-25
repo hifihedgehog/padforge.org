@@ -119,4 +119,4 @@ With **Check for Updates Automatically** off, the updater contacts nothing until
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
