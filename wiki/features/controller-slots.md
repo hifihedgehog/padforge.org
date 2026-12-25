@@ -96,9 +96,9 @@ For PCSX2 and RPCS3, pick **DualShock 3 (SIXAXIS): Full**. It presents a DualSho
 
 HIDMaestro-backed. Four presets: **Nintendo Switch Pro Controller** (the default), **Nintendo Switch Pro Controller (USB)**, **Nintendo Switch 2 Pro Controller**, and **Nintendo Switch 2 Pro Controller: Full**. Pick one from the **Preset** picker in the page header.
 
-The Switch Pro preset gives 2 sticks, 1 D-Pad, and 14 buttons with Nintendo lettering: B, A, Y, X, L, R, ZL, ZR, Minus, Plus, the stick clicks, Home, and Capture. Both Switch 2 Pro presets carry 21, adding C, GL, and GR among others, on their own wire order. None of the three has analog triggers (ZL and ZR are digital buttons), so Trigger Deadzones does not appear in Sticks & Triggers. There is no Customize surface on any of them. The controller deploys the preset as-is.
+Both Switch Pro presets give 2 sticks, 1 D-Pad, and 14 buttons with Nintendo lettering: B, A, Y, X, L, R, ZL, ZR, Minus, Plus, the stick clicks, Home, and Capture. Both Switch 2 Pro presets carry 21, adding C, GL, and GR among others, on their own wire order. None of the four has analog triggers (ZL and ZR are digital buttons), so Trigger Deadzones does not appear in Sticks & Triggers. There is no Customize surface on any of them. The controller deploys the preset as-is.
 
-On the Switch Pro preset, map a motion source on the slot, or a stick on the [Motion Pitch, Yaw and Roll](mappings.md#motion-pitch-yaw-and-roll) rows, and it streams into the virtual pad's gyro and accelerometer, so games and emulators that read Switch Pro motion get it natively. Rumble the game sends to that virtual pad is decoded, so [Force Feedback](force-feedback.md) to the mapped device and Bass Shakers both work.
+On either Switch Pro preset, map a motion source on the slot, or a stick on the [Motion Pitch, Yaw and Roll](mappings.md#motion-pitch-yaw-and-roll) rows, and it streams into the virtual pad's gyro and accelerometer, so games and emulators that read Switch Pro motion get it natively. Rumble the game sends to that virtual pad is decoded, so [Force Feedback](force-feedback.md) to the mapped device and Bass Shakers both work.
 
 The two Switch 2 Pro presets are one pad in two forms, and the program that reads it decides which to pick.
 

@@ -98,3 +98,7 @@ PadForge on a Pi. Nothing on your PC.
 <img class="pf-hero__picture pf-hero__picture--wide" src="/assets/embedded/hero.jpg" alt="">
 
 </div>
+
+---
+
+*Last updated for PadForge 7.0.0.*

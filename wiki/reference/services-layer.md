@@ -1639,7 +1639,7 @@ Stops the timer, clears all recording state, sets `IsRecording = false`.
 |------------|-----------|---------|
 | **Buttons** | Instant | Any button transitioning from unpressed to pressed |
 | **POV hats** | Instant | Any POV transitioning from centered (-1) to a direction (8 sectors, 45 degrees each) |
-| **Axes** | 3-cycle hold | Threshold: 16384 units (~25% of 65535 range). Largest absolute delta across axes and sliders wins. **Mouse exception**: instant accept (deltas return to center) |
+| **Axes** | 3-cycle hold | Threshold: 16384 units (~25% of 65535 range). Largest absolute delta across axes and sliders wins. **Mouse exception**: instant accept (deltas return to center), and the wheel's axis counts from a quarter of its way from rest (`WheelPercent`), because one notch moves it 15,360 units |
 
 **Auto-inversion**: `ShouldAutoInvert(MappingItem mapping, bool axisPositive, bool negRecording)` decides the "I" prefix. Rules, in evaluation order:
 
@@ -1661,6 +1661,7 @@ KBM is checked before the triggers, so a KBM row never falls through to the trig
 | `PollIntervalMs` | 33 | ~30 Hz poll rate |
 | `TimeoutSeconds` | 10 | Recording auto-cancels after this |
 | `AxisThreshold` | 16384 | ~25% of full range |
+| `WheelPercent` | 25 | A mouse wheel's own threshold, a little over half a notch. A turn toward the user recorded on a button row also takes this value as its deadzone, unless the deadzone was changed from 50 |
 | `AxisHoldCycles` | 3 | Cycles axis must be held |
 | `MotionRecordGyroRadPerSec` | 1.5 | Change in gyro rate from the reading at the start that records a Motion Gyro row (#475) |
 | `MotionRecordAccelMs2` | 0.5 × 9.80665 | Accelerometer change from the baseline that records a Motion Accelerometer row (#475) |

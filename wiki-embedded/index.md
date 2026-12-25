@@ -98,3 +98,7 @@ PadForge on the PC you play on, with every driver and every feature.
 <img class="pf-hero__picture" src="/assets/hero/seam.jpg" alt="">
 
 </div>
+
+---
+
+*Last updated for PadForge Embedded 7.0.0.*
