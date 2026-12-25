@@ -55,14 +55,14 @@
 .pr-copy > p:not(.pr-links) { margin-top: 18px; max-width: 38em; font-size: 18px; line-height: 1.55; text-wrap: pretty; }
 
 .pr-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin-top: 20px; font-size: 16px; }
-.pr-links a, .pr-meta a, .pr-files a, .pr-about p a, .pr-facts td a, .pr-facts-head a, .pr-marks a, .award a {
+.pr-links a, .pr-meta a, .pr-files a, .pr-about p a, .pr-facts td a, .pr-head a, .pr-marks a, .award a {
     color: var(--text-1);
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-color: var(--text-3);
     text-decoration-thickness: 1px;
 }
-.pr-links a:hover, .pr-meta a:hover, .pr-files a:hover, .pr-about p a:hover, .pr-facts td a:hover, .pr-facts-head a:hover, .pr-marks a:hover { text-decoration-color: var(--ember); }
+.pr-links a:hover, .pr-meta a:hover, .pr-files a:hover, .pr-about p a:hover, .pr-facts td a:hover, .pr-head a:hover, .pr-marks a:hover { text-decoration-color: var(--ember); }
 .pr-links a, .pr-files a { padding: 4px 0; }
 .pr-take-text {
     min-width: 8.6em;
@@ -127,7 +127,7 @@ html:not(.js) .pr-take-text, html:not(.js) .pr-pick { display: none; }
 /* ── Facts ────────────────────────────────────────────────────────── */
 
 .pr-facts { margin-top: clamp(96px, 10vw, 168px); padding: clamp(80px, 8vw, 128px) 0 clamp(80px, 8.4vw, 136px); background: var(--band); }
-.pr-facts-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px; color: var(--text-2); }
+.pr-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px; color: var(--text-2); }
 .pr-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(40px, 5vw, 88px); margin-top: clamp(32px, 3.6vw, 56px); }
 .pr-tables table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
 .pr-tables caption { padding-bottom: 16px; font: 600 clamp(1.375rem, 1.9vw, 1.875rem)/1.2 var(--font-display); letter-spacing: -0.02em; text-align: left; color: var(--text-1); }
