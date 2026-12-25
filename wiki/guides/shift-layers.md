@@ -127,11 +127,11 @@ A three-way example on one button, all three activators bound to the same input:
 
 | Activator | Mode | Only While in Layer | Result |
 |---|---|---|---|
-| Combat | Latch | Base | From Base, the button opens Combat. |
-| Vehicle | Latch | Combat | From Combat, the same button opens Vehicle. |
+| Combat | Latch with **Fire on Release** | Base | From Base, the button opens Combat. |
+| Vehicle | Latch with **Fire on Release** | Combat | From Combat, the same button opens Vehicle. |
 | Switch Layer macro to Base, scoped to Vehicle | (macro) | | From Vehicle, the same button returns to Base. |
 
-Without the condition, both Latch activators would fire on every press.
+Without the condition, both Latch activators would fire on every press. Without **Fire on Release**, a layer that opens on the press counts at once for the next activator and for the macro, so one press from Base would run through Combat and Vehicle and end on Base again.
 
 ---
 

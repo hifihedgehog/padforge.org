@@ -970,9 +970,9 @@ Individual `DPadUp/Down/Left/Right` override the combined `DPad` property.
 | `RightThumbMaxRangeX` | `"100"` | Right stick X max range |
 | `RightThumbMaxRangeY` | `"100"` | Right stick Y max range |
 | `LeftThumbMaxRangeXNeg` | (null) | Left stick X negative max range (1–100%). Null = symmetric. |
-| `LeftThumbMaxRangeYNeg` | (null) | Left stick Y negative max range. Null = symmetric. |
+| `LeftThumbMaxRangeYNeg` | (null) | Left stick Y max range where the engine's axis is negative: the push down on Xbox, PlayStation and Keyboard + Mouse, the push up on Nintendo and Extended. Null = symmetric. |
 | `RightThumbMaxRangeXNeg` | (null) | Right stick X negative max range. Null = symmetric. |
-| `RightThumbMaxRangeYNeg` | (null) | Right stick Y negative max range. Null = symmetric. |
+| `RightThumbMaxRangeYNeg` | (null) | Right stick Y in the same way. Null = symmetric. |
 
 #### Stick Boundary Calibration (#174)
 

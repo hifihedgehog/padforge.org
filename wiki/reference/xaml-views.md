@@ -621,7 +621,7 @@ The macro editor's head carries `MacroMoreButton` (`Pad_More_Macro`), the trigge
 
 ## ExtrasPage
 
-**Files:** `Views/ExtrasPage.xaml`, `Views/ExtrasPage.xaml.cs`, `Views/ExtrasPage.ShellDrop.cs`, with `Controls/ExtraTile.cs` and `Controls/ExtraMarks.cs`
+**Files:** `Views/ExtrasPage.xaml`, `Views/ExtrasPage.xaml.cs`, with `Controls/ExtraTile.cs` and `Controls/ExtraMarks.cs`
 
 Extras holds the optional features the Dashboard's Services section held in PadForge 5: a catalog of tiles, and one page per extra. Its `DataContext` is `DashboardViewModel`, the same instance as Home's, so an extra's switch on its tile, on its page and on Home's Extras in Use is one setting. The crosshair and magnifier parts of the view model are `DashboardViewModel.Crosshairs.cs`.
 
@@ -700,7 +700,7 @@ Each page has the crumb, a head with an `ExtraBadge` (the extra's glyph, steel w
 
 The Screen Overlay's Choose What It Shows… raises `ChooseScreenOverlayContentRequested`, which `MainWindow.ConfigureScreenOverlay` answers with [KeyboardScreenDialog](#keyboardscreendialog). `FollowDisplays` refreshes the display lists of the Crosshair, Magnifier and Touch Controller pages once a second while one of them shows.
 
-`ExtrasPage.ShellDrop.cs` takes a file dropped from Explorer on the Plugins page while PadForge runs with rights the desktop shell lacks: Windows keeps the shell's OLE drag from reaching such a window, so while the page shows the window takes the shell's older `WM_DROPFILES` and lets it and its two data messages through its message filter. When the page goes, the filter closes and WPF's own drop comes back.
+`ShellDrop` (`Views/ShellDrop.cs`) takes a file dropped from Explorer while PadForge runs with rights the desktop shell lacks. Windows keeps the shell's OLE drag from reaching such a window, so while a drop target shows, its window takes the shell's older `WM_DROPFILES` and lets it and its two data messages through its message filter. A drop goes to the target under its point: the Plugins page, the cards and the drop tile of the Profiles page (`ProfileGridHost`), or the drop zone of Get Profiles. When the last target of a window goes, the filter closes and WPF's own drop comes back.
 
 ### Touch Controller Page
 
@@ -943,7 +943,7 @@ ScrollViewer
 
 A `ProfileCard` shows, in `CardRows`, the profile's name (with `Profiles_BuiltIn` on the default profile), the games that switch to it (`GameLead`, `GameNames`, `GameTail`, or `Profiles_Card_NoGame`), and a row of controller pictures (`CardStills`, a `StillRowPanel` over the profile's `Controllers`), or `Profiles_NoSlots` when it has none. `MoreControllers` counts the pictures the row left out (`StillRowPanel.HiddenCount`). A picture on the active profile's card opens that controller's page (`ProfileStill_Click`, AutomationId `Profiles_Still`, raising `ControllerOpenRequested`). Load is `Profiles_Load` (`LoadProfileCommand`). The active card is lit (`ActiveLight`, a `Halo`, and `ActiveWash`). More (`Profiles_More`, `CardMore_Click`) opens Edit, Save As, Save Here, Export and Delete (`Profiles_Menu_Edit`, `_SaveAs`, `_SaveHere`, `_Export`, `_Delete`, all through `ProfileMenu_Click`). `ProfileCard_MouseLeftButtonDown` handles a click on the card.
 
-The drop tile takes what is left of its row (`TileGridPanel.TakesRest`) and is a slim band when alone. A click runs `GetProfilesCommand` with "File", which opens Get Profiles on its file tab, and a file dropped anywhere on the list (`ProfileList_DragEnter`, `DragOver`, `DragLeave`, `Drop`, which show `ProfileDropOverlay`) is imported through the page's `ImportProfileFile` action, which `MainWindow` sets to `ImportProfileFromFile`. A file is importable when it is a `.pfprofile` or `ForeignConfigImporter.HandlesFile` takes it (`IsImportableFile`).
+The drop tile takes what is left of its row (`TileGridPanel.TakesRest`) and is a slim band when alone. A click runs `GetProfilesCommand` with "File", which opens Get Profiles on its file tab, and a file dropped anywhere on the list (`ProfileList_DragEnter`, `DragOver`, `DragLeave`, `Drop`, which show `ProfileDropOverlay`) is imported through the page's `ImportProfileFile` action, which `MainWindow` sets to `ImportProfileFromFile`. With rights the file comes through `ShellDrop` instead, and no overlay shows. A file is importable when it is a `.pfprofile` or `ForeignConfigImporter.HandlesFile` takes it (`IsImportableFile`).
 
 ### Starters
 

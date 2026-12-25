@@ -1394,7 +1394,7 @@ The branch rebases onto `libsdl-org/SDL` mainline, and a rebase gives every fork
 | 2026-11-01 | `c7038eb0a4` | The removal of SDL's RawInput and Windows.Gaming.Input joystick drivers. On Windows, SDL now lists joysticks through HIDAPI, GameInput, XInput and DirectInput, the fork's Bluetooth LE, serial, DJI network, RFCOMM and iCade drivers, and the virtual joysticks PadForge's own readers attach |
 | 2026-11-15 | `f391753c9f` | The central joystick device (`ddfe1bedd1`: the core builds a device record for each joystick from a driver's `QueryDevices`, or a driver adds its own with `SDL_AddJoystickDevice`), the joystick lock split from the event lock (`f96e02d6de`), and the removal of `SDL_HINT_JOYSTICK_THREAD` (`d307ae547c`), whose place `SDL_HINT_JOYSTICK_ASYNC` takes. PadForge sets neither hint. Fork commit `87fc2fa3e8` moved the fork's own drivers onto those device records |
 | 2026-11-27 | `3ebae2a704` (179 commits), then `f198c2b9fc` (9) | The Bluetooth bus in DirectInput GUIDs (`c37e0e81ca`: a pad on a Bluetooth path gets the Bluetooth bus, and SDL reads it through the row of the same GUID on the USB bus when its own has none), and types for more devices: the XInput Pro Keys, turntable and stage kit subtypes as gamepads, the Mad Catz V.1 Stick (0738:2237) as a flight stick. The fork keeps its own Wii D-pad hat over upstream's |
-| 2026-12-24 | `86a4773c8e` (378 commits) | The controllers in the next table, more gamepad type names in mapping rows (`827fda5484`), a sensor rate for Flydigi pads that SDL measures while the pad runs (`b6df554c23`), their rumble at most every 50 ms (`5bd067cf1f`), and charging grips whose two Joy-Cons no longer read as a Switch 2 pair (`13a7d1e54d`) |
+| 2026-12-24 | `86a4773c8e` (378 commits) | The controllers in the next table, more gamepad type names in mapping rows (`827fda5484`), a sensor rate for Flydigi pads that SDL measures while the pad runs (`b6df554c23`), their rumble at most every 50 ms (`5bd067cf1f`), charging grips whose two Joy-Cons no longer read as a Switch 2 pair (`13a7d1e54d`), and an 8BitDo SF30 Pro mapping without a Guide button over USB, where the pad has none (`827fda5484`). Over Bluetooth that button stays |
 
 None of the controllers the December 24 sync brought was tried on hardware:
 
@@ -1405,7 +1405,6 @@ None of the controllers the December 24 sync brought was tried on hardware:
 | GameSir G7 Pro over Bluetooth | 3537:1022 | Through the GameSir driver, with analog triggers. It has no rumble on Windows, because the pad's HID descriptor lists no output report. Its Guide button is a separate consumer control that Windows takes for itself |
 | GameCube controller without a brand | 0926:2526 | As a GameCube controller, with its buttons under their GameCube names (`SDL_joystick.c:548`) |
 | PDP Afterglow Wave for Nintendo Switch | 10F5:018F | Through a row of the community mappings |
-| 8BitDo SF30 Pro over Bluetooth | 2DC8:6100 | As before, now with its Guide button |
 | Flydigi Direwolf 3 and Direwolf 4 | Flydigi's own device IDs 95 and 132 | Through the Flydigi driver, with two back paddles, gyro and accelerometer |
 
 Since that sync the fork differs from upstream in four more places:

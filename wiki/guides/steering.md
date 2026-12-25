@@ -71,6 +71,8 @@ A Wii Nunchuk or a left Joy-Con exposes its own lean source in the input picker,
 
 Motion Lean needs a controller with a motion sensor. Without one it produces no output.
 
+Motion Lean is smoothed. After a quick tilt, nine tenths of it have arrived about four to five seconds later. For a wheel that follows your hands at once, map **Gyro Tilt X** to the steering axis instead, on a controller with a gyroscope and an accelerometer. Its range is **Full Tilt Range** on the [Gyro Tilt](gyro.md#gyro-tilt) line.
+
 ## Continuous steering rumble
 
 For a cue throughout the turn, turn on **Enable Steering Angle Rumble** under **More** on the **Force Feedback** card, in the **Rumble & Haptics** section. It follows the selected virtual stick axis, so an ordinary wheel-axis mapping works too. Center adds no rumble, and the rumble rises to the configured strength at full travel. Each direction plays on its own motor unless **Motor** puts both on the left or the right motor. The option is off by default and saves per assigned device.

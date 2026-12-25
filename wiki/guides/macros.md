@@ -370,6 +370,8 @@ Adds a signed percent on top of what the mapping already wrote to the axis, ever
 
 Holds the axis at the value until released, surviving Combo Breaks. Firing another latched step on the same axis replaces the value, so latched steps separated by Combo Breaks build a press-by-press ladder: walk on the first press, jog on the second, sprint on the third. **Release Axis Latches** returns the axis to physical control.
 
+On **On Short Press**, and on **On Single Press** when the button is already up, the value ends with the sequence, because no release follows that could end it. The same axis is let go in the other macros of the controller too. Use **On Press** for a ladder.
+
 ### Release Axis Latches
 
 Clears latched axis values (latched steps and axis toggles) for the chosen axis, or **All Axes**, across every macro on the slot. The axis returns to physical control.
@@ -694,6 +696,8 @@ Drives the slot's macro gyro-engage bit, OR-combined with the [Gyro](gyro.md) ca
 | **Off** | Forces the bit false. |
 
 Per slot, volatile (resets on profile switch and app restart). Lets a macro hold gyro on for one trigger pull then release it without rebinding the engage button. Combines with the Aim Engage button via OR. Either source can engage. Both must release to disengage.
+
+Without an **Aim Engage Button** the gyro counts as engaged all the time, so this action changes nothing. To turn the gyro on from macros alone, set the **Aim Engage Button** to an input you never press.
 
 ### Gyro Recenter
 

@@ -100,7 +100,7 @@ Calibration drift correction always applies, Raw or Tuned. The choice only gates
 
 The **Motion Steering** line tunes the **Motion Lean** input: tilt the whole controller like a wheel to drive a steering axis. **Lean Inner Deadzone** and **Lean Outer Deadzone** (0° to 179°) and **Controller Orientation** (Forward, Left, Right, Backward) live here, and the line ends with the two deadzones.
 
-Motion Lean is a normal input. Pick it from the input dropdown in the mapping table and bind it to a stick axis. Full tuning and starting values are on [Steering](steering.md).
+Motion Lean is a normal input. Pick it from the input dropdown in the mapping table and bind it to a stick axis. It is smoothed and needs about four seconds for most of a quick tilt, while **Gyro Tilt X** follows at once on a controller with a gyroscope. Full tuning and starting values are on [Steering](steering.md).
 
 ---
 
@@ -255,6 +255,8 @@ Above the threshold the gyro signal passes through. Below it the gyro output goe
 
 The threshold reads the stick's raw deflection, before the stick's own deadzone. So you can set the gyro-engage threshold lower than the stick deadzone. A tiny stick nudge the game itself ignores still arms the gyro.
 
+The stick is read after the mappings, so a gyro mapped to the same stick counts as deflection too and holds its own gate open until the turn slows down. For a clean stop, set **Engage Stick** to the other stick, or use the **Aim Engage Button**.
+
 ### Engage Stick / Engage Direction
 
 Two dropdowns under the Easy Aim threshold pick what deflection arms the gyro.
@@ -316,7 +318,7 @@ Toggle state resets to off on a profile switch or app restart. It isn't saved be
 | Gyro On | When the gyro works on that layer. Base offers **Always On** (the default), **While Held**, **While Not Held** and **Toggle on Each Press**. A shift layer adds **Same as Base**, its default, which follows Base. |
 | Gyro On Buttons | Shown for While Held, While Not Held and Toggle on Each Press. A list of buttons, each with a check box. The checked buttons are read on any controller of the slot. |
 | Needs | Shown with Gyro On Buttons. **Any Button** (the default) turns the gyro on with one checked button held, **Every Button** only with all of them held. |
-| Re-Center When Gyro Turns On | Off by default. Takes the controller's pose as the resting point each time the gyro turns on, the way the [Gyro Recenter](macros.md#gyro-recenter) macro action does. |
+| Re-Center When Gyro Turns On | Off by default. Takes the controller's pose as the resting point of Gyro Lean and Gyro Tilt each time the gyro turns on. The center of Motion Lean and the turn of the Motion Pitch, Yaw and Roll rows stay. The [Gyro Recenter](macros.md#gyro-recenter) macro action resets those too. |
 
 The engaged layer's Gyro On applies, else Base's. A layer on Always On, or with no button checked, keeps the gyro on. Each layer keeps its own Toggle state. **While Not Held** is Steam's ratchet: hold the button to lift the gyro, the way you lift a mouse to bring it back to the middle of the pad.
 
@@ -330,7 +332,7 @@ A [Steam Workshop import](steam-workshop-import.md) fills these rows: its gyro a
 
 Two actions in the [macro editor](macros.md) drive gyro directly.
 
-- **Set Gyro Engaged** sets the slot's engage state, with a Toggle / On / Off mode. It OR-combines with the Aim Engage button at the evaluator, so either source can engage and both must release to disengage. Gyro On applies on top of both. Details on [Set Gyro Engaged](macros.md#set-gyro-engaged).
+- **Set Gyro Engaged** sets the slot's engage state, with a Toggle / On / Off mode. It OR-combines with the Aim Engage button at the evaluator, so either source can engage and both must release to disengage. Without an Aim Engage Button the gyro counts as engaged all the time, so the action changes nothing. Gyro On applies on top of both. Details on [Set Gyro Engaged](macros.md#set-gyro-engaged).
 - **Gyro Recenter** (new in 4.1.0) zeroes the pad's accumulated gyro aim references on press. Smoothing history clears, the Motion Lean neutral re-captures, the gravity estimate re-seeds from the controller's current pose, and the turn the [Motion Pitch, Yaw and Roll](../features/mappings.md#motion-pitch-yaw-and-roll) rows built levels. Details on [Gyro Recenter](macros.md#gyro-recenter).
 
 ---
