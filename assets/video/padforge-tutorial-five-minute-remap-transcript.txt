@@ -1,6 +1,6 @@
 Here's how to change what a button does, quiet a drifting stick, and make a trigger reach full sooner. You're hearing a generated voice.
 
-Open your controller from the sidebar. Its page opens on Mappings. With the pad in hand, click a control on the picture, then press the input that should drive it.
+Open your controller from the sidebar. Its page opens on Mappings. With the pad connected, click a control on the picture, then press the input that should drive it.
 
 Without the pad, use the list. Switch to List. Each row is one output the game sees, and A comes first.
 

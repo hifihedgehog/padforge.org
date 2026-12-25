@@ -21,69 +21,69 @@ First, back up.
 On the Profiles page, a profile card's More menu holds Export.
 
 6
-00:00:20.125 --> 00:00:21.755
+00:00:19.918 --> 00:00:21.548
 Coming from Steam Input?
 
 7
-00:00:22.345 --> 00:00:26.235
+00:00:22.138 --> 00:00:26.028
 Get Profiles brings in a Steam Workshop layout, on its Community tab.
 
 8
-00:00:28.109 --> 00:00:33.269
+00:00:28.026 --> 00:00:33.186
 From DS4Windows, reWASD, or DSX, open Import a File here,
 
 9
-00:00:33.309 --> 00:00:36.099
+00:00:33.226 --> 00:00:36.016
 or drag the tool's own file onto your profiles.
 
 10
-00:00:36.889 --> 00:00:38.739
+00:00:36.806 --> 00:00:38.656
 Here, it's a DSX profile.
 
 11
-00:00:40.084 --> 00:00:44.734
+00:00:40.001 --> 00:00:44.651
 The preview marks every binding Clean, Partial, or Skipped, with its reason.
 
 12
-00:00:45.344 --> 00:00:47.774
+00:00:45.261 --> 00:00:47.691
 Click Import, and the profile joins your list.
 
 13
-00:00:49.531 --> 00:00:50.401
+00:00:49.241 --> 00:00:50.111
 Load it.
 
 14
-00:00:50.631 --> 00:00:52.361
+00:00:50.341 --> 00:00:52.071
 Then, on the Devices page,
 
 15
-00:00:52.771 --> 00:00:55.901
+00:00:52.481 --> 00:00:55.611
 give your controller to the profile's controller, under Used By.
 
 16
-00:00:57.725 --> 00:00:59.655
+00:00:58.639 --> 00:01:00.569
 Give every input one owner.
 
 17
-00:01:00.325 --> 00:01:04.035
+00:01:01.239 --> 00:01:04.949
 Stop the old tool for that game, and check that Hide from Games is on,
 
 18
-00:01:04.185 --> 00:01:06.575
+00:01:05.099 --> 00:01:07.489
 so games see only PadForge's controller.
 
 19
-00:01:08.037 --> 00:01:13.787
+00:01:08.949 --> 00:01:14.699
 Then fill the gaps by hand, in layers: mappings, then shift layers, then macros.
 
 20
-00:01:14.477 --> 00:01:17.947
+00:01:15.389 --> 00:01:18.859
 Keep the old tool until PadForge does everything the game needs.
 
 21
-00:01:20.233 --> 00:01:21.163
+00:01:21.133 --> 00:01:22.063
 That's it.
 
 22
-00:01:21.293 --> 00:01:23.383
+00:01:22.193 --> 00:01:24.283
 Find more guides at padforge.org.

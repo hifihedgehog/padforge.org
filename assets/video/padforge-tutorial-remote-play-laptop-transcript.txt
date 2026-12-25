@@ -1,0 +1,15 @@
+Here's how to use Remote Play from a laptop or a tablet, with your own controller, mouse and keyboard. You're hearing a generated voice.
+
+With Remote Play on, open this address in the laptop's browser.
+
+The PC asks. Leave Let It Control This PC Too ticked, because the mouse and the keyboard need it. Then click Allow.
+
+Connect a controller to the laptop, and press a button on it. From then on, it plays, and the game sees an Xbox controller.
+
+The mouse points and clicks in the picture, and the keyboard types on the PC.
+
+This button opens the menu. Under Quality, Least Delay sends a smaller picture that arrives sooner. Best Picture sends the sharpest one.
+
+To keep the room quiet, open More on the PC, and turn on Mute This PC While Streaming. The laptop still plays the sound.
+
+That's it. Find more guides at padforge.org.

@@ -33,57 +33,57 @@ It starts at the port F1 and the Codemasters games use.
 Then point the game's telemetry output at this PC and that port.
 
 9
-00:00:31.163 --> 00:00:35.973
+00:00:31.150 --> 00:00:35.960
 The Devices page now lists a Game Telemetry row: speed, RPM,
 
 10
-00:00:36.703 --> 00:00:39.633
+00:00:36.690 --> 00:00:39.620
 pedals, steering and gear, ready to map like a controller.
 
 11
-00:00:41.063 --> 00:00:44.843
+00:00:41.510 --> 00:00:45.290
 For a redline buzz, open the controller, then Macros & Menus.
 
 12
-00:00:44.883 --> 00:00:48.773
+00:00:45.330 --> 00:00:49.220
 Add a macro, and set Fire to Custom Expression.
 
 13
-00:00:50.138 --> 00:00:51.348
+00:00:50.585 --> 00:00:51.795
 Add a variable.
 
 14
-00:00:51.778 --> 00:00:56.288
+00:00:52.225 --> 00:00:56.735
 Set its source to Game Telemetry, and pick RPM, as a percent of the maximum.
 
 15
-00:00:57.663 --> 00:01:00.473
+00:00:58.110 --> 00:01:00.920
 In the formula, type a > 95.
 
 16
-00:01:01.985 --> 00:01:04.875
+00:01:02.713 --> 00:01:05.603
 Then add an action, and open its Type list.
 
 17
-00:01:05.545 --> 00:01:08.775
+00:01:06.273 --> 00:01:09.503
 Scroll down to the Rumble group, and pick Adaptive Trigger Effect.
 
 18
-00:01:09.345 --> 00:01:12.255
+00:01:10.073 --> 00:01:12.983
 Keep the right trigger, and set the effect to Vibration.
 
 19
-00:01:13.585 --> 00:01:18.685
+00:01:14.313 --> 00:01:19.413
 With a game sending, the trigger buzzes above 95 percent RPM.
 
 20
-00:01:18.725 --> 00:01:20.095
+00:01:19.453 --> 00:01:20.823
 No game ran for this video.
 
 21
-00:01:22.475 --> 00:01:23.405
+00:01:23.242 --> 00:01:24.172
 That's it.
 
 22
-00:01:23.535 --> 00:01:25.625
+00:01:24.302 --> 00:01:26.392
 Find more guides at padforge.org.

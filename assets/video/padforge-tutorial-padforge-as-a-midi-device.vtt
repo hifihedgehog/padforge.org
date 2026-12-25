@@ -21,49 +21,49 @@ Your DualSense is picked, under Driven By.
 Under More Outputs, click MIDI.
 
 6
-00:00:16.606 --> 00:00:19.306
+00:00:16.988 --> 00:00:19.688
 PadForge opens its page, at Notes & Controls.
 
 7
-00:00:19.346 --> 00:00:24.026
+00:00:19.728 --> 00:00:24.408
 The sticks and triggers send Control Change messages, shown as these sliders.
 
 8
-00:00:24.066 --> 00:00:27.656
+00:00:24.448 --> 00:00:28.038
 The buttons play notes, starting at middle C.
 
 9
-00:00:29.248 --> 00:00:31.718
+00:00:29.989 --> 00:00:32.459
 The MIDI Output card sets the channel.
 
 10
-00:00:32.248 --> 00:00:35.058
+00:00:32.989 --> 00:00:35.799
 Its More holds how many sliders and notes it sends,
 
 11
-00:00:35.188 --> 00:00:37.798
+00:00:35.929 --> 00:00:38.539
 where they start, and how hard each note plays.
 
 12
-00:00:39.173 --> 00:00:43.043
+00:00:39.914 --> 00:00:43.784
 In your music app, pick this controller's MIDI port as an input.
 
 13
-00:00:43.573 --> 00:00:48.463
+00:00:44.314 --> 00:00:49.204
 The port comes from Windows MIDI Services, a row on the Drivers card in Settings.
 
 14
-00:00:49.213 --> 00:00:52.623
+00:00:49.954 --> 00:00:53.364
 On Windows 11, version 24H2 or later,
 
 15
-00:00:52.973 --> 00:00:55.543
+00:00:53.714 --> 00:00:56.284
 Install on that row sets it up where it's missing.
 
 16
-00:00:56.173 --> 00:00:59.983
+00:00:56.914 --> 00:01:00.724
 Without it, an Output Port picker sends to a port you already have.
 
 17
-00:01:02.167 --> 00:01:04.677
+00:01:02.917 --> 00:01:05.427
 Find more guides at padforge.org.

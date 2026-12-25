@@ -10,7 +10,7 @@ NVDA: Profiles, not selected, 3 of 5
 
 NVDA: list Xbox, data item, 1 of 3 Xbox, button, The layout most PC games expect.
 
-NVDA: Preset, combo box, Xbox Series X|S Controller (Bluetooth), collapsed Assigned “DualSense Wireless Controller” to Virtual Controller 1. Initializing
+NVDA: Preset, combo box, Xbox Series X|S Controller (Bluetooth), collapsed Assigned “DualSense Wireless Controller” to Virtual Controller 1. Awaiting devices
 
 Tab on to List, and Space shows the mappings as a list.
 

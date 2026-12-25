@@ -386,6 +386,16 @@ A TV or a monitor at a Raspberry Pi with PadForge Embedded can show the PC as we
 
 The computer connects as a phone does. Open the address in its browser. A controller connected to that computer plays through the page.
 
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-remote-play-laptop-poster.jpg"
+       aria-label="Video: Remote Play from a laptop with a controller, mouse and keyboard, recorded live in PadForge 7.0.0">
+<source src="/assets/video/padforge-tutorial-remote-play-laptop.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-remote-play-laptop.vtt" default>
+</video>
+<figcaption>Remote Play's address opened in the browser of a laptop's shape, allowed on the PC with the right to control it, a race played with a controller there, a search typed on the PC with the laptop's mouse and keyboard, the quality picked in the page's menu, and the PC muted while it sends, recorded live in PadForge 7.0.0 in 1 minute 9 seconds. The laptop's side ran in Microsoft Edge on the same PC, and a script pressed the controller's buttons there. The race is our own. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="/assets/video/padforge-tutorial-remote-play-laptop-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+
 <!-- SCREENSHOT: remote-play-computer -->
 ![A game from the PC in the browser of another computer, with three small buttons at the right edge](../images/remote-play-computer.png)
 
