@@ -281,7 +281,7 @@ In Chrome:
 
 In Firefox:
 
-1. Firefox says **Secure Connection Failed**. Tap **Advanced…**.
+1. Firefox says **Secure Connection Failed**. Tap **Advanced…** below the text.
 2. Tap **Accept the Risk and Continue**.
 
 ### Computers
@@ -362,6 +362,8 @@ From here on, *your PC* is the one you sit at, and *the other PC* is the one you
 - PadForge and its [engine](dashboard.md) run on both PCs, and the two are paired in [Remote Link](../guides/remote-link.md).
 - On the other PC, **Enable Remote Play** is on. On your PC it may be off.
 - The two have a direct connection. In the same home they do. From farther away, join both to one [ZeroTier](#away-from-home) network.
+
+Then watch the other PC:
 
 1. On your PC, press **Watch** beside the other PC. The button is on the Remote Link page under **Paired PCs**, and on the Remote Play page on the **Watch Another PC** card. It shows while the other PC is connected and its PadForge has Remote Play.
 2. A window opens and says **Allow It on GAMING-PC**, with the other PC's name.
@@ -539,7 +541,7 @@ The page says **Allow It on GAMING-PC**, and you see nothing on the PC.
 
 The device came as a new one. That happens with another browser, a private window, cleared browser data or another address of the PC. The PC's address in a ZeroTier network is another one too. To keep the address at home, give the PC a fixed one in your router.
 
-If the Remote Play page says **HTTPS could not be set up, so PadForge cannot recognize a device and asks about it every time.**, the address starts with `http://` and the card has no **Remember for This Device** box. The [Web Controller](../guides/web-controller.md) page shows the reason.
+If the Remote Play page says **HTTPS could not be set up, so PadForge cannot recognize a device and asks about it every time**, the address starts with `http://` and the card has no **Remember for This Device** box. The [Web Controller](../guides/web-controller.md) page shows the reason.
 
 ### The page opens, and there is no picture
 
@@ -591,7 +593,7 @@ If two controllers move together, see [Another PC](#another-pc).
 4. Look at the PC. While a security prompt or the lock screen is up, it takes nothing from a device.
 5. Some games know no touch. Set **Touch** to **Touchpad** there, and your finger moves a mouse.
 
-In the [window that shows another PC](#in-padforges-own-window), click into the picture first. The bar over it says when the other PC does not allow your keyboard and mouse yet. If it says **Windows kept your keyboard and mouse on this PC. Click the picture again.**, click once more.
+In the [window that shows another PC](#in-padforges-own-window), click into the picture first. The bar over it says when the other PC does not allow your keyboard and mouse yet. If it says **Windows kept your keyboard and mouse on this PC. Click the picture again**, click once more.
 
 ### Your keyboard and mouse do nothing on your own PC
 

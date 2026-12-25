@@ -1103,8 +1103,6 @@ The preview draws each keyboard as its board's key set. A board drawn as the nea
 | Xiaomi Mi Wireless Mouse | 5 | Yes | Yes |  |
 | ZOWIE Gaming Mouse | 5 | Yes |  |  |
 
-Raspberry Pi is a trademark of Raspberry Pi Ltd.
-
 ---
 
 *Last updated for PadForge 7.0.0.*
