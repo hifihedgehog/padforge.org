@@ -52,7 +52,7 @@ The [Devices](../features/devices.md) page shows live gyro and accelerometer val
 ## Turn it on
 
 1. Plug in a controller that reports motion.
-2. Assign it to one of slots 1–4. Any virtual controller type works. An **Xbox** slot broadcasts its controller's motion the same as a **PlayStation** slot, with no motion mapping needed.
+2. Assign it to one of the first four virtual controllers you added. Any type works. An **Xbox** slot broadcasts its controller's motion the same as a **PlayStation** slot, with no motion mapping needed.
 3. Open **Extras** in the sidebar and turn on the **Motion Server** tile's switch, or open the tile and turn on **Enable DSU Motion Server (CemuHook Motion Provider Protocol)** at the top of its page.
 4. Leave the port at **26760**, or open **More** on the Motion Server page and type a different number in the **Motion Server Port** box. The reset button next to it returns the port to 26760.
 5. Start the input engine with the flame button on Home's **Input Engine** card.
@@ -81,7 +81,7 @@ A slot with neither row, such as an Xbox, Keyboard + Mouse, MIDI, or VR slot, st
 - On a Joy-Con pair, the source picker also offers **Left Joy-Con Motion Gyro** and **Left Joy-Con Accelerometer** to stream the left half's sensors instead of the pair's primary stream. A Wii Remote with a Nunchuk attached offers **Nunchuk Accelerometer** the same way.
 - The [Motion Pitch, Yaw and Roll](../features/mappings.md#motion-pitch-yaw-and-roll) rows add motion from a stick or buttons. While one of them has an input, DSU sends the frame the virtual controller reports: the real sensors from the two rows above plus the simulated turn and lean, or the simulated motion alone on a slot with no sensors.
 
-The Motion Server switch is the global on / off. There is no per-slot DSU enable toggle. Slots 1–4 broadcast when DSU is on. Slots 5–16 are above the protocol cap and never broadcast.
+The Motion Server switch is the global on / off. There is no per-slot DSU enable toggle. Slots 1–4 broadcast when DSU is on. Slots 5–16 are above [the protocol cap](#the-4-slot-cap) and never broadcast.
 
 ---
 
@@ -108,7 +108,7 @@ All four guides assume the default port `26760`. To move it, change the **Motion
 ### Ryujinx (Switch, no longer maintained)
 
 1. **Options > Settings > Input**.
-2. Under **Motion**, tick **Use CemuHook compatible motion**.
+2. Under **Motion**, check **Use CemuHook compatible motion**.
 3. Server: `127.0.0.1`. Port: `26760`.
 4. **Save**.
 
@@ -124,9 +124,11 @@ All four guides assume the default port `26760`. To move it, change the **Motion
 
 The DSU format only carries 4 slots. PadForge supports 16. Slots 5–16 do not appear in the broadcast.
 
-- Single player: put the motion controller in slot 1.
+A slot is a place, and a new virtual controller takes the lowest free one. So the emulator counts them in the order in which you added them, while the numbers on Home go by type, Xbox first. The two differ when you added the controllers in another order.
+
+- Single player: put the motion controller on the virtual controller you added first. If the emulator shows no motion on its first slot, try the others.
 - Local multiplayer with motion: up to 4 controllers.
-- Motion controller in slot 5 or later does not show up in the emulator. Move it to slots 1–4.
+- A motion controller in slot 5 or later does not show up in the emulator. Assign it to one of the first four instead.
 
 ---
 

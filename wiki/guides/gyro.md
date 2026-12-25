@@ -411,7 +411,7 @@ Every mapping row whose source is a Gyro axis carries its own **Sensitivity** di
 
 Use the per-row dial when one mapping needs to feel different from the rest. A camera bind at 1.0× alongside a steering bind at 0.3× lets you keep the camera fast while taming the wheel.
 
-Since 4.1.0, rows with a continuous source also carry an **Acceleration** control (0–5). Fast motion on that row's input is amplified, slow motion passes through unchanged, and 0 keeps the response flat. On a gyro row it applies after this card's Acceleration, so the two compose. Steam Workshop imports carry Steam's mouse acceleration here on stick-hosted rows.
+Since 4.1.0, rows with a continuous source also carry an **Acceleration** control (0–5). Fast motion on that row's input is amplified, slow motion passes through unchanged, and 0 keeps the response flat. On a gyro row it applies after this card's Acceleration, so the two compose. On a **Mouse X** or **Mouse Y** row any value above 0 also caps the pointer at the speed of a 500°/s turn at 1.0×, where a row at 0 has no cap. Steam Workshop imports carry Steam's mouse acceleration here on stick-hosted rows.
 
 ---
 

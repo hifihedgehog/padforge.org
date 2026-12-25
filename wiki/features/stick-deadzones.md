@@ -262,8 +262,11 @@ A circular preview next to the sliders shows the stick in real time.
 
 - **RAW dot.** The stick's position before any processing, in cold blue.
 - **OUT dot.** The fully processed position, in ember. The gap between RAW and OUT is what your settings do.
+- **Numbers.** Each dot has its two axes in units and in percent. The two count the vertical axis in opposite directions: a push up takes RAW to 0% and OUT to 100%.
 - **Deadzone region.** Shaded shape in the center matching the selected geometry (circle, cross, or wedges).
 - **Measured boundary.** After you run Calibrate Boundary, the mapped edge draws as an outline. The gap between it and the outer ring is what the reshape corrects.
+
+On an Xbox or a PlayStation controller each card shows the picked device's own stick on that side, not what the mappings send. With swapped sticks, a wheel or a joystick, look at the picture of the controller instead.
 
 ### What the preview tells you
 
@@ -370,6 +373,8 @@ Axial isolates each axis for clean cardinal movement without diagonals. Higher d
 ## Mouse and scroll speed
 
 On a Keyboard + Mouse slot the two sticks are **Mouse Movement** and **Scroll Wheel**, and their output is a speed. Full deflection moves the cursor at 1,200 px/s and turns the wheel about 33 notches per second, at any polling rate. Each of these sticks carries a **Speed** row up front that multiplies that speed.
+
+On Mouse Movement a **Deadzone** of 0% counts as 10%, so that a stick with a little drift does not move the pointer. Any other value counts as you set it, 1% too. **Center Offset** and **Calibrate Center** act on Mouse Movement and do nothing on Scroll Wheel.
 
 The Mouse Movement stick also carries a **Momentum** row: trackball mode for the stick. Flick the stick and release, and the cursor keeps traveling on the fling, decelerating to a stop on the same constant-friction physics the [touchpad's Momentum](touchpad.md#mouse-output) uses. The launch takes the strongest push of the last tenth of a second, so a quick flick flings at the speed the drag was moving, while a slow guided return to center parks the cursor without a fling. Moving the stick again catches the coast. The **Momentum Glide** slider is the same 0.80–1.00 friction band as the touchpad's: at 1.00 nothing slows the coast, and only the stick stops it. Off by default, per slot and device.
 

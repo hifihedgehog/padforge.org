@@ -257,7 +257,7 @@ Each button of the combo shows as a key. The clear button empties the combo, and
 
 ### Recording details
 
-- Buttons. Press one or more at the same time to make a combo.
+- Buttons. Press one or more at the same time to make a combo. Hold them until the seconds run out, or let go of all of them at once. A button you let go of first drops out of the combo.
 - Axes. Triggers and sticks count as inputs, with direction (left-stick-left can be Previous, left-stick-right can be Next).
 - Cross-device combos. Buttons from different controllers can combine into one shortcut.
 

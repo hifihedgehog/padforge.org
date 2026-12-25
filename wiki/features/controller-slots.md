@@ -116,6 +116,10 @@ Joy-Cons, the NSO retro pads, and the GameCube adapter are not in this category.
 
 A customizable virtual joystick. Up to 8 axes, 128 buttons, 4 POV hats. The **Preset** picker picks the Custom entry or one of the 102 HIDMaestro profiles it lists for Extended, and the Extended card under the picture sets how many of each the device exposes with **Customize** (HOTAS, wheels, third-party gamepads, and Valve's controllers). The DirectInput device name Windows reports comes from the active profile. A schematic view shows the live HID layout, except on the Valve profiles, which draw the pad itself.
 
+With **Customize** on, the **Product String**, **VID** and **PID** on the card replace the preset's own, and Windows gets a plain report with the sticks, triggers, POVs and buttons you set. A game that knows a product by its IDs may expect that product's own report and misread this one. The Valve presets and the SInput preset keep their own report.
+
+Picking another preset resets the counts to its own. **Customize** stays on, and a name or an ID you set stays as well. Click **Reset All** on the card after the change, or turn **Customize** off, and the controller goes out under the new preset's name and IDs.
+
 Sim titles (DCS World, MSFS, X-Plane, iRacing) read DirectInput best. Extended slots also deliver [force feedback](force-feedback.md) to sim titles that support it.
 
 ![Extended (HIDMaestro) controller: the Preset picker in the header and the Extended card below, with its product string, VID, PID and counts](../images/pad-extended-configbar.png)

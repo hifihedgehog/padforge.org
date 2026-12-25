@@ -391,6 +391,7 @@ When a source feeds a discrete output (button, D-pad direction, keyboard key, MI
 - Each source has its own slider (1–100%) on the line under it, with an editable text field and a reset button.
 - The default is **50%**. The source must pass the halfway point to fire.
 - The slider applies only when the source is a continuous input, such as an axis, slider, gyro, pointer, or pressure read, a stick or touchpad ring, Motion Shake or Motion Lean, MIDI pitch bend, or inbound rumble, and the target is a discrete output. Otherwise the source's line hides it. Axis-to-axis mappings (sticks, triggers, mouse movement, MIDI CCs) are not affected. Use the [Stick Deadzones](stick-deadzones.md) and [Trigger Deadzones](trigger-deadzones.md) cards in the **Sticks & Triggers** section for those, or a source's own [shaping rows](#source-shaping).
+- **ZL** and **ZR** of a Nintendo controller fire at the first touch of a trigger while their slider stands at 50%, and so do the trigger buttons of an Extended controller. For half a pull, set 49% or 51%.
 - A trigger row in [Rapid Trigger](#rapid-trigger) mode shows the slider too, since that mode turns the trigger into a press. There it is the actuation point.
 - A higher value (80%) means a firmer push before the button fires. A lower value (20%) makes it more sensitive.
 - Values persist per source and ride along with Copy, Paste, and Copy From operations.

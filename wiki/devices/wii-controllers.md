@@ -37,7 +37,7 @@ PadForge reads all four forms. Each maps as a normal pad in the **Mappings** sec
 | **Classic Controller** | Standard gamepad layout. |
 | **Wii U Pro Controller** | Standard gamepad layout. |
 
-Attach or detach a Nunchuk while the remote stays connected and PadForge re-identifies the controller without a restart.
+Attach or detach a Nunchuk while the remote stays connected and PadForge re-identifies the controller without a restart. The mappings stay as they are, though. Plug the Nunchuk in before you assign the remote, or map its stick, C and Z yourself afterward.
 
 ### Guitars, drums and other extensions
 
@@ -173,6 +173,8 @@ The Wii Balance Board pairs the same way as any other Wii controller and exposes
 - **Balance Lean Y**: the front-back weight shift, as a ratio. No calibration needed.
 
 The board's factory calibration is read automatically, so weight reads in real kilograms without setup. The weight zero-point (tare) is not adjustable in the app yet, so **Balance Total Weight** reads without a tare offset.
+
+Assigning the board also puts its four corner sensors on the two sticks, because it counts as a gamepad with stick axes. Clear the four stick rows, or give them the sources above. Otherwise both sticks move with your weight.
 
 ![Balance Board sources in the mapping picker](../images/wii-balance-sources.png)
 

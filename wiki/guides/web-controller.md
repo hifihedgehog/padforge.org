@@ -119,7 +119,7 @@ The layouts whose hardware has lighting draw it on the controller itself, where 
 | **DualSense**, **DualSense Edge** | The lightbar around the touchpad, plus the player indicator row beneath it |
 | Everything else | Nothing. An Xbox pad and a Switch Pro have no lightbar, so none is drawn |
 
-Both follow whatever the slot is doing, so a game that drives the lightbar drives it here too, and the indicator row lights the same symmetric pattern a DualSense shows: one LED in the middle for player one, the outer pair for player two, outward from there.
+The lightbar follows the phone's own **Lighting** card. A color that a game sets does not reach the phone. The indicator row shows the controller's number in the symmetric pattern of a DualSense: one LED in the middle for player one, the outer pair for player two, outward from there. Another **Player Pattern** does not reach it.
 
 A web DualShock 4 or DualSense is configurable from the controller page's **Lights & Sound** section exactly like a physical one (see [Lighting](../features/lighting.md)). Pick a color, a mode, or an animation and the phone shows it. Animated modes run the same engine the hardware pads use rather than a still approximation of it.
 

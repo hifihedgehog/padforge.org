@@ -68,10 +68,11 @@ An Assigned Devices trigger does not have to name a specific device. Entries pic
 ### Record a trigger
 
 1. Click the record icon (tooltip **Record Trigger**).
-2. Hold the buttons you want.
-3. Push a stick or pull a trigger past the threshold to add an axis input.
-4. Tap a D-pad direction to add a hat input.
-5. Click the icon again (tooltip **Stop**) when the inputs you want are listed. Recording also stops on its own 5 seconds after it starts.
+2. Push a stick or pull a trigger past the threshold if the combination needs one. It stays once it is listed.
+3. Hold the buttons and the D-pad direction you want, all at the same time.
+4. Keep holding them until recording stops, 5 seconds after it starts, or click the icon again (tooltip **Stop**) while they are held.
+
+Buttons and D-pad directions count as they are held together. A button you let go of while something else is still held or listed drops out of the combination.
 
 ### Trigger input types
 
