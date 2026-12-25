@@ -845,7 +845,7 @@ html:not(.move) .upright { display: none; }
 }
 .fold > div a:hover, .invite a:hover, .award a:hover, .rail a:hover { text-decoration-color: var(--ember); }
 
-.cmp-scroll { overflow-x: auto; }
+.cmp-scroll { position: relative; overflow-x: auto; }
 .cmp { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 15.5px; line-height: 1.4; }
 .cmp th, .cmp td { padding: 13px 20px 13px 0; border-top: 1px solid var(--line-soft); text-align: left; vertical-align: top; font-weight: 400; color: var(--text-2); }
 .cmp thead td, .cmp thead th { border-top: 0; font-weight: 600; color: var(--text-1); }
