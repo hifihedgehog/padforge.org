@@ -89,7 +89,8 @@ How long a device keeps the lighting a game set, counted from the game's last ou
 
 The choices are 1, 2, 5, 10, 15 and 30 seconds, 1, 2, 5, 10, 15, 30 and 60 minutes, and **Until the Game Closes**. 15 seconds is the default.
 
-<!-- SCREENSHOT: pad-lighting-game-color (The Lighting card of a DualSense with Keep the Game's Color under the mode) -->
+<!-- SCREENSHOT: pad-lighting-game-color -->
+![The Lighting card of a DualSense with Keep the Game's Color under the mode](../images/pad-lighting-game-color.png)
 
 - The first silence of that length after the game's last color ends it, and only a new color starts another.
 - The game's player lights and their brightness last as long as its color, unless Player Pattern sets a pattern of its own. The game's trigger effects do not follow the choice. They end 15 seconds after its last output.

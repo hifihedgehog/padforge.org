@@ -690,7 +690,8 @@ Jumps the slot to a chosen [shift layer](shift-layers.md) in one fire. The dropd
 
 Opens one of the slot's [menus](menus.md). Pick it under **Menu**. A new step starts on **None** and opens nothing.
 
-<!-- SCREENSHOT: macro-open-menu (A macro's Open Menu step with the list of the controller's menus open) -->
+<!-- SCREENSHOT: macro-open-menu -->
+![A macro's Open Menu step with the list of the controller's menus open](../images/macro-open-menu.png)
 
 - The menu opens as if its **Opens With** had been pressed, and any other menu open on the slot closes without firing. The table under [Open Menu cells](menus.md#open-menu-cells) says what closes the new one.
 - The action only opens. A menu that is open already stays as it is.
