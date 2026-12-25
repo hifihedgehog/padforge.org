@@ -292,7 +292,7 @@ padforge-7/padforge-7-motion.jpg: Aim with motion. A Switch 2 Pro Controller in 
 padforge-7/padforge-7-controllers.jpg: The controllers you own. DualShock 3 and 4,
   DualSense, DualSense Edge, Xbox and Switch 2 Pro. PadForge reads each of them by cable
   or over Bluetooth. 3840 x 1920 JPEG. Credit: PadForge.
-padforge-7/padforge-7-home.jpg: Home. Each virtual controller with its picture and its
+padforge-7/padforge-7-home.jpg: Home. Each virtual controller with its device and its
   state, and the extras that are on. 2560 x 1528 JPEG. Credit: PadForge. Theme picture:
   SEGA, CC BY 3.0.
 padforge-7/padforge-7-controller.jpg: A controller's page. The controller that games see,
