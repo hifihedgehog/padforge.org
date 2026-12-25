@@ -900,7 +900,7 @@ Engine `Common/Tablets/` holds the pen tablet capture (`WindowsTabletDevice`, `T
 
 **Open Menu** (#630). A menu cell, a cell's tile on a phone or a macro step opens another menu of its slot. Engine `Menus/MenuLinks.cs` says which menu a cell opens and which of two menus a shared push or press belongs to, `Menus/MenuPush.cs` follows one push until it is let go, and `InputManager.OpenMenu.cs` opens the one menu and closes the others. The number of the menu is in `MenuItemDefinition.OpenMenuId` and `MacroAction.OpenMenuId`. See [Input Pipeline](input-pipeline.md#open-menu).
 
-**Questions.** `Views/RequestCard.xaml(.cs)` shows a question above other windows, and the page it belongs to lists the same one (`ViewModels/RequestItem.cs`). It asks for programs (#600) and for devices that want to watch this PC.
+`Views/RequestCard.xaml(.cs)` shows a question above other windows, and the page it belongs to lists the same one (`ViewModels/RequestItem.cs`). It asks for programs (#600) and for devices that want to watch this PC.
 
 ### Remote Play
 
