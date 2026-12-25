@@ -37,61 +37,61 @@ HidHide has a row on the Drivers card.
 Install it there if it's missing.
 
 10
-00:00:25.625 --> 00:00:28.495
+00:00:25.772 --> 00:00:28.642
 Its options sit in a fold at the foot of the card.
 
 11
-00:00:29.045 --> 00:00:31.795
+00:00:29.192 --> 00:00:31.942
 Open it, and keep Hide Devices from Games on.
 
 12
-00:00:33.025 --> 00:00:36.035
+00:00:33.281 --> 00:00:36.291
 Then open the Devices page, and select your pad.
 
 13
-00:00:36.865 --> 00:00:39.655
+00:00:37.121 --> 00:00:39.911
 Scroll to its Settings card, and turn on Hide from Games.
 
 14
-00:00:41.050 --> 00:00:44.230
+00:00:41.770 --> 00:00:44.950
 A Bluetooth pad that a game or Steam opened first
 
 15
-00:00:44.270 --> 00:00:47.370
+00:00:44.990 --> 00:00:48.090
 stays visible to it until the pad reconnects.
 
 16
-00:00:47.410 --> 00:00:50.160
+00:00:48.130 --> 00:00:50.880
 Turn the pad off and on, or restart the game.
 
 17
-00:00:50.710 --> 00:00:52.600
+00:00:51.430 --> 00:00:53.320
 If Steam starts before PadForge,
 
 18
-00:00:53.130 --> 00:00:56.860
+00:00:53.850 --> 00:00:57.580
 turn on Keep Devices Cloaked Between Launches, in the same fold.
 
 19
-00:00:58.175 --> 00:01:01.045
+00:00:58.895 --> 00:01:01.765
 If a game sees no controller, check Home.
 
 20
-00:01:01.535 --> 00:01:04.725
+00:01:02.255 --> 00:01:05.445
 The engine reads Forging, and so does the controller's card.
 
 21
-00:01:05.295 --> 00:01:09.465
+00:01:06.015 --> 00:01:10.185
 Some games look for controllers only when they start, so restart the game.
 
 22
-00:01:10.725 --> 00:01:14.745
+00:01:11.445 --> 00:01:15.465
 If the Devices page is empty, try another port or cable,
 
 23
-00:01:14.785 --> 00:01:19.835
+00:01:15.505 --> 00:01:20.555
 and pair a Bluetooth pad in the Windows Bluetooth settings, before you start PadForge.
 
 24
-00:01:22.208 --> 00:01:26.118
+00:01:22.942 --> 00:01:26.852
 Find more fixes under Troubleshooting, at padforge.org.

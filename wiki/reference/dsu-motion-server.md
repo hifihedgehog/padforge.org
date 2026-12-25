@@ -163,7 +163,7 @@ If a direction reads backward on your controller, say which one on the [issue tr
 |---|---|
 | Emulator does not see motion | Check the Motion Server page's status line reads **Listening on port 26760**. Check the engine is running (the flame button on Home). |
 | Status reads **Port 26760 in use** | Stop BetterJoy or DS4Windows, and the server starts within 3 seconds, or set a different Port and change the emulator to match. |
-| Motion directions are wrong | Open an issue with the controller model and what's flipped. |
+| Motion directions are wrong | Start a [Q&A discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) with the controller model and the directions that are flipped. |
 | Only one controller has motion | DSU caps at 4 slots. Move the motion device to slots 1–4. |
 | Device has no motion sensors | Some controllers (Xbox) ship without a gyro. Check the [Devices](../features/devices.md) page. |
 | Emulator says "connected" but no values | The physical controller has to be assigned to a slot. A controller the Devices page lists but no slot uses sends no motion. |
