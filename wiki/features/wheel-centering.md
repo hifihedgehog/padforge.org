@@ -107,11 +107,11 @@ Vehicle mode waits for the wheel to come to rest: within 5° of one place for 0.
 
 Friction and damping run in the wheel's own firmware, and PadForge sets them from the first poll. The car's torque curve is a constant force PadForge sets each poll. Once the Release Test has measured the wheel's own spring, that spring carries the steep part of the curve near center and the PC adds the rest.
 
-While Vehicle mode runs, the wheel's own centering spring from Spring mode rests, so the two never add. A game's own spring, damper or friction takes the place of centering's effect of that kind while it plays. A game's own force adds to the centering force:
+While Vehicle mode runs, the wheel's own centering spring from Spring mode rests, so the two never add. On a Logitech, Fanatec or Thrustmaster wheel, a game's own spring, damper or friction takes the place of centering's effect of that kind while it plays. A game's own force adds to the centering force:
 
 - **Logitech and Fanatec**: PadForge adds the two and sends them as one constant force.
 - **Thrustmaster**: the centering force is an effect of its own, and the wheel adds it to the game's.
-- **A wheel routed through SDL**: centering's effects are made ahead of the game's force and rumble. A wheel whose driver holds one effect gives it to centering, and the game's force and rumble wait.
+- **A wheel routed through SDL**: centering's effects are made ahead of the game's effects and rumble, and the wheel adds them all up, a game's spring to centering's too. A wheel whose driver holds one effect gives it to centering, and the game's effects and rumble wait.
 
 A wheel on another PC over [Remote Link](../guides/remote-link.md) gets Vehicle mode when it is a Logitech, Fanatec or Thrustmaster wheel. A wheel routed through SDL on another PC gets no centering.
 
