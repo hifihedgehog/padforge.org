@@ -63,7 +63,7 @@ triggers are mapped 1:1 and the controller is already playable.
   a device as it comes and goes. With [Twitch Chat](../features/twitch-chat.md),
   viewers press a controller’s buttons.
 - Launchers, [scripts](../features/scripts.md) and
-  [assistants](../features/assistants.md) work PadForge at a level you set on its
+  [assistants](../features/assistants.md) control PadForge at a level you set on its
   [Automation](../features/automation.md) page, [plugins](../features/plugins.md)
   add devices of their own, and [command-line switches](../reference/command-line.md)
   reach a running copy.
