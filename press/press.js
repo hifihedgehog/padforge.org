@@ -1,55 +1,47 @@
-(() => {
-    const viewer = document.querySelector('.media-viewer');
-    const image = viewer.querySelector('.viewer-image img');
-    const title = viewer.querySelector('#viewer-title');
-    const download = viewer.querySelector('.viewer-download');
-    const close = viewer.querySelector('.viewer-close');
-    let opener = null;
-    let previousOverflow = '';
+/* The press page: the versions of a film and the copy buttons. The header
+   and the enlarged pictures come from assets/site.js. Without this file the
+   films play and every download works. */
+(function () {
+    "use strict";
 
-    if (typeof viewer.showModal === 'function') {
-        document.querySelectorAll('[data-preview]').forEach(link => {
-            link.addEventListener('click', event => {
-                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-                event.preventDefault();
-                opener = link;
-                title.textContent = link.dataset.title;
-                image.src = link.href;
-                image.alt = link.querySelector('img').alt;
-                download.href = link.href;
-                download.download = 'PadForge-' + link.dataset.filename;
-                viewer.classList.toggle('is-brand', link.classList.contains('brand-preview'));
-                previousOverflow = document.body.style.overflow;
-                document.body.style.overflow = 'hidden';
-                viewer.showModal();
-                close.focus();
-            });
-        });
-        close.addEventListener('click', () => viewer.close());
-        viewer.addEventListener('click', event => {
-            if (event.target !== viewer) return;
-            const bounds = viewer.getBoundingClientRect();
-            if (event.clientX < bounds.left || event.clientX > bounds.right ||
-                event.clientY < bounds.top || event.clientY > bounds.bottom) viewer.close();
-        });
-        viewer.addEventListener('close', () => {
-            document.body.style.overflow = previousOverflow;
-            image.removeAttribute('src');
-            if (opener) opener.focus({ preventScroll: true });
-        });
-    }
+    function all(q, from) { return [].slice.call((from || document).querySelectorAll(q)); }
 
-    const copy = document.querySelector('.copy-button');
-    const status = document.querySelector('.copy-status');
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        copy.hidden = false;
-        copy.addEventListener('click', async () => {
-            try {
-                await navigator.clipboard.writeText(document.querySelector('#product-description').textContent.trim());
-                status.textContent = 'Description copied.';
-            } catch {
-                status.textContent = 'Select the description to copy it, or download the fact sheet.';
+    /* ── Which version a player shows ─────────────────────────── */
+    var season = document.documentElement.classList.contains("christmas");
+    all(".pr-player").forEach(function (box) {
+        var cuts = all("video", box), picks = all(".pr-pick button", box);
+        function show(cut) {
+            cuts.forEach(function (v) { if (v.dataset.cut !== cut) v.pause(); v.hidden = v.dataset.cut !== cut; });
+            picks.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.cut === cut)); });
+        }
+        picks.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.cut); }); });
+        if (season) show("christmas");
+    });
+
+    /* ── Copy a text ──────────────────────────────────────────── */
+    var said = document.createElement("p");
+    said.className = "vh";
+    said.setAttribute("role", "status");
+    document.body.appendChild(said);
+    all("[data-copy]").forEach(function (b) {
+        var words = b.textContent, back = 0;
+        b.addEventListener("click", function () {
+            var from = document.getElementById(b.dataset.copy), text = from.textContent.replace(/\s+/g, " ").trim();
+            function done(answer) {
+                b.textContent = answer;
+                said.textContent = answer;
+                clearTimeout(back);
+                back = setTimeout(function () { b.textContent = words; said.textContent = ""; }, 2500);
             }
+            function pick() {
+                var r = document.createRange(), s = getSelection();
+                r.selectNodeContents(from);
+                s.removeAllRanges();
+                s.addRange(r);
+                done("Selected");
+            }
+            if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { done("Copied"); }, pick);
+            else pick();
         });
-    }
+    });
 })();
