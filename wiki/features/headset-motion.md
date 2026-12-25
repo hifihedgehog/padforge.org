@@ -62,4 +62,4 @@ Worth knowing, because it explains the behavior you will see:
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

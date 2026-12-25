@@ -92,4 +92,4 @@ The row stays online while **Enable OpenXR Headset Input** is on, so mappings ca
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

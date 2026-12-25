@@ -221,4 +221,4 @@ Confirmed by reading and by the replay tests: the datagram layout, the heap offs
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

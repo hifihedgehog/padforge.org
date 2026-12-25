@@ -128,4 +128,4 @@ The picker label is **Gyro Horizontal (Yaw + Roll)**, verbatim from `Strings.res
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
