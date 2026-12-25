@@ -1,146 +1,34 @@
 # Remote Play
 
-*See and hear this PC on a phone, a tablet or another computer, and play from there.*
+*See and hear your PC on a phone, a tablet or another computer, and play from there.*
 
-Remote Play shows your PC's screen in the web browser of another device and plays the PC's sound there. A controller lies over the picture. Where you allow it, a finger, a mouse and a keyboard on that device work on the PC too. The game runs on the PC. The other device shows it and sends back what you press. At home you install nothing on that device.
+## Play in five steps
+
+You need PadForge open on your PC and a phone on the same network, such as your home Wi-Fi. There is nothing to install on the phone.
+
+1. On the PC, open **Extras** in the sidebar, click the **Remote Play** tile and turn on **Enable Remote Play**. A QR code comes up on the page.
+2. Scan the code with the phone's camera and open the link.
+3. The browser warns you the first time. On an iPhone, tap **Show Details**, then **visit this website** at the end of the text, then **Visit Website**. In Chrome on Android, tap **Advanced**, then **Proceed to 192.168.1.100 (unsafe)**, with your PC's address.
+4. On the PC, press **Allow** on the card at the bottom right of the screen.
+5. Hold the phone sideways and tap the picture once for the sound.
+
+Your PC's screen is on the phone now, with a controller over it. Start a game and play.
 
 <!-- SCREENSHOT: remote-play-phone (a phone held sideways: a game from the PC, the Standard pad over the picture and the three small buttons at the middle of the lower edge) -->
 
-You need three things:
+To play with a real controller, connect it to the phone and press one of its buttons. The one on the screen goes away.
 
-- The PC, with PadForge open and its [engine](dashboard.md) running. An N edition of Windows also needs Microsoft's Media Feature Pack.
-- A phone, a tablet or another computer on the same network as the PC, the same Wi-Fi for example. [Away from home](#away-from-home) it takes ZeroTier on both.
-- A browser that can show the picture: Safari from version 15.4, Chrome or Edge from version 87, or Firefox from version 132.
+A tablet works as a phone does, and so does another computer. On a computer, type the address next to the QR code into the browser, with `https://` and all the rest.
 
-The picture is HEVC video where the PC's graphics card can make it and the device has hardware that plays it. Everywhere else it is H.264 video. PadForge picks by itself, so there is nothing to set. Safari has HEVC for this from version 18 and Chrome from version 136, and neither one has been tried with it. Firefox and Edge 159 have none for this and get H.264.
+The warning in step 3 is about the certificate, which your PC made for itself. [The warning in your browser](#the-warning-in-your-browser) explains it and has the steps for the other browsers. [Away from home](#away-from-home) it takes ZeroTier on the PC and the phone. When something does not work, look under [Troubleshooting](#troubleshooting).
 
-Up to four devices can watch at the same time. Each one that plays has a controller of its own on the PC.
-
----
-
-## Turn it on
-
-1. In PadForge, open **Extras** in the sidebar and click the **Remote Play** tile, in the **More Ways to Play** group.
-2. Turn on **Enable Remote Play** at the top of the page. The switch on the tile does the same. It is off until you turn it on.
-
-The card under the switch says how things stand:
-
-| The card says | What it means |
-|---|---|
-| **Off. No device can watch this PC.** | The switch is off. |
-| **The engine is stopped. Devices can watch when it starts.** | Start the engine on [Home](dashboard.md). |
-| **Starting…** | PadForge is opening the address. This takes a moment. |
-| **Ready. Nobody is watching.** | You can connect a device. |
-| **Watching now: Sam (iPhone).** | These devices are watching. |
-| **Paused until 10:30 PM.** | You [paused](#stop-pause-and-block) Remote Play. |
-
-Any other line there names what is in the way, such as another program that holds the port. [Troubleshooting](#troubleshooting) says what to do about it.
-
-While the switch is on, Home shows a Remote Play tile with the same line. Its **Show QR** button opens the Remote Play page.
-
-<!-- SCREENSHOT: extras-remote-play (the Remote Play page turned on: the card with its line, Connect a Phone, Tablet or PC with the QR code, and Devices) -->
-
----
-
-## Connect a device
-
-The **Connect a Phone, Tablet or PC** card on the Remote Play page has a QR code and an address, for example `https://192.168.1.100:8080/play`. It is the PC's address in your home network, also while a VPN is on, and it changes by itself when the PC moves to another network.
-
-1. Put the device on the same network as the PC.
-2. Scan the QR code with the device's camera and open the link. On a computer, type the address into the browser, with `https://` and all the rest. **Copy Address** copies it on the PC.
-3. The browser shows a warning the first time. [The warning in your browser](#the-warning-in-your-browser) says what to press.
-4. The page asks the PC by itself. It says **Allow It on GAMING-PC**, with your PC's name.
-5. On the PC, press **Allow** on the [card that asks](#the-card-that-asks).
-6. The picture comes up on the device. Tap or click it once to hear the sound.
-
-### The warning in your browser
-
-Every browser shows a warning before it opens the page the first time. PadForge makes the certificate for this address itself, on your PC, and a browser trusts only certificates from issuers it knows. The connection is encrypted all the same. Go on only when the address in the browser is the one PadForge shows.
-
-<!-- SCREENSHOT: remote-play-warning-iphone (Safari's warning after Show Details, with the visit this website link) -->
-
-<!-- SCREENSHOT: remote-play-warning-android (Chrome's warning after Advanced, with the Proceed link) -->
-
-#### iPhone and iPad
-
-1. Safari says **This Connection Is Not Private**. Tap **Show Details**.
-2. Go to the end of the text and tap **visit this website**.
-3. Tap **Visit Website**.
-
-<!-- CHECK: Safari's words come from other guides. Compare them with an iPhone, an iPad and a Mac before this page goes out. -->
-
-#### Android
-
-In Chrome:
-
-1. Chrome says **Your connection is not private**. Tap **Advanced**.
-2. Tap **Proceed to 192.168.1.100 (unsafe)**. Your PC's address stands there.
-
-In Firefox:
-
-1. Firefox says **Secure Connection Failed**. Tap **Advanced…**.
-2. Tap **Accept the Risk and Continue**.
-
-#### Computers
-
-| Browser | What it says | What to press |
-|---|---|---|
-| Edge | **Your connection isn’t private** | **Advanced**, then **Continue to 192.168.1.100 (unsafe)** |
-| Chrome | **Your connection is not private** | **Advanced**, then **Proceed to 192.168.1.100 (unsafe)** |
-| Firefox | **Be careful. Something doesn’t look right.** | **Advanced**, then **Proceed to 192.168.1.100 (Risky)** |
-| Firefox, older versions | **Warning: Potential Security Risk Ahead** | **Advanced…**, then **Accept the Risk and Continue** |
-| Safari on a Mac | **This Connection Is Not Private** | **Show Details**, then **visit this website**, then **Visit Website**. The Mac may ask for your password. |
-
-The warning can come back. Chrome forgets your answer after a week, and every browser warns again when your PC gets a new address.
-
-### Away from home
-
-With [ZeroTier](https://www.zerotier.com/) a device can watch from anywhere with an internet connection. ZeroTier puts your PC and your devices into one private network, wherever they are, and the PC has an address of its own in it.
-
-1. Make a network at ZeroTier. Install its app on the PC and on the device, and join both to that network. [ZeroTier's guide](https://docs.zerotier.com/start/) shows how.
-2. The **Connect a Phone, Tablet or PC** card now has a choice above its steps, **Same Network** or **ZeroTier**. Pick **ZeroTier**.
-3. Scan the QR code or type the address, as you do at home.
-
-<!-- SCREENSHOT: extras-remote-play-zerotier (the Connect card with ZeroTier picked: its QR code, the address and the first step) -->
-
-The choice is there while the PC is in a ZeroTier network. If it is in several, the card shows the address in the first one, and the page opens at the other addresses too.
-
-A browser knows your PC by its address. At the ZeroTier address it warns once more, the PC asks once more, and the device gets a second row under [Devices](#your-devices). Keep both rows, one for home and one for away.
-
-Away from home the picture goes out through your home's internet connection. PadForge sends up to 10 Mbit/s with **Least Delay**, up to 20 with **Balanced** and up to 50 with **Best Picture**, and less where the connection cannot carry that.
-
----
-
-## The card that asks
-
-When a device asks to watch, a card comes up at the bottom right of the screen that PadForge's window is on. It names the device: **Let “Sam (iPhone)” watch this PC?** Under that stand the address it came from and what it gets: **It sees this PC’s screen, hears its sound and plays with its own controller.**
-
-<!-- SCREENSHOT: remote-play-card (the card with its two boxes and the buttons Don't Allow and Allow) -->
-
-| On the card | What it does |
-|---|---|
-| **Let It Control This PC Too** | Gives the device the right to control this PC, beside its own controller. Clear the box for a device that should only watch and play. |
-| **Remember for This Device** | Keeps your answer. With **Allow** the device watches from now on without asking. With **Don’t Allow** it is turned away from now on without asking. The box is empty at first, and while it is empty, PadForge asks each time. |
-| **Don’t Allow** | Turns the device away. It sees nothing of the PC. |
-| **Allow** | Starts the picture on the device. |
-
-**Let It Control This PC Too** is ticked when a new device asks from its browser. It is empty when a paired PC asks, or a browser whose address starts with `http://`. For a device you allowed before, it is as you left it. The card says what the right means: **With touch, mouse and keyboard it can do everything you can do here.**
-
-[Touch, mouse and keyboard](#touch-mouse-and-keyboard) explains what a device does with it.
-
-The card waits one minute, and no answer counts as no. It takes no keys from your game. For the first moment it ignores clicks, so a click you meant for the game does not answer it. A press that comes from a watching device never answers it. The Remote Play page lists the same question under **Waiting for You**, where you can answer it with the keyboard or a screen reader.
-
-Up to three devices can wait at once. The card then says which one you see, such as **1 of 3**.
-
-After **Don’t Allow** the device has to wait before it can ask again, 30 seconds at first and twice as long after each further no. Its button counts down: **Ask Again in 0:30**.
-
-The name on the card is the device's model or its kind, such as iPhone. If you typed a name under **Your Name** on the [Web Controller](../guides/web-controller.md)'s page in the same browser, that name comes first. A device that comes back under another name gets that name on the list of [your devices](#your-devices) too.
+The game runs on your PC. The PC encodes its picture and its sound and streams them to the device, and the device sends back what you press. Where you allow it, a finger, a mouse and a keyboard on the device work on the PC too.
 
 ---
 
 ## Watch and play
 
-Tap or click the picture once when it starts. A browser plays no sound before you touch the page, click it or press a key. While no pad is on the screen, the page says **Tap the picture for sound** or **Click the picture for sound**. That tap or click only starts the sound. On a device that may [control the PC](#touch-mouse-and-keyboard), the next one counts on the PC.
+Tap or click the picture once when it starts, because a browser plays no sound before you touch the page, click it or press a key. While no pad is on the screen, the page says **Tap the picture for sound** or **Click the picture for sound**. That tap or click only starts the sound. On a device that may [control the PC](#touch-mouse-and-keyboard), the next one counts on the PC.
 
 The PC's own screen turns on when a device starts to watch. It stays on, and the PC stays awake, until nobody looks anymore. What you play can be seen there too.
 
@@ -179,8 +67,37 @@ The PC's default output is muted from then on while a device watches, and the de
 - After a dropped connection the PC stays muted for the two minutes in which the device can come back.
 - When you close PadForge, the sound comes back first. After a crash or a power cut it comes back when PadForge starts again, if not before.
 - On Windows 10 before version 2004, HDMI and many USB outputs keep playing.
+- A program that has the output for itself alone can go on playing.
 
 <!-- SCREENSHOT: extras-remote-play-more (More opened: Automatic Virtual Controller, Mute This PC While Streaming and Web Controller Port) -->
+
+---
+
+## The menu on the device
+
+The small button with two sliders on it opens the menu. With the pad on the screen it is at the middle of the lower edge. Without the pad it is under the picture, beside it, or over the picture's right edge. A tap beside the menu closes it.
+
+<!-- SCREENSHOT: remote-play-menu (the open menu on a phone held sideways, from the PC's name down to Fullscreen) -->
+
+| In the menu | What it does | Default |
+|---|---|---|
+| **Play** or **Stop** | Starts or stops the picture. The controller goes on working without it. | |
+| **Hide Pad** or **Show Pad** | Takes the pad off the screen or brings it back. | |
+| **Keyboard** | Opens the [keyboard](#the-phones-keyboard) for the PC. The button is there on a device that may control the PC. | |
+| **Touch** | What a finger on the picture does: **Touchscreen**, **Touchpad** or **Off**. [Fingers on the picture](#fingers-on-the-picture) explains them. On a computer without a touch screen the row is **Mouse and Keyboard**, with one line about them. | **Touchscreen** |
+| **Quality** | **Least Delay** sends a smaller picture that arrives sooner. **Best Picture** sends the sharpest one this device can show and needs the best network. **Balanced** lies between them. | **Balanced** |
+| **Display** | Which of the PC's displays you see. The list is there when the PC has more than one. | **Primary Display** |
+| **Picture** | **Whole** shows all of the PC's screen. **Fill Screen** makes it larger until no border is left, which cuts off two of its sides. | **Whole** |
+| **Sound** | The PC's sound on this device. | On |
+| **Pointer Size** | How large the PC's mouse pointer is in the picture, from 1.0× to 5.0×. | 1.0× |
+| **Pad** | The pad on the screen: **Standard**, one of your own, or **None**. | **Standard** |
+| **Pad Visibility** | How solid the pad is, from 10% to 100%. | 60% |
+| **Play When This Page Opens** | The page asks the PC as soon as it opens. While this is off, it waits until you press **Play**. | On |
+| **Fullscreen** | Hides the browser's bars. The button is there where the browser allows it, which an iPhone does not. | |
+
+Each device keeps its own picks for the next visit.
+
+A device that is too slow for HEVC video gets H.264 in its place, and nothing on the page changes. One that is too slow for that gets fewer pictures a second or a smaller picture. The menu then says under **Quality**: **This device could not keep up, so the PC sends it less. Pick a quality to try the full picture again.** It stays that way until you do. The same quality counts too, and so does loading the page again.
 
 ---
 
@@ -224,6 +141,8 @@ A device without the right says where to turn it on. The line comes up for a few
 
 Zooming makes the picture up to five times larger on the device alone. It works with all three settings, and also without the right. With **Touchpad** a zoomed picture follows the pointer. A new pick under **Picture** or **Display** shows all of the picture again.
 
+With **Touchpad** all of the screen is the touchpad, also the part beside the picture. A finger that only rests there clicks nothing, so you can hold the phone by it.
+
 The pad comes before the picture. A touch on the picture does nothing on the PC while another finger is on the pad, or when it lands close to one of the pad's controls. Hide the pad to work on the desktop.
 
 Windows shows no pointer on a PC that has no mouse. Use **Touchscreen** there.
@@ -246,7 +165,9 @@ On a computer there is nothing to open. The mouse points and clicks in the pictu
 
 The browser keeps a few keys for itself, such as Ctrl+W, Ctrl+T and Ctrl+N, and the device keeps Alt+Tab and the Windows key. In full screen, Chrome and Edge send all of them to the PC, and Firefox sends the browser's own. Hold Esc to leave full screen then.
 
-Ctrl+Alt+Shift+Z opens the page's menu, or Ctrl+Option+Shift+Z on a Mac. That works in full screen too, where the small buttons go away when they would lie on the picture. The menu itself names these keys only on a device without a touch screen.
+Ctrl+Alt+Shift+Z opens the page's menu, or Ctrl+Option+Shift+Z on a Mac. On a computer without a touch screen the menu names these keys. There the small buttons go away in full screen when they would lie on the picture. Leave full screen to bring them back, or open the menu with the keys.
+
+In Firefox, Shift and a right click open the browser's own menu.
 
 When a game hides the PC's pointer, click into the picture once. The browser then holds your mouse, and moving it turns the view in the game. Press Esc to get the mouse back. The game gets that Esc too, which opens the menu of most games. In full screen, hold Esc instead. At an address that starts with `http://`, Safari on a Mac tells the page only a part of each movement, so the view turns less there.
 
@@ -261,34 +182,6 @@ The browser on an iPad cannot hold the mouse. There the view turns only until th
 - Some programs on the PC complete text by themselves, such as Word or a browser's address bar. A correction that the phone makes later can delete the wrong letters there.
 - In some text boxes on the PC, one Backspace on the phone leaves a part of an emoji.
 - A pen works like a finger and not like a mouse, so in a game that hides the pointer it moves nothing. On a Mac, and in Firefox on Linux, it works like a mouse.
-
----
-
-## The menu on the device
-
-The small button with two sliders on it opens the menu. With the pad on the screen it is at the middle of the lower edge. Without the pad it is under the picture, beside it, or over the picture's right edge. A tap beside the menu closes it.
-
-<!-- SCREENSHOT: remote-play-menu (the open menu on a phone held sideways, from the PC's name down to Fullscreen) -->
-
-| In the menu | What it does | Default |
-|---|---|---|
-| **Play** or **Stop** | Starts or stops the picture. The controller goes on working without it. | |
-| **Hide Pad** or **Show Pad** | Takes the pad off the screen or brings it back. | |
-| **Keyboard** | Opens the [keyboard](#the-phones-keyboard) for the PC. The button is there on a device that may control the PC. | |
-| **Touch** | What a finger on the picture does: **Touchscreen**, **Touchpad** or **Off**. [Fingers on the picture](#fingers-on-the-picture) explains them. On a computer without a touch screen the row is **Mouse and Keyboard**, with one line about them. | **Touchscreen** |
-| **Quality** | **Least Delay** sends a smaller picture that arrives sooner. **Best Picture** sends the sharpest one this device can show and needs the best network. **Balanced** lies between them. | **Balanced** |
-| **Display** | Which of the PC's displays you see. The list is there when the PC has more than one. | **Primary Display** |
-| **Picture** | **Whole** shows all of the PC's screen. **Fill Screen** makes it larger until no border is left, which cuts off two of its sides. | **Whole** |
-| **Sound** | The PC's sound on this device. | On |
-| **Pointer Size** | How large the PC's mouse pointer is in the picture, from 1.0× to 5.0×. | 1.0× |
-| **Pad** | The pad on the screen: **Standard**, one of your own, or **None**. | **Standard** |
-| **Pad Visibility** | How solid the pad is, from 10% to 100%. | 60% |
-| **Play When This Page Opens** | The page asks the PC as soon as it opens. While this is off, it waits until you press **Play**. | On |
-| **Fullscreen** | Hides the browser's bars. The button is there where the browser allows it, which an iPhone does not. | |
-
-Each device keeps its own picks for the next visit.
-
-A device that is too slow for HEVC video gets H.264 in its place, and nothing on the page changes. One that is too slow for that gets fewer pictures a second or a smaller picture. The menu then says under **Quality**: **This device could not keep up, so the PC sends it less. Pick a quality to try the full picture again.** The same quality counts too, and so does loading the page again.
 
 ---
 
@@ -307,6 +200,91 @@ A device with **Always Allow** starts at once when it asks anew. For any other t
 The device's screen stays on while the page waits or plays, if its browser lets it.
 
 One device plays on one page at a time. Open the address in a second tab, and the first one says **Playing on Another Page**.
+
+---
+
+## Away from home
+
+With [ZeroTier](https://www.zerotier.com/) a device can watch from anywhere with an internet connection. ZeroTier puts your PC and your devices into one private network, wherever they are, and the PC has an address of its own in it.
+
+1. Make a network at ZeroTier. Install its app on the PC and on the device, and join both to that network. [ZeroTier's guide](https://docs.zerotier.com/start/) shows how.
+2. The **Connect a Phone, Tablet or PC** card now has a choice above its steps, **Same Network** or **ZeroTier**. Pick **ZeroTier**.
+3. Scan the QR code or type the address, as you do at home.
+
+<!-- SCREENSHOT: extras-remote-play-zerotier (the Connect card with ZeroTier picked: its QR code, the address and the first step) -->
+
+The choice is there while the PC is in a ZeroTier network. If it is in several, the card shows the address in the first one, and the page opens at the other addresses too.
+
+A browser knows your PC by its address. At the ZeroTier address it warns once more, the PC asks once more, and the device gets a second row under [Devices](#your-devices). Keep both rows, one for home and one for away.
+
+Away from home the picture goes out through your home's internet connection. PadForge sends up to 10 Mbit/s with **Least Delay**, up to 20 with **Balanced** and up to 50 with **Best Picture**, and less where the connection cannot carry that.
+
+---
+
+## The card that asks
+
+When a device asks to watch, a card comes up at the bottom right of the screen that PadForge's window is on. It names the device: **Let “Sam (iPhone)” watch this PC?** Under the question are the address it came from and what it gets: **It sees this PC’s screen, hears its sound and plays with its own controller.**
+
+<!-- SCREENSHOT: remote-play-card (the card with its two boxes and the buttons Don't Allow and Allow) -->
+
+| On the card | What it does |
+|---|---|
+| **Let It Control This PC Too** | Gives the device the right to control this PC, beside its own controller. Clear the box for a device that should only watch and play. |
+| **Remember for This Device** | Keeps your answer. With **Allow** the device watches from now on without asking. With **Don’t Allow** it is turned away from now on without asking. The box is empty at first, and while it is empty, PadForge asks each time. |
+| **Don’t Allow** | Turns the device away. It sees nothing of the PC. |
+| **Allow** | Starts the picture on the device. |
+
+**Let It Control This PC Too** is ticked when a new device asks from its browser. It is empty when a paired PC asks, or a browser whose address starts with `http://`. For a device you allowed before, it is as you left it. The card says what the right means: **With touch, mouse and keyboard it can do everything you can do here.**
+
+[Touch, mouse and keyboard](#touch-mouse-and-keyboard) explains what a device does with it.
+
+The card waits one minute, and no answer counts as no. It takes no keys from your game. For the first moment it ignores clicks, so a click you meant for the game does not answer it. A press that comes from a watching device never answers it, and while a device plays, neither does a click that a controller makes through PadForge. Use the PC's mouse, keyboard or touch screen. The Remote Play page lists the same question under **Waiting for You**, where you can answer it with the keyboard or a screen reader.
+
+Up to three devices can wait at once. The card then says which one you see, such as **1 of 3**.
+
+After **Don’t Allow** the device has to wait before it can ask again, 30 seconds at first and twice as long after each further no. Its button counts down: **Ask Again in 0:30**.
+
+The name on the card is the device's model or its kind, such as iPhone. If you typed a name under **Your Name** on the [Web Controller](../guides/web-controller.md)'s page in the same browser, that name comes first. A device that comes back under another name gets that name on the list of [your devices](#your-devices) too.
+
+---
+
+## The warning in your browser
+
+Every browser shows a warning before it opens the page the first time. PadForge makes the certificate for this address itself, on your PC, and a browser trusts only certificates from issuers it knows. The connection is encrypted all the same. Go on only when the address in the browser is the one PadForge shows.
+
+The warning can come back. Chrome forgets your answer after a week, and every browser warns again when your PC gets a new address.
+
+### iPhone and iPad
+
+1. Safari says **This Connection Is Not Private**. Tap **Show Details**.
+2. Go to the end of the text and tap **visit this website**.
+3. Tap **Visit Website**.
+
+<!-- SCREENSHOT: remote-play-warning-iphone (Safari's warning after Show Details, with the visit this website link) -->
+
+### Android
+
+In Chrome:
+
+1. Chrome says **Your connection is not private**. Tap **Advanced**.
+2. Tap **Proceed to 192.168.1.100 (unsafe)**. Your PC's address stands there.
+
+In Firefox:
+
+1. Firefox says **Secure Connection Failed**. Tap **Advanced…**.
+2. Tap **Accept the Risk and Continue**.
+
+<!-- SCREENSHOT: remote-play-warning-android (Chrome's warning after Advanced, with the Proceed link) -->
+
+### Computers
+
+| Browser | What it says | What to press |
+|---|---|---|
+| Edge | **Your connection isn’t private** | **Advanced**, then **Continue to 192.168.1.100 (unsafe)** |
+| Chrome | **Your connection is not private** | **Advanced**, then **Proceed to 192.168.1.100 (unsafe)** |
+| Firefox | **Be careful. Something doesn’t look right.** | **Advanced**, then **Proceed to 192.168.1.100 (Risky)** |
+| Firefox, older versions | **Warning: Potential Security Risk Ahead** | **Advanced…**, then **Accept the Risk and Continue** |
+| Safari on a Mac | **This Connection Is Not Private** | **Show Details**, then **visit this website**, then **Visit Website**. The Mac may ask for your password. |
 
 ---
 
@@ -361,7 +339,7 @@ You can watch a PC from another PC in two ways. A browser works on any computer.
 
 ### In a browser
 
-The computer connects as a phone does: open the address in its browser. A controller connected to that computer plays through the page.
+The computer connects as a phone does. Open the address in its browser. A controller connected to that computer plays through the page.
 
 If the two PCs are paired in [Remote Link](../guides/remote-link.md), a controller there can reach this PC twice, once through Remote Link and once through the page. Games then see two controllers that move together. Open the [Devices](devices.md) page on this PC and take one of the two rows off its virtual controller.
 
@@ -399,6 +377,7 @@ You also get them back when another window comes to the front on your PC, when t
 - Ctrl+Alt+Del and Windows+L act on your PC and give you the keyboard and the mouse back. Ctrl+Shift+Esc opens the Task Manager of the other PC.
 - Num Lock changes on both PCs.
 - Windows on your PC still counts five taps of Shift and may offer Sticky Keys.
+- When you unplug a keyboard while you hold a key on it, the key stays held on the other PC. Press it again, or take the keyboard and the mouse back.
 - A finger or a pen on your PC's screen stays on your PC.
 - Your PC's engine has to run. When it stops, or when **Hide Devices from Games** is turned off in your PC's [Settings](settings.md), you get the keyboard and the mouse back.
 
@@ -440,6 +419,44 @@ Most of its words mean the same as [on a device](#what-the-words-on-the-device-m
 
 ---
 
+## What you need
+
+- PadForge has to be open on the PC, with its [engine](dashboard.md) running. The engine starts by itself unless **Auto-Start Engine on Launch** is off in [Settings](settings.md).
+- An N edition of Windows also needs Microsoft's Media Feature Pack.
+- The device needs a browser that can show the picture. Safari can from version 15.4, Chrome and Edge from version 87, and Firefox from version 132.
+- Both have to be on one network. [Away from home](#away-from-home) that is a ZeroTier network.
+
+The picture is HEVC video where the PC's graphics card can encode it and the device has hardware that plays it. Everywhere else it is H.264 video. PadForge picks by itself, so there is nothing to set. Safari has HEVC for this from version 18 and Chrome from version 136, and neither one has been tried with it. Firefox and Edge 159 have none for this and get H.264.
+
+Up to four devices can watch at the same time. Each one that plays has a controller of its own on the PC.
+
+---
+
+## The Remote Play page on the PC
+
+The page is behind the **Remote Play** tile under **Extras**, in the **More Ways to Play** group. The switch on the tile and **Enable Remote Play** at the top of the page are the same. It is off until you turn it on.
+
+<!-- SCREENSHOT: extras-remote-play (the Remote Play page turned on: the card with its line, Connect a Phone, Tablet or PC with the QR code, and Devices) -->
+
+The card under the switch says how things stand:
+
+| The card says | What it means |
+|---|---|
+| **Off. No device can watch this PC.** | The switch is off. |
+| **The engine is stopped. Devices can watch when it starts.** | Start the engine on [Home](dashboard.md). |
+| **Starting…** | PadForge is opening the address. This takes a moment. |
+| **Ready. Nobody is watching.** | You can connect a device. |
+| **Watching now: Sam (iPhone).** | These devices are watching. |
+| **Paused until 10:30 PM.** | You [paused](#stop-pause-and-block) Remote Play. |
+
+Any other line there names what is in the way, such as another program that holds the port. [Troubleshooting](#troubleshooting) says what to do about it.
+
+The **Connect a Phone, Tablet or PC** card has the QR code and the address, for example `https://192.168.1.100:8080/play`. **Copy Address** copies it. It is the PC's address in your home network, also while a VPN is on, and it changes by itself when the PC moves to another network.
+
+While Remote Play is on, Home shows a tile for it with the line of the first card. Its **Show QR** button opens the page.
+
+---
+
 ## Port, firewall and profiles
 
 Remote Play uses the address and the port of the [Web Controller](../guides/web-controller.md), 8080 unless you change it. Either one works without the other. The setting is **Web Controller Port** under **More**, on both pages. PadForge opens the port in Windows Firewall by itself, TCP for the page and UDP for the picture and the sound. A firewall from another maker needs both opened by hand.
@@ -473,6 +490,8 @@ Remote Play belongs to the PC and not to a [profile](../guides/profiles.md). Its
 
 The last row has an exception. On HDMI and many USB outputs Windows sets the volume itself. While such an output is turned down or muted, by you or by **Mute This PC While Streaming**, PadForge takes the sound of all programs at full strength. The device then also hears what plays on another output, for example the voices in your headset.
 
+On Windows 10 a yellow frame can stand around the PC's display while a device watches. Windows draws it, on a PC where PadForge cannot take the picture in its usual way, such as some laptops with two graphics cards.
+
 The limits of touch, mouse and keyboard are under [What it does not do](#what-it-does-not-do).
 
 ---
@@ -498,7 +517,7 @@ Every browser says that before it opens the page the first time. [The warning in
 The page says **Allow It on GAMING-PC**, and you see nothing on the PC.
 
 - The card is on the screen where PadForge's window is. Look at your other display.
-- An open dialog of PadForge holds the card back. Close it.
+- An open dialog of PadForge holds the card back, and its minute runs on. Close the dialog.
 - A game in exclusive full screen covers the card. Switch the game to borderless, or press Alt+Tab.
 - Answer on the Remote Play page instead, under **Waiting for You**.
 
@@ -514,7 +533,7 @@ If the Remote Play page says **HTTPS could not be set up, so PadForge cannot rec
 |---|---|
 | On the device: **No Picture**, **The picture does not get here from GAMING-PC.** | The page came through and the picture did not. Allow UDP on the same port in your firewall. Leave a guest Wi-Fi, and turn off a VPN. |
 | On the PC: **Another program or Windows holds UDP port 8080, so no picture can be sent. Choose another port under More.** | Change **Web Controller Port** under **More** and scan the new QR code. |
-| On the device: **No Picture**, **GAMING-PC could not make the picture. If it has an N edition of Windows, install the Media Feature Pack there.** | Press **Try Again**. If that does not help and the PC has no N edition, restart PadForge there and update the driver of its graphics card. |
+| On the device: **No Picture**, **GAMING-PC could not encode the picture. If it has an N edition of Windows, install the Media Feature Pack there.** | Press **Try Again**. If that does not help and the PC runs another edition, restart PadForge there and update the driver of its graphics card. |
 | On the device: **No Display** | The PC has no screen connected. Connect one. |
 | On the device: **This Browser Cannot Show It** | Update the browser or use another one. On an iPhone, Lockdown Mode turns the picture off. |
 | On the device: **Tap to Play** or **Click to Play** | The browser plays nothing by itself, for example on a phone that saves power. Press **Play**. |
@@ -585,6 +604,7 @@ They work on the other PC, the one in the window. Press **Ctrl+Alt+Shift+Z** to 
 
 ## Related pages
 
+- [Play your PC on your phone](../guides/remote-play.md): the first connection step by step.
 - [Web Controller](../guides/web-controller.md): a phone as a controller without the PC's picture, and the pads you build for Remote Play.
 - [Devices](devices.md): the rows of the devices that play, and how to assign them.
 - [Connection Overlays](connection-overlays.md): how long the note about a watching device stays, and where it shows.
@@ -592,4 +612,6 @@ They work on the other PC, the one in the window. Press **Ctrl+Alt+Shift+Z** to 
 - [Remote Link](../guides/remote-link.md): how to pair two PCs, and controllers of one PC on another.
 - [Remote Play Internals](../reference/remote-play-internals.md): how it works inside, for developers.
 
-<!-- GAP: a rule and the "Last updated" line of this page. -->
+---
+
+*Last updated for PadForge 7.0.0.*
