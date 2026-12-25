@@ -147,6 +147,7 @@ PadForge.App/
   MainWindow.xaml / MainWindow.xaml.cs # Shell: title bar with Search and the profile switcher, sidebar, page hosting, event wiring
   MainWindow.BlissBox.cs / .Falcon.cs / .FlydigiScreen.cs / .KeyboardScreens.cs  # The shell's handlers for those devices' actions and dialogs
   MainWindow.Answer.cs / .Assistant.cs / .Automation.cs / .Plugins.cs / .ProblemRecording.cs / .Web.cs  # The shell's side of the automation suite and the problem recorder (#600)
+  MainWindow.RemotePlay.cs            # The shell's side of Remote Play
   app.manifest                        # asInvoker, per-monitor DPI awareness. The app's own start asks for administrator rights itself (Services/StartWithRights.cs)
   gamecontrollerdb_padforge.txt       # Custom SDL gamepad mappings (two entries: the DualShock 3 under DsHidMini SDF / SXS and the PS VR Aim Controller (#506))
   gamecontrollerdb_baseline.txt       # What the bundled SDL3.dll carries of the community controller database, written by tools/gen_controller_database_baseline.py (#600)
@@ -222,6 +223,8 @@ PadForge.App/
       MidiRuntimeSwitch.cs            # The Settings card's runtime install and uninstall as MIDI sees them: the release before the uninstaller runs, its end once the uninstaller exits, and the switch onto a runtime whose install finished late
       KeyboardMouseVirtualController.cs # IVirtualController for Win32 SendInput (KB+Mouse)
       InputExceptionEventArgs.cs      # Event args wrapping an Exception raised on the polling thread
+      TouchOutput.cs                  # Touches this PC's screen for the devices that watch it (Remote Play)
+      OutputPlayer.cs                 # A player on a sound output that knows when its stream has ended
       MirrorDsp.cs                    # Controller-audio DSP chain for the DualSense speaker/jack mirror: crossfeed, parametric EQ, limiter, AutoEq import (#347)
 
   Services/
@@ -245,6 +248,10 @@ PadForge.App/
     VoiceMacroService.cs              # Voice macro recognition (#317): one session per microphone, pulsing that device's phrase buttons
     VoskVoiceEngine.cs                # Vosk offline recognizer behind the same session surface SAPI uses (#317)
     WebControllerTls.cs               # HTTPS lane for the web controller (#296): motion sensors need a secure context
+    RemotePlay/                       # Remote Play: who may watch, the picture, the sound and the windows (see Remote Play below)
+    PageSocket.cs                     # The web socket of every page
+    PcAddresses.cs                    # The addresses of this PC that a page tells a device to open
+    PairingQuestions.cs / ReconnectPause.cs / LinkStreamTimer.cs  # Remote Link: how often a caller may ask to pair, how often a PC heard on the network is called, and the timer that sends shared devices while a PC is connected
     WebControllerAccess.cs            # The plain HTTP address's access code: generation, cookie, admission, DPAPI storage
     WebCustomLayoutStore.cs           # Browser-built custom pad layouts (#296), machine-scoped on AppSettingsData
     WebMenusService.cs                # Web Menus snapshots per phone on the UI timer, icons served by token (#471)
@@ -443,6 +450,9 @@ PadForge.App/
     js/fullscreen.js                  # Fullscreen toggle where the browser offers element fullscreen (#402)
     menus.html                        # Web Menus: a slot's Touch Grid menus as tiles, with the profile picker (#471)
     display.html, js/display_client.js, css/layout_view.css, js/layout_view.js  # The controller picture page for a stream's browser source (#555), and the resting drawing it shares with the home page's cards
+    css/pad_widgets.css, js/pad_widgets.js  # A custom pad's controls, for its own page and Remote Play's
+    js/gamepad_map.js                 # A controller the browser's Gamepad API reads, put into PadForge's slots, for the Browser Gamepad page and Remote Play's
+    play.html, js/play_*.js           # Remote Play's page
     answer.html                       # The page a paired phone answers PadForge's automation questions on (#600, Services/WebAnswer.cs)
 
   Themes/
@@ -472,6 +482,11 @@ PadForge.Engine/
     VirtualControllerTypes.cs   # VirtualControllerType enum (Xbox 0, PlayStation 1, Extended 2, Midi 3, KeyboardMouse 4, Nintendo 5, Vr 6), IVirtualController interface
     VrRawState.cs               # One slot's VR output: VrHandRaw left + right, button bits mirroring HMVRButton exactly (#49)
     InputHookManager.cs         # WH_KEYBOARD_LL / WH_MOUSE_LL hooks for mapped input suppression
+    MouseMotionConsume.cs       # Which movement and wheel directions of a mouse Consume Mapped Inputs holds back
+    HeldKeys.cs / NumberPad.cs  # The name a held key went down with, and the Shift that Windows lets go of for the number pad
+    MergedInput.cs              # The merged rows' part of a keyboard or mouse PadForge reads without Raw Input
+    InputCapture.cs             # This PC's keyboard and mouse while a window gives them to the PC it shows (Remote Play)
+    OwnTouch.cs                 # Tells PadForge's own touches from a finger on this PC's screen
     PrecisionTouchpadReader.cs  # Windows Precision Touchpad reader (Raw Input, HID descriptors, tip-switch, multi-report frame assembly, HID-contact-id-stable slot assignment)
     TouchpadOverlayDevice.cs    # On-screen overlay touchpad surface (implements ISdlInputDevice)
     WebControllerDevice.cs      # Virtual input device from browser clients (implements ISdlInputDevice)
@@ -519,8 +534,11 @@ PadForge.Engine/
     MouseGestureSettings.cs     # Per-(slot, device) toggles + thresholds
     MouseGestureSettingsEntry.cs # Serialization wrapper keyed by device GUID
 
+  RemotePlay/                   # Remote Play's messages, packets, pacing, WebRTC and the stream between paired PCs: Media/, Rtc/, Link/ (see Remote Play below)
+
   RemoteLink/                   # Peer-to-peer controller sharing over LAN or the internet (#138, #294). Off by default
     LinkServer.cs               # TCP control listener (pairing handshake) + UDP input/feedback stream
+    LinkServer.RemotePlay.cs    # The server's part of Remote Play between two paired PCs
     LinkDiscovery.cs            # LAN discovery of nearby PadForge PCs (the Remote Link page's nearby list)
     LinkConnection.cs           # ILinkControlChannel: transport-agnostic duplex control channel
     LinkHandshake.cs            # SAS pairing handshake, yields the 32-byte session key + trust material
@@ -871,13 +889,18 @@ Engine `Common/Tablets/` holds the pen tablet capture (`WindowsTabletDevice`, `T
 
 **Menu opener** (#603). Engine `Menus/MenuOpener.cs` keeps Opens With's press state for each menu on each slot.
 
-**Open Menu** (#630). A menu cell, a cell's tile on a phone or a macro step opens another menu of its slot. Engine `Menus/MenuLinks.cs` says which menu a cell opens and which of two menus a shared push or press belongs to, `Menus/MenuPush.cs` follows one push until it is let go, and `InputManager.OpenMenu.cs` opens the one menu and closes the others. The number of the menu is in `MenuItemDefinition.OpenMenuId` and `MacroAction.OpenMenuId`. See [Input Pipeline](input-pipeline.md#open-menu).
 
 **Polling rate levels.** `Common/Input/PollingRateLevels.cs` names the rates and picks one for a PC from what a pass costs there, measured by `InputManager.RatePick.cs` and `Services/InputService.RatePick.cs`. `ViewModels/SettingsViewModel.PollingRate.cs`, `Resources/PollingRateList.xaml`, `Controls/PollingRateListKeys.cs` and `Converter/PollingRateMsConverter.cs` draw the list.
 
 **Engine cost.** `InputManager.ReadGate.cs` stops reading a keyboard, mouse, touchpad, microphone or consumer control that nothing reads, and stops Raw Input's mouse listening while no mouse is read. `InputManager.SlotQuiet.cs` reuses Step 3's result for a slot whose devices did not move. `Services/InputService.UiPark.cs` slows the UI timer while the window cannot render, and `Services/UiWake.cs` asks for a UI pass when one is needed. `Common/Input/DeviceWalkPacer.cs` paces the device watch loops. `InputManager.PollQos.cs` opts the process out of Windows' power throttling, and `InputManager.QuietCount.cs`, `InputManager.PollPin.cs` and Engine `Common/LoopWakes.cs` serve bench switches (`PADFORGE_DIAG`, `PADFORGE_POLL_PIN`) and do nothing while those are unset.
 
 **Other additions.** `Common/Input/HMaestroContexts.cs` (the one place a HIDMaestro context is made or the SDK's sweep and removal are called), `Common/Input/AudioServiceWatch.cs` (the microphone list registers again when an audio service restarts), `Services/PsmAutoDisableWatch.cs` (#602), `Services/DriverStatusLane.cs`, `Services/DualShock3PressureFill.cs` and `Common/ProcessIntegrity.cs`.
+
+### Since 6.1.4, shipped in 7.0.0
+
+**Open Menu** (#630). A menu cell, a cell's tile on a phone or a macro step opens another menu of its slot. Engine `Menus/MenuLinks.cs` says which menu a cell opens and which of two menus a shared push or press belongs to, `Menus/MenuPush.cs` follows one push until it is let go, and `InputManager.OpenMenu.cs` opens the one menu and closes the others. The number of the menu is in `MenuItemDefinition.OpenMenuId` and `MacroAction.OpenMenuId`. See [Input Pipeline](input-pipeline.md#open-menu).
+
+**Questions.** `Views/RequestCard.xaml(.cs)` shows a question above other windows, and the page it belongs to lists the same one (`ViewModels/RequestItem.cs`). It asks for programs (#600) and for devices that want to watch this PC.
 
 ### Remote Play
 
@@ -1150,11 +1173,11 @@ A background thread creates a message-only window (`HWND_MESSAGE`) and runs a `G
 
 Per-device state tracked via `RAWINPUT.header.hDevice` in concurrent dictionaries. The engine reads state in Step 2 via `GetKeyboardState()` / `ConsumeMouseDelta()`.
 
-**Mouse listening pauses.** While nothing reads a mouse, `InputManager.ReadGate.cs` calls `RawInputListener.SetMouseListening(false)`, and the pump takes the mouse usage alone away from Windows (`RIDEV_REMOVE`), so a moving mouse no longer wakes it. The keyboard and HID usages stay registered. The mice are still listed from `GetRawInputDeviceList`, so the device lists see them come and go. Every reader outside the mappings (the window, a program or plugin session, a recording, the On-Screen Keyboard, a global macro) counts as a read. On a resume every mouse's buttons are let go, then the buttons held at that moment are read once (`SeedHeldButtons`) and set on the merged mouse, and on the mouse itself when Raw Input lists one mouse. With two or more mice no one mouse is given them, so a button held through a resume reads up on its mouse until it is pressed again. The buttons PadForge's own output holds are left out of the seed.
+**Mouse listening pauses.** While nothing reads a mouse, `InputManager.ReadGate.cs` calls `RawInputListener.SetMouseListening(false)`, and the pump takes the mouse usage alone away from Windows (`RIDEV_REMOVE`), so a moving mouse no longer wakes it. The HID usages stay registered. So does the keyboard usage, except while a window gives this PC's keyboard to the PC it shows and while a handheld's button is learned. Windows passes PadForge's keyboard hook over while a window of PadForge's own is in front and Raw Input reads the keyboards, so for that time the keyboards are the hook's alone. The mice are still listed from `GetRawInputDeviceList`, so the device lists see them come and go. Every reader outside the mappings (the window, a program or plugin session, a recording, the On-Screen Keyboard, a global macro) counts as a read. On a resume every mouse's buttons are let go, then the buttons held at that moment are read once (`SeedHeldButtons`) and set on the merged mouse, and on the mouse itself when Raw Input lists one mouse. With two or more mice no one mouse is given them, so a button held through a resume reads up on its mouse until it is pressed again. The buttons PadForge's own output holds are left out of the seed.
 
 **Async enumeration**: Keyboard, mouse, and Consumer Control discovery runs on a `Task.Run` background thread when a Step 1 pass finds a look due (`RawInputLookDue`): after a device change, or on a timer, when a timed look reads the handles first and lists the devices in full only if they moved. The first pass runs synchronously on the poll thread so devices are ready for Step 2. Slow HID enumeration never stalls the poll loop. Results merge into the device list on the next pass after the task completes.
 
-**Mouse path notes:** `lLastX`/`lLastY` are accumulated as relative deltas. For reports whose `usFlags` has `MOUSE_MOVE_ABSOLUTE` (bit 0) set, the `lLastX`/`lLastY` delta is discarded (buttons and wheel in the same report are still consumed): RDP virtual mice, Wacom tablets in absolute mode, and some KVMs deliver 0..65535 absolute coordinates that would inject huge spurious motion into the gamepad-mapping aim and scroll paths. PadForge's mouse-as-source path is delta-only by design. `RI_MOUSE_HWHEEL` (horizontal scroll) is currently dropped. Only `RI_MOUSE_WHEEL` is consumed.
+**Mouse path notes:** `lLastX`/`lLastY` are accumulated as relative deltas. For reports whose `usFlags` has `MOUSE_MOVE_ABSOLUTE` (bit 0) set, the `lLastX`/`lLastY` delta is discarded (buttons and wheel in the same report are still consumed): RDP virtual mice, Wacom tablets in absolute mode, and some KVMs deliver 0..65535 absolute coordinates that would inject huge spurious motion into the gamepad-mapping aim and scroll paths. PadForge's mouse-as-source path is delta-only by design. Both wheels are read, `RI_MOUSE_WHEEL` and `RI_MOUSE_HWHEEL` (horizontal scroll).
 
 ### 5. Precision Touchpad Reader Thread
 
@@ -1614,7 +1637,7 @@ internal bool[] SlotRawHidSurface;               // Raw-HID pipeline (custom axi
 internal MidiSlotConfig[] _midiConfigs;          // Per-slot MIDI configuration
 ```
 
-Pad indices are data identity. A pad's mappings, profile, devices, and settings live at its pad index and never move. Visual position within an HM-backed group (Xbox / PlayStation / Nintendo / Extended) is the kernel-slot anchor: drag-reorder mutates `SettingsManager.SlotOrders` and reroutes the pad-index pointer in `_virtualControllers[]` so the data at the new pad-at-position-V feeds into V's kernel slot. Same-profile reorders pointer-swap. Different-profile positions destroy + recreate. See [Services Layer#slot-reordering](services-layer.md#slot-reordering).
+Pad indices are data identity. A pad's mappings, profile, devices, and settings live at its pad index and never move. Visual position within an HM-backed group (Xbox / PlayStation / Nintendo / Extended) is the kernel-slot anchor: drag-reorder mutates `SettingsManager.SlotOrders` and reroutes the pad-index pointer in `_virtualControllers[]` so the data at the new pad-at-position-V feeds into V's kernel slot. Same-profile reorders pointer-swap, and the motors, the light and the trigger effects a game set move with the controller. Different-profile positions destroy + recreate. See [Services Layer#slot-reordering](services-layer.md#slot-reordering).
 
 ---
 
@@ -1635,4 +1658,4 @@ Pad indices are data identity. A pad's mappings, profile, devices, and settings 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
