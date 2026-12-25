@@ -4,7 +4,7 @@
 
 An analog keyboard measures how far each key travels, where an ordinary keyboard knows only whether a key is down. PadForge reads that depth straight from the keyboard and gives the keyboard its own row on the [Devices](devices.md) page, beside its normal keyboard row. Every key becomes a source you can put on a button, a trigger, or a stick axis of any [slot](controller-slots.md), including an Extended controller with up to 8 axes and 128 buttons.
 
-Your typing is untouched. The normal keyboard row and Windows keep receiving the keys as usual. PadForge reads the depth alongside them.
+Your typing is untouched. The normal keyboard row and Windows keep receiving the keys as usual. PadForge reads the depth alongside them. While [your keyboard works on another PC](remote-play.md#your-keyboard-and-mouse-on-the-other-pc) through Remote Play, every analog key reads released on this PC.
 
 ---
 
@@ -240,4 +240,4 @@ Keyboards that send the 0xA0 depth event without being asked, the MCHOSE Jet 75 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
