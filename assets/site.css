@@ -618,6 +618,16 @@ html:not(.move) .upright { display: none; }
 .tile-web { grid-column: span 5; }
 .tile-profile .shot, .tile-web .shot { width: auto; margin: auto clamp(24px, 2.8vw, 42px) clamp(26px, 3vw, 44px); padding-top: 30px; }
 
+/* The page on a phone: its picture has the shape of the phone's screen. */
+.tile-web .shot-phone { margin-block: auto; padding-block: 28px 34px; }
+.shot-phone img {
+    border: 2px solid transparent;
+    border-radius: 7.2% / 15.6%;
+    padding: 1.3%;
+    background: linear-gradient(#000, #000) padding-box, linear-gradient(150deg, #aab3bf, #4b5563 14%, #20262e 38%, #161b22 66%, #59636f 92%, #a0a9b5) border-box;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.6);
+}
+
 @media (max-width: 900px) {
     .tiles { gap: 14px; }
     .tile { border-radius: 22px; }
