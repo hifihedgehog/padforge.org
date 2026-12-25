@@ -118,7 +118,7 @@ A keyboard can match several routes on metadata, so order matters: the first rou
 | --- | --- | --- | --- | --- |
 | `attackshark-pro` | ATTACK SHARK RY5088 boards, 37 board IDs | VID 3151, FFFF:0002, 65-byte feature, then two matching `8F` board IDs | Feature-report pages `E5 FE 01 page`, 1 ms apart, 150 ms freshness | HallJoy |
 | `halljoy-aula-mini60` | AULA MINI 60 HE, HE Pro, HE MAX | 0C45:8032/80A2/80A1 on FF68:0061, device info with manufacturer 0x0166 | Simulation mode `0x66` on, sample stream, `0x67` off at stop | HallJoy |
-| `halljoy-mad68-a0` | MADLIONS MAD 68 Pro R | 373B:1109, or a "mad68" product with an `A9` acknowledgement | The A0 stream armed with `A8`/`A9` | HallJoy |
+| `halljoy-mad68-a0` | MADLIONS MAD 68 Pro R | 373B:1109, or a "mad68" product with an `A9` acknowledgment | The A0 stream armed with `A8`/`A9` | HallJoy |
 | `halljoy-hex80-0x96` | ATK x QK Hex80 | 373B:1176/1177/1250 on FF60:0061 | `02 96 1C` chunk reads | HallJoy |
 | `halljoy-aula-hero` | AULA HERO84 HE, HERO 68 HE, Air, MINI, WIN 68 HE Ultra, HERO 99 HE | 372E:103E, report 9 both ways, UUID from `82 01` | `94 02` selected-key polling | HallJoy |
 | `halljoy-addressed-ipi` | IPI QBZ75, Aurora 75, QBZ65, AURORA65, AURORA65W, RAIN65, Aurora75 PRO, flash68 | 372E:105C/106C, UUID | The 09 frame, map and calibration reads, `94 02` polling | HallJoy |

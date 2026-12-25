@@ -1793,7 +1793,7 @@ A view with no size yet, or no model, gets the classic camera. The camera follow
 
 ### Model Rotation Transform
 
-`ModelVisual3D.Transform` is one `Transform3DGroup` built in the constructor and mutated afterwards, never replaced. Replacing it would un-wire the yaw and pitch children and break left-drag rotation. Rotation lives here rather than on the camera so lighting stays screen-relative.
+`ModelVisual3D.Transform` is one `Transform3DGroup` built in the constructor and mutated afterward, never replaced. Replacing it would un-wire the yaw and pitch children and break left-drag rotation. Rotation lives here rather than on the camera so lighting stays screen-relative.
 
 Child order matters:
 

@@ -76,7 +76,7 @@ Such a packet has 1,200 bytes at most, the first 22 among them. A longer message
 
 The receive loop hands a `Stream` datagram on before everything else. While this PC watches another one, all other datagrams wait in a queue of 256 for a task of their own, because one rumble write to a Bluetooth pad can take 16 ms.
 
-Kind 12 stays unused. With epoch 1 its first byte is `0xC1`, which the control channel takes for an acknowledgement. See [Remote Play Internals](remote-play-internals.md#over-remote-link).
+Kind 12 stays unused. With epoch 1 its first byte is `0xC1`, which the control channel takes for an acknowledgment. See [Remote Play Internals](remote-play-internals.md#over-remote-link).
 
 ### Device-list metadata extension
 

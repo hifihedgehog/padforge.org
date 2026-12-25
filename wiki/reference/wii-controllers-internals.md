@@ -299,7 +299,7 @@ The work runs on a background thread through `Task.Run` and checks `_disposed` e
 
 ## SDL3-fork hidapi_wii fixes
 
-*The `hidapi_wii` fixes the bundled `SDL3.dll` carries beyond the upstream driver. Non-exhaustive: the MotionPlus and D-pad fixes are catalogued elsewhere.*
+*The `hidapi_wii` fixes the bundled `SDL3.dll` carries beyond the upstream driver. Non-exhaustive: the MotionPlus and D-pad fixes are cataloged elsewhere.*
 
 Driving a Bluetooth Wii controller on Windows 8 and later relies on several fixes in PadForge's SDL3 fork, all shipped in the bundled `SDL3.dll`. These three cover pairing and connect stability:
 

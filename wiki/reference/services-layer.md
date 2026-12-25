@@ -213,26 +213,18 @@ graph TB
 
 ## Architecture Overview
 
-```
-+-------------------+     30Hz Timer      +-------------------+
-|   InputManager    | ==================> |   InputService    |
-|  (background,     |   reads engine      |  (UI thread,      |
-|   ~1000Hz poll)   |   state arrays      |   30Hz timer)     |
-+-------------------+                     +---------+---------+
-        ^                                           |
-        |  writes PadSettings,                      | pushes to ViewModels
-        |  slot types, macro snapshots              v
-+-------------------+                     +-------------------+
-| SettingsManager   |                     |   MainViewModel   |
-|  (static, shared) | <================= |   PadViewModels   |
-+-------------------+                     |   DashboardVM     |
-        ^                                 |   DevicesVM       |
-        |                                 |   SettingsVM      |
-        |                                 +-------------------+
-+-------------------+
-| SettingsService   |
-|  (XML load/save)  |
-+-------------------+
+```mermaid
+flowchart LR
+    Engine["InputManager<br/>background thread<br/>polls at about 1000 Hz"]
+    Input["InputService<br/>UI thread<br/>30 Hz timer"]
+    Store["SettingsManager<br/>static, shared"]
+    Models["MainViewModel<br/>PadViewModels<br/>DashboardVM<br/>DevicesVM<br/>SettingsVM"]
+    File["SettingsService<br/>XML load and save"]
+    Engine -->|"engine state arrays"| Input
+    Input -->|"pushes to ViewModels"| Models
+    Models --> Store
+    File --> Store
+    Store -->|"PadSettings, slot types,<br/>macro snapshots"| Engine
 ```
 
 ### Data flow
@@ -1579,39 +1571,31 @@ Stores reference to MainViewModel.
 
 ### Recording Flow
 
-```
-User clicks Record
-       |
-StartRecording(mapping, padIndex)
-       |
-       v
-Capture baseline state per listened device (clone of CustomInputState)
-       |
-       v
-Start 30Hz DispatcherTimer (PollTick)
-       |
-       v   [each tick]
-PollTick:
-  1. Check timeout (10 seconds)
-  2. Read current state (clone)
-  3. Motion Gyro / Motion Accelerometer row: DetectMotion only -> CompleteRecordingWithDescriptor
-  4. Wait-for-release phase (if neutralizeBaseline)
-  5. Touchpad click, then voice phrases   -> CompleteRecordingWithDescriptor
-     (a microphone or Twitch Chat row prefers the phrase's or word's own button)
-  6. Check buttons (instant detection)
-  7. Check POV hats (instant detection)
-  8. Analog keys past the recording depth (#468) -> CompleteRecordingWithDescriptor
-  9. Touchpad gestures                    -> CompleteRecordingWithDescriptor
-  10. MIDI notes / CC / pitch bend        -> CompleteRecordingWithDescriptor
-  11. Check axes (3-cycle hold confirmation)
-       |
-       v   [on detection]
-CompleteRecording:
-  1. Build descriptor string ("Button 0", "Axis 1", "POV 0 Up")
-  2. Auto-detect inversion based on movement direction + target type
-  3. Call mapping.LoadDescriptor(descriptor)
-  4. Raise RecordingCompleted event
-```
+<div class="pf-flow" markdown>
+
+1. **The user clicks Record**
+2. `StartRecording(mapping, padIndex)`
+3. Capture the baseline state per listened device (a clone of `CustomInputState`)
+4. Start the 30 Hz `DispatcherTimer` (`PollTick`)
+5. **`PollTick`**, each tick:
+    1. Check the timeout (10 seconds)
+    2. Read the current state (clone)
+    3. Motion Gyro or Motion Accelerometer row: `DetectMotion` only → `CompleteRecordingWithDescriptor`
+    4. Wait-for-release phase (if `neutralizeBaseline`)
+    5. Touchpad click, then voice phrases → `CompleteRecordingWithDescriptor`. A microphone or Twitch Chat row prefers the phrase's or word's own button
+    6. Check buttons (instant detection)
+    7. Check POV hats (instant detection)
+    8. Analog keys past the recording depth (#468) → `CompleteRecordingWithDescriptor`
+    9. Touchpad gestures → `CompleteRecordingWithDescriptor`
+    10. MIDI notes, CC and pitch bend → `CompleteRecordingWithDescriptor`
+    11. Check axes (3-cycle hold confirmation)
+6. **`CompleteRecording`**, on detection:
+    1. Build the descriptor string ("Button 0", "Axis 1", "POV 0 Up")
+    2. Auto-detect inversion based on movement direction and target type
+    3. Call `mapping.LoadDescriptor(descriptor)`
+    4. Raise the `RecordingCompleted` event
+
+</div>
 
 Two private completion paths exist. `CompleteRecording(MapType type, int index, string povDirection, bool axisPositive = false, Guid winningDevice = default)` builds a descriptor from a numbered input. `CompleteRecordingWithDescriptor(string descriptor, Guid winningDevice = default)` takes an already-shaped descriptor and is how the touchpad-click, voice-phrase, touchpad-gesture and MIDI families finish. Param recordings (Up / Down / Modifier) take every on/off input above, MIDI notes, encoder detents and CCs included, and skip MIDI pitch bend and the axis block. A button pressure row (discussion #476) skips every button-class capture (`_analogOnly`), so a press records the analog read. Its modifier and Up and Down fields are still buttons. A stick ring or a touchpad finger ring is a key too, and it is picked from the list, because a recording sees a push to the rim as its axis.
 
@@ -2117,7 +2101,7 @@ The deadzone-shape and gyro-engage folds are inline in the method body, not extr
 
 Outer range is folded only when no stick geometry is stamped. With a geometry stamp present, `FoldStickGeometry` folds the outer range itself and clears all three fields as a unit, so the two paths never both write it.
 
-The gyro engage mode is derived rather than copied: Toggle wins, else `ReleaseToEngage` when the invert stamp is set, else Hold. It runs only when the target `PadSetting` has no engage button yet, and it forces `GyroAimEngageDeviceGuid` to the empty string, so the engage source stays device-agnostic. The stamps clear unconditionally afterwards, making a second call a no-op.
+The gyro engage mode is derived rather than copied: Toggle wins, else `ReleaseToEngage` when the invert stamp is set, else Hold. It runs only when the target `PadSetting` has no engage button yet, and it forces `GyroAimEngageDeviceGuid` to the empty string, so the engage source stays device-agnostic. The stamps clear unconditionally afterward, making a second call a no-op.
 
 `ParamFlickRotationOffsetDeg` needs no fold. It lives on the flick stick row's `MappingSource`, `SourceKindRuntime` reads it there, and the Flick Stick card seeds its Rotation Offset slider from that source (`SettingsService.LoadFlickStickCard`), so an import's value shows and edits on the card.
 

@@ -387,7 +387,7 @@ PadForge blocks four driver uninstalls until you clear what still depends on the
 - **SteamVR** stays locked while any VR controller exists. Delete those controllers or switch them to another type first.
 - **BthPS3** waits while a PlayStation controller is connected over Bluetooth. Turn the controller off, then try again. Its drivers stay while DsHidMini is installed, since DsHidMini needs them.
 
-The HidHide, MIDI and SteamVR guards read the controllers you have saved rather than what the engine is currently running, so they hold with the engine stopped, which is when most people go tidying up drivers. Switching a controller's type releases the old type's driver and locks the new one straight away.
+The HidHide, MIDI and SteamVR guards read the controllers you have saved rather than what the engine is currently running, so they hold with the engine stopped, which is when most people go tidying up drivers. Switching a controller's type releases the old type's driver and locks the new one right away.
 
 ### The SteamVR row
 
