@@ -8,8 +8,8 @@ scheme. This script finds the blocks in wiki/ and wiki-embedded/, draws those
 that have no drawing yet and writes them to tools/diagrams/<key>.svg, where
 tools/docs_hooks.py takes them from. Drawings nothing names any more go. A
 diagram that the site shows as a map (docs_hooks.py) needs no drawing. One that
-comes out wider than the page is drawn again the other way, and the narrower of
-the two stays.
+comes out wider than the page is drawn again in closer and in turned forms, and
+the first that fits stays, or else the narrowest.
 
 It draws with Microsoft Edge and with Mermaid's ES modules from this PC. The
 copy that comes with Visual Studio Code is found by itself.
@@ -73,7 +73,7 @@ try {
     if (mermaid) break;
   }
   if (!mermaid) throw new Error('no Mermaid among the modules');
-  mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: job.variables, securityLevel: 'loose',
+  mermaid.initialize({ startOnLoad: false, fontSize: 14, theme: 'base', themeVariables: job.variables, securityLevel: 'loose',
     htmlLabels: false, flowchart: { htmlLabels: false, useMaxWidth: false, curve: 'basis', nodeSpacing: 28, rankSpacing: 44, padding: 10, wrappingWidth: 260 },
     sequence: { useMaxWidth: false, mirrorActors: false, actorFontFamily: job.variables.fontFamily, noteFontFamily: job.variables.fontFamily,
       messageFontFamily: job.variables.fontFamily } });
@@ -95,22 +95,29 @@ def blocks():
 
 
 def plain(source: str) -> str:
-    """Without the page's own fills: the drawing takes the site's colors."""
+    """Without the page's own fills: the drawing takes the site's colors. A
+    backslash, which the pages write twice, goes in by its number. Mermaid
+    takes one before an N for a new line, so that N is the Greek letter of the
+    same shape until the drawing is done."""
     lines = [l for l in source.split("\n") if not re.match(r"\s*(?:style|classDef|class|linkStyle)\s", l)]
-    return "\n".join(lines)
+    text = re.sub(r"\\{1,2}", "#92;", "\n".join(lines))
+    return text.replace("#92;N", "#92;\u039d").replace("#92;n", "#92;\u0578")
 
 
-# The room a page has for a drawing, and the direction that takes less of it.
-ROOM = 900
+# The room a page has for a drawing whose letters keep their size.
+ROOM = 745
 ACROSS = re.compile(r"^(\s*(?:graph|flowchart)\s+)(LR|RL|TB|TD|BT)\b", re.M)
 
 
-def turned(source: str):
-    """The same flowchart the other way and with shorter lines, or None."""
+def narrower(source: str) -> list[str]:
+    """The same diagram in forms that take less room, the nearest one first."""
+    if source.lstrip().startswith("sequenceDiagram"):
+        return ['%%{init: {"sequence": {"wrap": true, "width": 130, "actorMargin": ' + gap + '}}}%%\n' + source for gap in ("110", "70")]
     if not ACROSS.search(source):
-        return None
+        return []
     other = ACROSS.sub(lambda m: m.group(1) + ("TB" if m.group(2) in ("LR", "RL") else "LR"), source, count=1)
-    return '%%{init: {"flowchart": {"wrappingWidth": 150}}}%%\n' + other
+    close = '%%{init: {"flowchart": {"wrappingWidth": 215, "nodeSpacing": 14, "rankSpacing": 36, "padding": 8}}}%%\n'
+    return [close + source, '%%{init: {"flowchart": {"wrappingWidth": 215}}}%%\n' + other, close + other]
 
 
 def width(svg) -> float:
@@ -176,10 +183,18 @@ def tokens(svg: str, key: str) -> str:
         r, g, b = (int(color[i:i + 2], 16) for i in (1, 3, 5))
         svg = re.sub(r"rgb\(\s*%d\s*,\s*%d\s*,\s*%d\s*\)" % (r, g, b), token, svg)
     svg = re.sub(r"@keyframes [^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", "", svg)
+    svg = svg.replace("\u039d", "N").replace("\u0578", "n")
     # No shadows: a box is told from its ground by its edge.
     svg = re.sub(r"<defs><filter.*?</filter></defs>", "", svg, flags=re.S)
     svg = re.sub(r"<filter.*?</filter>", "", svg, flags=re.S)
     svg = re.sub(r"filter:[^;}]*;?", "", svg)
+    # A group's name stands in its corner, where no line runs through it.
+    svg = re.sub(r'(<rect [^>]*?x="([\d.\-]+)" y="([\d.\-]+)"[^>]*></rect><g class="cluster-label\s*" transform=")translate\([^)]*\)',
+                 lambda m: "%stranslate(%.1f, %.1f)" % (m.group(1), float(m.group(2)) + 14, float(m.group(3)) + 8), svg)
+    # The words on a line hide the line behind them, and a box has the corner of
+    # the site's small cards.
+    svg = svg.replace(".edgeLabel rect{opacity:0.5;", ".edgeLabel rect{")
+    svg = re.sub(r"(#d\w+) \.node rect,", r"\1 .node rect.basic,\1 rect.actor{rx:8px;ry:8px;}\1 .cluster rect{rx:10px;ry:10px;}\1 .node rect,", svg, count=1)
     box = re.search(r'viewBox="([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+)"', svg)
     width, height = (round(float(n)) for n in box.group(3, 4))
     svg = re.sub(r'(<svg[^>]*?)\s(?:width|height)="[^"]*"', r"\1", svg)
@@ -202,11 +217,14 @@ def draw_missing(everything: bool = False, modules: pathlib.Path | None = None) 
         drawn = draw(todo, pathlib.Path(modules))
         if isinstance(drawn.get("error"), str):
             raise SystemExit(drawn["error"])
-        again = {key: turned(todo[key]) for key, svg in drawn.items() if isinstance(svg, str) and width(svg) > ROOM and turned(todo[key])}
-        if again:
-            for key, svg in draw(again, pathlib.Path(modules)).items():
-                if width(svg) < width(drawn[key]):
-                    drawn[key] = svg
+        wide = [key for key, svg in drawn.items() if isinstance(svg, str) and width(svg) > ROOM]
+        forms = {"%s_%d" % (key, n): form for key in wide for n, form in enumerate(narrower(todo[key]))}
+        if forms:
+            others = draw(forms, pathlib.Path(modules))
+            for key in wide:
+                tried = [drawn[key]] + [others["%s_%d" % (key, n)] for n in range(len(narrower(todo[key])))]
+                tried = [svg for svg in tried if isinstance(svg, str)]
+                drawn[key] = next((svg for svg in tried if width(svg) <= ROOM), min(tried, key=width))
         for key, svg in drawn.items():
             if isinstance(svg, dict):
                 failed += 1

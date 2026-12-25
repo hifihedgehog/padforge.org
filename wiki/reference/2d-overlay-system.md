@@ -7,41 +7,20 @@ PNG overlays on a WPF Canvas show live controller state for Xbox, PlayStation, a
 ## Architecture Overview
 
 ```
-overlay_positions.py          (SVG parsing + alpha-match refinement)
-        |
-        v
-ControllerOverlayLayout.cs   (auto-generated C# layout data)
-        |
-        v
-ControllerModel2DView.xaml.cs (2D PNG overlay view)
-
+overlay_positions.py                       (SVG parsing + alpha-match refinement)
+  → ControllerOverlayLayout.cs             (auto-generated C# layout data)
+      → ControllerModel2DView.xaml.cs      (2D PNG overlay view)
 ExtendedSlotConfig.ComputeAxisLayout()
-        |
-        v
-ControllerSchematicView.xaml.cs (procedural Extended view)
-
+  → ControllerSchematicView.xaml.cs        (procedural Extended view)
 KeyboardKeyItem.BuildLayout()
-        |
-        v
-KBMPreviewView.xaml.cs         (keyboard + mouse view)
-
-MidiSlotConfig (NoteCount, CcCount, ...)
-        |
-        v
-MidiPreviewView.xaml.cs         (piano + CC slider view)
-
+  → KBMPreviewView.xaml.cs                 (keyboard + mouse view)
+MidiSlotConfig                             (NoteCount, CcCount, ...)
+  → MidiPreviewView.xaml.cs                (piano + CC slider view)
 2DModels/VRCONTROLLER/ art + VRPreviewView.Elements
-        |
-        v
-VRPreviewView.xaml.cs           (SteamVR left+right hand pair)
-
+  → VRPreviewView.xaml.cs                  (SteamVR left+right hand pair)
 ControllerOverlayLayout.cs + StagePictures.LayoutOf()
-        |
-        v
-LiveArt.cs                      (the 2D art as layers)
-        |
-        v
-LiveArtStage.cs                 (a Home card's moving 2D picture)
+  → LiveArt.cs                             (the 2D art as layers)
+      → LiveArtStage.cs                    (a Home card's moving 2D picture)
 ```
 
 ### When Each View Is Used
@@ -992,15 +971,17 @@ Clears all widget lists and canvas children, then recreates widgets.
 **Layout flow** (left to right, starting at `x = LayoutPadding`):
 
 ```
-+-- Sticks --+-- Triggers --+-- POVs --+
-|            |               |          |
-| Stick 1    | T1  T2        | D-Pad    |
-| [circle]   | [bar][bar]    | [circle] |
-|            |               |          |
-+---- Buttons (wrapped grid, below main row) ----+
-| [1][2][3][4][5][6][7][8]                        |
-| [9][10][11]...                                  |
-+------------------------------------------------+
+┌─ Sticks ────┬─ Triggers ────┬─ POVs ──────┐
+│             │               │             │
+│  Stick 1    │  T1    T2     │  D-Pad      │
+│  [circle]   │  [bar] [bar]  │  [circle]   │
+│             │               │             │
+├─ Buttons (wrapped grid, below main row) ──┤
+│                                           │
+│  [1] [2] [3] [4] [5] [6] [7] [8]          │
+│  [9] [10] [11] ...                        │
+│                                           │
+└───────────────────────────────────────────┘
 ```
 
 Canvas dimensions fit all widgets plus padding, enabling `Viewbox` auto-scaling.

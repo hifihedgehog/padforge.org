@@ -430,74 +430,44 @@ Runs every ~2s (`EnumerationIntervalMs = 2000`) on the background polling thread
 
 ### Phase 1: Open Newly Connected Joystick Devices
 
-```
-SDL_GetJoysticks() -> uint[] joystickIds
-    |
-    Build HashSet<uint> currentInstanceIds (used by Phase 2 to detect disconnects)
-    |
-    _suppressedSelfVirtualIds.ReleaseLapsed(currentInstanceIds, now)
-    |       (Forgets the IDs rejected on USB/IP ancestry alone that SDL no
-    |        longer lists, and the ones no persona's scope covers any more
-    |        while the device is still in the device tree. The loop below
-    |        opens the second kind again.)
-    |
-    For each instanceId in joystickIds:
-    |       (The SDL3 fork's filter drops HIDMaestro virtuals before
-    |        SDL_GetJoysticks returns. The self-readback guard in step 2b
-    |        catches one that slips past.)
-    |
-    |   1. Is it in _openedSdlInstanceIds?
-    |       YES -> Skip (already open and tracked)
-    |      Is it in _suppressedSelfVirtualIds?
-    |       YES -> Skip (rejected as PadForge's own virtual on an earlier pass)
-    |
-    |   2. new SdlDeviceWrapper().Open(instanceId)
-    |       |
-    |       Open() internally:
-    |       |   SDL_IsGamepad(instanceId)?
-    |       |   |-- YES: SDL_OpenGamepad(instanceId)
-    |       |   |        Joystick = SDL_GetGamepadJoystick(GameController)
-    |       |   |-- NO:  SDL_OpenJoystick(instanceId)
-    |       |
-    |       |   Populate: Name, VID, PID, Path, Serial, Type
-    |       |   RawButtonCount = SDL_GetNumJoystickButtons(Joystick)
-    |       |   RawAxisCount   = SDL_GetNumJoystickAxes(Joystick)
-    |       |   If gamepad: NumAxes=6, NumButtons=22 (0-10 standard + 11-21 SDL extended), NumHats=1
-    |       |               ParseMappedButtonIndices(GameController)
-    |       |               Detect v4 capabilities (rumble triggers, aux accel,
-    |       |               touchpads, Wii IR / Joy-Con cameras, extra generic axes)
-    |       |   Else:       NumAxes/Buttons/Hats from raw joystick
-    |       |   HID name fallback if Name is raw VID/PID
-    |       |   Check rumble via SDL properties system
-    |       |   Enable gyro/accel sensors (gamepad only)
-    |       |   OpenHaptic() for force feedback
-    |       |   Build ProductGuid + InstanceGuid
-    |       |
-    |       Open() failed? -> Dispose wrapper, continue to next
-    |
-    |   2b. Self-readback guard (_suppressedSelfVirtualIds.PassOver): serial starts
-    |       "HM-CTL-", path contains "HIDMAESTRO", or the parent chain reaches the
-    |       usbip-win2 host controller and either passes a USB device named by
-    |       HIDMaestro's own serial or the device has the IDs of a composite
-    |       persona in scope?
-    |       YES -> PassOver logs and records the ID. Dispose wrapper, continue
-    |
-    |   3. FindOrCreateUserDevice(wrapper.InstanceGuid, wrapper.ProductGuid,
-    |                             currentInstanceIds, wrapper.SerialNumber,
-    |                             wrapper.PathInstanceGuid)
-    |       |   Same unit re-identifying inside the disconnect debounce? -> its own row
-    |       |   Exact match by InstanceGuid? -> return existing
-    |       |   Offline row keyed by PathInstanceGuid? -> re-key it to the serial GUID (#562)
-    |       |   Fallback match by ProductGuid (offline device)? -> migrate GUID
-    |       |   No match? -> create new UserDevice
-    |       If the row's InstanceGuid differs (a same-serial twin),
-    |       wrapper.OverrideInstanceGuid(ud.InstanceGuid)
-    |
-    |   4. ud.LoadFromSdlDevice(wrapper)  -- populates UserDevice runtime state
-    |      ud.IsOnline = true
-    |      _openedSdlInstanceIds[wrapper.SdlInstanceId] = wrapper
-    |      changed = true
-```
+<div class="pf-flow" markdown>
+
+1. **`SDL_GetJoysticks()`** → `uint[] joystickIds`
+2. Build `HashSet<uint> currentInstanceIds` (used by Phase 2 to detect disconnects)
+3. `_suppressedSelfVirtualIds.ReleaseLapsed(currentInstanceIds, now)`
+    - Forgets the IDs rejected on USB/IP ancestry alone that SDL no longer lists, and the ones no persona's scope covers any more while the device is still in the device tree. The loop below opens the second kind again
+4. **For each `instanceId` in `joystickIds`**, the steps below. The SDL3 fork's filter drops HIDMaestro virtuals before `SDL_GetJoysticks` returns, and the self-readback guard catches one that slips past
+5. **Known already?**
+    - In `_openedSdlInstanceIds`: skip (already open and tracked)
+    - In `_suppressedSelfVirtualIds`: skip (rejected as PadForge's own virtual on an earlier pass)
+6. **`new SdlDeviceWrapper().Open(instanceId)`**. If it fails: dispose the wrapper, continue to the next ID
+    - `SDL_IsGamepad(instanceId)`: `SDL_OpenGamepad(instanceId)`, and `Joystick = SDL_GetGamepadJoystick(GameController)`. Otherwise `SDL_OpenJoystick(instanceId)`
+    - Populate Name, VID, PID, Path, Serial, Type
+    - `RawButtonCount = SDL_GetNumJoystickButtons(Joystick)`, `RawAxisCount = SDL_GetNumJoystickAxes(Joystick)`
+    - A gamepad: NumAxes = 6, NumButtons = 22 (0-10 standard + 11-21 SDL extended), NumHats = 1, `ParseMappedButtonIndices(GameController)`, and detect v4 capabilities (rumble triggers, aux accel, touchpads, Wii IR / Joy-Con cameras, extra generic axes)
+    - Anything else: NumAxes, NumButtons and NumHats from the raw joystick
+    - HID name fallback if Name is the raw VID/PID
+    - Check rumble via the SDL properties system
+    - Enable gyro and accel sensors (gamepad only)
+    - `OpenHaptic()` for force feedback
+    - Build ProductGuid + InstanceGuid
+7. **Self-readback guard: `_suppressedSelfVirtualIds.PassOver`**. If one of these holds, PassOver logs and records the ID, the wrapper is disposed, and the loop continues
+    - The serial starts "HM-CTL-"
+    - The path contains "HIDMAESTRO"
+    - The parent chain reaches the usbip-win2 host controller, and either passes a USB device named by HIDMaestro's own serial or the device has the IDs of a composite persona in scope
+8. **`FindOrCreateUserDevice(wrapper.InstanceGuid, wrapper.ProductGuid, currentInstanceIds, wrapper.SerialNumber, wrapper.PathInstanceGuid)`**
+    - Same unit re-identifying inside the disconnect debounce: its own row
+    - Exact match by InstanceGuid: return existing
+    - Offline row keyed by PathInstanceGuid: re-key it to the serial GUID (#562)
+    - Fallback match by ProductGuid (offline device): migrate GUID
+    - No match: create a new UserDevice
+    - If the row's InstanceGuid differs (a same-serial twin): `wrapper.OverrideInstanceGuid(ud.InstanceGuid)`
+9. **`ud.LoadFromSdlDevice(wrapper)`**: populates the UserDevice's runtime state
+    - `ud.IsOnline = true`
+    - `_openedSdlInstanceIds[wrapper.SdlInstanceId] = wrapper`
+    - `changed = true`
+
+</div>
 
 **Why instance IDs, not GUIDs:** `_openedSdlInstanceIds` uses SDL instance IDs (`uint`) because serial-based GUIDs (Bluetooth devices) are unavailable until the device is opened. Instance IDs are assigned at connection time and unique per session.
 
@@ -687,44 +657,27 @@ private void CloseInternal()
 
 Decision tree determining whether a device uses simple rumble (`SDL_RumbleJoystick`), haptic effects (`SDL_RunHapticEffect`), or neither. Decided once at open time and stored in `HapticStrategy`.
 
-```
-OpenHaptic()
-    |
-    SDL_OpenHapticFromJoystick(Joystick)
-    |-- Failed (null)? -> return (no haptic support, use simple rumble if HasRumble)
-    |
-    features = SDL_GetHapticFeatures(haptic)
-    |-- features == 0? -> Close haptic, return (empty feature set)
-    |
-    HasRumble AND (features & SDL_HAPTIC_LEFTRIGHT)?
-    |-- YES: Close haptic, return
-    |        Rationale: Simple rumble via SDL_RumbleJoystick is more reliable
-    |        for gamepads than haptic LeftRight effects. Haptic is only needed
-    |        for devices where simple rumble doesn't work.
-    |
-    |-- NO: Keep haptic open. Store Haptic, HapticFeatures, then
-            |
-            NumHapticAxes = SDL_GetNumHapticAxes(haptic)
-            |   1 axis -> wheels (constant/periodic forces on the steering axis)
-            |   2+ axes -> joysticks, gamepads (polar direction)
-            |
-            Pick best strategy:
-            |
-            (features & SDL_HAPTIC_LEFTRIGHT)?
-            |-- YES: HapticStrategy = LeftRight (best. Independent L/R motors)
-            |
-            (features & SDL_HAPTIC_SINE)?
-            |-- YES: HapticStrategy = Sine (good. Periodic vibration)
-            |
-            (features & SDL_HAPTIC_CONSTANT)?
-            |-- YES: HapticStrategy = Constant (acceptable. Steady force)
-            |
-            None of the above?
-            |-- Close haptic, clear Haptic + HapticFeatures, return
-            |
-            (features & SDL_HAPTIC_GAIN)?
-            |-- YES: SDL_SetHapticGain(haptic, 100) -- maximize gain
-```
+<div class="pf-flow" markdown>
+
+1. **`SDL_OpenHapticFromJoystick(Joystick)`**
+    - Failed (null): return. No haptic support, use simple rumble if `HasRumble`
+2. **`features = SDL_GetHapticFeatures(haptic)`**
+    - `features == 0`: close haptic, return (empty feature set)
+3. **`HasRumble` and `features & SDL_HAPTIC_LEFTRIGHT`?**
+    - Yes: close haptic, return. Simple rumble via `SDL_RumbleJoystick` is more reliable for gamepads than haptic LeftRight effects. Haptic is only needed for devices where simple rumble doesn't work
+    - No: keep haptic open. Store `Haptic` and `HapticFeatures`
+4. **`NumHapticAxes = SDL_GetNumHapticAxes(haptic)`**
+    - 1 axis: wheels (constant and periodic forces on the steering axis)
+    - 2 or more axes: joysticks, gamepads (polar direction)
+5. **Pick the best strategy**, the first that holds:
+    1. `features & SDL_HAPTIC_LEFTRIGHT`: `HapticStrategy = LeftRight` (best, independent L/R motors)
+    2. `features & SDL_HAPTIC_SINE`: `HapticStrategy = Sine` (good, periodic vibration)
+    3. `features & SDL_HAPTIC_CONSTANT`: `HapticStrategy = Constant` (acceptable, steady force)
+    4. None of them: close haptic, clear `Haptic` and `HapticFeatures`, return
+6. **`features & SDL_HAPTIC_GAIN`?**
+    - Yes: `SDL_SetHapticGain(haptic, 100)`: maximize gain
+
+</div>
 
 | Priority | Feature Flag | Strategy | Typical Devices |
 |----------|-------------|----------|-----------------|
@@ -1108,12 +1061,12 @@ public bool StopRumble()  // SetRumble(0, 0, 0)
 
 `ForceFeedbackState` tracks last motor values sent. `SetRumble()` is only called when values change:
 
-```
-Frame 1: combinedL=30000, combinedR=20000 -> SetRumble(30000, 20000) -- sent
-Frame 2: combinedL=30000, combinedR=20000 -> no-op (same values)
-Frame 3: combinedL=30000, combinedR=0     -> SetRumble(30000, 0)    -- sent (highFreq changed)
-Frame 4: combinedL=0,     combinedR=0     -> StopRumble()           -- sent (both zero)
-```
+| Frame | `combinedL` | `combinedR` | Call | Sent |
+|---|---|---|---|---|
+| 1 | 30000 | 20000 | `SetRumble(30000, 20000)` | Yes |
+| 2 | 30000 | 20000 | None | No, the same values |
+| 3 | 30000 | 0 | `SetRumble(30000, 0)` | Yes, the second motor changed |
+| 4 | 0 | 0 | `StopRumble()` | Yes, both are zero |
 
 SDL skips a repeated level before the driver as well (`SDL_RumbleJoystick`'s duplicate check), so the check saves the call and SDL's joystick lock, not a motor restart.
 

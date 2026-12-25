@@ -390,13 +390,14 @@ a.pf-switch__part:hover { color: var(--pf-text-1); }
 .md-search-result__meta { color: var(--pf-text-2); font-size: 0.65rem; border-bottom: 1px solid var(--pf-line-soft); }
 .md-search-result__item { box-shadow: 0 -1px var(--pf-line-soft); }
 .md-search-result__article { padding-top: 0.15rem; padding-bottom: 0.15rem; }
+.md-search-result__article--document:has(> h1:only-of-type:last-child) { padding-bottom: 0; }
 .md-search-result__link:hover, .md-search-result__link:focus,
 .md-search-result__more > summary:hover > div, .md-search-result__more > summary:focus > div { background-color: var(--pf-raised); }
 .md-search-result__more[open] > summary { background-color: var(--pf-card); }
 .md-search-result .md-typeset { color: var(--pf-text-2); font-size: 0.65rem; line-height: 1.5; }
 .md-search-result .md-typeset h1, .md-search-result .md-typeset h2 { font-family: var(--md-text-font-family); font-weight: 600; letter-spacing: 0; color: var(--pf-text-1); }
-.md-search-result .md-typeset h1 { font-size: 0.8rem; margin: 0.5rem 0; }
-.md-search-result .md-typeset h2 { font-size: 0.7rem; margin: 0.35rem 0; }
+.md-search-result .md-typeset h1 { font-size: 0.8rem; margin: 0.5rem 0 0.2rem; }
+.md-search-result .md-typeset h2 { font-size: 0.7rem; margin: 0.2rem 0; }
 .md-search-result .md-typeset p { margin: 0.25rem 0; }
 .md-search-result mark { color: var(--pf-link); text-decoration: none; }
 .md-search-result__terms { font-style: normal; }
@@ -404,6 +405,11 @@ a.pf-switch__part:hover { color: var(--pf-text-1); }
 /* Two lines of a match are enough to choose by. */
 .md-search-result__article p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .md-search-result__article p ~ p { display: none; }
+/* The same words in the other product's documentation. */
+.pf-search-other { display: block; padding: 0.6rem 1.1rem 0.7rem; border-top: 1px solid var(--pf-line-soft); background: var(--pf-card); font-size: 0.65rem; line-height: 1.5; color: var(--pf-text-2); overflow-wrap: anywhere; }
+.pf-search-other[hidden] { display: none; }
+.pf-search-other:hover, .pf-search-other:focus { background: var(--pf-raised); color: var(--pf-text-1); outline: none; }
+.pf-search-other::after { content: " \2192"; content: " \2192" / ""; }
 
 @media screen and (min-width: 60em) {
   .md-search { position: static; padding: 0; }
@@ -441,10 +447,10 @@ a.pf-switch__part:hover { color: var(--pf-text-1); }
   .md-search__input { font-size: 0.9rem; color: var(--pf-text-1); outline: none; }
   [dir=ltr] .md-search__input, [dir=ltr] .md-search__suggest { padding-left: 2.6rem; padding-right: 2.4rem; font-size: 0.9rem; }
   [data-md-toggle=search]:checked ~ .md-header .md-search__input::placeholder { color: var(--pf-placeholder); }
-  .md-search__icon[for=__search] { top: 0.75rem; }
+  .md-search__icon[for=__search] { top: 0.85rem; }
   [dir=ltr] .md-search__icon[for=__search] { left: 0.9rem; }
   .md-search__input + .md-search__icon { color: var(--pf-text-2); }
-  .md-search__options { top: 0.75rem; }
+  .md-search__options { top: 0.8rem; }
   .md-search__output {
     top: 2.8rem;
     border: 1px solid var(--pf-card-edge);
@@ -649,7 +655,7 @@ a.pf-switch__part:hover { color: var(--pf-text-1); }
 .md-content__inner > * { max-width: var(--pf-column); }
 /* Words keep to the column. A picture, a table, a drawing and code take the
    room beside it. */
-.md-content__inner > :is(.pf-figure, .pf-video, .pf-table-frame, .pf-diagram, .pf-map, .highlight, .tabbed-set) { max-width: 100%; }
+.md-content__inner > :is(.pf-figure, .pf-video, .pf-table-frame, .pf-diagram, .pf-map, .pf-tree, .pf-flow, .highlight, .tabbed-set) { max-width: 100%; }
 
 .md-typeset { font-size: 0.85rem; line-height: 1.62; }
 .md-typeset p { margin: 0 0 1em; text-wrap: pretty; }
@@ -750,27 +756,71 @@ a.pf-switch__part:hover { color: var(--pf-text-1); }
 /* ---- Code: a card, the code face kept ---- */
 
 .md-typeset code { font-size: 0.86em; border-radius: 5px; padding: 0.1em 0.35em; }
+/* Light letters on a dark ground look heavier than they are. */
+[data-md-color-scheme="slate"] .md-typeset code { font-weight: 340; }
+[data-md-color-scheme="slate"] .md-typeset :is(strong, h1, h2, h3, h4, h5, h6, th) code { font-weight: 600; }
 /* Joints where a long name may break. A wide page needs them for the longest
    names of a table only. In a table a name never breaks elsewhere. */
-@media screen and (min-width: 45em) { .md-typeset :is(code:not(.pf-long), h1, h2, h3, h4, h5, h6) wbr { display: none; } }
-.md-typeset pre { margin: 1.2em 0; line-height: 1.55; }
-.md-typeset pre > code {
-  font-size: 0.7rem;
-  padding: 0.8rem 1rem;
-  border-radius: 12px;
-  border: 1px solid var(--pf-card-edge);
-}
+@media screen and (min-width: 45em) { .md-typeset :is(code:not(.pf-long, .pf-tree *), h1, h2, h3, h4, h5, h6) wbr { display: none; } }
+/* The card is around the lines, so the edge that says there is more fades the
+   lines and not the card. */
+.md-typeset pre { margin: 1.2em 0; line-height: 1.55; overflow: hidden; border: 1px solid var(--pf-card-edge); border-radius: 12px; background: var(--pf-well); }
+.md-typeset pre > code { font-size: 0.7rem; padding: 0.8rem 1rem; border-radius: 0; background: none; }
 .md-typeset .highlight { margin: 1.2em 0; }
 .md-typeset .highlight > pre { margin: 0; }
 .highlight span.filename { margin-top: 0; font-family: var(--md-text-font-family); font-size: 0.7rem; font-weight: 600; border: 1px solid var(--pf-card-edge); border-bottom: 0; border-radius: 12px 12px 0 0; }
+.md-typeset .highlight span.filename + pre { border-radius: 0 0 12px 12px; }
 .md-code__nav { background: none; top: 0.45rem; right: 0.5rem; padding: 0; }
 :hover > .md-code__nav { background: none; }
 .md-code__button { width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: 0.4rem; color: var(--pf-text-3); background: var(--pf-well); }
 .md-code__button:hover { color: var(--pf-text-1); background: var(--pf-raised); }
 @media screen and (max-width: 44.984375em) {
   .md-content__inner > .highlight { margin: 1.2em 0; }
-  .md-content__inner > .highlight > pre > code { border-radius: 12px; }
+  .md-content__inner > .highlight > pre > code { border-radius: 0; }
 }
+
+/* A drawing made of characters keeps its lines whole: the type shrinks to the
+   room there is, down to 11px, and from there it scrolls. --wide is its widest
+   line in letters. The lines stand as close as the font has them, so that an
+   upright line goes through. */
+.pf-drawing { container-type: inline-size; }
+.pf-drawing .md-code__nav { display: none; }
+.md-typeset .pf-drawing pre { line-height: 1.17; }
+.md-typeset .pf-drawing pre > code { font-size: clamp(0.55rem, (100cqw - 2rem - 2px) / (var(--wide) * 0.6), 0.7rem); }
+
+/* ---- Trees and flows: the card of the code, words that wrap ---- */
+
+.md-typeset .pf-tree, .md-typeset .pf-flow { margin: 1.2em 0; border: 1px solid var(--pf-card-edge); border-radius: 12px; background: var(--pf-well); }
+
+/* A tree: every name on its branch, the notes in a column of their own, on a
+   narrow page under the name. --name is the width of the names in letters. */
+.md-typeset .pf-tree { container-type: inline-size; padding: 0.7rem 1rem 0.75rem; font-size: 0.7rem; line-height: 1.45; }
+.md-typeset .pf-tree ul { margin: 0; padding: 0; list-style: none; }
+.md-typeset .pf-tree ul ul { margin-left: 0.35rem; padding-left: 0.95rem; }
+.md-typeset .pf-tree li { position: relative; margin: 0 !important; }
+.md-typeset .pf-tree ul ul > li::before { content: ""; position: absolute; left: -0.95rem; top: 0; width: 0.6rem; height: 0.68rem; border: solid var(--pf-line); border-width: 0 0 1px 1px; border-bottom-left-radius: 4px; }
+.md-typeset .pf-tree ul ul > li:not(:last-child)::after { content: ""; position: absolute; left: -0.95rem; top: 0; bottom: 0; border-left: 1px solid var(--pf-line); }
+.md-typeset .pf-tree__row { padding: 0.17rem 0; }
+.md-typeset .pf-tree code { padding: 0; background: none; color: var(--pf-text-1); font-size: 0.68rem; overflow-wrap: anywhere; word-break: normal; }
+.md-typeset .pf-tree li:has(> ul) > .pf-tree__row > code { font-weight: 600; }
+.md-typeset .pf-tree__row > span { display: block; color: var(--pf-text-2); }
+@container (min-width: 32rem) {
+  .md-typeset .pf-tree__row:has(> span) { display: grid; grid-template-columns: minmax(0, 1fr) calc(100cqw - 2rem - var(--name) * 0.41rem); gap: 0 1rem; align-items: baseline; }
+}
+
+/* A flow: the stages on one line that runs down, an arrow into each. */
+.md-typeset .pf-flow { padding: 1rem 1.2rem 0.4rem; font-size: 0.76rem; line-height: 1.55; }
+.md-typeset .pf-flow ol.pf-flow__steps { margin: 0; padding: 0; list-style: none; }
+.md-typeset .pf-flow code { padding: 0; background: none; }
+.md-typeset .pf-flow__steps > li { position: relative; margin: 0 !important; padding: 0 0 0.75rem 1.5rem; }
+.md-typeset .pf-flow__steps > li::before { content: ""; position: absolute; left: 0; top: 0.34rem; width: 0.5rem; height: 0.5rem; box-sizing: border-box; border: 2px solid var(--pf-text-3); border-radius: 50%; }
+.md-typeset .pf-flow__steps > li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 1.05rem; bottom: -0.22rem; width: 0.5rem; background: var(--pf-line); -webkit-mask: var(--pf-way) bottom / 0.5rem 0.4rem no-repeat, linear-gradient(#000, #000) center / 1px 100% no-repeat; mask: var(--pf-way) bottom / 0.5rem 0.4rem no-repeat, linear-gradient(#000, #000) center / 1px 100% no-repeat; }
+.md-typeset .pf-flow__steps > li > :is(ul, ol) { margin: 0.2rem 0 0; color: var(--pf-text-2); }
+.md-typeset .pf-flow__steps > li > p { margin: 0 0 0.2rem; }
+.md-typeset .pf-flow :is(ul, ol) { margin-bottom: 0; }
+.md-typeset .pf-flow li li { margin-bottom: 0.15em !important; }
+.md-typeset .pf-flow li li > :is(ul, ol) { margin-top: 0.1rem; }
+:root { --pf-way: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 8"><path d="M1 1.500 5 6.500 9 1.500" fill="none" stroke="black" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></svg>'); }
 
 /* ---- Tables: rows between lines, no box ---- */
 
@@ -920,11 +970,11 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
 .md-typeset .pf-video { width: 100%; margin: 1.8em 0; }
 .md-typeset .pf-video video { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--pf-card-edge); background: #000; }
 
-/* Drawings of how parts fit together. On a phone they keep a size that can be
-   read, and the frame scrolls. */
+/* Drawings of how parts fit together, --wide pixels wide. One shrinks to the
+   room there is, down to four fifths of its size, and from there the frame
+   scrolls. */
 .md-typeset .pf-diagram { margin: 1.8em 0; padding: 1.4rem 1rem; border: 1px solid var(--pf-card-edge); border-radius: 12px; background: var(--pf-card); overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--pf-line) transparent; text-align: center; }
-.md-typeset .pf-diagram svg { display: inline-block; max-width: 100%; height: auto; }
-@media screen and (max-width: 44.984375em) { .md-typeset .pf-diagram svg { min-width: min(100%, 36rem); max-width: 48rem; } }
+.md-typeset .pf-diagram svg { display: inline-block; max-width: none; vertical-align: top; width: min(var(--wide) * 1px, max(100%, var(--wide) * 0.8px)); height: auto; }
 
 /* A drawing with too many parts for one is a map: a band for each group, its
    name beside its parts, and links from a part to those it works with. */

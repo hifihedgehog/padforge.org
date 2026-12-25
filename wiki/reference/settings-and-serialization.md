@@ -2899,79 +2899,51 @@ Re-automaps all devices assigned to a slot for the given output type. Called whe
 
 `SettingsService.MarkDirty()` starts a 250 ms `DispatcherTimer` that it never restarts (#331, two-tier autosave). Every tick pushes the ViewModels into the PadSettings and the slot MappingSets, so the engine sees a change within about 250 ms with no serialization and no disk write. Once 2 s have passed with no further `MarkDirty()` (`PersistQuietMs`), the timer stops and runs the full `Save()` then `SaveToFile(filePath)`:
 
-```
-User action (slider drag, mapping change, etc.)
-    |
-    v
-SettingsService.MarkDirty()  (or MarkViewStateDirty() for a card opened or folded)
-    |-- Ignored while MirrorOnly() runs a reload on the calling thread
-    |-- Sets IsDirty = true, and _onlyViewStateIsDirty while nothing but
-    |   interface state waits
-    |-- Sets SettingsViewModel.HasUnsavedChanges = true unless only
-    |   interface state waits
-    |-- Records _lastDirtyTickMs
-    |-- Starts the 250ms DispatcherTimer if it is not already running (never restarts it)
-    |
-    ... every 250ms tick: Tier 1, UpdatePadSettingsFromViewModels() +
-    ...   PushUiExtraSourcesIntoSlotMappingSets(), engine-visible, no disk ...
-    ... tick sees 2 s of quiet since the last MarkDirty (PersistQuietMs) ...
-    |
-    v
-Timer stops -> Tier 2: Save() -> SaveToFile(filePath)
-    |
-    v  Step 1: UpdatePadSettingsFromViewModels()
-    |  Returns at once while a profile swap is in flight (VmMappingsStale).
-    |  Runs PushUiExtraSourcesIntoSlotMappingSets(), then for each PadViewModel (slot 0-15):
-    |    - LegacyBaseMappingProjection.Write(): the slot's Base-layer rows
-    |      projected into every assigned device's layerless descriptor fields
-    |    - Find the selected device's UserSetting for this slot
-    |    - Write the ViewModel tuning back to that PadSetting: force feedback,
-    |      impulse and trigger rumble, gyro, audio rumble, steering feedback,
-    |      trigger routing, deadzones (X/Y), anti-deadzones (X/Y), linear,
-    |      sensitivity curves, max ranges (pos + neg), center offsets,
-    |      boundary maps, trigger deadzones, anti-deadzones and max ranges
-    |    - Write raw-surface stick/trigger settings for indices 2+ via SetRawMapping()
-    |
-    v  Step 2: Flush dictionaries and recompute checksums
-    |  For each UserSetting's PadSetting:
-    |    - FlushRawMappings() -- dict -> RawMappingEntries[]
-    |    - FlushMidiMappings() -- dict -> MidiMappingEntries[]
-    |    - FlushKbmMappings() -- dict -> KbmMappingEntries[]
-    |    - FlushVrMappings() -- dict -> VrMappingEntries[]
-    |    - FlushMappingDeadZones() / FlushMappingBidirectional()
-    |    - UpdateChecksum() -- recompute MD5 from all properties
-    |    - Sync: us.PadSettingChecksum = ps.PadSettingChecksum
-    |
-    v  Step 3: UpdateActiveProfileSnapshot()
-    |  If a named profile is active, write current runtime state back to it:
-    |    entries, PadSettings (deep cloned + deduplicated), MappingSets,
-    |    slot topology and orders, the config bags, macros, server and
-    |    overlay settings (see Profile Snapshot Mechanism)
-    |
-    v  Step 4: Collect data under SyncRoot locks
-    |    data.Devices = UserDevices.Items.ToArray()
-    |    data.Settings = UserSettings.Items.ToArray()
-    |    data.PadSettings = unique PadSettings (deduplicated by checksum via HashSet)
-    |
-    v  Step 5: Build DTOs
-    |    PushUiExtraSourcesIntoSlotMappingSets(), then
-    |    data.SlotMappingSets = SettingsManager.SlotMappingSets
-    |    data.AppSettings = BuildAppSettings()  -- from SettingsViewModel
-    |    data.Macros = BuildMacroData()  -- from all PadViewModels
-    |    data.Profiles = SettingsManager.Profiles.ToArray()  -- only when any exist
-    |    data.ControllerDatabase = ControllerDatabaseSection.Compose(...)  -- (6.1.0, #600)
-    |      null, and so left out of the file, when there is no section
-    |
-    v  Step 6: XmlSafeText.Serialize into a byte buffer, then WriteWhole():
-    |    the bytes go to PadForge.xml.tmp beside the file, flushed to disk,
-    |    and File.Replace swaps it in (up to 5 tries 50 ms apart), so a
-    |    serializer failure, a killed process or a full disk leaves the
-    |    previous file intact (#53). An I/O failure there falls back to
-    |    File.WriteAllBytes
-    |
-    v  Step 7: IsDirty = false, HasUnsavedChanges = false, status line
-         (no status line for an autosave of interface state alone)
-```
+<div class="pf-flow" markdown>
+
+1. **User action** (slider drag, mapping change and so on)
+2. **`SettingsService.MarkDirty()`**, or `MarkViewStateDirty()` for a card opened or folded
+    - Ignored while `MirrorOnly()` runs a reload on the calling thread
+    - Sets `IsDirty = true`, and `_onlyViewStateIsDirty` while nothing but interface state waits
+    - Sets `SettingsViewModel.HasUnsavedChanges = true` unless only interface state waits
+    - Records `_lastDirtyTickMs`
+    - Starts the 250 ms `DispatcherTimer` if it is not already running (never restarts it)
+3. **Every 250 ms tick: tier 1**
+    - `UpdatePadSettingsFromViewModels()` + `PushUiExtraSourcesIntoSlotMappingSets()`, engine-visible, no disk
+4. **A tick sees 2 s of quiet** since the last `MarkDirty` (`PersistQuietMs`): the timer stops, **tier 2**
+    - `Save()` → `SaveToFile(filePath)`
+5. **Step 1: `UpdatePadSettingsFromViewModels()`**
+    - Returns at once while a profile swap is in flight (`VmMappingsStale`)
+    - Runs `PushUiExtraSourcesIntoSlotMappingSets()`, then for each PadViewModel (slot 0-15):
+        - `LegacyBaseMappingProjection.Write()`: the slot's Base-layer rows projected into every assigned device's layerless descriptor fields
+        - Find the selected device's UserSetting for this slot
+        - Write the ViewModel tuning back to that PadSetting: force feedback, impulse and trigger rumble, gyro, audio rumble, steering feedback, trigger routing, deadzones (X/Y), anti-deadzones (X/Y), linear, sensitivity curves, max ranges (pos + neg), center offsets, boundary maps, trigger deadzones, anti-deadzones and max ranges
+        - Write raw-surface stick and trigger settings for indices 2+ via `SetRawMapping()`
+6. **Step 2: flush dictionaries and recompute checksums**, for each UserSetting's PadSetting
+    - `FlushRawMappings()`: dict → `RawMappingEntries[]`
+    - `FlushMidiMappings()`: dict → `MidiMappingEntries[]`
+    - `FlushKbmMappings()`: dict → `KbmMappingEntries[]`
+    - `FlushVrMappings()`: dict → `VrMappingEntries[]`
+    - `FlushMappingDeadZones()` / `FlushMappingBidirectional()`
+    - `UpdateChecksum()`: recompute MD5 from all properties
+    - Sync: `us.PadSettingChecksum = ps.PadSettingChecksum`
+7. **Step 3: `UpdateActiveProfileSnapshot()`**
+    - If a named profile is active, write current runtime state back to it: entries, PadSettings (deep cloned + deduplicated), MappingSets, slot topology and orders, the config bags, macros, server and overlay settings (see Profile Snapshot Mechanism)
+8. **Step 4: collect data under SyncRoot locks**
+    - `data.Devices = UserDevices.Items.ToArray()`
+    - `data.Settings = UserSettings.Items.ToArray()`
+    - `data.PadSettings` = unique PadSettings (deduplicated by checksum via HashSet)
+9. **Step 5: build DTOs**
+    - `PushUiExtraSourcesIntoSlotMappingSets()`, then `data.SlotMappingSets = SettingsManager.SlotMappingSets`
+    - `data.AppSettings = BuildAppSettings()`, from SettingsViewModel
+    - `data.Macros = BuildMacroData()`, from all PadViewModels
+    - `data.Profiles = SettingsManager.Profiles.ToArray()`, only when any exist
+    - `data.ControllerDatabase = ControllerDatabaseSection.Compose(...)` (6.1.0, #600): null, and so left out of the file, when there is no section
+10. **Step 6: `XmlSafeText.Serialize`** into a byte buffer, then `WriteWhole()`
+    - The bytes go to `PadForge.xml.tmp` beside the file, flushed to disk, and `File.Replace` swaps it in (up to 5 tries 50 ms apart), so a serializer failure, a killed process or a full disk leaves the previous file intact (#53). An I/O failure there falls back to `File.WriteAllBytes`
+11. **Step 7: `IsDirty = false`**, `HasUnsavedChanges = false`, status line (no status line for an autosave of interface state alone)
+
+</div>
 
 (6.0.0) Two entry points narrow what counts as a change. `MarkViewStateDirty()` marks interface state, a card opened further or folded back (`CardFoldState`, saved as `AppSettings.OpenCards`). It rides the same timer, but while nothing else waits the Settings page shows no Unsaved Changes line and the autosave raises no saved message. A setting that changes before that save makes it an ordinary one. `MirrorOnly(Action reload)` runs a reload that copies stored state into a view, the rows a controller's page shows when it opens, and for the length of the call ignores every mark made on the calling thread, so opening a page writes nothing. A mark another thread makes meanwhile still counts.
 
@@ -2981,125 +2953,63 @@ The autosave tick raises `AutoSaved` after `Save()` returns. A direct `Save()` c
 
 `SettingsService.LoadFromFile(string filePath)`:
 
-```
-LoadFromFile(filePath)
-    |
-    v  Step 1: XmlSerializer.Deserialize(stream) -> SettingsFileData
-    |  Then MigrateLegacySchema() (PlayStationConfigs spellings, since
-    |  6.0.0 the pre-6 polling interval turned into a rate, and since
-    |  6.1.0 a missing Controllers overlay switch inferred from the other
-    |  overlays, on AppSettings, every profile and the default snapshot,
-    |  plus on AppSettings alone the old External Control switch turned
-    |  into Automation), then
-    |  FoldCarriedGyroStamps() (6.0.0: a slot's carried Workshop gyro stamps
-    |  onto the devices already assigned there), then (6.1.0, #600)
-    |  LoadControllerDatabase(data.ControllerDatabase, data.Profiles), and a
-    |  legacy "Button 11" TouchpadClick becomes "Touchpad 0 Click" on
-    |  PadSettings paired with a touchpad device
-    |
-    v  Step 2: Populate UserDevices
-    |  Lock UserDevices.SyncRoot, clear, add the devices from XML
-    |  deduplicated by InstanceGuid (richest record wins), carrying a live
-    |  record's runtime state onto its loaded twin. HidHideEnabled is
-    |  cleared on a row with no Hide from Games (HidHide) switch (the Test
-    |  Controller, a replay, a web controller, a program's device)
-    |
-    v  Step 3: Populate UserSettings with PadSetting cloning
-    |  Lock UserSettings.SyncRoot, clear, then for each UserSetting:
-    |    - Find matching PadSetting by PadSettingChecksum
-    |    - CLONE it via CloneDeep() (critical: prevents shared mutation)
-    |    - SetPadSetting(clone) on the UserSetting
-    |    - Add to UserSettings.Items
-    |
-    v  Step 4: Purge orphaned UserSettings
-    |  RemoveAll(IsEmptyLegacyOrphan) -- MapTo < 0 AND no PadSetting.
-    |  A parked row that still carries a PadSetting is kept: ApplyProfile
-    |  parks unassigned devices that way (#404). Then (6.1.0, #600)
-    |  DropUnassignedProgramDevices(): a program's device nobody assigned
-    |  leaves with its program, so none piles up in the file
-    |
-    v  Step 4b: LoadOrMigrateSlotMappingSets(data.SlotMappingSets)
-    |  A persisted set with authored content loads after SanitizeMappingSet,
-    |  which drops duplicate sources and every empty row except motion and
-    |  NoInherit rows. A slot the file left empty is rebuilt from the
-    |  legacy PadSetting fields
-    |
-    v  Step 4c: Remote Play's devices, the end of its pause, the PCs that
-    |  were watched from here and the outputs that are still muted, from the
-    |  file alone, so an undo never brings a device back, and before the
-    |  switch, so a blocked device is refused from the first moment
-    |
-    v  Step 5: LoadAppSettings(data.AppSettings) -- ORDER MATTERS
-    |  a. Load scalar settings (AutoStartEngine, MinimizeToTray, etc.).
-    |     PollingRateHz 0 loads as InputManager.DefaultPollingRateHz (1000),
-    |     and CardFoldState.Load(OpenCards) restores the open cards
-    |  b. SetLanguageFromCode(appSettings.Language)
-    |  c. Sync EnableAutoProfileSwitching, then (6.1.0, #600) AutomationLevel
-    |     before EnableAutomation, so the switch turns the host on at the
-    |     file's level, EnablePlugins and the plugins, then ActiveProfileId
-    |  d. Load SlotCreated[] (MUST be before OutputType!)
-    |     - If null: AutoCreateSlotsFromExistingAssignments()
-    |  e. Load SlotEnabled[] (defaults to all-true on null)
-    |  f. Load SlotControllerTypes[] (only for created slots)
-    |  g. ApplyExtendedConfigs(), ApplyDeviceSlotConfigs(), ApplyMidiConfigs(), ApplyKbmConfigs()
-    |  h. Load DSU/web server settings
-    |  i. Load the overlay switches and (6.1.0, #599) the Touch Controller:
-    |     the switch and pad of the profile in force at the save, the
-    |     app-wide settings, and TouchControllerPads.Load(Pads), which brings
-    |     each pad inside TouchControllerPadRules
-    |  Then (6.1.0, #600) the allowed programs, Reach PadForge From the Web
-    |  and the answer devices load from the file alone
-    |  (AutomationConsent, WebAccessStore, WebAnswer), so an undo that puts
-    |  app settings back never brings back a program the user removed
-    |
-    v  Step 6: LoadPadSettings(data.Settings, data.PadSettings)
-    |  For each UserSetting, first device per slot only:
-    |    - Load force feedback settings to PadViewModel
-    |    - Load deadzones (X/Y), call MigrateAntiDeadZones()
-    |    - Load sensitivity curves, max ranges, call MigrateMaxRangeDirections()
-    |    - Load center offsets, trigger settings
-    |    - SyncAllConfigItemsFromVm()
-    |    - Load raw-surface stick/trigger settings for indices 2+
-    |      (RawStick{N}Dz*, RawTrigger{N}Dz, ... from the raw dictionary)
-    |    - InputService.RefreshMappingsToViewModel(padVm) -- mapping rows
-    |      read from SlotMappingSets, NOT from the legacy per-device
-    |      PadSetting descriptor fields (those are stale whenever a row's
-    |      primary lives on a device other than the selected one)
-    |
-    v  Step 7: LoadProfiles(data.Profiles, data.AppSettings)
-    |  Always includes built-in "Default" profile at top
-    |  Add all serialized profiles
-    |  If a named profile was active at shutdown:
-    |    - Restore PendingDefaultSnapshot from appSettings.DefaultProfileSnapshot
-    |    - Apply the named profile's topology (SlotCreated, SlotEnabled, types)
-    |    - Apply the named profile's Extended, per-device, MIDI and KB+M configs,
-    |      gestures, server and overlay settings, and service-toggle opinions
-    |
-    v  Step 8: LoadMacros(data.Macros)
-    |  Clear all pad macros, reconstruct from serialized data. Runs after
-    |  LoadProfiles: it drops every macro on an uncreated slot, so it must
-    |  see the active profile's topology, or a named profile's macros on a
-    |  slot only that profile owns are lost (discussion #467)
-    |
-    v  Step 9: MaskMappingSetsForUncreatedSlots(), then EnsureMotionRowsForAllSlots()
-    |  Authored sets at uncreated slot indices are replaced with empty ones,
-    |  judged against the topology LoadProfiles left. Then motion rows are
-    |  backfilled for motion-capable slots, and RebuildGridsWhereMotionChanged
-    |  rebuilds the grid of each slot that gained a source
-    |
-    v  Step 9b: FillDualShock3Pressure(data) (6.1.0)
-    |  A file or profile from before HIDMaestro 2.4.1 has its plain
-    |  DualShock 3 (SIXAXIS) slots' ten pressure fields filled once, in the
-    |  live slots, every stored profile and the Default snapshot, after
-    |  LoadProfiles for the reason the ghost guard gives. A slot whose pad
-    |  has no saved record to fill from is marked DualShock3PressureOwed
-    |
-    v  Step 10: PeripheralSwitchMigration.Run (#494)
-    |  The retired Chroma, LIGHTSYNC and Sensa switches become vendor-row
-    |  assignments, against the topology LoadProfiles left. A change sets
-    |  _peripheralSwitchesMigratedOnLoad, and Initialize() / Reload() mark
-    |  the file dirty after their own clear, so the result is saved once
-```
+<div class="pf-flow" markdown>
+
+1. **Step 1: `XmlSerializer.Deserialize(stream)`** → `SettingsFileData`
+    - `MigrateLegacySchema()`: PlayStationConfigs spellings, since 6.0.0 the pre-6 polling interval turned into a rate, and since 6.1.0 a missing Controllers overlay switch inferred from the other overlays, on AppSettings, every profile and the default snapshot, plus on AppSettings alone the old External Control switch turned into Automation
+    - `FoldCarriedGyroStamps()` (6.0.0): a slot's carried Workshop gyro stamps onto the devices already assigned there
+    - `LoadControllerDatabase(data.ControllerDatabase, data.Profiles)` (6.1.0, #600), and a legacy "Button 11" TouchpadClick becomes "Touchpad 0 Click" on PadSettings paired with a touchpad device
+2. **Step 2: populate UserDevices**
+    - Lock `UserDevices.SyncRoot`, clear, add the devices from XML deduplicated by InstanceGuid (richest record wins), carrying a live record's runtime state onto its loaded twin
+    - `HidHideEnabled` is cleared on a row with no Hide from Games (HidHide) switch (the Test Controller, a replay, a web controller, a program's device)
+3. **Step 3: populate UserSettings with PadSetting cloning**. Lock `UserSettings.SyncRoot`, clear, then for each UserSetting:
+    - Find the matching PadSetting by PadSettingChecksum
+    - **Clone** it via `CloneDeep()` (critical: prevents shared mutation)
+    - `SetPadSetting(clone)` on the UserSetting
+    - Add to `UserSettings.Items`
+4. **Step 4: purge orphaned UserSettings**
+    - `RemoveAll(IsEmptyLegacyOrphan)`: MapTo < 0 and no PadSetting. A parked row that still carries a PadSetting is kept: ApplyProfile parks unassigned devices that way (#404)
+    - `DropUnassignedProgramDevices()` (6.1.0, #600): a program's device nobody assigned leaves with its program, so none piles up in the file
+5. **Step 4b: `LoadOrMigrateSlotMappingSets(data.SlotMappingSets)`**
+    - A persisted set with authored content loads after `SanitizeMappingSet`, which drops duplicate sources and every empty row except motion and NoInherit rows. A slot the file left empty is rebuilt from the legacy PadSetting fields
+6. **Step 4c: Remote Play's devices**, the end of its pause, the PCs that were watched from here and the outputs that are still muted
+    - From the file alone, so an undo never brings a device back, and before the switch, so a blocked device is refused from the first moment
+7. **Step 5: `LoadAppSettings(data.AppSettings)`**, where the order matters
+    1. Load scalar settings (AutoStartEngine, MinimizeToTray and so on). PollingRateHz 0 loads as `InputManager.DefaultPollingRateHz` (1000), and `CardFoldState.Load(OpenCards)` restores the open cards
+    2. `SetLanguageFromCode(appSettings.Language)`
+    3. Sync EnableAutoProfileSwitching, then (6.1.0, #600) AutomationLevel before EnableAutomation, so the switch turns the host on at the file's level, EnablePlugins and the plugins, then ActiveProfileId
+    4. Load `SlotCreated[]` (must be before OutputType). If null: `AutoCreateSlotsFromExistingAssignments()`
+    5. Load `SlotEnabled[]` (defaults to all-true on null)
+    6. Load `SlotControllerTypes[]` (only for created slots)
+    7. `ApplyExtendedConfigs()`, `ApplyDeviceSlotConfigs()`, `ApplyMidiConfigs()`, `ApplyKbmConfigs()`
+    8. Load DSU and web server settings
+    9. Load the overlay switches and (6.1.0, #599) the Touch Controller: the switch and pad of the profile in force at the save, the app-wide settings, and `TouchControllerPads.Load(Pads)`, which brings each pad inside `TouchControllerPadRules`
+    10. Then (6.1.0, #600) the allowed programs, Reach PadForge From the Web and the answer devices load from the file alone (AutomationConsent, WebAccessStore, WebAnswer), so an undo that puts app settings back never brings back a program the user removed
+8. **Step 6: `LoadPadSettings(data.Settings, data.PadSettings)`**, for each UserSetting, first device per slot only
+    - Load force feedback settings to PadViewModel
+    - Load deadzones (X/Y), call `MigrateAntiDeadZones()`
+    - Load sensitivity curves, max ranges, call `MigrateMaxRangeDirections()`
+    - Load center offsets, trigger settings
+    - `SyncAllConfigItemsFromVm()`
+    - Load raw-surface stick and trigger settings for indices 2+ (`RawStick{N}Dz*`, `RawTrigger{N}Dz`, ... from the raw dictionary)
+    - `InputService.RefreshMappingsToViewModel(padVm)`: mapping rows read from SlotMappingSets, **not** from the legacy per-device PadSetting descriptor fields (those are stale whenever a row's primary lives on a device other than the selected one)
+9. **Step 7: `LoadProfiles(data.Profiles, data.AppSettings)`**
+    - Always includes the built-in "Default" profile at the top
+    - Add all serialized profiles
+    - If a named profile was active at shutdown:
+        - Restore PendingDefaultSnapshot from `appSettings.DefaultProfileSnapshot`
+        - Apply the named profile's topology (SlotCreated, SlotEnabled, types)
+        - Apply the named profile's Extended, per-device, MIDI and KB+M configs, gestures, server and overlay settings, and service-toggle opinions
+10. **Step 8: `LoadMacros(data.Macros)`**
+    - Clear all pad macros, reconstruct from serialized data. Runs after LoadProfiles: it drops every macro on an uncreated slot, so it must see the active profile's topology, or a named profile's macros on a slot only that profile owns are lost (discussion #467)
+11. **Step 9: `MaskMappingSetsForUncreatedSlots()`**, then `EnsureMotionRowsForAllSlots()`
+    - Authored sets at uncreated slot indices are replaced with empty ones, judged against the topology LoadProfiles left. Then motion rows are backfilled for motion-capable slots, and `RebuildGridsWhereMotionChanged` rebuilds the grid of each slot that gained a source
+12. **Step 9b: `FillDualShock3Pressure(data)`** (6.1.0)
+    - A file or profile from before HIDMaestro 2.4.1 has its plain DualShock 3 (SIXAXIS) slots' ten pressure fields filled once, in the live slots, every stored profile and the Default snapshot, after LoadProfiles for the reason the ghost guard gives. A slot whose pad has no saved record to fill from is marked DualShock3PressureOwed
+13. **Step 10: `PeripheralSwitchMigration.Run`** (#494)
+    - The retired Chroma, LIGHTSYNC and Sensa switches become vendor-row assignments, against the topology LoadProfiles left. A change sets `_peripheralSwitchesMigratedOnLoad`, and `Initialize()` / `Reload()` mark the file dirty after their own clear, so the result is saved once
+
+</div>
 
 **Critical load order:** `SlotCreated` must load before `OutputType`. Setting `OutputType` fires `PropertyChanged` which calls `RefreshNavControllerItems()` which reads `SlotCreated[]`. Wrong order causes a double-rebuild crash.
 
@@ -3109,14 +3019,13 @@ LoadFromFile(filePath)
 
 Two-tier autosave via `DispatcherTimer` (#331). `MarkDirty()` starts a 250 ms timer and deliberately never restarts it: a restart on every change would starve tier 1 for as long as the user keeps dragging. Each tick pushes the ViewModel values into the PadSettings and the slot MappingSets (`UpdatePadSettingsFromViewModels()` + `PushUiExtraSourcesIntoSlotMappingSets()`), direct property writes the engine reads immediately, with no serialization and no disk. The push never creates a `MotionGyro` or `MotionAccel` row for a grid entry that has no source and no `NoInherit` flag (discussion #446). An empty motion row is how a user switches that channel off, so only a row the user emptied reads as off, and a grid saved before any device reached the slot leaves the motion auto-map free to fill the channel on the next assignment. The full `Save()` and the `AutoSaved` event run only after 2 s with no `MarkDirty()` (`PersistQuietMs = 2000`), so an editing burst costs one disk write instead of one per adjustment. Direct `Save()` callers (`OnClosing`, profile operations) stay synchronous:
 
-```
-MarkDirty() called  -->  start 250ms timer (if not running)
-MarkDirty() called  -->  timer keeps ticking, no restart
-...250ms tick...    -->  Tier 1: push ViewModels into PadSettings + MappingSets
-...250ms tick...    -->  Tier 1 again, still dirty, not yet 2 s quiet
-...2 s with no MarkDirty...
-Tick                -->  timer stops  -->  Tier 2: Save()  -->  AutoSaved event
-```
+| What happens | What the timer does |
+|---|---|
+| `MarkDirty()` is called | It starts, if it is not running (250 ms) |
+| `MarkDirty()` is called again | It keeps ticking, no restart |
+| A 250 ms tick | Tier 1: push ViewModels into PadSettings + MappingSets |
+| The next 250 ms tick | Tier 1 again: still dirty, not yet 2 s quiet |
+| A tick after 2 s with no `MarkDirty()` | It stops. Tier 2: `Save()`, then the `AutoSaved` event |
 
 ---
 

@@ -29,6 +29,11 @@ on the way:
   diagrams       A mermaid block shows its drawing from tools/diagrams. One with
                  many parts in several groups would be too wide to read. It
                  becomes a map: a band for each group, a card for each part.
+  trees          A tree or a file list written as text becomes a list that fits
+                 any window, each note beside its name (docs_trees.py). Other
+                 text drawings shrink to the room they have, then scroll.
+  flows          A numbered list in <div class="pf-flow" markdown> is a flow: its
+                 stages stand on one line that runs down.
   cards          A list in <div class="pf-cards" markdown> becomes cards. The
                  picture of a card is cut from the file it names. A picture
                  of padforge.org itself (/assets/...) brings the sizes that
@@ -38,6 +43,8 @@ on the way:
                  build in any folder holds together.
   comments       A writer's marks (<!-- ... -->) stay in the source.
   the switch     Each page knows its counterpart in the other product.
+  search         The index is read when somebody searches, not on every page
+                 (assets/javascripts/search.js).
 
 The drawn sizes of the pictures are kept by content in
 %LOCALAPPDATA%/padforge-docs-cache, outside the repository.
@@ -48,6 +55,7 @@ from __future__ import annotations
 import concurrent.futures
 import hashlib
 import io
+import json
 import logging
 import os
 import pathlib
@@ -56,6 +64,7 @@ import re
 import threading
 from html import escape, unescape
 
+import docs_trees
 import yaml
 from bs4 import BeautifulSoup, Comment, NavigableString
 from mkdocs.exceptions import PluginError
@@ -336,6 +345,7 @@ def on_page_content(html, page, config, files):
     _figures(soup, page, files)
     _diagrams(soup)
     _maps(soup)
+    _text_diagrams(soup)
     _videos(soup)
     _links(soup, page)
     _quotes(soup)
@@ -343,6 +353,7 @@ def on_page_content(html, page, config, files):
     _tables(soup)
     _long_names(soup)
     _long_labels(page)
+    _less_to_search(soup, page)
     html = soup.decode(formatter="minimal")
     return DRAWING.sub(lambda match: (DIAGRAMS / (match.group(1) + ".svg")).read_text(encoding="utf-8").strip(), html)
 
@@ -565,9 +576,10 @@ def _tables(soup):
 
 # From this length on a name in code may break, behind a point, a slash or a
 # line, and between its words where a part is still that long. The columns of a
-# table are narrower than a line of text.
+# table are narrower than a line of text. A mark at the start of a word, and a
+# short ending such as .cs, stay where they are.
 LONG_CODE, LONG_IN_TABLE = 24, 17
-JOINTS = re.compile(r"(?<=[/\\._:(])(?=[^/\\._:()])(?!\w{1,4}$)|(?<=\w)(?=<\w)")
+JOINTS = re.compile(r"(?<=[^\s(\[][/\\._:(])(?=[^/\\._:()])(?!\w{1,4}\W*$)|(?<=\w)(?=<\w)")
 HUMPS = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=\w[A-Z])(?=[A-Z][a-z])")
 
 
@@ -583,7 +595,7 @@ def _pieces(text, longest=LONG_CODE):
     """The same for a text of several words."""
     parts = [""]
     for word in re.split(r"(?<=\s)", text):
-        first, *rest = _parts(word, longest)
+        first, *rest = _parts(word, longest) if len(word) >= LONG_IN_TABLE else [word]
         parts[-1] += first
         parts += rest
     return parts
@@ -632,6 +644,43 @@ def _long_labels(page):
         item.title = re.sub(r"[^\s<>&;]{%d,}" % LONG_CODE, lambda m: "<wbr>".join(_parts(m.group(0))), item.title)
 
 
+# ---- Search ----------------------------------------------------------------
+
+THEME_WORKER = re.compile(r'("search": "[^"]*assets/javascripts/)(workers/search\.[0-9a-f]+\.min\.js)"')
+
+
+def _less_to_search(soup, page):
+    """The reference of the Windows site is three quarters of its text. Of its
+    tables a search reads the names, of its code nothing: the pages say in words
+    what both hold. The search plugin takes the mark out again."""
+    if _state["product"] == "windows" and page.file.src_uri.startswith("reference/"):
+        for part in soup.select("td:not(:first-child), div.highlight, .pf-tree__row > span"):
+            part["data-search-exclude"] = "true"
+
+
+def _own_worker(output):
+    script = ROOT / "wiki" / "overrides" / "assets" / "javascripts" / "search.js"
+    return THEME_WORKER.sub(lambda m: '%ssearch.js?v=%s&worker=%s"' % (m.group(1), _digest(script.read_bytes()), m.group(2)), output)
+
+
+def on_post_page(output, page, config):
+    return _own_worker(output)
+
+
+def on_post_template(output, template_name, config):
+    return _own_worker(output)
+
+
+def on_post_build(config):
+    """The theme loads search_index.json with every page. It finds no pages in
+    it: they lie in pages.json, for search.js."""
+    folder = pathlib.Path(config.site_dir) / "search"
+    index = json.loads((folder / "search_index.json").read_text(encoding="utf-8"))
+    for name, docs in (("pages.json", index["docs"]), ("search_index.json", [])):
+        text = json.dumps({"config": index["config"], "docs": docs}, ensure_ascii=False, separators=(",", ":"))
+        (folder / name).write_text(text, encoding="utf-8", newline="\n")
+
+
 # A drawing goes in as it is written, after the page: an HTML parser would
 # lower the case of SVG's names.
 DRAWING = re.compile("@@diagram:([0-9a-f]+)@@")
@@ -639,8 +688,12 @@ DRAWING = re.compile("@@diagram:([0-9a-f]+)@@")
 
 def _diagrams(soup):
     for place in soup.select("div.pf-diagram[data-key]"):
-        place.string = "@@diagram:%s@@" % place["data-key"]
+        key = place["data-key"]
+        place.string = "@@diagram:%s@@" % key
         del place["data-key"]
+        size = re.match(r'<svg width="(\d+)"', (DIAGRAMS / (key + ".svg")).read_text(encoding="utf-8"))
+        if size:
+            place["style"] = "--wide: " + size.group(1)
         place["data-search-exclude"] = ""
 
 
@@ -775,6 +828,53 @@ def _maps(soup):
                         if words:
                             way.append(" ")
                             add(way, "small", "(%s)" % _words(words))
+
+
+# ---- Trees, flows and text drawings ----------------------------------------
+
+DRAWN = re.compile(r"[\u2500-\u257f\u2190-\u21ff]|--+[+>]|\+--|^\s*[|v^]\s*$", re.M)
+
+
+def _text_diagrams(soup):
+    for steps in soup.select("div.pf-flow > ol"):
+        steps["class"] = ["pf-flow__steps"]
+    for block in soup.select("div.highlight"):
+        language = [name for name in block["class"] if name.startswith("language-")]
+        if language not in ([], ["language-text"]):
+            continue
+        text = block.get_text().strip("\n")
+        roots = docs_trees.read(text)
+        if roots:
+            block.replace_with(_tree(soup, roots))
+        elif DRAWN.search(text) and "\n" in text:
+            block["class"].append("pf-drawing")
+            block["style"] = "--wide: %d" % max(len(line.rstrip()) for line in text.split("\n"))
+
+
+def _tree(soup, roots):
+    def branch(nodes):
+        rows = soup.new_tag("ul")
+        for node in nodes:
+            item, row = soup.new_tag("li"), soup.new_tag("div", attrs={"class": "pf-tree__row"})
+            name = soup.new_tag("code")
+            _jointed(soup, name, _pieces(node.name))
+            row.append(name)
+            if node.note:
+                note = soup.new_tag("span")
+                _jointed(soup, note, _pieces(_turn(node.note)))
+                row.extend([" ", note])
+            item.append(row)
+            if node.children:
+                item.append(branch(node.children))
+            rows.append(item)
+        return rows
+
+    tree = soup.new_tag("div", attrs={"class": "pf-tree"})
+    names = docs_trees.name_width(roots)
+    if names:
+        tree["style"] = "--name: %d" % names
+    tree.append(branch(roots))
+    return tree
 
 
 def _videos(soup):

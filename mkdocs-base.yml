@@ -13,6 +13,9 @@ theme:
   # The header, the navigation, the article's foot, the site's foot and the
   # script of both sites. The style sheet is wiki/stylesheets/extra.css.
   custom_dir: wiki/overrides
+  # English, in the documentation's own words where they differ from the theme's
+  # (wiki/overrides/partials/languages/padforge.html).
+  language: padforge
   logo: assets/images/mark.png
   favicon: assets/images/mark.png
   # No web font: the docs use the system's Segoe UI Variable, as the app
@@ -88,9 +91,11 @@ hooks:
 
 plugins:
   - search:
-      # An apostrophe parts two words, straight or curly, so "what's" typed
-      # on any keyboard finds the page's own.
-      separator: "[\\s\\-'’]+"
+      # Words end at a blank, a line, a mark, a bracket, a quote or a slash, and
+      # at a dot that has no number behind it. So "SubmitState" is found where
+      # the page has `slot.SubmitState(state)`, and "what's" with either
+      # apostrophe. search.js parts the question at the same marks.
+      separator: "[\\s\\-,:;!?=()\\[\\]{}\"“”'’`/\\\\]+|\\.(?!\\d)"
 
 markdown_extensions:
   - admonition
@@ -105,6 +110,9 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.highlight:
       anchor_linenums: true
+      # The block says its language, so that tools/docs_hooks.py knows a drawing
+      # from code.
+      pygments_lang_class: true
   - pymdownx.inlinehilite
   - pymdownx.tabbed:
       alternate_style: true

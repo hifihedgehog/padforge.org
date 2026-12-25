@@ -1306,97 +1306,67 @@ Remote Play has threads only while a device watches: one for each display it cap
 
 Physical controller to game:
 
-```
-Physical Controller (USB/Bluetooth)
-  │
-  ▼
-SDL3.dll (HID / XInput / HIDAPI backend)
-  │
-  ▼
-Step 1: UpdateDevices()
-  │  SDL_GetJoysticks() → open new devices → SdlDeviceWrapper
-  │  HIDMaestro virtuals are already filtered upstream by the SDL3 fork
-  │  (HID paths) and the OpenXInput fork (XInput slots), with a
-  │  self-readback guard behind both
-  │  Update UserDevices collection (add new, mark disconnected)
-  │
-  ▼
-Step 2: UpdateInputStates()
-  │  For each online device:
-  │    SdlDeviceWrapper.GetCurrentState() → CustomInputState
-  │    Store as UserDevice.InputState (atomic swap)
-  │  Apply force feedback: VibrationStates[] + AudioBass → physical rumble
-  │
-  ▼
-Step 3: UpdateOutputStates()
-  │  For each UserSetting (device → slot binding):
-  │    Evaluate the slot's MappingSet rows (PadSetting descriptors when the set is empty)
-  │    Apply per-mapping deadzones (activation threshold per mapping row)
-  │    Apply global deadzones, sensitivity curves, inversion, range clamping
-  │    CustomInputState → per-device OutputState (Gamepad struct)
-  │
-  ▼
-Step 4: CombineOutputStates()
-  │  For each slot (0–15):
-  │    Merge all device OutputStates mapped to this slot
-  │    Axes: max absolute value wins
-  │    Buttons: OR (any device pressing = pressed)
-  │    Also produces RawHidState, MidiRawState, KbmRawState, VrRawState
-  │
-  ▼
-Step 4b: EvaluateMacros()
-  │  For each slot with macros:
-  │    Check triggers against CombinedOutputStates
-  │    Execute actions: button overrides, axis overrides, volume OSD, toggle
-  │    Modify CombinedOutputStates in-place
-  │
-  ▼
-Step 5: UpdateVirtualDevices()
-  │  For each created slot:
-  │    Create/destroy IVirtualController if type changed or slot toggled
-  │      (HM lifecycle dispatched to thread pool, see [HIDMaestro Deep Dive](hidmaestro-deep-dive.md))
-  │    Submit CombinedOutputStates[i] → virtual controller
-  │    Xbox / PlayStation / Nintendo / Extended: HMaestroVirtualController
-  │      → HMController.SubmitState (gamepad path)
-  │      → SubmitRawHidState → HMController.SubmitState (raw-HID surface: Extended custom layouts + Nintendo)
-  │      → HMController.SubmitRawReport (Sony Report 0x01 passthrough on DS4 / DualSense)
-  │    VR: HMaestroVRController → HMVRController (both SteamVR hands from one slot)
-  │    KBM: SendInput() → Win32 keyboard/mouse events
-  │    MIDI: Windows MIDI Services → virtual MIDI port, or WinMM → the port the slot picked
-  │
-  ▼
-Step 6: PublishSteeringAngles()
-  │  Pack CombinedOutputStates[i] → _steeringAngleFrames[i] (Xbox / PlayStation slots)
-  │  (Read by the next pass's Step 2 for Steering Angle Rumble.
-  │   The UI timer reads CombinedOutputStates[] itself at 30 Hz)
-  │
-  ▼
-Game reads virtual controller via XInput / DirectInput / SDL / raw HID
-```
+<div class="pf-flow" markdown>
+
+1. **Physical controller** (USB or Bluetooth)
+2. **`SDL3.dll`** (HID, XInput or HIDAPI backend)
+3. **Step 1: `UpdateDevices()`**
+    - `SDL_GetJoysticks()` → open new devices → `SdlDeviceWrapper`
+    - HIDMaestro virtuals are already filtered upstream by the SDL3 fork (HID paths) and the OpenXInput fork (XInput slots), with a self-readback guard behind both
+    - Update the `UserDevices` collection (add new, mark disconnected)
+4. **Step 2: `UpdateInputStates()`**
+    - For each online device: `SdlDeviceWrapper.GetCurrentState()` → `CustomInputState`, stored as `UserDevice.InputState` (atomic swap)
+    - Apply force feedback: `VibrationStates[]` + `AudioBass` → physical rumble
+5. **Step 3: `UpdateOutputStates()`**, for each `UserSetting` (device → slot binding)
+    - Evaluate the slot's MappingSet rows (PadSetting descriptors when the set is empty)
+    - Apply per-mapping deadzones (activation threshold per mapping row)
+    - Apply global deadzones, sensitivity curves, inversion, range clamping
+    - `CustomInputState` → per-device `OutputState` (`Gamepad` struct)
+6. **Step 4: `CombineOutputStates()`**, for each slot (0–15)
+    - Merge all device OutputStates mapped to this slot
+    - Axes: max absolute value wins
+    - Buttons: OR (any device pressing = pressed)
+    - Also produces `RawHidState`, `MidiRawState`, `KbmRawState`, `VrRawState`
+7. **Step 4b: `EvaluateMacros()`**, for each slot with macros
+    - Check triggers against `CombinedOutputStates`
+    - Execute actions: button overrides, axis overrides, volume OSD, toggle
+    - Modify `CombinedOutputStates` in-place
+8. **Step 5: `UpdateVirtualDevices()`**, for each created slot
+    - Create or destroy the `IVirtualController` if the type changed or the slot was toggled (HM lifecycle dispatched to the thread pool, see [HIDMaestro Deep Dive](hidmaestro-deep-dive.md))
+    - Submit `CombinedOutputStates[i]` → virtual controller
+    - Xbox / PlayStation / Nintendo / Extended: `HMaestroVirtualController`
+        - → `HMController.SubmitState` (gamepad path)
+        - → `SubmitRawHidState` → `HMController.SubmitState` (raw-HID surface: Extended custom layouts + Nintendo)
+        - → `HMController.SubmitRawReport` (Sony Report 0x01 passthrough on DS4 / DualSense)
+    - VR: `HMaestroVRController` → `HMVRController` (both SteamVR hands from one slot)
+    - KBM: `SendInput()` → Win32 keyboard and mouse events
+    - MIDI: Windows MIDI Services → virtual MIDI port, or WinMM → the port the slot picked
+9. **Step 6: `PublishSteeringAngles()`**
+    - Pack `CombinedOutputStates[i]` → `_steeringAngleFrames[i]` (Xbox / PlayStation slots)
+    - Read by the next pass's Step 2 for Steering Angle Rumble. The UI timer reads `CombinedOutputStates[]` itself at 30 Hz
+10. **The game** reads the virtual controller via XInput, DirectInput, SDL or raw HID
+
+</div>
 
 ### Reverse data flow (game rumble → physical controller)
 
-```
-Game sends rumble via XInput / DirectInput FFB
-  │
-  ▼
-HIDMaestro feedback packet (UMDF2 driver → HMController.OutputReceived)
-  │  HMaestroFfbDecoder parses packet → Vibration / FFB state
-  │  Writes to the controller's own motors, the slot's entry of VibrationStates[]
-  │
-  ▼
-Step 2: ApplyForceFeedback() (engine thread)
-  │  Reads VibrationStates[slot] for each device in that slot
-  │  Merges a DualSense persona's haptics played as audio (max, #522), unless
-  │    the device plays them itself
-  │  Merges with audio-bass rumble (max), macro rumble (max), and Constant Force
-  │  Routes by source-pad VID/PID to the per-family writer:
-  │    Sony (DS4/DualSense) → UserEffectsDispatcher (sole writer, SDL skipped)
-  │    Xbox One+ (One/Elite/Series) → XboxImpulseHidWriter raw HID (sole writer, SDL skipped)
-  │    Haptic mice and keyboards, the Razer Sensa row → PeripheralOutputs level, played by
-  │      the HID++, GameSense, TouchSense or Interhaptics worker (sole writer, SDL skipped, #494)
-  │    Everything else → SDL_RumbleJoystick or SDL haptic effects
-```
+<div class="pf-flow" markdown>
+
+1. **The game** sends rumble via XInput or DirectInput FFB
+2. **HIDMaestro feedback packet** (UMDF2 driver → `HMController.OutputReceived`)
+    - `HMaestroFfbDecoder` parses the packet → Vibration / FFB state
+    - Writes to the controller's own motors, the slot's entry of `VibrationStates[]`
+3. **Step 2: `ApplyForceFeedback()`** (engine thread)
+    - Reads `VibrationStates[slot]` for each device in that slot
+    - Merges a DualSense persona's haptics played as audio (max, #522), unless the device plays them itself
+    - Merges with audio-bass rumble (max), macro rumble (max), and Constant Force
+    - Routes by source-pad VID/PID to the per-family writer:
+        - Sony (DS4/DualSense) → `UserEffectsDispatcher` (sole writer, SDL skipped)
+        - Xbox One+ (One/Elite/Series) → `XboxImpulseHidWriter` raw HID (sole writer, SDL skipped)
+        - Haptic mice and keyboards, the Razer Sensa row → `PeripheralOutputs` level, played by the HID++, GameSense, TouchSense or Interhaptics worker (sole writer, SDL skipped, #494)
+        - Everything else → `SDL_RumbleJoystick` or SDL haptic effects
+
+</div>
 
 Since 4.1.0 the same inbound feedback also feeds the optional Rumble to Audio path (#236): once per tick the poll loop's `UpdateRumbleAudioLane` publishes each slot's packed voice state to `RumbleAudioService`, which renders it as low-frequency tones on the configured audio endpoint (the Bass Shakers group under Rumble & Haptics).
 

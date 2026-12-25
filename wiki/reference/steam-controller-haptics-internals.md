@@ -93,11 +93,13 @@ An input report carrying per-actuator stream state. PadForge does not read it. T
 
 The haptic sink thread ticks at 100 Hz (`TickHz`), 80 frames per tick at the 8 kHz stream rate (`PcmFramesPerTick`). A PCM-capable sink never reads the mono tone chain. It reads the stereo `MacroMixer` through its own chain, built at sink construction:
 
-```
-MacroMixer (48 kHz stereo)
-  -> TritonPcmLowPassProvider (cutoff, default 250 Hz)
-  -> SincResamplingSampleProvider to 8 kHz
-```
+<div class="pf-flow" markdown>
+
+1. `MacroMixer` (48 kHz stereo)
+2. `TritonPcmLowPassProvider` (cutoff, default 250 Hz)
+3. `SincResamplingSampleProvider` to 8 kHz
+
+</div>
 
 Only one chain is ever read at runtime, so the pull model's single-reader rule holds.
 

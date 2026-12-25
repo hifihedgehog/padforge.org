@@ -50,9 +50,9 @@
     openPicture(link);
   });
 
-  /* Tables and drawings: a frame that has more to show can be reached with
-     the keyboard, and its edge says so. */
-  var frames = document.querySelectorAll(".pf-table-frame, .pf-diagram");
+  /* Tables, drawings and code: a frame that has more to show can be reached
+     with the keyboard, and its edge says so. */
+  var frames = document.querySelectorAll(".pf-table-frame, .pf-diagram, .md-typeset pre > code");
   function measure(frame) {
     var room = frame.scrollWidth - frame.clientWidth;
     frame.classList.toggle("pf-more", room > 1 && frame.scrollLeft < room - 1);
@@ -99,13 +99,45 @@
     map.addEventListener("pointerleave", function () { show(null); });
   });
 
+  /* Search: the pages are read once the box has the focus (search.js). A blank
+     and its removal, as two questions, start it. */
+  var query = document.querySelector("[data-md-component=search-query]");
+  var results = document.querySelector("[data-md-component=search-result]");
+  if (query && results) {
+    query.addEventListener("focus", function () {
+      var words = query.value;
+      results.querySelector(".md-search-result__meta").textContent = "Loading the pages";
+      [words + " ", words].forEach(function (text) {
+        query.value = text;
+        query.dispatchEvent(new Event("keyup"));
+      });
+    }, { once: true });
+  }
+
+  /* Under the pages found, the same words lead to the other product's
+     documentation. */
+  var other = document.querySelector("a.pf-switch__part");
+  if (query && results && other) {
+    var way = document.createElement("a");
+    var offer = function () {
+      var words = query.value.trim();
+      way.hidden = !words;
+      way.href = other.href.split("#")[0] + "?q=" + encodeURIComponent(words);
+      way.textContent = "Search the " + other.lastChild.textContent + " docs for \u201c" + words + "\u201d";
+    };
+    way.className = "pf-search-other";
+    results.appendChild(way);
+    ["input", "focus"].forEach(function (name) { query.addEventListener(name, offer); });
+    query.form.addEventListener("reset", function () { way.hidden = true; });
+    offer();
+  }
+
   /* Search: Ctrl+K and Command+K, beside the theme's own slash. */
   document.addEventListener("keydown", function (event) {
     if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "k") {
-      var field = document.querySelector("[data-md-component=search-query]");
-      if (!field) return;
+      if (!query) return;
       event.preventDefault();
-      field.focus();
+      query.focus();
     }
   });
 })();

@@ -1008,9 +1008,13 @@ Grid (ClipToBounds="True")
 
 ### State Machine
 
-```
-Profile name (Duration) → Initializing (polling) → Active (Duration) → Offline (Duration) → hide
-                                                                     └→ hide (none offline)
+```mermaid
+flowchart LR
+    Name["Profile name<br/>Duration"] --> Start["Initializing<br/>polling"]
+    Start --> Active["Active<br/>Duration"]
+    Active -->|"some offline"| Offline["Offline<br/>Duration"]
+    Active -->|"none offline"| Hide["Hidden"]
+    Offline --> Hide
 ```
 
 | Phase | Icon | Text | Timer |

@@ -364,85 +364,42 @@ Background thread entry point, compiled optimized at its first call (`MethodImpl
 
 **Per-pass execution order (active branch):**
 
-```
-PassRateHz()                  -- the set rate, or 1000 while the pick measures: schedule.SetRate(rate),
-  |                              HoldFineClock(rate > 1000),
-  |                              EveryPassFrameGate.Engaged = rate > 1000
-  v
-AdvanceUsioReopen()           -- a pending Namco USIO layout change: the driver hint off before
-  |                              one update and on before the next, so SDL closes the board and
-  |                              opens it in the new layout
-  v
-SDL_UpdateJoysticks()         -- pump SDL event queue                              [PollStep.Sdl]
-  |
-  v
-SourceCoercion.BeginPollFrame(pollRun, shortPassSeconds)
-  |                           -- advance the evaluator poll-frame gate once
-  v (first cycle, every 2 seconds, or a Bliss-Box switch change)
-Step 1: UpdateDevices()       -- enumerate, open/close devices
-  |
-  v
-RetryPendingBlissBoxRows()    -- motor hand-offs a busy gate or a refused SDL stop deferred (#469)
-FlydigiReprobeTick()          -- ask SDL to re-probe an unclaimed Flydigi vendor interface while
-  |                              Flydigi Enhanced Protocol is on (#395)
-RunControllerDatabaseWork()   -- controller database work the interface thread posted (#600)
-  |                                                                                [PollStep.Sweep]
-  v
-Step 2: UpdateInputStates()   -- the read pause, read axes/buttons/POV from SDL, apply FFB
-  |
-  v
-TickRemoteLink(timed: true)   -- CheckReadGateLate(), then RemoteLinkPollTick: fold this poll's fresh
-  |                              snapshots into the #138 per-device delta accumulators [PollStep.Read]
-  v
-UpdateGyroEngageStates()      -- settle per-slot gyro engage bits
-UpdateTriggerRouteEngageStates() -- settle per-slot trigger-route engage bits
-UpdateHapticMirrorEngageStates() -- settle each (slot, device) haptic-mirror engage cell (#185)
-  |
-  v
-UpdateMotionSnapshots()       -- capture gyro/accel for Step 5 and DSU, plus the per-slot
-  |                              battery scan                                      [PollStep.Engage]
-  v
-Step 3: UpdateOutputStates()  -- map CustomInputState to Gamepad via the slot's MappingSet rows
-  |                              (PadSetting fields when the set is empty)
-  v
-Step 4: CombineOutputStates() -- merge multiple devices per slot
-WorkOutOutputCauses()         -- which outputs a program's input reaches (#600)    [PollStep.Map]
-  |
-  v
-CheckReadGateLate()           -- a configuration change since Step 2 reads the paused devices now
-Step 4b: EvaluateMacros()     -- trigger/action state machine, inject into Gamepad
-FireTouchControllerPulses()   -- the Touch Controller's Press Rumble (#599)
-  |
-  v
-TickOnScreenKeyboard(true)    -- the On-Screen Keyboard (#566): after the macro pass, which may switch
-  |                              the layer that holds it open, and before Step 5, which sends a
-  |                              slot's keyboard the keys it typed
-PublishLayerGatedHookKeys(true) -- hand the low-level hooks the layer-gated inputs they eat
-  |                                this tick                                       [PollStep.Macros]
-  v
-ApplyMotionRows()             -- step the Motion Pitch / Yaw / Roll model (#475), compose, publish
-BroadcastDsuMotion()          -- send to Cemuhook clients via UDP                  [PollStep.Motion]
-  |
-  v
-Step 5: UpdateVirtualDevices()-- create/destroy VCs, submit reports                [PollStep.Virtual]
-  |
-  v
-Step 6: PublishSteeringAngles()-- publish each slot's steering angle frame
-  |
-  v
-UpdateDs3PlayerNumber()       -- rate-limited player-LED refresh for the bridged Bluetooth DS3 (#191)
-UpdateMovePlayerNumber()      -- same 500 ms cadence for the bridged PS Move sphere's player color (#277)
-UpdateRumbleAudioLane()       -- publish per-slot rumble-to-audio packs (#236), after Step 5 so a
-  |                              slot destroyed this tick publishes zeros the same tick [PollStep.Output]
-  v
-RatePickPass(passGap)         -- counts the pass into a running pick measurement
-Stall watchdog, problem recording (RecordPass), heartbeat, rate meter (PollRateMeter.TryPass),
-sleep guard
-  |
-  v
-schedule.Next(now)            -- 0: the next pass runs at once. Otherwise sleep on the timer
-                                 until it is due, then schedule.Woke(now)
-```
+<div class="pf-flow" markdown>
+
+1. `PassRateHz()`: the set rate, or 1000 while the pick measures. `schedule.SetRate(rate)`, `HoldFineClock(rate > 1000)` and `EveryPassFrameGate.Engaged = rate > 1000` follow it
+2. `AdvanceUsioReopen()`: a pending Namco USIO layout change. The driver hint goes off before one update and on before the next, so SDL closes the board and opens it in the new layout
+3. `SDL_UpdateJoysticks()`: pump the SDL event queue `[PollStep.Sdl]`
+4. `SourceCoercion.BeginPollFrame(pollRun, shortPassSeconds)`: advance the evaluator poll-frame gate once
+5. **Step 1: `UpdateDevices()`**: enumerate, open and close devices. It runs on the first cycle, every 2 seconds, or at a Bliss-Box switch change
+6. `RetryPendingBlissBoxRows()`: motor hand-offs a busy gate or a refused SDL stop deferred (#469)
+    - `FlydigiReprobeTick()`: ask SDL to re-probe an unclaimed Flydigi vendor interface while Flydigi Enhanced Protocol is on (#395)
+    - `RunControllerDatabaseWork()`: controller database work the interface thread posted (#600) `[PollStep.Sweep]`
+7. **Step 2: `UpdateInputStates()`**: the read pause, read axes, buttons and POV from SDL, apply FFB
+8. `TickRemoteLink(timed: true)`: `CheckReadGateLate()`, then `RemoteLinkPollTick` folds this poll's fresh snapshots into the #138 per-device delta accumulators `[PollStep.Read]`
+9. `UpdateGyroEngageStates()`: settle per-slot gyro engage bits
+    - `UpdateTriggerRouteEngageStates()`: settle per-slot trigger-route engage bits
+    - `UpdateHapticMirrorEngageStates()`: settle each (slot, device) haptic-mirror engage cell (#185)
+10. `UpdateMotionSnapshots()`: capture gyro and accel for Step 5 and DSU, plus the per-slot battery scan `[PollStep.Engage]`
+11. **Step 3: `UpdateOutputStates()`**: map `CustomInputState` to `Gamepad` via the slot's MappingSet rows (PadSetting fields when the set is empty)
+12. **Step 4: `CombineOutputStates()`**: merge multiple devices per slot
+    - `WorkOutOutputCauses()`: which outputs a program's input reaches (#600) `[PollStep.Map]`
+13. `CheckReadGateLate()`: a configuration change since Step 2 reads the paused devices now
+14. **Step 4b: `EvaluateMacros()`**: trigger and action state machine, inject into `Gamepad`
+    - `FireTouchControllerPulses()`: the Touch Controller's Press Rumble (#599)
+15. `TickOnScreenKeyboard(true)`: the On-Screen Keyboard (#566). It runs after the macro pass, which may switch the layer that holds it open, and before Step 5, which sends a slot's keyboard the keys it typed
+    - `PublishLayerGatedHookKeys(true)`: hand the low-level hooks the layer-gated inputs they eat this tick `[PollStep.Macros]`
+16. `ApplyMotionRows()`: step the Motion Pitch / Yaw / Roll model (#475), compose, publish
+    - `BroadcastDsuMotion()`: send to Cemuhook clients via UDP `[PollStep.Motion]`
+17. **Step 5: `UpdateVirtualDevices()`**: create and destroy VCs, submit reports `[PollStep.Virtual]`
+18. **Step 6: `PublishSteeringAngles()`**: publish each slot's steering angle frame
+19. `UpdateDs3PlayerNumber()`: rate-limited player-LED refresh for the bridged Bluetooth DS3 (#191)
+    - `UpdateMovePlayerNumber()`: same 500 ms cadence for the bridged PS Move sphere's player color (#277)
+    - `UpdateRumbleAudioLane()`: publish per-slot rumble-to-audio packs (#236), after Step 5 so a slot destroyed this tick publishes zeros the same tick `[PollStep.Output]`
+20. `RatePickPass(passGap)`: counts the pass into a running pick measurement
+    - Stall watchdog, problem recording (`RecordPass`), heartbeat, rate meter (`PollRateMeter.TryPass`), sleep guard
+21. `schedule.Next(now)`: 0 means the next pass runs at once. Otherwise sleep on the timer until it is due, then `schedule.Woke(now)`
+
+</div>
 
 Each iteration first steps the interface's sensor low-pass (`StepSensorFilters`, which InputService wires so the gravity filter keeps its cadence while the UI timer is parked, see [The parked UI timer](#the-parked-ui-timer)), then checks the idle gate (`BeginIdlePoll()`) and then focus suspend (`BeginSuspendedPass()`), both described below. Step 2 through Step 5 run inside `EnterMenuPublication()`, the `MenuPublicationSync` gate, so a radial or touch menu never observes a half-written frame. The bracketed names are the `_pollLoad.Mark` calls that close each part of the pass for the load meter (`InputManager.PollLoad.cs`). After the pass a stall watchdog writes a `STALL` line to the diagnostics ring when the SDL pump or enumeration takes 25 ms or more, or the pass 50 ms or more, and a `HEARTBEAT` line every 10 s, which the idle and focus-suspended branches write too (`WritePollHeartbeat`), so an idle engine's log still shows a live loop. The heartbeat line carries the measured rate, the idle flag, and what the passes since the last line cost (`PollLoad.Report`). The idle branch times its SDL pump and its five-second enumeration at the same 25 ms bar (`STALL idle sdl=`, `STALL idle enum=`).
 
@@ -3160,67 +3117,62 @@ The hooks' thread `InputHookManager` (Highest) runs while a consumed input, a ch
 
 ## Data Flow Summary
 
-```
-Physical Device (SDL3 / Raw Input / WebController)
-    |
-    v  [Step 2: GetCurrentState]
-CustomInputState (unsigned axes 0–65535, bool[] buttons, centidegree POVs, gyro/accel)
-    |
-    v  [Step 3: MapInputToGamepad / MapInputToExtendedRaw / MapInputToMidiRaw / MapInputToKbmRaw / MapInputToVrRaw]
-    |     Parse mapping descriptors, apply axis conversions, apply deadzones + curves
-    |
-    v  per-UserSetting OutputState
-Gamepad struct (signed axes, XInput button bitmask, ushort triggers)
-  -- or --
-RawHidState (signed short[] axes, uint[] button words, int[] POVs)
-  -- or --
-MidiRawState (byte[] cc values, bool[] note states)
-  -- or --
-KbmRawState (VK codes, mouse delta/buttons)
-  -- or --
-VrRawState (SteamVR hand pair)
-    |
-    v  [Step 4: CombineOutputStates]
-    |     Merge multiple devices per slot (OR/MAX/magnitude rules)
-    |
-    v  per-slot combined state
-CombinedOutputStates[slot]  /  CombinedRawHidStates[slot]  /  etc.
-    |
-    v  [Step 4b: EvaluateMacros]
-    |     Trigger state machine, inject button/axis/volume/mouse actions (in-place modification)
-    |
-    v  [Motion stage: ApplyMotionRows]
-    |     The Motion Pitch / Yaw / Roll model composed onto MotionSnapshots and DsuMotionSnapshots (#475)
-    |
-    v  [Step 5: UpdateVirtualDevices]
-    |     Create/destroy VCs, submit reports
-    |
-    +--> HMaestroVirtualController: SubmitGamepadState / SubmitRawHidState / SubmitRawReport
-    |        -> HIDMaestro Xbox / PlayStation / Nintendo / Extended (XInput / DirectInput / raw HID)
-    +--> MidiVirtualController.SubmitMidiRawState  -> Windows MIDI Services endpoint
-    +--> KeyboardMouseVirtualController.SubmitKbmState  -> Win32 SendInput, or a HIDMaestro virtual keyboard and mouse per half
-    +--> HMaestroVRController.SubmitVrState  -> HIDMaestro OpenVR driver (SteamVR hands)
-    |
-    v  [Step 6: PublishSteeringAngles]
-_steeringAngleFrames[slot]  ->  the next pass's Step 2 (Steering Angle Rumble)
+<div class="pf-flow" markdown>
 
-CombinedOutputStates[slot]  ->  UI Display on the 30 Hz timer (Home cards, axis bars, button indicators)
+1. **Physical device** (SDL3, Raw Input or a web controller)
+2. **`CustomInputState`**, from Step 2 (`GetCurrentState`)
+    - Unsigned axes 0–65535, `bool[]` buttons, centidegree POVs, gyro and accel
+3. **One raw state per UserSetting**, from Step 3 (`MapInputToGamepad`, `MapInputToExtendedRaw`, `MapInputToMidiRaw`, `MapInputToKbmRaw`, `MapInputToVrRaw`), which parses the mapping descriptors, converts the axes and applies deadzones and curves
+    - `Gamepad` struct (signed axes, XInput button bitmask, ushort triggers)
+    - or `RawHidState` (signed `short[]` axes, `uint[]` button words, `int[]` POVs)
+    - or `MidiRawState` (`byte[]` cc values, `bool[]` note states)
+    - or `KbmRawState` (VK codes, mouse delta and buttons)
+    - or `VrRawState` (SteamVR hand pair)
+4. **The combined state of a slot**, from Step 4 (`CombineOutputStates`), which merges multiple devices per slot (OR, MAX and magnitude rules)
+    - `CombinedOutputStates[slot]`, `CombinedRawHidStates[slot]` and so on
+5. **Step 4b: `EvaluateMacros`**
+    - Trigger state machine, injects button, axis, volume and mouse actions (in-place modification)
+6. **Motion stage: `ApplyMotionRows`**
+    - The Motion Pitch / Yaw / Roll model composed onto `MotionSnapshots` and `DsuMotionSnapshots` (#475)
+7. **Step 5: `UpdateVirtualDevices`**, which creates and destroys VCs and submits reports
+    - `HMaestroVirtualController`: `SubmitGamepadState` / `SubmitRawHidState` / `SubmitRawReport` → HIDMaestro Xbox / PlayStation / Nintendo / Extended (XInput, DirectInput, raw HID)
+    - `MidiVirtualController.SubmitMidiRawState` → Windows MIDI Services endpoint
+    - `KeyboardMouseVirtualController.SubmitKbmState` → Win32 `SendInput`, or a HIDMaestro virtual keyboard and mouse per half
+    - `HMaestroVRController.SubmitVrState` → HIDMaestro OpenVR driver (SteamVR hands)
+8. **Step 6: `PublishSteeringAngles`**
+    - `_steeringAngleFrames[slot]` → the next pass's Step 2 (Steering Angle Rumble)
 
-    <--- Feedback path (game -> controller -> PadForge -> physical device) --->
-Game writes output (XInputSetState, HID output report, PID FFB)  ->  HMController.OutputReceived / OutputDecoded  ->  VibrationStates[slot]
-    ->  Step 2: ApplyForceFeedback()  ->  per-pad-family output:
-            - Sony (DS4/DualSense): UserEffectsDispatcher (sole writer, SDL skipped)
-            - Xbox One+ (One/Elite/Series): XboxImpulseHidWriter raw HID (sole writer, SDL skipped)
-            - Logitech / Fanatec / Thrustmaster wheels, Fanatec pedals, Padix converters: vendor raw HID writers (SDL skipped)
-            - Haptic mice and keyboards, the Razer Sensa row: PeripheralOutputs.SetMotors, played by the
-              HID++, GameSense or Interhaptics worker (SDL skipped, #494)
-            - Everything else: SDL_RumbleJoystick / SDL haptic effects
+</div>
 
-    <--- Lighting path for mice, keyboards and vendor rows (#494) --->
-Game writes a DS4 / DualSense lightbar  ->  HMController.OutputDecoded  ->  GameLightbarCapture[slot]
-    ->  the slot's UserEffectsDispatcher: LightPeripheral (Lights & Sound lighting mode under the game's color)
-    ->  PeripheralOutputs.SetLighting claim  ->  HID++, Chroma, LED SDK or GameSense worker
-```
+`CombinedOutputStates[slot]` also goes to the UI on the 30 Hz timer (Home cards, axis bars, button indicators).
+
+**The feedback path**, from the game through the virtual controller and PadForge to the physical device:
+
+<div class="pf-flow" markdown>
+
+1. **The game** writes output (`XInputSetState`, HID output report, PID FFB)
+2. `HMController.OutputReceived` / `OutputDecoded`
+3. `VibrationStates[slot]`
+4. **Step 2: `ApplyForceFeedback()`**, one output per pad family
+    - Sony (DS4/DualSense): `UserEffectsDispatcher` (sole writer, SDL skipped)
+    - Xbox One+ (One/Elite/Series): `XboxImpulseHidWriter` raw HID (sole writer, SDL skipped)
+    - Logitech / Fanatec / Thrustmaster wheels, Fanatec pedals, Padix converters: vendor raw HID writers (SDL skipped)
+    - Haptic mice and keyboards, the Razer Sensa row: `PeripheralOutputs.SetMotors`, played by the HID++, GameSense or Interhaptics worker (SDL skipped, #494)
+    - Everything else: `SDL_RumbleJoystick` / SDL haptic effects
+
+</div>
+
+**The lighting path** for mice, keyboards and vendor rows (#494):
+
+<div class="pf-flow" markdown>
+
+1. **The game** writes a DS4 or DualSense lightbar
+2. `HMController.OutputDecoded` → `GameLightbarCapture[slot]`
+3. The slot's `UserEffectsDispatcher`: `LightPeripheral` (Lights & Sound lighting mode under the game's color)
+4. `PeripheralOutputs.SetLighting` claim
+5. HID++, Chroma, LED SDK or GameSense worker
+
+</div>
 
 ---
 

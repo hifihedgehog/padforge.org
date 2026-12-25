@@ -135,7 +135,7 @@ sequenceDiagram
     Server->>Client: Controller Info (slot 2, not connected)
     Server->>Client: Controller Info (slot 3, not connected)
 
-    Client->>Server: Pad Data Request (0x100002)<br/>flags=0x01, slot=0<br/>(subscribes to slot 0)
+    Client->>Server: Pad Data Request (0x100002)<br/>flags=0x01, slot=0: subscribes
 
     loop Every pass of the poll loop (1000 Hz by default)
         Poll->>Server: BroadcastMotion(slot=0, snapshot, connected=true)
@@ -255,14 +255,13 @@ Called from the InputManager polling thread once per pass of the poll loop, 1000
 
 All packets share this header:
 
-```
-Byte offset  Size  Field              Notes
-[0..3]       4     Magic              "DSUS" (server to client) or "DSUC" (client to server)
-[4..5]       2     Protocol version   Little-endian uint16, value 1001
-[6..7]       2     Payload length     Little-endian uint16, excludes header (16 bytes)
-[8..11]      4     CRC32              Little-endian uint32, zeroed before computation
-[12..15]     4     ID                 Server ID (server to client) or Client ID (client to server)
-```
+| Byte offset | Size | Field | Notes |
+|---|---|---|---|
+| `0..3` | 4 | Magic | "DSUS" (server to client) or "DSUC" (client to server) |
+| `4..5` | 2 | Protocol version | Little-endian uint16, value 1001 |
+| `6..7` | 2 | Payload length | Little-endian uint16, excludes header (16 bytes) |
+| `8..11` | 4 | CRC32 | Little-endian uint32, zeroed before computation |
+| `12..15` | 4 | ID | Server ID (server to client) or Client ID (client to server) |
 
 ```csharp
 private void WriteHeader(byte[] packet, int payloadLength, uint msgType)
@@ -276,35 +275,32 @@ Writes the 16-byte header with `"DSUS"` magic, protocol version, payload length,
 
 No additional payload beyond the message type.
 
-```
-Byte offset  Size  Field
-[0..15]      16    Header (magic="DSUC", CRC, clientId)
-[16..19]     4     Message type: 0x100000
-```
+| Byte offset | Size | Field |
+|---|---|---|
+| `0..15` | 16 | Header (magic="DSUC", CRC, clientId) |
+| `16..19` | 4 | Message type: 0x100000 |
 
 Total packet: 20 bytes. Payload length: 4 bytes.
 
 #### Version Response (Server to Client, type 0x100000)
 
-```
-Byte offset  Size  Field
-[0..15]      16    Header (magic="DSUS", CRC, serverId)
-[16..19]     4     Message type: 0x100000
-[20..21]     2     Protocol version: 1001
-[22..23]     2     Padding (zero)
-```
+| Byte offset | Size | Field |
+|---|---|---|
+| `0..15` | 16 | Header (magic="DSUS", CRC, serverId) |
+| `16..19` | 4 | Message type: 0x100000 |
+| `20..21` | 2 | Protocol version: 1001 |
+| `22..23` | 2 | Padding (zero) |
 
 Total packet: 24 bytes. Payload length: 8 bytes.
 
 #### Controller Info Request (Client to Server, type 0x100001)
 
-```
-Byte offset  Size  Field
-[0..15]      16    Header
-[16..19]     4     Message type: 0x100001
-[20..23]     4     Number of ports requested (int32 LE)
-[24..N]      N     Slot indices (one byte each)
-```
+| Byte offset | Size | Field |
+|---|---|---|
+| `0..15` | 16 | Header |
+| `16..19` | 4 | Message type: 0x100001 |
+| `20..23` | 4 | Number of ports requested (int32 LE) |
+| `24..N` | N | Slot indices (one byte each) |
 
 Validated: the declared frame must hold at least 24 bytes, `numPorts` must be in [0, MaxSlots], and the frame must contain enough bytes for all slot indices. Each valid slot (0–3) triggers a `SendControllerInfo()` response.
 
@@ -312,18 +308,17 @@ Validated: the declared frame must hold at least 24 bytes, `numPorts` must be in
 
 One response per requested slot.
 
-```
-Byte offset  Size  Field              Value
-[0..15]      16    Header             magic="DSUS"
-[16..19]     4     Message type       0x100001
-[20]         1     Slot number        0–3
-[21]         1     Slot state         0=not connected, 2=connected
-[22]         1     Device model       0=N/A, 2=full gyro
-[23]         1     Connection type    0=N/A
-[24..29]     6     MAC address        00:00:00:00:00:{slot}
-[30]         1     Battery status     0x05 (charged)
-[31]         1     Padding            0x00
-```
+| Byte offset | Size | Field | Value |
+|---|---|---|---|
+| `0..15` | 16 | Header | magic="DSUS" |
+| `16..19` | 4 | Message type | 0x100001 |
+| `20` | 1 | Slot number | 0–3 |
+| `21` | 1 | Slot state | 0=not connected, 2=connected |
+| `22` | 1 | Device model | 0=N/A, 2=full gyro |
+| `23` | 1 | Connection type | 0=N/A |
+| `24..29` | 6 | MAC address | 00:00:00:00:00:{slot} |
+| `30` | 1 | Battery status | 0x05 (charged) |
+| `31` | 1 | Padding | 0x00 |
 
 Total packet: 32 bytes. Payload length: 16 bytes.
 
@@ -333,14 +328,13 @@ Total packet: 32 bytes. Payload length: 16 bytes.
 
 #### Pad Data Request / Subscription (Client to Server, type 0x100002)
 
-```
-Byte offset  Size  Field
-[0..15]      16    Header
-[16..19]     4     Message type: 0x100002
-[20]         1     Flags (subscription mode)
-[21]         1     Slot number
-[22..27]     6     MAC address
-```
+| Byte offset | Size | Field |
+|---|---|---|
+| `0..15` | 16 | Header |
+| `16..19` | 4 | Message type: 0x100002 |
+| `20` | 1 | Flags (subscription mode) |
+| `21` | 1 | Slot number |
+| `22..27` | 6 | MAC address |
 
 Validated: the declared frame must be at least `HeaderSize + 12` (28) bytes.
 
@@ -357,39 +351,37 @@ Validated: the declared frame must be at least `HeaderSize + 12` (28) bytes.
 
 The largest message type. Contains controller info, button state, analog inputs, touch data, and motion data. PadForge is a **motion-only server**. Buttons, sticks, D-pad, and touch are zeroed (sticks centered at 128).
 
-```
-Byte offset  Size  Field                    Value / Notes
-─────────── ───── ──────────────────────── ─────────────────────────────────
-[0..15]      16    Header                   magic="DSUS"
-[16..19]     4     Message type             0x100002
-[20]         1     Slot number              0–3
-[21]         1     Slot state               0=disconnected, 2=connected
-[22]         1     Device model             0=N/A, 2=full gyro
-[23]         1     Connection type          0=N/A
-[24..29]     6     MAC address              00:00:00:00:00:{slot}
-[30]         1     Battery status           0x05 (charged)
-[31]         1     Connected flag           1=connected, 0=disconnected
-[32..35]     4     Packet counter           uint32 LE, incremented per packet
-[36]         1     Buttons bitmask 1        0x00 (zeroed, motion-only)
-[37]         1     Buttons bitmask 2        0x00 (zeroed)
-[38]         1     Home button              0x00 (zeroed)
-[39]         1     Touch button             0x00 (zeroed)
-[40]         1     Left stick X             128 (centered)
-[41]         1     Left stick Y             128 (centered)
-[42]         1     Right stick X            128 (centered)
-[43]         1     Right stick Y            128 (centered)
-[44..47]     4     Analog D-Pad             0x00 (L, D, R, U)
-[48..55]     8     Analog buttons           0x00 (8 bytes)
-[56..61]     6     Touch 1 data             0x00 (active, id, x16, y16)
-[62..67]     6     Touch 2 data             0x00
-[68..75]     8     Motion timestamp         int64 LE, microseconds
-[76..79]     4     Accel X                  float LE (g-force)
-[80..83]     4     Accel Y                  float LE
-[84..87]     4     Accel Z                  float LE
-[88..91]     4     Gyro Pitch               float LE (deg/s)
-[92..95]     4     Gyro Yaw                 float LE
-[96..99]     4     Gyro Roll                float LE
-```
+| Byte offset | Size | Field | Value / Notes |
+|---|---|---|---|
+| `0..15` | 16 | Header | magic="DSUS" |
+| `16..19` | 4 | Message type | 0x100002 |
+| `20` | 1 | Slot number | 0–3 |
+| `21` | 1 | Slot state | 0=disconnected, 2=connected |
+| `22` | 1 | Device model | 0=N/A, 2=full gyro |
+| `23` | 1 | Connection type | 0=N/A |
+| `24..29` | 6 | MAC address | 00:00:00:00:00:{slot} |
+| `30` | 1 | Battery status | 0x05 (charged) |
+| `31` | 1 | Connected flag | 1=connected, 0=disconnected |
+| `32..35` | 4 | Packet counter | uint32 LE, incremented per packet |
+| `36` | 1 | Buttons bitmask 1 | 0x00 (zeroed, motion-only) |
+| `37` | 1 | Buttons bitmask 2 | 0x00 (zeroed) |
+| `38` | 1 | Home button | 0x00 (zeroed) |
+| `39` | 1 | Touch button | 0x00 (zeroed) |
+| `40` | 1 | Left stick X | 128 (centered) |
+| `41` | 1 | Left stick Y | 128 (centered) |
+| `42` | 1 | Right stick X | 128 (centered) |
+| `43` | 1 | Right stick Y | 128 (centered) |
+| `44..47` | 4 | Analog D-Pad | 0x00 (L, D, R, U) |
+| `48..55` | 8 | Analog buttons | 0x00 (8 bytes) |
+| `56..61` | 6 | Touch 1 data | 0x00 (active, id, x16, y16) |
+| `62..67` | 6 | Touch 2 data | 0x00 |
+| `68..75` | 8 | Motion timestamp | int64 LE, microseconds |
+| `76..79` | 4 | Accel X | float LE (g-force) |
+| `80..83` | 4 | Accel Y | float LE |
+| `84..87` | 4 | Accel Z | float LE |
+| `88..91` | 4 | Gyro Pitch | float LE (deg/s) |
+| `92..95` | 4 | Gyro Yaw | float LE |
+| `96..99` | 4 | Gyro Roll | float LE |
 
 Total packet: 100 bytes (16 header + 84 payload).
 Payload: 4 bytes message type + 80 bytes data.
@@ -542,17 +534,16 @@ After validation, dispatches based on message type. The handlers get `frameLengt
 ## Threading Model
 
 ```mermaid
-graph LR
+graph TB
     subgraph "Receive Thread"
         RT["ReceiveLoop()<br/>(background thread)"]
         RT --> PV["ProcessPacket<br/>Validate + dispatch"]
-        PV --> HV["HandleVersionRequest"]
-        PV --> HC["HandleControllerInfoRequest"]
+        PV --> HV["HandleVersionRequest<br/>HandleControllerInfoRequest"]
         PV --> HP["HandlePadDataRequest<br/>(updates subscriptions)"]
     end
 
     subgraph "Polling Thread (InputManager)"
-        PT["poll loop, 1000 Hz by default"]
+        PT["poll loop<br/>1000 Hz by default"]
         PT --> BM["BroadcastMotion()"]
         BM --> GS["GetSubscribers()"]
         GS --> BP["BuildPadDataPacket()"]

@@ -98,11 +98,11 @@ graph TB
     WCS[WebControllerServer<br/>HTTP Thread]
     ABD[AudioBassDetector<br/>WASAPI Thread]
 
-    MW --> IS
+    MW <-->|30Hz UI timer| IS
     MW --> SS
     MW --> DS
     MW --> RS
-    IS --> IM
+    IS <-->|1000Hz polling| IM
     IS --> DSU
     IS --> WCS
     IS --> ABD
@@ -110,8 +110,9 @@ graph TB
     SS -->|Load/Save XML| IS
     DS -->|Device events| IS
 
-    IS -->|30Hz UI timer| MW
-    IM -->|1000Hz polling| IS
+    %% two rows under InputService
+    DSU ~~~ ABD
+    WCS ~~~ FMS
 
     style IS fill:#f3e5f5
     style IM fill:#e1f5fe

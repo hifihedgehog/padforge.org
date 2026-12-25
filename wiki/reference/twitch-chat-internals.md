@@ -30,10 +30,11 @@ The Twitch Chat row is the Game Telemetry row's shape. One synthetic `ISdlInputD
 
 ```
 Twitch Chat switch + channel -> TwitchChatRuntime -> InputManager.UpdateTwitchChatDevice
-    -> TwitchChatDevice ->  TwitchChatClient (anonymous IRC over a WebSocket)
-                            -> HandleMessage -> ChatTurns | ChatCommandParser -> ChatCommandPlayer
-                            -> GetCurrentState: the player's buttons
-    -> WebControllerServer.HandleDisplayAsync -> display.html (OBS)
+  -> TwitchChatDevice
+      -> TwitchChatClient (anonymous IRC over a WebSocket)
+      -> HandleMessage -> ChatTurns | ChatCommandParser -> ChatCommandPlayer
+      -> GetCurrentState: the player's buttons
+  -> WebControllerServer.HandleDisplayAsync -> display.html (OBS)
 ```
 
 ## TwitchChatClient
