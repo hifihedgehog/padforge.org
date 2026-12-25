@@ -40,19 +40,20 @@ Related pages: [Installation](start/installation.md), [Settings](features/settin
 1. A DualShock 3 pairs over WinUSB. PadForge signs its own WinUSB driver package for the pad with a certificate it makes on the PC, and every x64 PC pairs through that package. An ARM64 Surface Pro with Memory integrity on refused it for its signature, with the certificate trusted.
 2. When Windows refuses the package for its signature, PadForge binds the pad to Windows' own WinUSB driver instead and carries on from there. It does not offer its package again until PadForge restarts. A Navigation controller takes the same path.
 3. If Windows' own WinUSB driver does not take the pad either, the pairing dialog reads "Windows refused PadForge’s USB driver on this PC, and Windows’ own WinUSB driver did not take the controller either." Start a [Q&A discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) with the file from **Save a Snapshot…** ([Logs and diagnostics](#logs-and-diagnostics)).
-4. On a Surface Pro with Memory integrity on, PadForge 6.1 pairs a DualShock 3 by USB and connects it over Bluetooth through BthPS3. The fallback follows Microsoft's procedure for binding WinUSB to a device with no driver package of its own.
+4. On a Surface Pro with Memory integrity on, a DualShock 3 has paired by USB this way and then connected over Bluetooth through BthPS3. The fallback follows Microsoft's procedure for binding WinUSB to a device with no driver package of its own.
 5. **Uninstall** on the **BthPS3 Bluetooth** row in [Settings](features/settings.md), under **Drivers**, lists each pad left on Windows' driver as "Controller on Windows’ WinUSB driver" and puts it back on its own driver.
 
 ---
 
 ## DualShock 3 Pairing Stops on a Held Bluetooth Device
 
-**Pairing a DualShock 3, a PlayStation Move or a Navigation controller stops with a message that Windows could not reload its Bluetooth driver.**
+**Pairing a DualShock 3, a PlayStation Move or a Navigation controller stops with a message that Windows could not reload its Bluetooth driver, or that Windows did not restart Bluetooth.**
 
 1. Pairing restarts the Bluetooth radio, which removes every Bluetooth device under it. A program that keeps one of those devices open stops Windows from loading its Bluetooth enumerator again, and no Bluetooth controller can appear. PadForge restarts Windows' audio services and has Windows find the devices again before it gives up ([DualShock 3](devices/dualshock-3.md#when-windows-bluetooth-enumerator-is-stuck)).
 2. "Windows could not reload its Bluetooth driver, because a removed Bluetooth device is still held open by: *names*. Quit or restart each one, then try again." Quit or restart each program or service the message names, then click **Pair** again.
 3. "Windows could not reload its Bluetooth driver, because a program still holds a removed Bluetooth device open. Quit programs that play sound or use Bluetooth, then try again." Quit programs that play sound or use Bluetooth, then click **Pair** again.
-4. If pairing keeps stopping, start a [Q&A discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) with the file from **Save a Snapshot…** ([Logs and diagnostics](#logs-and-diagnostics)).
+4. "Windows did not restart Bluetooth, so the pairing is not finished. Close other programs that use Bluetooth, then click Pair again." Windows refused twice to restart the radio, because a program or a driver was using it. Close programs that use Bluetooth, then click **Pair** again.
+5. If pairing keeps stopping, start a [Q&A discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) with the file from **Save a Snapshot…** ([Logs and diagnostics](#logs-and-diagnostics)).
 
 ---
 
@@ -154,7 +155,8 @@ The game is reading both the physical controller and PadForge's virtual controll
 3. Game feedback and **Test Rumble** play through the audio output. Macro rumble stays on the controller by design. Test Rumble on the Force Feedback card is therefore a valid audio-path check, as are the per-voice **Test** buttons and **Frequency Sweep** on the Bass Shakers card.
 4. Set **Master Gain** above zero and enable at least one voice with its own gain above zero.
 5. Run **Frequency Sweep** (20 to 120 Hz over eight seconds) and note where the shaker responds strongest, then set the voice frequencies there.
-6. Bluetooth audio devices add noticeable latency. Use a wired output if the thump lags the game.
+6. Strong rumble shakes and weak rumble does nothing? Raise **Minimum Output** until the shaker moves. **Test** beside it plays the weakest rumble, so no game has to run.
+7. Bluetooth audio devices add noticeable latency. Use a wired output if the thump lags the game.
 
 ---
 
@@ -611,7 +613,7 @@ SDL3's gamepad mapping does not match the device's HID report layout (common wit
 **A Custom Expression macro is set up but the formula never crosses 0.5.**
 
 1. Read the status line under the formula box. A ⚠ line names each letter the formula uses with no variable row behind it. Those letters read as 0.
-2. Each variable needs a recorded input. Click **Record** on a variable row and press the input. A variable with nothing recorded reads as 0.
+2. Each variable needs an input. Click the record icon on a variable's row and press the input. A variable with nothing recorded reads as 0.
 3. The macro fires on the **rising edge** (0 → over 0.5). It does not refire until the value drops below 0.5 and rises past it again.
 4. Buttons and POV directions read as 0 or 1. Triggers read 0 at rest up to 1 fully pressed. A stick axis reads 0.5 at rest and moves toward 0 or 1 as you push it, so a resting stick showing 0.5 is normal, not a binding failure.
 5. Verify the formula syntax. The status line shows **✓ valid** for a formula that parses, and **✗** followed by the parse error for one that does not.
@@ -690,7 +692,7 @@ SDL3's gamepad mapping does not match the device's HID report layout (common wit
 **A Switch 2 Pro Controller or a Joy-Con 2 on Bluetooth stops for a moment, or leaves the Devices page.**
 
 1. A pad whose link drops keeps its place, with its sticks and buttons at rest. Windows connects the link again by itself. Within 12 seconds input resumes, or the pad leaves the list. A pad PadForge turns off itself (Idle Disconnect or a power-off) leaves at once, unless it keeps reporting for more than 2 seconds after the shutdown.
-2. A Joy-Con 2 clone such as the Mobapad M12-S drops its link about every 30 seconds. PadForge 6.0.0 is expected to show that as a short gap where earlier builds lost the pad for good. No clone has run this build, so that remains unconfirmed.
+2. A Joy-Con 2 clone such as the Mobapad M12-S drops its link about every 30 seconds. Since 6.0.0 PadForge should show that as a short gap, where earlier builds lost the pad for good. Nobody has confirmed it on a clone.
 3. To see what happened, turn on **Keep a Diagnostics Log** in [Settings](features/settings.md), or click **Save a Snapshot…** right after the drop. The lines come from SDL's input category and read `SDL [7/3]` before the text:
     - `BLE GATT session: MaintainConnection hr=0x...` when the pad connects. A value other than `0x00000000` is an error code from Windows, and the link is then not held.
     - `BLE Switch2 Windows pairing: paired` or `not paired`.
@@ -792,9 +794,10 @@ SDL3's gamepad mapping does not match the device's HID report layout (common wit
 1. Deleting `PadForge.exe` leaves HIDMaestro, the driver behind PadForge's virtual controllers, on the PC. Before you delete PadForge, find the **HIDMaestro** row of the **Drivers** card in **Settings** and select **Uninstall**. It shows what HIDMaestro left, then stops the engine and removes HIDMaestro's virtual controllers, driver, certificate, registry keys and files ([Driver Management](features/driver-management.md#uninstall)).
 2. Uninstall HidHide, SteamVR, BthPS3 Bluetooth and the Windows MIDI Services runtime from their rows on the same page if they are installed, and turn off **Start at Login**, which removes the `PadForge` task from Task Scheduler.
 3. If you used Automation, open it from **Extras**. Select **Remove** on each row of the **Assistants** card that reads "Added.", which takes PadForge's entry and its skill out of that program. Under the **Scripts** card's **More**, select **Remove All**, which takes the script libraries out of Documents and out of each Python's user site. Under the **Assistants** card's **More**, turn off **Reach PadForge From This Network**, which removes the firewall rule **PadForge Assistants on This Network** and its address reservation ([Assistants](features/assistants.md), [Scripts](features/scripts.md)).
-4. Close PadForge and delete its folder ([Installation](start/installation.md#uninstalling)).
-5. Already deleted PadForge? Download `HIDMaestro-v2.4.3.zip` (`HIDMaestro-v2.4.3-arm64.zip` on Windows on ARM), or the same files of a later version, from the [HIDMaestro releases](https://github.com/hifihedgehog/HIDMaestro/releases/latest) and extract it. In a terminal opened as administrator, change to its `HIDMaestroUninstall` folder and run `.\HIDMaestroUninstall.exe`. Add `--include-usbip` to also remove usbip-win2 that an older PadForge set up with usbip-win2's own installer, its USB root hub filter included. Taking the filter off restarts every USB 3 root hub, so USB devices disconnect for a moment. Then uninstall HidHide (on an x64 PC) and the Windows MIDI Services runtime in Windows under **Settings → Apps → Installed apps**, delete the SteamVR folder PadForge installed (`C:\SteamVR` unless you picked another), and delete the `PadForge` task in Task Scheduler and `C:\ProgramData\PadForge`. PadForge's entry and skill in an assistant program, the script libraries and the firewall rule **PadForge Assistants on This Network** stay until you remove them by hand. BthPS3 and a DualShock 3 left on Windows' WinUSB driver come off from the **BthPS3 Bluetooth** row, so run PadForge once more for them.
-6. Each item the removal keeps is listed with the reason. A USB persona's device record waits for the next restart, and a removal run after it takes the record. A program that still uses HIDMaestro blocks the removal until you close it.
+4. PadForge's firewall rules and its certificate for the web pages stay in Windows. Open **Windows Defender Firewall with Advanced Security**, select **Inbound Rules** and delete each rule whose name starts with "PadForge": "PadForge Web Controller" and "PadForge Remote Play" where those pages ran, "PadForge Head Tracking" and "PadForge Game Telemetry" where those listened. The certificate is "PadForge Web Controller" in the computer's **Personal** store, which `certlm.msc` opens.
+5. Close PadForge and delete its folder ([Installation](start/installation.md#uninstalling)).
+6. Already deleted PadForge? Download `HIDMaestro-v2.4.3.zip` (`HIDMaestro-v2.4.3-arm64.zip` on Windows on ARM), or the same files of a later version, from the [HIDMaestro releases](https://github.com/hifihedgehog/HIDMaestro/releases/latest) and extract it. In a terminal opened as administrator, change to its `HIDMaestroUninstall` folder and run `.\HIDMaestroUninstall.exe`. Add `--include-usbip` to also remove usbip-win2 that an older PadForge set up with usbip-win2's own installer, its USB root hub filter included. Taking the filter off restarts every USB 3 root hub, so USB devices disconnect for a moment. Then uninstall HidHide (on an x64 PC) and the Windows MIDI Services runtime in Windows under **Settings → Apps → Installed apps**, delete the SteamVR folder PadForge installed (`C:\SteamVR` unless you picked another), and delete the `PadForge` task in Task Scheduler and `C:\ProgramData\PadForge`. PadForge's entry and skill in an assistant program, the script libraries and PadForge's firewall rules stay until you remove them by hand. BthPS3 and a DualShock 3 left on Windows' WinUSB driver come off from the **BthPS3 Bluetooth** row, so run PadForge once more for them.
+7. Each item the removal keeps is listed with the reason. A USB persona's device record waits for the next restart, and a removal run after it takes the record. A program that still uses HIDMaestro blocks the removal until you close it.
 
 ---
 
@@ -929,4 +932,4 @@ If PadForge has not crashed there is no `crash.log`, and that is normal.
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

@@ -155,6 +155,8 @@ Arabic, Central Kurdish, Persian and Urdu lay the interface out right to left. C
 
 `tools/l10n/check_translation.py` in PadForge's source checks a translation against the rules every file in the tree passes: placeholders, line breaks, digits, the names that stay in Latin letters, and decimal numbers written with a period.
 
+Numbers are written with a point in every language, such as 0.5. A comma typed or pasted into a box for a decimal number becomes that point, so the decimal key of a German, French or Polish number pad works there too.
+
 > Profile Shortcuts dropdowns keep their picked value when you switch language. See [Profiles](../guides/profiles.md).
 
 ---
@@ -245,10 +247,10 @@ Keeps the engine running when PadForge is not the foreground window.
 
 ### Polling Rate
 
-The row is labeled **Polling Rate (Unless a Profile Overrides It)**. It is how many times a second the engine reads every device and updates the virtual controllers.
-
-The list holds eight levels, each with its rate and the time between two passes: **Power saver** 125 Hz, **Light** 250 Hz, **Balanced** 500 Hz, **Responsive** 1000 Hz, **Fast** 2000 Hz, **Faster** 4000 Hz, **Fastest** 8000 Hz and **Maximum** 10,000 Hz. **Custom rate** at the end opens a box for any whole rate from 60 to 10000 Hz.
-
+The row is labeled **Polling Rate (Unless a Profile Overrides It)**. It is how many times a second the engine reads every device and updates the virtual controllers.
+
+The list holds eight levels, each with its rate and the time between two passes: **Power saver** 125 Hz, **Light** 250 Hz, **Balanced** 500 Hz, **Responsive** 1000 Hz, **Fast** 2000 Hz, **Faster** 4000 Hz, **Fastest** 8000 Hz and **Maximum** 10,000 Hz. **Custom rate** at the end opens a box for any whole rate from 60 to 10000 Hz.
+
 With no rate saved, PadForge times its own passes when the engine starts and picks the fastest level up to **Responsive** that takes at most 0.5% of the whole processor. That level carries the tag **Picked for this PC**. The line under the row names it, with **How it was picked** and **Pick again**. A rate you pick yourself stays. See [Input Precision](input-precision.md#polling-rate).
 
 A higher rate uses more processor time. Most users should leave the picked level. Lower it when the processor is busy or the machine runs on battery.

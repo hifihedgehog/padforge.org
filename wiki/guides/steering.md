@@ -53,7 +53,7 @@ Both stick modes show a **Stick Deadzone** row. Below this deflection the stick 
 
 ### Motion Lean
 
-Motion Lean is not a stick mode. It's an input you pick from a mapping's input picker, like any gyro source, and map to a steering axis. Its tuning lives on the **Motion Steering** card inside the **Gyro** card, not with the sticks. Gravity, read through the same source the Gyro tab uses, drives the axis. **Controller Orientation** tells PadForge which way the controller is held (Forward, Left, Right, Backward) so the lean axis is correct.
+Motion Lean is not a stick mode. It's an input you pick from a mapping's input picker, like any gyro source, and map to a steering axis. Its tuning lives on the **Motion Steering** card inside the **Gyro** card, not with the sticks. Gravity, read through the same source the Gyro card uses, drives the axis. **Controller Orientation** tells PadForge which way the controller is held (Forward, Left, Right, Backward) so the lean axis is correct.
 
 With the default deadzones, lock lands at 45° of tilt from neutral. The inner 15° is dead, so small neutral wobble does nothing, and the 30° above it carries the full sweep.
 

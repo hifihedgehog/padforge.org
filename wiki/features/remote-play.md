@@ -374,6 +374,8 @@ From here on, *your PC* is the one you sit at, and *the other PC* is the one you
 
 The controllers that your PC shares over Remote Link play on the other PC. Each one gets a new Xbox 360 controller there, unless one of its virtual controllers uses it already.
 
+A Switch 2 controller on Bluetooth waits, and so do [a few others](../devices/supported.md#bluetooth-le) that PadForge connects to by itself when they are in range. One of those can be a neighbor's. Assign it to a virtual controller on the other PC once, on its [Devices](devices.md#used-by) page. After that it plays there at once.
+
 Each PC you watch has a window of its own. When it is open already, **Watch** brings it to the front. Close the window or press **Stop** in it to end the picture. While the window is minimized, the other PC sends nothing, and while the picture shows, your PC's screen saver waits.
 
 ### Your keyboard and mouse on the other PC

@@ -421,7 +421,7 @@ Same as System Volume, but it drives one app in the Windows audio mixer.
 
 ### Raise Headphone Volume / Lower Headphone Volume
 
-Step the hardware volume of the controller's headset jack by 10 percentage points per fire, clamped to 0 and 100. It writes to every device on the slot, and the value is the same **Headphone Volume** the **Audio** card in the **Lights & Sound** section carries (see [Controller Audio](../features/controller-audio.md)), so the change sticks the way any Audio-tab edit does.
+Step the hardware volume of the controller's headset jack by 10 percentage points per fire, clamped to 0 and 100. It writes to every device on the slot, and the value is the same **Headphone Volume** the **Audio** card in the **Lights & Sound** section carries (see [Controller Audio](../features/controller-audio.md)), so the change stays the way any edit on that card does.
 
 The write goes to the pad, so the level holds with no app in the loop.
 
@@ -515,14 +515,14 @@ Two hold modes:
 - **Reactive (Fade).** Run at full brightness, then fade to black over the Fade window. Good for damage flashes and kill confirms.
 - **Sticky (Hold).** Hold the color at full brightness until a **Clear Lightbar Override** action or a fresh override replaces it. Good for armed / disarmed markers.
 
-It takes effect on DualShock 4, DualSense, and DualSense Edge lightbars, the PS Move sphere, and the mice, keyboards and vendor rows the slot lights from their [Lighting](../features/lighting.md#mice-keyboards-and-vendor-rows) tabs.
+It takes effect on DualShock 4, DualSense, and DualSense Edge lightbars, the PS Move sphere, and the mice, keyboards and vendor rows the slot lights through its [Lighting](../features/lighting.md#mice-keyboards-and-vendor-rows) card.
 
 ### Set Chroma Color
 
 <!-- SCREENSHOT: macro-set-chroma-color -->
 ![The Set Chroma Color action editor with its Duration and color](../images/macro-set-chroma-color.png)
 
-Paints one color for the action's **Duration** on the Razer mice, keyboards and keypads assigned to the macro's virtual controller. The color wins over every virtual controller's [Lighting](../features/lighting.md) settings, whether or not a device's **Control This Device’s Lighting** is on. While Razer Synapse runs, the color goes through Synapse, which lights each kind of device all at once, so it also lands on every other Razer device of the same kind, and with the **Razer Chroma** row assigned to that virtual controller it paints every Razer device. While Synapse is closed, it paints the assigned Razer devices PadForge lights on its own. When the action ends, each device goes back to the color a Lighting tab or a vendor row sets, or to its own lighting. On a virtual controller with no Razer device and no Razer Chroma row assigned, the action paints nothing.
+Paints one color for the action's **Duration** on the Razer mice, keyboards and keypads assigned to the macro's virtual controller. The color wins over every virtual controller's [Lighting](../features/lighting.md) settings, whether or not a device's **Control This Device’s Lighting** is on. While Razer Synapse runs, the color goes through Synapse, which lights each kind of device all at once, so it also lands on every other Razer device of the same kind, and with the **Razer Chroma** row assigned to that virtual controller it paints every Razer device. While Synapse is closed, it paints the assigned Razer devices PadForge lights on its own. When the action ends, each device goes back to the color a Lighting card or a vendor row sets, or to its own lighting. On a virtual controller with no Razer device and no Razer Chroma row assigned, the action paints nothing.
 
 To hold the color for as long as the trigger is held, use **While Held** with **Until Release** and a long **Duration**. When two macros paint at once, the one lower in the list wins, so put a full-press macro below its soft-press twin. When macros on two virtual controllers paint the same kind of Razer device, the smaller player number wins.
 
@@ -930,4 +930,4 @@ An Extended slot carries up to 128 buttons, set in its **Buttons** field with **
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

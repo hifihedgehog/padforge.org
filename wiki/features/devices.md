@@ -539,7 +539,7 @@ Keys and clicks PadForge itself sends, from a Keyboard + Mouse controller or a m
 | USB mouse | The same, and Windows stops moving the pointer with it. | The same, for the mouse. |
 | Precision touchpad | HidHide hides the touchpad from Windows while the engine runs, and PadForge reads it. Windows gets it back when the engine stops or PadForge closes. See [Touchpad](touchpad.md#precision-touchpads-read-by-padforge-alone). | HidHide installed, **Hide Devices from Games** on in [Settings](settings.md), and the engine running. |
 
-The row keeps its ID, so its controllers, mappings and macros carry over. A switched row shows neither **Hide from Games (HidHide)** nor **Consume Mapped Inputs (Hooks)**, since Windows no longer sees the device as a keyboard or mouse. In their place the card shows **Restore the Windows Driver**, or **Give Back to Windows** for a touchpad. A **Hide from Games (HidHide)** switch left on for a touchpad by an earlier build does not take it.
+The row keeps its ID, so its controllers, mappings and macros carry over. What the device sends also stays part of **All Keyboards (Merged)** or **All Mice (Merged)**. A switched row shows neither **Hide from Games (HidHide)** nor **Consume Mapped Inputs (Hooks)**, since Windows no longer sees the device as a keyboard or mouse. In their place the card shows **Restore the Windows Driver**, or **Give Back to Windows** for a touchpad. A **Hide from Games (HidHide)** switch left on for a touchpad by an earlier build does not take it.
 
 The switch confirms first. The confirmation says what Windows loses. It names what else shares the same USB connection and leaves Windows with the device: a mouse on a shared receiver, media keys, power and sleep keys, a game controller or the maker's own interface. It repeats the warning about losing your only keyboard or mouse.
 
@@ -584,7 +584,7 @@ PadForge shows a confirmation flyout when you turn on hiding for a keyboard, mou
 - **HidHide on a keyboard or mouse.** HidHide cannot take a keyboard or mouse from Windows, and the flyout says so: typing still works, or the pointer still moves, in every program, games included. It names **Use Only in PadForge**, which takes a USB keyboard or mouse from Windows.
 - **HidHide on a Consumer Control device (media keys).** The media collection sits on a physical keyboard, and PadForge hides every HID collection of that keyboard with it, as HidHide's own client does. You get the keyboard message.
 - **Consume on keyboard.** Mapped keys stop working in other apps while PadForge runs. On "All Keyboards (Merged)" that covers every connected keyboard.
-- **Consume on mouse.** Mapped buttons (possibly left / right click), movement and wheel turns are suppressed. With both axes mapped, the pointer stops. On "All Mice (Merged)" that covers every connected mouse.
+- **Consume on mouse.** Mapped buttons (possibly left / right click), movement and wheel turns are suppressed. With both axes mapped, the pointer stops. On "All Mice (Merged)" that covers every connected mouse. A game that reads the mouse directly still gets it, and the flyout names **Use Only in PadForge** for a USB mouse.
 
 Click **Cancel** to back out or **Proceed** to confirm. The **Use Only in PadForge** confirmation warns that if this is your only keyboard or mouse, you lose the ability to use your system, since that switch does take the device from Windows.
 
@@ -795,4 +795,4 @@ Sets how much physical travel (1-100%) maps to full output, with one slider per 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
