@@ -212,7 +212,8 @@
                     Object.assign(f, flake(false));
                     return;
                 }
-                var k = 0.26 + 0.66 * f.near;
+                /* Toward the lower edge they fade, so that no line shows where the layer ends. */
+                var k = (0.26 + 0.66 * f.near) * Math.max(0, Math.min(1, (H - f.y) / 110));
                 pen.fillStyle = "rgba(" + Math.round(226 + 29 * warm) + "," + Math.round(236 - 74 * warm - 60 * f.hot) + "," + Math.round(250 - 150 * warm - 70 * f.hot) + "," + (k * (1 - f.hot)).toFixed(3) + ")";
                 pen.beginPath();
                 pen.arc(f.x, f.y, f.r * (1 - 0.6 * f.hot), 0, 6.2832);
