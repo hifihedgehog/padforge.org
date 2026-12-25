@@ -3214,7 +3214,7 @@ Walks the state machine `Idle → Accumulating → Cooldown → Idle`, running e
 |---|---|---|
 | 1: direction-based | Every tick while a finger is down | 4-way / 8-way swipes (end-of-gesture), radial-zone fires (mid-gesture, one-finger), touch spots (mid-gesture, held Left / Right / Top / Multitouch), tap / double-tap / triple-tap (end-of-gesture), long-press (mid-gesture, one-finger, recent-stillness gate) |
 | 2: multi-finger continuous | Every tick while ≥2 fingers are down | Pinch / spread (one-shot threshold), rotate (one-shot threshold), continuous `PinchAxis` and `RotateAxis`, two-finger end-of-gesture swipe + tap |
-| 3: shape templates | End-of-gesture only | `ShapeRecognizer` (point-cloud) + `AngularMarginRecognizer` (per-segment angle) run in parallel on single-finger templates and keep the higher-confidence match. Multi-finger templates use `ShapeRecognizer` alone. |
+| 3: shape templates | End-of-gesture only | `ShapeRecognizer` (point-cloud) + `AngularMarginRecognizer` (per-segment angle) both run on single-finger templates. When both name a shape, the angular one counts. Multi-finger templates use `ShapeRecognizer` alone. |
 
 ### Long-press metric
 
@@ -3286,7 +3286,7 @@ The `matched[]` tracking is mandatory. An earlier PadForge revision dropped it o
 
 ### Threshold semantics
 
-Lower threshold = stricter match (fewer false positives). Default `GestureMatchThreshold` is 3.0, preserved across the $P → $Q migration so user-tuned values transfer.
+Lower threshold = stricter match (fewer false positives). Default `GestureMatchThreshold` is 3.0, preserved across the $P → $Q migration so user-tuned values transfer. The same setting rules the [AngularMarginRecognizer](#accept-score).
 
 ---
 
@@ -3295,7 +3295,11 @@ Lower threshold = stricter match (fewer false positives). Default `GestureMatchT
 **File:** `PadForge.Engine/Touchpad/AngularMarginRecognizer.cs`
 **Namespace:** `PadForge.Engine.Touchpad`
 
-Per-segment angle-direction matcher. It follows the algorithm [GestureSign](https://github.com/TransposonY/GestureSign)'s `PointPatternAnalyzer` describes. GestureSign is GPL-2.0 and was read for the algorithm only: the C# is original to PadForge and carries no GestureSign code. Runs alongside `ShapeRecognizer` on single-finger templates. The higher-confidence match wins.
+Per-segment angle-direction matcher. It follows the algorithm [GestureSign](https://github.com/TransposonY/GestureSign)'s `PointPatternAnalyzer` describes. GestureSign is GPL-2.0 and was read for the algorithm only: the C# is original to PadForge and carries no GestureSign code. Runs alongside `ShapeRecognizer` on single-finger templates. When both name a shape, the name from this matcher counts, because it tells corners apart better.
+
+### Accept score
+
+A score runs from 0 to 1, and a template matches from its `AngularTemplate.AcceptScore` up. `AcceptScoreAt` makes that score from the match threshold, which is the `GestureMatchThreshold` of the pad or the gesture's own. It is `DefaultAcceptScore` (0.55) at the default of 3.0, 0.85 at 1 and 0.925 at 0.5. From 6.7 up it is 0 or less, and the best-scoring template matches whatever it scored.
 
 ### Circular-variance gate
 

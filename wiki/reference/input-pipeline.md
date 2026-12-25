@@ -2061,7 +2061,8 @@ A `MappingSet` carries a list of `ShiftActivator` objects, one per layer. Each a
 | `InheritUnmapped` | `false` | `false` = layer REPLACES Base. `true` = overlay-with-fallthrough (see below) |
 | `Kind` | `"Button"` | `Button` / `Chord` / `Axis` read mode (v2) |
 | `ChordSecondDeviceGuid` / `ChordSecondDescriptor` | `""` | Second half of a `Chord` activator (cross-device allowed) |
-| `AxisThreshold` | `0.5` | `Axis` kind engages when `|axis| >= AxisThreshold` (normalized [-1, 1]), or `pull >= AxisThreshold` on a trigger-class source read 0..1 (#443) |
+| `AxisThreshold` | `0.5` | `Axis` kind engages when `|axis| >= AxisThreshold` (normalized [-1, 1]), or `pull >= AxisThreshold` on a trigger-class source read 0..1 (#443) and on an axis with `AxisRest` |
+| `AxisRest` | `0` | The end the axis rests at: `-1` the low one, `1` the high one, `0` neither. A pedal or a throttle does not say which, so `ShiftActivatorDialog` stores the end the axis stands at on Save (`EndAxisRestsAt`), and the pull counts from there. Unread with `AxisHalf` |
 | `AxisHalf` / `AxisInvert` | `false` | `AxisHalf` makes the `Axis` kind direction-aware: only one signed half engages, `AxisInvert` picks the negative half |
 | `GateDescriptor` | `""` | A second button that must also be held for an `Axis` activator to engage. Ignored by `Button` / `Chord` |
 | `Gate2Descriptor` | `""` | A third input that must also be held, on every kind. Read against the activator's own device and checked before the `Kind` dispatch |
@@ -2128,7 +2129,7 @@ The activator latch state does not live on the DTO. `InputManager.Step3.MappingS
 |---|---|
 | `Button` | `Descriptor` reads down (button-class read via `SourceEvaluator.EvaluateForButtonTarget`) |
 | `Chord` | both `Descriptor` and `ChordSecondDescriptor` are down (second half read against `ChordSecondDeviceGuid` via `LookupDeviceState` when set) |
-| `Axis` | `GateDescriptor`, when set, is held, and `\|axis\|` at `Descriptor` `>= AxisThreshold` (one signed half with `AxisHalf`). A trigger-class source (gamepad trigger, slider, VR trigger or grip) reads 0..1 and engages at `pull >= AxisThreshold` (#443) |
+| `Axis` | `GateDescriptor`, when set, is held, and `\|axis\|` at `Descriptor` `>= AxisThreshold` (one signed half with `AxisHalf`). A trigger-class source (gamepad trigger, slider, VR trigger or grip) reads 0..1 and engages at `pull >= AxisThreshold` (#443). An axis with `AxisRest` reads the same way from the end it names |
 
 | `Mode` (XML) | UI label | Behavior |
 |---|---|---|

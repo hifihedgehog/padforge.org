@@ -54,7 +54,7 @@ Each slot has its own layers. Open a controller, switch its **Mappings** section
 | Icon | The square button before the **Name** box shows the layer's icon and opens a picker (tooltip: **Pick an emoji or an image to show on the flyout when this layer is engaged.**). **Emoji** lists the emoji by category. **Images** shows the pictures in every added [icon package](menus.md#icon-packages), and its **Browse Files…** takes an image file or a `.pficons` package. **Reset to Default (⇧)** puts the default back. The icon appears on the flyout when the layer engages. Defaults to ⇧. |
 | **Held With** | The input that engages the layer, picked across every device on the slot, with **Record** and **Clear**. It can live on a different physical controller than the slot it shifts. The label follows the mode: **Held With** for Hold, **Pressed With** for Toggle, Latch and Sticky, **Next Layer With** for Cycle. Optional for **Cycle** and **No Button**, so you can wire a queue up incrementally. |
 | **And With** | The chord's second input, with its own device picker, shown for **Chord (A + B)**. A Cycle layer shows **Previous Layer With** here instead. |
-| **Axis Threshold** | How far the axis has to go, shown for **Axis Past Threshold**. 0.05 to 1.0 of full deflection, 0.5 by default. |
+| **Axis Threshold** | How far the axis has to go, shown for **Axis Past Threshold**. 0.05 to 1.0 of its way, 0.5 by default. A stick counts from its middle, and a trigger, a pedal or a throttle from the end it rests at. |
 | **Unmapped Controls** | **Do Nothing** (the default) replaces Base: controls this layer does not map stay off. **Fall Through to Base** overlays: they keep their Base mappings. |
 | **Mode** | Under More. Hold, Toggle, Latch, Cycle, Sticky (One-Shot), or No Button. See [Modes](#modes). |
 | **Activator Kind** | Under More. Button, Chord (A + B), or Axis Past Threshold. See [Activator kinds](#activator-kinds). A Cycle layer takes a button. |
@@ -77,7 +77,9 @@ Each slot has its own layers. Open a controller, switch its **Mappings** section
 |---|---|
 | **Button** | One button (or POV direction) is pressed. Default. |
 | **Chord (A + B)** | Two inputs are held at once. The second input has its own device picker, so chords can cross devices (left bumper on the wheel plus button 1 on the H-pattern shifter). |
-| **Axis Past Threshold** | An analog axis crosses the threshold. Default threshold is 0.5 of full deflection. Useful for clutch travel, paddle pulls, throttle past idle. |
+| **Axis Past Threshold** | An analog axis goes past the threshold. A stick counts either way from its middle, and a trigger, a pedal or a throttle from the end it rests at. Useful for clutch travel, paddle pulls, throttle past idle. |
+
+> **Note:** PadForge reads where a pedal or a throttle rests when you click **Save** in the layer's window, so let go of the pedal and set the throttle to idle first. A layer saved before PadForge 7.0.0 can be on while nobody touches its pedal. Save it again that way.
 
 ---
 
