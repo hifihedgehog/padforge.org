@@ -43,6 +43,7 @@ PadForge runs as administrator, and Windows lets a screen reader read an adminis
 | Ctrl+K | Open Search from anywhere in the window |
 | Ctrl+Tab, Ctrl+Shift+Tab | With the focus inside a section of a controller's page, move to the next or previous section |
 | Alt+Left | On an extra's page, go back to the Extras catalog. The keyboard's Back key does the same |
+| Ctrl+Alt+Shift+Z | In a window that shows another PC through [Remote Play](../features/remote-play.md#another-pc), take your keyboard and mouse back from that PC |
 | Alt+Up, Alt+Down | In the macro editor, move the selected step of the action sequence up or down one place |
 
 ![Search open on the word trigger: results under Settings, Pages, Actions and Documentation, each with its place on a second line, and the keys in its foot](../images/search.png)
@@ -90,4 +91,4 @@ While a Touch Controller is being arranged, keys move, resize, select and remove
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
