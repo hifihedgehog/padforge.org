@@ -52,7 +52,7 @@ So game force feedback reaches vendor wheels, scalar rumble devices, and bass-sh
 
 `Apply(Vibration vib)` finds the dominant effect (the largest magnitude after its own effect gain), writes that effect's type, signed magnitude, direction, and period along with the device gain, splits the polar direction into left and right motor scalars so rumble-only devices still feel directional force, and copies the spring, damper, inertia, and friction coefficients into the vibration's condition axes.
 
-The `Vibration` carrier lives in `PadForge.Engine/Common/ForceFeedbackState.cs` with scalar motor fields, directional fields (`EffectType`, `SignedMagnitude`, `Direction`, `Period`, `DeviceGain`), and condition fields. While a condition effect plays, `Beside` holds the game's effects by kind for a wheel, which runs them side by side: one spring, one damper and one friction (`ConditionSet`, with inertia in the damper's place where no damper plays) and the strongest constant, ramp or periodic effect (`ForceEffect`).
+The `Vibration` carrier lives in `PadForge.Engine/Common/ForceFeedbackState.cs` with scalar motor fields, directional fields (`EffectType`, `SignedMagnitude`, `Direction`, `Period`, `DeviceGain`), and condition fields. While a condition effect plays, `Beside` holds the game's effects by kind for a wheel or a stick, which runs them side by side: one spring, one damper and one friction (`ConditionSet`, with inertia in the damper's place where no damper plays) and the strongest constant, ramp or periodic effect (`ForceEffect`).
 
 ---
 
@@ -68,7 +68,7 @@ The `Vibration` carrier lives in `PadForge.Engine/Common/ForceFeedbackState.cs` 
 - Logitech, Fanatec, and Thrustmaster wheels and Fanatec pedals (gated by `IsLogitechWheel` / `IsFanatecWheel` / `IsThrustmasterWheel` / `IsFanatecPedal`) take the vendor-writer block.
 - Everything else falls to `ForceFeedbackState.SetDeviceForces` (the SDL path).
 
-A game's force and its condition effects play at once. `WheelCenteringWriter.WriteGameForce` writes them to a Logitech or a Thrustmaster wheel: the force in the first slot or ID, and the spring, the damper and the friction each in the one its kind has. `WriteFanatecGameForce` writes a Fanatec base's force and one condition effect, in its kind's slot. Each effect goes out only when it changed.
+A game's force and its condition effects play at once. `WheelCenteringWriter.WriteGameForce` writes them to a Logitech or a Thrustmaster wheel: the force in the first slot or ID, and the spring, the damper and the friction each in the one its kind has. `WriteFanatecGameForce` writes a Fanatec base's force and one condition effect, in its kind's slot. On a device SDL drives, `ForceFeedbackState.SetForceAndCondition` keeps the force in the main effect and gives one condition effect an effect of its own. A device that holds a single effect has the force, and the condition effect while no force plays. Each effect goes out only when it changed.
 
 Per-frame force is throttled by a change-detection struct cached in `_appliedWheelFfb`, because re-sending an unchanged force every poll is a blocking HID write that halves the poll rate with a wheel attached.
 

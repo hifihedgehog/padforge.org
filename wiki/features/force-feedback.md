@@ -172,6 +172,8 @@ Position- or velocity-dependent forces used in racing and flight sims. Unlike ru
 
 Overall Gain scales condition effect strength. Wheels and force feedback sticks feel these best. Standard gamepads receive them as scalar rumble.
 
+A wheel or a force feedback stick plays a game's force and one of these effects together. One whose driver holds a single effect plays the force, and the other effect while no force plays. A Logitech or Thrustmaster wheel takes a spring, a damper and a friction at once (see [Wheel](wheel.md)).
+
 ---
 
 ## Extended force feedback

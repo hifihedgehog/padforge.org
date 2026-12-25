@@ -1407,7 +1407,7 @@ public enum MapType : int
 
 Per-device force feedback (rumble) state with change detection. Only sends to hardware when motor values differ. Uses a `uint.MaxValue` duration to mimic XInput's "set and forget" model. SDL caps every duration at 0xFFFF ms, about 65.5 s, and stops the motors when it runs out, so `SdlDeviceWrapper.RenewHeldRumble` asks SDL again for a level held that long (#572).
 
-A haptic device gets two effects of its own: the main one for the game's force, Constant Force and rumble, and a second for the auto-center spring, so rumble, audio rumble and haptics play on top of a generic wheel's centering spring (#572). The game's own directional or condition force, and Constant Force, still take the wheel from the spring. A device whose driver turns out to hold one effect (a second effect refused while the first runs, then accepted alone) keeps the old order: the spring keeps the effect and rumble waits. That is learned once per haptic handle and logged as a `HAPTICDIAG` line. Vehicle mode's centering (#588) adds up to four more effects, made ahead of the game's and the rumble's.
+A haptic device gets an effect for each of three things: the main one for the game's force, Constant Force and rumble, one for the game's spring, damper, inertia or friction, which plays beside the force, and one for the auto-center spring, so rumble, audio rumble and haptics play on top of a generic wheel's centering spring (#572). The game's own directional or condition force, and Constant Force, still take the wheel from the spring. A device whose driver turns out to hold one effect (a second effect refused while the first runs, then accepted alone) keeps the old order: the spring keeps the effect and rumble waits, and of a game's two effects the force plays, and the condition effect while no force does. That is learned once per haptic handle and logged as a `HAPTICDIAG` line. Vehicle mode's centering (#588) adds up to four more effects, made ahead of the game's and the rumble's.
 
 ### Public Properties
 
@@ -1429,10 +1429,12 @@ A haptic device gets two effects of its own: the main one for the game's force, 
 | `_cachedRightTriggerMotorSpeed` | `ushort` | Last sent right impulse-trigger speed |
 | `_scalarNeedsWrite` | `bool` | Forces the next scalar write even at unchanged values, set when a directional effect or the auto-center spring took the haptic slot |
 | `_directWriteNeedsRetry` | `bool` | Set by `MarkDirectWriteFailed` so the next direct-writer snapshot reports a change and retries |
-| `_main` / `_spring` | `EffectSlot` | The main effect (game force, Constant Force, rumble) and the auto-center spring's own effect. Each holds an SDL effect ID (&minus;1 = none) and whether it was created |
+| `_main` / `_condition` / `_spring` | `EffectSlot` | The main effect (game force, Constant Force, rumble), the game's condition effect and the auto-center spring's own effect. Each holds an SDL effect ID (&minus;1 = none) and whether it was created |
 | `_centerForce` / `_centerSpring` / `_centerDamper` / `_centerFriction` | `EffectSlot` | Vehicle mode's centering (#588): its constant force, and the spring, damper and friction the wheel runs itself |
 | `_room` / `_roomHandle` | `EffectRoom` / `IntPtr` | What the device turned out to hold (`Unknown`, `One`, `Enough`) and the haptic handle that was learned on. A reopened device starts over |
-| `_cachedDirectional` | `DirectionalSnapshot?` | Last directional or condition effect delivered: effect type, signed magnitude, direction, period, device and overall gain, both motor speeds, and a copy of up to two condition axes. Cached only after a successful write |
+| `_cachedDirectional` | `DirectionalSnapshot?` | Last directional or condition effect delivered: effect type, signed magnitude, direction, period, device and overall gain, both motor speeds, a copy of up to two condition axes, and the force beside them. Cached only after a successful write |
+| `_forceSent` / `_conditionAsked` | `DirectionalSnapshot?` | The force the main effect was last given, and the condition effect the device was last asked for, taken or not. Each of the two is written only when it changed |
+| `_forceRefused` | `bool` | The device refused the force with no condition effect in its way, so none is let go for it again |
 | `_lastEmitFailed` / `_lastDirFailed` | `bool` | Throttle the `HAPTICDIAG` failure lines to one per failure run |
 | `_autoCenterActive` | `bool` | Software auto-center spring engaged (generic SDL wheels) |
 | `_autoCenterCoeff` | `short` | Last sent auto-center spring coefficient |
@@ -1443,7 +1445,7 @@ A haptic device gets two effects of its own: the main one for the game's force, 
 
 | Method | Signature | Description |
 |--------|-----------|-------------|
-| `SetDeviceForces` | `void SetDeviceForces(UserDevice ud, ISdlInputDevice device, PadSetting ps, Vibration v)` | Main entry. On a haptic device it first applies Vehicle mode's centering from `v.CenteringActive` / `v.Centering`. Then it reads gain from PadSetting and routes to directional haptic when `HasDirectionalData` or `HasConditionData` and the device supports haptic, or scalar rumble otherwise. Only sends when values change. A device that holds one effect gives it to centering while centering holds it, and the game's force and rumble wait. |
+| `SetDeviceForces` | `void SetDeviceForces(UserDevice ud, ISdlInputDevice device, PadSetting ps, Vibration v)` | Main entry. On a haptic device it first applies Vehicle mode's centering from `v.CenteringActive` / `v.Centering`. Then it reads gain from PadSetting and routes to directional haptic when `HasDirectionalData` or `HasConditionData` and the device supports haptic, or scalar rumble otherwise. With a condition effect it goes through `SetForceAndCondition`. Only sends when values change. A device that holds one effect gives it to centering while centering holds it, and the game's force and rumble wait. |
 | `StopDeviceForces` | `void StopDeviceForces(ISdlInputDevice device)` | Stops the spring, the main effect and the centering effects (or the rumble), stops the impulse triggers through `SetTriggerRumble(0, 0, 0)`, and resets cached state. |
 | `ResendScalar` | `bool ResendScalar(ISdlInputDevice device)` | Sends the last asked levels through SDL's joystick rumble again, after a stop, and records them as delivered. For a Bliss-Box port the switch hands back to SDL, since a Remote Link peer sends a steady level only once. A device with no SDL motors drops the recorded levels. `false` when SDL refused the stop or the level. |
 | `CenteringEffectsOf` | `CenteringEffects CenteringEffectsOf(ISdlInputDevice device)` | The effects a wheel routed through SDL runs itself for centering: spring and damper where the driver lists them, friction where it lists friction or a damper (a wheel with no friction effect takes friction as a second damper), less any it refused. |
@@ -1457,6 +1459,7 @@ Static helpers for the native wheel writers: `ComputeWheelSteeringLevel` (gain-s
 
 | Method | Description |
 |--------|-------------|
+| `SetForceAndCondition(device, v, overallGain)` | The game's force in the main effect and its condition effect in one of its own, each written when it changed. The one the device refuses beside the other is tried alone, once per device, to learn whether it holds a single effect. The force goes first there. A condition effect the device does not list leaves the force, or rumble where there is none. |
 | `SetDirectionalHapticForces(device, v, overallGain)` | Directional constant/periodic force. Single-axis (wheels): projects via `sin(angle)`. Multi-axis: full 2D polar. Falls back to scalar if unsupported. |
 | `SetConditionHapticForces(device, v, overallGain)` | Condition effects (spring/damper/friction/inertia) with per-axis coefficients. Scales HID (&minus;10000..+10000) to SDL (&minus;32767..+32767). |
 | `AutoCenterCoefficient(device, ps)` | The spring coefficient for a generic SDL wheel, from `AutoCenterStrength` (0–100 to 0–32767). 0 for a device that takes no software spring, and 0 while Vehicle mode is on (`CenteringMode` "1") on a wheel that can run it. Logitech, Fanatec and Thrustmaster wheels get theirs from their native writers. |
@@ -1561,7 +1564,7 @@ public class Vibration
 | `HasConditionData` | `bool` | `false` | Per-axis condition data available |
 | `ConditionAxes` | `ConditionAxisData[]` | `null` | Per-axis coefficients (0=X, 1=Y) |
 | `ConditionAxisCount` | `int` | 0 | Valid entries (1 = wheel, 2 = joystick) |
-| `Beside` | `WheelEffects` | default | The game's effects by kind while a condition effect plays, for a wheel, which runs them side by side. The members above hold the strongest effect of all and one condition effect, for a device that plays one of the two |
+| `Beside` | `WheelEffects` | default | The game's effects by kind and its force while a condition effect plays, for a wheel or a stick, which runs them side by side. The members above hold the strongest effect of all and one condition effect |
 | `CenteringActive` | `bool` | `false` | (#588) Vehicle mode's centering for a wheel routed through SDL. Not active lets go of whatever centering the wheel holds |
 | `Centering` | `CenteringFrame` | default | The centering frame while `CenteringActive` (see [Steering](#steering)) |
 
