@@ -104,6 +104,8 @@ Injection happens in two places. Event-driven replays and the mask key are injec
 
 A held key replays as the physical key the hook saw. The engine keeps each held event's identity, its scan code with 0x100 for `LLKHF_EXTENDED` (`InputHookManager.ReplayIdentity`, AutoHotkey's form in `hook.cpp` lines 196-214), every queued replay carries it, and `InjectReplay` types that scan code with that flag. Numpad Enter and Enter share VK_RETURN, and a held Numpad Enter used to replay as Enter. A mouse replay and the Win mask carry none.
 
+Windows passes PadForge's keyboard hook over while one of PadForge's own windows is in front and PadForge reads the keyboards through Raw Input. Two things cover that. While a button is learned, `CapturingChanged` has `RawInputListener` stop reading the keyboards, so the hook hears the keys in the dialog. The rest of the time Raw Input hands each key it hears there to `InputHookManager.WentPast`, which calls `engine.Watch(code, down, ident)`. The buttons then follow the keys, and nothing is held back, since Windows has the keys already. `Watch` does nothing during a capture.
+
 The device turns `ButtonChanged` into `_chordDown[button]` plus a pulse.
 
 ---
@@ -242,4 +244,4 @@ The WMI path has run on real hardware: a Lenovo Legion Pro 7 learned its Vantage
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
