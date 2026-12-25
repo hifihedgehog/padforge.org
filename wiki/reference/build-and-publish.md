@@ -16,6 +16,8 @@ PadForge.sln
 │   ├── Privacy/              The scrubber that replaces private values in a problem recording (#600)
 │   ├── Recording/            A problem recording's format: codec, reader, summary (#600)
 │   ├── RemoteLink/           Pairing and transport for the Remote Link feature
+│   ├── RemotePlay/           Remote Play's engine half: Media/ (RTP, rate, Opus), Rtc/ (a browser's
+│   │                         way in), Link/ (the way between two linked PCs), touch and key places
 │   └── Properties/           AssemblyInfo.cs
 │
 ├── PadForge.App/             WPF application (net10.0-windows10.0.26100.0)
@@ -24,7 +26,8 @@ PadForge.sln
 │   ├── Views/                XAML pages and code-behind
 │   ├── ViewModels/           MVVM ViewModels
 │   ├── Services/             InputService, SettingsService, DeviceService, etc., and the
-│   │                         Automation/, Plugins/, Install/, Catalog/ and TouchController/ folders
+│   │                         Automation/, Plugins/, Install/, Catalog/, TouchController/ and
+│   │                         RemotePlay/ folders
 │   ├── Themes/               WPF resource dictionaries
 │   ├── WebAssets/             HTML/CSS/JS for the web controller and Remote Play
 │   ├── VoiceModels/          Embedded Vosk model zip for voice macros
@@ -63,7 +66,6 @@ PadForge.sln
 │                             that would not build fails the build. PadForge.Tests starts it as a plugin
 │
 ├── skills/padforge/          PadForge's own skill for assistants, embedded in the exe (#600)
-├── docs/                     ui-exposure-ledger.md
 ├── screenshots/              Captured UI images the README uses
 ├── .github/                  Issue templates, the build workflow, and the issue and discussion automation workflows
 ├── nuget-local/              Local NuGet source (the MIDI Services App SDK runtime's projection)
@@ -138,7 +140,7 @@ Output: `PadForge.App/bin/Release/net10.0-windows10.0.26100.0/win-x64/publish/`
 
 | File | Description |
 |------|-------------|
-| `PadForge.exe` | single-file self-contained, about 297 MB for the x64 publish of 6.0.0. The only file in the publish directory |
+| `PadForge.exe` | single-file self-contained, about 310 MB for the x64 publish of 7.0.0. The only file in the publish directory |
 
 For Windows on ARM (since 4.5.1), add the runtime identifier:
 
@@ -212,6 +214,7 @@ The refusals matter most in a mutation run, which builds the code with one check
 | A connection to an OpenRGB SDK server, OpenRGB's process opened for its command line, its settings file read | `OpenRgbTcpLink`, `OpenRgbServerPort` | `TestHostFenceTests` |
 | The iCUE SDK's library loaded | `IcueSdkNative` | `TestHostFenceTests` |
 | The PC's keyboard layout read, which a reWASD import reads every key through | `DirectInputKeys` | `TestHostFenceTests` |
+| The question which program the window in front belongs to, asked to tell when a game has closed (#629) | `GameProgramWatch` | `TestHostFenceTests` |
 | Windows' full-screen magnifier zoom (#585) | `MagnifierNative` | `TestHostFenceTests` |
 | `xinput1_4.dll` loaded for OpenXInput's slot identity call (#583) | `XInputSlotIdentity` | `TestHostFenceTests` |
 | The GameInput service, which HIDMaestro's context asks `sc.exe` about and starts as it is built | A flag inside the HIDMaestro SDK, set through reflection by `GameInputServiceOffLimits` | `TestHostFenceTests` |
@@ -371,7 +374,7 @@ App, Engine, and SteamWorkshop share one version via `SharedVersion.cs` at the r
 
 `SharedVersion.cs` carries `AssemblyVersion` and `AssemblyFileVersion`. The assemblies cannot drift apart because they compile against the same file. `Properties/AssemblyInfo.cs` in the App and the Engine carries the other assembly metadata (title, copyright, COM GUID, and theme info in the App). The SteamWorkshop one carries only `InternalsVisibleTo`. None of them carries version attributes. Every project sets `<GenerateAssemblyInfo>false</GenerateAssemblyInfo>` so the build does not regenerate either file.
 
-**Important:** Edit `SharedVersion.cs` to bump the version. Never re-introduce `AssemblyVersion` to `Properties/AssemblyInfo.cs`. It would override the shared version on whichever assembly carries it and the drift guard breaks. GitHub Releases use git tag names (e.g., `v4.4.0`) as the user-facing version, but the binary's `AssemblyVersion` should match. The current shared version is `6.1.0.0`.
+**Important:** Edit `SharedVersion.cs` to bump the version. Never re-introduce `AssemblyVersion` to `Properties/AssemblyInfo.cs`. It would override the shared version on whichever assembly carries it and the drift guard breaks. GitHub Releases use git tag names (e.g., `v4.4.0`) as the user-facing version, but the binary's `AssemblyVersion` should match. The current shared version is `7.0.0.0`.
 
 ### Build Identity
 
@@ -765,13 +768,13 @@ Workflow: `.github/workflows/build.yml`
 ```yaml
 on:
   push:
-    branches: [v6-dev]
+    branches: [v7-dev]
   pull_request:
-    branches: [v6-dev]
+    branches: [v7-dev]
   workflow_dispatch:
 ```
 
-Runs on every push/PR to `v6-dev` and on manual trigger.
+Runs on every push/PR to `v7-dev` and on manual trigger. `v6-dev` stays at the 6.1.4 release.
 
 ### Build job (one per architecture)
 
@@ -793,26 +796,26 @@ A matrix runs `win-x64` and `win-arm64` side by side on `windows-latest`. Nearly
 
 ### Latest job (push only)
 
-`latest` rewrites `latest-v6-dev`. It runs only after a successful `archive` job, on `ubuntu-latest`, in a concurrency group per branch: one run publishes, one waits, and a third that arrives replaces the waiting one.
+`latest` rewrites `latest-v7-dev`. It runs only after a successful `archive` job, on `ubuntu-latest`, in a concurrency group per branch with `queue: max`: one run publishes at a time and the others wait in the order they came. By default a third run would take the place of the waiting one, and since builds do not finish in the order of their commits, an older build could throw out the newest.
 
 1. **Decide whether this commit should be published**. Builds do not finish in push order, so the job asks the branch as it is now. A commit that a force-push left out of the branch's history is skipped, and so is a commit older than the one already published. An API error fails the job and leaves the published release untouched
 2. **Fetch this build from the archive**. Downloads the zips the archive job uploaded and renames them `PadForge.zip` and `PadForge-arm64.zip`, so nothing is compressed twice
-3. **Stage, then swap**. Deletes staging drafts that dead runs left, creates the new release as a draft titled `PadForge r{N}@{SHA}` with its zips attached, and checks that every file uploaded. Only then does it delete the old release, move the `latest-v6-dev` tag to this commit, and publish the draft under that tag. It reads the release back and fails if the files or the commit differ
+3. **Stage, then swap**. Deletes staging drafts that dead runs left, creates the new release as a draft titled `PadForge r{N}@{SHA}` with its zips attached, and checks that every file uploaded. Only then does it delete the old release, move the `latest-v7-dev` tag to this commit, and publish the draft under that tag. It reads the release back and fails if the files or the commit differ
 
-### Automatic Releases (push to v6-dev only)
+### Automatic Releases (push to v7-dev only)
 
 On push (not PR), the workflow maintains two GitHub releases keyed off the branch ref name:
 
 | Release | Behavior |
 |---------|----------|
-| **`archive-v6-dev`** | Accumulates every build as `PadForge_r{N}@{SHA}.zip` and `PadForge_r{N}@{SHA}-arm64.zip`. Uploads with `--clobber`. Preserves the tag across builds. Rolls to a new part when full (see below). |
-| **`latest-v6-dev`** | Replaced when a push's build is newer than the published one. Titled `PadForge r{N}@{SHA}`, with `PadForge.zip` (x64) and `PadForge-arm64.zip` from that build. The "always current" download link. The replacement is built as a draft and swapped in only once it holds every file, so a failed upload never leaves the link without a download. |
+| **`archive-v7-dev`** | Accumulates every build as `PadForge_r{N}@{SHA}.zip` and `PadForge_r{N}@{SHA}-arm64.zip`. Uploads with `--clobber`. Preserves the tag across builds. Rolls to a new part when full (see below). |
+| **`latest-v7-dev`** | Replaced when a push's build is newer than the published one. Titled `PadForge r{N}@{SHA}`, with `PadForge.zip` (x64) and `PadForge-arm64.zip` from that build. The "always current" download link. The replacement is built as a draft and swapped in only once it holds every file, so a failed upload never leaves the link without a download. |
 
-Both are pre-releases. The notes of `latest-v6-dev` link to the archive part that holds its build and to the run's log, and the first archive part's notes link to `latest-v6-dev`.
+Both are pre-releases. The notes of `latest-v7-dev` link to the archive part that holds its build and to the run's log, and the first archive part's notes link to `latest-v7-dev`.
 
 The in-app updater's pre-release channel reads `latest-v{major}-dev`: it takes the build number from the title `PadForge r{N}@{SHA}` and picks `PadForge.zip` or `PadForge-arm64.zip` by name. A comment in `build.yml` says so. Renaming the tag, the title format, or either zip breaks that channel for every installed copy. See [Updates Internals](updates-internals.md#couplings).
 
-**Rolling archive parts.** GitHub caps a release at 1000 assets. A push adds up to two assets, so the workflow watches the active archive and, once it reaches 990 assets, creates the next numbered part (`archive-v6-dev-2`, `archive-v6-dev-3`, and so on) targeting the current commit. The count is read without a lock, so runs that overlap all see the same number, and 990 leaves room for five of them at once. Each new part's notes link back to the previous part.
+**Rolling archive parts.** GitHub caps a release at 1000 assets. A push adds up to two assets, so the workflow watches the active archive and, once it reaches 990 assets, creates the next numbered part (`archive-v7-dev-2`, `archive-v7-dev-3`, and so on) targeting the current commit. The count is read without a lock, so runs that overlap all see the same number, and 990 leaves room for five of them at once. Each new part's notes link back to the previous part.
 
 ### Artifact Naming
 
@@ -972,7 +975,7 @@ The v2 vJoy SDK utilities and the ad-hoc vJoy diagnostic scripts were deleted du
 | Missing WPF types | Using `dotnet build` instead of `dotnet publish` for deployment | Always use `dotnet publish -c Release` for deployment |
 | `System.Drawing` ambiguity | WinForms implicit usings conflict with WPF | Ensure `<Using Remove="System.Drawing" />` is in csproj |
 | HelixToolkit errors | Package restore failed | Run `dotnet restore` first |
-| Large exe size (about 297 MB for the x64 publish of 6.0.0) | Expected. Self-contained with bundled .NET runtime, WPF native libs, the HIDMaestro SDK, and every embedded mesh, driver, and asset | `EnableCompressionInSingleFile` already enabled |
+| Large exe size (about 310 MB for the x64 publish of 7.0.0) | Expected. Self-contained with bundled .NET runtime, WPF native libs, the HIDMaestro SDK, and every embedded mesh, driver, and asset | `EnableCompressionInSingleFile` already enabled |
 | CI build fails | .NET 10 SDK not available in runner | Check that the `actions/setup-dotnet` step still resolves `dotnet-version: 10.x` |
 | `HIDMaestro.Core` reference fails to resolve | `Resources/HIDMaestro/HIDMaestro.Core.dll` missing or wrong build | Drop a Release-build `HIDMaestro.Core.dll` from a tagged HIDMaestro release into `Resources/HIDMaestro/` |
 
@@ -991,4 +994,4 @@ The v2 vJoy SDK utilities and the ad-hoc vJoy diagnostic scripts were deleted du
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
