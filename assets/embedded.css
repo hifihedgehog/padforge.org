@@ -236,14 +236,18 @@ html:not(.js) .io-tag-out label:not(:has(:checked)) { display: none; }
 .boards-copy .t-lede { margin-top: 20px; max-width: 40em; }
 .boards-art { display: block; margin: clamp(8px, 2vw, 28px) calc(-1 * var(--gutter)) 0; }
 .boards-art img { width: 100%; }
-.boards-list { display: grid; grid-template-columns: 1.5fr 1.3fr 1fr 1fr 1fr; gap: 24px; }
-.boards-list > div { padding-top: 16px; border-top: 1px solid var(--line); }
-.boards-list .ran { border-top-color: var(--ember); }
-.boards-list dt { font-family: var(--font-display); font-size: clamp(1.125rem, 1.5vw, 1.4375rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.016em; color: var(--text-1); }
-.boards-list dd { margin-top: 6px; font-size: 16px; color: var(--text-2); }
-@media (max-width: 900px) {
-    .boards-list { grid-template-columns: 1fr 1fr; }
-    .boards-list .ran { grid-column: 1 / -1; }
+/* Each name stands under its computer: their middles are at 12.5, 31.25,
+   50, 68.75 and 87.5 percent of the picture's width. */
+.boards-list { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0 calc(-1 * var(--gutter)); padding: 0 3.125%; text-align: center; }
+.boards-list > div { padding: 0 8px; }
+.boards-list dt { font-family: var(--font-display); font-size: clamp(1rem, 1.5vw, 1.4375rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.016em; color: var(--text-1); }
+.boards-list dt i { font-style: normal; }
+.boards-list dd { margin-top: 6px; font-size: 16px; color: var(--text-2); text-wrap: balance; }
+.boards-list .ran dd { color: var(--text-1); }
+@media (max-width: 760px) {
+    .boards-list > div { padding: 0 2px; }
+    .boards-list dt { font-size: 13px; letter-spacing: 0; }
+    .boards-list dt i, .boards-list dd { display: none; }
 }
 
 /* ── Get it ───────────────────────────────────────────────────────── */
