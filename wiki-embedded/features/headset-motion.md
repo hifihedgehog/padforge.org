@@ -26,23 +26,20 @@ If no such row appears, update the headphones in Sony's app on a phone and turn 
 ## Mapping it
 
 1. Pick the row on **Devices** and press a virtual controller under **Used By**. Use the one that your controller drives, and both work together.
-2. Stay on that row and look at **Gyroscope** under **Test Inputs**. Turn your head from side to side and note which of the three values moves most. Then nod and do the same.
-3. Open the virtual controller's page and go to **Mappings**.
-4. Open the row that your head should move, such as **Right Stick X** for looking around, and click **Add Source**. In the headphones' group, pick the input that belongs to your value:
+2. Open the virtual controller's page and go to **Mappings**.
+3. Open the row that your head should move, such as **Right Stick X** for looking around, and click **Add Source**. In the headphones' group, pick the input for your movement:
 
-| Value under **Gyroscope** | Input |
+| Your head | Input |
 |---|---|
-| X | **Gyro Pitch** |
-| Y | **Gyro Yaw** |
-| Z | **Gyro Roll** |
-
-Go by the values and not by the names. The names describe a controller in your hands, and nobody has checked on real headphones which of them follows which movement of the head.
+| Turns left and right | **Gyro Yaw** |
+| Nods | **Gyro Pitch** |
+| Leans to one side | **Gyro Roll** |
 
 These inputs say how fast your head turns, not where it points. A stick is pushed while the head moves and goes back to the middle when it stops. If it goes the wrong way, turn on **Invert** for that source.
 
 Give the headphones an engage button, or every glance moves the camera. Go to **Motion & Touch**, pick them under **Driven by**, open **Engage** on the **Gyro** card and set **Aim Engage Button** to a button of your controller. The head then counts only while you hold that button. One engage button serves the whole virtual controller, so it also gates the gyro in your hands. [Engage gates](../guides/gyro.md#engage-gates) has the other ways to switch it.
 
-On a PlayStation or Nintendo virtual controller, PadForge adds the headphones to the row **Motion Gyro** as well. A game that reads the controller's motion then gets your head's too. If you remove them from that row, they are back after the next start of PadForge.
+On a PlayStation or Nintendo virtual controller, PadForge adds the headphones to the row **Motion Gyro** as well. A game that reads the controller's motion then gets your head's too. If you remove them from that row, they stay off it until you assign the headphones to the virtual controller again.
 
 ---
 

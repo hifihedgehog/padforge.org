@@ -75,8 +75,6 @@ If the card goes on waiting, check the address first. Then check that the PC and
 
 While head tracking is on, the [Devices](devices.md) page lists **Head Tracker (OpenTrack)**. The row stays there while no pose comes, so you can map it before you start OpenTrack. If you remove it, it comes back.
 
-![The Devices page with Head Tracker (OpenTrack) picked. Its status line says that poses arrive, and Test Inputs shows six axes](../images/head-tracking-row.webp)
-
 | Axis | Your head | Full push at |
 |---|---|---|
 | **Head Yaw** | Turns left and right. Right is a push to the right. | **Rotation Range (degrees)** |

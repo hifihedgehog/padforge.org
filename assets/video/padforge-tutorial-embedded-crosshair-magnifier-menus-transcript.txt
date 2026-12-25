@@ -1,0 +1,17 @@
+On its own display, the Pi can draw over your PC's picture. You're hearing a generated voice.
+
+You set it up on the Pi's page. Open Extras, and look for the group On Screen.
+
+Open Crosshair, and turn on Show Crosshair. Pick a style, a size and a color.
+
+The display shows it at once.
+
+Magnifier puts a lens over the middle of the picture, with the zoom you set.
+
+A menu can open while you hold a button. The stick picks, and when you let go, it's done.
+
+Overlays shows which layer or profile is on, and it can say which controller came or went.
+
+All of this is on the Pi's display. A computer on its USB cable gets controllers, and no picture.
+
+That's it. Find more guides at padforge.org.

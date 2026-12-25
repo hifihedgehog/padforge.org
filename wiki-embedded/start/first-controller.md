@@ -4,6 +4,16 @@
 
 You need a Pi that is running, with its USB-C port connected to your computer, and PadForge's page open in a browser. [First Start](first-start.md) gets you there. On a phone, the button at the left of the title bar opens the sidebar with **Home**, **Devices** and the rest.
 
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-embedded-one-cable-to-the-pc-poster.jpg"
+       aria-label="Video: one cable to your PC, with PadForge Embedded 7.0.0">
+<source src="/assets/video/padforge-tutorial-embedded-one-cable-to-the-pc.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-embedded-one-cable-to-the-pc.vtt" default>
+</video>
+<figcaption>A controller plugged into the Pi, the question What should games see?, a click on Xbox, the picture that follows the controller, and the card on Home, shown in PadForge Embedded 7.0.0 in 1 minute 2 seconds. Filmed from the program's own page. The controllers and the PC in it are simulated. The narration is a generated voice, with English captions. <a href="/assets/video/padforge-tutorial-embedded-one-cable-to-the-pc-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+
 ---
 
 ## 1. Plug in your controller

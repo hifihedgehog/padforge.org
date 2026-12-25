@@ -183,9 +183,9 @@ Two devices on one network need nothing of this. It still starts with Remote Lin
 | `dht.libtorrent.org` | UDP 25401 | The same |
 | `use1-1`, `usw1-1`, `euc1-1` and `aps1-1` in `relay.n0.iroh.link` | TCP 443 | Relays, which pass sealed packets on |
 
-The Pi asks for its public address when Remote Link starts, and again every 15 seconds. That keeps the way back through the router open. It looks up the entrances to the address book only at the start. If it has no internet at that moment, it does without the address book until you turn Remote Link off and on. The entrances name further computers that hold the book. The Pi asks those too, every 5 seconds whether somebody calls with its code.
+The Pi asks for its public address when Remote Link starts, and again every 15 seconds. That keeps the way back through the router open. It looks up the entrances to the address book at the start, and again every 15 seconds until it finds one. A Pi that starts without a network gets this part as soon as the network is there. The entrances name further computers that hold the book. The Pi asks those too, every 5 seconds whether somebody calls with its code.
 
-**This Device's Code** has 45 characters. They hold the Pi's public and local address, the start of its fingerprint and a time 24 hours later. After that time no PadForge takes the code. A new one is made when Remote Link starts and when the public address changes. So a Pi that has kept its address for more than 24 hours shows a code that has run out. Turn Remote Link off and on for a new one.
+**This Device's Code** has 45 characters. They hold the Pi's public and local address, the start of its fingerprint and a time 24 hours later. After that time no PadForge takes the code. A new one is made when Remote Link starts, when the public address changes and when the code has six hours left. The Pi answers for the code before it over the relay until that one's own time is up.
 
 **Pair / Connect** with a code tries the direct way for 20 seconds, then a relay for up to 45. The code itself decides which of the four relays it is, so the two sides need not agree on one. With an address in place of a code there is one TCP connection, to the port behind the colon or else to the Pi's own port number.
 
@@ -310,7 +310,7 @@ sudo journalctl -u padforge-embedded | grep DIAG
 | `Head tracker: listening on UDP port 4242` | The port is open. `bind failed` is the other case. |
 | `Game telemetry: listening on UDP port 20777` | The same for Game Telemetry |
 | `RLInternet STUN: public=... hardNat=... private=...` | The Pi's addresses as Remote Link sees them. `NONE` means that no server has answered. `hardNat=True` means a network without direct ways, such as a phone's hotspot. |
-| `RLInternet DHT: 4 bootstrap nodes resolved` | The entrances to the address book were found. With 0 the Pi does without it. |
+| `RLInternet DHT: 4 bootstrap nodes resolved` | The entrances to the address book were found. With 0 the Pi asks again after 15 seconds. |
 | `PATH upgraded (provisional): relay -> direct ...` | A link has left the relay. `PATH downgraded` is the way back. |
 | `Twitch chat: #CHANNEL: ...` | Why the connection to Twitch failed |
 

@@ -25,7 +25,7 @@ All six move at the same time, so a flight game can take translation and rotatio
 
 The puck springs back, and every axis returns to exactly zero when you let go. It behaves like an analog stick that centers itself, not like a gyro. You map the axes in [Mappings](../features/mappings.md) and shape them with the usual [dead zones and curves](../features/stick-deadzones.md). PadForge passes each direction on as the puck reports it. If a motion goes the wrong way in your game, invert that axis in its mapping row.
 
-The buttons map like any other buttons. Of the 31 on a SpaceMouse Enterprise, PadForge reads 22. The keys 11, 12, V1, V2, V3, Enter, Delete, Tab and Space do nothing.
+The buttons map like any other buttons. The keys 11, 12, V1, V2, V3, Enter, Delete, Tab and Space of a SpaceMouse Enterprise are **Button 32** to **Button 40**, in this order.
 
 ---
 

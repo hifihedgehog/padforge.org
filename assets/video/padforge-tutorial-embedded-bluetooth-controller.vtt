@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.910
+Here's how to connect a controller to the Pi over Bluetooth.
+
+2
+00:00:04.440 --> 00:00:06.030
+You're hearing a generated voice.
+
+3
+00:00:07.500 --> 00:00:11.170
+On the Pi's page, open Devices, and press Pair a Controller.
+
+4
+00:00:12.350 --> 00:00:14.400
+Put the controller in pairing mode.
+
+5
+00:00:14.910 --> 00:00:19.040
+On a DualSense, hold Create and the PS button, until its light flashes.
+
+6
+00:00:20.150 --> 00:00:22.160
+It shows up under Found Controllers.
+
+7
+00:00:22.610 --> 00:00:23.940
+Pick it, and press Pair.
+
+8
+00:00:24.975 --> 00:00:26.945
+Now it's on the Devices page.
+
+9
+00:00:27.555 --> 00:00:30.665
+Under Used By, click the virtual controller it should play.
+
+10
+00:00:31.725 --> 00:00:33.175
+The Pi remembers it.
+
+11
+00:00:33.465 --> 00:00:35.835
+Next time, switch the controller on, and play.
+
+12
+00:00:36.875 --> 00:00:39.135
+To take one off again, open the same window.
+
+13
+00:00:39.175 --> 00:00:42.805
+Each controller you have paired has a Remove button.
+
+14
+00:00:44.475 --> 00:00:45.405
+That's it.
+
+15
+00:00:45.535 --> 00:00:47.625
+Find more guides at padforge.org.

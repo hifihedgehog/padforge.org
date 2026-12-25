@@ -2,6 +2,16 @@
 
 *PadForge finds new versions on GitHub and installs them when you press a button. Your settings stay.*
 
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-embedded-keep-it-going-poster.jpg"
+       aria-label="Video: keep it going, with PadForge Embedded 7.0.0">
+<source src="/assets/video/padforge-tutorial-embedded-keep-it-going.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-embedded-keep-it-going.vtt" default>
+</video>
+<figcaption>The Updates card, the access code and New Code, a profile exported before the card is written again, and how to switch the Pi off, shown in PadForge Embedded 7.0.0 in 54 seconds. Filmed from the program's own page. The controllers and the PC in it are simulated. The narration is a generated voice, with English captions. <a href="/assets/video/padforge-tutorial-embedded-keep-it-going-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+
 ---
 
 The card **Updates** is in **Settings**, at the end of the group **General**. Its first row says which version runs and what the last check found. **About** says the same under PadForge's name and has the buttons **Check for Updates** and **Release Notes**.

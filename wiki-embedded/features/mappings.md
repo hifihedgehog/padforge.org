@@ -56,7 +56,7 @@ Under each line stands what the source can be tuned by: the settings of its mode
 
 Below the sources are **Add Source**, **Combine** once there is something to combine, and **Value**. **Value** is what the row sends right now, after the deadzones and curves of the device's cards and with the presses of macros. [SOCD cleaning](#socd-cleaning) and [Keep Controller Awake](#keep-controller-awake) act later and do not show in it.
 
-**Clear** empties the first source of a row: its input, its device, the three switches and its mode, and it puts the deadzone back to 50%. The source's other settings stay, such as **Acceleration**, and so do further sources, the combine mode and the formula. **Clear All** resets those too.
+**Clear** empties the first source of a row: its input, its device, its switches and its mode, and it puts the deadzone back to 50%. The source's other settings stay, such as **Acceleration**, and so do further sources, the combine mode and the formula. **Clear All** resets those too.
 
 ### What is shared between browsers
 
@@ -174,7 +174,7 @@ A button on a stick row pushes the stick to one side. On Xbox and PlayStation co
 
 **Invert** switches between the two.
 
-On such a row, while its only source is a button that pushes right or down, **+ Opposite Direction** stands beside **Add Source**. It adds the same button again with **Invert** turned on. Then pick the button for the other way in the **Source** list. On an X row, **Record** would turn **Invert** off again.
+On such a row, while its only source is a button that pushes right or down, **+ Opposite Direction** stands beside **Add Source**. It adds the same button again with **Invert** turned on. Then pick the button for the other way in the **Source** list, or record it.
 
 ## Combine modes
 
@@ -193,7 +193,7 @@ On such a row, while its only source is a button that pushes right or down, **+ 
 
 An analog row that is set to **Either**, **Both** or **Only One** works like **Strongest**. A button row that is set to **Combined** or **Average** works like **Either**. **Motion Gyro** and **Motion Accelerometer** offer **Strongest**, **Combined**, **Average** and **Custom** only.
 
-On **Mouse X** and **Mouse Y**, the gyro's turning sources, a touchpad finger and a [flick stick](stick-deadzones.md#flick-stick) are added to the rest in every mode. A formula reads them as 0.
+On **Mouse X** and **Mouse Y**, the gyro's turning sources, a touchpad finger and a [flick stick](stick-deadzones.md#flick-stick) are added to the rest with **Strongest** and **Combined**. **Average** and a formula count them like the other sources, and 1 is a gyro's turn of 500° a second there.
 
 ### Gyro plus stick on one axis
 
@@ -203,7 +203,7 @@ Turn with the stick and aim with the gyro on the same axis:
 2. Pick **Gyro Yaw** or **Gyro Horizontal (Yaw + Roll)** to aim by turning the controller. **Gyro Tilt X** aims by the angle that you hold.
 3. Do the same on **Right Stick Y** with **Gyro Pitch** or **Gyro Tilt Y**.
 
-With **Strongest** the stick takes over as soon as you push it further than the gyro. **Combined** adds the two and stops at a full push. **Gyro Pitch** pushes the stick down when you raise the front of the controller. If you want to look up with it, turn on its **Invert**. On a Nintendo or an Extended controller, turn it on for **Gyro Yaw** and **Gyro Horizontal (Yaw + Roll)** too, or the view turns the wrong way. The [gyro guide](../guides/gyro.md#rate-versus-tilt) compares turning and tilting.
+With **Strongest** the stick takes over as soon as you push it further than the gyro. **Combined** adds the two and stops at a full push. **Gyro Pitch** pushes the stick down when you raise the front of the controller. If you want to look up with it, turn on its **Invert**. The [gyro guide](../guides/gyro.md#rate-versus-tilt) compares turning and tilting.
 
 ### Stick Trim
 
@@ -291,7 +291,7 @@ Numbers have a decimal point, as in `0.5`. Names are written in lower case.
 The result is held between -1 and 1 on a stick row and between 0 and 1 on a trigger row. On a button row the button is pressed above 0.5. A division by zero gives 0.
 
 !!! warning "Count the values inside the brackets"
-    A function with too many or too few values, such as `clamp(a, -1)`, still shows `✓ valid`, and it always gives 0. If a row stays at rest although its formula is valid, count the values against the table above.
+    A function with too many or too few values, such as `clamp(a, -1)`, shows an error at the place where the number goes wrong. A row that was saved with such a formula before gives 0 there.
 
 ### Live preview
 
@@ -364,7 +364,8 @@ It works on rows that press something: buttons, D-pad directions, keys, mouse bu
 | **Up**, **Down** | The keys that move the value while they are held. Both together hold it still. | None until you record them |
 | **Rate** | The speed. At 0.5 the whole range takes two seconds, at 2 half a second. | 0.05 to 5, 0.5 |
 | **Sticky** | The value stays when you let go. Turned off, it jumps back to **Min**. | On |
-| **Min**, **Max** | The two ends. On a stick row -1 is left or up, 0 the center and 1 right or down. | 0 and 1 |
+| **Min**, **Max** | The two ends. On a stick row -1 is left or down, 0 the center and 1 right or up. | 0 and 1 |
+| **Invert** | Swaps the two keys. It is on from the start on a row that goes up and down, such as a stick's Y, so that **Up** goes up. | On for up and down, else off |
 
 On a button row the button is pressed while the value is above a half.
 
@@ -374,7 +375,7 @@ On a button row the button is pressed while the value is above a half.
 
 ### Ramp
 
-**Ramp** drives an axis with keys the way a racing game reads a keyboard. **Up** pushes right on X and down on Y, and **Down** pushes left on X and up on Y. To drive a Y axis with W and S, put W on **Down** and S on **Up**.
+**Ramp** drives an axis with keys the way a racing game reads a keyboard. **Up** pushes right on X and up on Y, and **Down** pushes left on X and down on Y. To drive a Y axis with W and S, put W on **Up** and S on **Down**. **Invert** swaps the two. It is on from the start on a row that goes up and down.
 
 | Setting | What it does | Range and default |
 |---|---|---|
@@ -632,7 +633,7 @@ A controller with a motion sensor offers these besides the gyro sources:
 | **Motion Shake** | How hard the controller is shaken: 0 at rest, full at 2 g. Turning it slowly does nothing. |
 | **Nunchuk Shake**, **Left Joy-Con Shake** | The same for the attached part |
 
-**Motion Gyro** and **Motion Accelerometer** work only on the two rows of that name, and those rows take nothing else. PlayStation and Nintendo controllers have the rows, and so do the Valve and SInput presets of an Extended controller. PadForge fills them when you assign a controller with a sensor. If you empty one of the two rows, that sensor stays off, also when another device comes. If you remove one source of several, it is back after the next start.
+**Motion Gyro** and **Motion Accelerometer** work only on the two rows of that name, and those rows take nothing else. PlayStation and Nintendo controllers have the rows, and so do the Valve and SInput presets of an Extended controller. PadForge fills them when you assign a controller with a sensor. If you empty one of the two rows, that sensor stays off, also when another device comes. If you remove one source of several, it stays off until you assign its device to the controller again.
 
 ## Motion Pitch, Yaw and Roll
 
@@ -806,7 +807,7 @@ Each trackpad has a row for X, Y, touch and click. The SInput preset has named r
 
 When you change from one of these presets to another, every row moves to the control with the same role, on every layer. PadForge then gives each empty row its usual input.
 
-Between a preset with numbers and one with names the rows keep their numbers, so a shoulder button can land on the D-pad. After such a change, take your devices off the controller and assign them again. PadForge then maps them for the new preset.
+Between a preset with numbers and one with names, PadForge maps each device again whose rows are all as it made them. If you have changed one row of a device, all its rows keep their numbers, so a shoulder button can land on the D-pad. Then take that device off the controller and assign it again.
 
 ### Clone Device 1:1
 
@@ -840,7 +841,7 @@ A typed number counts when you leave its box. A slider acts while you move it.
 | What you see | What to do |
 |---|---|
 | An axis goes the wrong way | Turn on **Invert** on its source. If **Half** is on, use **Flip Output**. |
-| **Up** in the mode **Ramp** or **Incremental** pushes a stick down | Swap the two keys. On a Y row **Up** is down. |
+| **Up** in the mode **Ramp** or **Incremental** pushes a stick down | Turn on **Invert** in that source. A row from a settings file of an older PadForge can have it off. |
 | A stick on a trigger row pulls half at rest | Turn on **Half** |
 | A stick at rest presses a button | Turn on **Half**, and set the deadzone to 50% |
 | A button presses at the slightest touch of a stick | Raise the **Axis-to-Button Deadzone** |
@@ -848,7 +849,6 @@ A typed number counts when you leave its box. A slider acts while you move it.
 | Buttons are missing or have the wrong numbers | Turn on **Force Raw Joystick Mode** for the device on the [Devices](devices.md) page |
 | Two sources get in each other's way | Pick another mode under **Combine** |
 | A formula shows `✗` | The message names the place. Common causes are a missing bracket and a single `=`. |
-| A formula shows `✓` and the row stays at rest | Count the values inside each function's brackets. See [Syntax](#syntax). |
 | The keyboard in front of you records nothing | Plug it into the Pi. Only devices at the Pi are inputs. |
 | Two opposite directions register at once | Add the pair on the [SOCD card](#socd-cleaning) |
 

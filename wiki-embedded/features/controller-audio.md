@@ -75,8 +75,6 @@ The mirror adds up what the computer plays to all virtual controllers. The Pi's 
 
 A controller that plays sound as vibration has more rows under **More**. They decide when it buzzes and how high its tones go.
 
-![The rows Play Mirrored Audio, High Tones and Play DualSense Haptics on This Controller under More, for a Switch Pro Controller](../images/controller-audio-haptic-rows.webp)
-
 ### Play Mirrored Audio
 
 This is when the mirror plays on the controller. You can set it while the mirror is on. Macro sounds play in every mode.

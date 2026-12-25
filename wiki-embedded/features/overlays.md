@@ -8,6 +8,16 @@ PadForge draws them on [the display at the Pi's HDMI port](the-display.md), over
 
 The other things that the Pi draws on its display have pages of their own: the [Screen Overlay](screen-overlay.md), the [Crosshair](crosshair.md), the [Magnifier](magnifier.md) and the [Touch Controller](touch-controller.md). The [Touchpad Overlay](#touchpad-overlay) is at the end of this page. [Where they show](#where-they-show) compares all of them.
 
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-embedded-crosshair-magnifier-menus-poster.jpg"
+       aria-label="Video: crosshair, magnifier and menus on the Pi&#x27;s display, with PadForge Embedded 7.0.0">
+<source src="/assets/video/padforge-tutorial-embedded-crosshair-magnifier-menus.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-embedded-crosshair-magnifier-menus.vtt" default>
+</video>
+<figcaption>The group On Screen under Extras, a crosshair set up on the Pi's page and drawn over the PC's picture, the magnifier, a ring menu, and the name of a layer, shown in PadForge Embedded 7.0.0 in 57 seconds. The program's own page, and the picture it draws for a display. The controllers and the PC are simulated. The narration is a generated voice, with English captions. <a href="/assets/video/padforge-tutorial-embedded-crosshair-magnifier-menus-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+
 ---
 
 ## The page

@@ -1,0 +1,15 @@
+One cable from the Pi, and your computer has a new controller. Here's how. You're hearing a generated voice.
+
+A USB-C cable goes from the Pi to your computer. It carries power one way, and controllers the other.
+
+Plug your own controller into one of the Pi's USB ports, and open the Pi's page. Home shows its name, and Connected.
+
+Under What should games see, click Xbox. Most PC games expect one.
+
+PadForge makes that controller on the cable, and gives it yours. Buttons, sticks and triggers are mapped one to one.
+
+Press a button, and move the sticks. The picture is what your computer gets.
+
+Windows finds the new controller by itself. Start a game, and play. You can close this page, because the Pi goes on without it.
+
+That's it. Find more guides at padforge.org.

@@ -123,7 +123,7 @@ If you want both, turn the Xbox controller into a PlayStation one. Your game has
 2. Open its page and set **Preset** to **DualShock 4 v2 (CUH-ZCT2)** or **DualSense (PS5)**. The preset it starts with, **DualSense (PS5): Full**, leaves no room for the keyboard and the mouse.
 3. Now assign your controller to both.
 
-Change the type before you assign your controller. The tuning of the file moves into your controller's settings at that moment, and a later change of type sets it back.
+Change the type before you assign your controller. The tuning of the file moves into your controller's settings at that moment, and a later change of type sets the deadzones of its sticks and triggers back.
 
 Keys in [macros](macros.md#keys-text-and-mouse-steps) need the cable too. They go out through a keyboard of their own, which finds no room beside an Xbox controller either. If the macros of your config press keys, turn its Xbox controller into a **PlayStation** one. That keyboard fits beside the preset it starts with. You change the preset only if the profile has a **Keyboard + Mouse** controller as well.
 

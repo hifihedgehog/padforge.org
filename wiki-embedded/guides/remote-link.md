@@ -66,8 +66,7 @@ A device on another network does not show up by itself the first time. Two codes
 
 PadForge first tries to connect the two directly. After 20 seconds it takes the way over a relay, which can need 45 seconds more. You need no VPN, and you open no port in your router.
 
-!!! warning "A code works for 24 hours"
-    A Pi that has been on for longer than a day can show a code that has run out, and the page does not tell you. Turn Remote Link off and on again before you copy, and wait until the new code is there.
+A code works for 24 hours. PadForge makes a new one six hours before that, so the code on the page is always good for at least six hours. If you kept one from yesterday, copy it again. For an old one PadForge says *The code ran out.*
 
 ### 3. Pair with a six-digit code
 
@@ -209,7 +208,7 @@ One of two warnings can stand under your code:
 
 | Warning | What to do |
 |---|---|
-| *Couldn't find this device's public address* | The network blocks what PadForge needs, or the Pi had no internet when Remote Link started. PadForge looks only then. Once the internet works, turn Remote Link off and on again and copy the new code. |
+| *Couldn't find this device's public address* | The network blocks what PadForge needs, or the Pi has no internet. PadForge goes on asking. Once it has an answer, the warning goes away and a new code stands there. |
 | *This network can't make direct connections* | The Pi is on a phone's hotspot, or your provider shares one address among many homes. The link then runs through the relay. A VPN such as ZeroTier avoids it. |
 
 ---

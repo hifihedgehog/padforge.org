@@ -1,0 +1,15 @@
+With a TV and a controller at the Pi, you can set it up without a phone. You're hearing a generated voice.
+
+On a new card, the TV opens Set Up Wi-Fi. Pick your network, and press the lower face button.
+
+Type the password with the controller. The left trigger is Shift, the right one has the symbols, and Menu is Done.
+
+Pair Another Device links the Pi with your PC. Pick the PC, compare the six digits, and press Pair on both sides.
+
+If your TV cuts off the edges, open Settings, and then Screen Edges. Move each corner until you see both of its lines.
+
+While a computer has the Pi's controllers, hold View and Menu for a second. Then they work these pages.
+
+Show the Access Code is for the Pi's page on a phone or a laptop, when you want it.
+
+That's it. Find more guides at padforge.org.

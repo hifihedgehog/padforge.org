@@ -97,7 +97,7 @@ PadForge on a PC has one more mode, [Screen Color](https://padforge.org/docs/fea
 | **Cycle Through Palette** | The next color of the overlay's own [palette](#color-cycle-palette) at each press |
 | **Base Color per Press** | The color you set under **Per-Press Flash Color**, white by default |
 
-The flash follows the buttons of a virtual Xbox or PlayStation controller, the touchpad click included. It does not matter which assigned device you press them on. On a virtual controller of another type, only the click of a real touchpad flashes. Every device of the virtual controller that has the overlay turned on takes part.
+The flash follows the buttons of the virtual controller, whatever its type, and the click of the touchpad. It does not matter which assigned device you press them on. Every device of the virtual controller that has the overlay turned on takes part.
 
 ### Pulse Hold and Pulse Decay
 

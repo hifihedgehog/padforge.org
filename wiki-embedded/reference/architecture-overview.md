@@ -8,36 +8,38 @@ A path begins at the root of the repository. One that begins with `PadForge.App/
 
 ## The whole way in one picture
 
-```text
-  controllers                                             your computer
-    |    ^                                                  ^    |
-    |    |  USB, Bluetooth, radio adapter        USB cable  |    |
-    v    |                                                  |    v
- +--------------------------- Linux kernel ---------------------------+
- |  hidraw nodes, input events, USB devices            Raw Gadget     |
- +--|----^--------------------------------------------------^----|----+
-    v    |                                                  |    v
- +----------------------------------------+  +-------------------------+
- | CoreCheck                              |  | usbip-gadget            |
- |                                        |  |                         |
- |  SDL and the readers around it         |  |  a thread for each      |
- |      |    ^                            |  |  endpoint               |
- |      v    |                            |  +-------------------------+
- |  input loop, 1,000 passes a second     |          ^    |
- |      |    ^                            |          |    |  USB/IP on
- |      v    |                            |          |    |  a Unix
- |  HIDMaestro's emulated USB devices ----|----------+    |  socket
- |                                   <----|---------------+
- |                                        |
- |  model thread: settings, view models   |
- |      |                    |            |
- |  page server           display         |
- +------|--------------------|------------+
-        v                    v
-  browser, port 8088    screen at the HDMI port
+```mermaid
+graph TB
+    PADS[controllers]
+    HID["Linux kernel<br/>hidraw nodes, input events, USB devices"]
+    subgraph "PadForge"
+        SDL["SDL and the readers around it"]
+        LOOP["input loop<br/>1,000 passes a second"]
+        HM["HIDMaestro's emulated USB devices"]
+        MODEL["model thread<br/>settings, view models"]
+        PAGE["page server"]
+        SCREEN["display"]
+    end
+    BRIDGE["the bridge, usbip-gadget<br/>a thread for each endpoint"]
+    RAW["Linux kernel<br/>Raw Gadget"]
+    PC[your computer]
+    BROWSER["browser, port 8088"]
+    HDMI["screen at the HDMI port"]
+
+    PADS <-->|"USB, Bluetooth, radio adapter"| HID
+    HID <--> SDL
+    SDL <--> LOOP
+    LOOP <--> HM
+    HM <-->|"USB/IP on a Unix socket"| BRIDGE
+    BRIDGE <--> RAW
+    RAW <-->|USB cable| PC
+    MODEL --> PAGE
+    MODEL --> SCREEN
+    PAGE --> BROWSER
+    SCREEN --> HDMI
 ```
 
-Presses go down on the left and up on the right. Rumble, lights and force feedback go the other way.
+Presses go down. Rumble, lights and force feedback go up.
 
 ## The programs
 
@@ -162,8 +164,8 @@ If the program ends with an error, systemd starts it again after 3 seconds. If o
 
 | From | What goes in | How |
 |---|---|---|
-| PadForge's app and its Steam Workshop reader | 895 files, about 422,000 lines | Whole |
-| PadForge's app, and one file of its engine | About 128,000 lines out of 158 more files | By line ranges |
+| PadForge's app and its Steam Workshop reader | 896 files, about 423,000 lines | Whole |
+| PadForge's app, and one file of its engine | About 128,000 lines out of 159 more files | By line ranges |
 | PadForge's engine | Its own project, all files but one | Compiled as `PadForge.Engine.dll` |
 | PadForge's texts | English and every translation | Whole |
 | HIDMaestro | `HIDMaestro.Core` with its controller presets | Compiled without a changed line of source |

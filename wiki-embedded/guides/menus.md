@@ -137,11 +137,11 @@ The fire modes mean something else on a hotbar. A short tap here is 1/30 of a se
 | Mode | When a cell fires |
 |---|---|
 | **On Click** | The selected cell is pressed for as long as you hold **Fire**. With **Hide After Firing** on, it is a short tap. This is the default. |
-| **On Click Release** | The selected cell gets a short tap when you let go of **Fire**. With **Hide After Firing** on, the tap comes at once, because **Fire** hides the bar. With **Re-Center Each Time** on as well, it goes to the middle cell. |
+| **On Click Release** | The selected cell gets a short tap when you let go of **Fire**. With **Hide After Firing** on, the tap comes at once, because **Fire** hides the bar. |
 | **On Touch Release** | A cell gets a short tap when **Fire** hides the bar, so **Hide After Firing** has to be on. With **Re-Center Each Time** on, that is always the middle cell. |
 | **While Hovered** | The selected cell is pressed for as long as the bar is shown. A step lets go of one cell and presses the next. |
 
-Put something on the middle cell before you use **On Click Release** or **On Touch Release**. When an empty cell fires in these two modes, the bar stays blocked until you turn the menu off and on.
+With **Re-Center Each Time** on, put something on the middle cell before you use **On Touch Release**.
 
 A hotbar has no **Click Input** and no **Layer Holds the Menu Open**. A hotbar from a [Steam Workshop](steam-workshop-import.md) config arrives in this style, with its cells and its three switches.
 
@@ -153,7 +153,7 @@ A menu has 1 to 20 cells, and a ring can have a **Center Cell** besides. **Add C
 
 Click a cell to open its fields:
 
-- **Name** is the text on the display. Without a name or an icon, the cell is blank there.
+- **Name** is the text on the display. Without a name or an icon, the display shows what the cell does: its key, its button or its macro. A cell that only a mapping or a macro reads stays blank.
 - **Action** says what the cell does: **None**, **Keyboard Key**, **Controller Button**, **Macro** or **Open Menu**. The list beside it has the keys, the buttons, the macros or the menus.
 - **Icon** puts a picture on the cell. See [Cell icons](#cell-icons).
 

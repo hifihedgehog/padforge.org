@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.330
+One cable from the Pi, and your computer has a new controller.
+
+2
+00:00:04.760 --> 00:00:05.390
+Here's how.
+
+3
+00:00:05.780 --> 00:00:07.310
+You're hearing a generated voice.
+
+4
+00:00:08.800 --> 00:00:12.130
+A USB-C cable goes from the Pi to your computer.
+
+5
+00:00:12.640 --> 00:00:15.550
+It carries power one way, and controllers the other.
+
+6
+00:00:16.625 --> 00:00:21.105
+Plug your own controller into one of the Pi's USB ports, and open the Pi's page.
+
+7
+00:00:21.145 --> 00:00:24.235
+Home shows its name, and Connected.
+
+8
+00:00:25.350 --> 00:00:27.760
+Under What should games see, click Xbox.
+
+9
+00:00:28.490 --> 00:00:30.380
+Most PC games expect one.
+
+10
+00:00:31.350 --> 00:00:34.980
+PadForge makes that controller on the cable, and gives it yours.
+
+11
+00:00:35.710 --> 00:00:38.580
+Buttons, sticks and triggers are mapped one to one.
+
+12
+00:00:39.550 --> 00:00:41.640
+Press a button, and move the sticks.
+
+13
+00:00:42.110 --> 00:00:43.860
+The picture is what your computer gets.
+
+14
+00:00:44.925 --> 00:00:47.635
+Windows finds the new controller by itself.
+
+15
+00:00:48.265 --> 00:00:50.025
+Start a game, and play.
+
+16
+00:00:50.065 --> 00:00:53.295
+You can close this page, because the Pi goes on without it.
+
+17
+00:00:54.850 --> 00:00:55.780
+That's it.
+
+18
+00:00:55.910 --> 00:00:58.000
+Find more guides at padforge.org.

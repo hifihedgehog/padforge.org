@@ -90,10 +90,50 @@
 
 </div>
 
+<div class="pf-index" markdown>
+
+## The same code as on Windows
+
+- **[Input Pipeline](https://padforge.org/docs/reference/input-pipeline/)**
+  The six steps of a pass, from the state of a device to a virtual controller.
+- **[Engine Library](https://padforge.org/docs/reference/engine-library/)**
+  PadForge.Engine, which the Pi compiles as a library too.
+- **[Settings and Serialization](https://padforge.org/docs/reference/settings-and-serialization/)**
+  PadForge.xml, which the Pi keeps on its card: what is in it, and how it is read and written.
+- **[Profile Import Internals](https://padforge.org/docs/reference/profile-import-internals/)**
+  The reWASD, DS4Windows and DSX readers, and where each setting lands.
+- **[Steam Workshop Import Internals](https://padforge.org/docs/reference/steam-workshop-import-internals/)**
+  The Steam clients, the VDF parser and the translator.
+- **[Remote Link Internals](https://padforge.org/docs/reference/remote-link-internals/)**
+  Discovery, pairing and the sealed transport between two PadForges.
+- **[DSU Protocol](https://padforge.org/docs/reference/dsu-protocol/)**
+  What the motion server sends, packet by packet.
+- **[Twitch Chat Internals](https://padforge.org/docs/reference/twitch-chat-internals/)**
+  The chat connection, the command parser, and turns between viewers.
+- **[Game Telemetry Internals](https://padforge.org/docs/reference/game-telemetry-internals/)**
+  The decoders of the games’ packets, and the way to the trigger effects.
+- **[Wheel Centering Internals](https://padforge.org/docs/reference/wheel-centering-internals/)**
+  The model of the car, and the force each wheel family takes.
+- **[Peripheral Outputs Internals](https://padforge.org/docs/reference/peripheral-outputs-internals/)**
+  Links, claims, and the backends for mice, keyboards and light strips.
+- **[Keyboard Screens Internals](https://padforge.org/docs/reference/keyboard-screens-internals/)**
+  Finding each screen, the drawing engines, and the keys beside it.
+- **[Analog Keyboards Internals](https://padforge.org/docs/reference/analog-keyboards-internals/)**
+  Every supported family’s protocol.
+- **[Bliss-Box Internals](https://padforge.org/docs/reference/bliss-box-internals/)**
+  Every report of the adapters, and the Controller Pak.
+- **[Flydigi Apex Internals](https://padforge.org/docs/reference/flydigi-apex-internals/)**
+  Three protocol dialects, the lighting models, and two ways to the screen.
+- **[Novint Falcon Internals](https://padforge.org/docs/reference/novint-falcon-internals/)**
+  A haptic thread for each Falcon, and the forces it plays.
+
+</div>
+
 Mappings, macros, profiles and most of what PadForge does with a controller are
-the same code as on Windows. The
+the same code as on Windows. The articles under the last heading are in the
 [Technical Reference of PadForge for Windows](https://padforge.org/docs/reference/)
-describes it, and these pages follow it where it meets the Pi.
+and describe that code. [The Windows Layer](windows-layer.md) says what stands in
+for Windows on the Pi, and which files go in.
 
 ---
 

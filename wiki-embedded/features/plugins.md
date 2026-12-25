@@ -89,7 +89,7 @@ PadForge says why:
 
 | Message | What to do |
 |---|---|
-| *It holds more than 16 devices, and Replay plays 16 at most.* | Every row of the Devices page counts, connected or not. Remove the rows that you no longer need and record again. |
+| *It holds more than 16 devices, and Replay plays 16 at most.* | More than 16 devices moved while you recorded. Record again and leave some of them alone. |
 | *It holds no device's input.* | The part **Input** was left out, or nothing was connected. Record again. |
 | *It is not a problem recording PadForge can read.* | Choose the zip that the Problem Recorder saved, or the text file inside it. |
 

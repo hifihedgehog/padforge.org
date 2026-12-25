@@ -1,0 +1,15 @@
+Here's how to change what a button does, and save your setup. You're hearing a generated voice.
+
+Open your controller. On the picture, click the button you want to change.
+
+Then press the one that should drive it. That's all, there is no save step.
+
+Press it again to try it. The picture shows what your computer gets.
+
+To keep this setup for one game, open Profiles. In the menu of the active profile, pick Save As, and give it a name.
+
+Load another profile from its card, or from the picker in the title bar. Everything changes at once.
+
+Export, in the same menu, saves a profile as a file. Get Profiles brings one back.
+
+That's it. Find more guides at padforge.org.

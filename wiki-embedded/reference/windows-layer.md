@@ -6,8 +6,8 @@ PadForge is a WPF program that calls Windows' own libraries. .NET on Linux has n
 
 | Part | How much | Where |
 |---|---|---|
-| PadForge's files as they are | 895 files | `tools/box/model/closure.txt` |
-| Lines out of files that need Windows somewhere | About 1,070 ranges out of 158 files | `tools/box/model/lines.json` |
+| PadForge's files as they are | 896 files | `tools/box/model/closure.txt` |
+| Lines out of files that need Windows somewhere | About 1,070 ranges out of 159 files | `tools/box/model/lines.json` |
 | Stand-ins in C# for WPF's types and for code that talks to Windows | 44 files, about 19,000 lines | `tools/box/model/shims` |
 | A library in C that answers calls into Windows' libraries | 162 functions of Windows, about 13,000 lines | `tools/box/winshim/winshim.c` |
 | Changes to PadForge's engine in the build's own copy | Nine places, and one file | `tools/box/build.sh`, `tools/box/model/engine-linux` |
@@ -30,15 +30,15 @@ Three libraries come out of the source:
 
 ## Files that go in whole
 
-`closure.txt` has one path on each line. 859 of the files are from PadForge's app and 36 from its Steam Workshop reader. `corebuild.sh` in `tools/box/corecheck/build` makes a list for the compiler out of them, and each file is compiled from `../work/pf` without a change.
+`closure.txt` has one path on each line. 860 of the files are from PadForge's app and 36 from its Steam Workshop reader. `corebuild.sh` in `tools/box/corecheck/build` makes a list for the compiler out of them, and each file is compiled from `../work/pf` without a change.
 
-466 of these files are PadForge's input code, 176 its services and 89 its view models. Of the 47 files of `InputManager`, the class with the input loop, 41 go in whole and 6 by line ranges.
+467 of these files are PadForge's input code, 176 its services and 89 its view models. Of the 48 files of `InputManager`, the class with the input loop, 42 go in whole and 6 by line ranges.
 
 PadForge's app has 203 more C# files that are in neither list. Most of them are parts of a WPF window: controls, converters, the code behind a page, the classes of the 3D models. Others act on the PC they run on, such as Remote Play's sender and the start with Windows. The compiler never sees these files, and nothing warns about them until other code names one of their types.
 
 ## Files that go in by line ranges
 
-`MainWindow.xaml.cs` cannot compile without WPF, but the code behind many of its buttons can. Other files are right except for one call to Windows. `lines.json` takes such files apart. Its 218 entries each write one new file, and `lines.py` puts it together. This entry replaces a single line of its file. A comment and four of the lines to check are left out here:
+`MainWindow.xaml.cs` cannot compile without WPF, but the code behind many of its buttons can. Other files are right except for one call to Windows. `lines.json` takes such files apart. Its 219 entries each write one new file, and `lines.py` puts it together. This entry replaces a single line of its file. A comment and four of the lines to check are left out here:
 
 ```json
 {
@@ -75,7 +75,7 @@ Each file that comes out begins with a line that says where it is from, so you c
 // Lines 1-60 and 62-82 of PadForge.App/Common/Input/Peripherals/DirectBackends.cs at 01e407fde, copied unchanged. Lines 61-61 are left out.
 ```
 
-The Pi's own text comes to about 4,500 lines in all, against 128,000 lines that are copied. Most of these texts have a comment with the reason, and many name the lines that they replace.
+The Pi's own text comes to about 4,600 lines in all, against 128,000 lines that are copied. Most of these texts have a comment with the reason, and many name the lines that they replace.
 
 ## What the build changes in its copy
 

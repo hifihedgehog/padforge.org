@@ -167,7 +167,7 @@ Each trigger has these rows:
 | **Mode** | **Off**, **Duplicate (Keep Main Motor)**, **Redirect (Silence Main Motor)** | Duplicate (Keep Main Motor) | Whether the main motor plays on. Redirect silences each motor that the source takes from. |
 | **Scale** | 0 to 200% | 100% | Strength in the trigger. |
 | **Activator** | Any input of the controllers assigned here | Unassigned | A button that turns the routing on and off. Pick it from the list, or click the record button and press it. |
-| **Activator Mode** | **Hold**, **Toggle**, **Release to Aim**, **Always On** | Hold | How the button works. Hold: the routing is on while you hold it. Toggle: each press turns it on or off. Release to Aim: it is on while you do not hold the button. Always On: the button does not matter. |
+| **Activator Mode** | **Hold**, **Toggle**, **While Not Held**, **Always On** | Hold | How the button works. Hold: the routing is on while you hold it. Toggle: each press turns it on or off. While Not Held: it is on while you do not hold the button. Always On: the button does not matter. |
 
 Without an activator the routing is always on, except in the mode **Toggle**, where it stays off.
 

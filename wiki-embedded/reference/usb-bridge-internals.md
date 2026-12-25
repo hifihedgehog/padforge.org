@@ -4,15 +4,36 @@
 
 A virtual controller is an object inside PadForge. Your computer sees it because a second program presents it at the Pi's USB-C port. That program is the USB bridge, `usbip-gadget`, one C file. The bridge knows USB and very little about controllers. It passes each request of your computer to PadForge and each answer back. The descriptors, the reports and the answers are PadForge's, and [Virtual Controllers Internals](virtual-controllers-internals.md) says how they are made. Only the MIDI device is the bridge's own.
 
-```text
-PadForge              the sockets                the bridge       the kernel
+```mermaid
+graph TB
+    subgraph "PadForge"
+        V0[virtual controller]
+        V1[virtual controller]
+        MIDI[MIDI]
+    end
+    subgraph "the sockets"
+        S0[padforge-usbip-0.sock]
+        S1[padforge-usbip-1.sock]
+        S2[padforge-midi-2.sock]
+    end
+    B["the bridge<br/>usbip-gadget"]
+    subgraph "the kernel"
+        RAW["/dev/raw-gadget"]
+        DWC["dwc2, the USB controller"]
+    end
+    PORT[the USB-C port]
+    PC[your computer]
 
-virtual controller -- padforge-usbip-0.sock --+
-virtual controller -- padforge-usbip-1.sock --+-- usbip-gadget -- /dev/raw-gadget
-MIDI                -- padforge-midi-2.sock --+                         |
-                                                             dwc2, the USB controller
-                                                                        |
-                                                     the USB-C port -- cable -- your computer
+    V0 --- S0
+    V1 --- S1
+    MIDI --- S2
+    S0 --- B
+    S1 --- B
+    S2 --- B
+    B --- RAW
+    RAW --- DWC
+    DWC --- PORT
+    PORT ---|cable| PC
 ```
 
 Paths on this page are in the repository's folder `tools`, unless they begin with a slash.

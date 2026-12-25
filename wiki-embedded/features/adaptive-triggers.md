@@ -60,8 +60,7 @@ The settings stand under a trigger's row while it has an effect.
 
 The small button beside a setting puts its default back. The one in a trigger's row turns the trigger **Off** and resets all of its settings, and **Reset All** at the top of the card does that for both triggers.
 
-!!! warning "Turn the effects off before you take a DualSense off its virtual controller"
-    PadForge does not free the triggers when you take the DualSense off its virtual controller, or when you turn that controller off or delete it. The last effect stays in them. Set both triggers to **Off** first. If it is too late for that, assign the DualSense to a virtual controller again and set them to **Off** there.
+The effects end when you take the DualSense off its virtual controller, when you delete that controller and when PadForge stops.
 
 ## GameCube preset
 

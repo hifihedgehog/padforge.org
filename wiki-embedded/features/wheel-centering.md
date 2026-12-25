@@ -126,9 +126,7 @@ The wheel plays friction and damping itself, from the start. The car's torque is
 
 | Wheel | While a game plays its own force |
 |---|---|
-| Logitech | The wheel plays both. While the game's effect is a spring, a damper or friction, centering's **Friction** rests. |
-| Fanatec | The wheel plays both. A game's spring, damper or friction replaces centering's effect of the same kind. |
-| Thrustmaster | The wheel plays both in full. |
+| Logitech, Thrustmaster, Fanatec | The wheel plays both. While the game plays a spring, a damper or friction, centering's own effect of the same kind rests. |
 | Another make | The wheel plays both if it has room for them. If it holds only one effect, centering keeps it, and the game's force and rumble wait. |
 
 With [Remote Link](../guides/remote-link.md), the card is on the side that has the virtual controller. A Logitech, Fanatec or Thrustmaster wheel on the other side gets both modes. A wheel of another make gets no centering over the link.

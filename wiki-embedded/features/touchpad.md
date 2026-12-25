@@ -245,7 +245,7 @@ The limits stand under their switches:
 | **Two-Finger Angle** | 5 to 90° | 25° | How much the directions of the two fingers may differ in a swipe |
 | **Pinch Threshold** | 0.05 to 1 | 0.25 | How much the distance of the fingers has to change. 0.25 is a quarter. |
 | **Rotate Threshold** | 5 to 90° | 20° | How far the fingers have to turn |
-| **Shape Match Threshold** | 0.1 to 10 | 3.00 | How far a gesture with two or more fingers may differ from your recording. A lower number is stricter. It hardly changes what a stroke with one finger matches. |
+| **Shape Match Threshold** | 0.1 to 10 | 3.00 | How far a gesture may differ from your recording. A lower number is stricter. |
 
 ---
 

@@ -41,9 +41,41 @@
 ## Families without a page here
 
 DualSense, DualShock 4, Xbox, Switch Pro, Steam Controller and generic
-controllers are standard. Their abilities show up wherever they apply, and the
-[Features](../features/index.md) pages cover each one. A controller without a
-cable is paired once, on [Pair over Bluetooth](../guides/bluetooth.md).
+controllers are standard. A controller without a cable is paired once, on
+[Pair over Bluetooth](../guides/bluetooth.md). Each of their abilities has a
+page under Features or Guides:
+
+| Ability | Page |
+|---|---|
+| Aiming by turning the controller | [Motion aiming (Gyro)](../guides/gyro.md) |
+| Touchpads and trackpads | [Touchpad](../features/touchpad.md) |
+| Resistance in the triggers of a DualSense | [Adaptive Triggers](../features/adaptive-triggers.md) |
+| Motors in the triggers of an Xbox controller | [Impulse Triggers](../features/impulse-triggers.md) |
+| Lightbar and player lights | [Lighting](../features/lighting.md) |
+| Speaker, headphones and microphone in the controller | [Controller Audio](../features/controller-audio.md) |
+
+## Devices with a page under Features or Guides
+
+| Device | Page |
+|---|---|
+| Phone or tablet as a controller | [Phone as a controller](../guides/web-controller.md) |
+| Controllers that are connected to a PC | [Remote Link](../guides/remote-link.md) |
+| Force feedback wheel | [Wheels](../features/wheel.md) |
+| Flydigi Apex 4, Apex 5 and Apex 6 Pro | [Flydigi Apex Controllers](../features/flydigi-apex.md) |
+| Controllers of old consoles in a Bliss-Box | [Bliss-Box Adapters](../features/bliss-box.md) |
+| Light gun | [Light gun](../features/devices.md#light-gun) |
+| Old joysticks and arcade boards with a serial plug, and VRinsight flight panels | [Serial controllers](../features/devices.md#serial-controllers) |
+| Novint Falcon | [Novint Falcon](../features/novint-falcon.md) |
+| Touchpad or drawing tablet | [Touchpad](../features/touchpad.md) |
+| Keyboards, mice and headsets with lights, and light strips | [Mice, Keyboards and Vendor Rows](../features/peripherals.md) |
+| Keyboards that measure how far a key is down | [Analog Keyboards](../features/analog-keyboards.md) |
+| Logitech G13, G15, G19 and G510 with their screens | [Keyboard Screens](../features/keyboard-screens.md) |
+| MIDI keyboards and controllers | [MIDI Input](../features/midi-input.md) |
+| NFC readers and tags | [NFC Tags](../features/nfc-tags.md) |
+| Microphone | [Voice Macros](../features/voice-macros.md) |
+| Head tracker | [Head Tracking](../features/head-tracking.md) |
+| Sony headphones that sense your head’s movement | [Headset Head Tracking](../features/headset-motion.md) |
+| Bass shakers or a subwoofer | [Bass Shakers](../features/bass-shakers.md) |
 
 ## When the buttons land in the wrong places
 

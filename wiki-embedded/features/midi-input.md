@@ -55,10 +55,10 @@ Pick the instrument on the Devices page. **Test Inputs** draws all 128 keys unde
 | Where | How |
 |---|---|
 | [Mappings](mappings.md#1-record) | With **Record** or from the **Source** list |
-| [Macros](../guides/macros.md#triggers) | With **Add from List** under **When**. **Record** there does not hear MIDI, and the list has no pitch wheel. |
+| [Macros](../guides/macros.md#triggers) | With **Record** or **Add from List** under **When**. Both leave out the pitch wheel. |
 | [Shift layers](../guides/shift-layers.md) | With **Record** or from the list beside **Held With** |
 
-- Turn a knob or a fader to one end before you click **Record**. One that starts near the middle is taken for an endless knob, and the row gets a step such as `CC 7 +`.
+- Turn a knob or a fader a good part of its way while it records. PadForge tells by that whether it has ends or turns without end.
 - The list has more than 500 entries for an instrument. Open it and type the start of a name, such as `Note 60`.
 - On a stick row a key covers one side. **Record** asks for the key of the other side right after the first.
 - In macros and shift layers a knob counts as pressed from 64 on.

@@ -110,7 +110,7 @@ A new recording replaces the old trigger, even when you press nothing. Only gest
 |---|---|
 | Button, key or mouse button | While it is down. |
 | D-pad direction of an assigned device | While the D-pad points there. A diagonal is a direction of its own, and only **Record** gives you one. |
-| D-pad direction of the **Virtual Controller** | Like a button. A few presets [leave it out](#limitations). |
+| D-pad direction of the **Virtual Controller** | Like a button. It counts on a diagonal too. |
 | Stick or trigger of an assigned device | Past its **Deadzone**, as the settings below say. |
 | Key of an [analog keyboard](../features/analog-keyboards.md) | Past its **Deadzone**. Two macros on one key can be a light press and a full one. |
 | **Left Stick Ring**, **Right Stick Ring**, ring of a touchpad | While the stick or the finger is farther out than the **Deadzone**, to any side. |
@@ -125,7 +125,7 @@ A **Deadzone** goes from 1 to 100% and is 50% unless you change it. An axis has 
 | **Half** | Measures one side of a stick from its center. Turned off, the whole travel counts, which suits triggers. |
 | **Bidirectional** | Needs **Half**. Counts a push to either side, and **Invert** has no effect then. |
 
-**Record** sets them for you. A stick gets **Half**, and **Invert** for one of its two sides. A trigger gets neither. An axis that you pick from the list has all three turned off, so turn **Half** on for a stick. A stick rests in the middle of its whole travel, so without **Half** it can count before you push it.
+**Record** sets them for you. A stick gets **Half**, and **Invert** for one of its two sides. A trigger gets neither. An axis that you pick from the list gets the same, but without **Invert**. Turn that on if a stick should count toward its other side. Leave **Half** on for a stick. It rests in the middle of its whole travel, so without **Half** it can count before you push it.
 
 ### Axis threshold
 
@@ -270,7 +270,7 @@ On a virtual controller with [shift layers](shift-layers.md), **Layer** under **
 | **Base** | While no layer is engaged, and under a layer that lets Base through. |
 | A layer's name | While that layer is engaged. |
 
-When the layer closes, the trigger counts as released. An **Always** macro starts only while its layer is engaged, and it finishes what it has begun when the layer closes. Two kinds of **Always** macros go on after that, so avoid them on a layer: one with the repeat **Mode** **Until Release**, and one that has only [continuous](#how-actions-run-together) steps.
+When the layer closes, the trigger counts as released. An **Always** macro starts only while its layer is engaged, and it ends when the layer closes. A round that has an end is finished first.
 
 ## Actions
 
@@ -411,11 +411,11 @@ Moves the pointer while the macro runs.
 
 An X axis moves the pointer sideways and a Y axis up and down, so use two steps for a stick.
 
-At each reading, a full push moves the pointer by as many mouse steps as **Sensitivity** says. At 1,000 readings a second, 1 gives up to 1,000 steps a second, and the 10 of a new step up to 10,000. Begin with 1 or 2.
+A **Sensitivity** of 1 moves the pointer by up to 1,000 mouse steps a second, and the 10 of a new step by up to 10,000. Begin with 1 or 2. The speed is the same at every polling rate.
 
 ### Mouse Scroll
 
-The same for the wheel, where each unit is a whole wheel step. At 1,000 readings a second even a **Sensitivity** of 1 turns the wheel by up to 1,000 steps a second. For calm scrolling use a **Mouse Wheel Tick** with the **Turbo** fire mode.
+The same for the wheel, where each unit is a whole wheel step. Even a **Sensitivity** of 1 turns the wheel by up to 1,000 steps a second. For calm scrolling use a **Mouse Wheel Tick** with the **Turbo** fire mode.
 
 ### Mouse Button Press / Mouse Button Release
 
@@ -602,7 +602,7 @@ Moves a **Chosen Picture** that is larger than the screen. On a screen overlay, 
 - **Volume**: 0 to 100%, 100% in a new step. It counts on top of the controller's own volume.
 - **Loop Until Stopped**: repeats the sound until **Stop Sounds**.
 
-To end a loop by letting go of the button, set the macro's repeat **Mode** to **Until Release**. A **While Held** macro needs that too. In a **Toggle** macro the loop ends at the second press, and in a **Turbo** macro at the release. Turning the macro off does not end it, but [**Stop All Sounds**](../features/controller-audio.md#test-stop-and-reset) and a change of profile do.
+In a **While Held** or a **Turbo** macro the loop ends when you let go of the button, and in a **Toggle** macro at the second press. With **On Press**, set the repeat **Mode** to **Until Release** to end it that way. A loop also ends when you turn its macro off or delete it, with [**Stop All Sounds**](../features/controller-audio.md#test-stop-and-reset) and with a change of profile.
 
 Play a sound without the loop from **On Press**. A **While Held** macro would start it again in every round, over the sounds that still play.
 
@@ -672,7 +672,7 @@ Does what a [shortcut on the Profiles page](profiles.md#controller-shortcuts) do
 
 - **Specific Profile** loads the profile that you name. Capital letters do not matter. A name that no profile has does nothing, and neither does Default.
 - **Next Profile** and **Previous Profile** go round through all profiles, Default included.
-- **Turn Virtual Controllers On or Off** turns all of them off. Macros rest while all are off, so take a shortcut on the Profiles page if the same buttons should turn them on again.
+- **Turn Virtual Controllers On or Off** turns all of them off, and the next time on again.
 
 ### Problem Recording
 
@@ -732,7 +732,7 @@ The list **Type** leaves these kinds out. A step that came from a PC still shows
 
 **Delay** is the time between two rounds, 0 ms or more, 100 in a new macro.
 
-**Toggle** and **Turbo** repeat by themselves and have no **Repeat** rows. **On Short Press** cannot use **Until Release**. With **On Release**, **Until Release** runs nothing, because the trigger is already up. **While Held** with **Once** ignores the **Delay**.
+**Toggle** and **Turbo** repeat by themselves and have no **Repeat** rows. **On Short Press** and **On Release** cannot use **Until Release**. **While Held** with **Once** ignores the **Delay**.
 
 ## Consume trigger buttons
 
@@ -806,7 +806,7 @@ The buttons are called Btn 1, Btn 2 and so on. On the presets for the Steam Deck
 ## Limitations
 
 - Macros run on the Pi alone. They cannot see which program or window your computer shows.
-- On an Extended controller whose buttons have numbers, and on the presets for the Switch Pro Controller, the Steam Deck and the Steam Controller of 2015, macros cannot press the D-pad or record it from the **Virtual Controller**. Record the D-pad of your own controller there, with the source **Assigned Devices**.
+- On an Extended controller whose buttons have numbers, and on the presets for the Switch Pro Controller, the Steam Deck and the Steam Controller of 2015, macros cannot press the D-pad. As a trigger it works there too.
 - A trigger takes the six stick and trigger axes of a device. To use another axis or a slider, map it to the virtual controller and set **Source** to **Virtual Controller**.
 
 ## What has been tried

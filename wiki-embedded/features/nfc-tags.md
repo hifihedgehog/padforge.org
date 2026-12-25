@@ -69,7 +69,7 @@ Assign the reader or the controller to the virtual controller, under **Used By**
 | [Macros](../guides/macros.md#triggers) | With **Add from List** under **When** |
 | [Shift layers](../guides/shift-layers.md) | In the list beside **Held With**. With a USB reader, set **Mode** to **Toggle** under **More**. One tap turns the layer on, and the next one turns it off. |
 
-Do not use **Record** for a tag. With a USB reader it takes **Any NFC Tag**, and it does not hear the tags of a Switch controller.
+**Record** takes the tag that you tap on a USB reader. It does not hear the tags of a Switch controller, so pick those from the list.
 
 Taps come across [Remote Link](../guides/remote-link.md#nfc-tag-taps).
 

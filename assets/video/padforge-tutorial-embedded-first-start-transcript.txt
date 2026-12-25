@@ -1,0 +1,15 @@
+Here's the first start of PadForge Embedded, with your phone. You're hearing a generated voice.
+
+Connect the Pi's USB-C port to your computer. The cable brings it power, so it starts. The first time takes a few minutes.
+
+The Pi then opens a Wi-Fi network of its own. On your phone, join PadForge-Setup.
+
+The page Set Up Wi-Fi opens by itself. Write down the access code at the top. It lets you in from any other device.
+
+Pick your own network, type its password, and press Connect.
+
+Now the page shows the Pi's new address. Press Copy Address, put the phone back on your own Wi-Fi, and open it in the browser.
+
+That's PadForge, running on the Pi. On this page, you set everything up.
+
+That's it. Find more guides at padforge.org.

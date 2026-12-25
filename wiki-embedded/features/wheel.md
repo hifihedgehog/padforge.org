@@ -146,7 +146,7 @@ The force comes from the game. PadForge adds only what you turn on yourself: [ce
 | Waves (sine, square, triangle, sawtooth) | PadForge moves the constant force | PadForge moves the constant force | The wheel plays the wave |
 | Spring mode of the Centering card | The wheel's own spring | A spring that PadForge keeps sending | The wheel's own spring |
 
-When a game plays several effects at once, the wheel gets one of them: a spring, a damper or friction if there is one, and otherwise the strongest force. A Fanatec base plays both together.
+When a game plays several effects at once, the wheel plays them together: its force, and a spring, a damper and friction beside it. Of several forces it plays the strongest.
 
 **Overall Gain** on the [Force Feedback](force-feedback.md) card sets how strong the game's force is.
 

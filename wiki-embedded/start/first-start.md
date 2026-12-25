@@ -17,6 +17,16 @@
 
 A Pi that knows no network opens a Wi-Fi network of its own. Its name is `PadForge-Setup-` and four digits.
 
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-embedded-first-start-poster.jpg"
+       aria-label="Video: first start, from your phone, with PadForge Embedded 7.0.0">
+<source src="/assets/video/padforge-tutorial-embedded-first-start.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-embedded-first-start.vtt" default>
+</video>
+<figcaption>The Pi's own setup network, the page Set Up Wi-Fi with the access code, your network and its password, and PadForge's page at its new address, shown in PadForge Embedded 7.0.0 in 58 seconds. Filmed from the program's own pages, in the shape of a phone. The networks in it are made up. The narration is a generated voice, with English captions. <a href="/assets/video/padforge-tutorial-embedded-first-start-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+
 ![The page Set Up Wi-Fi on a phone. The access code stands at the top, four Wi-Fi networks are in a list under it, and the picked one has a password field and the button Connect](../images/first-start-networks.webp)
 
 1. Open the Wi-Fi settings of your phone and join the network `PadForge-Setup-` with its four digits. It asks for no password. If the phone says that this network has no internet, stay on it.

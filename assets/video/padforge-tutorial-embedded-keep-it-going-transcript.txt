@@ -1,0 +1,13 @@
+Updates, the access code, a backup. Here's how to keep your Pi going. You're hearing a generated voice.
+
+Open Settings. The Updates card says when a new version is out. Install and Restart puts it in, and your settings stay.
+
+Your computer loses its controllers for about a minute, so don't start an update during a game.
+
+Access Code lets in the next phone or laptop. New Code makes another one, and signs every other browser out.
+
+Writing the card again erases everything on it. So open Profiles first. In each profile's menu, pick Export.
+
+To switch the Pi off, wait half a minute after your last change, and pull the cable.
+
+That's it. Find more guides at padforge.org.

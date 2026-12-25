@@ -217,12 +217,14 @@ A shortcut switches the profile when you press certain buttons on your controlle
 
 ### Recording details
 
-- PadForge keeps the buttons that you held last. If you let go of one of two a moment before the other, only the other one is recorded.
+- PadForge keeps all the buttons that you held together, also when you let go of one a moment before the other.
 - If you press nothing, the old buttons stay.
-- A stick or a trigger counts too, with its direction. Hold it where you want the shortcut to fire. It fires a little before that point, a trigger from 60 percent of its way at the earliest.
-- The D-pad cannot be part of a shortcut.
+- A stick or a trigger counts too, with its direction. Hold it where you want the shortcut to fire. It fires a little before that point. A trigger that you pull all the way fires from 60 percent on.
+- The D-pad counts too.
 - The row names the buttons of every gamepad as an Xbox controller has them. Cross on a PlayStation controller reads A there.
-- A shortcut answers only the controller it was recorded on. **Any Connected Device** lets you combine buttons of several devices, such as a key and a controller's button, and each button in the row then names its device. It does not open the shortcut to every controller. Record a second shortcut for a second player.
+- With **Any Connected Device**, a shortcut answers every gamepad on which the same buttons are held, so a second player can use it too. One that you record on a keyboard answers every keyboard, one from a mouse every mouse, and one from any other device every device of the same model.
+- With **Any Connected Device** you can also combine two devices, such as a key and a controller's button. Each button in the row then names its device, and the shortcut needs both devices.
+- A shortcut of one device in the list answers that device alone.
 - When you pick another device in the row, record the buttons again.
 
 It fires once, as the last of its buttons goes down. The buttons keep doing what they are mapped to, so the game gets them too. Pick two that the game does not use together.

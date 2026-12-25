@@ -1,0 +1,15 @@
+Here's how to connect a controller to the Pi over Bluetooth. You're hearing a generated voice.
+
+On the Pi's page, open Devices, and press Pair a Controller.
+
+Put the controller in pairing mode. On a DualSense, hold Create and the PS button, until its light flashes.
+
+It shows up under Found Controllers. Pick it, and press Pair.
+
+Now it's on the Devices page. Under Used By, click the virtual controller it should play.
+
+The Pi remembers it. Next time, switch the controller on, and play.
+
+To take one off again, open the same window. Each controller you have paired has a Remove button.
+
+That's it. Find more guides at padforge.org.

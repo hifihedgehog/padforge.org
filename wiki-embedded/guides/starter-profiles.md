@@ -55,7 +55,7 @@ These drive a keyboard and a mouse, for desktops and for games that take no game
 | **Twin-Stick** | Top-down shooters and roguelites |
 | **Media Remote** | Playing and seeking in a player |
 
-RT is the left click and LT the right one. In **Media Remote**, a click of the right stick is the left click instead. In **Hotbar** and **Isometric RPG** neither click goes out until you [give it another input](#hotbar-puts-32-abilities-behind-two-triggers).
+RT is the left click and LT the right one. In **Media Remote**, a click of the right stick is the left click instead. In **Hotbar** RB is the left click and LB the right one, and in **Isometric RPG** A is the left click and X the right one. The triggers have another job in these two.
 
 ### Gamepad
 
@@ -69,7 +69,7 @@ These pass your controller on as an Xbox controller and add the tuning that the 
 | **Space Sim** | Flying with both sticks |
 | **Gyro Aim** | Motion for fine aim, with the stick still live |
 
-If your computer should see a PlayStation or Nintendo controller, [change the type](../features/controller-slots.md#changing-a-controllers-type) before you assign your own. The tuning moves into your controller's settings when you assign it, and a later change of type sets it back.
+If your computer should see a PlayStation or Nintendo controller, [change the type](../features/controller-slots.md#changing-a-controllers-type) before you assign your own. The tuning moves into your controller's settings when you assign it, and a later change of type sets the deadzones of its sticks and triggers back.
 
 ---
 
@@ -80,6 +80,10 @@ If your computer should see a PlayStation or Nintendo controller, [change the ty
 On Windows, X opens a keyboard on the screen. The Pi has no such keyboard, so the button does nothing here, and you can map it. To send text to your computer, use a macro with a [**Text Block**](macros.md#text-block).
 
 The left stick scrolls. It scrolls sideways once you pick a mouse with a **Tilt Wheel** at the foot of **Keys & Mouse**, beside **Types Through**. The Windows key is on the upper right paddle, if your controller has one.
+
+### WASD and Mouse steps through the weapons
+
+LB turns the mouse wheel one notch down and RB one notch up, once for each press. Most shooters go to the previous or the next weapon with it.
 
 ### Hotbar puts 32 abilities behind two triggers
 
@@ -92,7 +96,7 @@ Hold a trigger, and the D-pad and the face buttons are eight keys. Press it twic
 | LT, on the second press | F5, F6, F7, F8 | F9, F10, F11, F12 |
 | RT, on the second press | 1, 2, 3, 4 on the number pad | 5, 6, 7, 8 on the number pad |
 
-A button that opens a layer does nothing else. RT also has the left click in this profile and LT the right one, and these clicks never go out. If your game needs them, open **Keys & Mouse** and give the rows **Left Click** and **Right Click** another input, such as a paddle or a button that you can spare.
+A trigger that opens a layer does nothing else, so the clicks are on the bumpers: RB is the left click and LB the right one. Both also work while you hold a trigger. R is on D-pad left and C on D-pad right, as long as no trigger is held.
 
 ### Strategy and Isometric RPG open rings
 
@@ -104,7 +108,7 @@ Hold the button, push the right stick toward a cell, and let go. The ring shows 
 | **Isometric RPG** | LT | Tab, C, J, M, R, G |
 | **Isometric RPG** | RT | 1, 2, 3, 4, 5, 6, 7, 8 |
 
-These buttons do nothing else either. RB in **Strategy** never sends the Ctrl that its row names, and the triggers in **Isometric RPG** never click. The click of the left stick and Back are free there, so give them to **Left Click** and **Right Click**.
+These buttons do nothing else either. In **Strategy**, Ctrl is the click of the left stick, and RT and LT are the clicks. In **Isometric RPG**, A is the left click and X the right one, D-pad up pauses and Back opens the inventory.
 
 ### Fighting Games drops opposite directions
 

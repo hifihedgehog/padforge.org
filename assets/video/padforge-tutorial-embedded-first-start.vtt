@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.090
+Here's the first start of PadForge Embedded, with your phone.
+
+2
+00:00:04.520 --> 00:00:06.170
+You're hearing a generated voice.
+
+3
+00:00:07.625 --> 00:00:10.775
+Connect the Pi's USB-C port to your computer.
+
+4
+00:00:11.205 --> 00:00:13.195
+The cable brings it power, so it starts.
+
+5
+00:00:13.705 --> 00:00:15.375
+The first time takes a few minutes.
+
+6
+00:00:16.450 --> 00:00:19.420
+The Pi then opens a Wi-Fi network of its own.
+
+7
+00:00:19.830 --> 00:00:22.060
+On your phone, join PadForge-Setup.
+
+8
+00:00:23.150 --> 00:00:26.080
+The page Set Up Wi-Fi opens by itself.
+
+9
+00:00:26.670 --> 00:00:28.660
+Write down the access code at the top.
+
+10
+00:00:29.090 --> 00:00:30.880
+It lets you in from any other device.
+
+11
+00:00:32.000 --> 00:00:35.270
+Pick your own network, type its password, and press Connect.
+
+12
+00:00:36.350 --> 00:00:38.980
+Now the page shows the Pi's new address.
+
+13
+00:00:39.570 --> 00:00:42.620
+Press Copy Address, put the phone back on your own Wi-Fi,
+
+14
+00:00:42.830 --> 00:00:44.020
+and open it in the browser.
+
+15
+00:00:45.200 --> 00:00:47.430
+That's PadForge, running on the Pi.
+
+16
+00:00:47.900 --> 00:00:49.790
+On this page, you set everything up.
+
+17
+00:00:51.350 --> 00:00:52.280
+That's it.
+
+18
+00:00:52.410 --> 00:00:54.500
+Find more guides at padforge.org.

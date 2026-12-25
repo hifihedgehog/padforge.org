@@ -120,7 +120,7 @@ A game's rumble kicks or shakes the handle. On an [Extended controller with forc
 - A constant force, a ramp or a periodic effect pushes the handle away from the side it comes from. A force from the right pushes the handle left. At full strength it is as strong as **Force Limit**, up to 7.8 N.
 - A spring, a damper, friction and inertia act on **Left/Right** and **Up/Down**. While a game's spring plays, the **Joystick** feel's own spring rests.
 
-PadForge counts such a force as rumble too, so the handle also shakes while it plays. To feel the force alone, set **Shake Strength** and **Kick Strength** to 0%.
+The handle does not shake from such a force. Rumble that the game plays beside it still shakes the handle.
 
 To feel the kick without a game, hold the kick button and press **Test Rumble** on the Force Feedback card.
 

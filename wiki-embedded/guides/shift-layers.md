@@ -70,7 +70,7 @@ On the chip **Base**, **Configure Activator…** opens the window as **Configure
 |---|---|
 | **Button** | one button, key or D-pad direction is pressed. This is the default. |
 | **Chord (A + B)** | two inputs are held together. They can be on two devices, for example a paddle on the wheel and a button on the shifter. |
-| **Axis Past Threshold** | an axis reaches the threshold. The trigger of a gamepad counts from its rest position, a stick from its middle in both directions. The pedals of a wheel also count from the middle, so a pedal at rest is already past the threshold. |
+| **Axis Past Threshold** | an axis reaches the threshold. The trigger of a gamepad counts from its rest position, a stick from its middle in both directions. The pedal of a wheel and the throttle of a flight stick count from the end where they stand when you click **Save**, so keep your foot off the pedal then. |
 
 Pick the kind before you click **Record**. The row takes only inputs of the kind that is set, so a trigger or a stick needs **Axis Past Threshold** first.
 

@@ -8,6 +8,16 @@ The Pi draws pages of its own on a display at its HDMI port, and a controller wo
 
 One thing needs the Pi's page in a browser: giving controllers to a computer on the Pi's USB cable. [Your First Controller](../start/first-controller.md) shows that, once the Pi is on your Wi-Fi. For your PC's games on the display you need nothing but this guide.
 
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-embedded-everything-at-the-tv-poster.jpg"
+       aria-label="Video: set the Pi up at your TV, with PadForge Embedded 7.0.0">
+<source src="/assets/video/padforge-tutorial-embedded-everything-at-the-tv.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-embedded-everything-at-the-tv.vtt" default>
+</video>
+<figcaption>The Wi-Fi picked and its password typed with a controller, the Pi linked with a PC, the picture fitted to the TV, and how the controllers change sides, shown in PadForge Embedded 7.0.0 in 1 minute 2 seconds. Drawn by the program itself, no display was filmed. The controller and the PC are simulated. The narration is a generated voice, with English captions. <a href="/assets/video/padforge-tutorial-embedded-everything-at-the-tv-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+
 ---
 
 ## What you need

@@ -1,0 +1,15 @@
+Your computer sees the controller you pick here, as if you had plugged that one in. You're hearing a generated voice.
+
+This is an Xbox controller, the one most PC games expect. To change it, click its icon in the sidebar.
+
+PlayStation is a DualSense, with its speaker and microphone. Nintendo is a Switch Pro Controller.
+
+Press Add Controller for three more. Keyboard and Mouse, MIDI, and Extended, for a wheel or a flight stick.
+
+Preset, at the top of a controller's page, picks the exact model. This one becomes a DualShock 4.
+
+Several controllers can share the cable. For two players, pick PlayStation or Nintendo for both, because an Xbox controller needs the cable to itself.
+
+When one doesn't fit, PadForge keeps the others going, and names the preset that would fit.
+
+That's it. Find more guides at padforge.org.

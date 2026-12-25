@@ -20,7 +20,7 @@ For the modes of a stick, open the controller's page, go to **Sticks & Triggers*
 
 These modes work on Xbox, PlayStation, Nintendo and Extended controllers. On a Keyboard + Mouse controller they steer the mouse and the scroll wheel: the further you steer, the faster the pointer moves.
 
-- A mode takes over one axis of the stick. The other keeps its mapping, so the stick also moves up and down while you turn it. If the game reacts to that, set **Deadzone Shape** on the same card to **Axial** and **Deadzone Y** to 100%, or **Deadzone X** with **Angle to Axis (Y)**. Do not clear the row of that axis in **Mappings**. The steering reads both directions of the stick there, and without one of them **Winding** stands still.
+- A mode takes over one axis of the stick. The other keeps its mapping, so the stick also moves up and down while you turn it. If the game reacts to that, set **Deadzone Shape** on the same card to **Axial** and **Deadzone Y** to 100%, or **Deadzone X** with **Angle to Axis (Y)**. You can also clear the row of that axis in **Mappings**. The steering goes on without it.
 - It steers on the **Base** layer. A [shift layer](shift-layers.md) that maps the same stick gets a normal stick.
 - **Deadzone**, the curves and the other settings of the card work on the steering afterwards. Leave them at their defaults at first.
 

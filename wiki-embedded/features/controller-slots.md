@@ -131,10 +131,10 @@ Your computer loses the old controller and finds the new one, and the others on 
 
 - The devices stay on the controller, and PadForge maps them for the new type. Between **Xbox** and **PlayStation** the rows are the same, so what you mapped there yourself stays.
 - **Preset** goes to the default of the new type.
-- Everything you set for its devices on sticks, triggers, rumble, wheel, gyro, touchpad and mouse gestures goes back to the defaults. Lights, trigger effects and sound stay.
+- The deadzones of the sticks and triggers go back to the defaults. Everything else you set for its devices stays, such as rumble, wheel, gyro, touchpad, lights and sound.
 - The controller moves to the end of the new type's group.
 
-PadForge does not remember the old preset or the old settings. If you may want them back, save a [profile](../guides/profiles.md) first.
+PadForge does not remember the old preset or the old deadzones. If you may want them back, save a [profile](../guides/profiles.md) first.
 
 ---
 

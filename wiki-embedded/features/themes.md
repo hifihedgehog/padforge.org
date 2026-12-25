@@ -2,8 +2,6 @@
 
 *Change the colors of PadForge's page and put a picture at its top. Ten themes are ready, and you can add, build and share your own.*
 
-![The card Appearance in Settings. The row Theme has the buttons New Theme, Add Theme and Save a Copy. In the gallery under it, each tile is a small picture of the page in the colors of its theme, and the tile of a theme file has a pencil and an X](../images/themes-gallery.webp)
-
 A theme has four colors and, if you like, a picture. Besides the ten that come with PadForge, you can [add a theme file](#theme-files), [build a theme](#build-a-theme) from a Steam game or a photo of yours, and let a profile wear [the look of its game](#a-steam-profiles-game-look).
 
 ---
@@ -86,8 +84,6 @@ While a tile with a fault is picked, the page is **Dark**, and a line under the 
 ---
 
 ## Build a theme
-
-![The window New Theme over the Home page, which wears the theme that is being built. The window has the name, the base Dark, the three buttons for the picture, the picture with a mountain at sunset, the slider Position and the four colors with their swatches](../images/themes-builder.webp)
 
 **New Theme…** opens the builder with the colors of the look that is on. PadForge wears the new theme while you build it, so you see each change on the page behind the window. **Cancel** brings your old theme back. The window stands in every browser that has the page open, and until you press **Save** or **Cancel**, the page takes no other change.
 

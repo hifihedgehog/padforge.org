@@ -4,18 +4,16 @@
 
 Three parts make a virtual controller. PadForge decides what its buttons and sticks do. HIDMaestro, the library that PadForge uses for this on a PC too, makes a USB device of it, with descriptors, reports and answers. The bridge carries that device to the Pi's USB-C port. This page follows the first two parts, and [USB Bridge Internals](usb-bridge-internals.md) follows the third.
 
-```text
-a pass of PadForge's loop     one slot's buttons, sticks, triggers, motion, touchpad
-        |
-HMaestroVirtualController     makes a state of them, or a finished report
-        |
-HMController                  writes it to shared memory and wakes the device
-        |
-UsbipEmulatedDevice           builds the report, answers your computer's requests
-        |          ^
-        v          |          rumble, trigger effects, lights, forces
-the bridge -- USB cable -- your computer
-```
+<div class="pf-flow" markdown>
+
+1. **A pass of PadForge's loop**: one slot's buttons, sticks, triggers, motion, touchpad
+2. **`HMaestroVirtualController`** makes a state of them, or a finished report
+3. **`HMController`** writes it to shared memory and wakes the device
+4. **`UsbipEmulatedDevice`** builds the report, answers your computer's requests
+    - Rumble, trigger effects, lights and forces come back to it from the bridge
+5. **The bridge**, the USB cable, your computer
+
+</div>
 
 A path that begins with `tools/` is in PadForge Embedded's repository. One that begins with `sdk/` or `profiles/` is in HIDMaestro's, at the commit that `tools/sources.sh` names. The others are in PadForge's, in the folder `PadForge.App/Common/Input`.
 
@@ -242,17 +240,17 @@ A preset has force feedback when its report descriptor holds HID's block for it.
 | Report | Name | What PadForge does |
 |---|---|---|
 | `0x11` | Set Effect | Takes the kind, the duration, the gain and the direction |
-| `0x12` | Set Envelope | Nothing. A fade in or out is not played. |
+| `0x12` | Set Envelope | Takes the fade in and the fade out, and plays them over the effect's own times |
 | `0x13` | Set Condition | Takes a spring, damper, inertia or friction, for two axes |
 | `0x14` | Set Periodic | Takes the strength and the period |
 | `0x15` | Set Constant Force | Takes the strength and its sign |
-| `0x16` | Set Ramp Force | Plays the stronger of the two ends the whole time |
+| `0x16` | Set Ramp Force | Takes the two ends, and goes from one to the other over the effect's duration |
 | `0x1A` | Effect Operation | Starts an effect, starts it alone, or stops it |
 | `0x1B` | Block Free | Forgets the effect |
 | `0x1C` | Device Control | Mutes, stops, resets, pauses |
 | `0x1D` | Device Gain | Scales everything |
 
-A wheel or a stick gets the strongest running effect, with its kind, strength and direction. A controller with two motors gets all running effects added up, each shared between left and right by its direction. An effect with a duration ends by PadForge's clock, with no further message.
+A wheel or a stick gets the strongest running force, with its strength and direction, and a running spring, damper or friction beside it. A controller with two motors gets all running effects added up, each shared between left and right by its direction. An effect with a duration ends by PadForge's clock, with no further message.
 
 ## The sound card of a DualSense
 

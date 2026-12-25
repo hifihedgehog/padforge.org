@@ -37,7 +37,7 @@ The first time, the Pi unpacks its speech model. This takes a few seconds, and i
 
 Type a phrase the way you speak it, without digits and punctuation: `layer two` and not `Layer 2!`. Pick phrases that sound different from each other.
 
-There is one list of up to 55 phrases, for all microphones and all [profiles](../guides/profiles.md). To give a button another name, register its phrase again with the new name, and its mappings stay. **Remove** takes a phrase off the list and out of every mapping, macro, shift layer and menu, in every profile. A [profile file](../guides/profiles.md#share-and-back-up-profiles) does not hold your phrases. On another Pi, register the same ones in the same order.
+There is one list for all microphones and all [profiles](../guides/profiles.md). It takes 55 phrases, and the window tells you when it is full. To give a button another name, register its phrase again with the new name, and its mappings stay. **Remove** takes a phrase off the list and out of every mapping, macro, shift layer and menu, in every profile. A [profile file](../guides/profiles.md#share-and-back-up-profiles) does not hold your phrases. On another Pi, register the same ones in the same order.
 
 ### What it heard
 
@@ -81,7 +81,7 @@ Pick the microphone or the controller on the Devices page. Under **Test Inputs**
 
 ## Limitations, stated plainly
 
-- The Pi knows about 150,000 English words. A phrase with any other word, such as an invented name, never presses its button.
+- The Pi knows about 150,000 English words. It refuses a phrase with any other word, such as an invented name or a number in digits, and names that word.
 - A phrase is one short press of 175 ms. You cannot hold it by speaking longer.
 - **Any Phrase** and **Any Voice Phrase** also react to single words of your phrases.
 - A virtual PlayStation controller can pass your controller's microphone on to the [computer](controller-audio.md#the-computers-sound). Whoever listens there hears the phrases too.

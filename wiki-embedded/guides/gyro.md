@@ -27,8 +27,7 @@ Use this way for a game that accepts only a controller.
 
 1. Open the page of your virtual controller, go to **Mappings** and click **List**. Open the row **Right Stick X**, click **Add Source** and pick **Gyro Yaw**. On an Xbox or a PlayStation controller the row is in the group **Right Stick**, which starts folded. On most Extended ones it is called **Stick 2 X**.
 2. On **Right Stick Y**, add **Gyro Pitch** and turn on its **Invert**. Raising the front then looks up.
-3. On a **Nintendo** or an **Extended** controller, turn on **Invert** for **Gyro Yaw** too, or the view turns the wrong way.
-4. Go to **Motion & Touch** and pick an **Aim Engage Button** as above.
+3. Go to **Motion & Touch** and pick an **Aim Engage Button** as above.
 
 The stick keeps working, and the stronger of the two counts at each moment. The starter profile [Gyro Aim](starter-profiles.md#gyro-aim-engages-on-the-left-trigger) has all of this ready on an Xbox controller.
 
@@ -136,8 +135,7 @@ Without a gate the gyro is on all the time. The line **Engage** has three: **Eas
 
 Turns the gyro on while you push a stick. At 0%, the default, the gate is not used. From 1 to 100%, the gyro is on while the stick is pushed at least that far. The stick counts before its deadzone, so a light push that the game ignores can turn the gyro on.
 
-!!! warning "Only on Xbox and PlayStation virtual controllers"
-    On every other type of virtual controller, leave **Easy Aim Threshold** at 0%. PadForge finds no stick there, and any other value keeps the gyro off.
+This works on every type of virtual controller. On one without that stick, PadForge goes by the stick of your own controller.
 
 If the gyro moves the same stick, its own movement counts too. The gyro then stays on after you let go of the stick, until you turn the controller slowly.
 
@@ -268,14 +266,14 @@ A change of the profile turns off what a toggle or a macro has turned on.
 
 The card has no switch for the mouse or the stick. The rows in **Mappings** decide where the motion goes, and one source can stand on several rows. These are the directions without **Invert**:
 
-| Source | You | **Mouse X**, **Mouse Y** | Stick on Xbox, PlayStation | Stick on Nintendo, Extended |
-|---|---|---|---|---|
-| **Gyro Yaw** | turn to the left | Left | Left | Right |
-| **Gyro Horizontal (Yaw + Roll)** | turn to the left, holding it flat or upright | Left | Left | Right |
-| **Gyro Pitch** | raise the front | Up | Down | Down |
-| **Gyro Roll** | lean to the right | Left | Left | Right |
-| **Gyro Tilt X**, **Gyro Lean X**, **Motion Lean** | hold it leaned to the right | Right | Right | Right |
-| **Gyro Tilt Y**, **Gyro Lean Y** | hold the front raised | Down | Down | Down |
+| Source | You | **Mouse X**, **Mouse Y** | A stick |
+|---|---|---|---|
+| **Gyro Yaw** | turn to the left | Left | Left |
+| **Gyro Horizontal (Yaw + Roll)** | turn to the left, holding it flat or upright | Left | Left |
+| **Gyro Pitch** | raise the front | Up | Down |
+| **Gyro Roll** | lean to the right | Left | Left |
+| **Gyro Tilt X**, **Gyro Lean X**, **Motion Lean** | hold it leaned to the right | Right | Right |
+| **Gyro Tilt Y**, **Gyro Lean Y** | hold the front raised | Down | Down |
 
 If a direction is wrong for you, turn on **Invert** for that source in its row.
 

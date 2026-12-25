@@ -10,6 +10,16 @@ Two choices decide which product that is. The first is the type: Xbox, PlayStati
 
 The controller in your hands has no part in this. Any device can drive any type, and [Mappings](mappings.md) decides which of its buttons presses which button of the virtual controller.
 
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-embedded-choose-what-the-pc-gets-poster.jpg"
+       aria-label="Video: choose what your PC gets, with PadForge Embedded 7.0.0">
+<source src="/assets/video/padforge-tutorial-embedded-choose-what-the-pc-gets.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-embedded-choose-what-the-pc-gets.vtt" default>
+</video>
+<figcaption>The types a controller can have, the three more under Add Controller, the presets, two controllers on one cable, and the line that names the preset that fits, shown in PadForge Embedded 7.0.0 in 1 minute 4 seconds. Filmed from the program's own page. The controllers and the PC in it are simulated. The narration is a generated voice, with English captions. <a href="/assets/video/padforge-tutorial-embedded-choose-what-the-pc-gets-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+
 ---
 
 ## Which type to take
@@ -273,7 +283,7 @@ Steam and games with SDL know these controllers by name. All but the last have n
 |---|---|---|
 | Steam Deck Controller (Composite) | Yes | It has to be the only controller on the cable. Rumble comes back. |
 | Steam Deck Controller | No | A plain gamepad with the USB numbers of a Steam Deck. The rows for its trackpads and its motion reach no game. |
-| Steam Controller (Composite), Steam Controller (Wired) | Yes | The model of 2015. Take the one with (Composite), which is the complete controller. Programs with SDL read no other. The game does not get the movement of the left stick, and no rumble comes back. |
+| Steam Controller (Composite), Steam Controller (Wired) | Yes | The model of 2015. Take the one with (Composite), which is the complete controller. Programs with SDL read no other. No rumble comes back. |
 | Steam Controller (2026) | Yes | No rumble comes back. |
 | SInput Gamepad | Yes | Rumble comes back, and the game sees the battery of your device. |
 | Joypad-OS Steam Input Gamepad | No | Its rows have numbers. Rumble comes back. Turn **Customize** off for it, or programs do not know it. |
@@ -388,7 +398,7 @@ To read a MIDI keyboard at the Pi, see [MIDI Input](midi-input.md).
 
 Your computer loses the controller and finds the new one after about a second. If other controllers share the cable, they leave and come back with it. A game that looks for controllers only when it starts has to be started again.
 
-Your mappings and macros stay. Between an **Extended** preset with numbered rows and a Steam or SInput preset they keep their numbers, so a shoulder button can land on the D-pad. Take your devices off and [assign them again](mappings.md#valve-profiles-carry-lettered-rows) after such a change. On an **Extended** controller, the deadzones of the device under **Driven by** go back to their defaults. Buttons that only the new preset has are mapped from the devices you assigned, where they have such a button. The arrow beside **Preset** goes back to the one a new controller of the type gets.
+Your mappings and macros stay. Between an **Extended** preset with numbered rows and a Steam or SInput preset, PadForge maps a device again if you have changed none of its rows. Otherwise its rows keep their numbers, so a shoulder button can land on the D-pad. Then take that device off and [assign it again](mappings.md#valve-profiles-carry-lettered-rows). On an **Extended** controller, the deadzones of the device under **Driven by** go back to their defaults. Buttons that only the new preset has are mapped from the devices you assigned, where they have such a button. The arrow beside **Preset** goes back to the one a new controller of the type gets.
 
 The name, the **VID** and the **PID** on the **Extended Controller** card can stay as well, and with **Customize** on your computer then reads the old ones for the new product. If that happens, click **Reset All** on the card.
 

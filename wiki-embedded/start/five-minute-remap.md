@@ -4,6 +4,16 @@
 
 You need a virtual controller with a real one behind it. [Your First Controller](first-controller.md) gets you there.
 
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-embedded-mappings-and-profiles-poster.jpg"
+       aria-label="Video: map a button and save a profile, with PadForge Embedded 7.0.0">
+<source src="/assets/video/padforge-tutorial-embedded-mappings-and-profiles.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-embedded-mappings-and-profiles.vtt" default>
+</video>
+<figcaption>A button remapped on the picture, the new mapping tried, the setup saved as a profile, another profile loaded, and a profile exported as a file, shown in PadForge Embedded 7.0.0 in 53 seconds. Filmed from the program's own page. The controllers and the PC in it are simulated. The narration is a generated voice, with English captions. <a href="/assets/video/padforge-tutorial-embedded-mappings-and-profiles-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+
 ---
 
 ## 1. Open the controller

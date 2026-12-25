@@ -6,6 +6,16 @@
 
 You pair a controller on the Pi's page, in the browser of a phone, a tablet or a computer. A display at the Pi cannot do it.
 
+<figure class="pf-video">
+<video controls playsinline preload="none" width="1920" height="1080"
+       poster="/assets/video/padforge-tutorial-embedded-bluetooth-controller-poster.jpg"
+       aria-label="Video: a controller over Bluetooth, with PadForge Embedded 7.0.0">
+<source src="/assets/video/padforge-tutorial-embedded-bluetooth-controller.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-embedded-bluetooth-controller.vtt" default>
+</video>
+<figcaption>Pair a Controller on the Devices page, a DualSense found and paired, Used By, and how to remove a paired controller, shown in PadForge Embedded 7.0.0 in 51 seconds. Filmed from the program's own page. The controller and its radio are simulated. The narration is a generated voice, with English captions. <a href="/assets/video/padforge-tutorial-embedded-bluetooth-controller-transcript.txt">Read the transcript</a>.</figcaption>
+</figure>
+
 ---
 
 ## Pair a controller
