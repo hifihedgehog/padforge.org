@@ -58,6 +58,7 @@ A light with none of these shows the device's one color. A color set for a key, 
 PadForge reads the screen through Windows' Desktop Duplication. Where that cannot run on a PC, such as a laptop with two GPUs or a PC where too many programs already duplicate the display, it reads through Windows.Graphics.Capture instead. That second way needs Windows 10 version 1903 or later.
 
 - Windows.Graphics.Capture draws a yellow border around a captured display on builds that cannot turn it off. PadForge turns the border off wherever Windows allows it.
+- While [Remote Play](remote-play.md) sends the display to another device, the lights take small pictures from Remote Play and the display is not read twice.
 - On Windows 10 versions before 2004, the pointer shows in the picture Windows.Graphics.Capture hands over. Desktop Duplication never includes it.
 - A rotated display is read the way it shows on screen.
 
@@ -100,4 +101,4 @@ See the technical page, [Screen Color Internals](../reference/screen-color-inter
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

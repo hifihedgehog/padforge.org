@@ -196,4 +196,4 @@ The web controller's landing page and controller pages send the viewer's name (`
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

@@ -184,4 +184,4 @@ See [Twitch Chat Internals](../reference/twitch-chat-internals.md) for how the c
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

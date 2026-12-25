@@ -102,7 +102,7 @@ Senders are kept per process. A packet's source port leads to the live sender of
 Two placements are deliberate:
 
 - The fill runs after `ShouldAssertLightbar`. A mod's color counted as a game's would stand the pass down on a pass-through target and nothing would light, while a game driving the bar through the pass-through still owns it.
-- `LightbarEverExternal` is left as the game left it, so when the hold ends PadForge's own color returns rather than the stand-down a game's write triggers.
+- `LightbarEverExternal` is left as the game left it, so when the hold ends PadForge's own color returns at once. A game's color stays for the time **Keep the Game's Color** sets ([Lighting](../features/lighting.md)).
 
 The pad keeps a trigger program, a mute light or a player row until something overwrites it, and the pass leaves an idle subsystem unasserted (`GateMirroredSubsystem`), so a game's last program persists after the game stops writing. A mod's hold ends on purpose, so `ModHoldEnded` asserts each of those subsystems once more on the pass after a hold ends, carrying PadForge's own value: Off for a trigger or a mute light the pad page leaves unset.
 
@@ -146,4 +146,4 @@ Both paths belong to the user, and any program the user runs can replace `C:\Tem
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

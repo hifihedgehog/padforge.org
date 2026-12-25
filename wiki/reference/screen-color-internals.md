@@ -300,4 +300,4 @@ The tests drive the worker through `ScriptedGrabber` and the source's seams (`Gr
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
