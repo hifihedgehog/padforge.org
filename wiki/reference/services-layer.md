@@ -14,7 +14,7 @@ Five service classes bridge **PadForge.Engine** with the **WPF UI layer** and ge
 | `WatchWindows`, `WatchStore` | The other direction (`Services/RemotePlay/Watch/`): the windows that show paired PCs, one for each, and what is remembered of each PC. `MainWindow.RemotePlay.cs` makes them. [Internals](remote-play-internals.md#the-window-that-shows-another-pc) |
 | `WebControllerTls` | The HTTPS lane for that server (#296). Generates a self-signed cert, installs it to `LocalMachine\My`, and binds it to the port through `netsh`. Motion sensors exist only in a secure context, so plain HTTP cannot carry gyro. `LastFailure(port)` records why the latest attempt failed, another program's binding on the port or a failed bind, for the HTTPS note on the Web Controller page in Extras |
 | `WebControllerAccess` | The plain HTTP address's access code: generation (10 characters of Crockford base 32, 50 bits, from `RandomNumberGenerator`), constant-time comparison, the `PadForgeWebCode` cookie, the loopback test for This PC Only, the admission ruling, and DPAPI storage |
-| `WebCustomLayoutStore` | The browser-built custom pad layouts (#296), machine-scoped. Holds one validated JSON array that rides `AppSettingsData` in PadForge.xml, deliberately not `ProfileData` |
+| `WebCustomLayoutStore` | The browser-built custom pad layouts (#296), machine-scoped. Holds one validated JSON array that rides `AppSettingsData` in PadForge.xml, deliberately not `ProfileData`. It keeps 64 layouts at most (`Most`), since any device in the network can send one, and a new one past that is refused with 409 |
 | `WebControllerBindingPool` | Reference-counted leases on the HTTPS binding `WebControllerTls` makes per port. The first lease creates the binding, and releasing the last one removes it off the calling thread |
 | `WebControllerListener` (file) | `IWebControllerListener` and its `HttpListener` implementation `HttpWebControllerListener`, the seam `WebControllerServer` listens through |
 | `WebMenusService` | Builds each Web Menus phone's snapshot on the UI timer and serves its icons by token (#471). [Below](#web-menus-471) |
@@ -50,6 +50,7 @@ Five service classes bridge **PadForge.Engine** with the **WPF UI layer** and ge
 | `LogiLedEngineNative` | The registry-loader shim that finds and binds the LED engine G HUB or Logitech Gaming Software installs, for the peripheral host's LED SDK worker (`LedSdkBackend`, #494). Its process check (`lghub_agent`, `lgs`, `LCore`) also tells the linker whether that software runs |
 | `SensaHapticsService` | Streams the Razer Sensa row's rumble into Razer Sensa HD haptics through the Interhaptics engine (#374). The peripheral host runs it only while that row is assigned to a virtual controller or Identify buzzes it (#494). Detail on [Sensa Haptics Internals](sensa-haptics-internals.md) |
 | `PeripheralSwitchMigration` | Turns three retired Dashboard switches into assignments of the vendor rows that replaced them (#494): the Razer Chroma (#373) and Logitech LIGHTSYNC (#382) lightbar mirrors and Razer Sensa (#374). [Below](#peripheral-outputs-lifecycle-494) |
+| `LinkStreamTimer`, `ReconnectPause`, `PairingQuestions` | Remote Link's timing (#138): the 125 Hz timer that sends this PC's shared devices and rests while no PC is connected, the pause between automatic calls to a paired PC, and the limit on how often other PCs may bring the pairing prompt. Detail on [Remote Link Internals](remote-link-internals.md) |
 | `RemoteAssignmentService` | Applies a paired Remote Link peer's authenticated slot-assignment requests on the UI dispatcher, refused unless that peer's trust entry allows remote assignments. Detail on [Remote Link Internals](remote-link-internals.md) |
 | `UpdateService` | In-app updates (#457): the release check, the download and its SHA-256 check, the record of an install waiting for the next launch, the handover to the helper that swaps the exe, and the cleanup. Detail on [Updates Internals](updates-internals.md) |
 | `UpdateController` | The Settings > Updates card (#457): the check timer, Check Now, Install and Restart, the background download, and every status line. UI thread only. Detail on [Updates Internals](updates-internals.md) |
@@ -302,7 +303,7 @@ Startup sequence:
 3. **Reset macro runtime latches**. Every macro's trigger latches and every action's toggle latches are cleared, so a Toggle left latched at the previous stop cannot re-fire with no input.
 4. **Create InputManager**. The problem recorder's host takes the new engine and this service (`RecorderHost.Engine`, `RecorderHost.Input`, #600). `RemoteMidiInputDemand` is set to `HasFreshRemoteMidiDemand`, and `WindowRecorderListens` to `WindowRecorderListens`. `ApplyEffectivePollingRate()` sets `PollingRateHz` through the #365 resolver (`PollingRates.Resolve`), so an active profile's `PollingRateOverrideHz` outranks `SettingsViewModel.PollingRateHz`. `HmInactivityTimeoutSeconds` comes from `HmInactivityDestroyTimeoutSeconds`.
 5. **Copy slot config**. Copies `SlotControllerTypes[]`, `SlotProfileIds[]`, Extended/MIDI/KBM configs, and the per-slot and per-device config bags from PadViewModels to the engine, and subscribes each pad's `ActiveDeviceConfigPropertyChanged` and `AssignOfferDismissed`. Home's `HomeOfferDismissed` is subscribed once (#574), and the assign-offer baseline is re-armed, so the first device walk after a start counts as the enumeration and offers nothing. `StartDeviceOverlays()` marks the rows as unsettled, so a device connected all along raises no overlay, and listens for Windows' sleep. `RtssLines.ClearAll()` empties any RivaTuner entry PadForge left (#623).
-6. **Subscribe to the source registries**. `NfcTagRegistry.RegistryChanged` (#150), `VoicePhraseRegistry.RegistryChanged` (#317), `ChatCommandRegistry.RegistryChanged` (#555), the `ButtonFreed` event of the chat word, voice phrase, NFC tag and handheld button registries (#555), `HandheldButtonRegistry.RegistryChanged` and `.ActivityChanged` (#343), `LearnedKeyMaps.Changed`, `KeyboardProfileBackups.Changed`, `AnalogKeyboardRuntime.KeyOrdersChanged` (#468), `BlissBoxRuntime.PortChanged` (#469) and `SdlDeviceWrapper.RumbleFoundAfterOpen`. On an NFC tag register or remove, the handler re-reads each reader's `DeviceObjects` under `UserDevices.SyncRoot`, rebuilds every pad's input picker off the lock so the named tag appears or disappears as a bindable row, and refreshes the Devices-page tag preview if a reader is selected. Subscribed here, after settings load, so the load-time registry fan-out is not double-handled. The same block points `SdlDeviceWrapper.ExternalVoiceAugment` at `VoicePulse.Apply`, `UserDevice.Ds4BtMicEnabled` at the DualShock 4 microphone lane (#528), `StableXInputInstance.PersonaInScope` at `InputManager.ChecksUsbipAncestry`, and `BlissBoxApi.DeviceObjectsProvider` at `BlissBoxRuntime.ProvideObjects`. `Stop()` takes every one of these subscriptions down.
+6. **Subscribe to the source registries**. `NfcTagRegistry.RegistryChanged` (#150), `VoicePhraseRegistry.RegistryChanged` (#317), `ChatCommandRegistry.RegistryChanged` (#555), the `ButtonFreed` event of the chat word, voice phrase, NFC tag and handheld button registries (#555), `HandheldButtonRegistry.RegistryChanged` and `.ActivityChanged` (#343), `LearnedKeyMaps.Changed`, `KeyboardProfileBackups.Changed`, `AnalogKeyboardRuntime.KeyOrdersChanged` (#468), `BlissBoxRuntime.PortChanged` (#469) and `SdlDeviceWrapper.RumbleFoundAfterOpen`. `WatchCapture.TakeHooks` is set to `HooksForCapture` and `InputHookManager.Capture.HooksFree` is subscribed, so a window that shows another PC can take this one's keyboard and mouse. On an NFC tag register or remove, the handler re-reads each reader's `DeviceObjects` under `UserDevices.SyncRoot`, rebuilds every pad's input picker off the lock so the named tag appears or disappears as a bindable row, and refreshes the Devices-page tag preview if a reader is selected. Subscribed here, after settings load, so the load-time registry fan-out is not double-handled. The same block points `SdlDeviceWrapper.ExternalVoiceAugment` at `VoicePulse.Apply`, `UserDevice.Ds4BtMicEnabled` at the DualShock 4 microphone lane (#528), `StableXInputInstance.PersonaInScope` at `InputManager.ChecksUsbipAncestry`, and `BlissBoxApi.DeviceObjectsProvider` at `BlissBoxRuntime.ProvideObjects`. `Stop()` takes every one of these subscriptions down.
 7. **Subscribe to engine events**. `DevicesUpdated`, `TabletCaptureChanged`, `TouchpadCaptureChanged`, `WinUsbTakeoversFound`, `ControllerDatabaseRowFirstUsed`, `FrequencyUpdated`, `ErrorOccurred`, `ErrorResolved`, `HmVcInactivityDestroyed`, `HmVcWentNonActive`. `WinUsbOrphanFind` is set to `WinUsbKeyboardBinding.FindOrphans` over the Settings opt-ins.
 8. **Wire the static providers**. The `UserEffectsDispatcher` rumble / trigger / battery / test-target lambdas, the `SourceCoercion` gyro, gravity, balance, IR, gesture and menu providers, the `AudioPassthroughService` and `HapticToneService` hooks, and `InputManager.PointerModeCycleApply` / `GuideLedApply` / `GyroRecenterApply`. All are cleared again in `Stop()`.
 9. **Create CursorControlService**. The 200 Hz cursor sampler backing the Mouse Position sources (#107).
@@ -326,7 +327,7 @@ Raw Input enumeration is not part of this sequence. Keyboards, mice, and consume
 2. On the dispatcher: stops the UI timer and unsubscribes its Tick, `RenderabilityChanged` and the UI wakes (`DetachUiWakes`), clears each pad's live readings (`ClearLiveReadings`: every mapping row's `IsInputActive`, level, value and percent text, the Touchpad card's fingers, each mapped device's `IsSending`, and the pipeline liveness flags), unsubscribes `SettingsViewModel.PropertyChanged`, ends a polling rate measurement (`StopRatePick`, which saves nothing), unsubscribes `DashboardViewModel.PropertyChanged` and the two overlay position resets, and closes the touchpad overlay, the Screen Overlays (`CloseScreenOverlays`), the crosshairs and the magnifier (`CloseCrosshairs`), takes the Touch Controller's device off the engine (`TouchController.EngineStopped`, #599), closes the profile switch overlay, forgets what the device overlays knew (`StopDeviceOverlays`, #600), closes the shift-layer flyout (and resets `LayerFlyoutDirector`), the menu overlay and the On-Screen Keyboard window, and clears PadForge's RivaTuner entry (`RtssLines.ClearAll`, #623).
 3. Leaves the constructor-only handlers subscribed on purpose: `Devices.PropertyChanged` and the per-pad `SelectedDeviceChanged` / `MappingsRebuilt` / `LayerChanging` / `LayerActivated`. `Start()` never re-adds them, so tearing them down on an engine stop would break device selection and mapping rebuilds until the app restarts.
 4. Unsubscribes `ForegroundMonitorService.ProfileSwitchRequired` and drops the instance.
-5. Stops the peripheral host (`StopPeripheralOutputs`), then the DSU server, the game mod server, the web controller server, Remote Link, and the audio bass detector.
+5. Stops the peripheral host (`StopPeripheralOutputs`), then the DSU server and the game mod server, ends every picture and controller of Remote Play (`LetWatch(false)`), and stops the web controller server, Remote Link, and the audio bass detector.
 6. Calls `RemoveDeviceHiding(keepCloaks: Settings.KeepHidHideCloaksBetweenLaunches)`, so the persistent-cloaks setting is honored on shutdown while a mid-session `EnableInputHiding` toggle still decloaks immediately.
 7. Unsubscribes every source registry and event `Start()` subscribed in its step 6, and the engine events, drops the per-pad device-config and assign-offer handlers and Home's `HomeOfferDismissed`, and on the dispatcher clears every pad's assign offer, Home's offer and the first-run device. Then it calls `_inputManager.Stop()`, takes the engine back from the Automation host (`DetachAutomationFromEngine`, #600), calls `_inputManager.Dispose()` and drops it from the problem recorder's host, nulls every static provider it wired in `Start()`, resets the MCU demand latches and the remote demand stamps, disarms the Switch NFC and Joy-Con IR hints, disposes `CursorControlService`, and clears the gravity and shake state. The Home tick stops with the engine, so a dispatcher callback queued after `_inputManager` is nulled re-runs the head tracking, game telemetry and Twitch chat status (each settles to Stopped), the G-Keys, analog keyboard, Bliss-Box, keyboard screen and Falcon lines, and `UpdateDevicePanelLines` for the selected Devices row. Queued after the null, it cannot be overwritten by a tick that raced the teardown.
 8. Marshals back to the dispatcher for the final ViewModel state: the Dreamcast and keyboard screen services drop their shows and requests (`Reset`, or `DropRequests` when none was made), engine state "Stopped" ("Stopped", `Common_Stopped`), "Engine stopped." (`Status_EngineStopped`) on the status line, zeroed `PollingFrequency` and `OnlineDevices`, the answer page's listener started again on its own when it is wanted (`ApplyAnswerRoute`, #600), cleared initializing and create-failed indicators on the Home cards and the sidebar pills, and every device row marked offline and not sending.
@@ -349,7 +350,7 @@ UiTimer_Tick
   |-- TickTouchController()           [#599: Toggle Touch Controller, Show Touch Controller Pad,
   |                                    Touch Controller (While Held)]
   |-- TickBlissBox(), TickKeyboardScreens()  [#469, #519]
-  |-- Web Menus phones                [#471, while the web server runs]
+  |-- Web Menus phones                [#471, while the web controller is served]
   |-- Pending profile switch          [PendingProfileSwitchId, set by a shortcut activator]
   |-- Pending window toggle           [PendingToggleWindow]
   |-- Pending bulk VC toggle          [PendingToggleVCsDisabled, #91]
@@ -549,7 +550,7 @@ All fire on the **polling thread** and are marshalled to UI via `Dispatcher.Begi
 
 | Handler | Action |
 |---------|--------|
-| `OnDevicesUpdated` | Returns when the event came from an engine that is no longer current. Then `_peripheralHost?.DevicesChanged()` (#494, so the link pass runs at once for a device that came or went and the present collections are walked again), `SyncDevicesList()`, `RefreshVoiceObjects()`, `RefreshChatObjects()`, `UpdatePadDeviceInfo()`, `GiveWatchersControllers()`, and, unless the engine is stopping, `EvaluateAssignOffers()`, `EvaluateHomeOffer()` and `EvaluateFirstRunDevice()` (after the rosters, so "slot has devices" reads this walk's truth). Then `CompleteOwedBlissBoxMappings()`, a `BuildDeviceRegistrySignature()` diff that calls `MarkDirty()` only when the registry actually changed, `ApplyAutomaticDeviceHiding()`, `ReseedPlayerIdentities(applySonyDispatchers: false)` (#191), `ApplyGuideLeds()` (#209), then a re-attach + `ReApplyUserEffects()` pass over every HM VC plus `ReApplyNonHmUserEffects()`, repeated on a delayed burst at 250 / 750 / 1500 / 3000 / 6000 / 12000 / 15000 ms so SDL's PS5 player-default lightbar writes lose |
+| `OnDevicesUpdated` | Returns when the event came from an engine that is no longer current. Then `_peripheralHost?.DevicesChanged()` (#494, so the link pass runs at once for a device that came or went and the present collections are walked again), `SettingsManager.DropUnusedNetworkRows` (it drops offline rows of web controller pads and of a linked PC's devices that nothing uses, all but the 64 of each source seen last), `SyncDevicesList()`, `RefreshVoiceObjects()`, `RefreshChatObjects()`, `UpdatePadDeviceInfo()`, `GiveWatchersControllers()`, and, unless the engine is stopping, `EvaluateAssignOffers()`, `EvaluateHomeOffer()` and `EvaluateFirstRunDevice()` (after the rosters, so "slot has devices" reads this walk's truth). Then `CompleteOwedBlissBoxMappings()`, a `BuildDeviceRegistrySignature()` diff that calls `MarkDirty()` only when the registry actually changed, `ApplyAutomaticDeviceHiding()`, `ReseedPlayerIdentities(applySonyDispatchers: false)` (#191), `ApplyGuideLeds()` (#209), then a re-attach + `ReApplyUserEffects()` pass over every HM VC plus `ReApplyNonHmUserEffects()`, repeated on a delayed burst at 250 / 750 / 1500 / 3000 / 6000 / 12000 / 15000 ms so SDL's PS5 player-default lightbar writes lose |
 | `OnTabletCaptureChanged` | Updates the Devices row's tablet capture state and reports a failed capture. A rolled-back capture turns the tablet's HidHide toggle off and re-applies hiding |
 | `OnTouchpadCaptureChanged`, `OnWinUsbTakeoversFound` | The precision touchpad and WinUSB keyboard takeovers (#549). See [Precision Touchpads and Keyboard Takeovers](#precision-touchpads-and-keyboard-takeovers-549) |
 | `OnControllerDatabaseRowFirstUsed` | A controller was read through a new controller database row for the first time (#600). Calls `MarkDirty()` from the poll thread, so the row's mark is saved |
@@ -818,7 +819,7 @@ A start refused because another program holds the port is retried by `RetryWebSe
 
 The plain HTTP address is a second prefix, `http://+:<plain port>/`, added with `IWebControllerListener.AddPrefix` to the listener that already serves the main one, so one accept loop serves both. A started `HttpListener` registers a new prefix with http.sys before recording it, so a refused plain prefix leaves the main address serving, and `PlainStatus` names three refusals: the port in use, access denied, and the same port as the main address. A missing access code, like any other failure, shows "Failed to start". The access code is written only by `SetPlainAccessCode`, never by `Start`, so a code changed while the server starts is the one it enforces.
 
-The accept loop rules on every request before dispatching it, reading only the request line and headers. A request whose local port is the plain port goes through `WebControllerAccess.Evaluate`, judged against the plain options the loop was started with rather than the live field `Stop` clears: in This PC Only mode a non-loopback peer is refused first, then the `PadForgeWebCode` cookie admits, then a `?code=` query admits and gets a `Set-Cookie` (`HttpOnly; SameSite=Strict`, no expiry) on anything but a WebSocket handshake. The pages use absolute paths, so the cookie is what carries the code to their scripts, images, API calls and socket. A refusal is answered with 403 on the thread pool, with a one-line page for a page load. Sessions opened through the plain address are marked `ViaPlain`, and a new code cancels exactly those sessions, whose receive loops then run their normal teardown. The code change and that sweep happen under the registration lock a session registers under, and registration refuses a plain session admitted under a code replaced before it registered, so no session slips between the sweep and its own install.
+The accept loop rules on every request before dispatching it, reading only the request line and headers. A request whose local port is the plain port goes through `WebControllerAccess.Evaluate`, judged against the plain options the loop was started with rather than the live field `Stop` clears: in This PC Only mode a non-loopback peer is refused first, then the `PadForgeWebCode` cookie admits, then a `?code=` query admits and gets a `Set-Cookie` (`HttpOnly; SameSite=Strict`, no expiry) on anything but a WebSocket handshake. The pages use absolute paths, so the cookie is what carries the code to their scripts, images, API calls and socket. A refusal is answered with 403 on the thread pool, with a one-line page for a page load. Sessions opened through the plain address are marked `ViaPlain`, and a new code cancels exactly those sessions, whose receive loops then run their normal teardown. Remote Play's pictures that came in by the plain address end with them. The code change and that sweep happen under the registration lock a session registers under, and registration refuses a plain session admitted under a code replaced before it registered, so no session slips between the sweep and its own install.
 
 The main address asks for no code, so a page of another site could use it through the user's browser. A request on it whose `Origin` names another host than `Host`, or than `X-Forwarded-Host` behind a proxy, gets 403 (`IsOfAnotherSite`). Browsers name the page in `Origin` with each socket and with whatever can change something. A program that is no browser names none, and is served.
 
@@ -838,7 +839,7 @@ A socket opened with `type=menus` registers a menu surface, a `WebControllerDevi
 
 A Web Menus session answers the #402 ping as a forwarded pad does (`UsesInputDeadline`): the page echoes `{"type":"hb","n"}` while it is visible and its socket keeps up, an expiry after three seconds without a timely echo neutralizes the device and lets go of every tile, and the fresh echo that ends a lapse brings `{"type":"resync"}`, on which the page resends the tiles still under a finger. `SendTextAsync` awaits without capturing the context, so a snapshot send begun on the UI thread never waits behind the dispatcher while it holds the send gate, which would delay the ping past its round-trip limit.
 
-`WebMenusService.Tick` runs on the UI timer while the server exists, at most every 100 ms, ungated by the app's focus since the phone is the point while a game holds it. Under the UserDevices lock it collects every online menu surface. It builds every snapshot with `BuildFeed`, publishes the icon tokens they name, and only then hands each to `SetMenusFeed`, which sends only a changed one, so a snapshot on the wire always finds its pictures served. A snapshot carries the PC's active profile and the profile list (Default is the list's `__default__` entry), the slots the phone is assigned to, and one page per menu that passes the engine's own gates, `InputManager.IsWebMenuFireable` and `IsMenuLayerOpen`, so the page never offers a tile the engine refuses. A page carries the slot, the menu id and name, the cell count clamped to 64, whether labels show, and one entry per bound cell, the last item on an index winning as the overlay binds them: the index, the label, an emoji glyph or a picture URL, `on` when the cell's macro is a Toggle (its latch, whatever set it), and `open` when the cell opens a menu that the phone shows as a page too (#630), the number of the menu whose page it turns to.
+`WebMenusService.Tick` runs on the UI timer while the server serves the web controller, at most every 100 ms, ungated by the app's focus since the phone is the point while a game holds it. Under the UserDevices lock it collects every online menu surface. It builds every snapshot with `BuildFeed`, publishes the icon tokens they name, and only then hands each to `SetMenusFeed`, which sends only a changed one, so a snapshot on the wire always finds its pictures served. A snapshot carries the PC's active profile and the profile list (Default is the list's `__default__` entry), the slots the phone is assigned to, and one page per menu that passes the engine's own gates (`InputManager.IsWebMenuShown`, which asks `IsWebMenuFireable` and `IsMenuLayerOpen`), so the page never offers a tile the engine refuses. A page carries the slot, the menu id and name, the cell count clamped to 64, whether labels show, and one entry per bound cell, the last item on an index winning as the overlay binds them: the index, the label, an emoji glyph or a picture URL, `on` when the cell's macro is a Toggle (its latch, whatever set it), and `open` when the cell opens a menu that the phone shows as a page too (#630), the number of the menu whose page it turns to.
 
 Pictures go by token. `/api/menuicon?t=<token>` serves an icon only when the current snapshot named that token, the first eight bytes of the reference's SHA-256 in hex. `MenuIconResolver.TryReadIconBytes` reads the bytes (a package entry, a loose file up to 16 MB, or Steam art) outside a lock, and only PNG, JPEG, GIF, or BMP by their leading bytes is served, with `Cache-Control: no-cache`. A picture is cached per reference under a lock, unless a registry change landed during its read, the cache clears on every registry change, and each build drops pictures no current snapshot names. Anything else is a 404. A phone can load the icons its page shows and nothing else from the PC, and the page never sees a path.
 
@@ -856,7 +857,7 @@ In `InputService.RemotePlay.cs`. Remote Play runs while its switch is on and an 
 
 `OpenPlayPort` writes the firewall rule `PadForge Remote Play` for UDP at the web port, one `netsh` run after the other and off the UI thread. `HearLinkedPcs` lets linked PCs ask, once for each Remote Link server. `Link` is that server for the windows that show another PC, and `HooksForCapture` gives such a window the input hooks. `RemotePlayHost.PortHeld` tells the page's status line that another program has the UDP port, and `ShowWhyNoPlayPage` that one has the TCP port.
 
-`GiveWatchersControllers` runs on the UI thread after each change of the sessions, in `OnDevicesUpdated`, at the end of a profile switch and when **Automatic Virtual Controller** is turned on. It gives a new Xbox slot to each controller of a watching device that no slot uses, one turn a session. Who may watch, the picture, the sound and the network are on [Remote Play Internals](remote-play-internals.md).
+`GiveWatchersControllers` runs on the UI thread after each change of the sessions, in `OnDevicesUpdated`, at the end of a profile switch and when **Automatic Virtual Controller** is turned on. It gives a new Xbox slot to each controller of a watching device that no slot uses, one turn a session. A linked PC's controller that connected to it by itself over Bluetooth LE could be a neighbor's, so it gets none until the user has assigned it in one profile. When somebody starts to watch, `ShowWatchedOverlay` says so on the [profile switch overlay](#profile-switch-overlay), and `EndRemovedPc` ends what a linked PC watches when the user removes it. Who may watch, the picture, the sound and the network are on [Remote Play Internals](remote-play-internals.md).
 
 ### Audio Bass Detector Lifecycle
 
@@ -914,8 +915,10 @@ Only acts if `EnableInputHiding` is on. A call that arrives while an apply runs 
 7. Once the probe has passed, the ids the sync added, tablets excluded, go to `HiddenControllerRelease.Release`, whose batch reads HidHide's blacklist and PadForge's controller rows when it runs. See [Releasing a Controller Opened Before Its Hide](driver-installation-internals.md#releasing-a-controller-opened-before-its-hide).
 
 **Input hooks (keyboard/mouse):**
-1. For each device with `ConsumeInputEnabled` and a slot assignment: parses "Button {index}" descriptors to collect VKey codes or mouse button IDs.
-2. Creates/updates `InputHookManager` if inputs need suppressing or a handheld chord needs the hooks. Otherwise stops and disposes it, unless `InputCapture.NeedsHooks` says that a window which shows another PC still has the keyboard and the mouse. That window takes the hooks through `HooksForCapture`, and `OnHooksFree` lets them go.
+1. For each device with `ConsumeInputEnabled` and a slot assignment: `CollectSuppressedInputs` reads the mapping rows and `CollectMacroTriggerKeys` the macros' triggers. "Button {index}" descriptors give VKey codes or mouse button IDs. For a mouse, the movement and wheel turns that are read go into a `ConsumedMouse`, and the list of those to [`MouseMotionConsume.Mice`](engine-library.md#mousemotionconsume). A row or macro that runs on some layers only holds its input back while one of them is engaged. The rows of a slot that is off hold nothing back, and neither do its macros with no actions.
+2. Creates/updates `InputHookManager` if inputs need suppressing, a mouse's movement or wheel is held back, or a handheld chord needs the hooks. Otherwise stops and disposes it, unless `InputCapture.NeedsHooks` says that a window which shows another PC still has the keyboard and the mouse. That window takes the hooks through `HooksForCapture`, and `OnHooksFree` lets them go.
+
+What is held back is worked out anew after a save, a profile switch, a slot turned on or off, and Settings' Reload.
 
 #### `RemoveDeviceHiding(bool keepCloaks = false)` (public)
 
@@ -957,6 +960,7 @@ Restores a profile, in this order:
 10. **Service toggles**. `SettingsService.ApplyProfileServiceToggles(profile)` (`SettingsService.cs` line 4876) applies the head-tracking opinions a profile carries, `EnableHeadTracking` and `EnableHeadTrackingFreeTrack`. A null leg leaves the global value alone. The Chroma, LIGHTSYNC and Sensa legs are gone (#494): the vendor rows they became ride the profile's device assignments in step 5.
 11. **Server and overlay settings**. DSU, game mod server (with its DSX stand-in switch) and web controller enable and port (ports validated to 1024-65535, and the web port through `TakeProfileWebPort`, which leaves the one in use alone while Remote Play is on), the game telemetry settings (`ApplyGameTelemetrySettings`, then `EnableGameTelemetry`), plus `EnableTouchpadOverlay`, the Touch Controller's switch and pad (`EnableTouchController`, `TouchControllerPadId`, #599), `EnableMenuOverlay`, `EnableShiftLayerFlyout`, `EnableProfileOverlay`, the device overlays (`EnableDeviceDisconnectedOverlay`, `EnableDeviceConnectedOverlay`, `EnableControllersOverlay`, `EnableUnmappedDeviceOverlay` and `UnmappedDeviceOverlayKinds`, #600, #623), the overlays' Duration and Output (`OverlayDurationSeconds`, `OverlayOutput`, #623), the touchpad overlay's monitor, position, size and opacity, the Screen Overlays (`LoadScreenOverlays`), and the crosshairs and the magnifier (`LoadCrosshairs`, `LoadMagnifier`).
 12. **Rebuilds UI**. Applies the profile's slot appearances, then `UpdatePadDeviceInfo()`, reloads PadSettings, refreshes mapping rows per pad through `RefreshMappingsToViewModel` and `PopulateAvailableInputs`, then `SyncDevicesList()`. The whole reconciliation runs under `VmMappingsStale = true` in a `try` / `finally`. That window closes only when the last pad has re-read its rows: clearing it earlier left every pad stale-but-pushable, and an autosave landing inside the window rebuilt the incoming profile's MappingSet from the outgoing profile's MappingItems.
+13. **After the switch**. Gives the devices that watch through Remote Play a new turn for a virtual controller (`GiveWatchersControllers(again: true)`), works out anew what Consume Mapped Inputs holds back (`ApplyAutomaticDeviceHiding`), and asks for a lights pass on every slot (`UserEffectsDispatcher.RequestFullRefreshAll`), since the new profile's [Keep the Game's Color](../features/lighting.md#keep-the-games-color) time may already be over.
 
 #### `OnProfileSwitchRequired(string profileId)` (private)
 
@@ -1074,7 +1078,7 @@ Trigger-motor sibling for Xbox One+ impulse triggers (#74). Sets `VibrationState
 1. A profile-shortcut activator on the polling thread (Step 4b) sets `_inputManager.PendingToggleVCsDisabled`.
 2. `UiTimer_Tick` (UI thread) consumes the flag, clears it, and calls `ToggleVCsDisabled?.Invoke()` when at least one slot is created.
 3. The UI handler reads each `SlotCreated[i]`. If any `SlotEnabled[i]` is true it disables them all, else enables them all.
-4. `RefreshSlotPowerViews()` updates the sidebar (`MainViewModel.RefreshNavControllerItems()`) and Home's cards (`RefreshSlotSummaryProperties()`).
+4. `AfterSlotPowerChange()` updates the sidebar (`MainViewModel.RefreshNavControllerItems()`) and Home's cards (`RefreshSlotSummaryProperties()`), and runs `ApplyAutomaticDeviceHiding()`, so the keys and the mouse that the mappings of a slot now off held back go to Windows again. The power switches of a single controller end in the same call.
 5. `UiTimer_Tick` itself calls `ShowVCsToggleOverlay(anyEnabled)`, which raises the `ProfileSwitchOverlay` flyout in green or red. MainWindow is not the caller. The enum member the shortcut carries is `SwitchProfileMode.ToggleVCsDisabled`.
 
 The profile-switch flyout is gated differently: `ShowProfileSwitchOverlay` runs only when `Dashboard.EnableProfileOverlay` is true. The VC-toggle flyout is not gated on that setting.
@@ -1306,6 +1310,8 @@ The 6.1.0 additions: the Automation level, read through `AutomationLevels.FromSa
 
 The per-device config load and save (`ApplyDeviceSlotConfigData`, `BuildDeviceSlotConfigData`) now carry `KeyLighting`, `LedStripCounts` and the `ScreenColor*` fields (#557, #559). Macro actions carry the Set Key Colors and Clear Key Colors fields (`KeyColorTargets`, `KeyColorStyle`, `KeyColorHold`, `KeyColorMs`, `KeyColorRest`, `KeyRestR/G/B`), the Profile Shortcut fields (`ProfileShortcutMode`, `ProfileShortcutName`, #561), `ScreenOverlayNumber` (#560) and the cursor clamp offsets. A lighting stand-in paste keeps the target device's `LedStripCounts` and carries key and group colors without the colors of single lights (`KeyLightingSettings.WithoutLights`), because a light's number names another light on another model.
 
+The 7.0.0 additions: `LoadFromFile` hands the file's Remote Play lists over before `LoadAppSettings` runs, so a device that may not watch is refused from the first moment. `RemotePlayPcs` go to `WatchStore.Shared`, `RemotePlayDevices` and `RemotePlayPausedUntil` to `RemotePlaySessions.Shared`, and `RemotePlayMutedOutputs`, the outputs a crash left muted, to `MutedOutputs`. `LoadAppSettings` then sets `RemotePlayNewController`, `RemotePlayMute` and `EnableRemotePlay`, which belong to the PC and to no profile. A profile's web port goes through `TakeProfileWebPort`, and `DefaultProfileWebControllerPort` holds the Default profile's own while Remote Play keeps the address at another one. The per-device config carries `GameColorHoldSeconds` (#629), and a macro action `OpenMenuId` (#630).
+
 **Critical load order**: `SlotCreated[]` and `SlotEnabled[]` must load BEFORE `OutputType`, because OutputType fires PropertyChanged which reads SlotCreated.
 
 #### `LoadPadSettings(UserSetting[], PadSetting[])` (private)
@@ -1355,7 +1361,7 @@ Sets `IsDirty = true` and, from any thread (off-thread callers are marshalled to
 
 #### `ResetToDefaults()` (public)
 
-Clears all SettingsManager collections, resets all ViewModels to defaults, clears profiles, marks dirty.
+Clears all SettingsManager collections, resets all ViewModels to defaults, clears profiles, marks dirty. Remote Play goes off and forgets the devices that may watch this PC, the pause and the PCs watched from here. The record of muted outputs stays, since an output comes off it only once its sound is on.
 
 #### `Reload()` (public)
 
@@ -1429,6 +1435,7 @@ Counts Xbox/PlayStation/Nintendo/Extended/MIDI/KBM/VR slots and sets the topolog
 | `SettingsFilePath` | `string` (get) | Full path to active settings file |
 | `SaveCount` | `int` (get) | How many times a save has written a settings file |
 | `IsDirty` | `bool` (get) | Whether unsaved changes exist |
+| `MutedOutputs` | `MutedOutputs` (internal, get) | The outputs that are muted because somebody watches this PC, or that a crash left so. `PcMute` reads and writes it |
 | `RemoteLink` | `RemoteLinkRuntime` (get) | The Remote Link identity and trust list loaded from and saved to `AppSettingsData` |
 | `TouchpadGesturesProvider` / `TouchpadGesturesApplier` | `Func` / `Action` (get/set) | The custom-gesture bridge described above |
 | `AfterMappingSetsRefreshed` | `static Action` (get/set) | Runs after `RefreshMappingSetsFromLegacy`. The constructor points it at the motion-row backfill |
@@ -2196,17 +2203,19 @@ App.OnStartup
   |     |-- InputService.SeedIdentityProtectionDisplay()  [needs the parsed value]
   |     |-- LoadProfileShortcuts(), window placement restore, tray icon, driver status,
   |     |     sidebar (RefreshNavControllerItems) and Home's cards (RefreshDashboardActiveSlots)
-  |     |-- StartAutomationHost()            [#600: the control pipe and the Automation pipe, engine or no engine]
+  |     |-- StartAutomationHost()            [#600: the control pipe and the Automation pipe, engine or no engine.
+  |     |                                     Its StartRemotePlay() ties Remote Play's page, tray mark and windows together]
   |     |-- StartPlugins()                   [#600: over the host's pipe]
   |     |-- RunStartSteps(BeforeEngine)      [this copy's own command line]
   |     |-- InputService.GiveBackTouchpadsNobodyKept()  [a Keep prompt the last session left, #549]
+  |     |-- InputService.Mute.Follow()         [turns on what a crash left muted for Remote Play]
   |     |-- if (--engine, else Settings.AutoStartEngine) InputService.Start()
   |     |     |-- EnsureStarted: RumbleAudioService / WiiSpeakerService / HapticToneService
   |     |     |-- FlydigiApexService.Restart()  [#586]
   |     |     |-- StartPeripheralOutputs()      [#494]
   |     |     |-- InputManager.Start()          [launches polling thread]
   |     |     |-- StartDsuServerIfEnabled(), StartGameModServerIfEnabled()
-  |     |     |-- StartWebServerIfEnabled()
+  |     |     |-- LetWatch(), StartWebServerIfEnabled()  [Remote Play's sessions, then the pages]
   |     |     |-- StartRemoteLinkIfEnabled()
   |     |     |-- AttachAutomationToEngine()    [#600]
   |     |     |-- touchpad overlay, Screen Overlays, OpenCrosshairs()  [#560, #585]
@@ -2232,11 +2241,13 @@ MainWindow.OnClosing
   |-- Close to System Tray on, no exit requested: commit the edit, Save() if dirty,
   |     hide to the tray, return (the engine keeps running)
   |-- InstanceSignal.MarkClosing()          [#600]
+  |-- CommitEdits(this)                     [what is still being typed in any box]
   |-- StopPlugins(), StopWebDoor(), AutomationHost.Dispose()   [#600: plugins end while their pipe stands]
-  |-- close the request card, ProblemRecorder.Shutdown()        [#600]
+  |-- close the request card and the windows that show another PC, ProblemRecorder.Shutdown()  [#600]
   |-- unregister the device notifications
   |-- ShutdownOverlay shown, window forced visible
-  |-- Commit any in-progress TextBox edit, then SettingsService.Save() if dirty
+  |-- InputService.Mute.End()               [a PC muted for Remote Play has its sound again]
+  |-- SettingsService.Save() if dirty
   |-- Stop the driver-status and SDL pump timers, cancel the Workshop update check,
   |     dispose the UpdateController and the ControllerDatabaseController
   |-- Dispose the tray icon and its menu host
@@ -2247,7 +2258,8 @@ MainWindow.OnClosing
   |     |     |-- UI timer stops, overlays, crosshairs, magnifier and the Touch Controller close,
   |     |     |     ViewModel events unsubscribed, RivaTuner entry cleared
   |     |     |-- StopPeripheralOutputs()  [#494]
-  |     |     |-- StopDsuServer() / StopGameModServer() / StopWebServer() / StopRemoteLink()
+  |     |     |-- StopDsuServer() / StopGameModServer() / LetWatch(false) / StopWebServer() /
+  |     |     |     StopRemoteLink()
   |     |     |-- StopAudioBassDetector()
   |     |     |-- RemoveDeviceHiding(keepCloaks: KeepHidHideCloaksBetweenLaunches)
   |     |     |-- InputManager.Stop(), DetachAutomationFromEngine(), InputManager.Dispose()
@@ -2255,6 +2267,8 @@ MainWindow.OnClosing
   |     |     |         DisposeHMaestroContextOnShutdown, FlydigiApexService.Shutdown()
   |     |-- MidiVirtualController.ShutdownForExit()   [MidiInputRuntime.Shutdown() and Shutdown() on a
   |     |     worker, waited on for at most 8 s]
+  |     |-- Ds3DriverInstaller.CloseRepairs()  [a radio restart or an enumerator repair that runs now
+  |     |     gives back what it took, waited on for at most 20 s]
   |-- _shutdownComplete = true, Close()
 ```
 
@@ -2268,6 +2282,7 @@ InputManager.UpdateDevices()              [polling thread, every 2s; 5s while id
         |-- peripheral host told (DevicesChanged)
         |-- SyncDevicesList()
         |-- UpdatePadDeviceInfo()
+        |-- GiveWatchersControllers()     [Remote Play's controllers]
         |-- assign offers, Home's offer, the first-run device
         |-- ApplyAutomaticDeviceHiding()  [blacklist newly connected devices]
         |-- player numbers, Guide LEDs, the effects re-apply burst
@@ -2299,6 +2314,7 @@ User drags slider on the controller page
         |     |-- Apply server, overlay, crosshair and magnifier settings
         |     |-- UpdatePadDeviceInfo()
         |     |-- Reload PadSettings into ViewModels
+        |     |-- Remote Play's controllers, input hiding and the lights, anew
         |-- ResetRuntimeStateForProfileSwitch()
 ```
 
@@ -2339,4 +2355,4 @@ User clicks Record button
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
