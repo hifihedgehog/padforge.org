@@ -197,7 +197,7 @@ A PC that sleeps does not hear that a device goes away. So `App.OnPowerModeChang
 
 The three permissions are `RemotePlayPermission.Ask`, `Always` and `Never`, which the interface calls **Ask Every Time**, **Always Allow** and **Never Allow**.
 
-**Allow** keeps the device as `Ask`, together with the choice in **Let It Control This PC Too**. For a new device that box is ticked at first when its page came over HTTPS. It is empty over plain HTTP and for a linked PC, since neither brings a key. For a kept one it is as the user left it. **Gamepad Only** of the pairing (`PeerTrust.GamepadOnly`) limits the controllers of Remote Link and says nothing about this box. With **Remember for This Device** ticked, **Allow** makes it `Always` and **Don’t Allow** makes it `Never`. A page over plain HTTP brings no key, so nothing of it is kept and its card has no such box.
+**Allow** keeps the device as `Ask`, together with the choice in **Let It Control This PC Too**. For a new device that box is checked at first when its page came over HTTPS. It is empty over plain HTTP and for a linked PC, since neither brings a key. For a kept one it is as the user left it. **Gamepad Only** of the pairing (`PeerTrust.GamepadOnly`) limits the controllers of Remote Link and says nothing about this box. With **Remember for This Device** ticked, **Allow** makes it `Always` and **Don’t Allow** makes it `Never`. A page over plain HTTP brings no key, so nothing of it is kept and its card has no such box.
 
 `RequestCard` comes up over whatever the user is doing, so a press on it counts only once the question has stood for the double-click time. While a dialog of PadForge is open the card stays hidden, and its time runs on.
 

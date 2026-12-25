@@ -111,7 +111,7 @@ A paired PC can drive this one's gamepad output. Whether it can also send keyboa
 
 With gamepad-only on, a shared device cannot type, click, or scroll on this PC. A Keyboard + Mouse or VR controller it feeds sends nothing, and macros it triggers, or macros on a slot it feeds, skip their keyboard, mouse, scroll, and cursor actions. Their other actions still run, Run Program included, and a MIDI controller it feeds still plays.
 
-Gamepad-only does not cover [Remote Play](../features/remote-play.md), which has a permission of its own. A paired PC that wants to watch this one asks on a card here first. It gets this PC's mouse and keyboard only if you tick **Let It Control This PC Too** on that card, or turn on **Control This PC** for it on the Remote Play page. For a paired PC the box starts empty.
+Gamepad-only does not cover [Remote Play](../features/remote-play.md), which has a permission of its own. A paired PC that wants to watch this one asks on a card here first. It gets this PC's mouse and keyboard only if you check **Let It Control This PC Too** on that card, or turn on **Control This PC** for it on the Remote Play page. For a paired PC the box starts empty.
 
 ---
 

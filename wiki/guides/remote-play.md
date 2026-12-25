@@ -18,14 +18,14 @@ The first card says **Ready. Nobody is watching.** Under it, **Connect a Phone, 
 1. Scan the QR code with the phone's camera and open the link.
 2. The browser shows a warning, because the PC made this page's certificate itself. In Safari on an iPhone, tap **Show Details**, then **visit this website** at the end of the text, then **Visit Website**. In Chrome on Android, tap **Advanced**, then **Proceed to 192.168.1.100 (unsafe)**, with your PC's address.
 3. Look at the PC. A card has come up at the bottom right of its screen and asks whether the phone may watch.
-4. Tick **Remember for This Device** on the card, so that the PC does not ask about this phone again.
+4. Check **Remember for This Device** on the card, so that the PC does not ask about this phone again.
 5. Press **Allow**.
 
 <!-- SCREENSHOT: remote-play-page-waiting (Remote Play's page on a phone while the PC asks. It says Allow It on STUDY-PC and has a Cancel button) -->
 
 <!-- SCREENSHOT: remote-play-card (A card on the PC that asks whether a phone may watch, with two boxes and the buttons Don't Allow and Allow) -->
 
-Your PC's screen is on the phone. Leave **Let It Control This PC Too** ticked on the card, and your fingers work on the PC as well. [The card that asks](../features/remote-play.md#the-card-that-asks) explains both boxes.
+Your PC's screen is on the phone. Leave **Let It Control This PC Too** checked on the card, and your fingers work on the PC as well. [The card that asks](../features/remote-play.md#the-card-that-asks) explains both boxes.
 
 ## Start a game and play
 

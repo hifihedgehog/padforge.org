@@ -246,7 +246,7 @@ When a device asks to watch, a card comes up at the bottom right of the screen t
 | **Don’t Allow** | Turns the device away. It sees nothing of the PC. |
 | **Allow** | Starts the picture on the device. |
 
-**Let It Control This PC Too** is ticked when a new device asks from its browser. It is empty when a paired PC asks, or a browser whose address starts with `http://`. For a device you allowed before, it is as you left it. The card says what the right means: **With touch, mouse and keyboard it can do everything you can do here.**
+**Let It Control This PC Too** is checked when a new device asks from its browser. It is empty when a paired PC asks, or a browser whose address starts with `http://`. For a device you allowed before, it is as you left it. The card says what the right means: **With touch, mouse and keyboard it can do everything you can do here.**
 
 [Touch, mouse and keyboard](#touch-mouse-and-keyboard) explains what a device does with it.
 
@@ -367,7 +367,7 @@ Then watch the other PC:
 
 1. On your PC, press **Watch** beside the other PC. The button is on the Remote Link page under **Paired PCs**, and on the Remote Play page on the **Watch Another PC** card. It shows while the other PC is connected and its PadForge has Remote Play.
 2. A window opens and says **Allow It on GAMING-PC**, with the other PC's name.
-3. On the other PC, press **Allow** on the [card that asks](#the-card-that-asks). Tick **Remember for This Device** there, and it does not ask about your PC again.
+3. On the other PC, press **Allow** on the [card that asks](#the-card-that-asks). Check **Remember for This Device** there, and it does not ask about your PC again.
 4. The other PC's picture and sound come up in the window.
 
 <!-- SCREENSHOT: remote-play-watch-card (The Watch Another PC card on the Remote Play page, with a paired PC and its Watch button) -->
@@ -382,7 +382,7 @@ Each PC you watch has a window of its own. When it is open already, **Watch** br
 
 ### Your keyboard and mouse on the other PC
 
-The other PC has to allow that. Tick **Let It Control This PC Too** on its card, or turn on **Control This PC** later on its Remote Play page, on the row of your PC under **Devices**.
+The other PC has to allow that. Check **Let It Control This PC Too** on its card, or turn on **Control This PC** later on its Remote Play page, on the row of your PC under **Devices**.
 
 Then click anywhere in the picture. From that click on, your keyboard and mouse work on the other PC, with Alt+Tab, the Windows key and the volume keys, and your own pointer is hidden. Press **Ctrl+Alt+Shift+Z** to get them back. The bar over the picture says how it stands, for example **Press Ctrl+Alt+Shift+Z to get your keyboard and mouse back from GAMING-PC.** In a browser the same keys open the page's menu instead.
 
@@ -537,7 +537,7 @@ The page says **Allow It on GAMING-PC**, and you see nothing on the PC.
 - A game in exclusive full screen covers the card. Switch the game to borderless, or press Alt+Tab.
 - Answer on the Remote Play page instead, under **Waiting for You**.
 
-### It asks again although you ticked Remember for This Device
+### It asks again although you checked Remember for This Device
 
 The device came as a new one. That happens with another browser, a private window, cleared browser data or another address of the PC. The PC's address in a ZeroTier network is another one too. To keep the address at home, give the PC a fixed one in your router.
 
