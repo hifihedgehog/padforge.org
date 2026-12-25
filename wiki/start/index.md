@@ -4,13 +4,13 @@
 
 <div class="pf-cards pf-cards--large pf-cards--steps" markdown>
 
-1.  ![](../images/dashboard.png){ crop="17 13 46" draw="1000" }
+1.  ![](../images/dashboard.png){ crop="16.9 12.1 46" draw="1000" }
 
     **[Install PadForge](installation.md)**
 
     One file. The optional drivers come later, and only if you need them.
 
-2.  ![](../images/home-first-run.png){ crop="35 17 45" draw="1000" }
+2.  ![](../images/home-first-run.png){ crop="35 17.7 45" draw="1000" }
 
     **[Set up your first controller](first-controller.md)**
 

@@ -19,13 +19,13 @@ title: Home
 
 <div class="pf-cards pf-cards--large" markdown>
 
-- ![](images/home-first-run.png){ crop="35 17 45" draw="1000" }
+- ![](images/home-first-run.png){ crop="35 17.7 45" draw="1000" }
 
     **[Set up your first controller](start/first-controller.md)**
 
     From a fresh install to a game that sees your pad, in about five minutes.
 
-- ![](images/pad-controller-3d.png){ crop="31 31 53" draw="1000" }
+- ![](images/pad-controller-3d.png){ crop="54.5 41 43.4" draw="1000" }
 
     **[Change what a button does](start/five-minute-remap.md)**
 
@@ -49,7 +49,7 @@ title: Home
 
     Gyro to the mouse or a stick, with calibration and a button that turns it on.
 
-- ![](images/web-dualsense.png){ crop="7 4 86" draw="1000" }
+- <span class="pf-phone pf-phone--plain"><img src="/assets/play/web-pad.jpg" alt=""></span>
 
     **[Use your phone as a controller](guides/web-controller.md)**
 

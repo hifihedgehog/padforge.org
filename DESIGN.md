@@ -134,11 +134,22 @@ ApplicationBackgroundBrush `#0b1018` for the page, SteelPaneBrush
 | raised lift | `#d9dde6` | SteelLiftBrush |
 | code well | `#eef0f4` | SteelWellBrush |
 | text 1, 2 | `#1a2433`, `#44536b` | TextFillColorPrimaryBrush, TextFillColorSecondaryBrush |
+| reading text | `#2d394b` | SubRowTextBrush |
 | text 3 | `#6b7a94` | TextFillColorTertiaryBrush. Marks only: 4.34:1 on white, so never text. |
 | ember text | `#c24a12` | EmberTextBrush |
+| link | `#b8430d` | EmberTextBrush, a step down. A link stands on cards too. |
 | link hover | `#9a3a10` | LinkHoverBrush |
+| the page you are on | `#fff1e9` | EmberPickBrush |
+| row line | `#dde1e8` | SteelWellLineBrush |
 | cold | `#1e6e9f` | ColdBrush |
 | wait | `#8f6200` | WaitBrush |
+| wait well, wait edge | `#fff6df`, `#e8ce8a` | WaitWellBrush, WaitEdgeBrush |
+
+The dark scheme of the docs has the table before this one, and for what
+the site does not have: a link in `#ff8a57` (EmberHotBrush), under the
+pointer in `#ffb08a` (LinkHoverBrush), the page you are on in `#1d1611`
+(EmberPickBrush), a warning on `#17150f` inside `#3d3220` (WaitWellBrush,
+WaitEdgeBrush) with its mark in `#f2b84b` (WaitBrush).
 
 Raw ember `#ff6b2c` is a fill on light (the primary button), never text:
 it reads 2.6:1 on white.
@@ -148,7 +159,10 @@ it reads 2.6:1 on white.
 Keywords cold, strings wait, numbers and constants ember hot (on light,
 the link hover brown), comments and punctuation the secondary text, names
 the primary text. Code sits on the card in the dark scheme and on the
-well in the light one, inside the card edge.
+well in the light one, inside the card edge. On the well, cold and wait
+go a step down (`#1a628f`, `#7d5600`) to stay over 4.5:1. In the dark
+scheme code has the weight 340, because light letters look heavier than
+they are.
 
 ---
 
@@ -339,3 +353,95 @@ Every item here has already happened once.
 - Do not stage a screenshot with another window visible in it.
 - Do not put a render on the page whose border is not the ground.
 - Do not leave an empty stretch where a scene is not running.
+
+---
+
+## 13. The documentation
+
+**Two sites of equal rank with one look.** PadForge for Windows is
+written in `wiki/` and stands at `/docs/`. PadForge Embedded is written in
+`wiki-embedded/` and stands at `/docs/embedded/`. Both have the same tabs
+in the same order, the same templates (`wiki/overrides`), the same style
+sheet (`wiki/stylesheets/extra.css`) and the same start page with other
+pictures. Each has a search of its own, which offers to search the other
+one. The switch in the header opens the page that answers the same
+question for the other product (`COUNTERPARTS` in `tools/docs_hooks.py`).
+
+**A page address of the Windows site never changes.** The program links
+to them.
+
+**One command builds both:**
+
+```
+python -I -X utf8 tools/build_docs.py
+```
+
+It replaces `docs/` only when neither site has a warning, a dead link, a
+missing picture, a picture without words or a stray tag. `--take
+<folder>` first brings PadForge Embedded's pages and pictures from the
+folder they are written in. `--out <folder>` builds somewhere else,
+`--serve` shows the result, `--draft` builds with gaps. A plain `mkdocs
+build` into `docs/` is refused: it empties the folder, and the second
+site stands in it.
+
+### Type and measure
+
+The root is 20px at every window size.
+
+| Element | Size | Weight | Leading |
+|---|---|---|---|
+| `h1` | 35 to 44px, on a start page 36 to 58px | 700 | 1.1 |
+| `h2` | 28px | 600 | 1.22 |
+| `h3` | 21px | 600 | 1.32 |
+| The line under the title | 19 to 21px | 400 | 1.5 |
+| Reading text | 17px | 400 | 1.62 |
+| Callout | 15.6px | 400 | 1.55 |
+| Table | 14.8px | 400 | 1.5 |
+| Navigation, code, caption | 14px | 400 | 1.35 to 1.55 |
+| Contents beside the page, head of a table | 13px | 400 and 600 | 1.35 to 1.5 |
+| Fine print | 12.5px | 400 | 1.6 |
+
+Text runs 700px wide. Tables, pictures, code and drawings take the whole
+width of the article.
+
+### How a page is written
+
+A page is plain Markdown. `tools/docs_hooks.py` turns it into these
+parts:
+
+| Part | In the source |
+|---|---|
+| Opening line | One sentence in italics under the title. A search engine shows it too. |
+| Picture | Alone in its paragraph. Its alt text is its caption. One that is higher than wide stays within 720px, two of those in a row stand side by side, and a phone's screen is drawn as a phone. |
+| Table | A Markdown table. On a phone, one with three or more columns shows row by row, each value beside the name of its column. |
+| Facts | Lines that follow one another, each with a bold name: `**File:** ...`. |
+| Callout | A quote that starts with a bold Tip, Note, Important or Warning. The first two have a cold mark, the others stand on the wait well. |
+| Flow | A numbered list in `<div class="pf-flow" markdown>`. Its stages stand on one line that runs down. |
+| File tree | The tree as text, in a code block without a language. It becomes a list with each note beside its name. |
+| Drawing | A drawing as text, the same way. Its type shrinks until the drawing fits, on a phone to 11px, and then it scrolls. That is the one exception to the 12px of section 3. |
+| Diagram | A `mermaid` block. `tools/render_diagrams.py` draws it once, into `tools/diagrams`. One with many parts in several groups becomes a map of cards. |
+| Large cards | A list in `<div class="pf-cards pf-cards--large" markdown>`: a picture, a bold link, one line. |
+| Page list | Headings and lists in `<div class="pf-index" markdown>`: a bold link and one line for each page. |
+| Last line | *Last updated for PadForge 7.0.0.* It moves to the foot of the article. |
+
+A card shows a detail of a capture, large enough to read at 440px:
+`crop="x y w"` in percent of the picture, 16 by 10 unless `ratio` says
+otherwise. That is the one exception to section 7. The page behind the
+card has the whole window.
+
+### What stays as it is
+
+- **Everything works from the keyboard.** The rings are cold, 2px wide.
+  On a card the ring is around the card. The drawer of a phone opens with
+  Enter, keeps the focus inside, and Escape closes it and returns to the
+  button. The first Tab of a page offers to skip to the content.
+- **The search reads its own copy of a page,** in which every row of a
+  table is one entry and captions are left out. Its index loads when
+  somebody opens the search, not with every page.
+- **Nothing in the text waits for a script.** With scripts off, a page
+  stands in the light scheme, and its navigation, its contents and the
+  switch still work. The search needs scripts and is not shown without
+  them.
+- **Look before you ship:** both start pages, a long feature page, a
+  reference page, the search with results and the drawer, at 1440, 1024
+  and 390px, in both schemes.

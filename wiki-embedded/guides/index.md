@@ -16,7 +16,7 @@
 
     Your computer sees each one as a controller of its own.
 
-- ![](../images/macros-editor.webp){ crop="0 0 100" draw="900" }
+- ![](../images/macros-editor.webp){ crop="20.2 21.8 62" draw="900" }
 
     **[Macros](macros.md)**
 

@@ -10,7 +10,7 @@
 
     Write one microSD card, put it in the Pi, and run one USB cable to your computer.
 
-2.  ![](../images/first-start-networks.webp){ crop="0 0 100" draw="1000" }
+2.  <span class="pf-phone pf-phone--plain pf-phone--upright"><img src="../images/first-start-networks.webp" crop="0 0 100" ratio="10 10.5" draw="600" alt=""></span>
 
     **[Put the Pi on your Wi-Fi](first-start.md)**
 
@@ -22,7 +22,7 @@
 
     Pick what your computer should see on the page, and it has a new controller. Start a game.
 
-4.  ![](../images/the-page-controller.webp){ crop="0 0 100" draw="1000" }
+4.  ![](../images/the-page-controller.webp){ crop="55 43 42.5" draw="1000" }
 
     **[Remap a button](five-minute-remap.md)**
 

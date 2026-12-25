@@ -43,13 +43,13 @@ title: Home
 
     Your computer sees each one as a controller of its own.
 
-- ![](images/the-page-controller.webp){ crop="0 0 100" draw="1000" }
+- ![](images/the-page-controller.webp){ crop="55 43 42.5" draw="1000" }
 
     **[Change what a button does](start/five-minute-remap.md)**
 
     Swap A and B. The same moves cover any rebind you will ever make.
 
-- ![](images/web-controller-dualsense.webp){ crop="7 4 86" draw="1000" }
+- <span class="pf-phone pf-phone--plain"><img src="images/web-controller-dualsense.webp" crop="0 0 100" ratio="22 10" draw="1000" alt=""></span>
 
     **[Use your phone as a controller](guides/web-controller.md)**
 

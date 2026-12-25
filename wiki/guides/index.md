@@ -10,13 +10,13 @@
 
     Remote Play in a phone’s browser, from the first connection to the first game.
 
-- ![](../images/pad-macros.png){ crop="17.4 22 50" draw="900" }
+- ![](../images/pad-macros.png){ crop="17.4 24 46" draw="900" }
 
     **[Macros](macros.md)**
 
     Several steps on one button, with timing, loops and layers.
 
-- ![](../images/profiles.png){ crop="17 12 50" draw="900" }
+- ![](../images/profiles.png){ crop="17 14.3 50" draw="900" }
 
     **[Per-game Profiles](profiles.md)**
 

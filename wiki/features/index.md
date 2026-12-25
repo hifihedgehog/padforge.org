@@ -10,13 +10,13 @@
 
     This PC’s screen and sound on a phone, a tablet or another computer, played from there.
 
-- ![](../images/pad-lighting.png){ crop="18.4 45.5 34.4" draw="900" }
+- ![](../images/pad-lighting.png){ crop="17.5 23.4 39.9" draw="900" }
 
     **[Lighting](lighting.md)**
 
     Light bars, LED rings, player lamps, and the keys of a keyboard one by one.
 
-- ![](../images/touch-controller-arrange.png){ crop="5 4 90" draw="900" }
+- ![](../images/touch-controller-arrange.png){ crop="5.5 5 90" draw="900" }
 
     **[Touch Controller](touch-controller.md)**
 
