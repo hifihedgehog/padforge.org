@@ -219,7 +219,7 @@ Cloned beside PadForge:
 | flydigi-space-station-mac (Uilton Lopes) | 649b9f3 | The Apex 4's light block, profile slot and parcels, the Xbox-mode screen upload and the DInput refusal, and the serial port's settings. |
 | flydigi-apex4-linux (Jackwmtr) | afd2e43 | The Apex 4 trigger command, the apply flag, the repeats and the change rationing measured on the pad. |
 
-SDL's own Flydigi driver (`SDL_hidapi_flydigi.c` in the SDL fork) reads the pads' input and is the rumble path without a session. It names the Apex 4 and its editions by the same device types as `IsApex4DeviceType` and gives them motion (hifihedgehog/SDL#63). When its device-type query to a first-generation pad goes unanswered at the start, it asks again while the pad sends input, at once and then after waits that double from 1 s to 30 s, and reconnects the pad once under a new SDL id. `InputManager.Step1.UpdateDevices.cs` hands a joystick that arrives on the path of a row still online to that row, so the pad keeps its row through the reconnect.
+SDL's own Flydigi driver (`SDL_hidapi_flydigi.c` in the SDL fork) reads the pads' input and is the rumble path without a session. It sends a changed rumble at most every 50 ms (`FLYDIGI_RUMBLE_INTERVAL_MS`), because a pad's input reports stall while it takes one. It names the Apex 4 and its editions by the same device types as `IsApex4DeviceType` and gives them motion (hifihedgehog/SDL#63). When its device-type query to a first-generation pad goes unanswered at the start, it asks again while the pad sends input, at once and then after waits that double from 1 s to 30 s, and reconnects the pad once under a new SDL id. `InputManager.Step1.UpdateDevices.cs` hands a joystick that arrives on the path of a row still online to that row, so the pad keeps its row through the reconnect.
 
 ---
 
@@ -238,4 +238,4 @@ SDL's own Flydigi driver (`SDL_hidapi_flydigi.c` in the SDL fork) reads the pads
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

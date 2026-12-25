@@ -16,7 +16,7 @@ No Flydigi pad was run with this build. Everything on this page follows the byte
 | **Apex 5** | 37D7:2501 | Cable or receiver |
 | **Apex 6 Pro** | 37D7:2502 | Cable or receiver |
 
-The Apex 4 shares its IDs with the Vader 3 and Vader 4, and the Apex 6 Pro shares its IDs with the plain Apex 6, so the IDs alone decide nothing. PadForge asks the pad for its device type and goes by the answer. A pad that answers as something else, a Vader or a plain Apex 6 (device type 0x95), stays what it was before: read and rumbled by SDL, with none of the features below. An Apex 6 Pro is taken only when it reports voice coils in both its grips and its triggers.
+The Apex 4 shares its IDs with the Vader 3 and Vader 4, and the Apex 6 Pro shares its IDs with the plain Apex 6, so the IDs alone decide nothing. PadForge asks the pad for its device type and goes by the answer. A pad that answers as something else, a Vader, a Direwolf or a plain Apex 6 (device type 0x95), stays what it was before: read and rumbled by SDL, with none of the features below. An Apex 6 Pro is taken only when it reports voice coils in both its grips and its triggers.
 
 An Apex 4 in Xbox mode is an Xbox 360 controller to Windows, and PadForge drives none of this in that mode. Switch it to DInput mode with its own switch.
 
@@ -172,4 +172,4 @@ Space Station's service talks to the pad over the same vendor interface. While i
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
