@@ -331,7 +331,7 @@ Some keyboards describe their lights without saying which key sits over each one
 The window names the device and counts the key lights named so far, *Keys named: 52 of 104* for example.
 
 1. Click **Start**. PadForge lights the first key light without a name white and every other light dark, ahead of every virtual controller's colors. When every key light has a name, Start lights the first one.
-2. Press the key under the lit light. The light takes that key's name, and the next light without a name comes on. A key already named for another light moves to this one, since naming a key again corrects it.
+2. Press the key under the lit light. The light takes that key's name, and the next light without a name comes on. Ctrl, Shift and Alt name their light as you let go of them. A key already named for another light moves to this one, since naming a key again corrects it.
 3. When the last light without a name is named, the lights go back to the virtual controllers' colors.
 
 | Button | What it does |

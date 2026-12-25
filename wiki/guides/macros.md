@@ -70,7 +70,7 @@ An Assigned Devices trigger does not have to name a specific device. Entries pic
 1. Click the record icon (tooltip **Record Trigger**).
 2. Push a stick or pull a trigger past the threshold if the combination needs one. It stays once it is listed.
 3. Hold the buttons and the D-pad direction you want, all at the same time.
-4. Recording stops 5 seconds after it starts, or when you click the icon again (tooltip **Stop**).
+4. Recording stops 5 seconds after it starts, or when you click the icon again (tooltip **Stop**). That click is not recorded, even from a mouse assigned to the slot.
 
 Buttons and D-pad directions count as you held them together, however unevenly you let go. The first press after all of them are up starts a new combination.
 
@@ -82,7 +82,7 @@ On **Assigned Devices**, recording also hears a MIDI device: its notes, its peda
 |---|---|
 | Button | Pressed buttons go into the combo. LB + A means both held. |
 | Axis | Fires when the stick or trigger crosses the threshold. Each **Assigned Devices** axis entry has its own **Invert**, **Half**, **Bidirectional**, and **Deadzone** options, the same set the merge-mapping editor uses on axis-to-button sources. **Half** by itself picks one side of center (Invert flips which side). **Half** plus **Bidirectional** fires past the deadzone on either side. This lets you bind separate macros to left-stick-left and left-stick-right, or one macro to "deflected past N percent in any direction". |
-| D-pad / POV hat | Fires when the hat matches the recorded direction. The match is a 45-degree sector centered on that direction, so an 8-way D-pad's diagonal does not count as Up. |
+| D-pad / POV hat | Fires when the hat matches the recorded direction. On **Assigned Devices** the match is a 45-degree sector centered on that direction, so an 8-way D-pad's diagonal does not count as Up. On the **Virtual Controller** a diagonal counts as both of its directions. |
 | Analog keyboard key | Fires when the key is pressed past its entry's **Deadzone**, 50% unless you set it. Each key entry has its own, so two macros on one key can be a soft press and a full press. See [Analog Keyboards](../features/analog-keyboards.md). |
 
 A mixed example: LB + Right Stick X (Positive) + D-pad Up. All three must hold for the macro to fire.
@@ -825,7 +825,7 @@ A keyboard key, a mouse button or a wheel turn that alone triggers a macro is al
 
 On a macro with a **Layer**, the trigger key is eaten only while that layer is engaged.
 
-Consume works for virtual controller buttons, raw device buttons, and touchpad or gyro style inputs. Assigned Devices button entries are stripped at the source, before mapping. Axis-threshold, POV, and gesture entries are not consumed, and an Assigned Devices combo that includes an axis entry consumes nothing. Always and Custom Expression macros ignore the trigger entry list, so they never consume an Assigned Devices entry left over from another mode.
+Consume works for the virtual controller's buttons and D-pad, raw device buttons, and touchpad or gyro style inputs. Assigned Devices button entries are stripped at the source, before mapping. Axis-threshold and gesture entries are not consumed, nor is a D-pad direction of **Assigned Devices**, and an Assigned Devices combo that includes an axis entry consumes nothing. Always and Custom Expression macros ignore the trigger entry list, so they never consume an Assigned Devices entry left over from another mode.
 
 ---
 
@@ -933,7 +933,7 @@ An Extended slot carries up to 128 buttons, set in its **Buttons** field with **
 
 - Macro lightbar overrides do not override what the game writes at the packet level. A game that drives the lightbar each frame wins.
 - Macro rumble takes the stronger of the macro and game strength, so a game holding a motor at full strength masks a weaker macro pulse.
-- **Consume Trigger Buttons (Hide from Game)** strips button-shaped inputs only. An axis-threshold, POV, or gesture trigger stays visible to the game even with Consume on.
+- **Consume Trigger Buttons (Hide from Game)** strips button-shaped inputs and the virtual controller's D-pad only. An axis-threshold or gesture trigger, or a D-pad direction of **Assigned Devices**, stays visible to the game even with Consume on.
 
 ---
 

@@ -4232,6 +4232,7 @@ A trigger combination of inputs that produces a sequence of output actions. Eval
 |----------|------|---------|-------------|
 | `TriggerPovs` | `string[]` | `[]` | POV hat triggers as `"povIndex:centidegrees"` (e.g., `"0:0"` for POV 0 Up). |
 | `UsesPovTrigger` | `bool` | - | Computed: any `TriggerInputs` entry carries a non-empty `Pov`, or `TriggerPovs.Length > 0`. |
+| `TriggerInputEntry.VirtualController` | `Guid` (static, read-only) | all `f` | Stands in an entry's `DeviceGuid` for the macro's own virtual controller. The recorder names a D-pad direction this way on a controller that sends its D-pad as a hat (a Switch Pro Controller, a Steam Deck, the Steam Controller of 2015, Custom Extended). |
 
 ### Trigger Condition (Axis)
 
@@ -4247,7 +4248,7 @@ A trigger combination of inputs that produces a sequence of output actions. Eval
 
 ### Trigger Condition (Descriptor / Device-Free) (#9)
 
-Descriptor entries carry the trigger shapes that have no raw-entry form: engine-read descriptors (`"Gyro Pitch"`, `"Touchpad 0 Finger 0 Down"`, `"Menu {id} Item {k}"`) evaluated through `SourceCoercion`'s button read with the same per-(device, slot) tuning a mapping row gets. Entry-list only, picked from the trigger dropdown, never recorded.
+Descriptor entries carry the trigger shapes that have no raw-entry form: engine-read descriptors (`"Gyro Pitch"`, `"Touchpad 0 Finger 0 Down"`, `"Menu {id} Item {k}"`) evaluated through `SourceCoercion`'s button read with the same per-(device, slot) tuning a mapping row gets. Entry-list only. Most are picked from the trigger dropdown. Record writes them for an analog key, a voice phrase heard by a controller's own microphone, and a MIDI device's notes, knobs and encoder steps.
 
 | Member | Type | Default | Description |
 |--------|------|---------|-------------|
@@ -5258,7 +5259,7 @@ One cell row in the menu editor: a label, an optional icon, and one direct bindi
 |--------|------|---------|-------------|
 | `CanResetSetting` | method (internal, static) | - | The names `ResetSettingCommand` accepts on this class. |
 | `HasLabel` | `bool` | - | Whether the cell has a label of its own. |
-| `RowName` | `string` | - | The cell's name in the editor's list, as the Macros board names a cell (#574): its label, else what it runs or opens ("Quick Combo", "R"), else its place ("Cell 3", a ring's "Center"). |
+| `RowName` | `string` | - | The cell's name in the editor's list, as the Macros board names a cell (#574): its label, else what it runs or opens ("Quick Combo", "R"), else its place ("Cell 3", a ring's "Center"). The overlay and the phone take the name of what a cell runs from `MenuCellNames.Of`. |
 | `IsPlaceName` | `bool` | - | The list names the cell by its place: it has no label and runs nothing with a name. The list draws a place in the quiet color. |
 | `Summary` | `string` | - | What the cell does, in the editor's list: the kind of its binding and, where the kind has one, what it presses, runs or opens ("Keyboard Key, R"). |
 | `RefreshCulture` | method (internal) | - | Re-raises the cell's culture-dependent text. |

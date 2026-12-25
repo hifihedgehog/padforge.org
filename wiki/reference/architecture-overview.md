@@ -636,7 +636,7 @@ The `Common/Input/`, `Services/`, `Engine/Data/`, and `Engine/RemoteLink/` trees
 - `SdlDiagLog.cs`. In-memory diagnostics ring (SDL DEBUG lines, poll-loop stall watchdogs, subsystem diagnostics). `crash.log` is the only sanctioned on-disk artifact
 - `GamepadObjectNames.cs`. Canonical display names for the gamepad axes / buttons the mapping surfaces show
 - `SyntheticInstanceId.cs`. Stable instance ID for devices SDL surfaces without a real PnP path
-- `SpaceMouseDecoder.cs`. Descriptor-driven decode of 3Dconnexion 6DoF reports (#288). Shape comes from the report descriptor, never from report length
+- `SpaceMouseDecoder.cs`. Descriptor-driven decode of 3Dconnexion 6DoF reports (#288). Shape comes from the report descriptor, never from report length. Reports `0x1C` and `0x1D` carry the numbers of the keys held (`IsNumberDown`)
 
 **Engine namespaces**
 
@@ -686,7 +686,7 @@ The 4.1.0 cycle's Workshop import (#9) and its discussion spin-offs added:
 **App `Common/Input/`**
 
 - `OpenVrConsumerService.cs`. Consumes real VR hardware as input sources (#287). The HMD pose becomes a "VR Headset" device (lean and orientation axes plus gyro / accel), and every tracked controller becomes a "VR Controller" device. Runs its own `OpenVrConsumer` thread
-- `SpaceMouseService.cs`. 3Dconnexion SpaceMouse bridge (#288). Opens the 6DoF HID puck directly and streams it into SDL as a virtual joystick, so the mapping grid, macros, curves, DSU, and per-app profiles consume it unchanged. Report shape comes from `Engine/Common/SpaceMouseDecoder.cs`
+- `SpaceMouseService.cs`. 3Dconnexion SpaceMouse bridge (#288). Opens the 6DoF HID puck directly and streams it into SDL as a virtual joystick, so the mapping grid, macros, curves, DSU, and per-app profiles consume it unchanged. Report shape comes from `Engine/Common/SpaceMouseDecoder.cs`. The nine keys a SpaceMouse Enterprise sends by number alone (`NumberKeys`) follow the first 32 buttons
 - `PsMoveDirectService.cs`. PS Move over USB and Bluetooth (#277). Per-pad calibration blobs are read over USB and cached by MAC, and the Bluetooth lane scales its sensors from them, the psmoveapi architecture
 - `MicrophoneInputDevice.cs`. A Windows capture endpoint exposed to the pipeline as an `ISdlInputDevice` (#317). Its buttons are the registered voice phrases: button 0 is "Any Phrase", each phrase sits at its own stable index
 - `VoicePhraseRegistry.cs` / `VoicePulse.cs`. The persisted phrase-to-index registry, and the per-pad pulse store `SdlDeviceWrapper.ExternalVoiceAugment` applies each poll so a spoken phrase reads as an ordinary button press

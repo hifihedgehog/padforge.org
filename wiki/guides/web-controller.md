@@ -225,7 +225,7 @@ A menu appears on the phone when all of these hold:
 - Its device scope is any device, or this phone.
 - Its **Layer** is **Any Layer** or **Base**, or it names the shift layer that is active right now. The pages follow the layer as it changes.
 
-A tile shows its cell's icon and, when the menu's **Show Labels** is on, its label. An emoji icon draws in color on the phone. Icon package entries and image files draw as pictures, fetched by an opaque token, so the page never learns a file's path. The grid takes the overlay's shape: 4 cells make 2 × 2, 12 make 4 × 3.
+A tile shows its cell's icon and, when the menu's **Show Labels** is on, its name, or what the cell does where it has neither a name nor an icon. An emoji icon draws in color on the phone. Icon package entries and image files draw as pictures, fetched by an opaque token, so the page never learns a file's path. The grid takes the overlay's shape: 4 cells make 2 × 2, 12 make 4 × 3.
 
 ### Profiles from the phone
 

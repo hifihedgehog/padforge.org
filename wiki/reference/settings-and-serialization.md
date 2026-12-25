@@ -2066,7 +2066,7 @@ public class MacroData
 | `RepeatDelayMs` | `int` | Delay between repeats. Default `100`. |
 | `PairId` | `int` | Nonzero links the two legs of a materialized hold pair. Default `0` = unpaired, so profiles saved before the field existed load unchanged. |
 | `ReleaseLingerMs` | `int` | Release linger for `UntilRelease` macros (Steam's activator `delay_end` on autofire). Default `0` = stop at release. |
-| `TriggerInputs` | `string` | (v3.2) Pipe-separated `TriggerInputEntry.Spec` entries for the multi-device trigger combo. When non-empty, authoritative over the legacy fields above. |
+| `TriggerInputs` | `string` | (v3.2) Pipe-separated `TriggerInputEntry.Spec` entries for the multi-device trigger combo. When non-empty, authoritative over the legacy fields above. A D-pad direction of the slot's own virtual controller, on one that sends its D-pad as a hat, is `in:ffffffff-ffff-ffff-ffff-ffffffffffff:pov:{hat}:{centidegrees}`. |
 | `TriggerExpression` | `string` | (v3.2) Custom-expression formula. Used when `TriggerMode == CustomExpression`. |
 | `TriggerExpressionVariables` | `string` | (v3.2) Pipe-separated `MacroExpressionVariable.Spec` entries in `a`/`b`/`c`/... order. A Game Telemetry variable (#531) is `tel:<TelemetryChannel>`, such as `tel:SpeedKmh`, or `tel:var:<name>` for a custom variable. |
 | `Actions` | `ActionData[]` | Ordered action sequence run when the macro fires. |

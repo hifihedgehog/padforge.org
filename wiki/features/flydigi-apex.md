@@ -18,7 +18,7 @@ No Flydigi pad was run with this build. Everything on this page follows the byte
 
 The Apex 4 shares its IDs with the Vader 3 and Vader 4, and the Apex 6 Pro shares its IDs with the plain Apex 6, so the IDs alone decide nothing. PadForge asks the pad for its device type and goes by the answer. A pad that answers as something else, a Vader, a Direwolf or a plain Apex 6 (device type 0x95), stays what it was before: read and rumbled by SDL, with none of the features below. An Apex 6 Pro is taken only when it reports voice coils in both its grips and its triggers.
 
-An Apex 4 in Xbox mode is an Xbox 360 controller to Windows, and PadForge drives none of this in that mode. Switch it to DInput mode with its own switch.
+An Apex 4 in Xbox mode is an Xbox 360 controller to Windows, and PadForge drives none of this in that mode. To go back to DInput mode, hold FN and A for about three seconds, or pick the mode in the menu on the pad's screen.
 
 SDL asks a first-generation pad, any pad on the 04B4:2412 IDs the Apex 4 shares with the Vader pads, for its device type at the start, and names the Apex 4 and its editions (device types 84, 86, 87, 92, 93, 102, 103 and 104) as an Apex 4 with its gyro and accelerometer. When that question goes unanswered, SDL asks again while the pad sends input, at once and then after waits that double from 1 second to 30, and reconnects the pad once as the model it names. The pad keeps its row on the Devices page through that reconnect. SDL gives a Vader 3 in DInput mode its gyro and accelerometer too, with the Vader 3 Pro's scales, since no source measures the Vader 3's own. An Apex 4 whose Space Station profile maps no gyro sends zero in every motion byte, so SDL reports a still gyro and no gravity.
 
@@ -133,7 +133,7 @@ Each failure has its own line in the dialog:
 | Unplug every other Xbox 360 controller and send again. | Another Xbox 360 device is plugged in. |
 | The controller in Xbox mode did not answer as an Apex 4. | The pad's product string or its device type did not match. |
 | Windows did not move the controller to WinUSB. | The driver change failed. |
-| The picture was sent, but the controller did not switch back to DInput mode. | The switch back was refused. Use the pad's own switch. |
+| The picture was sent, but the controller did not switch back to DInput mode. | The switch back was refused. Hold FN and A on the pad, or use the menu on its screen. |
 | The picture has more frames than this controller’s screen holds. | The picture is over the limit in the table above. |
 | A picture is already going to this controller. | A send to the same pad is still running. |
 | The send stopped on an error in PadForge. | The log file has the details. |

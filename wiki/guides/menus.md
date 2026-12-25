@@ -123,7 +123,7 @@ A hotbar has no **Click Input** or **Layer Holds the Menu Open** row. Its **Laye
 
 **Add Cell** under the cell list adds a cell, **Remove Last Cell** in the menu's **More** menu takes the last one off, and the reset beside **Add Cell** puts the count back. A menu carries 1 to 20 cells. For a radial menu that is the ring count, with the optional **Center Cell** on top. Each cell has:
 
-- A **Name**, shown on the overlay.
+- A **Name**, shown on the overlay. A cell without a name shows what it does there: the key, the controller button, the macro or the menu it opens. A cell with an icon and no name shows the icon alone.
 - An **Action**: **None**, a **Keyboard Key**, a **Controller Button**, a **Macro**, or **Open Menu**.
 - An optional icon, set with the icon button on the row. See [Cell icons](#cell-icons).
 
@@ -147,7 +147,7 @@ Renaming the macro updates every cell that names it. A cell whose macro no longe
 2. In the **Menus** list, pick the menu that should lead to it, and pick one of its cells.
 3. Set the cell's **Action** to **Open Menu**. The choice appears once the slot has a second menu.
 4. Pick the menu to open in the box beside **Action**.
-5. Give the cell a **Name**. The overlay shows this name, not the name of the menu.
+5. Give the cell a **Name** if the overlay should show another one than the menu's.
 
 <!-- SCREENSHOT: menu-open-menu-cell -->
 ![A menu's editor in PadForge with one cell set to Open Menu](../images/menu-open-menu-cell.png)
@@ -231,7 +231,7 @@ Exporting a profile as a `.pfprofile` bundles every icon package its menus refer
 
 While a menu is engaged, a click-through overlay draws the ring or grid at the configured spot on the monitor of the window in front, the game's, with the hovered cell highlighted in PadForge's ember accent. It never steals focus from the game.
 
-Per-menu appearance controls: **Show Labels**, **Screen Position X** and **Screen Position Y** (in percent, default centered), **Size** (10% to 400%), and **Opacity** (5% to 100%, default 90%).
+Per-menu appearance controls: **Show Labels**, **Screen Position X** and **Screen Position Y** (in percent, default centered), **Size** (10% to 400%), and **Opacity** (5% to 100%, default 90%). With **Show Labels** off, the cells show their icons and no text.
 
 The overlay itself is optional. The **Overlays** page under **Extras** carries a **Menu Overlay** switch, on by default. Turn it off and menus still hover and fire, just without the picture, which suits layouts you know by muscle memory. One menu shows at a time: the first one engaged wins until it disengages. A menu that opens [in place of another](#open-menu-cells) takes over at once. A menu open on another slot keeps the screen until it closes.
 
