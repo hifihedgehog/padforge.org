@@ -1286,11 +1286,13 @@ Keyboards and mice use Windows Raw Input (not SDL) for per-device tracking. SDL'
 
 - Hidden `HWND_MESSAGE` window on a dedicated background thread receives `WM_INPUT` messages
 - `RegisterRawInputDevices(RIDEV_INPUTSINK)` registers for background input
-- Per-device state stored in `ConcurrentDictionary<IntPtr, bool[]>` (keyboards) and `ConcurrentDictionary<IntPtr, MouseDeviceState>` (mice)
+- Per-device state stored in `ConcurrentDictionary<IntPtr, KeyboardDeviceState>` (keyboards, the `Keys` that are down and the `Held` places they came from) and `ConcurrentDictionary<IntPtr, MouseDeviceState>` (mice)
 - Mouse deltas accumulated via `Interlocked.Add()` and consumed atomically via `Interlocked.Exchange()`
-- While no mapping reads a mouse and no reader of every device runs (the window, a program or plugin session, a recording, the On-Screen Keyboard, a global macro), the engine asks the listener to stop taking the mice's input (`InputManager.ListenForMice`, `RawInputListener.SetMouseListening`). The mouse usage alone is removed (`RIDEV_REMOVE`), so a moving mouse wakes the pump for nothing. The keyboard and HID usages stay registered, and the mice are still listed from `GetRawInputDeviceList`. On every change of the registration each mouse's buttons are let go. On a resume the buttons held at that moment are read once (`SeedHeldButtons`, through `GetAsyncKeyState`, leaving out the buttons PadForge's own output holds) and set on the merged mouse, and on the mouse itself when Raw Input lists one mouse. With two or more mice no one mouse gets them: a button held through the pause reads up on its own mouse until it is pressed again
+- While no mapping reads a mouse and no reader of every device runs (the window, a program or plugin session, a recording, the On-Screen Keyboard, a global macro), the engine asks the listener to stop taking the mice's input (`InputManager.ListenForMice`, `RawInputListener.SetMouseListening`). The mouse usage alone is removed (`RIDEV_REMOVE`), so a moving mouse wakes the pump for nothing. The HID usages stay registered, and the mice are still listed from `GetRawInputDeviceList`. On every change of the registration each mouse's buttons are let go. On a resume the buttons held at that moment are read once (`SeedHeldButtons`, through `GetAsyncKeyState`, leaving out the buttons PadForge's own output holds) and set on the merged mouse, and on the mouse itself when Raw Input lists one mouse. With two or more mice no one mouse gets them: a button held through the pause reads up on its own mouse until it is pressed again
+- The keyboard usage is removed the same way while Remote Play has given this PC's keyboard and mouse to another PC, until the keys held then are up, and while a handheld's button is being learned (`ListensToKeyboards`, `ApplyKeyboardListening`). With a PadForge window in front, Windows passes PadForge's own keyboard hook over as long as the process reads keyboards through Raw Input, and only the hook can hold a key back. Every key is let go at each change. `ListenForCapture` turns the mice's input on for the same time, whether or not a mapping reads a mouse
+- When Windows switches to the lock screen or a security prompt and back, keys and buttons it no longer calls held are let go (`OnDesktopSwitch`), so the L of Win+L does not stay pressed for a mapping
 
-A keyboard or mouse bound to WinUSB (#549) has no Raw Input row. `InputManager.WinUsbKeyboards.cs` (Phase 1o) gives it a `WinUsbKeyboardDevice` or `WinUsbMouseDevice` row under the Raw Input row's recorded ID, so the device keeps its slots, mappings and macros. `SdlKeyboardWrapper.KeyObjects` names its keys the same as a Raw Input keyboard's.
+A keyboard or mouse bound to WinUSB (#549) has no Raw Input row. `InputManager.WinUsbKeyboards.cs` (Phase 1o) gives it a `WinUsbKeyboardDevice` or `WinUsbMouseDevice` row under the Raw Input row's recorded ID, so the device keeps its slots, mappings and macros. `SdlKeyboardWrapper.KeyObjects` names its keys the same as a Raw Input keyboard's. Its keys, buttons, motion and wheel also reach **All Keyboards (Merged)** and **All Mice (Merged)**, through `MergedInput`, as do those of a TouchSense mouse on WinUSB and of a touchpad PadForge reads alone.
 
 ---
 
@@ -1620,4 +1622,4 @@ Whichever architecture you build, check the libusb name inside the DLL before bu
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
