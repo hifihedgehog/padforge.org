@@ -69,7 +69,7 @@ A change raises `Crosshairs` or `Magnifier` on `DashboardViewModel`. `InputServi
 
 `ShowLook` (`PixelOverlay.cs` line 189) takes a look. When the look is the one it already has, it calls `CrosshairView.Reload`, so a picture is read again at every show. `WM_DISPLAYCHANGE` and a DPI change call `PlaceAgain`, which places the window again and raises `ShownOrHiddenByDisplays` when the change hid or showed it. `SyncCrosshairs` subscribes to that, so the card's status follows a display change. `OnClosed` (`PixelOverlay.cs` line 172) sets a flag that `PlaceAgain` checks, so a display change queued before the window closed does nothing after it.
 
-`DisplayBounds.Of` (`DisplayBounds.cs` line 73) reads the displays with `EnumDisplayMonitors` and `GetMonitorInfo` on each call. WinForms' `Screen` keeps its list until its own notice of a change arrives, which can come after `WM_DISPLAYCHANGE`. A name that is not connected gives the primary display.
+`DisplayBounds.Of` (`DisplayBounds.cs` line 73) reads the displays through `DisplayBounds.All`, which asks `EnumDisplayMonitors` and `GetMonitorInfo` on each call. WinForms' `Screen` keeps its list until its own notice of a change arrives, which can come after `WM_DISPLAYCHANGE`. A name that is not connected gives the primary display.
 
 ---
 
@@ -86,7 +86,9 @@ The outline is the shape drawn with a pen twice the outline thickness wide, unde
 
 `CrosshairView` (`CrosshairView.cs` line 26) draws in the display's own pixels: it undoes the display's scale, moves to `Origin`, and pushes one opacity for the whole crosshair, as the CS:GO generator sets one opacity on the crosshair's group. Smooth Edges off sets `EdgeMode.Aliased` and `BitmapScalingMode.NearestNeighbor`. The card's preview sets `Fit`, which centers the crosshair and shrinks it by `FitScale` (`CrosshairView.cs` line 159) when it is larger than the box, never enlarging it.
 
-`CrosshairPictures.Load` (`CrosshairPictures.cs` line 36) reads the whole file into memory first, so it never holds the file open, and decodes it with WPF's `BitmapDecoder`: PNG, GIF, BMP, ICO, TIFF, JPEG, and WebP through Windows' codec. A file with several frames gives its largest. The picture is frozen and cached by path and write time. The cache keeps ten pictures and drops the one read longest ago.
+`CrosshairPictures.Load` (`CrosshairPictures.cs` line 36) reads the whole file into memory first (`MenuIconResolver.ReadCapped`), so it never holds the file open, and decodes it with WPF's `BitmapDecoder`: PNG, GIF, BMP, ICO, TIFF, JPEG, and WebP through Windows' codec. A file with several frames gives its largest. The frames are only listed at first (`DelayCreation`), and that one alone is decoded.
+
+A profile can name any file, so the read has limits. `MostPixels` is 8000 by 8000 (`CrosshairData.MaxImageSize` squared), and a file of more bytes than that, 64 MB, is not read. A picture that would take more memory than `MostPixels` at 32 bits each is decoded to fit 8000 by 8000 instead (`BoundedBitmap.FromBytes`, which takes the file's first picture), and one of more than four times `MostPixels` gives none. The picture is frozen and cached by path and write time. The cache keeps ten pictures and drops the one read longest ago.
 
 ---
 
@@ -152,4 +154,4 @@ Windows' full-screen magnifier has no filter list, so it zooms the crosshair win
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
