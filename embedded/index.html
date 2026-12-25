@@ -30,7 +30,16 @@
 <link rel="stylesheet" href="/assets/shell.css?v=7">
 <link rel="stylesheet" href="/assets/site.css?v=7">
 <link rel="stylesheet" href="/assets/embedded.css?v=7">
-<script>document.documentElement.classList.add("js", matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "move");</script>
+<script>
+/* Known before the first picture is drawn: whether anything may move, and
+   whether it is Christmas (December 24 through January 6 by the reader's own
+   clock, or ?season=christmas and ?season=none at any time). */
+(function (c, d, asked) {
+    var m = d.getMonth(), day = d.getDate();
+    c.add("js", matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "move");
+    if (asked ? asked[1] === "christmas" : (m === 11 && day > 23) || (m === 0 && day < 7)) c.add("christmas");
+})(document.documentElement.classList, new Date(), /[?&]season=(\w+)/.exec(location.search));
+</script>
 <script src="/assets/site.js?v=7" defer></script>
 <script src="/assets/embedded.js?v=7" defer></script>
 </head>
@@ -80,7 +89,7 @@
       <h1 class="t-hero" id="eh-h"><span>PadForge on a Pi.</span> <span>Nothing on your PC.</span></h1>
     </div>
     <div class="eh-side">
-      <p class="xmas-line" id="xmasLine" hidden>Merry Christmas. It’s free.</p>
+      <p class="xmas-line">Merry Christmas. It’s free.</p>
       <p class="t-lede">PadForge Embedded turns a Raspberry Pi into whatever controller your PC expects.</p>
       <p class="actions" data-hold>
         <a class="btn btn-ember" href="#get">Get the image</a>
@@ -134,7 +143,7 @@
           <h3><span class="st-n">2</span>Open the page</h3>
           <p>The Pi has a web page of its own. Open it on your phone and pick what the PC should find.</p>
         </div>
-        <div class="phone-up"><div class="phone-in">
+        <div class="phone-up"><div class="phone-in" data-clip="/assets/embedded/page-phone-loop">
           <img src="/assets/embedded/page-phone.jpg" srcset="/assets/embedded/page-phone-600.avif 600w, /assets/embedded/page-phone-1000.avif 1000w" sizes="(max-width: 900px) 62vw, 340px" width="860" height="1864" alt="The Pi’s page on a phone. It asks: What should games see? Xbox, PlayStation or Keyboard + Mouse" loading="lazy">
         </div></div>
       </li>
@@ -166,7 +175,7 @@
 </section>
 
 <section class="finds wrap" id="outputs" aria-labelledby="fi-h">
-  <h2 class="t-1" id="fi-h">What your PC finds</h2>
+  <h2 class="t-1" id="fi-h">What your PC finds.</h2>
   <p class="t-lede">A USB device, so Windows loads the driver it already has.</p>
   <dl class="outs">
     <div><dt>Xbox</dt><dd>An Xbox 360 or an Xbox Series controller in XInput, with rumble.</dd></div>
@@ -197,8 +206,8 @@
 
 <section class="page" id="the-page" aria-labelledby="pa-h">
   <div class="wrap page-in">
-    <div class="phone-up"><div class="phone-in" data-clip="">
-      <img src="/assets/embedded/page-start.jpg" srcset="/assets/embedded/page-start-600.avif 600w, /assets/embedded/page-start-1000.avif 1000w" sizes="(max-width: 900px) 72vw, 400px" width="860" height="1864" alt="The Pi’s setup page on a phone: the access code, the Wi-Fi networks around it, the picked one with its password typed in, and the button Connect" loading="lazy">
+    <div class="phone-up"><div class="phone-in" data-clip="/assets/embedded/page-start-loop" data-from="4.2">
+      <img src="/assets/embedded/page-start.jpg" srcset="/assets/embedded/page-start-600.avif 600w, /assets/embedded/page-start-1000.avif 1000w" sizes="(max-width: 900px) 72vw, 400px" width="860" height="1864" alt="The Pi’s setup page on a phone: the access code, the Wi-Fi networks around it, one of them picked with its password typed in, and the button Connect" loading="lazy">
     </div></div>
     <div class="page-side">
       <h2 class="t-1" id="pa-h">Set it up from your phone.</h2>
@@ -229,7 +238,7 @@
   <div class="facts wrap">
     <div><h3>Full HD</h3><p>1920x1080 at most, with a new picture for every refresh of a TV at 60 or 75 Hz.</p></div>
     <div><h3>HEVC, or H.264</h3><p>The PC’s graphics card encodes the video as HEVC, or as H.264 if it cannot. A Raspberry Pi 5, 500 or 500+ needs HEVC.</p></div>
-    <div><h3>PadForge on the picture</h3><p>Crosshairs, the magnifier and ring menus lie over the game on the Pi’s display. This part is new, and nobody has watched it on a real TV yet.</p></div>
+    <div><h3>PadForge on the picture</h3><p>Crosshairs, the magnifier and ring menus lie over the game on the Pi’s display.</p></div>
   </div>
 </section>
 
@@ -285,7 +294,7 @@
 <section class="faq wrap" id="faq" aria-labelledby="faq-h">
   <h2 class="t-1" id="faq-h">Questions people ask.</h2>
   <div class="folds">
-    <details class="fold"><summary>What has been tried so far?</summary><div><p>It is new, so here is the whole list. It has run on the Raspberry Pi 400, with Windows 11 at the other end of the cable. An Xbox Series X controller and a DualSense are the real controllers that have been on it. The others were tried with a program that sends what the real ones are documented to send, so yours may be the first of its kind.</p><p>Windows has found every kind of device on this page. Two DualSense and two Switch Pro Controllers have each worked together on one cable. More than two at once have not been tried on a PC. No key press, no pointer move and no sound of a DualSense has gone to a Windows PC yet. Those have run with a Pi’s Linux in the PC’s place.</p></div></details>
+    <details class="fold"><summary>What has been tried so far?</summary><div><p>It is new, so here is the whole list. It has run on the Raspberry Pi 400, with Windows 11 at the other end of the cable. An Xbox Series X controller and a DualSense are the real controllers that have been on it. The others were tried with a program that sends what the real ones are documented to send, so yours may be the first of its kind.</p><p>Windows has found every kind of device on this page. Two DualSense and two Switch Pro Controllers have each worked together on one cable. More than two at once have not been tried on a PC. No key press, no pointer move and no sound of a DualSense has gone to a Windows PC yet. Those have run with a Pi’s Linux in the PC’s place.</p><p>Remote Play has run from a PC to a display on the Raspberry Pi 400, over Wi-Fi and with sound, as HEVC and as H.264. It showed about 60 pictures a second at 1728x1080, the shape of that PC’s screen, and lost none in a minute. Crosshairs, the magnifier and ring menus have not been tried on a real display yet.</p></div></details>
     <details class="fold"><summary>What can I plug into it?</summary><div><p>Xbox, PlayStation, Nintendo and Steam controllers, wheels, light guns, keyboards, mice, MIDI keyboards and more, by cable or over Bluetooth. The documentation <a href="/docs/embedded/devices/supported/">names them all</a>, and the few that the Pi does not read yet.</p></div></details>
     <details class="fold"><summary>PadForge Embedded or PadForge for Windows?</summary><div><p>Take PadForge for Windows if you do not mind installing it on the PC you play on. It needs no other hardware, it can draw over a game on that PC’s screen, it loads a profile together with its game, and it hides your own controller from games. Take PadForge Embedded when you want nothing installed on the PC. You can use both together: that is how your PC’s games get to the TV.</p></div></details>
     <details class="fold"><summary>Does it work with a PlayStation, an Xbox or a Switch?</summary><div><p>Nobody has tried a console. The Xbox consoles and the PlayStation 4 and 5 check that a controller is licensed, and PadForge Embedded has no answer to that check.</p></div></details>

@@ -128,13 +128,18 @@ h3      { font-size: clamp(1.5rem, 2.2vw, 2.125rem); line-height: 1.12; letter-s
 
 /* ── The opening shot ─────────────────────────────────────────────────
    --copy, --part, --say, --open, --press, --run, --turn and --more run from
-   0 to 1 as the reader scrolls (assets/site.js reads them from data-scene). */
+   0 to 1 as the reader scrolls (assets/site.js reads them from data-scene).
+   Here they stand for the still pictures: the hero at its start, the four
+   screens at their end. While somebody scrolls through (.live) both share
+   the stage. Otherwise the screens stand below the hero, in the --way that
+   the scroll would take. */
 
 main { display: block; }
 .home main { margin-top: calc(-1 * var(--sh-h)); }
 
-.film { position: relative; --copy: 1; --part: 1; --say: 1; --open: 1; --press: 1; --run: 1; --turn: 1; --more: 1; }
-.move .film { height: 262svh; --copy: 0; --part: 0; --say: 0; --open: 0; --press: 0; --run: 0; --turn: 0; --more: 0; }
+.film { position: relative; --way: 136svh; --copy: 0; --part: 0; --say: 1; --open: 1; --press: 1; --run: 1; --turn: 1; --more: 1; }
+.move .film { height: calc(100svh + var(--way)); overflow-x: clip; }
+.move .film.live { --say: 0; --open: 0; --press: 0; --run: 0; --turn: 0; --more: 0; }
 
 .film-stage {
     /* --h: the headline's size. --copy-h: the room the words take at the
@@ -145,10 +150,21 @@ main { display: block; }
     --mid: calc(var(--sh-h) + var(--room) / 2);
     --u: min(calc(var(--room) / 100), 0.44vw);
 }
-.move .film-stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip; }
+.move .film-stage { position: sticky; top: 0; height: 100svh; min-height: 560px; }
+.move .live .film-stage { overflow: clip; }
+.move .past .film-stage { position: relative; }
 
 .hero, .play { position: relative; height: 100svh; min-height: 560px; overflow: clip; }
-.move .hero, .move .play { position: absolute; inset: 0; height: auto; min-height: 0; overflow: visible; }
+.move .hero, .move .live .play { position: absolute; inset: 0; height: auto; min-height: 0; overflow: visible; }
+.move .film:not(.live) .play {
+    --room: calc(var(--way) - var(--copy-h));
+    --u: min(calc(var(--room) / 110), 0.37vw);
+    --mid: calc(var(--room) / 2 - 5 * var(--u));
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--way);
+    overflow: visible;
+}
 
 .film-copy {
     position: absolute;
@@ -166,9 +182,8 @@ main { display: block; }
 .film-side .t-lede { font-size: clamp(1.0625rem, 1.32vw, 1.375rem); max-width: 25em; }
 
 .hero .film-copy { opacity: calc(1 - var(--copy)); transform: translateY(calc(var(--copy) * -46px)); }
-html:not(.move) .hero .film-copy { opacity: 1; transform: none; }
 .play .film-copy { opacity: var(--say); transform: translateY(calc((1 - var(--say)) * 46px)); }
-.film-off { visibility: hidden; }
+.film-off, .turns .play { visibility: hidden; }
 
 /* The two halves. The frame's middle is where they join. */
 .film-art {
@@ -340,7 +355,7 @@ html:not(.move) .upright { display: none; }
 }
 
 @media (max-width: 900px) {
-    .move .film { height: 270svh; }
+    .film { --way: 150svh; }
     .film-stage {
         --h: clamp(2.375rem, min(11.6vw, 6.6svh), 5rem);
         --copy-h: calc(2.94 * var(--h) + 268px);
@@ -353,6 +368,12 @@ html:not(.move) .upright { display: none; }
     .laptop { --x: -39; --y: 27; --w: 74; }
     .tablet { --x: 45;  --y: 33; --w: 50; }
     .phone  { --to-x: 12; --to-y: 55; --s: calc(var(--k) * (1 - 0.58 * var(--more))); }
+    /* Still, the four stand one below the other. */
+    .move .film:not(.live) .play { --u: min(calc(var(--room) / 172), 0.98vw); --mid: calc(var(--room) / 2 + 6 * var(--u)); }
+    .film:not(.live) .tv     { --w: 96; --y: -62; }
+    .film:not(.live) .laptop { --x: -14; --y: -11; --w: 68; }
+    .film:not(.live) .tablet { --x: 21; --y: 28; --w: 52; }
+    .film:not(.live) .phone  { --to-x: -12; --to-y: 62; --s: 0.6; }
 }
 /* On a phone the pause button stands beside the small line, so that the two
    buttons above keep one row. */
@@ -373,7 +394,7 @@ html:not(.move) .upright { display: none; }
 
 /* ── The seam to drag ─────────────────────────────────────────────── */
 
-.swap { --x: 50; padding-top: clamp(96px, 9vw, 150px); overflow: clip; }
+.swap { --x: 50; padding-top: clamp(88px, 8.2vw, 144px); overflow: clip; }
 .swap-h {
     position: relative;
     z-index: 1;
@@ -482,11 +503,13 @@ html:not(.move) .upright { display: none; }
 
 /* ── PadForge Embedded on the home page ───────────────────────────── */
 
-.pi { --run: 1; --lit: 1; --pan: 0.5; padding-top: clamp(96px, 9vw, 150px); }
-.pi-track { position: relative; }
-.move .pi-track { height: 168svh; --run: 0; --lit: 0; --pan: 0; }
-.pi-stage { position: relative; min-height: min(100svh, 78vw); display: flex; flex-direction: column; }
-.move .pi-stage { position: sticky; top: 0; height: 100svh; min-height: 600px; overflow: clip; }
+.pi { padding-top: clamp(96px, 9vw, 150px); }
+.pi-track { position: relative; --way: 40svh; --run: 1; --lit: 1; --pan: 0.5; }
+.move .pi-track { height: calc(100svh + var(--way)); }
+.move .pi-track.live { --run: 0; --lit: 0; --pan: 0; }
+.pi-stage { position: relative; min-height: min(100svh, 78vw); display: flex; flex-direction: column; overflow: clip; }
+.move .pi-stage { height: 100%; }
+.move .live .pi-stage { position: sticky; top: 0; height: 100svh; min-height: 600px; }
 .pi-copy {
     position: relative;
     z-index: 1;
@@ -518,16 +541,16 @@ html:not(.move) .upright { display: none; }
     mask-image: var(--m);
 }
 @media (max-width: 900px) {
-    .move .pi-track { height: 170svh; }
-    .pi-art { width: 190vw; bottom: 6svh; }
-    .move .pi-art { transform: translateX(calc((0.5 - var(--pan)) * 88vw - 50%)); }
+    .pi-track { --way: 34svh; --pan: 0.04; }
+    .pi-art { width: 190vw; bottom: 6svh; transform: translateX(calc((0.5 - var(--pan)) * 88vw - 50%)); }
+    html:not(.move) .pi-art { position: relative; bottom: 0; margin-top: -6vw; }
 }
 
 /* ── Chapters ─────────────────────────────────────────────────────────
    The band is a step lighter than the ground and the tiles are the ground
    itself, so a render lies in a tile without an edge. */
 
-.chapters { margin-top: clamp(56px, 5vw, 84px); padding: clamp(80px, 7.6vw, 124px) 0; background: var(--band); }
+.chapters { margin-top: clamp(48px, 4vw, 76px); padding: clamp(80px, 7vw, 120px) 0; background: var(--band); }
 .tiles { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; margin-top: clamp(32px, 3.6vw, 56px); }
 .tile {
     position: relative;
@@ -570,8 +593,9 @@ html:not(.move) .upright { display: none; }
 .tile-feel .tile-art, .tile-aim .tile-art { margin-top: -3%; }
 
 .tile-light { grid-column: 1 / -1; min-height: clamp(420px, 38vw, 580px); justify-content: flex-end; }
-.tile-light .tile-art { position: absolute; inset: 0; }
-.tile-light .tile-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+/* The desk stands in the upper two thirds, the words below it. */
+.tile-light .tile-art { position: absolute; inset: 0 0 9%; }
+.tile-light .tile-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 82%; }
 .tile-light .tile-copy {
     padding-bottom: clamp(26px, 2.8vw, 42px);
     padding-top: 110px;
@@ -596,7 +620,7 @@ html:not(.move) .upright { display: none; }
 
 /* ── Works with what you own ──────────────────────────────────────── */
 
-.own { padding: clamp(72px, 6.6vw, 110px) 0 0; overflow: clip; }
+.own { padding: clamp(72px, 6vw, 104px) 0 0; overflow: clip; }
 .own-mid { display: grid; justify-items: center; text-align: center; padding: clamp(36px, 4.2vw, 68px) 0; }
 .own-mid .t-lede { margin-top: 18px; max-width: 34em; }
 .find { position: relative; width: min(100%, 660px); margin-top: 32px; }
@@ -641,7 +665,7 @@ html:not(.move) .upright { display: none; }
     grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr);
     gap: clamp(32px, 5vw, 80px);
     align-items: center;
-    padding: clamp(88px, 8.4vw, 140px) 0 0;
+    padding: clamp(84px, 7.5vw, 132px) 0 0;
 }
 .import-copy { display: grid; gap: 18px; }
 .import-copy .t-1 { font-size: clamp(2.25rem, 4.6vw, 4.75rem); }
@@ -741,7 +765,7 @@ html:not(.move) .upright { display: none; }
 
 /* ── Numbers ──────────────────────────────────────────────────────── */
 
-.numbers { padding: clamp(80px, 7.4vw, 124px) 0 0; }
+.numbers { padding: clamp(76px, 6.6vw, 116px) 0 0; }
 .numbers dl { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(30px, 3.6vw, 56px) 24px; }
 .numbers dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .numbers dd {
@@ -772,7 +796,7 @@ html:not(.move) .upright { display: none; }
 
 /* ── Voices ───────────────────────────────────────────────────────── */
 
-.voices { padding: clamp(88px, 8.4vw, 140px) 0 0; }
+.voices { padding: clamp(84px, 7.5vw, 132px) 0 0; }
 .award { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px clamp(28px, 4.4vw, 72px); align-items: center; }
 .award img { width: clamp(150px, 17vw, 265px); grid-row: 1 / 3; }
 .award blockquote p {
@@ -820,7 +844,7 @@ html:not(.move) .upright { display: none; }
 
 /* ── Download ─────────────────────────────────────────────────────── */
 
-.get { margin-top: clamp(72px, 6.6vw, 110px); padding: clamp(80px, 7.6vw, 124px) 0; background: var(--band); }
+.get { margin-top: clamp(64px, 5.6vw, 100px); padding: clamp(80px, 7vw, 120px) 0; background: var(--band); }
 .get .t-lede { margin-top: 20px; max-width: 40em; }
 .get-pair { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; margin-top: clamp(36px, 4.4vw, 64px); }
 .get-pair article {
@@ -840,7 +864,7 @@ html:not(.move) .upright { display: none; }
 
 /* ── Questions ────────────────────────────────────────────────────── */
 
-.faq { display: grid; grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); gap: 32px clamp(32px, 5vw, 80px); padding: clamp(88px, 8.4vw, 140px) 0 0; align-items: start; }
+.faq { display: grid; grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); gap: 32px clamp(32px, 5vw, 80px); padding: clamp(84px, 7.5vw, 132px) 0 0; align-items: start; }
 .faq .t-1 { font-size: clamp(2.25rem, 4vw, 4.25rem); }
 @media (max-width: 900px) {
     .faq, .import { grid-template-columns: 1fr; }
@@ -848,7 +872,7 @@ html:not(.move) .upright { display: none; }
 
 /* ── The invitation ───────────────────────────────────────────────── */
 
-.invite { padding: clamp(80px, 7vw, 116px) 0 clamp(72px, 6.2vw, 104px); }
+.invite { padding: clamp(76px, 6.4vw, 110px) 0 clamp(68px, 5.6vw, 98px); }
 .invite-panel { max-width: 860px; margin-inline: auto; text-align: center; }
 .invite-kicker { font-weight: 600; color: var(--text-3); }
 .invite-verse { margin-top: 18px; }
@@ -883,7 +907,9 @@ dialog { color: var(--text-sub); }
 /* ── Christmas, December 24 through January 6 ─────────────────────────
    assets/season.js adds the snow and the star. The words stand in the page
    and the season's class shows them. */
-.xmas-line {
+.xmas-line { display: none; }
+.christmas .xmas-line {
+    display: block;
     margin-bottom: 14px;
     font-family: var(--font-display);
     font-size: clamp(1.125rem, 1.7vw, 1.625rem);
@@ -916,7 +942,7 @@ dialog { color: var(--text-sub); }
     }
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .home main { margin-top: 0; }
-    .film, .pi, .pi-track { --copy: 1 !important; --part: 1 !important; --say: 1 !important; --open: 1 !important; --press: 1 !important; --run: 1 !important; --turn: 1 !important; --more: 1 !important; --lit: 1 !important; --pan: 0.5 !important; }
+    .film, .pi-track { --copy: 0 !important; --part: 0 !important; --say: 1 !important; --open: 1 !important; --press: 1 !important; --run: 1 !important; --turn: 1 !important; --more: 1 !important; --lit: 1 !important; --pan: 0.5 !important; }
     .snow, .snow-lies, .btn-hold, .swap-knob, .swap-range, .swap-sparks, .picks, .find, .found, .sf-cols, dialog { display: none !important; }
     .christmas [data-snow] h1, .xmas-line { color: inherit; }
     .hero, .play, .film-stage { height: auto; min-height: 0; overflow: visible; }

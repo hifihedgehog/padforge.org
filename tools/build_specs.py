@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write specs.html, and the comparison on the home page.
+"""Write specs.html, 404.html and the comparison on the home page.
 
     python tools/build_specs.py
 
@@ -11,7 +11,8 @@ tools/data/specs.md holds the text of the specifications:
 
 A figure takes its value from _facts.json and stays marked in the page, so
 tools/stamp_facts.py can change it later without this script. The header and
-the footer are the home page's. tools/data/compare.md holds the comparison.
+the footer of both pages are the home page's. tools/data/compare.md holds the
+comparison.
 
 The run stops when a figure is unknown, when two features carry the same
 name, or when two of them say the same thing in other words.
@@ -248,16 +249,75 @@ SECTION = """<section class="sp" id="%s" aria-labelledby="%s-h">
 </section>"""
 
 
+# What GitHub Pages answers with for every address that has no page.
+LOST = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found | PadForge</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0e15">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<style>
+/* The two halves of the home page, apart. */
+.lost { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: max(560px, calc(100svh - var(--sh-h))); padding-bottom: clamp(36px, 6svh, 64px); overflow: clip; }
+.lost-art { position: absolute; left: 50%%; top: 42%%; width: min(118vw, 128svh, 1500px); aspect-ratio: 16 / 9; transform: translate(-50%%, -56%%); }
+.lost-art img { position: absolute; inset: 0; width: 100%%; height: 100%%; object-fit: cover; }
+.lost-art img:first-child { clip-path: inset(0 50%% 0 0); transform: translateX(-8%%) rotate(-5deg); }
+.lost-art img:last-child { clip-path: inset(0 0 0 50%%); transform: translateX(8%%) rotate(5deg); }
+.lost-copy { position: relative; display: grid; gap: 18px; justify-items: start; }
+.lost-copy .actions { margin-top: 8px; }
+</style>
+<script src="/assets/site.js?v=7" defer></script>
+</head>
+<body>
+
+<!-- tools/build_specs.py writes this page. -->
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+%(header)s
+
+<main id="main">
+<section class="lost" aria-labelledby="lost-h">
+  <div class="lost-art" aria-hidden="true"><img src="/assets/hero/seam.jpg" srcset="/assets/hero/seam-900.avif 900w, /assets/hero/seam-1400.avif 1400w, /assets/hero/seam-2200.avif 2200w" sizes="min(118vw, 128svh, 1500px)" width="1400" height="788" alt=""><img src="/assets/hero/seam.jpg" srcset="/assets/hero/seam-900.avif 900w, /assets/hero/seam-1400.avif 1400w, /assets/hero/seam-2200.avif 2200w" sizes="min(118vw, 128svh, 1500px)" width="1400" height="788" alt=""></div>
+  <div class="wrap lost-copy">
+    <h1 class="t-hero" id="lost-h">No page here.</h1>
+    <p class="t-lede">The address may be mistyped, or the page has moved.</p>
+    <p class="actions"><a class="btn btn-ember" href="/">Go to the home page</a><a class="btn btn-steel" href="/docs/">Open the documentation</a></p>
+  </div>
+</section>
+</main>
+
+%(footer)s
+</body>
+</html>
+"""
+
+
+def shell(home, here=""):
+    """The home page's header and footer, with the entry of the page picked."""
+    header = re.search(r'<header class="sh".*?</header>', home, re.S).group(0).replace(' data-clear', '').replace(' aria-current="page"', '')
+    footer = re.search(r'<footer class="sf">.*?</footer>', home, re.S).group(0)
+    # No screenshot of the program is on these pages.
+    footer = re.sub(r"\n      <p>Screenshots show the Sonic.*?</p>", "", footer)
+    if here:
+        header, footer = (s.replace(here, here.replace('">', '" aria-current="page">')) for s in (header, footer))
+    return header, footer
+
+
 def main():
     secs = sections()
     check(secs)
     home = read(HOME)
-    header = re.search(r'<header class="sh".*?</header>', home, re.S).group(0).replace(' data-clear', '').replace(' aria-current="page"', '')
-    header = header.replace('<a href="/specs.html">Specifications</a>', '<a href="/specs.html" aria-current="page">Specifications</a>')
-    footer = re.search(r'<footer class="sf">.*?</footer>', home, re.S).group(0)
-    footer = footer.replace('<a href="/specs.html">Specifications</a>', '<a href="/specs.html" aria-current="page">Specifications</a>')
-    # No screenshot and no render is on this page.
-    footer = re.sub(r"\n      <p>Screenshots show the Sonic.*?</p>", "", footer)
+    header, footer = shell(home)
+    write(os.path.join(ROOT, "404.html"), LOST % {"header": header, "footer": footer})
+    header, footer = shell(home, '<a href="/specs.html">Specifications</a>')
+    # No render is on this page.
     footer = re.sub(r"\n      <p>The 3D controllers in the pictures.*?</p>", "", footer)
 
     out = {}

@@ -47,7 +47,7 @@
     PF.scene(film, function (is, at) {
         now = is;
         hero.classList.toggle("film-off", now.part >= 1);
-        play.classList.toggle("film-off", now.part <= 0);
+        play.classList.toggle("film-off", now.part <= 0 && now.say <= 0);
         loop.want(at < 0.012);
         race.want(at > 0.03);
         /* Nothing in the hidden half of the shot takes the keyboard. */
@@ -297,4 +297,5 @@
 
     /* ── Christmas ─────────────────────────────────────────────── */
     PF.christmas();
+    PF.warm();
 })();

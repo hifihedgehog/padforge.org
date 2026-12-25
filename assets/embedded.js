@@ -1,5 +1,5 @@
 /* PadForge site: the page of PadForge Embedded. The row of controllers that
-   passes the line, the clip on the phone and the season. */
+   passes the line, the clips on the phones and the season. */
 (function () {
     "use strict";
 
@@ -7,7 +7,7 @@
     function $(id) { return document.getElementById(id); }
 
     PF.loop($("ehArt"), { small: [1280, 1500] });
-    PF.all("[data-clip]").forEach(function (el) { PF.loop(el, { name: el.getAttribute("data-clip") }); });
+    PF.all("[data-clip]").forEach(function (el) { PF.loop(el, { name: el.getAttribute("data-clip"), from: +el.getAttribute("data-from") }); });
 
     /* ── In and out ───────────────────────────────────────────────
        Both rows hold the same places. Left of the line the reader's own
@@ -44,4 +44,5 @@
 
     /* ── Christmas ─────────────────────────────────────────────── */
     PF.christmas();
+    PF.warm();
 })();

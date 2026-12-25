@@ -29,7 +29,16 @@
       imagesizes="(max-width: 900px) 128vw, 88vw">
 <link rel="stylesheet" href="/assets/shell.css?v=7">
 <link rel="stylesheet" href="/assets/site.css?v=7">
-<script>document.documentElement.classList.add("js", matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "move");</script>
+<script>
+/* Known before the first picture is drawn: whether anything may move, and
+   whether it is Christmas (December 24 through January 6 by the reader's own
+   clock, or ?season=christmas and ?season=none at any time). */
+(function (c, d, asked) {
+    var m = d.getMonth(), day = d.getDate();
+    c.add("js", matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "move");
+    if (asked ? asked[1] === "christmas" : (m === 11 && day > 23) || (m === 0 && day < 7)) c.add("christmas");
+})(document.documentElement.classList, new Date(), /[?&]season=(\w+)/.exec(location.search));
+</script>
 <script src="/assets/site.js?v=7" defer></script>
 <script src="/assets/home.js?v=7" defer></script>
 </head>
@@ -70,7 +79,8 @@
 <!-- One shot from the two halves to the four screens. The seam between the
      halves stays where they part, and it is the edge of the phone that turns
      toward the reader. assets/site.js moves it with the scroll. Without the
-     script, or with reduced motion, it is two still pictures. -->
+     script, with reduced motion and wherever nobody scrolls through it, it is
+     two still pictures. -->
 <div class="film" id="top" data-scene="copy:.01-.12 part:.04-.3 say:.12-.25 open:.28-.41 press:.42-.45 run:.46-.5 turn:.53-.68 more:.72-.95">
   <div class="film-stage">
 
@@ -87,7 +97,7 @@
       </div>
       <div class="film-copy" id="heroCopy">
         <div class="film-head">
-          <p class="xmas-line" id="xmasLine" hidden>Merry Christmas. It’s free.</p>
+          <p class="xmas-line">Merry Christmas. It’s free.</p>
           <h1 class="t-hero" id="hero-h"><span>Any input.</span> <span>Any controller.</span> <span>Any screen.</span></h1>
         </div>
         <div class="film-side">
@@ -207,7 +217,7 @@
 
 <!-- PadForge Embedded. The light runs along the cable as the reader scrolls. -->
 <section class="pi" id="embedded" aria-labelledby="pi-h">
-  <div class="pi-track" data-scene="run:.05-.56 lit:.54-.7 pan:.05-.75">
+  <div class="pi-track" data-lead=".3" data-scene="run:.2-.66 lit:.64-.78 pan:.18-.8">
     <div class="pi-stage">
       <div class="pi-copy">
         <h2 id="pi-h">PadForge Embedded</h2>

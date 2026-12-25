@@ -160,7 +160,7 @@ def icons():
 def loop(name, sizes, args):
     """<name>.mp4 or a folder of frames becomes an AV1, an HEVC and an H.264 file.
     AV1 is the smallest. Safari plays HEVC on every iPhone and Mac."""
-    src = None
+    src, rgb = None, ""
     for base in (args.src, args.fallback):
         if not base:
             continue
@@ -175,6 +175,9 @@ def loop(name, sizes, args):
                 for p in frames:
                     f.write("file '%s'\nduration %.8f\n" % (os.path.basename(p), 1 / 30))
             src = ["-f", "concat", "-safe", "0", "-r", "30", "-i", lst]
+            # Frames are RGB. Said here, so that the page's own ground stays
+            # that color in the film.
+            rgb = ":out_color_matrix=bt709:out_range=tv"
     if not src:
         print("  no loop:", name)
         return
@@ -182,7 +185,7 @@ def loop(name, sizes, args):
     os.makedirs(os.path.dirname(base), exist_ok=True)
     for w, crf1, crf5, crf4 in sizes:
         tail = "" if w == sizes[0][0] else "-%d" % w
-        run = [shutil.which("ffmpeg") or "ffmpeg", "-y", "-v", "error"] + src + ["-an", "-vf", "scale=%d:-2:flags=lanczos" % w]
+        run = [shutil.which("ffmpeg") or "ffmpeg", "-y", "-v", "error"] + src + ["-an", "-vf", "scale=%d:-2:flags=lanczos%s" % (w, rgb)]
         color = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
         quiet = dict(os.environ, SVT_LOG="1")
         subprocess.run(run + ["-c:v", "libsvtav1", "-preset", "4", "-crf", str(crf1), "-g", "300", "-svtav1-params", "tune=0",
@@ -201,7 +204,8 @@ LOOPS = {
     "hero/seam-loop":     ((2560, 38, 25, 21), (1280, 38, 26, 22)),
     "embedded/hero-loop": ((2560, 38, 25, 21), (1280, 38, 26, 22)),
     "play/game-loop":     ((960, 49, 32, 29), (640, 48, 31, 28)),
-    "embedded/page-start-loop": ((600, 40, 28, 26),),
+    "embedded/page-phone-loop": ((860, 38, 27, 24),),
+    "embedded/page-start-loop": ((860, 38, 27, 24),),
 }
 # Where a loop's film has another name than its files here.
 FILMS = {"play/game-loop": "game"}

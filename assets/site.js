@@ -38,7 +38,14 @@
        it passes. data-scene="part:.05-.36 open:.34-.5" names its phases by
        where they start and end on the way. Each becomes a custom property
        from 0 to 1 that the style sheet uses. The value follows the scroll
-       with a little weight, so a wheel's steps do not show. */
+       with a little weight, so a wheel's steps do not show. data-lead is the
+       part of the window's height by which the way starts before the stage
+       is in its place.
+
+       The class "live" is there while somebody scrolls through the scene.
+       Before the first scroll and away from the window the style sheet lays
+       the scene out whole, so that a picture of the full page, or a jump
+       past it, never meets an empty stretch. Both layouts have one height. */
     function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
     function scene(track, onStep) {
@@ -46,13 +53,34 @@
             var m = s.match(/^([\w-]+):([\d.]+)-([\d.]+)$/);
             return { name: "--" + m[1], from: +m[2], to: +m[3], was: -1 };
         });
-        var at = null, frame = 0, before = 0, near = false;
+        var lead = +track.getAttribute("data-lead") || 0;
+        var at = null, frame = 0, before = 0, near = false, live = null;
 
         function goal() {
-            var r = track.getBoundingClientRect(), way = r.height - innerHeight;
-            return way <= 0 ? 1 : clamp(-r.top / way, 0, 1);
+            var r = track.getBoundingClientRect(), from = lead * innerHeight, way = r.height - innerHeight + from;
+            return way <= 0 ? 1 : clamp((from - r.top) / way, 0, 1);
+        }
+        function lay() {
+            var on = near && (scrollY >= 1 || at > 0);
+            track.classList.toggle("past", !on && track.getBoundingClientRect().bottom <= 0);
+            if (on === live) return;
+            live = on;
+            track.classList.toggle("live", on);
+            if (on) {
+                /* What moves between the two layouts does so unseen. */
+                track.classList.add("turns");
+                requestAnimationFrame(function () { requestAnimationFrame(function () { track.classList.remove("turns"); }); });
+                return;
+            }
+            var is = {}, css;
+            phases.forEach(function (p) { track.style.removeProperty(p.name); p.was = -1; });
+            css = getComputedStyle(track);
+            phases.forEach(function (p) { is[p.name.slice(2)] = parseFloat(css.getPropertyValue(p.name)); });
+            if (onStep) onStep(is, at);
         }
         function draw() {
+            lay();
+            if (!live) return;
             var now = {};
             phases.forEach(function (p) {
                 var v = Math.round(ease(clamp((at - p.from) / (p.to - p.from), 0, 1)) * 1e4) / 1e4;
@@ -70,7 +98,9 @@
             frame = at !== to ? requestAnimationFrame(step) : 0;
         }
         function wake() {
-            if (!near || frame) return;
+            if (!near) return;
+            if (!live) draw();
+            if (frame) return;
             before = 0;
             frame = requestAnimationFrame(step);
         }
@@ -85,7 +115,7 @@
             frame = 0;
             at = goal();
             draw();
-        }, { rootMargin: "25% 0px" }).observe(track);
+        }, { rootMargin: "100% 0px" }).observe(track);
     }
 
     /* On paper a page is its own end state, as it is without motion, and
@@ -103,8 +133,10 @@
 
     /* ── The season ───────────────────────────────────────────────
        December 24 through January 6 by the reader's own clock.
-       ?season=christmas and ?season=none show either one at any time. */
-    var season = (function () {
+       ?season=christmas and ?season=none show either one at any time. A
+       page that greets has asked in its head, so the words stand from the
+       first moment. The others learn it here. */
+    var season = root.classList.contains("christmas") || (function () {
         var asked = /[?&]season=(\w+)/.exec(location.search), d = new Date(), m = d.getMonth(), day = d.getDate();
         if (asked) return asked[1] === "christmas";
         return (m === 11 && day >= 24) || (m === 0 && day <= 6);
@@ -112,8 +144,7 @@
     if (season) root.classList.add("christmas");
     function christmas() {
         if (!season) return;
-        var line = document.getElementById("xmasLine"), s = document.createElement("script");
-        if (line) line.hidden = false;
+        var s = document.createElement("script");
         s.src = "/assets/season.js?v=7";
         document.head.appendChild(s);
         if (moves) holdable();
@@ -204,6 +235,15 @@
         row.appendChild(b);
     }
 
+    /* ── The pictures below the first view ────────────────────────
+       They wait for the first view. Then they come in by themselves, so a
+       jump to the end of the page passes no empty frames. */
+    function warm() {
+        if (navigator.connection && navigator.connection.saveData) return;
+        function go() { setTimeout(function () { all('img[loading="lazy"]').forEach(function (i) { i.loading = "eager"; }); }, 900); }
+        if (document.readyState === "complete") go(); else addEventListener("load", go);
+    }
+
     /* ── Films ────────────────────────────────────────────────────
        A <dialog> holds one or two cuts of a film. Its file is named only
        when the player opens, so the page asks for nothing before that. */
@@ -281,5 +321,5 @@
         });
     }
 
-    window.PF = { all: all, clamp: clamp, moves: moves, scene: moves ? scene : function () {}, loop: loop, christmas: christmas };
+    window.PF = { all: all, clamp: clamp, moves: moves, scene: moves ? scene : function () {}, loop: loop, warm: warm, christmas: christmas };
 })();

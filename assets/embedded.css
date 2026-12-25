@@ -159,9 +159,7 @@
     .fit dd { font-size: 5.5rem; min-width: 0.62em; }
 }
 
-/* ── For the PC you can't install anything on ─────────────────────────
-   Each line comes up to full brightness as it passes the middle of the
-   window. A browser without scroll timelines shows them lit. */
+/* ── For the PC you can't install anything on ───────────────────────── */
 
 .where { margin-top: clamp(88px, 9vw, 150px); padding: clamp(80px, 10vw, 170px) 0; background: var(--band); }
 .where-h { max-width: 24em; font-family: var(--font-display); font-size: clamp(1.375rem, 2.3vw, 2.375rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.022em; color: var(--text-2); text-wrap: balance; }
@@ -169,12 +167,6 @@
 .where-list span { display: block; }
 .where-copy { display: grid; grid-template-columns: repeat(2, minmax(0, 26rem)); gap: 20px 64px; margin-top: clamp(36px, 4.4vw, 68px); font-size: clamp(1.0625rem, 1.3vw, 1.25rem); color: var(--text-2); }
 .where-copy p { text-wrap: pretty; }
-@supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-        .where-list span { animation: light linear both; animation-timeline: view(); animation-range: cover 24% cover 46%; }
-    }
-}
-@keyframes light { from { color: #6b7789; } to { color: var(--text-1); } }
 @media (max-width: 720px) { .where-copy { grid-template-columns: 1fr; } }
 
 /* ── The page ─────────────────────────────────────────────────────── */
