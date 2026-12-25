@@ -50,6 +50,7 @@ button { font: inherit; color: inherit; }
     white-space: nowrap;
 }
 
+.nb { white-space: nowrap; }
 .wrap { width: min(100% - 2 * var(--gutter), 1440px); margin-inline: auto; }
 
 /* ── Type ─────────────────────────────────────────────────────────── */

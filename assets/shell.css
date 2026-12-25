@@ -251,7 +251,7 @@
     column-gap: 48px;
 }
 .sf-fine p { margin: 0 0 8px; break-inside: avoid; }
-.sf-fine a { text-decoration: underline; text-underline-offset: 2px; }
+.sf-fine a { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 
 @media (max-width: 900px) {
     .sf-cols { grid-template-columns: repeat(2, 1fr); gap: 28px 24px; }
