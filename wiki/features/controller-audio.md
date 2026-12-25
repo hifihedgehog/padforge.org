@@ -245,7 +245,7 @@ On by default, with a Ceiling slider, 5 to 100% of full scale, default 98%. The 
 
 ## Macro sounds
 
-A [macro](../guides/macros.md) **Play Sound** action fans out to every sound sink the slot's assigned devices provide. A Sony pad or Wii Remote plays it through the speaker. A DualShock 4 on USB skips it on a headphone-only Output Path while nothing is plugged into the jack. A haptic-tone pad plays it as a vibrating tone, and a Flydigi Apex 6 Pro plays it on its grips. If the slot has no sound-capable device, the sound falls back to the PC's default output.
+A [macro](../guides/macros.md) **Play Sound** action fans out to every sound sink the slot's assigned devices provide. A Sony pad or Wii Remote plays it through the speaker. A DualShock 4 on USB skips it on a headphone-only Output Path while nothing is plugged into the jack. A haptic-tone pad plays it as a vibrating tone, and a Flydigi Apex 6 Pro plays it on its grips. If the slot has no sound-capable device, the sound falls back to the PC's default output. When that output goes away, such as a headset you unplug, the sounds playing on it end, and the next one plays on the new default output.
 
 One macro can reach several devices at once. Assign a DualSense and a Joy-Con to the same slot and a macro sound plays on both: the pad speaker and the Joy-Con tone.
 
@@ -317,4 +317,4 @@ Every setting row has its own reset button that returns just that setting to its
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

@@ -266,6 +266,8 @@ Practical consequence: if you assign a DualSense to slot 0 with 4-way swipes on 
 
 Laptop trackpads (Windows Precision Touchpads on the [Devices](devices.md) page) arrive as a system touchpad with no controller behind them, so they carry no touchpad-click button. **Touchpad Click** is left out of their picker entries and their auto-map. DualSense, DualShock 4, web touchpad, and overlay devices report a click of their own and expose it.
 
+While a [Remote Play](remote-play.md) window on this PC has your keyboard and mouse, a laptop trackpad moves the other PC's pointer and drives nothing on this card. A trackpad that only PadForge reads, with **Use Only in PadForge** on, keeps driving it.
+
 ---
 
 ## Reset buttons
@@ -291,4 +293,4 @@ Shape matching runs two gesture recognizers on every single-finger shape and kee
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

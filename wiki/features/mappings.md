@@ -232,6 +232,8 @@ Under the formula box, a status line checks the formula as you type. The row's *
 - ✗ and the parse error, which names the problem and its position.
 - ⚠ when the formula uses a variable with no source yet ("c has no source (treated as 0)").
 
+A formula can be as long as you like, but it can nest at most 64 brackets inside each other and build at most 1,000 steps on top of each other, such as a sum of that many parts. Past either limit the status line shows ✗.
+
 ### Starter recipes
 
 The **Starter Recipes** section lists ready-made formulas you can drop into the box and tweak.
@@ -607,7 +609,7 @@ The **Nintendo Switch 2 Pro Controller** and **Steam Deck Controller** presets h
 
 ## Button pressure
 
-A DualShock 3 measures how hard twelve of its buttons are pressed: the four face buttons, the four D-pad directions, L1, R1, L2 and R2. Both DualShock 3 presets on a PlayStation slot send that pressure. **DualShock 3 (SIXAXIS): Full** sends it the way the pad reports it to Sony's sixaxis driver and DsHidMini's SXS mode, the form PCSX2 reads pressure from through its SDL input source and RPCS3 through its DualShock 3 handler. HIDMaestro added that preset in version 1.10.0. The plain **DualShock 3 (SIXAXIS)** preset sends it in the pad's own USB report from HIDMaestro 2.4.1. PadForge 6.1.0 carries HIDMaestro 2.4.2, so both presets send pressure. PadForge 6.0.0 and 6.0.1 carried HIDMaestro 2.3.0, where the plain preset sends none. Each preset's grid adds ten rows after **L2** and **R2**: **✕ Pressure**, **○ Pressure**, **◻ Pressure**, **△ Pressure**, **L1 Pressure**, **R1 Pressure**, and one for each D-pad direction. L2 and R2 need no pressure rows, because the L2 and R2 rows are their pressure.
+A DualShock 3 measures how hard twelve of its buttons are pressed: the four face buttons, the four D-pad directions, L1, R1, L2 and R2. Both DualShock 3 presets on a PlayStation slot send that pressure. **DualShock 3 (SIXAXIS): Full** sends it the way the pad reports it to Sony's sixaxis driver and DsHidMini's SXS mode, the form PCSX2 reads pressure from through its SDL input source and RPCS3 through its DualShock 3 handler. HIDMaestro added that preset in version 1.10.0. The plain **DualShock 3 (SIXAXIS)** preset sends it in the pad's own USB report from HIDMaestro 2.4.1. PadForge carries 2.4.2 or newer since 6.1.0, so both presets send pressure. PadForge 6.0.0 and 6.0.1 carried HIDMaestro 2.3.0, where the plain preset sends none. Each preset's grid adds ten rows after **L2** and **R2**: **✕ Pressure**, **○ Pressure**, **◻ Pressure**, **△ Pressure**, **L1 Pressure**, **R1 Pressure**, and one for each D-pad direction. L2 and R2 need no pressure rows, because the L2 and R2 rows are their pressure.
 
 A pressure row reads its source the way the L2 row does: released is no pressure, a full press is full pressure. The button's own row still decides whether the button is pressed, and its pressure goes out only while it is. A turbo, a macro that consumes the press, SOCD cleaning, or a shift layer that releases the button releases its pressure with it. A pressed button whose pressure row is empty, or reads nothing, goes out fully pressed, so a key, a macro, or a pad without pressure sensors presses it all the way. Any press past released goes out as at least the lightest pressure, 1 of 255, so a very light press never turns into a full one.
 
@@ -750,4 +752,4 @@ The clone replaces that device's existing rows on the slot with its own inputs. 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
