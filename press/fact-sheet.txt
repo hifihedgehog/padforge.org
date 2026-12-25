@@ -84,8 +84,9 @@ REMOTE PLAY, STEP BY STEP
   answer is a no after one minute.
 
 Playing: A standard pad lies over the picture, or one the player drew. A controller
-  connected to the phone plays too. Each device that plays gets an Xbox 360 controller on
-  the PC, or another one the player picks.
+  connected to the phone plays too. Each device that plays gets an Xbox Series X|S
+  controller on the PC, and the player can put the device on another virtual controller
+  instead.
 Touch, mouse and keyboard: Where the PC allows it, a finger works as on a touch screen or
   on a laptop's touchpad. The phone's keyboard types on the PC.
 Connection: The picture, the sound and what the player presses go straight between the PC
