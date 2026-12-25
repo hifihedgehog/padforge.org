@@ -13,7 +13,7 @@ Two force pipelines converge on the same vendor writers:
 - **Game PID force feedback** (DirectInput games): the game writes HID PID output reports to an Extended virtual controller. `HMaestroFfbDecoder` parses them into a `Vibration` carrying direction and condition data.
 - **XInput rumble** (Xbox-target games): the two motor bytes become scalar `Vibration` fields, which wheels translate into an oscillating constant force.
 
-Both land in the slot's `VibrationStates` entry, which `ApplyForceFeedback` in `InputManager.Step2.UpdateInputStates.cs` merges into the single aggregation buffer `_combinedVibration`. Everything downstream reads from it.
+Both land in the virtual controller's own `Vibration` (`HMaestroVirtualController.Motors`), made in `RegisterFeedbackCallback`. `TryPublishCreatedController` puts it in as the slot's `VibrationStates` entry, and a slot reorder moves it with the controller, so a game's force never lands on another slot. A destroyed controller leaves a new entry behind. The entry is what `ApplyForceFeedback` in `InputManager.Step2.UpdateInputStates.cs` merges into the single aggregation buffer, `_combinedVibration`. Everything downstream reads from it.
 
 A third destination joined in 4.1.0: the Bass Shakers lane (#236) turns the same game force into low-frequency audio. It bypasses `_combinedVibration` and the writers:
 
@@ -29,7 +29,7 @@ So game force feedback reaches vendor wheels, scalar rumble devices, and bass-sh
 
 | File | Role |
 |---|---|
-| `PadForge.App/Common/Input/HMaestroVirtualController.cs` | Forwards HM HID-output and HID-feature packets into the decoder, and writes XInput motor bytes straight to the slot's `VibrationStates` entry. |
+| `PadForge.App/Common/Input/HMaestroVirtualController.cs` | Forwards HM HID-output and HID-feature packets into the decoder, and writes XInput motor bytes straight to the controller's own `Vibration`, which is the slot's `VibrationStates` entry. |
 | `PadForge.App/Common/Input/HMaestroFfbDecoder.cs` | Parses HID PID reports into a `Vibration`. |
 | `PadForge.App/Common/Input/InputManager.Step2.UpdateInputStates.cs` | `ApplyForceFeedback` aggregates per slot and dispatches to a vendor writer. |
 | `PadForge.App/Common/Input/LogitechRawHidWriter.cs` | Logitech native HID. Original C#, wire protocol checked against `new-lg4ff`, read as documentation. |
@@ -193,4 +193,4 @@ A shared wheel works over [Remote Link](remote-link-internals.md) through a para
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
