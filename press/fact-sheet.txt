@@ -165,8 +165,8 @@ Goes in: Gamepads, wheels, flight sticks, arcade sticks, light guns, keyboards, 
 Comes out: An Xbox 360 or Xbox Series controller, a DualSense, a Switch Pro Controller, a
   wheel, a flight stick or a layout of your own, a keyboard and mouse, a MIDI device.
   Rumble, adaptive triggers, lights and force feedback come back where the type has them.
-At once: Up to seven devices, or up to three DualSense. Seven is for Nintendo, wheels,
-  flight sticks, keyboards, mice and MIDI. An Xbox controller has the cable to itself.
+At once: Up to seven devices, or up to three DualSense with their speakers. A keyboard and
+  its mouse take two places. An Xbox controller has the cable to itself.
 Reads devices: 1,000 times a second on a Raspberry Pi 400. How often the PC hears from a
   controller depends on the type it sees.
 Setup: On a web page from the Pi, in 112 languages. Or at a display with a controller in
@@ -193,7 +193,7 @@ PADFORGE EMBEDDED, STEP BY STEP
 2. Download padforge-embedded.rpi-imager-manifest from the latest release and open it.
 3. Pick the board, PadForge Embedded and the card, and write it.
 4. Put the card in the Pi and run a cable from its USB-C port to the PC. The first start
-  takes a few minutes.
+  takes a minute or two.
 5. Without Wi-Fi from Imager, the Pi opens a network of its own. Its name starts with
   PadForge-Setup. Join it with a phone, and the setup page opens by itself.
 
@@ -214,11 +214,12 @@ PadForge Embedded was built on two Raspberry Pi 400 boards with a Windows 11 lap
 other end of the cable, an Xbox Series X controller and a DualSense. More than 360 of
 PadForge's features have run there, most of them with a program in place of the real
 device. Over the cable, no key press, no pointer move and no sound of a DualSense has gone
-to a Windows PC yet. Those have run with a Pi's Linux in the PC's place. Nobody has
-started the card on a 4 Model B, 5, 500 or 500+ yet. Remote Play on the Pi's own display
-was tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a
-1080p display is there. A real TV has not been tried yet. PadForge Embedded is made for
-PCs. The Xbox consoles and the PlayStation 4 and 5 accept only licensed controllers.
+to a Windows PC yet. Those have run with a Pi's Linux in the PC's place. Windows has had
+two controllers at once from the Pi so far. Nobody has started the card on a 4 Model B, 5,
+500 or 500+ yet. Remote Play on the Pi's own display was tried between a Windows 11 PC and
+a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. A real TV has
+not been tried yet. PadForge Embedded is made for PCs. The Xbox consoles and the
+PlayStation 4 and 5 accept only licensed controllers.
 
 
 ABOUT PADFORGE
