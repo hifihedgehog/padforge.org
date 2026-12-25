@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PadForge Embedded: PadForge on a Pi, nothing on your PC</title>
+<meta name="description" content="PadForge Embedded turns a Raspberry Pi into whatever controller your PC expects. Your controllers go in, one USB-C cable comes out. Free.">
+<link rel="canonical" href="https://padforge.org/embedded/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/embedded/">
+<meta property="og:title" content="PadForge Embedded: PadForge on a Pi, nothing on your PC">
+<meta property="og:description" content="PadForge Embedded turns a Raspberry Pi into whatever controller your PC expects. Your controllers go in, one USB-C cable comes out. Free.">
+<meta property="og:image" content="https://padforge.org/assets/social/embedded.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Raspberry Pi with one glowing cable. PadForge Embedded. PadForge on a Pi. Nothing on your PC.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PadForge Embedded: PadForge on a Pi, nothing on your PC">
+<meta name="twitter:description" content="PadForge Embedded turns a Raspberry Pi into whatever controller your PC expects. Your controllers go in, one USB-C cable comes out. Free.">
+<meta name="twitter:image" content="https://padforge.org/assets/social/embedded.jpg">
+<meta name="twitter:image:alt" content="A Raspberry Pi with one glowing cable. PadForge Embedded. PadForge on a Pi. Nothing on your PC.">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high"
+      imagesrcset="/assets/embedded/hero-900.avif 900w, /assets/embedded/hero-1400.avif 1400w, /assets/embedded/hero-2200.avif 2200w, /assets/embedded/hero-3200.avif 3200w"
+      imagesizes="(max-width: 900px) 205vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/assets/embedded.css?v=7">
+<script>document.documentElement.classList.add("js", matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "move");</script>
+<script src="/assets/site.js?v=7" defer></script>
+<script src="/assets/embedded.js?v=7" defer></script>
+</head>
+<body class="emb">
+
+<!-- Figures that change with a release stand once each in _facts.json.
+     tools/stamp_facts.py writes them into every data-fact element. -->
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh" data-clear>
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/" aria-current="page"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/docs/embedded/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a>
+    </nav>
+    <a class="sh-get" href="#get">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/docs/embedded/">Documentation</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="eh" id="top" aria-labelledby="eh-h" data-snow data-star="86 20">
+  <div class="eh-art" id="ehArt" data-loop="">
+    <picture>
+      <source type="image/avif" srcset="/assets/embedded/hero-900.avif 900w, /assets/embedded/hero-1400.avif 1400w, /assets/embedded/hero-2200.avif 2200w, /assets/embedded/hero-3200.avif 3200w" sizes="(max-width: 900px) 205vw, 100vw">
+      <img src="/assets/embedded/hero.jpg" width="1400" height="788" alt="A Raspberry Pi 400, a white keyboard with the computer inside its red base, seen from its ports. One braided USB-C cable leaves it and glows all the way out of the picture" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="eh-copy wrap">
+    <div class="eh-head">
+      <p class="eh-name">PadForge Embedded</p>
+      <h1 class="t-hero" id="eh-h"><span>PadForge on a Pi.</span> <span>Nothing on your PC.</span></h1>
+    </div>
+    <div class="eh-side">
+      <p class="xmas-line" id="xmasLine" hidden>Merry Christmas. It’s free.</p>
+      <p class="t-lede">PadForge Embedded turns a Raspberry Pi into whatever controller your PC expects.</p>
+      <p class="actions" data-hold>
+        <a class="btn btn-ember" href="#get">Get the image</a>
+        <button type="button" class="btn btn-steel" data-film-open="filmBox"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l12-7.2a.8.8 0 0 0 0-1.4l-12-7.2A.8.8 0 0 0 7 4.8Z"/></svg>Watch the film</button>
+      </p>
+      <p class="fine">Version <span data-fact="embedded-version">7.0.0</span>, an image for a memory card. Free.</p>
+    </div>
+  </div>
+</section>
+
+<!-- A row of controllers passes a line. Left of it is what the reader
+     connects, right of it what the PC finds. Two rows in register, each
+     cut off at the line, move with the scroll (assets/embedded.js). -->
+<section class="io" id="in-and-out" aria-labelledby="io-h">
+  <div class="wrap io-head">
+    <h2 class="t-hero" id="io-h"><span>Your controllers go in.</span> <span>One cable comes out.</span></h2>
+    <p class="t-lede">Plug them into the Pi or pair them over Bluetooth, and run one USB-C cable to your PC. The PC finds the controller you picked. Rumble, force feedback and trigger effects come back to the one in your hands.</p>
+  </div>
+  <div class="io-stage" id="ioStage">
+    <div class="io-half io-in" aria-hidden="true"><div class="io-row" id="ioIn"></div></div>
+    <div class="io-half io-out" aria-hidden="true"><div class="io-row" id="ioOut"></div></div>
+    <div class="io-line" aria-hidden="true"></div>
+    <p class="io-tag io-tag-in">You connect yours</p>
+    <fieldset class="io-tag io-tag-out" id="ioPicks">
+      <legend>Your PC finds</legend>
+      <label><input type="radio" name="finds" value="xbox-carbon" checked><span>an Xbox controller</span></label>
+      <label><input type="radio" name="finds" value="dualsense-white"><span>a DualSense</span></label>
+      <label><input type="radio" name="finds" value="switch2pro"><span>a Nintendo controller</span></label>
+    </fieldset>
+  </div>
+</section>
+
+<section class="steps" id="how" aria-labelledby="st-h">
+  <div class="wrap">
+    <h2 class="t-1 rise" id="st-h">Four steps to the game.</h2>
+    <ol class="mosaic">
+
+      <li class="tile st st-1">
+        <div class="tile-copy">
+          <h3><span class="st-n">1</span>Run the cable</h3>
+          <p>With the card in the Pi, connect it to your PC. One USB-C cable takes power to the Pi and controllers to the PC.</p>
+        </div>
+        <picture class="tile-art">
+          <source type="image/avif" srcset="/assets/embedded/step-1-700.avif 700w, /assets/embedded/step-1-1400.avif 1400w" sizes="(max-width: 900px) 100vw, 760px">
+          <img src="/assets/embedded/step-1.jpg" width="1400" height="1400" alt="A USB-C plug going into the Pi’s USB-C port, with ember light where they meet" loading="lazy">
+        </picture>
+      </li>
+
+      <li class="tile st st-2">
+        <div class="tile-copy">
+          <h3><span class="st-n">2</span>Open the page</h3>
+          <p>The Pi has a web page of its own. Open it on your phone and pick what the PC should find.</p>
+        </div>
+        <div class="phone-up" data-clip="/assets/embedded/page-phone-loop">
+          <img src="/assets/embedded/page-phone.jpg" srcset="/assets/embedded/page-phone-600.avif 600w, /assets/embedded/page-phone-1000.avif 1000w" sizes="(max-width: 900px) 62vw, 340px" width="860" height="1864" alt="The Pi’s page on a phone. It asks: What should games see? Xbox, PlayStation or Keyboard + Mouse" loading="lazy">
+        </div>
+      </li>
+
+      <li class="tile st st-3">
+        <div class="tile-copy">
+          <h3><span class="st-n">3</span>Connect a controller</h3>
+          <p>Plug it into the Pi, or pair it over Bluetooth on the page. Its buttons, sticks and triggers are mapped one to one.</p>
+        </div>
+        <picture class="tile-art">
+          <source type="image/avif" srcset="/assets/embedded/step-3-700.avif 700w, /assets/embedded/step-3-1400.avif 1400w" sizes="(max-width: 900px) 100vw, 760px">
+          <img src="/assets/embedded/step-3.jpg" width="1400" height="1400" alt="A white DualSense beside the Pi, its cable in one of the Pi’s USB ports" loading="lazy">
+        </picture>
+      </li>
+
+      <li class="tile st st-4">
+        <picture class="tile-art">
+          <source type="image/avif" srcset="/assets/embedded/cable-on-1000.avif 1000w, /assets/embedded/cable-on-1800.avif 1800w, /assets/embedded/cable-on-2880.avif 2880w" sizes="(max-width: 900px) 170vw, 1360px">
+          <img src="/assets/embedded/cable-on.jpg" width="1800" height="900" alt="Two controllers and a Raspberry Pi 400 on a dark desk. One glowing cable runs from it to a laptop with a racing game on its screen" loading="lazy">
+        </picture>
+        <div class="tile-copy">
+          <h3><span class="st-n">4</span>Play</h3>
+          <p>The game sees the controller it expects. Put the phone away, or keep the page open and change a mapping while you play.</p>
+        </div>
+      </li>
+
+    </ol>
+  </div>
+</section>
+
+<section class="finds wrap" id="outputs" aria-labelledby="fi-h">
+  <h2 class="t-1" id="fi-h">What your PC finds</h2>
+  <p class="t-lede">A USB device, so Windows loads the driver it already has.</p>
+  <dl class="outs">
+    <div><dt>Xbox</dt><dd>An Xbox 360 or an Xbox Series controller in XInput, with rumble.</dd></div>
+    <div><dt>PlayStation</dt><dd>A DualSense with rumble, trigger effects and lights, and with its speaker and microphone.</dd></div>
+    <div><dt>Nintendo</dt><dd>A Switch Pro Controller, with rumble.</dd></div>
+    <div><dt>Keyboard and mouse</dt><dd>A keyboard and a mouse, typed and moved by the controls you map to them.</dd></div>
+    <div><dt>Extended</dt><dd>A game controller with the sticks, buttons and force feedback you give it.</dd></div>
+    <div><dt>MIDI</dt><dd>A USB MIDI device for your music software.</dd></div>
+  </dl>
+  <h3 class="fit-h">On one cable</h3>
+  <dl class="fit">
+    <div><dt>Xbox controller, with the cable to itself</dt><dd>1</dd></div>
+    <div><dt>DualSense controllers at most, and no other kind beside them</dt><dd>3</dd></div>
+    <div><dt>of all the others in any mix, a DualShock 4 among them</dt><dd>7</dd></div>
+  </dl>
+</section>
+
+<section class="where" id="nothing-to-install" aria-labelledby="wh-h">
+  <div class="wrap">
+    <h2 class="where-h" id="wh-h">For the PC you can’t install anything on.</h2>
+    <p class="where-list"><span>The laptop from work.</span> <span>The PC you borrowed.</span> <span>The family computer.</span></p>
+    <div class="where-copy">
+      <p>PadForge runs on the Pi, so none of them gets a program from us. Your mappings, macros and profiles live on the Pi too, and they come along to the next PC.</p>
+      <p>If the PC belongs to somebody else, ask before you plug in.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="the-page" aria-labelledby="pa-h">
+  <div class="wrap">
+    <div class="page-top">
+      <h2 class="t-1" id="pa-h">Set it up from your phone.</h2>
+      <div class="page-copy">
+        <p class="t-lede">The Pi opens a Wi-Fi network of its own. Join it, pick yours, and the page shows the Pi’s address and its access code. It needs no display.</p>
+        <p class="t-lede">Behind that address is PadForge, with the mappings, macros, shift layers, gyro, force feedback, lighting and profiles of version 7. Any browser on your network opens it, in <span data-fact="languages">112</span> languages.</p>
+        <p class="more"><a href="/docs/embedded/start/first-start/">The first start<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+      </div>
+    </div>
+    <div class="page-art">
+      <button type="button" class="shot" data-zoom="/assets/embedded/page-mappings.jpg">
+        <img src="/assets/embedded/page-mappings.jpg" srcset="/assets/embedded/page-mappings-1000.avif 1000w, /assets/embedded/page-mappings-1600.avif 1600w, /assets/embedded/page-mappings-2560.avif 2560w" sizes="(max-width: 900px) 92vw, 1100px" width="2560" height="1528" alt="The Pi’s page in a browser: a PlayStation controller open on Mappings, with its picture and a label at every button" loading="lazy">
+      </button>
+      <img class="page-wifi rise" src="/assets/embedded/page-networks.jpg" srcset="/assets/embedded/page-networks-400.avif 400w, /assets/embedded/page-networks-780.avif 780w" sizes="(max-width: 900px) 60vw, 360px" width="780" height="580" alt="The setup page on a phone: a list of Wi-Fi networks, the password typed in and the button Connect" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="room" id="tv" aria-labelledby="tv-h">
+  <picture class="room-art">
+    <source type="image/avif" srcset="/assets/embedded/tv-1000.avif 1000w, /assets/embedded/tv-1800.avif 1800w, /assets/embedded/tv-2880.avif 2880w" sizes="(max-width: 900px) 170vw, 100vw">
+    <img src="/assets/embedded/tv.jpg" width="1800" height="900" alt="A living room at night. A racing game is on the TV, the Pi lies on the low board under it, and a controller is on the table in front" loading="lazy">
+  </picture>
+  <div class="wrap room-copy">
+    <h2 class="t-hero" id="tv-h"><span>Your PC’s games.</span> <span>On the TV.</span></h2>
+    <div class="room-side">
+      <p class="t-lede">Connect a TV to the Pi and run <a href="/">PadForge 7</a> on your gaming PC. Remote Play brings the PC’s picture and sound to the living room, and the controllers on the Pi play the game.</p>
+      <p class="more"><a href="/docs/embedded/guides/play-on-a-tv/">Play your PC on a TV<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+    </div>
+  </div>
+  <div class="facts wrap">
+    <div><h3>Full HD</h3><p>1920x1080 at most, with a new picture for every refresh of a TV at 60 or 75 Hz.</p></div>
+    <div><h3>HEVC, or H.264</h3><p>The PC’s graphics card encodes the video as HEVC, or as H.264 if it cannot. A Raspberry Pi 5, 500 or 500+ needs HEVC.</p></div>
+    <div><h3>PadForge on the picture</h3><p>Crosshairs, the magnifier and ring menus lie over the game on the Pi’s display. This part is new, and nobody has watched it on a real TV yet.</p></div>
+  </div>
+</section>
+
+<section class="boards wrap" id="boards" aria-labelledby="bo-h">
+  <div class="boards-copy">
+    <h2 class="t-1" id="bo-h">One card. Five boards.</h2>
+    <p class="t-lede">PadForge Embedded was built on the Raspberry Pi 400 and runs on it every day. The same card is made for the other four, and nobody has tried those yet.</p>
+  </div>
+  <picture class="boards-art">
+    <source type="image/avif" srcset="/assets/embedded/boards-900.avif 900w, /assets/embedded/boards-1500.avif 1500w, /assets/embedded/boards-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 1360px">
+    <img src="/assets/embedded/boards.jpg" width="1500" height="563" alt="The two shapes side by side: a bare board and a computer inside a keyboard" loading="lazy">
+  </picture>
+  <dl class="boards-list">
+    <div class="ran"><dt>Raspberry Pi 400</dt><dd>Runs on it every day</dd></div>
+    <div><dt>Raspberry Pi 4 Model B</dt><dd>The chip of the 400</dd></div>
+    <div><dt>Raspberry Pi 5</dt><dd>A newer chip</dd></div>
+    <div><dt>Raspberry Pi 500</dt><dd>The chip of the 5</dd></div>
+    <div><dt>Raspberry Pi 500+</dt><dd>The chip of the 5</dd></div>
+  </dl>
+</section>
+
+<section class="get" id="get" aria-labelledby="get-h">
+  <div class="wrap">
+    <h2 class="t-hero" id="get-h">Get PadForge Embedded.</h2>
+    <p class="t-lede">Free, like PadForge for Windows. No account, no subscription, no telemetry.</p>
+    <div class="get-pair">
+      <article class="get-need">
+        <h3>What you need</h3>
+        <ul>
+          <li>A Raspberry Pi 4 Model B, 400, 5, 500 or 500+</li>
+          <li>A microSD card of 16 GB or more</li>
+          <li>A USB-C cable that carries data</li>
+          <li>A USB-C port on the PC that can power the Pi, because power and controllers share the cable</li>
+          <li>A USB hub with its own power supply, if you want several controllers on cables at a 5, 500 or 500+</li>
+        </ul>
+      </article>
+      <article class="get-card">
+        <h3>Write the card</h3>
+        <ol>
+          <li>Install <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>, 2.0.11 or newer.</li>
+          <li>Download <span class="file">padforge-embedded.rpi-imager-manifest</span> from the latest release and open it. Imager starts with PadForge Embedded ready to pick.</li>
+          <li>Pick your board, PadForge Embedded and your card, and write it. A 400 is under Raspberry Pi 4 there, a 500 or 500+ under Raspberry Pi 5.</li>
+          <li>Put the card in the Pi and connect its USB-C port to the PC.</li>
+        </ol>
+        <p class="actions"><a class="btn btn-ember" href="https://github.com/hifihedgehog/PadForge-Embedded/releases/latest">Get the image</a><a class="btn btn-steel" href="/docs/embedded/start/installation/">Installation</a></p>
+        <p class="fine">Version <span data-fact="embedded-version">7.0.0</span>. Imager downloads about 0.6 GB and erases what was on the card.</p>
+      </article>
+    </div>
+    <p class="get-more">Your Pi has a system already? PadForge Embedded also <a href="/docs/embedded/start/installation/#raspberry-pi-os-or-debian">installs on Debian 13</a> and on the 64-bit Raspberry Pi OS made from it.</p>
+  </div>
+</section>
+
+<section class="faq wrap" id="faq" aria-labelledby="faq-h">
+  <h2 class="t-1" id="faq-h">Questions people ask.</h2>
+  <div class="folds">
+    <details class="fold"><summary>What has been tried so far?</summary><div><p>It is new, so here is the whole list. It has run on the Raspberry Pi 400, with Windows 11 at the other end of the cable. An Xbox Series X controller and a DualSense are the real controllers that have been on it. The others were tried with a program that sends what the real ones are documented to send, so yours may be the first of its kind.</p><p>Windows has found every kind of device on this page. Two DualSense and two Switch Pro Controllers have each worked together on one cable. No key press and no pointer move has gone to a Windows PC yet. Those have run with a Pi’s Linux in the PC’s place.</p></div></details>
+    <details class="fold"><summary>What can I plug into it?</summary><div><p>Xbox, PlayStation, Nintendo and Steam controllers, wheels, light guns, keyboards, mice, MIDI keyboards and more, by cable or over Bluetooth. The documentation <a href="/docs/embedded/devices/supported/">names them all</a>, and the few that the Pi does not read yet.</p></div></details>
+    <details class="fold"><summary>PadForge Embedded or PadForge for Windows?</summary><div><p>Take PadForge for Windows if you do not mind installing it on the PC you play on. It needs no other hardware, it can draw over a game on that PC’s screen, it loads a profile together with its game, and it hides your own controller from games. Take PadForge Embedded when you want nothing installed on the PC. You can use both together: that is how your PC’s games get to the TV.</p></div></details>
+    <details class="fold"><summary>Does it work with a PlayStation, an Xbox or a Switch?</summary><div><p>Nobody has tried a console. The Xbox consoles and the PlayStation 4 and 5 check that a controller is licensed, and PadForge Embedded has no answer to that check.</p></div></details>
+    <details class="fold"><summary>Does it work with a Mac or a Linux PC?</summary><div><p>Nobody has tried either. Windows 11 is the one system it has been tried with, apart from the Linux on another Pi.</p></div></details>
+    <details class="fold"><summary>Does it add delay?</summary><div><p>Some, and nobody has measured how much. On a Raspberry Pi 400, PadForge reads your controllers and updates the virtual ones 1,000 times a second.</p></div></details>
+    <details class="fold"><summary>Will this get me banned?</summary><div><p>Nobody can promise that it will not. No PadForge program runs on the PC unless you use Remote Play or Remote Link, and the PC sees a USB controller. Makers of anti-cheat software still set their own rules about devices like this one and change them without notice. Use your judgment in games with strict anti-cheat.</p></div></details>
+    <details class="fold"><summary>How do updates arrive?</summary><div><p>The page offers a new version in Settings and installs it when you say so. Your settings, profiles and access code stay.</p></div></details>
+    <details class="fold"><summary>Is it open source?</summary><div><p>Yes. The code is <a href="https://github.com/hifihedgehog/PadForge-Embedded">on GitHub</a> under CC BY-NC-SA 4.0, as PadForge’s is. Some of its parts are under licenses of their own, and its notices list them.</p></div></details>
+  </div>
+</section>
+
+<section class="invite wrap" aria-label="An invitation">
+  <div class="invite-panel">
+    <p class="invite-kicker">An invitation</p>
+    <blockquote class="invite-verse">
+      <p>“And we talk of Christ, we rejoice in Christ, we preach of Christ, we prophesy of Christ, and we write according to our prophecies, that our children may know to what source they may look for a remission of their sins.”</p>
+      <cite>2 Nephi 25:26</cite>
+    </blockquote>
+    <p class="invite-testimony">Glory, honor, and praise to the Lord Jesus Christ, the source of all truth and salvation, forever and ever.</p>
+    <p class="invite-link">You are warmly invited to visit <a href="https://www.comeuntochrist.org">ComeUntoChrist.org</a> and learn more about Him and The Church of Jesus Christ of Latter-day Saints.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li><li><a href="/docs/embedded/faq/">FAQ</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge-Embedded">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge-Embedded/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p>
+      <p>All other product names belong to their owners. They say what PadForge Embedded works with.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- The films. Nothing loads before the button is pressed. -->
+<dialog class="cinema" id="filmBox" aria-labelledby="filmTitle">
+  <div class="cinema-bar">
+    <h2 id="filmTitle">PadForge Embedded</h2>
+    <div class="cinema-pick" role="group" aria-label="Version">
+      <button type="button" data-cut="film" aria-pressed="true">Film</button>
+      <button type="button" data-cut="narrated" aria-pressed="false">Narrated</button>
+    </div>
+    <button type="button" class="cinema-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <video data-cut="film" controls playsinline preload="none" width="1920" height="1080" data-poster="/assets/film/padforge-embedded-poster.jpg" data-src="/assets/film/padforge-embedded.mp4" data-christmas="/assets/film/padforge-embedded-christmas.mp4" aria-label="The PadForge Embedded film, with music and words on the screen"></video>
+  <video data-cut="narrated" controls playsinline preload="none" width="1920" height="1080" data-poster="/assets/film/padforge-embedded-narrated-poster.jpg" data-src="/assets/film/padforge-embedded-narrated.mp4" data-christmas="/assets/film/padforge-embedded-narrated-christmas.mp4" aria-label="The narrated film, with English captions" hidden><track kind="captions" srclang="en" label="English" data-src="/assets/film/padforge-embedded-narrated.vtt" default></video>
+  <p class="cinema-foot"><a href="/press/#film">Downloads and the transcript are on the press page</a></p>
+</dialog>
+
+<dialog class="zoom" id="zoomBox" aria-label="Screenshot">
+  <button type="button" class="cinema-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <img src="data:," alt="" id="zoomImg">
+  <p id="zoomCap"></p>
+</dialog>
+
+</body>
+</html>

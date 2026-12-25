@@ -98,6 +98,12 @@ h3      { font-size: clamp(1.5rem, 2.2vw, 2.125rem); line-height: 1.12; letter-s
 .btn-steel { background: var(--raised); color: var(--text-1); box-shadow: inset 0 0 0 1px var(--line); }
 .btn-steel:hover { background: var(--lift); }
 .i-play { width: 16px; height: 16px; fill: currentColor; margin-left: -4px; }
+.btn-hold { width: 48px; padding: 0; color: var(--text-2); }
+.btn-hold svg { width: 20px; height: 20px; }
+.hold-stop { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.hold-go { fill: currentColor; display: none; }
+.held .hold-stop { display: none; }
+.held .hold-go { display: block; }
 
 .more a {
     display: inline-flex;
@@ -526,9 +532,9 @@ html:not(.move) .ask { display: none; }
 
 /* ── PadForge Embedded on the home page ───────────────────────────── */
 
-.pi { --run: 1; padding-top: clamp(96px, 9vw, 150px); }
+.pi { --run: 1; --lit: 1; --pan: 0.5; padding-top: clamp(96px, 9vw, 150px); }
 .pi-track { position: relative; }
-.move .pi-track { height: 176svh; --run: 0; }
+.move .pi-track { height: 176svh; --run: 0; --lit: 0; --pan: 0; }
 .pi-stage { position: relative; min-height: min(100svh, 78vw); display: flex; flex-direction: column; }
 .move .pi-stage { position: sticky; top: 0; height: 100svh; min-height: 600px; overflow: clip; }
 .pi-copy {
@@ -553,14 +559,18 @@ html:not(.move) .ask { display: none; }
 .pi-copy .actions { margin-top: 24px; }
 .pi-art { position: absolute; left: 50%; bottom: 0; width: max(100%, 1100px); aspect-ratio: 2 / 1; transform: translateX(-50%); }
 .pi-art picture, .pi-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* The cable goes from 35 to 67 percent of the picture. Its light runs along
+   it, and then the screen at its end comes on. */
 .pi-on {
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--run) * 116% - 16%), transparent calc(var(--run) * 116%));
-    mask-image: linear-gradient(90deg, #000 calc(var(--run) * 116% - 16%), transparent calc(var(--run) * 116%));
+    --e: calc(33% + var(--run) * 36%);
+    --m: linear-gradient(90deg, #000 calc(var(--e) - 5%), transparent var(--e)), linear-gradient(90deg, transparent 66%, rgba(0, 0, 0, var(--lit)) 68.5%);
+    -webkit-mask-image: var(--m);
+    mask-image: var(--m);
 }
 @media (max-width: 900px) {
     .move .pi-track { height: 170svh; }
     .pi-art { width: 190vw; bottom: 6svh; }
-    .move .pi-art { left: calc(50% + (0.5 - var(--run)) * 88vw); }
+    .move .pi-art { left: calc(50% + (0.5 - var(--pan)) * 88vw); }
 }
 
 /* ── Chapters ─────────────────────────────────────────────────────────

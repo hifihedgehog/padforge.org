@@ -97,6 +97,84 @@
         return (m === 11 && day >= 24) || (m === 0 && day <= 6);
     })();
     if (season) root.classList.add("christmas");
+    function christmas() {
+        if (!season) return;
+        var line = document.getElementById("xmasLine"), s = document.createElement("script");
+        if (line) line.hidden = false;
+        s.src = "/assets/season.js?v=7";
+        document.head.appendChild(s);
+        if (moves) holdable();
+    }
+
+    /* ── Loops ────────────────────────────────────────────────────
+       A film without sound that plays over its still picture. It is fetched
+       once the page has loaded and the picture is in view, never with
+       reduced motion or a data saver. loop(box, {name, small}) returns
+       want(on) for a page that has reasons of its own to stop it. */
+    var held = false;
+    function loop(box, opt) {
+        opt = opt || {};
+        var name = opt.name || (box && box.getAttribute("data-loop")), saves = navigator.connection && navigator.connection.saveData;
+        if (!name || !moves || saves) return { want: function () {} };
+        var v = document.createElement("video"), wanted = true, seen = false, ready = document.readyState === "complete";
+        v.muted = v.loop = v.playsInline = true;
+        v.setAttribute("aria-hidden", "true");
+        v.tabIndex = -1;
+        v.addEventListener("playing", function () { v.classList.toggle("on", wanted); });
+        function fetchIt() {
+            var small = opt.small && innerWidth * Math.min(2, devicePixelRatio || 1) < 1500 ? "-" + opt.small : "";
+            [["webm", 'video/webm; codecs="av01.0.08M.08"'], ["mp4", "video/mp4"]].forEach(function (k) {
+                var s = document.createElement("source");
+                s.src = name + small + "." + k[0];
+                s.type = k[1];
+                v.appendChild(s);
+            });
+            box.appendChild(v);
+        }
+        function run() {
+            if (wanted && seen && ready && !held && !document.hidden) {
+                if (!v.parentNode) fetchIt();
+                var p = v.play();
+                if (p && p.catch) p.catch(function () {});
+            } else if (v.parentNode) v.pause();
+        }
+        new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; run(); }).observe(box);
+        if (!ready) addEventListener("load", function () { ready = true; run(); });
+        document.addEventListener("visibilitychange", run);
+        addEventListener("pf-hold", run);
+        holdable();
+        return {
+            want: function (on) {
+                wanted = on;
+                if (on) { v.currentTime = 0; run(); return; }
+                v.classList.remove("on");
+                setTimeout(function () { if (!wanted) v.pause(); }, 600);
+            }
+        };
+    }
+
+    /* Whoever wants the motion to stop has one button for it, beside the
+       first picture's other buttons. */
+    function holdable() {
+        var row = document.querySelector(".actions[data-hold]");
+        if (!row || row.querySelector(".btn-hold")) return;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn-steel btn-hold";
+        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="hold-stop" d="M8.5 5.5v13M15.5 5.5v13"/><path class="hold-go" d="M8 5.2v13.6l11-6.8Z"/></svg>';
+        function say() {
+            b.setAttribute("aria-label", held ? "Play the motion" : "Pause the motion");
+            b.title = b.getAttribute("aria-label");
+            root.classList.toggle("held", held);
+        }
+        b.addEventListener("click", function () {
+            held = !held;
+            say();
+            dispatchEvent(new CustomEvent("pf-hold", { detail: held }));
+        });
+        say();
+        row.appendChild(b);
+    }
 
     /* ── Films ────────────────────────────────────────────────────
        A <dialog> holds one or two cuts of a film. Its file is named only
@@ -175,5 +253,5 @@
         });
     }
 
-    window.PF = { all: all, clamp: clamp, moves: moves, season: season, scene: moves ? scene : function () {} };
+    window.PF = { all: all, clamp: clamp, moves: moves, scene: moves ? scene : function () {}, loop: loop, christmas: christmas };
 })();

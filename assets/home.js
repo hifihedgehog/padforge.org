@@ -16,43 +16,17 @@
        The hero's loop plays over its still picture while the page rests at
        the top. The first scroll lets the picture take over again, since the
        two halves are cut from it. */
-    var film = document.querySelector(".film"), art = $("heroArt"), loop = null, atRest = true;
-    var hero = film.querySelector(".hero"), play = film.querySelector(".play");
-    function heroLoop() {
-        var name = art.getAttribute("data-loop");
-        if (!name || !PF.moves || saving()) return;
-        loop = document.createElement("video");
-        loop.muted = loop.loop = loop.playsInline = true;
-        loop.setAttribute("aria-hidden", "true");
-        loop.tabIndex = -1;
-        var small = innerWidth * Math.min(2, devicePixelRatio || 1) < 1500 ? "-1280" : "";
-        [["webm", 'video/webm; codecs="av01.0.08M.08"'], ["mp4", "video/mp4"]].forEach(function (k) {
-            var s = document.createElement("source");
-            s.src = name + small + "." + k[0];
-            s.type = k[1];
-            loop.appendChild(s);
-        });
-        loop.addEventListener("playing", function () { loop.classList.toggle("on", atRest); });
-        art.appendChild(loop);
-        rest(atRest);
-    }
-    function rest(on) {
-        atRest = on;
-        if (!loop) return;
-        if (on && !document.hidden) { loop.currentTime = 0; var p = loop.play(); if (p && p.catch) p.catch(function () {}); }
-        else { loop.classList.remove("on"); setTimeout(function () { if (!atRest) loop.pause(); }, 600); }
-    }
+    var film = document.querySelector(".film"), hero = film.querySelector(".hero"), play = film.querySelector(".play");
+    var loop = PF.loop($("heroArt"), { small: 1280 }), atRest = true;
     PF.scene(film, function (now, at) {
         hero.classList.toggle("film-off", now.part >= 1);
         play.classList.toggle("film-off", now.part <= 0);
         var still = at < 0.012;
-        if (still !== atRest) rest(still);
+        if (still !== atRest) { atRest = still; loop.want(still); }
         /* Nothing in the hidden half of the shot takes the keyboard. */
         hero.querySelector(".film-copy").inert = now.copy > 0.6;
         play.querySelector(".film-copy").inert = now.say < 0.4;
     });
-    if (document.readyState === "complete") heroLoop(); else addEventListener("load", heroLoop);
-    document.addEventListener("visibilitychange", function () { if (loop) rest(atRest); });
 
     /* ── The four screens ─────────────────────────────────────────
        One video plays, and the other screens copy its picture, so all four
@@ -335,10 +309,5 @@
     if (field.value) wantList(find);
 
     /* ── Christmas ─────────────────────────────────────────────── */
-    if (PF.season) {
-        $("xmasLine").hidden = false;
-        var s = document.createElement("script");
-        s.src = "/assets/season.js?v=7";
-        document.head.appendChild(s);
-    }
+    PF.christmas();
 })();

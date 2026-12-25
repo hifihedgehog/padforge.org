@@ -32,7 +32,6 @@ PICTURES = {
     "seam/dualsense":      ((2400, 1500, 900), 1500, 62),
     "seam/xbox":           ((2400, 1500, 900), 1500, 62),
     "seam/dualshock4":     ((2400, 1500, 900), 1500, 62),
-    "seam/switchpro":      ((2400, 1500, 900), 1500, 62),
     "seam/switch2pro":     ((2400, 1500, 900), 1500, 62),
     "seam/steamcontroller":((2400, 1500, 900), 1500, 62),
     "seam/xbox360":        ((2400, 1500, 900), 1500, 62),
@@ -43,6 +42,9 @@ PICTURES = {
     "embedded/step-3":     ((1400, 700), 1400, 62),
     "embedded/step-4":     ((1400, 700), 1400, 62),
     "embedded/tv":         ((2880, 1800, 1000), 1800, 62),
+    "embedded/page-phone": ((1000, 600), 860, 62),
+    "embedded/page-mappings": ((2560, 1600, 1000), 2560, 62),
+    "embedded/page-networks": ((780, 400), 780, 62),
     "embedded/boards":     ((2400, 1500, 900), 1500, 62),
     "chapters/feel":       ((1600, 900), 1600, 62),
     "chapters/aim":        ((1600, 900), 1600, 62),
@@ -191,6 +193,7 @@ LOOPS = {
     "hero/seam-loop":     ((2560, 36, 21), (1280, 36, 22)),
     "embedded/hero-loop": ((2560, 36, 21), (1280, 36, 22)),
     "play/game-loop":     ((960, 36, 24),),
+    "embedded/page-phone-loop": ((600, 40, 26),),
 }
 
 
