@@ -215,7 +215,7 @@ something in it applies to the controller and to the device selected under
 
 | Section | What is in it |
 | --- | --- |
-| Mappings | [Picture](visualization.md) and [List](mappings.md), two views of one mapping table. Under the picture stand SOCD cleaning and Keep Controller Awake, except on MIDI and VR controllers. The section is named **Keys & Mouse** on a Keyboard + Mouse controller, **Notes & Controls** on a MIDI one and **Hands** on a VR one |
+| Mappings | [Picture](visualization.md) and [List](mappings.md), two views of one mapping table. Under the picture stands SOCD cleaning, except on MIDI and VR controllers, and beside it Keep Controller Awake on Xbox and PlayStation controllers. The section is named **Keys & Mouse** on a Keyboard + Mouse controller, **Notes & Controls** on a MIDI one and **Hands** on a VR one |
 | Sticks & Triggers | [Sticks](stick-deadzones.md), [Triggers](trigger-deadzones.md), and Mouse Gestures: hold the gesture button, flick the mouse, and one action fires on release |
 | Rumble & Haptics | [Force Feedback](force-feedback.md), [Impulse Triggers](impulse-triggers.md), [Adaptive Triggers](adaptive-triggers.md), [Wheel](wheel.md), [Centering](wheel-centering.md) and [Bass Shakers](bass-shakers.md) |
 | Motion & Touch | [Gyro](../guides/gyro.md), [Touchpad](touchpad.md) and [IR Pointer](../devices/wii-controllers.md) |
