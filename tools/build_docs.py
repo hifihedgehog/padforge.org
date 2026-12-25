@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import collections
 import filecmp
+import gzip
 import http.server
 import os
 import pathlib
@@ -120,8 +121,17 @@ def build(options) -> pathlib.Path | None:
     if failed:
         return None
     os.replace(STAGE / "embedded", STAGE / "windows" / "embedded")
+    name_all_pages(STAGE / "windows")
     print("Built in %.0f s" % (time.monotonic() - started))
     return STAGE / "windows"
+
+
+def name_all_pages(docs: pathlib.Path) -> None:
+    """Search engines know docs/sitemap.xml, so it names the pages of both sites."""
+    own, other = docs / "sitemap.xml", (docs / "embedded" / "sitemap.xml").read_text(encoding="utf-8")
+    text = own.read_text(encoding="utf-8").replace("</urlset>", "    " + other[other.index("<url>"):])
+    own.write_text(text, encoding="utf-8", newline="\n")
+    (docs / "sitemap.xml.gz").write_bytes(gzip.compress(text.encode("utf-8"), mtime=0))
 
 
 # ---- Checks ----------------------------------------------------------------
