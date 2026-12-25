@@ -161,7 +161,7 @@ The engine checks the kept copy's hash again before it loads it, so a damaged co
 
 `Compose` turns a screen's mode into a picture at its kind's size:
 
-- Profile Name, Profile Number, Clock (`HH:mm`), Play Time, Stopwatch and Offline Devices draw text with `RenderText` and its `FitText`: bold, centered, on as many lines as the words need, from the height inside the margin down one pixel at a time, to a floor of 6, until it fits. Text that does not fit at 6 keeps the lines the screen holds and ends in an ellipsis. The face is `TextFaces.Screen`: Segoe UI, or under Galactic Basic the Aurebesh font with Segoe UI behind it for the characters it lacks. A monochrome screen gets aliased black text on white with no margin, cut to one bit at half luminance. A color screen gets white on black inside a margin of a twentieth of its width, 4 pixels at the least.
+- Profile Name, Profile Number, Clock (`HH:mm`), Play Time, Stopwatch and Offline Devices draw text with `RenderText` and its `FitText`: bold, centered, on as many lines as the words need, at the largest size that fits. The sizes run from the height inside the margin down to 6 in steps of one, and `FitText` finds the size by halving, since a smaller one never needs more room. Text that does not fit at 6 keeps the lines the screen holds and ends in an ellipsis. `TextFaces.Shown` first cuts a text longer than `TextFaces.MostShown` (1,000) characters with an ellipsis, because WPF lays out every line before it cuts at the height. The Screen Overlay and the labels of a menu's overlay take the same cut. The face is `TextFaces.Screen`: Segoe UI, or under Galactic Basic the Aurebesh font with Segoe UI behind it for the characters it lacks. A monochrome screen gets aliased black text on white with no margin, cut to one bit at half luminance. A color screen gets white on black inside a margin of a twentieth of its width, 4 pixels at the least.
 - Offline Devices lists the mapped devices that are offline, by the names the Devices list shows, joined with commas, or *All connected* (`OfflineDevicesText`). Mapped is the device overlays' own reading (`InputService.ReadMappedDevices`): a device a person plugs in, assigned to a controller that exists and is on.
 - Chosen Picture draws the picture at its own size with `RenderWindow`. Where the picture is larger than the screen, a screen-sized window shows it from the pan position, held to the picture's edges. Where it is smaller, it is centered.
 - Profile Picture draws the active profile's picture with `RenderFitted`, scaled down to fit and centered, never scaled up. Without a picture it shows the profile's name.
@@ -181,7 +181,9 @@ Play Time counts from when the active profile switched in, and starts over when 
 
 The four actions are numbered 58 to 61 in `MacroActionType`: Show Keyboard Screen, Keyboard Screen Mode, Stopwatch and Pan Keyboard Screen Picture. Each fires once and advances, the Dreamcast screen's shape, and sits in both of `EvaluateMacros`' dispatch switches. They queue requests for the service with the macro's slot, at most 64 waiting and none while the feature is off, and the service applies them on its next tick to the screens whose rows feed that slot (`Feeding`, by each row's `UserSetting.MapTo`), the Show Dreamcast Screen macro's rule. A request for the Screen Overlay kind skips that rule ([Macros on an overlay](#macros-on-an-overlay)).
 
-- Show Keyboard Screen carries up to eight frames as base64 PNGs, each fitted to the kind's size when it is added, a frame time of at least 100 ms and a repeat count. The show plays on each screen of that kind in the slot, over its mode, and hands the screen back when it ends.
+A pass takes the requests that wait as it begins (`TakeRequests`) and leaves later ones to the next pass. A macro set to Always can ask hundreds of times a second, and the pictures are decoded on the UI thread, so a pass that ran until the queue was empty would never end. Of several shows waiting for one target, the same kind and slot or the same overlay number, only the last is decoded.
+
+- Show Keyboard Screen carries up to eight frames as base64 PNGs, each fitted to the kind's size when it is added, a frame time of at least 100 ms and a repeat count. `DecodeFrames` and `OverlayFrames` read no more than the first eight entries (`MaxFrames`), and `FramePicture` skips an entry whose picture has a side over 800 pixels (`KeyboardScreenFormats.OverlayFrameSide`), read from its header before anything is decoded. The show plays on each screen of that kind in the slot, over its mode, and hands the screen back when it ends.
 - Keyboard Screen Mode writes the mode of each screen of that kind in the slot to the settings, where it stays.
 - Stopwatch starts, pauses or resets the one stopwatch every screen shares. It keeps its time across engine restarts.
 - Pan Keyboard Screen Picture moves the window of each screen in the slot over its chosen picture by the step, 16 pixels by default, and stops at the picture's edges.
@@ -272,7 +274,7 @@ The right button or one finger drags the window, the grip sizes it, and the left
 
 ### Tests
 
-`PadForge.Tests/ScreenOverlayTests.cs` holds the kind's place and the engine list, the macro editor's overlay choices and ordinals, the requests from any slot and with every window down, held and timed shows, every mode's content, the lightbar slot, the saved choices, picture loading and fitting, zoom, pan limits, the Pan macro and drag, the content view's drawing, the window's styles, arranging, click-through and `KeepOnTop`, opacity, placement, the page's add, remove and load, and the settings and profile round trips.
+`PadForge.Tests/ScreenOverlayTests.cs` holds the kind's place and the engine list, the macro editor's overlay choices and ordinals, the requests from any slot and with every window down, held and timed shows, every mode's content, the lightbar slot, the saved choices, picture loading and fitting, zoom, pan limits, the Pan macro and drag, the content view's drawing, the window's styles, arranging, click-through and `KeepOnTop`, opacity, placement, the page's add, remove and load, the settings and profile round trips, a pass that takes only the requests waiting as it began, the last of several shows for one target, and the bounds on a show's pictures.
 
 ---
 
@@ -291,4 +293,4 @@ No keyboard with a screen, phone with Arx Control or S.T.R.I.K.E. 7 is on the be
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

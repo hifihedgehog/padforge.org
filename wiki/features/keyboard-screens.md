@@ -97,7 +97,7 @@ The ARM64 build of PadForge draws the Logitech screens directly. It cannot drive
 | **Lightbar Color** | The color of the lightbar on the DualShock 4 or DualSense in the lowest slot this screen's row feeds, or in the lowest slot of all when the row feeds none. This is the default. |
 | **Offline Devices** | The mapped devices that are not connected, by the names the Devices page shows, or *All connected* when none is missing. A mapped device is one you plug in, assigned to a controller that exists and is on. |
 
-Text is drawn as large as it fits, on as many lines as its words need, dark on a monochrome screen's backlight and light on a color screen's black. Text too long for the screen at the smallest size ends in an ellipsis. Under Galactic Basic the screens draw their text in Aurebesh. A monochrome screen cuts a picture to black and white at half brightness, and shows a lightbar color's brightness as a dot pattern.
+Text is drawn as large as it fits, on as many lines as its words need, dark on a monochrome screen's backlight and light on a color screen's black. Text too long for the screen at the smallest size ends in an ellipsis, and PadForge lays out no more than the first 1,000 characters of a text. Under Galactic Basic the screens draw their text in Aurebesh. A monochrome screen cuts a picture to black and white at half brightness, and shows a lightbar color's brightness as a dot pattern.
 
 **Lightbar Color** follows the color PadForge sends the controller, whatever sets it: the **Lighting** card in the controller's **Lights & Sound** section, a game or a macro. With two keyboards in two slots, each screen shows its own player's color. Until a color has reached a lightbar, PadForge shows nothing on the screen, and the row's line says it is waiting for one.
 
@@ -127,7 +127,7 @@ A keyboard screen macro reaches the screens whose rows are in the macro's slot, 
 
 | Action | Settings |
 |---|---|
-| **Show Keyboard Screen** | The kind of screen, up to eight pictures, a frame time and a repeat count. The pictures play on each screen of that kind in the slot, over its mode, which returns when they end. |
+| **Show Keyboard Screen** | The kind of screen, up to eight pictures, a frame time and a repeat count. A picture is fitted to the screen as you add it. In a profile file changed by hand, a picture with a side over 800 pixels is skipped. The pictures play on each screen of that kind in the slot, over its mode, which returns when they end. |
 | **Keyboard Screen Mode** | The kind of screen and the mode to switch it to. The mode stays as each screen's setting. |
 | **Stopwatch** | **Start or Pause Stopwatch**, or **Reset Stopwatch**, which stops it at zero. One stopwatch serves every screen. |
 | **Pan Keyboard Screen Picture** | Left, right, up or down, and a step in pixels. Each screen in the slot showing a chosen picture larger than itself moves, and the window stops at the picture's edges. |
@@ -136,4 +136,4 @@ See [Macros](../guides/macros.md) and the technical page, [Keyboard Screens Inte
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
