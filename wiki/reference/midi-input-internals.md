@@ -111,4 +111,4 @@ A vanished endpoint is marked offline, disposed, and has its mapped outputs neut
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

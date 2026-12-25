@@ -95,4 +95,4 @@ See also: [Devices](devices.md), [SDL3 Integration](../reference/sdl3-integratio
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
