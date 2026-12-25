@@ -38,7 +38,7 @@ The colors reach every page, dialog and overlay PadForge draws.
 
 The picture stands behind the top of the page, at its upper right, in a window up to 1176 by 240 pixels at 100 percent display scale, and shrinks with a narrow window. **Home** shows all of it, through the engine card, which turns see-through while a picture is up, as far as its words still read over the picture. Every other page shows the picture's top strip, faded out before the first card.
 
-The pages of the [web controller](../guides/web-controller.md) take the theme's colors the next time a page loads on the phone. The picture stays in PadForge.
+The pages of the [web controller](../guides/web-controller.md) and of [Remote Play](remote-play.md) take the theme's colors the next time a page loads on the phone. The picture stays in PadForge.
 
 In a language that reads right to left, the picture stays at the right as it was drawn, where the page's words begin, and shows at 60 percent so the words stay in front. Windows' high contrast themes stand over every look, **Light** and **Dark** included. Turning one on or off while PadForge runs takes effect at once.
 
@@ -199,4 +199,4 @@ See the technical page, [Themes Internals](../reference/themes-internals.md).
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

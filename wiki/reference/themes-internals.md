@@ -128,7 +128,7 @@ The dialog puts its theme on through `ThemeManager.SetPreview` 120 ms after the 
 
 ## The web controller
 
-`WebControllerServer` hands every served file to `WebThemeSheet.Dress`. Under a theme, `/css/padforge.css` gets a second `:root` rule after it, with `color-scheme` and the colors the sheet names after the app's brushes in its comments, 25 of them, each read from the look in force. A solid color stays solid, laid over the ground. `--ember-glow`, `--ember-dot`, `--cold-dot` and `--veil` are made from the ember, the cold and the ground. Each page's `theme-color` (`#0a0e15`) becomes the ground. Under System, Light and Dark the files go out as they are. The server sends every file with `no-cache`, so a page takes a change at its next load.
+`WebControllerServer` hands every served file to `WebThemeSheet.Dress`. Under a theme, `/css/padforge.css` gets a second `:root` rule after it, with `color-scheme` and the colors the sheet names after the app's brushes in its comments, 25 of them, each read from the look in force. A solid color stays solid, laid over the ground. `--ember-glow`, `--ember-dot`, `--cold-dot` and `--veil` are made from the ember, the cold and the ground. Each page's `theme-color` (`#0a0e15`) becomes the ground. Under System, Light and Dark the files go out as they are. The server sends every file with `no-cache`, so a page takes a change at its next load. Remote Play's page and the answer page come from the same server and are dressed the same way.
 
 ---
 
@@ -146,4 +146,4 @@ The dialog puts its theme on through `ThemeManager.SetPreview` 120 ms after the 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
