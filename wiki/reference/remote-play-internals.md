@@ -223,7 +223,7 @@ A device's pad is a `WebControllerDevice` like any pad of the web controller, wi
 
 `RemotePlaySessions.OpenPad` rules on it. A device with a key needs the key too. A device that is kept and not blocked has its pad also while it neither asks nor watches, unless the user's last word on it was a no or a stop. A new one gets it with the picture. No pad opens while Remote Play is off or paused.
 
-`InputService.GiveWatchersControllers` is **Automatic Virtual Controller**. Each controller of a device that watches gets one turn for each session. When no virtual controller uses it, it gets a new Xbox 360 one. A controller the user takes off its virtual controller stays off until its device starts to watch again. A full list of virtual controllers costs no turn: the controller waits for a free place. Everybody gets a new turn at the end of a profile switch and when the setting is turned on. Nothing takes such a virtual controller away again.
+`InputService.GiveWatchersControllers` is **Automatic Virtual Controller**. Each controller of a device that watches gets one turn for each session. When no virtual controller uses it, it gets a new one of the type Xbox, whose preset is `xbox-series-xs-bt`. A controller the user takes off its virtual controller stays off until its device starts to watch again. A full list of virtual controllers costs no turn: the controller waits for a free place. Everybody gets a new turn at the end of a profile switch and when the setting is turned on. Nothing takes such a virtual controller away again.
 
 ---
 

@@ -36,7 +36,7 @@ The controller page's Copy / Paste / Copy From operations carry every per-device
 - **[Devices](devices.md).** **Use It** on the row of a connected game controller nothing uses, or **New Controller** under **Used By** in a device's panel.
 - **Home's first page.** "More types: Nintendo, Extended, MIDI and VR", while no controller exists. Its three tiles make an Xbox, PlayStation or Keyboard + Mouse controller at once.
 
-A device that starts to watch this PC through [Remote Play](remote-play.md) with a controller nothing uses gets an Xbox 360 controller of its own, with no dialog. **Automatic Virtual Controller**, under **More** on the Remote Play page, turns that off.
+A device that starts to watch this PC through [Remote Play](remote-play.md) with a controller nothing uses gets an Xbox Series X|S controller of its own, with no dialog. **Automatic Virtual Controller**, under **More** on the Remote Play page, turns that off.
 
 ![Add a Controller](../images/add-controller-popup.png)
 

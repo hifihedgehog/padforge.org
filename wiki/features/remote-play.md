@@ -52,7 +52,7 @@ Rumble plays on the connected controller where the browser can reach its motors.
 
 ### The controller on the PC
 
-When a device starts to watch with the pad on its screen or a controller connected, it gets a new Xbox 360 controller on the PC. If it plays on one of your virtual controllers already, it gets none. Games see the new controller at once. A computer that shows the picture alone gets one when you show the pad there or press a button on its controller.
+When a device starts to watch with the pad on its screen or a controller connected, it gets a new Xbox Series X|S controller on the PC. If it plays on one of your virtual controllers already, it gets none. Games see the new controller at once. A computer that shows the picture alone gets one when you show the pad there or press a button on its controller.
 
 The device also has a row on the [Devices](devices.md) page, named **Remote Play: Sam (iPhone)**. There you can put it on another virtual controller, and you can map it like any pad.
 
@@ -376,7 +376,7 @@ Then watch the other PC:
 
 <!-- SCREENSHOT: remote-play-watch-window (The desktop of a second PC in a window of PadForge, with a bar for sound, picture and full screen) -->
 
-The controllers that your PC shares over Remote Link play on the other PC. Each one gets a new Xbox 360 controller there, unless one of its virtual controllers uses it already.
+The controllers that your PC shares over Remote Link play on the other PC. Each one gets a new Xbox Series X|S controller there, unless one of its virtual controllers uses it already.
 
 A Switch 2 controller on Bluetooth waits, and so do [a few others](../devices/supported.md#bluetooth-le) that PadForge connects to by itself when they are in range. One of those can be a neighbor's. Assign it to a virtual controller on the other PC once, on its [Devices](devices.md#used-by) page. After that it plays there at once.
 

@@ -32,7 +32,7 @@ Your PC's screen is on the phone. Leave **Let It Control This PC Too** checked o
 1. Hold the phone sideways and tap the picture once. The sound starts.
 2. Press the small button with a controller on it. The pad goes away, and your fingers reach the whole picture.
 3. Start the game as on a touch screen. A tap is a click, a double tap opens an icon on the desktop.
-4. Press the same button again. The pad is back, and the game sees an Xbox 360 controller.
+4. Press the same button again. The pad is back, and the game sees an Xbox controller.
 
 <!-- SCREENSHOT: remote-play-phone (A phone held sideways that shows a game from the PC with a gamepad drawn over the picture) -->
 

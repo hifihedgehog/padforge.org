@@ -322,6 +322,19 @@ A stick example: trigger the macro on the left stick's Y axis with **Half** and 
 
 Each fire performs the next tap in the **Steps** list and advances. With **Wrap** on, the list restarts after the last step. With it off, firing stops at the end. Imported Steam configs use it for their cycle bindings.
 
+**Steps** is a line of text. A comma stands between two steps, a plus sign between the parts of one step. `K:49,K:50,W:1+M:0` taps the 1 key on the first fire and the 2 key on the second. The third scrolls up one notch and clicks the left button.
+
+| Part | What it does |
+|---|---|
+| `K:49` | Taps a key by its Windows virtual-key number. 48 to 57 are the digits, 65 to 90 the letters. |
+| `M:0` | Clicks a mouse button: 0 left, 1 right, 2 middle, 3 X1, 4 X2. |
+| `W:1` | Scrolls up by that many notches. `W:-1` scrolls down. |
+| `H:1` | Scrolls right by that many notches. `H:-1` scrolls left. |
+| `B:4096` | Presses controller buttons by their XInput number: 4096 is A, 8192 B, 16384 X, 32768 Y. |
+| `A:6:32767` | Moves an axis. 1 and 2 are the left stick's X and Y, 3 and 4 the right stick's, 5 and 6 the left and right trigger. The second number is the position, up to 32767. |
+
+A key and a click go down and up at once. Buttons and axes are held for 50 ms. On an Extended or a Nintendo controller the `B` and `A` parts do nothing.
+
 ### Profile Shortcut
 
 Does what a [profile shortcut](profiles.md) does. The **Profile Shortcut** list picks **Specific Profile**, **Next Profile**, **Previous Profile**, **Show or Hide PadForge** or **Turn Virtual Controllers On or Off**. Specific Profile adds a box for the profile's name, matched without regard to case. A name no profile has does nothing. The action runs once and the macro moves on.
