@@ -65,7 +65,7 @@ The gains also apply to rumble from sound, steering, Constant Force and macros.
 
 ### A DualSense on a virtual DualSense
 
-If the virtual controller is a DualSense to your computer and a real DualSense or DualSense Edge drives it, the game's rumble follows **Overall Gain**, the two motors' gains and the swap, as on any other controller. The redirect of [Trigger Routing](#trigger-routing) does not silence the main motors there.
+If the virtual controller is a DualSense to your computer and a real DualSense or DualSense Edge drives it, the game's rumble follows **Overall Gain**, the two motors' gains, the swap and the redirect of [Trigger Routing](#trigger-routing), as on any other controller.
 
 PadForge's own rumble waits there while the game sends rumble, and for a second and a half after that.
 
