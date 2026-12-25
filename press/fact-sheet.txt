@@ -307,7 +307,7 @@ PICTURES OF PADFORGE EMBEDDED
 
 padforge-embedded/padforge-embedded-one-cable.jpg: Controllers go in, one cable comes out.
   A DualSense and an Xbox controller go into a Raspberry Pi 400. One USB-C cable runs from
-  there to the PC that plays. 3040 x 1300 JPEG. Credit: PadForge.
+  there to the PC that plays. 3120 x 1300 JPEG. Credit: PadForge.
 padforge-embedded/padforge-embedded-page-phone.jpg: The page on a phone. The Pi serves
   this page. The player picks here what the PC should see. 1290 x 2796 JPEG. Credit:
   PadForge.
@@ -316,10 +316,11 @@ padforge-embedded/padforge-embedded-page-mappings.jpg: The page on a computer. A
   1528 JPEG. Credit: PadForge.
 padforge-embedded/padforge-embedded-pi.jpg: PadForge on a Pi. A Raspberry Pi 400 from
   behind. The cable in its USB-C port brings power from the PC and takes the controllers
-  there. 2400 x 1350 JPEG. Credit: PadForge.
-padforge-embedded/padforge-embedded-boards.jpg: The two shapes of a Raspberry Pi. A bare
-  board and a computer in a keyboard. One image is made for the 4 Model B, 400, 5, 500 and
-  500+. 3200 x 1200 JPEG. Credit: PadForge.
+  there. 2816 x 1584 JPEG. Credit: PadForge.
+padforge-embedded/padforge-embedded-boards.jpg: The two shapes of a Raspberry Pi. A
+  Raspberry Pi 5 is a bare board, a Raspberry Pi 400 a computer in a keyboard. One image
+  is made for the 4 Model B, 400, 5, 500 and 500+. It has run on the 400 so far. 3200 x
+  1200 JPEG. Credit: PadForge.
 padforge-embedded/padforge-embedded-tv.jpg: The PC's game on the TV. The PC stands in
   another room and runs PadForge 7. The Pi under the TV shows its picture and takes the
   controller. 3200 x 1600 JPEG. Credit: PadForge.
