@@ -1999,7 +1999,7 @@ Panel lines and gates for the optional device sources. Each line is empty for ev
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `HidHideEnabled` | `bool` | `false` | Hidden via HidHide (driver-level). |
-| `ConsumeInputEnabled` | `bool` | `false` | Mapped inputs consumed via low-level hooks. |
+| `ConsumeInputEnabled` | `bool` | `false` | Consume Mapped Inputs: PadForge's low-level hooks keep the mapped inputs from other programs. On a mouse that is the mapped buttons, movement and wheel turns. A game that reads the mouse directly (Raw Input) still gets them. |
 | `ForceRawJoystickMode` | `bool` | `false` | Bypass SDL gamepad remapping. Read raw joystick indices. |
 | `IsHidHideAvailable` | `bool` | `false` | HidHide installed (controls toggle IsEnabled). |
 | `IsHiddenFromList` | `bool` | `false` | The device stands in the Devices page's Hidden fold rather than in its group (#611), from its record's `HiddenFromList`. The Unmapped Device Overlay leaves it out. The device works as before for its controllers, macros, scripts and recordings. |
@@ -4994,7 +4994,7 @@ Editor VM for one radial / touch menu (#9), backing a row of `PadViewModel.Menus
 
 ### Slot Context
 
-Set on every row by `PadViewModel.ApplyMenuButtonStyle`. The five providers and the two callbacks are internal delegates, not bound properties.
+Set on every row by `PadViewModel.ApplyMenuButtonStyle`. The providers and the two callbacks are internal delegates, not bound properties.
 
 | Member | Type | Description |
 |--------|------|-------------|
@@ -5006,6 +5006,7 @@ Set on every row by `PadViewModel.ApplyMenuButtonStyle`. The five providers and 
 | `InputChoicesProvider` | `Func<IEnumerable<InputChoice>>` | The slot's `SlotAvailableInputs`, for the Custom host's three pickers. |
 | `RowBoundProvider` | `Func<int,int,bool>` | Whether a cell is already bound through a mapping row, which is what the read-only `RowBoundKind` binding kind reports. |
 | `MacroNamesProvider` | `Func<IReadOnlyList<string>>` | The slot's macro names, live, for the #390 macro cells. |
+| `MenusProvider` | `Func<IReadOnlyList<MenuDefinitionEntry>>` | The slot's menus, live, for the cells that open another menu and for the line that names the menu whose cell opens this one (#630). |
 | `LayerChoicesProvider` | `Func<IEnumerable<ShiftLayerInfo>>` | The slot's layer choices (Any Layer, Base, every named layer, every cycle stop) for the #413 layer picker. |
 | `StructureChanged` | `Action` | Raised on a structural edit (enabled, kind, cell count, center cell). The owner forwards it to `MenusStructureChanged`. |
 | `RuntimeEdit` | `Func<Action, bool>` | Routes the `Enabled` write through `InputService.TryEditMenuConfiguration`. A refused edit leaves the value unchanged. |
@@ -5046,7 +5047,7 @@ Set on every row by `PadViewModel.ApplyMenuButtonStyle`. The five providers and 
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `HostOptions` | `IReadOnlyList<MenuHostOption>` | The five built-in host surfaces: `Gamepad LeftStick`, `Gamepad RightStick`, `Touchpad 0`, `Touchpad 1` (labels from `Menu_Host_*` resx, touchpads displayed 1-based as "Touchpad 1" / "Touchpad 2"), and `Custom` for the devices the named surfaces cannot describe (joysticks, wheels, anything not detected as a gamepad). An authored descriptor outside that grammar is appended as its own entry so the selection never silently lies. Never gated on assignment or online state, because imported profiles land on slots with nothing assigned yet. |
+| `HostOptions` | `IReadOnlyList<MenuHostOption>` | The seven built-in host surfaces: `Gamepad LeftStick`, `Gamepad RightStick`, `Gamepad DPad`, `Gamepad Diamond` (the four face buttons), `Touchpad 0`, `Touchpad 1` (labels from `Menu_Host_*` resx, touchpads displayed 1-based as "Touchpad 1" / "Touchpad 2"), and `Custom` for the devices the named surfaces cannot describe (joysticks, wheels, anything not detected as a gamepad). An authored descriptor outside that grammar is appended as its own entry so the selection never silently lies. Never gated on assignment or online state, because imported profiles land on slots with nothing assigned yet. |
 | `SelectedHost` | `MenuHostOption` | Selected host. A new menu starts on the right stick (the `MenuDefinitionEntry.HostDescriptor` default). An empty stored descriptor reads as the first option, the left stick. Selecting a non-touchpad host resets `HostHalf` to 0. |
 | `HostIsTouchpad` | `bool` | Computed from `SelectedHost`. Shows the Pad Half row. |
 | `IsCustomHost` | `bool` | Computed: the Custom host is selected, which swaps in the `CustomX` / `CustomY` / `Click` pickers (`CustomXChoices`, `CustomXSelected`, `CustomXSubtitle`, and their Y and click twins) and their own record buttons. |
@@ -5057,8 +5058,8 @@ Set on every row by `PadViewModel.ApplyMenuButtonStyle`. The five providers and 
 
 | Method | Description |
 |--------|-------------|
-| `TryApplyRecordedHost(string)` | Folds a freeform-recorded descriptor onto a host choice: stick axis and click reads pick the stick, touchpad-family reads pick the pad. Returns false when the recorded input has no host surface (buttons, gyro, keys). |
-| `TryApplyRecorded(MenuRecordTarget, string)` | The same fold aimed at any of the four record targets. |
+| `TryApplyRecordedHost(string)` | Folds a freeform-recorded descriptor onto a host choice: stick axis and click reads pick the stick, touchpad-family reads pick the pad, a D-pad press picks the D-pad and a face button the four face buttons. Any other axis picks Custom Axes and becomes Steer X. Returns false when the recorded input has no host surface (gyro, keys, the other buttons). |
+| `TryApplyRecorded(MenuRecordTarget, string)` | The same fold aimed at any record target. The X and Y of Custom Axes take an analog input only. Click and the three hotbar controls refuse one. |
 | `PrepareRecord(MenuRecordTarget)` | Aims the next recording at one target. |
 
 ### Overlay geometry
@@ -5076,7 +5077,7 @@ Set on every row by `PadViewModel.ApplyMenuButtonStyle`. The five providers and 
 |--------|------|-------------|
 | `Cells` | `ObservableCollection<MenuCellItem>` | One row per visible cell position: grid 0..N−1, radial (optional center 0 +) ring 1..N. |
 | `RebuildCells()` | internal | Rebuilds the rows for the current shape. Existing item entries keep their data. Out-of-range entries (a shrunken ring's tail, a removed center) are pruned from the definition so exports and the overlay agree with the editor. |
-| `EnsureItem(int)` / `DropItemIfEmpty(...)` | internal | Write-through for a cell edit: materializes the `MenuItemDefinition` on first use, drops it again when the label and both bindings are cleared. |
+| `EnsureItem(int)` / `DropItemIfEmpty(...)` | internal | Write-through for a cell edit: materializes the `MenuItemDefinition` on first use, drops it again when the label, the icon and every binding are cleared. |
 
 **Per-row resets** (canon: every setting row has one): `ResetHostCommand` (right stick, whole pad, custom descriptors cleared), `ResetHostHalfCommand` (whole pad), `ResetStyleCommand` (Radial), `ResetFireCommand` (On Click), `ResetGeometryCommand` (50/50, scale 100%, opacity 90%, labels on), `ResetDeadzoneCommand` (the style's `DefaultEngageDeadzonePercent`: 25, 50 for a Keyboard, 61 for a Hotbar), plus `ResetCustomXCommand` / `ResetCustomYCommand` / `ResetClickCommand` for the Custom host's three inputs.
 
@@ -5225,7 +5226,8 @@ One row of the Keyboard Controls card, the Opens With row or one control.
 | `AddCellCommand` | `RelayCommand` | - | Add Cell: one more cell at the end, open. Cells come and go at the end alone: a cell's number is what a mapping or a macro names it by ("Menu 1 Item 3"), so no cell changes its number. |
 | `RemoveLastCellCommand` | `RelayCommand` | - | Remove: the last cell leaves the menu. What it held stays with the menu out of reach, as a cell past a smaller shape's reach does (RebuildCells), and comes back with the cell. |
 | `RaiseChanged` | method (internal) | - | Marks the menu edited (`OnEdited`), from outside the item. |
-| `RefreshCellsAfterExternalEdit` | method (internal) | - | Re-raises every cell row's bindings after an external mutation of the underlying items (#390: the macro-rename retag). The cell refresh raises the same property set a culture change does, which covers every picker. |
+| `RefreshCellsAfterExternalEdit` | method (internal) | - | Re-raises every cell row's bindings after an external mutation of the underlying items (#390: the macro-rename retag) or of the slot's menus (#630). The cell refresh raises the same property set a culture change does, which covers every picker. |
+| `RefreshOpenerLine` | method (internal) | - | Re-reads the line under an empty Opens With and the tooltip of Steer With after any menu of the slot changed, since another menu's cell can answer both (#630). |
 
 ### MenuCellItem
 
@@ -5889,7 +5891,7 @@ Transient runtime state set by `MacroActionType.LightbarColor`. Not persisted (`
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `PeripheralLightingEnabled` | `bool` | `false` | The Lighting group's Control This Device’s Lighting switch (`DeviceSlotConfig.cs` line 1011). On, this virtual controller lights a mouse or keyboard with the modes above, and the slot's effects dispatcher holds a lighting claim on the device. Off, the dispatcher releases this slot's claim, so the color comes from another virtual controller that lights the device, a vendor row, another device of its kind on a shared path, or the device's own software. A Set Chroma Color macro on this virtual controller still paints a Razer device. Off by default, so assigning a keyboard for its keys never repaints it. The vendor lighting rows and the unit rows ignore it, since lighting is all they carry. A change re-checks the dispatcher's animation timer. |
-| `PeripheralClaimLevel` | `PeripheralClaimLevel` | `Colors` | The Lighting group's Lighting Hold under that switch, for the same (virtual controller, device) pair: how firmly this controller may hold the device while it lights it. `Colors` (0) takes the colors alone, `Power` (1) the device's lighting power too, so it stops dimming its lights by itself, and `HostMode` (2) its on-board memory mode as well, so the profile saved on the device does not apply while it is lit. The number is the hold a lighting claim carries (`PeripheralOutputs.SetLighting`) and the option's place in the picker, so a member is appended and never renumbered. The saved form is the name. A value the enum does not name leaves the property as it was. Only a device that offers a hold shows the picker, and a worker holds a device at no more than it offers. A vendor row and a unit row ask for colors alone |
+| `PeripheralClaimLevel` | `PeripheralClaimLevel` | `Colors` | The Lighting group's Lighting Hold under that switch, for the same (virtual controller, device) pair: how firmly this controller may hold the device while it lights it. `Colors` (0) takes the colors alone, `Power` (1) the device's lighting power too, so it stops dimming its lights by itself, and `HostMode` (2) its on-board memory mode as well, so the profile saved on the device does not apply while it is lit. The number is the hold a lighting claim carries (`PeripheralOutputs.SetLighting`) and the option's place in the picker, so a member is appended and never renumbered. The saved form is the name. A value the enum does not name leaves the property as it was. Only a device that offers a hold shows the picker, and a worker holds a device at no more than it offers. A vendor row and a unit row ask for colors alone. |
 
 `ResetPeripheralLightingEnabledCommand` turns the switch back off, and `ResetPeripheralClaimLevelCommand` puts the hold back at `Colors`. `PeripheralLightingClaim(out level)` reads the switch and the hold together from one field, for the dispatcher, whose pass can run on its timer's thread while a load writes the two one after the other.
 
@@ -6248,4 +6250,4 @@ One PadForge PC discovered on the LAN (#138), shown in the "Nearby PCs" list. Im
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
