@@ -249,11 +249,11 @@ Where Windows MIDI Services does not run (Windows 10, Windows 11 before 24H2, Le
 
 **A macro keeps firing after the trigger is released, or runs with no trigger at all.**
 
-1. A macro set to **Always** fires every frame while the slot is active. No trigger required. That is its design.
+1. A macro set to **Always** runs over and over with no trigger. That is its design.
 2. A macro set to **Toggle** latches: the first press turns the actions on, and holds and repeats stay active until the second press. Tap the trigger again to release it.
 3. Turn off the macro's **Enabled** switch to stop it.
 4. Delete the macro if it is no longer needed.
-5. Turn the controller off (the state pill on its Home card) to stop all its macros.
+5. Turning the controller off does not stop its macros while another controller is in use. Turn off the macros themselves.
 
 ---
 
@@ -887,7 +887,7 @@ If PadForge has not crashed there is no `crash.log`, and that is normal.
 | Steam conflict | Disable Steam Input or close Steam |
 | Macro doesn't fire | All triggers simultaneous, check threshold, mode, and Layer |
 | Mouse macro not working | Check axis source, adjust sensitivity |
-| Macro won't stop | A Toggle macro releases on the second press. Otherwise disable the macro or turn the controller off |
+| Macro won't stop | A Toggle macro releases on the second press. Otherwise turn off the macro's **Enabled** switch |
 | Keyboard+Mouse not working | Check the controller's type, add mappings |
 | Mouse buttons not registering | Record the button on a mapping row |
 | Stick drift after deadzone | Calibrate Center on the Sticks card |
