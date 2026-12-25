@@ -22,6 +22,12 @@ extra:
     alt: A small computer on a dark desk, one glowing cable running from it to a PC. PadForge on a Pi. Nothing on your PC.
   product_name: Embedded
   search_placeholder: Search the Embedded docs
+  # The lines of mkdocs-base.yml without the one on the Sonic theme, which no
+  # picture of these pages shows.
+  fine_print:
+    - PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Powered by <a href="https://hidmaestro.org">HIDMaestro</a>.
+    - Raspberry Pi is a trademark of Raspberry Pi Ltd.
+    - All other product names belong to their owners. They say what PadForge works with.
   repository: https://github.com/hifihedgehog/PadForge-Embedded
 
 nav:

@@ -10,7 +10,7 @@
 
     This PC’s screen and sound on a phone, a tablet or another computer, played from there.
 
-- ![](../images/pad-lighting.png){ crop="17 44 40" draw="900" }
+- ![](../images/pad-lighting.png){ crop="18.4 45.5 34.4" draw="900" }
 
     **[Lighting](lighting.md)**
 

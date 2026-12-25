@@ -10,7 +10,7 @@
 
     Every controller, wheel, stick, keyboard and mouse PadForge knows by name, grouped by family.
 
-- <img src="/assets/embedded/boards.jpg" alt="">
+- <img class="pf-whole" src="/assets/embedded/boards.jpg" alt="">
 
     **[Raspberry Pi Boards](raspberry-pi.md)**
 

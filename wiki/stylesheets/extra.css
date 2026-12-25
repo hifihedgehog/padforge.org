@@ -307,7 +307,7 @@ a.pf-switch__part:hover { color: var(--pf-text-1); }
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    width: 11.5rem;
+    width: 12.4rem;
     height: 1.75rem;
     box-sizing: border-box;
     padding: 0 0.4rem 0 0.6rem;
@@ -318,7 +318,7 @@ a.pf-switch__part:hover { color: var(--pf-text-1); }
     font-size: 0.65rem;
   }
   .md-header__button.pf-search-pill:hover { border-color: var(--pf-text-3); color: var(--pf-text-2); }
-  .pf-search-pill__text { flex: 1; }
+  .pf-search-pill__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
   .pf-search-pill svg { width: 0.85rem; height: 0.85rem; }
 }
 @media screen and (max-width: 59.984375em) {
@@ -748,6 +748,8 @@ a.pf-switch__part:hover { color: var(--pf-text-1); }
 /* ---- Code: a card, the code face kept ---- */
 
 .md-typeset code { font-size: 0.86em; border-radius: 5px; padding: 0.1em 0.35em; }
+/* Joints where a long name may break: a phone needs them, a wide page does not. */
+@media screen and (min-width: 45em) { .md-typeset code wbr { display: none; } }
 .md-typeset pre { margin: 1.2em 0; line-height: 1.55; }
 .md-typeset pre > code {
   font-size: 0.7rem;
@@ -787,9 +789,11 @@ a.pf-switch__part:hover { color: var(--pf-text-1); }
 .md-typeset .pf-table--3 td:first-child { width: 24%; }
 .md-typeset .pf-table--4, .md-typeset .pf-table--5 { min-width: 30rem; }
 .md-typeset .pf-table--many { min-width: 38rem; }
+.md-typeset .pf-table--short td:first-child { white-space: nowrap; }
 @media screen and (max-width: 44.984375em) {
   .md-typeset .pf-table-frame { margin-right: -0.8rem; }
-  .md-typeset .pf-table { min-width: 22rem; }
+  .md-typeset .pf-table--3 { min-width: 23rem; }
+  .md-typeset .pf-table--2.pf-table--short td:first-child { white-space: normal; }
   .md-typeset .pf-table th:last-child, .md-typeset .pf-table td:last-child { padding-right: 0.8rem; }
 }
 /* More to the right than the frame shows. */
@@ -883,7 +887,7 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
 /* ---- Cards: a picture, a name that is the link, one line ---- */
 
 .md-typeset .pf-cards { max-width: none; margin: 1.2rem 0 2.6rem; }
-.md-typeset .pf-cards > :is(ul, ol) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
+.md-typeset .pf-cards > :is(ul, ol) { display: grid; gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
 .md-typeset .pf-cards > :is(ul, ol) > li {
   position: relative;
   display: flex;
@@ -898,7 +902,7 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
 }
 .md-typeset .pf-cards li:hover { background: var(--pf-card-lift); border-color: var(--pf-line); }
 .md-typeset .pf-cards li > p { margin: 0; font-size: 0.72rem; line-height: 1.5; color: var(--pf-text-2); text-wrap: pretty; }
-.md-typeset .pf-cards strong { display: block; margin-bottom: 0.2rem; font-family: var(--pf-display); font-size: 0.85rem; line-height: 1.3; }
+.md-typeset .pf-cards strong { display: block; margin-bottom: 0.2rem; font-family: var(--pf-display); font-size: 0.85rem; line-height: 1.3; text-wrap: balance; }
 /* The whole card is the link. */
 .md-typeset .pf-cards strong a { color: var(--pf-text-1); text-decoration: none; }
 .md-typeset .pf-cards strong a::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: 13px; }
@@ -906,12 +910,19 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
 .md-typeset .pf-cards strong a:focus-visible::after { outline: 2px solid var(--pf-cold); outline-offset: -2px; }
 
 /* Large ones, for the main tasks. */
-.md-typeset .pf-cards--large > :is(ul, ol) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.1rem; }
+.md-typeset .pf-cards--large > :is(ul, ol) { gap: 1.1rem; }
 .md-typeset .pf-cards--large > :is(ul, ol) > li { padding: 1rem 1.2rem 1.2rem; border-radius: 16px; }
 .md-typeset .pf-cards--large strong { font-size: 1rem; }
 .md-typeset .pf-cards--large strong a::after { border-radius: 15px; }
 .md-typeset .pf-cards--large li > p { font-size: 0.75rem; }
-.md-typeset .pf-cards--two > :is(ul, ol) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+/* Three in a row, four as two and two or in one row, one below the other on
+   a phone. */
+@media screen and (min-width: 40em) { .md-typeset .pf-cards > :is(ul, ol) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media screen and (min-width: 60em) {
+  .md-typeset .pf-cards:not(.pf-cards--two) > :is(ul, ol) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md-typeset .pf-cards--large > :is(ul, ol):has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (min-width: 76.25em) { .md-typeset .pf-cards:not(.pf-cards--large) > :is(ul, ol):has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* The picture of a card: a cut of the program, or a render, whose ground is
    the darkest of the site. */
@@ -923,16 +934,18 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
 /* A row of controllers. */
 .md-typeset .pf-lineup { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 0.4rem 1rem; box-sizing: border-box; height: 100%; padding: 0.9rem 1.4rem; background: radial-gradient(90% 90% at 50% 40%, #18202e, #0a0e15); }
 .md-typeset .pf-lineup picture { min-height: 0; }
-.md-typeset .pf-lineup img { object-fit: contain; }
+.md-typeset .pf-lineup img, .md-typeset .pf-card-picture .pf-whole { object-fit: contain; }
+.md-typeset .pf-lineup--one { display: block; padding: 1rem 2rem; }
 /* A phone held sideways, with the pad of Remote Play over the game. */
 .md-typeset .pf-phone { position: relative; display: block; box-sizing: border-box; width: 84%; aspect-ratio: 2.06; margin: 11.5% auto 0; padding: 1.3%; border-radius: 7.4% / 15.2%; background: #000; box-shadow: 0 0 0 1px #3a475a, 0 1rem 2rem -0.4rem #000; }
 .md-typeset .pf-phone img { border-radius: 6% / 12.6%; }
 .md-typeset .pf-phone::after { content: ""; position: absolute; inset: 2.7% 1.3%; background: url("../assets/images/touch-pad.svg") center / 100% 100% no-repeat; }
 .md-typeset .pf-card-picture:has(.pf-phone) { background: radial-gradient(90% 90% at 50% 40%, #212c3d, #0a0e15); }
-/* Steps: the picture carries the number. */
-.md-typeset .pf-cards--steps > ol { counter-reset: step; }
-.md-typeset .pf-cards--steps > ol > li { counter-increment: step; }
-.md-typeset .pf-cards--steps > ol > li::before { content: counter(step); z-index: 1; left: 0.7rem; top: 0.7rem; width: 1.6rem; height: 1.6rem; border-color: rgba(238, 242, 247, 0.28); background: rgba(10, 14, 21, 0.78); color: #eef2f7; font-size: 0.8rem; line-height: calc(1.6rem - 2px); }
+/* Steps: the name carries the number. */
+.md-typeset .pf-steps { counter-reset: step; }
+.md-typeset .pf-steps > li { counter-increment: step; }
+.md-typeset .pf-steps strong { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem; }
+.md-typeset .pf-steps strong::before { content: counter(step); flex: none; width: 1.25rem; box-sizing: border-box; border: 1px solid var(--pf-line); border-radius: 999px; background: var(--pf-raised); font-size: 0.7rem; line-height: calc(1.25rem - 2px); text-align: center; font-variant-numeric: tabular-nums; }
 
 /* ---- The first page of a section: groups of pages, their name beside them ---- */
 
@@ -959,11 +972,11 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
    into it, on the light one the whole head is a dark panel. */
 .md-typeset .pf-hero { position: relative; display: flex; flex-direction: column; justify-content: center; max-width: none; min-height: 23rem; margin: 0; padding: 1.6rem 0; }
 .md-typeset .pf-hero > * { position: relative; }
-.md-typeset .pf-hero h1 { max-width: 13em; margin: 0 0 0.9rem; font-size: clamp(2rem, 1.1rem + 3.1vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; }
+.md-typeset .pf-hero h1 { max-width: 9.6em; margin: 0 0 0.9rem; font-size: clamp(2rem, 1.1rem + 2.6vw, 2.9rem); line-height: 1.04; letter-spacing: -0.03em; }
 .md-typeset .pf-hero .pf-lede { max-width: 25rem; margin: 0 0 1.6rem; }
 .md-typeset .pf-hero p:has(.md-button) { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; }
 .md-typeset .pf-hero .headerlink { display: none; }
-.md-typeset .pf-hero .pf-hero__picture { order: 1; position: absolute; inset: 0 0 0 auto; width: 62%; margin: 0; pointer-events: none; }
+.md-typeset .pf-hero .pf-hero__picture { order: 1; position: absolute; inset: 0 -4% 0 auto; width: 60%; margin: 0; pointer-events: none; }
 .md-typeset .pf-hero > :not(.pf-hero__picture) { z-index: 1; }
 .md-typeset .pf-hero__picture picture, .md-typeset .pf-hero__picture img { display: block; width: 100%; height: 100%; margin: 0; }
 .md-typeset .pf-hero__picture img { object-fit: contain; object-position: 100% 50%; }
@@ -986,10 +999,14 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
   .md-typeset .pf-hero .pf-hero__picture { position: static; width: auto; margin: 0.6rem calc(50% - 50vw) 0; }
   [data-md-color-scheme="default"] .md-typeset .pf-hero { min-height: 0; margin-top: 1rem; padding: 1.8rem 1.4rem 0.6rem; border-radius: 16px; }
   [data-md-color-scheme="default"] .md-typeset .pf-hero .pf-hero__picture { margin: 0.6rem -1.4rem 0; }
+  /* The subject stands at the right of the frame, so the empty left goes. */
+  .md-typeset .pf-hero__picture--wide img { aspect-ratio: 1.24; }
+  .md-typeset .pf-hero .pf-hero__picture--wide { margin-top: -1.4rem; }
+  [data-md-color-scheme="default"] .md-typeset .pf-hero .pf-hero__picture--wide { margin: -1.4rem -1.4rem -0.6rem; }
 }
 
 /* The way to the other product, at the end of a front page. */
-.md-typeset .pf-other { position: relative; display: flex; flex-direction: column; justify-content: center; max-width: none; min-height: 13rem; box-sizing: border-box; margin: 2.6rem 0 0; padding: 2rem 2.4rem; border-radius: 16px; border: 1px solid var(--pf-card-edge); background: #0a0e15; color: #a9b4c4; overflow: hidden; }
+.md-typeset .pf-other { position: relative; display: flex; flex-direction: column; justify-content: center; max-width: none; min-height: 15rem; box-sizing: border-box; margin: 2.6rem 0 0; padding: 2rem 2.4rem; border-radius: 16px; border: 1px solid var(--pf-card-edge); background: #0a0e15; color: #a9b4c4; overflow: hidden; }
 .md-typeset .pf-other > * { position: relative; }
 .md-typeset .pf-other > :not(.pf-hero__picture) { z-index: 1; }
 .md-typeset .pf-other h2 { margin: 0 0 0.4rem; color: #eef2f7; }
@@ -999,10 +1016,11 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
 .md-typeset .pf-other .md-button { background: #18202e; border-color: #2a3546; color: #eef2f7; }
 .md-typeset .pf-other .md-button:hover { background: #212c3d; }
 .md-typeset .pf-other .pf-hero__picture { position: absolute; inset: 0 0 0 auto; width: 70%; margin: 0; pointer-events: none; }
-.md-typeset .pf-other .pf-hero__picture img { object-fit: cover; object-position: 100% 60%; }
+.md-typeset .pf-other .pf-hero__picture--wide img { object-position: 100% 84%; }
 @media screen and (max-width: 59.984375em) {
   .md-typeset .pf-other { padding: 1.4rem 1.2rem 0; }
   .md-typeset .pf-other .pf-hero__picture { order: 1; position: static; width: auto; margin: 0.4rem -1.2rem 0; }
+  .md-typeset .pf-other .pf-hero__picture--wide { margin-top: -2.8rem; }
 }
 
 /* ---- The foot of an article ---- */

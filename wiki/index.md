@@ -37,13 +37,13 @@ title: Home
 
     The PC’s screen and sound in the phone’s browser, played with touch, keys or a controller.
 
-- ![](images/import-preview.png){ crop="28 15 44" draw="1000" }
+- ![](images/import-preview.png){ crop="30.1 19.4 39.8" draw="1000" }
 
     **[Bring your setup](guides/profile-import.md)**
 
     Open a reWASD, DS4Windows or DSX file and see what comes across before you import it.
 
-- ![](images/pad-gyro.png){ crop="17 20 42" draw="1000" }
+- ![](images/pad-gyro.png){ crop="17.5 23.5 40" draw="1000" }
 
     **[Aim by moving the controller](guides/gyro.md)**
 
@@ -91,9 +91,9 @@ title: Home
 
 ## PadForge Embedded
 
-PadForge on a Pi. Nothing on your PC. It has documentation of its own.
+PadForge on a Pi. Nothing on your PC.
 
-[Open it](https://padforge.org/docs/embedded/){ .md-button }
+[Go to its documentation](https://padforge.org/docs/embedded/){ .md-button }
 
 <img class="pf-hero__picture pf-hero__picture--wide" src="/assets/embedded/hero.jpg" alt="">
 

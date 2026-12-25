@@ -2,7 +2,7 @@
 
 *Most controllers need no setup: plug in, assign to a virtual controller, play. These pages are for the families with extra steps or extra abilities.*
 
-<div class="pf-cards pf-cards--large pf-cards--wide" markdown>
+<div class="pf-cards pf-cards--large pf-cards--two" markdown>
 
 - <span class="pf-lineup"><img src="/assets/wall/dualsense-white.webp" alt=""><img src="/assets/wall/xbox-carbon.webp" alt=""><img src="/assets/wall/switch2pro.webp" alt=""><img src="/assets/wall/steamcontroller2026.webp" alt=""></span>
 
@@ -10,13 +10,15 @@
 
     Every controller, wheel, stick, keyboard and mouse PadForge knows by name, grouped by family.
 
+- <span class="pf-lineup pf-lineup--one"><img src="/assets/wall/ds3.webp" alt=""></span>
+
+    **[DualShock 3](dualshock-3.md)**
+
+    One pairing step over USB, and it works over Bluetooth from then on.
+
 </div>
 
 <div class="pf-cards" markdown>
-
-- **[DualShock 3](dualshock-3.md)**
-
-    One pairing step over USB, and it works over Bluetooth from then on.
 
 - **[PlayStation Move](ps-move.md)**
 

@@ -17,6 +17,7 @@ on the way:
                  alt text as the caption, two small sizes beside the original,
                  its size stated, and a link that opens the original.
   tables         Get a frame that scrolls and a class with their column count.
+  long code      A long name in code may break at its joints on a phone.
   callouts       A quote that starts with a bold "Tip:", "Note:",
                  "Important:" or "Warning:" becomes a callout.
   diagrams       A mermaid block shows its drawing from tools/diagrams.
@@ -291,7 +292,7 @@ def on_page_markdown(markdown, page, config, files):
     # sections has no list, so its contents stand there (extra.css).
     if "hide" not in page.meta:
         if page.is_homepage:
-            page.meta["hide"] = ["navigation", "toc"]
+            page.meta["hide"] = ["navigation", "toc", "footer"]
         elif src.endswith("index.md"):
             page.meta["hide"] = ["toc"]
         elif page.parent is None:
@@ -323,6 +324,7 @@ def on_page_content(html, page, config, files):
     _links(soup, page)
     _quotes(soup)
     _contents(soup, page)
+    _long_code(soup)
     html = soup.decode(formatter="minimal")
     return DRAWING.sub(lambda match: (DIAGRAMS / (match.group(1) + ".svg")).read_text(encoding="utf-8").strip(), html)
 
@@ -515,6 +517,10 @@ def _callouts(soup):
         quote.insert(0, title)
 
 
+# The names of rows no longer than this stay on one line.
+SHORT_NAME = 22
+
+
 def _tables(soup):
     for table in soup.find_all("table"):
         if table.get("class"):
@@ -522,7 +528,35 @@ def _tables(soup):
         row = table.find("tr")
         columns = len(row.find_all(["th", "td"], recursive=False)) if row else 0
         table["class"] = ["pf-table", "pf-table--%s" % (columns if columns < 6 else "many")]
+        names = [_text(cell) for cell in (r.find("td") for r in table.find_all("tr")) if cell is not None]
+        if names and max(map(len, names)) <= SHORT_NAME:
+            table["class"].append("pf-table--short")
         table.wrap(soup.new_tag("div", attrs={"class": "pf-table-frame"}))
+
+
+# From this length on a name in code may break, behind a point, a slash or a
+# line, and between its words where a part is still that long. A column of a
+# table is narrower than a line of text.
+LONG_CODE, LONG_IN_TABLE = 24, 14
+JOINTS = re.compile(r"(?<=[/\\._:])(?=[^/\\._:])(?!\w{1,4}$)")
+HUMPS = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
+
+
+def _long_code(soup):
+    """Where a long name may break. Only a phone uses it (extra.css)."""
+    for code in soup.find_all("code"):
+        name = code.string
+        limit = LONG_IN_TABLE if code.find_parent("table") else LONG_CODE
+        if name is None or len(name) < limit or re.search(r"\s", name) or code.find_parent(["pre", "h1", "h2", "h3", "h4", "h5", "h6"]):
+            continue
+        parts = []
+        for part in JOINTS.split(name):
+            parts += HUMPS.split(part) if len(part) >= LONG_CODE else [part]
+        code.clear()
+        for at, part in enumerate(parts):
+            if at:
+                code.append(soup.new_tag("wbr"))
+            code.append(NavigableString(part))
 
 
 # A drawing goes in as it is written, after the page: an HTML parser would
@@ -735,6 +769,8 @@ def _cards(soup, page, files):
             else:
                 picture.wrap(soup.new_tag("div", attrs={"class": kind}))
     for grid in soup.select("div.pf-cards"):
+        for steps in grid.find_all("ol", recursive=False):
+            steps["class"] = ["pf-steps"]
         for item in grid.select("ul > li, ol > li"):
             # The picture leaves its paragraph, so the card is picture, title,
             # line, whatever blank lines the page has between them. It may be

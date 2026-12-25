@@ -10,7 +10,7 @@
 
     The screen and sound of a PC that runs PadForge, played with the controllers on the Pi.
 
-- <img src="/assets/embedded/cable-on.jpg" alt="">
+- <img class="pf-whole" src="/assets/embedded/cable-on.jpg" alt="">
 
     **[Several controllers on one cable](several-controllers.md)**
 

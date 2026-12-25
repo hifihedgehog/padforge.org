@@ -37,7 +37,7 @@ title: Home
 
     The screen and sound of a PC that runs PadForge, played with the controllers on the Pi.
 
-- <img src="/assets/embedded/cable-on.jpg" alt="">
+- <img class="pf-whole" src="/assets/embedded/cable-on.jpg" alt="">
 
     **[Put several controllers on one cable](guides/several-controllers.md)**
 
@@ -91,9 +91,9 @@ title: Home
 
 ## PadForge for Windows
 
-PadForge on the PC you play on. It has documentation of its own.
+PadForge on the PC you play on, with every driver and every feature.
 
-[Open it](https://padforge.org/docs/){ .md-button }
+[Go to its documentation](https://padforge.org/docs/){ .md-button }
 
 <img class="pf-hero__picture" src="/assets/hero/seam.jpg" alt="">
 
