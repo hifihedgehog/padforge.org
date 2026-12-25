@@ -5487,7 +5487,7 @@ Measures the stick's real physical boundary by sweeping the rim, then reshapes i
 |----------|------|---------|-------------|
 | `BoundaryMap` | `string` | `""` | Serialized measured boundary (StickBoundary format). Empty = uncalibrated, no reshaping. The setter rebuilds the radar overlay and circularity readout. |
 | `HasBoundaryCalibration` | `bool` | - | Computed: `BoundaryMap` is non-empty. |
-| `SupportsBoundaryCalibration` | `bool` | - | Set at construction. True for the Xbox/PlayStation two-stick grid and Extended primary sticks 0/1. False for KBM pseudo-sticks and Extended custom sticks 2+. A KBM slot draws no outline and its live view reshapes nothing, also while `BoundaryMap` holds a map from another controller type. |
+| `SupportsBoundaryCalibration` | `bool` | - | Set at construction. True for the Xbox/PlayStation two-stick grid and Extended primary sticks 0/1. False for KBM pseudo-sticks and Extended custom sticks 2+. A KBM slot draws no outline and its live view reshapes nothing, also while `BoundaryMap` holds a map that Copy From brought along. |
 | `IsCalibratingBoundary` | `bool` | `false` | A boundary sweep is in progress. Notifies `BoundaryButtonText`. |
 | `BoundarySectorsRemaining` | `int` | `0` | Live count of rim sectors still uncovered during a sweep. Notifies `BoundaryButtonText`. |
 | `BoundaryButtonText` | `string` | - | Computed button caption: Calibrate / Recalibrate idle prompt, the `"N sectors left"` countdown, or the second-lap prompt. |

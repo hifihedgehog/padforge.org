@@ -266,7 +266,7 @@ A circular preview next to the sliders shows the stick in real time.
 - **OUT dot.** The fully processed position, in ember. The gap between RAW and OUT is what your settings do.
 - **Numbers.** Each dot has its two axes in units and in percent. The two count the vertical axis in opposite directions: a push up takes RAW to 0% and OUT to 100%.
 - **Deadzone region.** Shaded shape in the center matching the selected geometry (circle, cross, or wedges).
-- **Measured boundary.** After you run Calibrate Boundary, the mapped edge draws as an outline. The gap between it and the outer ring is what the reshape corrects. A Keyboard + Mouse slot has no boundary calibration and draws no outline, also when you measured the stick on another controller type. The measurement stays saved for that type.
+- **Measured boundary.** After you run Calibrate Boundary, the mapped edge draws as an outline. The gap between it and the outer ring is what the reshape corrects. A Keyboard + Mouse slot has no boundary calibration and draws no outline, also when **Copy From** brought one along from a gamepad.
 
 On an Xbox or a PlayStation controller each card shows the picked device's own stick on that side, not what the mappings send. With swapped sticks, a wheel or a joystick, look at the picture of the controller instead. On a Keyboard + Mouse slot the cards show what the mappings send. The **Scroll Wheel** card has scrolling sideways on its horizontal axis and scrolling up and down on its vertical one.
 
