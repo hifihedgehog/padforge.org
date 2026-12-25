@@ -323,9 +323,9 @@ padforge-embedded/padforge-embedded-one-cable.jpg: Controllers go in, one cable 
 padforge-embedded/padforge-embedded-page-phone.jpg: The page on a phone. The Pi serves
   this page. The player picks here what the PC should see. 1290 x 2796 JPEG. Credit:
   PadForge.
-padforge-embedded/padforge-embedded-page-mappings.jpg: The page on a computer. A
-  controller with its picture, its mappings and the choice of what the PC sees. 2560 x
-  1528 JPEG. Credit: PadForge.
+padforge-embedded/padforge-embedded-page-mappings.jpg: The page on a computer. The page of
+  one controller. Its picture lights up what is pressed, and Preset picks what the PC
+  sees. 2880 x 1800 JPEG. Credit: PadForge.
 padforge-embedded/padforge-embedded-pi.jpg: PadForge on a Pi. A Raspberry Pi 400 from
   behind. The cable in its USB-C port brings power from the PC and takes the controllers
   there. 2816 x 1584 JPEG. Credit: PadForge.
