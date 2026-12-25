@@ -183,7 +183,7 @@ The page's switch is **Listen for Game Telemetry**. It listens only while the en
 
 ### Twitch Chat
 
-The page's switch is **Read Twitch Chat**. It reads only while the engine runs. The settings are **Channel**, **Who Approves !claim** (**Only You**, **You and Your Moderators**, or **You, Your Moderators or Two Other Viewers**) and **Words Viewers Can Type** with **Manage Chat Commands**. **While You Are Live** holds **Pause** / **Resume**, **Skip**, **Clear Line** and **End Claim**, with the line "Viewers take turns with !claim and skip a command with !skip. The newest 20 commands wait in line, and a command plays for at most 10 seconds." **Picture for Your Broadcast** gives the address to add to OBS while the Web Controller's plain HTTP address runs. See [Twitch Chat](twitch-chat.md).
+The page's switch is **Read Twitch Chat**. It reads only while the engine runs. The settings are **Channel**, **Who Approves !claim** (**Only You**, **You and Your Moderators**, or **You, Your Moderators or Two Other Viewers**) and **Words Viewers Can Type** with **Manage Chat Commands**. **While You Are Live** holds **Pause** / **Resume**, **Skip**, **Clear Line** and **End Claim**, with the line "Viewers take turns with !claim and skip a command with !skip. The newest 20 commands wait in line, and a command runs for at most 10 seconds." **Picture for Your Broadcast** gives the address to add to OBS while the Web Controller's plain HTTP address runs. See [Twitch Chat](twitch-chat.md).
 
 ### Remote Link
 

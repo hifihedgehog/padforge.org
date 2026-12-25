@@ -517,7 +517,7 @@ You can whitelist more apps in [Settings](settings.md) so they can still see hid
 
 Keeps only the inputs you [mapped](mappings.md) to a virtual controller away from other programs: keys, mouse buttons, the mouse's movement and its wheel. Everything else passes through, so unmapped keys still type. No driver needed. Windows low-level input hooks handle it. The switch shows only for keyboards and mice.
 
-A mouse whose movement you mapped no longer moves the pointer. With one axis mapped, the pointer still moves along the other. A wheel is held back in the direction you mapped. While a window of PadForge's is in front, movement and wheel go to Windows, so you can turn the switch off with that mouse. The pointer also moves while the engine is stopped, and while a mapping reads **Mouse Position X** or **Mouse Position Y**.
+A mouse whose movement you mapped no longer moves the pointer. With one axis mapped, the pointer still moves along the other. A wheel is held back in the direction you mapped. While a window of PadForge's is in front, movement and wheel go to Windows, so you can turn the switch off with that mouse. The pointer also moves while the engine is stopped, and while a mapping reads **Mouse Position X** or **Mouse Position Y**. A controller that is switched off holds nothing back for its mappings.
 
 A game that reads the mouse directly still gets its movement, wheel and clicks. A USB mouse can be taken away from Windows with [Use Only in PadForge](#use-only-in-padforge). A consumed key reaches no program.
 

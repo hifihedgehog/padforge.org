@@ -93,7 +93,7 @@ The window's own hint reads: *Viewers type ! and a word in your stream’s chat,
 
 The grammar comes from Yuriy's ForgePlay. These limits are PadForge's:
 
-- A command plays for at most 10 seconds, waits and gaps included.
+- A command runs for at most 10 seconds, waits and gaps included.
 - A command has at most 50 steps, repeats included.
 - Groups nest at most 4 deep, and an empty group is refused.
 - A message is at most 500 characters.

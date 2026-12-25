@@ -799,7 +799,7 @@ On by default. The trigger's inputs are stripped before the game sees them, so t
 | On (default) | Macro output only. LB + RB are hidden. |
 | Off | The trigger buttons and the macro output, both. |
 
-A keyboard key or mouse button that alone triggers a macro is also eaten before Windows delivers it, when the device has **Consume Mapped Inputs (Hooks)** on and the macro keeps this option on. A trigger of several inputs is left alone, because the hook cannot tell a chord from its first key. A consumed key is eaten on every keyboard.
+A keyboard key, a mouse button or a wheel turn that alone triggers a macro is also eaten before Windows delivers it, when the device has **Consume Mapped Inputs (Hooks)** on and the macro keeps this option on. A trigger of several inputs is left alone, because the hook cannot tell a chord from its first key. A consumed key is eaten on every keyboard. A macro that the mouse's movement triggers leaves the pointer alone. One with no actions holds the movement back, and an import makes such a macro for movement that its file unmaps.
 
 On a macro with a **Layer**, the trigger key is eaten only while that layer is engaged.
 

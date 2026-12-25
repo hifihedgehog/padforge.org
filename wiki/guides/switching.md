@@ -61,7 +61,7 @@ Start the game with the old tool stopped and only PadForge's output on. Otherwis
 3. Hide the pad before the game starts. A program that already has the pad open keeps it until the pad reconnects.
 4. Leave the old tool's drivers installed during the trial. Closing a program, turning off a mapping and uninstalling a driver are different things, and uninstalling is not an easy way back.
 
-To remap a few keys without hiding a whole keyboard, use **Consume Mapped Inputs (Hooks)**. It swallows only the inputs you mapped. A mapped key or mouse button is swallowed on every keyboard and mouse at once, since Windows does not say which device it came from. More: [Input hiding](../features/devices.md#input-hiding).
+To remap a few keys without hiding a whole keyboard, use **Consume Mapped Inputs (Hooks)**. It swallows only the inputs you mapped. A mapped key or mouse button is swallowed on every keyboard and mouse at once, since Windows does not say which device it came from. A mouse's movement and wheel are held back on the mapped mouse alone. A game that reads the mouse directly still gets it. More: [Input hiding](../features/devices.md#input-hiding).
 
 ## Rebuild in layers
 
@@ -154,7 +154,7 @@ For the trial, use reWASD's [Tray Agent](https://help.rewasd.com/interface/tray-
 
 ### Import it
 
-On the Profiles page, click **Get Profiles**, open **Import a File**, click **Import…**, and pick the `.rewasd` config. The dialog lists reWASD's shared `Profiles` folder among its places. The preview marks every binding **Clean**, **Partial** or **Skipped** with its reason. Shifts become shift layers, press types become macro fire modes, and unmapped keys ask for **Consume Mapped Inputs (Hooks)** on the keyboard or mouse. Keyboard and mouse inputs work as soon as the profile loads. Assign your controller to its slots under **Used By** on the Devices page. More: [Import from reWASD, DS4Windows and DSX](profile-import.md).
+On the Profiles page, click **Get Profiles**, open **Import a File**, click **Import…**, and pick the `.rewasd` config. The dialog lists reWASD's shared `Profiles` folder among its places. The preview marks every binding **Clean**, **Partial** or **Skipped** with its reason. Shifts become shift layers, press types become macro fire modes, and unmapped keys, mouse buttons and movement ask for **Consume Mapped Inputs (Hooks)** on the keyboard or mouse. Keyboard and mouse inputs work as soon as the profile loads. Assign your controller to its slots under **Used By** on the Devices page. More: [Import from reWASD, DS4Windows and DSX](profile-import.md).
 
 ### Fill the gaps by hand
 
