@@ -35,7 +35,7 @@ All views live in `PadForge.App/Views/` (`PadForge.Views` namespace), except `Ma
 
 ## Application Shell (MainWindow)
 
-**Files:** `MainWindow.xaml`, `MainWindow.xaml.cs`, and the partial files `MainWindow.Answer.cs`, `MainWindow.Assistant.cs`, `MainWindow.Automation.cs`, `MainWindow.BlissBox.cs`, `MainWindow.Falcon.cs`, `MainWindow.FlydigiScreen.cs`, `MainWindow.KeyboardScreens.cs`, `MainWindow.Plugins.cs`, `MainWindow.ProblemRecording.cs` and `MainWindow.Web.cs`. The sidebar and title bar templates and their line icons are in `Resources/Shell.xaml`.
+**Files:** `MainWindow.xaml`, `MainWindow.xaml.cs`, and the partial files `MainWindow.Answer.cs`, `MainWindow.Assistant.cs`, `MainWindow.Automation.cs`, `MainWindow.BlissBox.cs`, `MainWindow.Falcon.cs`, `MainWindow.FlydigiScreen.cs`, `MainWindow.KeyboardScreens.cs`, `MainWindow.Plugins.cs`, `MainWindow.ProblemRecording.cs`, `MainWindow.RemotePlay.cs` and `MainWindow.Web.cs`. The sidebar and title bar templates and their line icons are in `Resources/Shell.xaml`.
 
 The window is a `ui:FluentWindow` (`ExtendsContentIntoTitleBar="True"`, `WindowBackdropType="Mica"`, 1100 by 720, at least 900 by 600) in the body face at 13 (`BodyFontFamily`). It holds a title bar, the sidebar with the page area beside it, and four full-window overlays. There is no status bar. A message shows on a line over the page area's lower corner, and the engine's state, the live count and the polling rate stand in the engine block at the sidebar's foot.
 
@@ -79,8 +79,8 @@ Grid
 
 - `TitleSearchBox` (AutomationId `TitleSearchBox`) is a `ClickBorder` that opens Search. It shows a `SearchLineGeometry` icon, the placeholder `Search_Placeholder` ("Search settings, devices and profiles") and a key chip (`KeyChip`, `TitleSearchShortcut`) whose text `ShowSearchShortcut` sets to `Key_Control` + " K". It is marked `WindowChrome.IsHitTestVisibleInChrome`, so only the box takes the pointer and the bar on either side still drags the window.
 - `TitleProfilePill` (`Views/Controls/ProfilePill`, AutomationId `ProfilePillStatusBar`) is the active-profile pill. A click opens `ShowProfileSwitcherPopup` under it, and `InputService.AutoProfileSwitchApplied` flares it. A second click inside `TouchClickDebounceMs` is dropped.
-- `ConnectedMark` (AutomationId `Main_ConnectedMark`) shows while a program other than a plugin is connected through Automation (#600): their count, with a globe while one came from the web and a network mark while one is on another PC of the network. Its tooltip and accessible name name the programs (`Main_ConnectedMark_Format` and its web forms), and a click opens Automation on Extras (`ConnectedMark_Click`). It hides on Home and while Automation's page shows. `MainWindow.Automation.cs` sets its words and state (`ShowMarks`).
-- `WatchedMark` (AutomationId `Main_WatchedMark`) shows while a device watches this PC through Remote Play: how many do. Its tooltip and accessible name name them (`Main_WatchedMark_Format`), and a click opens Remote Play on Extras (`WatchedMark_Click`). It hides on Home and while Remote Play's page shows, by the connected mark's rule (`WatchedMarkState`).
+- `ConnectedMark` (AutomationId `Main_ConnectedMark`) shows while a program other than a plugin is connected through Automation (#600): their count, with a globe while one came from the web and a network mark while one is on another PC of the network. Its tooltip and accessible name name the programs (`Main_ConnectedMark_Format` and its web forms), and a click opens Automation on Extras (`ConnectedMark_Click`). It hides while Automation's page shows and on Home, whose tiles name the programs, but not on Home's first page, which has none. `MainWindow.Automation.cs` sets its words and state (`ShowMarks`).
+- `WatchedMark` (AutomationId `Main_WatchedMark`) shows while a device watches this PC through Remote Play: how many do. Its tooltip and accessible name name them (`Main_WatchedMark_Format`), and a click opens Remote Play on Extras (`WatchedMark_Click`). It hides by the connected mark's rule, for Remote Play's page (`WatchedMarkState`). `MainWindow.RemotePlay.cs` also puts a red dot on the tray icon and the names in its hover text (`ShowWatchers`, `TrayText`).
 - `FullScreenBtn` (`StateToggleButton`, name `Main_FullScreen`) runs `FullScreenBtn_Click`. Its icon is `FullScreenIcon`, a `GlyphText` in Segoe Fluent Icons.
 
 ### Navigation Model
@@ -201,7 +201,7 @@ Each overlay is a `#CC000000` scrim under a centered card (corner 8, padding 32,
 
 ### Composition Root (Code-Behind)
 
-`MainWindow.xaml.cs` (about 9,500 lines) wires services to view models. The constructor:
+`MainWindow.xaml.cs` (about 9,700 lines) wires services to view models. The constructor:
 
 1. Creates `MainViewModel` and sets it as the window's `DataContext` and `EngineFootHalo`'s.
 2. Sets the pages' `DataContext`: Home and Extras get `Dashboard`, Devices gets `Devices`, Settings, Profiles and About get `Settings`, and the controller page gets `Pads[0]` until navigation re-points it (with no pad context its whole binding tree would fail at startup). It calls `PadPageView.BindSlotState(Dashboard)` and `PadPageView.BindSteamVrState(Settings)`.
@@ -216,6 +216,7 @@ Each overlay is a `#CC000000` scrim under a centered card (corner 8, padding 32,
    - `MainWindow.BlissBox.cs` opens [BlissBoxPlayerDialog](#blissboxplayerdialog) and [DreamcastScreenDialog](#dreamcastscreendialog). `MainWindow.FlydigiScreen.cs` opens [FlydigiScreenDialog](#flydigiscreendialog) from a Flydigi Apex pad's panel. `MainWindow.Falcon.cs` holds the Novint Falcon card's and row's buttons.
    - Keyboard, mouse and touchpad driver switches: `Views.KeepDriverDialog.Show` after the switch, `KeepDriverSeconds` = 15 ([KeepDriverDialog](#keepdriverdialog)).
    - The automation suite (#597, #600): `MainWindow.Automation.cs` (the connected mark, a program's requests and the command line's start steps), `MainWindow.Assistant.cs` (the assistants), `MainWindow.Answer.cs` and `MainWindow.Web.cs` (the web answers and access), `MainWindow.Plugins.cs` (the Plugins page) and `MainWindow.ProblemRecording.cs` (the problem recorder and [RecordingReviewView](#recordingreviewview)).
+   - Remote Play: `MainWindow.RemotePlay.cs` (`StartRemotePlay`) attaches the page to the sessions, saves what the user decided, shows who watches, and opens a [WatchWindow](#watchwindow) for a paired PC.
 
 ### Timer Architecture
 
@@ -542,7 +543,7 @@ A mouse source holding a position (#600) shows its Mouse Travel rows only where 
 | `TabImpulseTriggers` | The Impulse Triggers card (`Pad_ImpulseTriggers_Header`, its title's tooltip `Pad_ImpulseTriggers_Subtitle` or, on a Flydigi pad, `Pad_ImpulseTriggers_Subtitle_Flydigi`) with live trigger-motor bars, and `AudioTriggerRumbleFoldCard` (`Pad_AudioTriggerRumble_Header`, "Audio Bass Trigger Rumble") |
 | `TabAdaptiveTriggers` | The Adaptive Triggers card (`Pad_AdaptiveTriggers_Header`), its effect cards and `TriggerEffectGraph` previews |
 | `TabWheel` | `WheelCard` (`Pad_Wheel`, "Wheel", native wheels) and `CenteringCard` (`Pad_Centering`, "Centering"): Mode with Vehicle (`CenteringIsVehicle`, `CenteringVehicleAvailable`), Speed (From the Game or Fixed Speed), Grip (Dry, Wet, Snow, Ice), Steering Weight, Power Assist, On-Center Feel, Damping, Friction (shown on `CenteringFrictionShown`, hidden on a wheel with no friction effect, `CenteringFrictionNm` 0 to 1.5), Peak Torque, Torque Stiffness, Linearity, Wheel Range (`CenteringWheelRangeShown`), the Steering Torque chart (`SteeringTorqueChart`) and live readout (`CenteringLiveShown`, `SyncCenteringLiveTimer`), and Release Test (`Pad_Centering_ReleaseTest`, `CenteringReleaseTest_Click`, which opens [ReleaseTestDialog](#releasetestdialog)) |
-| `TabBassShakers` | `Pad_RumbleAudio_Header` ("Bass Shakers"), the slot's audio endpoints (`RumbleAudioEndpoint_DropDownOpened` fills the picker) and live meters (`SyncBassShakerMeterTimer`, `UpdateBassShakerMeters`) |
+| `TabBassShakers` | `Pad_RumbleAudio_Header` ("Bass Shakers"), the slot's audio endpoints (`RumbleAudioEndpoint_DropDownOpened` fills the picker), Minimum Output with its Test and Response Curve (`RumbleAudioMinimumOutput`, `RumbleAudioResponseCurve`, #631), the tones and live meters (`SyncBassShakerMeterTimer`, `UpdateBassShakerMeters`) |
 
 ### Motion Section
 
@@ -558,10 +559,10 @@ The Engage card holds the gyro's activation rows, each with its reset: `Settings
 
 | Group | Cards |
 |-------|-------|
-| `TabLighting` | `LightingCard` (`Pad_Lighting_Header`, "Lighting"), `LightbarModeCard` (the mode picker, shown for a lightbar or a lit peripheral), `IndicatorLedsCard` ("Indicator LEDs", DualSense family), `PeripheralLightingCard` ("Lighting Control", a lit peripheral that is not a vendor lighting row), `GuideLedCard` ("Guide Button LED"), `LedStripsCard` ("LED Strips") and `KeyColorsCard` (its title from `KeyColors.Title`) |
+| `TabLighting` | `LightingCard` (`Pad_Lighting_Header`, "Lighting"), `LightbarModeCard` (the mode picker, shown for a lightbar or a lit peripheral, with Keep the Game’s Color at its foot, #629), `IndicatorLedsCard` ("Indicator LEDs", DualSense family), `PeripheralLightingCard` ("Lighting Control", a lit peripheral that is not a vendor lighting row), `GuideLedCard` ("Guide Button LED"), `LedStripsCard` ("LED Strips") and `KeyColorsCard` (its title from `KeyColors.Title`) |
 | `TabAudio` | `AudioCard` (`Pad_Audio_Header`, "Audio"), then `CrossfeedFoldCard` ("Crossfeed"), `ParametricEqFoldCard` ("Parametric EQ"), `LimiterFoldCard` ("Limiter"), `SoundMacrosFoldCard` ("Sound Macros") and `SoundPackagesFoldCard` ("Sound Packages") |
 
-On a mouse, keyboard or vendor lighting row, `LightbarModeCard` stays, the DualShock 4 and DualSense preview art collapses, and the peripheral parts show. `SyncKeyColorsCard` and `SyncLedStripsCard` attach `KeyColors` and `LedStrips` for the lighting row and show or collapse their cards. `KeyColorLayer_Click` sets `KeyColors.SelectedLayerMask`, `KeyColorSwatch_Click` sets `KeyColors.PaintHex` from the swatch's `Tag`, and `KeyColorsHexBox_KeyDown` pushes the hex box on Enter. The lightbar's own hex box and swatches run `LightbarHexBox_KeyDown`, `LightbarHexBox_LostFocus` and `LightbarSwatch_Click`, and `SyncLightbarPreview` draws its preview. `ScreenColorDisplayBox_SelectionChanged` writes the Screen Color display to `DeviceConfig.ScreenColorDisplay`, and `SyncScreenColorStatus` refreshes the display list and status line on a one-second timer while Screen Color shows.
+On a mouse, keyboard or vendor lighting row, `LightbarModeCard` stays, the DualShock 4 and DualSense preview art collapses, and the peripheral parts show. `SyncKeyColorsCard` and `SyncLedStripsCard` attach `KeyColors` and `LedStrips` for the lighting row and show or collapse their cards. `KeyColorLayer_Click` sets `KeyColors.SelectedLayerMask`, `KeyColorSwatch_Click` sets `KeyColors.PaintHex` from the swatch's `Tag`, and `KeyColorsHexBox_KeyDown` pushes the hex box on Enter. The lightbar's own hex box and swatches run `LightbarHexBox_KeyDown`, `LightbarHexBox_LostFocus` and `LightbarSwatch_Click`, and `SyncLightbarPreview` draws its preview. `GameColorHoldHost` holds the Keep the Game’s Color list (`GameColorHoldBox`, over `GameColorHoldChoice.All`) and the line that says a game takes over. `SyncTabVisibility` shows it where a game's color reaches the picked device (`GameColorHold.Reaches`), and both show only at Player Number with Input Reactive off. `ScreenColorDisplayBox_SelectionChanged` writes the Screen Color display to `DeviceConfig.ScreenColorDisplay`, and `SyncScreenColorStatus` refreshes the display list and status line on a one-second timer while Screen Color shows.
 
 ### Macros Section
 
@@ -709,7 +710,7 @@ The Screen Overlay's Choose What It Shows… raises `ChooseScreenOverlayContentR
 |------|----------|
 | Head | `TouchController_Enable` (`Extras_TouchController_Show`, "Show Touch Controller", `EnableTouchController`) with its reset |
 | `TouchControllerStatusCard` | A `StatusFlame` on `EnableTouchController` and `TouchControllerPage.IsShowing`, and `TouchControllerPage.StatusLine` (`TouchController_Status`), the line the catalog tile shows too |
-| `TouchControllerPadsCard` (`Extras_TouchController_Card_Pads`, "Pads") | New Pad (`TouchController_NewPad`, `TouchControllerNewPad_Click`), whose menu offers the four starters through `NewPadCommand` (`TouchController_NewPad_FullGamepad`, `_Racing`, `_Handheld`, `_TouchArea`). Pad Shown (`TouchController_PadShown` over `PadChoices`). `TouchController_NoPads` while `HasNoPads`. `TouchControllerPadList` over `Pads`: each pad's picture and name, a mark on the pad Pad Shown names (`IsChosen`), and Arrange, Duplicate and Remove (`ArrangeCommand`, `DuplicateCommand`, `RemoveCommand`, their ids from the item) |
+| `TouchControllerPadsCard` (`Extras_TouchController_Card_Pads`, "Pads") | New Pad (`TouchController_NewPad`, `MenuButton_Click`), whose menu offers the four starters through `NewPadCommand` (`TouchController_NewPad_FullGamepad`, `_Racing`, `_Handheld`, `_TouchArea`). Pad Shown (`TouchController_PadShown` over `PadChoices`). `TouchController_NoPads` while `HasNoPads`. `TouchControllerPadList` over `Pads`: each pad's picture and name, a mark on the pad Pad Shown names (`IsChosen`), and Arrange, Duplicate and Remove (`ArrangeCommand`, `DuplicateCommand`, `RemoveCommand`, their ids from the item) |
 | `TouchControllerLookCard` (`Extras_TouchController_Card_Look`, "Look") | Reset All (`Extras_ResetAll_TouchControllerLook`, `ResetLookCommand`), Opacity (`TouchControllerOpacityPercent`), Fade When Idle (`TouchControllerFadeIdleSeconds`, `Settings_SecondsZeroNever`), Fade While Another Device Plays (`TouchControllerFadeWhileOtherPlays`), Size (`TouchControllerSizePercent`) and Labels (`TouchControllerLabelsIndex` over `LabelNames`) |
 | `TouchControllerFeelCard` (`Extras_TouchController_Card_Feel`, "Feel") | Reset All (`Extras_ResetAll_TouchControllerFeel`, `ResetFeelCommand`), New Sticks (`TouchControllerNewSticksIndex` over `StickNames`), D-Pad (`TouchControllerNewDpadsIndex` over `DpadNames`), Slide Between Buttons (`TouchControllerSlideBetweenButtons`), Press Sound (`TouchControllerPressSound`) and Press Rumble (`TouchControllerPressRumble`) |
 | `TouchControllerDisplayCard` (`Extras_TouchController_Card_Display`, "Display") | Reset All (`Extras_ResetAll_TouchControllerDisplay`, `ResetDisplayCommand`), Display (`TouchController_Display` over `DisplayChoices`), Hide From Recordings (`TouchControllerHideFromRecordings`), and Windows Gestures with Open Touch Settings (`TouchController_OpenTouchSettings`, `OpenTouchSettings_Click`, which opens `ms-settings:devices-touch`) |
@@ -1023,6 +1024,8 @@ Profile name (Duration) → Initializing (polling) → Active (Duration) → Off
 
 The device overlays (#600) use the same window outside the state machine. A connect shows `E73E` in #37C852 for the `Duration`, a drop `E7BA` in #FFB900 for twice the `Duration` (`DeviceOverlayTime`). A connect of devices no virtual controller uses (#623) shows `KindIcon`, the kind's own glyph or drawing as the Devices list draws it, in #FFB900 in place of `StatusIcon`. `InputService` words every line and shows one at a time.
 
+A device that starts to watch this PC through Remote Play is named the same way: `ShowWatched` shows `EA6C` and `Main_Watched_Format` ("Watching this PC: {0}") for twice the `Duration`.
+
 ### RivaTuner output (#623)
 
 `Output` says where the window's lines go: the window, RivaTuner Statistics Server, or both. Each state hands its line to `Rtss`, the `RtssLines` entry it shares with the Shift Layer Flyout, through `Mirror`, with its glyph's color as `<C=RRGGBB>` when RivaTuner's shared memory is at version 2.11 or later. The profile's line is `Main_ProfileLine_Format` ("Profile: {0}"), since RivaTuner draws no icon. With RivaTuner alone the window never shows, and each state still runs on the same timers, since the device overlays take turns by them. `SlideAway` takes RivaTuner's line at once. `FollowOutput` hides a window the new choice no longer uses, with no slide.
@@ -1039,6 +1042,8 @@ The device overlays (#600) use the same window outside the state machine. A conn
 | `ShowVCsToggle(bool)` | A one-shot notice for the master virtual-controller switch, outside the state machine: `E73E` in #37C852 with `Main_VCsEnabled`, or `E7E8` in #E81B1C with `Main_VCsDisabled`, for the `Duration`. `InputService.ShowVCsToggleOverlay` calls it |
 | `ShowDeviceOverlay(string, bool, string, Geometry)` | One device line (#600): the text, connected or not, and the kind's glyph or drawing for devices no virtual controller uses (#623) |
 | `UpdateDeviceOverlay(string, bool, bool)` | Changes the device overlay on screen in place, with no slide, restarting its time or keeping it |
+| `ShowWatched(string)` | Who started to watch this PC (Remote Play) |
+| `LayerGivesWay` | Whether the Shift Layer Flyout, which stands in the same place, gives way: to a device overlay and to who watches |
 | `FollowOutput(OverlayOutput)` | The Output changed while the flyout may be up (#623) |
 | `StopTimers()` | Stops both timers and takes RivaTuner's line, at shutdown and engine stop |
 
@@ -1066,7 +1071,7 @@ ScrollViewer
         (About_ShowAllCredits)
 ```
 
-`PageColumn` keeps the page in one column of 1040 whatever the credits search leaves. Each credit is a `CreditRow` with a name (`CreditName`), a line (`CreditDesc`) and its license on a chip (`CreditChip`), all through `BidiText.Text`, in English name order. Bouncy Castle's chip reads `About_License_Mit`. The list carries the Aurebesh font, the language references, the MCP SDK, the Microsoft extensions and the art of the theme starters (#591), each with its own license chip.
+`PageColumn` keeps the page in one column of 1040 whatever the credits search leaves. Each credit is a `CreditRow` with a name (`CreditName`), a line (`CreditDesc`) and its license on a chip (`CreditChip`), all through `BidiText.Text`, in English name order. Bouncy Castle's chip reads `About_License_Mit`. The list carries the Aurebesh font, the language references, the MCP SDK, the Microsoft extensions, the art of the theme starters (#591) and the sources behind Remote Play, each with its own license chip.
 
 ### Code-Behind
 
@@ -1482,7 +1487,7 @@ All in `PadForge.App/Controls/` (`PadForge.Controls` namespace) unless noted. Ma
 | `SegmentButton` | `SegmentButton.cs` | A `Button` that is one choice of a set, such as the type bar's types. Its peer reports a radio button whose state is `IsSelected` |
 | `StateToggleButton` | `StateToggleButton.cs` | A `Button` that turns something on and off (a slot's power, the engine, full screen). `IsOn` drives a toggle peer |
 | `AvailabilityButton` | `AvailabilityButton.cs` | A `Button` that stays clickable and unchanged while its choice is unavailable. Its handler then does nothing and its peer reports it unavailable |
-| `SettingResetButton` | `SettingResetButton.cs` | The per-setting reset button, a `Wpf.Ui.Controls.Button` with the icon style and a localized `SettingLabel` |
+| `SettingResetButton` | `SettingResetButton.cs` | The per-setting reset button, a `Wpf.Ui.Controls.Button` with the icon style and a localized `SettingLabel`. In a `SettingRow` it first drops what was typed and not yet written, so a port box's delayed write cannot undo the reset |
 | `RangeSlider` | `RangeSlider.cs` | The two-thumb slider. Each thumb is a `RangeThumb`, a Tab stop that the arrow keys, Page Up, Page Down, Home and End move, read by `RangeThumbPeer` as a slider named by the range |
 | `SearchField` | `SearchField.cs` | A 34 tall search field with a magnifier and a placeholder, styled in `Resources/Shell.xaml` (`SearchFieldInput`) |
 | `CurveEditor` | `CurveEditor.xaml` | The response-curve editor of the stick and trigger cards |
@@ -1612,6 +1617,7 @@ PadForge 6 uses one family for every word and number, Segoe UI Variable: `BodyFo
 | `EmberSlider` | The single-thumb slider with an ember fill |
 | `InstrumentBarRaw` / `InstrumentBarOut` | The raw and output level `ProgressBar`s |
 | `EmberFocusVisual` | The ember keyboard-focus ring |
+| `ProgressRing` (implicit) | wpf-ui's ring with a storyboard that ends when the ring is gone from view. wpf-ui's own only pauses it, and WPF draws at every frame while a storyboard is paused |
 | `EntranceFade` | A short fade on `Loaded` for page and card roots |
 | `MiniTypeButtonActiveStyle` | A type chip's tile: the pill's chip and the type bar's lit choice, its `Background` set by the caller (`EmberBrush` or `SteelLineBrush`) |
 | `LivenessFlameBase` | An outline flame at rest, which a site fills ember while its device is online |
@@ -1643,7 +1649,7 @@ PadForge 6 uses one family for every word and number, Segoe UI Variable: `BodyFo
 
 ### Shell.xaml
 
-`Resources/Shell.xaml` holds the sidebar's two templates (see [Sidebar Construction](#sidebar-construction)), the line icons (`NavHomeGeometry`, `NavDevicesGeometry`, `NavProfilesGeometry`, `NavExtrasGeometry`, `NavSettingsGeometry`, `NavAboutGeometry`, `SectionButtonsGeometry`, `SectionRumbleGeometry`, `SectionMotionGeometry`, `SectionLightsGeometry`, `SectionMacrosGeometry`, `SearchLineGeometry`, `PlusLineGeometry`, `CloseLineGeometry`, `BluetoothLineGeometry`, `UsbLineGeometry` and others), the key chip (`KeyChip`, `KeyChipText`), the title bar's search box style (`TitleSearchBox`) and the search field (`SearchFieldInput`). `Themes/Generic.xaml` holds the range slider's thumb (`RangeSliderThumbStyle`, `RangeSliderThumbFocus`).
+`Resources/Shell.xaml` holds the sidebar's two templates (see [Sidebar Construction](#sidebar-construction)), the line icons (`NavHomeGeometry`, `NavDevicesGeometry`, `NavProfilesGeometry`, `NavExtrasGeometry`, `NavSettingsGeometry`, `NavAboutGeometry`, `SectionButtonsGeometry`, `SectionRumbleGeometry`, `SectionMotionGeometry`, `SectionLightsGeometry`, `SectionMacrosGeometry`, `SearchLineGeometry`, `PlusLineGeometry`, `CloseLineGeometry`, `BluetoothLineGeometry`, `UsbLineGeometry` and others), the key chip (`KeyChip`, `KeyChipText`), the look of the title bar's two marks (`TitleMarkTemplate`), the title bar's search box style (`TitleSearchBox`) and the search field (`SearchFieldInput`). `Themes/Generic.xaml` holds the range slider's thumb (`RangeSliderThumbStyle`, `RangeSliderThumbFocus`).
 
 ### Theme Switching
 
@@ -1841,4 +1847,4 @@ private void ExtendedCustomize_Toggled(object sender, RoutedEventArgs e)
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*
