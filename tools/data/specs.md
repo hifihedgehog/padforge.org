@@ -54,7 +54,7 @@ PadForge open on the PC with its engine running, and a browser on the device: Sa
 Scan the QR code and press Allow on the PC. Nobody sees anything before that, and no answer within a minute is a no. The PC remembers a device if you want: Always Allow, Ask Every Time or Never Allow. While somebody watches, a mark in the title bar, a dot on the tray icon and a note over the game say so.
 
 ## The controls
-A standard pad lies over the picture, or one you built yourself. A controller connected to the phone plays too, and PadForge gives each device that plays an Xbox 360 controller on the PC. Where you allow it, a finger works as on a touchscreen or a touchpad, two fingers zoom up to five times, and the phone’s keyboard types on the PC under a row of keys from Esc to F12.
+A standard pad lies over the picture, or one you built yourself. A controller connected to the phone plays too, and PadForge gives each device that plays an Xbox Series X|S controller on the PC. Where you allow it, a finger works as on a touchscreen or a touchpad, two fingers zoom up to five times, and the phone’s keyboard types on the PC under a row of keys from Esc to F12.
 
 ## Picture
 Least Delay goes up to 720p at 120 pictures a second, Balanced up to 1080p at 60, and Best Picture up to the display’s own size at 120. The video is HEVC where the PC’s graphics card encodes it and the device decodes it in hardware, and H.264 everywhere else. Without such a card the processor encodes 720p at 60, or 1080p at 30. PadForge sends less when the device or the network cannot keep up.
