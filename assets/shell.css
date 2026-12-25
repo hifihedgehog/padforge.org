@@ -263,4 +263,7 @@
 @media (prefers-reduced-motion: reduce) {
     .sh, .sh::before { transition: none; }
 }
+@media (forced-colors: active) {
+    .sh-switch a[aria-current], .sh .sh-get { border: 1px solid; margin: -1px; }
+}
 @media print { .sh, .sh-skip { display: none; } }

@@ -1022,6 +1022,15 @@ dialog { color: var(--text-sub); }
     *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
 
+/* ── High contrast ────────────────────────────────────────────────────
+   Windows sets its own colors there and takes every ground away, so a line
+   says what is a button and what is picked. */
+@media (forced-colors: active) {
+    .btn, .cinema-x, .find input, .picks, .cinema-pick, .tile, .rail figure, .get-pair article { border: 1px solid; }
+    .picks input:checked + span, .io-tag-out input:checked + span, .cinema-pick button[aria-pressed="true"], .sp-nav a[aria-current] { border: 2px solid Highlight; margin: -2px; }
+    .swap-line, .film-line { forced-color-adjust: none; }
+}
+
 /* ── On paper ─────────────────────────────────────────────────────────
    Dark words on white, every scene in its end state (assets/site.js takes
    html.move away while the page prints) and nothing that needs a screen. */
