@@ -1,0 +1,87 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:04.260
+Hi. I’m hifihedgehog,
+the developer of PadForge.
+
+00:00:04.300 --> 00:00:06.540
+You’re hearing a generated voice.
+
+00:00:06.790 --> 00:00:10.025
+This is PadForge Embedded.
+PadForge on a Pi.
+
+00:00:10.065 --> 00:00:11.805
+Nothing on your PC.
+
+00:00:12.005 --> 00:00:15.223
+It is for the PC
+you can’t install anything on.
+
+00:00:15.263 --> 00:00:20.355
+Your controllers go into a Raspberry Pi,
+and one USB cable comes out.
+
+00:00:20.685 --> 00:00:25.120
+Here is how you set it up.
+Write PadForge Embedded to a memory card,
+
+00:00:25.160 --> 00:00:29.925 line:0
+and put the card in the Pi.
+Then plug the Pi’s cable into your PC.
+
+00:00:29.965 --> 00:00:33.433 line:0
+Give the Pi your Wi-Fi with your phone,
+and open its page.
+
+00:00:33.473 --> 00:00:35.895 line:0
+There, pick what your PC gets.
+
+00:00:36.270 --> 00:00:41.155 line:0
+Windows then sees an Xbox,
+a PlayStation or a Nintendo controller.
+
+00:00:41.195 --> 00:00:44.940 line:0
+It can see a keyboard and mouse too,
+or a MIDI device.
+
+00:00:44.980 --> 00:00:49.850
+There is nothing to install on that PC.
+We have tried it with Windows 11.
+
+00:00:50.200 --> 00:00:54.095
+The mappings, the macros
+and the gyro come from PadForge 7.
+
+00:00:54.135 --> 00:00:56.035 line:0
+The Pi runs its code.
+
+00:00:56.385 --> 00:01:01.485
+It can also bring your PC’s games to a TV.
+The TV connects to the Pi,
+
+00:01:01.525 --> 00:01:06.780
+and your PC runs PadForge 7.
+You play with the controllers at the Pi.
+
+00:01:07.130 --> 00:01:13.262
+The card is made for the Raspberry Pi 4
+and 5, and for the 400 and the 500.
+
+00:01:13.302 --> 00:01:16.850
+So far it has run on the Raspberry Pi 400.
+
+00:01:17.200 --> 00:01:20.172
+PadForge Embedded is free,
+with no account.
+
+00:01:20.212 --> 00:01:22.972
+Get it at padforge.org/embedded.
+
+00:01:23.012 --> 00:01:27.050
+That’s P, A, D, forge,
+dot org, slash embedded.
+
+00:01:27.100 --> 00:01:30.650 line:68%
+If anything does not work, tell us.
+Thanks for listening.

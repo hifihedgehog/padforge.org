@@ -252,6 +252,7 @@ html:not(.move) .half-l { clip-path: none; }
 .screen { position: relative; overflow: hidden; background: #000; }
 .screen img, .screen canvas { width: 100%; height: 100%; object-fit: cover; }
 .screen canvas { position: absolute; inset: 0; }
+video.copied { position: fixed; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 
 .tv     { --x: 0;    --y: -8;  --w: 134; --at: 0; }
 .laptop { --x: -94;  --y: 21;  --w: 80;  --at: 0.18; }
@@ -406,8 +407,10 @@ html:not(.move) .upright { display: none; }
     .film:not(.live) .phone  { --to-x: -12; --to-y: 62; --s: 0.6; }
 }
 /* On a phone the pause button stands beside the small line, so that the two
-   buttons above keep one row. */
+   buttons above keep one row. Letters are wider on some phones than here, so
+   the row has room to spare at every width. */
 .film-side, .eh-side { position: relative; }
+@media (min-width: 481px) { .actions[data-hold] { flex-wrap: nowrap; } }
 @media (max-width: 480px) {
     .film-stage { --words: 288px; }
     .actions[data-hold] { gap: 8px; }
@@ -416,8 +419,14 @@ html:not(.move) .upright { display: none; }
     /* Room for the button before the script puts it there. */
     .move .actions[data-hold] + .fine { padding-right: 48px; min-height: 40px; }
 }
-@media (max-width: 389px) {
+@media (max-width: 429px) {
     .actions[data-hold] .btn { padding: 0 12px; font-size: 14px; }
+}
+@media (max-width: 374px) {
+    .actions[data-hold] .i-play { display: none; }
+}
+@media (max-width: 339px) {
+    .actions[data-hold] .btn { padding: 0 9px; font-size: 13px; }
 }
 /* A phone's own bars leave its window 660 to 750 px. */
 @media (max-width: 480px) and (max-height: 760px) {

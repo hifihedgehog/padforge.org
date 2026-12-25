@@ -1,0 +1,19 @@
+PadForge Embedded, the narrated film
+
+Hi. I’m hifihedgehog, the developer of PadForge. You’re hearing a generated voice.
+
+This is PadForge Embedded. PadForge on a Pi. Nothing on your PC. It is for the PC you can’t install anything on. Your controllers go into a Raspberry Pi, and one USB cable comes out.
+
+Here is how you set it up. Write PadForge Embedded to a memory card, and put the card in the Pi. Then plug the Pi’s cable into your PC. Give the Pi your Wi-Fi with your phone, and open its page. There, pick what your PC gets.
+
+Windows then sees an Xbox, a PlayStation or a Nintendo controller. It can see a keyboard and mouse too, or a MIDI device. There is nothing to install on that PC. We have tried it with Windows 11.
+
+The mappings, the macros and the gyro come from PadForge 7. The Pi runs its code.
+
+It can also bring your PC’s games to a TV. The TV connects to the Pi, and your PC runs PadForge 7. You play with the controllers at the Pi.
+
+The card is made for the Raspberry Pi 4 and 5, and for the 400 and the 500. So far it has run on the Raspberry Pi 400.
+
+PadForge Embedded is free, with no account. Get it at padforge.org/embedded. That’s P, A, D, forge, dot org, slash embedded. If anything does not work, tell us. Thanks for listening.
+
+On the screen at the end: The narration is a generated voice. Raspberry Pi is a trademark of Raspberry Pi Ltd. Music and sound: original.

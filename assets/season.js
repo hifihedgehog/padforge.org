@@ -43,22 +43,21 @@
             var style = getComputedStyle(words);
             letter = parseFloat(style.fontSize);
             lies = [];
-            var lines = [].filter.call(words.children, function (x) { return x !== pile; }), own = words.getBoundingClientRect(), rest = place(words);
-            (lines.length ? lines : [words]).forEach(function (line) {
-                var r = line.getBoundingClientRect(), w = Math.ceil(r.width) + 4, h = Math.ceil(letter * 1.5);
-                if (!w || w < 8) return;
+            var own = words.getBoundingClientRect(), rest = place(words), rows = lettersOf(words);
+            rows.forEach(function (row) {
+                var w = Math.ceil(row.right - row.left) + 4, h = Math.ceil(letter * 1.5);
+                if (w < 8) return;
                 /* Measured at twice the size, so that a curve has no steps. */
                 var o = document.createElement("canvas"), q = o.getContext("2d", { willReadFrequently: true });
                 o.width = w * 2;
                 o.height = h * 2;
                 q.scale(2, 2);
                 q.font = style.fontWeight + " " + letter + "px " + style.fontFamily;
-                if ("letterSpacing" in q) q.letterSpacing = style.letterSpacing;
                 q.fillStyle = "#fff";
-                /* The baseline of a line box: half the leading above the font's own box. */
+                /* A letter's box is the font's own box around the baseline. */
                 var m = q.measureText("Ag"), up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent;
-                var lineH = parseFloat(style.lineHeight) || letter, base = (lineH - (up + down)) / 2 + up, lift = Math.ceil(letter * 0.3);
-                q.fillText(line.textContent, 0, base + lift);
+                var base = (row.high - (up + down)) / 2 + up, lift = Math.ceil(letter * 0.3);
+                row.letters.forEach(function (l) { q.fillText(l[0], l[1], base + lift); });
                 var data = q.getImageData(0, 0, w * 2, h * 2).data, n = w * 2, x, y, k;
                 var edge = new Float32Array(n).fill(NONE);
                 for (x = 0; x < n; x++) for (y = 0; y < h * 2; y++) if (data[(y * n + x) * 4 + 3] > 127) { edge[x] = y / 2; break; }
@@ -85,7 +84,7 @@
                 }
                 var deep = new Float32Array(n);
                 for (x = 0; x < n; x++) deep[x] = most[x] * (moves ? 0.6 : 1);
-                lies.push({ x0: rest.x + r.left - own.left, y0: rest.y + r.top - own.top - lift, n: n, edge: edge, over: over, most: most, deep: deep });
+                lies.push({ x0: rest.x + row.left - own.left, y0: rest.y + row.top - own.top - lift, n: n, edge: edge, over: over, most: most, deep: deep });
             });
             if (pile.parentNode !== words) words.appendChild(pile);
             var room = Math.ceil(letter * 0.4);
@@ -101,13 +100,28 @@
                 melt = { x: a.left - box.left + a.width * heat[0] / 100, y1: a.top - box.top + a.height * heat[1] / 100, y2: a.top - box.top + a.height * heat[2] / 100 };
             }
             glow = drawStar();
-            shines = glow && placeStar([].map.call(lines.length ? lines : [words], function (line) {
-                var r = line.getBoundingClientRect(), x = rest.x + r.left - own.left, y = rest.y + r.top - own.top;
-                return { left: x - 6, right: x + r.width + 6, top: y, bottom: y + r.height };
+            shines = glow && placeStar(rows.map(function (row) {
+                var x = rest.x - own.left, y = rest.y + row.top - own.top;
+                return { left: x + row.left - 6, right: x + row.right + 6, top: y, bottom: y + row.high };
             }));
             var many = Math.round(Math.min(260, Math.max(80, W * H / 5600)));
             while (flakes.length < many) flakes.push(flake(true));
             flakes.length = many;
+        }
+        /* The letters of the headline in rows, as the browser breaks them and
+           sets them apart. */
+        function lettersOf(el) {
+            var rows = [], row, text, i, r, range = document.createRange(), walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            while ((text = walk.nextNode())) for (i = 0; i < text.length; i++) {
+                if (!text.data[i].trim()) continue;
+                range.setStart(text, i);
+                range.setEnd(text, i + 1);
+                r = range.getBoundingClientRect();
+                if (!row || Math.abs(r.top - row.top) > letter / 2) rows.push(row = { left: r.left, top: r.top, high: r.height, letters: [] });
+                row.letters.push([text.data[i], r.left - row.left]);
+                row.right = r.right;
+            }
+            return rows;
         }
         /* Where the headline stands when nothing has moved it. */
         function place(el) {

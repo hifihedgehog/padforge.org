@@ -32,32 +32,30 @@
 
     /* ── The four screens ─────────────────────────────────────────
        One race plays, and every screen copies its picture, so all of them
-       show the same moment. The phone on its side has a cut of its own, whose
-       display leaves room for the pad. Without the film each keeps the still,
-       which is the race at its fourth second. The stick on the phone follows
-       the road: its place four times a second, in fortieths, over one lap of
-       20 s. */
+       show the same moment. The film holds two cuts of it, one above the
+       other. The lower one is for the phone on its side and leaves room for
+       the pad. Without the film each screen keeps the still, which is the
+       race at its fourth second. The stick on the phone follows the road:
+       its place four times a second, in fortieths, over one lap of 20 s. */
     var ROAD = [13, 6, -2, -9, -13, -14, -12, -7, 1, 10, 19, 26, 30, 32, 32, 31, 27, 20, 12, 2, -9, -17, -24, -29, -31, -32, -32, -31, -28, -24, -20, -15, -10, -7, -3, 1, 5, 11, 17, 24,
                 29, 33, 35, 36, 36, 34, 31, 25, 17, 8, -2, -12, -20, -27, -32, -35, -36, -37, -36, -35, -31, -26, -19, -12, -6, -2, 0, 1, 1, 1, 2, 3, 5, 8, 12, 16, 19, 20, 20, 18];
-    var art = play.querySelector(".play-art"), cap = $("padCap"), pens = null, side = null;
+    var art = play.querySelector(".play-art"), line = art.querySelector(".film-line"), cap = $("padCap"), pens = null;
     function copyOver(img) {
-        var c = document.createElement("canvas"), small = !img.closest(".tv, .game");
-        c.width = small ? 640 : 960;
+        var c = document.createElement("canvas"), side = !!img.closest(".game"), upright = !!img.closest(".upright");
+        c.width = side || img.closest(".tv") ? 960 : 640;
         c.height = c.width * 9 / 16;
         img.after(c);
-        return { on: c.getContext("2d", { alpha: false }), w: c.width, h: c.height, upright: !!img.closest(".upright") };
-    }
-    function copy(v, p, seen) {
-        if (seen || !p.used) p.on.drawImage(v, 0, 0, p.w, p.h);
-        p.used = true;
+        return { on: c.getContext("2d", { alpha: false }), w: c.width, h: c.height, cut: side ? 1 : 0,
+                 seen: function () { return side ? now.turn > 0 : upright ? now.turn < 1 : now.more > 0; } };
     }
     var race = PF.loop(art, { small: [640, 1100], from: 4, wait: true, paint: function (v) {
-        pens = pens || all('img[src$="/play/game.jpg"]', art).map(copyOver);
-        pens.forEach(function (p) { copy(v, p, p.upright ? now.turn < 1 : now.more > 0); });
-    } });
-    var padRace = PF.loop(art, { name: "/assets/play/game-pad-loop", small: [640, 1100], from: 4, wait: true, beside: race, paint: function (v) {
-        copy(v, side = side || copyOver(play.querySelector(".game img")), now.turn > 0);
-        var x = v.currentTime * 4, i = Math.floor(x), k = x - i;
+        var w = v.videoWidth, x = v.currentTime * 4, i = Math.floor(x), k = x - i;
+        pens = pens || all('img[src$="/play/game.jpg"], img[src$="/play/game-pad.jpg"]', art).map(copyOver);
+        pens.forEach(function (p) {
+            if (p.used && !p.seen()) return;
+            p.on.drawImage(v, 0, p.cut * v.videoHeight / 2, w, w * 9 / 16, 0, 0, p.w, p.h);
+            p.used = true;
+        });
         cap.style.setProperty("--a", ((ROAD[i % 80] * (1 - k) + ROAD[(i + 1) % 80] * k) / 40).toFixed(3));
     } });
 
@@ -67,7 +65,8 @@
         play.classList.toggle("film-off", now.part <= 0 && now.say <= 0);
         loop.want(still || at < 0.012);
         race.want(still || at > 0.03);
-        padRace.want(still || at > 0.25);
+        /* Safari would leave a line it last drew half faded. */
+        line.style.visibility = now.open > 0.32 ? "hidden" : "";
         /* Words that do not show take no click. */
         heroCopy.style.pointerEvents = now.copy > 0.6 ? "none" : "";
         playCopy.style.pointerEvents = now.say < 0.4 ? "none" : "";

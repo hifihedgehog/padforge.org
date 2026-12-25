@@ -128,7 +128,7 @@ GLANCE = [
     ("The download", "One zip with PadForge.exe in it, {size}", "An image for a memory card, about {image-size}"),
     ("On the PC you play on", "PadForge and its driver", "Nothing to install. One USB-C cable reaches it"),
     ("Where you set it up", "In its window", "On a web page, from a phone or any computer"),
-    ("Virtual controllers at once", "{slots}", "One Xbox controller, three DualSense controllers with sound, or seven others"),
+    ("Virtual controllers at once", "{slots}", "One Xbox controller, three DualSense controllers with their speakers, or seven others"),
     ("How often it reads your controllers", "Up to {polling} times a second", "1,000 times a second on a Raspberry Pi 400"),
     ("Remote Play", "Sends this PC\u2019s screen to up to four devices", "Shows your PC\u2019s screen on a TV at the Pi"),
     ("Languages", "{languages}", "{languages}"),

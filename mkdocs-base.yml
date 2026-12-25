@@ -110,7 +110,6 @@ markdown_extensions:
   - pymdownx.details
   - pymdownx.superfences
   - pymdownx.highlight:
-      anchor_linenums: true
       # The block says its language, so that tools/docs_hooks.py knows a drawing
       # from code.
       pygments_lang_class: true

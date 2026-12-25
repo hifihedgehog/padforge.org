@@ -179,8 +179,6 @@
          leave   called with the film when it has to go: whoever takes over
                  its last picture there gets a cut that nobody sees, and the
                  film goes on from that picture when it is wanted again
-         beside  another loop that shows the same moment: this one keeps to
-                 its time
          wait    true: nothing happens before the first want(true) */
     var held = false;
     var KINDS = [[".webm", 'video/webm; codecs="av01.0.08M.10"'], ["-hevc.mp4", 'video/mp4; codecs="hvc1.2.4.L123.B0"'], [".mp4", "video/mp4"]];
@@ -188,34 +186,24 @@
         opt = opt || {};
         var name = opt.name || (box && box.getAttribute("data-loop")), saves = navigator.connection && navigator.connection.saveData;
         var v = document.createElement("video");
-        if (!name || !moves || saves) return { film: v, want: function () {} };
+        if (!name || !moves || saves) return { want: function () {} };
         var wanted = !opt.wait, seen = false, there = false, ready = document.readyState === "complete";
         v.muted = v.loop = v.playsInline = true;
         v.setAttribute("aria-hidden", "true");
         v.tabIndex = -1;
-        var asked = false, other = opt.beside && opt.beside.film, jumped = 0;
-        /* The time of the other film, once it has one. */
-        function theirs() { return other && !other.paused && !other.seeking && other.readyState > 1 ? other.currentTime : -1; }
+        var asked = false;
         function next() {
             if (asked) return;
             asked = true;
             if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(show); else requestAnimationFrame(show);
         }
-        function show(now) {
+        function show() {
             asked = false;
-            if (theirs() >= 0 && !v.seeking) {
-                /* A little faster or slower until both show the same moment,
-                   and a jump when they are far apart. */
-                var gap = theirs() - v.currentTime;
-                if (Math.abs(gap) > v.duration - 1) gap = 0;
-                if (Math.abs(gap) > 1 && now > jumped) { jumped = now + 5000; v.currentTime = theirs(); }
-                v.playbackRate = Math.abs(gap) < 0.02 ? 1 : 1 + clamp(gap, -0.25, 0.25);
-            }
             opt.paint(v);
             if (!v.paused) next();
         }
         v.addEventListener("playing", function () { if (opt.paint) next(); else v.classList.toggle("on", wanted); });
-        if (opt.from) v.addEventListener("loadedmetadata", function () { v.currentTime = theirs() >= 0 ? theirs() : opt.from; }, { once: true });
+        if (opt.from) v.addEventListener("loadedmetadata", function () { v.currentTime = opt.from; }, { once: true });
         function fetchIt() {
             var small = opt.small && innerWidth * Math.min(2, devicePixelRatio || 1) < opt.small[1] ? "-" + opt.small[0] : "";
             there = true;
@@ -225,7 +213,11 @@
                 s.type = k[1];
                 v.appendChild(s);
             });
-            if (opt.paint) v.load(); else box.appendChild(v);
+            /* Safari plays only a film that stands in the window, so one that
+               is copied from stands there too small and clear to be seen. */
+            if (opt.paint) v.className = "copied";
+            (opt.paint ? document.body : box).appendChild(v);
+            if (opt.paint) v.load();
         }
         function run() {
             if (wanted && seen && ready && !held && !document.hidden) {
@@ -240,7 +232,6 @@
         addEventListener("pf-hold", run);
         holdable();
         return {
-            film: v,
             want: function (on) {
                 if (on === wanted) return;
                 wanted = on;

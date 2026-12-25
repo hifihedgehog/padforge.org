@@ -188,10 +188,9 @@ def loop(name, sizes, args):
     for base in (args.src, args.fallback):
         if not base:
             continue
-        for ext in (".mp4", ".mov", ".mkv"):
-            p = os.path.join(base, *FILMS.get(name, name).split("/")) + ext
-            if os.path.exists(p):
-                src = src or ["-i", p]
+        films = [os.path.join(base, n + ".mp4") for n in STACKS.get(name, (name,))]
+        if all(map(os.path.exists, films)):
+            src = src or [x for p in films for x in ("-i", p)]
         frames = sorted(glob.glob(os.path.join(base, *name.split("/"), "*.png")))
         if frames and not src:
             lst = os.path.join(base, *name.split("/"), "frames.txt")
@@ -213,6 +212,12 @@ def loop(name, sizes, args):
         tail = "" if w == sizes[0][0] else "-%d" % w
         size = clear + "scale=%d:-2:flags=lanczos%s,format=" % (w, matrix)
         run = [FFMPEG, "-y", "-v", "error"] + src + ["-an", "-vf"]
+        if name in STACKS:
+            h = w * 9 // 16
+            low = -(-h // 32) * 32
+            one = "scale=%d:%d:flags=lanczos,pad=%d:%d,fillborders=bottom=%d:mode=smear" % (w, h, w, low, low - h)
+            size = "[0:v]" + one + "[a];[1:v]" + one + "[b];[a][b]vstack,format="
+            run[-1] = "-filter_complex"
         ten, eight = [size + "yuv420p10le" + nudge + "," + SRGB + "tv"], [size + "yuv420p," + SRGB + "tv"]
         subprocess.run(run + ten + ["-c:v", "libsvtav1", "-preset", "4", "-crf", str(crf1), "-g", "300", "-svtav1-params", tune,
                                     base + tail + ".webm"], check=True, env=dict(os.environ, SVT_LOG="1"))
@@ -228,13 +233,15 @@ def loop(name, sizes, args):
 LOOPS = {
     "hero/seam-loop":     ((2560, 35, 24, 21), (1280, 34, 24, 21)),
     "embedded/hero-loop": ((2560, 35, 24, 21), (1280, 34, 24, 21)),
-    "play/game-loop":     ((960, 49, 32, 29), (640, 48, 31, 28)),
-    "play/game-pad-loop": ((960, 49, 32, 29), (640, 48, 31, 28)),
+    "play/race-loop":     ((960, 49, 32, 29), (640, 48, 31, 28)),
     "embedded/page-phone-loop": ((860, 38, 27, 24),),
     "embedded/page-start-loop": ((860, 38, 27, 24),),
 }
-# Where a loop's film has another name than its files here.
-FILMS = {"play/game-loop": "game", "play/game-pad-loop": "game-pad"}
+# Two cuts of one scene in one film, one above the other, so that both show the
+# same moment and a phone has one film to decode. Each has a strip of its last
+# line below it up to a height that 32 divides, so that the blocks of the one
+# never reach into the other.
+STACKS = {"play/race-loop": ("game", "game-pad")}
 
 
 def main():
