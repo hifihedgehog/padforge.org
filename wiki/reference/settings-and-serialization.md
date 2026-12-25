@@ -961,10 +961,10 @@ Individual `DPadUp/Down/Left/Right` override the combined `DPad` property.
 
 | Property | Default | Description |
 |---|---|---|
-| `LeftThumbCenterOffsetX` | `"0"` | Left stick X center offset (-100–100%). Subtracted before DZ processing. |
+| `LeftThumbCenterOffsetX` | `"0"` | Left stick X center offset (-100–100%). Added to the axis before the boundary reshape and the deadzone. |
 | `LeftThumbCenterOffsetY` | `"0"` | Left stick Y center offset |
-| `RightThumbCenterOffsetX` | `"0"` | Right stick X center offset |
-| `RightThumbCenterOffsetY` | `"0"` | Right stick Y center offset |
+| `RightThumbCenterOffsetX` | `"0"` | Right stick X center offset. On Keyboard + Mouse, scrolling sideways. |
+| `RightThumbCenterOffsetY` | `"0"` | Right stick Y center offset. On Keyboard + Mouse, scrolling up and down. |
 | `LeftThumbMaxRangeX` | `"100"` | Left stick X max range (1–100%). Full deflection maps to this ceiling. |
 | `LeftThumbMaxRangeY` | `"100"` | Left stick Y max range |
 | `RightThumbMaxRangeX` | `"100"` | Right stick X max range |

@@ -2346,7 +2346,7 @@ How hard cross, circle, square, triangle, L1, R1 and the four D-pad directions a
 
 | Property | Type | Serialization | Default | Description |
 |----------|------|---------------|---------|-------------|
-| `LeftThumbBoundaryMap` | `string` | `[XmlElement]` | `""` | Measured left-stick boundary map: space-separated per-angle radii scaled by 100. Empty = uncalibrated, no reshaping. Reshaping runs before center offset, deadzone, and curve. |
+| `LeftThumbBoundaryMap` | `string` | `[XmlElement]` | `""` | Measured left-stick boundary map: space-separated per-angle radii scaled by 100. Empty = uncalibrated, no reshaping. Reshaping runs after the center offset, which moves the measured edge along, and before deadzone and curve. |
 | `RightThumbBoundaryMap` | `string` | `[XmlElement]` | `""` | Measured right-stick boundary map. Empty = uncalibrated. |
 
 ### Wii Pointer (#203)
