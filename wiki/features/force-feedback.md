@@ -52,12 +52,12 @@ When one physical controller is assigned to several virtual slots, PadForge take
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-dualsense-haptics-as-rumble-poster.jpg?v=2"
-       aria-label="Video: DualSense haptics on a rumble pad, recorded live in PadForge 6.1.0">
-<source src="/assets/video/padforge-tutorial-dualsense-haptics-as-rumble.mp4?v=2" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-dualsense-haptics-as-rumble.vtt?v=2" default>
+       poster="/assets/video/padforge-tutorial-dualsense-haptics-as-rumble-poster.jpg?v=3"
+       aria-label="Video: DualSense haptics on a rumble pad, recorded live in PadForge 7.0.0">
+<source src="/assets/video/padforge-tutorial-dualsense-haptics-as-rumble.mp4?v=3" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="/assets/video/padforge-tutorial-dualsense-haptics-as-rumble.vtt?v=3" default>
 </video>
-<figcaption>A PlayStation virtual controller on DualSense (PS5): Full with an Xbox Series X Controller on it, and its Overall Gain on the Force Feedback card, recorded live in PadForge 6.1.0 in 1 minute 6 seconds. No game ran during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="/assets/video/padforge-tutorial-dualsense-haptics-as-rumble-transcript.txt?v=2">Read the transcript</a>.</figcaption>
+<figcaption>A PlayStation virtual controller on DualSense (PS5): Full with an Xbox controller on it, and its Overall Gain on the Force Feedback card, recorded live in PadForge 7.0.0 in 1 minute 5 seconds. The Xbox controller was simulated, and no game ran during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="/assets/video/padforge-tutorial-dualsense-haptics-as-rumble-transcript.txt?v=3">Read the transcript</a>.</figcaption>
 </figure>
 
 A game that supports the DualSense's haptics over USB plays them through the controller's audio and sends no rumble. On a **DualSense (PS5): Full** or **DualSense Edge (PS5): Full** virtual controller, PadForge turns the loudness of the left haptic channel into left motor rumble and the right channel into right motor rumble. Every controller on the slot gets it the way it gets game rumble: through its own Overall Gain, motor strengths and swap, and combined with any game rumble by taking the stronger of the two. Overall Gain at 0% turns it off for that controller. On a real DualSense that a game also writes through the virtual one, PadForge's rumble rides the game's own frames, so the game's writes do not cut it off. When a game hands its rumble back to the haptics, a DualSense that cannot play them gets the converted rumble at once.
