@@ -55,7 +55,7 @@ A display is saved by its Windows name (`\\.\DISPLAY2`), as Screen Color saves o
 
 `CrosshairItem` holds its values in whole pixels and builds a new `Look` after every change. The window and the preview both draw from `Look`, so a change reaches both at once. `MagnifierItem.LensShape` sets the height to the width when the shape turns round, and `LensWidth` keeps the two equal while it is round, so a round lens stays a circle. `MagnifierItem.Load` sets the shape before the sizes, so a saved rectangle keeps its height.
 
-A change raises `Crosshairs` or `Magnifier` on `DashboardViewModel`. `InputService.OnDashboardPropertyChanged` (`InputService.cs` line 12267) answers with `ScheduleCrosshairSync` or `ScheduleMagnifierSync`, which queue one sync on the dispatcher however many changes arrive.
+A change raises `Crosshairs` or `Magnifier` on `DashboardViewModel`. `InputService.OnDashboardPropertyChanged` (`InputService.cs` line 12309) answers with `ScheduleCrosshairSync` or `ScheduleMagnifierSync`, which queue one sync on the dispatcher however many changes arrive.
 
 ---
 
@@ -69,7 +69,7 @@ A change raises `Crosshairs` or `Magnifier` on `DashboardViewModel`. `InputServi
 
 `ShowLook` (`PixelOverlay.cs` line 189) takes a look. When the look is the one it already has, it calls `CrosshairView.Reload`, so a picture is read again at every show. `WM_DISPLAYCHANGE` and a DPI change call `PlaceAgain`, which places the window again and raises `ShownOrHiddenByDisplays` when the change hid or showed it. `SyncCrosshairs` subscribes to that, so the card's status follows a display change. `OnClosed` (`PixelOverlay.cs` line 172) sets a flag that `PlaceAgain` checks, so a display change queued before the window closed does nothing after it.
 
-`DisplayBounds.Of` (`DisplayBounds.cs` line 72) reads the displays with `EnumDisplayMonitors` and `GetMonitorInfo` on each call. WinForms' `Screen` keeps its list until its own notice of a change arrives, which can come after `WM_DISPLAYCHANGE`. A name that is not connected gives the primary display.
+`DisplayBounds.Of` (`DisplayBounds.cs` line 73) reads the displays with `EnumDisplayMonitors` and `GetMonitorInfo` on each call. WinForms' `Screen` keeps its list until its own notice of a change arrives, which can come after `WM_DISPLAYCHANGE`. A name that is not connected gives the primary display.
 
 ---
 
@@ -86,7 +86,7 @@ The outline is the shape drawn with a pen twice the outline thickness wide, unde
 
 `CrosshairView` (`CrosshairView.cs` line 26) draws in the display's own pixels: it undoes the display's scale, moves to `Origin`, and pushes one opacity for the whole crosshair, as the CS:GO generator sets one opacity on the crosshair's group. Smooth Edges off sets `EdgeMode.Aliased` and `BitmapScalingMode.NearestNeighbor`. The card's preview sets `Fit`, which centers the crosshair and shrinks it by `FitScale` (`CrosshairView.cs` line 159) when it is larger than the box, never enlarging it.
 
-`CrosshairPictures.Load` (`CrosshairPictures.cs` line 32) reads the whole file into memory first, so it never holds the file open, and decodes it with WPF's `BitmapDecoder`: PNG, GIF, BMP, ICO, TIFF, JPEG, and WebP through Windows' codec. A file with several frames gives its largest. The picture is frozen and cached by path and write time. The cache keeps ten pictures and drops the one read longest ago.
+`CrosshairPictures.Load` (`CrosshairPictures.cs` line 36) reads the whole file into memory first, so it never holds the file open, and decodes it with WPF's `BitmapDecoder`: PNG, GIF, BMP, ICO, TIFF, JPEG, and WebP through Windows' codec. A file with several frames gives its largest. The picture is frozen and cached by path and write time. The cache keeps ten pictures and drops the one read longest ago.
 
 ---
 
