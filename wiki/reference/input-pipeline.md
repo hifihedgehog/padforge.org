@@ -1805,7 +1805,7 @@ State lives in `_rapidTriggerState`, keyed `(slot, target, layer, srcIdx)` as To
 
 ### Steering Source Kinds
 
-A bipolar-axis row whose source carries a steering `Kind` (`WindingStick`, `AngleToAxisX`, `AngleToAxisY`, `MotionLeanX`, `MotionLeanAuxX`) is evaluated by `SourceKindRuntime` instead of read directly. The source reads the whole 2D stick (X from `Descriptor`, Y from `ParamYDescriptor`) or, for `MotionLeanX` / `MotionLeanAuxX`, gravity from `GravityProvider`, and projects to the row's virtual-stick channel:
+A bipolar-axis row whose source carries a steering `Kind` (`WindingStick`, `AngleToAxisX`, `AngleToAxisY`, `MotionLeanX`, `MotionLeanAuxX`) is evaluated by `SourceKindRuntime` instead of read directly. The source reads the whole 2D stick (X from `Descriptor`, Y from `ParamYDescriptor`, both stamped by `SettingsService.ApplySteeringKindToRow` from the stick's two rows on Base) or, for `MotionLeanX` / `MotionLeanAuxX`, gravity from `GravityProvider`, and projects to the row's virtual-stick channel. Where the row of the other direction is empty, or holds a button or an axis that rests at 0, `OtherStickAxis` names the stick's own other axis instead (0 and 1, 3 and 4).
 
 - **WindingStick** accumulates signed angular travel (`atan2` delta × deflection) into a per-row winding angle, unwinds it below full deflection, and remaps `|angle| / range × 2` raised to `Wind Power` to the output. The accumulator is unclamped, so an overwind holds lock until it unwinds back through the overshoot.
 - **AngleToAxisX / AngleToAxisY** project the stick's half-plane angle (`atan2(x, |y|)` or `atan2(y, |x|)`) through the inner/outer angle deadzones, scaled by deflection. No accumulator. Only the at-lock state described below updates.
@@ -2190,7 +2190,7 @@ private void CombineOutputStates()
 
 **Called by:** `PollingLoop(int generation, int pollRun)` (every active cycle)
 
-**Thread safety:** Uses non-allocating `FindByPadIndex` for zero-allocation lookups. `CombinedOutputStates[]` is written by this step and then modified in place by the menu direct outputs and Step 4b, all on the engine thread. Steps 4b, 5, and 6, the UI timer, and the effects dispatcher's `SlotButtonsProvider` read it. No tearing on aligned word-sized fields.
+**Thread safety:** Uses non-allocating `FindByPadIndex` for zero-allocation lookups. `CombinedOutputStates[]` is written by this step and then modified in place by the menu direct outputs and Step 4b, all on the engine thread. Steps 4b, 5, and 6, the UI timer, and the effects dispatcher's `SlotButtonsProvider` read it. No tearing on aligned word-sized fields. A Nintendo, Extended, Keyboard + Mouse, MIDI or VR slot leaves the buttons here empty, so the provider, which the Input Reactive overlay flashes by, takes theirs from the combined raw states (`HeldRawButtons`).
 
 **Error handling:** Per-slot try/catch. On exception, calls `RaiseSlotError` and clears only the slot's combined Gamepad (`CombinedOutputStates[padIndex].Clear()`). The raw, MIDI, KBM, VR, and touchpad states are not reset.
 

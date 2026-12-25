@@ -117,7 +117,7 @@ The flash blends the overlay color over the base. At full flash the overlay colo
 
 Macro lightbar overrides still beat the overlay. On a virtual DualSense, game-driven writes still win at packet level.
 
-PadForge watches for button presses on the slot's combined output, including the DualSense touchpad click. Any button on any device mapped to the slot fires a pulse.
+PadForge watches for presses on what the virtual controller sends, whatever its type: buttons and the D-pad, the DualSense touchpad click, the keys and mouse buttons of a Keyboard + Mouse controller, and MIDI notes. Any button on any device mapped to it fires a pulse.
 
 ### Pulse Hold and Pulse Decay
 

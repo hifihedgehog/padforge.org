@@ -22,6 +22,8 @@ When other inputs share a row with the stick, a mode changes only the stick. A b
 
 ## Modes
 
+Winding and Angle to Axis turn with both directions of the stick. The row of the direction you do not steer with may be empty, or hold a trigger or a button. PadForge then reads that direction from the stick itself.
+
 ### Winding
 
 Rotating the stick winds a virtual wheel. Turn clockwise and the wheel turns right. **Wind Range** is the total lock-to-lock travel. The default 900 is 2.5 turns from one lock to the other, so full lock lands at 450 degrees (1.25 turns) each way from center. The accumulator tracks total angular travel, not the stick's current position, so you can keep winding past lock and then unwind back through the overshoot.

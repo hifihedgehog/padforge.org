@@ -3741,16 +3741,16 @@ The App-side runtime (`InputManager.MenuRuntime.cs`) ticks these contexts from S
 
 `Step` resets the state and returns when `layerActive` is false or `CellCount` is 0, so the bar starts over hidden with nothing held. Otherwise the selection starts at `StepIndex`, or at `CellCount / 2` when there is none. Edges come from a mask of Steam's direction bits (Fire 1, Show 2, Next 4, Previous 8) against `PrevStepMask`. A rising Show toggles `HotbarShown`, and hiding this way drops the selection, so the bar opens on the middle cell next time whatever `HotbarRecenter` says. While shown, a rising Next and a rising Previous each step from the selection the poll began with (`TryStep`: one cell at a time, at most a lap, to the next bound cell, stopping at an end unless `HotbarWrap`), Previous applied last.
 
-Fire counts only while the bar is shown. Each fire type then runs as Steam's does:
+Fire counts only while the bar is shown. Each fire type then runs as Steam's does, with two differences. Steam never lets go of a cell with nothing in it that `ClickRelease` or `TouchRelease` pressed, and no other cell fires from then on. It also drops the selection the moment Fire hides a bar with Re-Center on, so `ClickRelease` fires the middle cell there. Here every pressed cell is let go, and `ClickRelease` fires the selected one.
 
 | `FireType` | Behavior |
 |---|---|
 | `Click` | Fire presses a bound selected cell into `HotbarHeld`, released once Fire lets go and `HoldMs` has passed. |
-| `ClickRelease` | The selected cell is pressed on the poll after Fire was held (`HotbarArmed`) and no longer counts: Fire's release, or Fire hiding the bar. A bound cell is released after `HoldMs`. |
-| `TouchRelease` | The selected cell is pressed on the poll after the bar was shown and no longer is, when there is a selection, and a bound cell is released after `HoldMs`. Hiding with Show drops the selection, so only Fire hiding the bar fires, and with `HotbarRecenter` that selection is the middle cell. |
+| `ClickRelease` | The selected cell is pressed on the poll after Fire was held (`HotbarArmed`) and no longer counts: Fire's release, or Fire hiding the bar. The cell is released after `HoldMs`. |
+| `TouchRelease` | The selected cell is pressed on the poll after the bar was shown and no longer is, when there is a selection, and released after `HoldMs`. Hiding with Show drops the selection, so only Fire hiding the bar fires, and with `HotbarRecenter` that selection is the middle cell. |
 | `Always` | The selected cell is held while the bar is shown. A step lets it go and holds the next after `HoldMs`. |
 
-After the fire step, a held Fire with `HotbarDismissOnFire` hides the bar, and a hidden bar with `HotbarRecenter` drops the selection. `AssertedIndex` takes `HotbarHeld`, so `MenuEvaluator.IsItemFired` reads the held cell, `HoveredIndex` takes the selection while shown, and `Engaged` takes `HotbarShown`. A hotbar never pulses.
+After the fire step, a held Fire with `HotbarDismissOnFire` hides the bar, and a hidden bar with `HotbarRecenter` drops the selection, under `ClickRelease` once the cell has been pressed. `AssertedIndex` takes `HotbarHeld`, so `MenuEvaluator.IsItemFired` reads the held cell, `HoveredIndex` takes the selection while shown, and `Engaged` takes `HotbarShown`. A hotbar never pulses.
 
 `DefaultControl` gives `Gamepad DPadDown`, `DPadLeft`, `DPadRight` and `DPadUp` for Show, Previous, Next and Fire on a D-pad host, and `Gamepad ButtonA`, `ButtonX`, `ButtonB` and `ButtonY` on a face-button host. On a stick or touchpad host it returns a `BoundedReads.Wedge` read of the host's ring descriptor (`SourceCoercion.LeftStickRingDescriptor`, `RightStickRingDescriptor`, or `Touchpad N Finger 0 Ring` with ` Left` or ` Right` for a `HostHalf`): a 90-degree span centered east for Next, north for Fire, west for Previous and south for Show, a margin of 90 / 50 degrees, engaging at `EngageDeadzonePercent` (clamped 1 to 95) plus 1.25 and holding down to it less 1.25, gated on the pad's click for a touchpad. A `Custom` host has no directions and returns `""`.
 

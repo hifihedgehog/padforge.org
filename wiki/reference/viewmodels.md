@@ -2246,7 +2246,7 @@ On a Nintendo or Valve slot these come from `UpdateNintendoPreviewFromRaw`, whic
 | `DeviceRawThumbLY` | `short` | Selected device raw left stick Y. |
 | `DeviceRawThumbRX` | `short` | Selected device raw right stick X. |
 | `DeviceRawThumbRY` | `short` | Selected device raw right stick Y. |
-| `DeviceLeftTrigger` | `double` | Selected device left trigger (0.0–1.0). |
+| `DeviceLeftTrigger` | `double` | Selected device left trigger (0.0–1.0): what its rows give the trigger on an Xbox or PlayStation slot, and the device's own trigger axis on any other type. The marker on the Adaptive Triggers graphs reads it. |
 | `DeviceRightTrigger` | `double` | Selected device right trigger. |
 | `DeviceRawLeftTrigger` | `ushort` | Selected device raw left trigger. |
 | `DeviceRawRightTrigger` | `ushort` | Selected device raw right trigger. |
