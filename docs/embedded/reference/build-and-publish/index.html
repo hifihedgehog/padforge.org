@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="How to build PadForge Embedded from an empty folder, how GitHub builds each push and fills a release, how the program moves to a newer PadForge, and what a version of your own needs.">
+        <meta name="description" content="How to build PadForge Embedded from an empty folder, how GitHub builds each push, how a release is made, how the program moves to a newer PadForge, and what a version of your own needs.">
       
       
       
@@ -120,7 +120,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PadForge">
   <meta property="og:title" content="Build and Publish - PadForge Embedded">
-  <meta property="og:description" content="How to build PadForge Embedded from an empty folder, how GitHub builds each push and fills a release, how the program moves to a newer PadForge, and what a version of your own needs.">
+  <meta property="og:description" content="How to build PadForge Embedded from an empty folder, how GitHub builds each push, how a release is made, how the program moves to a newer PadForge, and what a version of your own needs.">
   <meta property="og:url" content="https://padforge.org/docs/embedded/reference/build-and-publish/">
   <meta property="og:image" content="https://padforge.org/assets/social/embedded.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -4348,7 +4348,7 @@
                 
                   
 <h1 id="build-and-publish">Build and Publish<a class="headerlink" href="#build-and-publish" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How to build PadForge Embedded from an empty folder, how GitHub builds each push and fills a release, how the program moves to a newer PadForge, and what a version of your own needs.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#what-goes-into-the-program">What goes into the program</a></li><li><a href="#what-you-need">What you need</a></li><li><a href="#the-folders-beside-the-repository">The folders beside the repository</a></li><li><a href="#from-an-empty-folder-to-a-card">From an empty folder to a card</a></li><li><a href="#what-comes-out-the-same-twice">What comes out the same twice</a></li><li><a href="#checks">Checks</a></li><li><a href="#how-github-builds-a-push">How GitHub builds a push</a></li><li><a href="#make-a-release">Make a release</a></li><li><a href="#take-a-newer-padforge">Take a newer PadForge</a></li><li><a href="#take-a-newer-sdl">Take a newer SDL</a></li><li><a href="#take-a-newer-net">Take a newer .NET</a></li><li><a href="#where-the-other-versions-stand">Where the other versions stand</a></li><li><a href="#a-version-of-your-own">A version of your own</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How to build PadForge Embedded from an empty folder, how GitHub builds each push, how a release is made, how the program moves to a newer PadForge, and what a version of your own needs.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#what-goes-into-the-program">What goes into the program</a></li><li><a href="#what-you-need">What you need</a></li><li><a href="#the-folders-beside-the-repository">The folders beside the repository</a></li><li><a href="#from-an-empty-folder-to-a-card">From an empty folder to a card</a></li><li><a href="#what-comes-out-the-same-twice">What comes out the same twice</a></li><li><a href="#checks">Checks</a></li><li><a href="#how-github-builds-a-push">How GitHub builds a push</a></li><li><a href="#make-a-release">Make a release</a></li><li><a href="#take-a-newer-padforge">Take a newer PadForge</a></li><li><a href="#take-a-newer-sdl">Take a newer SDL</a></li><li><a href="#take-a-newer-net">Take a newer .NET</a></li><li><a href="#where-the-other-versions-stand">Where the other versions stand</a></li><li><a href="#a-version-of-your-own">A version of your own</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>The build gives two files:</p>
 <ul>
 <li>The package, <code>padforge-embedded-COMMIT-arm64.<wbr/>tar.gz</code>. It holds the program, the page and the installer. An installed Pi updates itself with it, and it installs by hand on Debian 13.</li>
@@ -4746,6 +4746,7 @@ raw-gadget 8c6de54
 <div class="language-bash highlight"><pre><span></span><code><span class="nv">IMAGE_URL</span><span class="o">=</span>file:///home/you/release/padforge-embedded.img.zst
 </code></pre></div>
 <p>Then open the finished <code>.rpi-imager-manifest</code> with a double click.</p>
+<p>The entry is a JSON file, and Imager reads the image from the address in its line <code>url</code>. So a copy with another address in that line does the same for an image that is built already.</p>
 <p>The package installs on a Pi that already runs. Unpack it there and run <code>sudo ./install.sh</code> in its folder, as <a href="../../start/installation/#raspberry-pi-os-or-debian">Installation</a> describes. The Pi keeps the update address that it has. If that belongs to another repository than yours, change <code>/etc/<wbr/>padforge-embedded/<wbr/>update.json</code>, or the Pi goes on asking there. <a href="../updates-internals/#an-update-address-of-your-own">Updates and Recovery Internals</a> shows how to try an update before you publish it.</p>
 <h2 id="what-comes-out-the-same-twice">What comes out the same twice<a class="headerlink" href="#what-comes-out-the-same-twice" title="Permanent link">¶</a></h2>
 <p>One commit built in two folders of one machine gave the same files, byte for byte. Between a build on Windows and one on Linux, only the line ends of some files and the packing of the art differed.</p>
@@ -4759,7 +4760,7 @@ raw-gadget 8c6de54
 </code></pre></div>
 <p>Two things differ each time. The <code>.tar.gz</code> keeps the times of its files, so its checksum is another one although the files are the same. And the image takes the newest packages of Debian and Raspberry Pi on that day. That is why a release is not built anew. It takes the files of a build that was tried.</p>
 <h2 id="checks">Checks<a class="headerlink" href="#checks" title="Permanent link">¶</a></h2>
-<p>GitHub compiles the program and runs none of these checks. Run the ones that touch your change before you push.</p>
+<p>GitHub compiles the program and runs <a href="#the-helpers-and-the-installer">the tests of the helpers</a> that need neither a Pi nor root. Run the others that touch your change before you push.</p>
 <h3 id="does-it-compile">Does it compile<a class="headerlink" href="#does-it-compile" title="Permanent link">¶</a></h3>
 <div class="language-bash highlight"><pre><span></span><code>bash<span class="w"> </span>tools/box/build.sh<span class="w"> </span>check
 </code></pre></div>
@@ -4924,6 +4925,11 @@ python3<span class="w"> </span>tools/box/model/words/check.py<span class="w"> </
 <td>Linux, any user</td>
 </tr>
 <tr>
+<td><code class="pf-long">tools/<wbr/>box-image/<wbr/>preseed-test/<wbr/>test_<wbr/>imager_<wbr/>toml.py</code></td>
+<td><code>imager_toml.py</code>, which writes the settings file as Raspberry Pi Imager does</td>
+<td>Any machine</td>
+</tr>
+<tr>
 <td><code class="pf-long">.github/<wbr/>test_<wbr/>workflows.py</code></td>
 <td>The workflows, with a stand-in for GitHub’s tool <code>gh</code></td>
 <td>Linux with bash, jq and python3-yaml</td>
@@ -4947,9 +4953,9 @@ gcc<span class="w"> </span>-O2<span class="w"> </span>-Wall<span class="w"> </sp
 <h3 id="on-a-pi">On a Pi<a class="headerlink" href="#on-a-pi" title="Permanent link">¶</a></h3>
 <p>Some tests take a whole Pi, restart it or cut its writes short: <code>keyboard-keys-test.py</code> and <code>state-file-power-test.py</code> in <code>tools/box-install</code>, and <code>power-pull.py</code> and <code>resize-tryboot.sh</code> in <code>tools/box-image</code>. Use a Pi whose card you can write again.</p>
 <h2 id="how-github-builds-a-push">How GitHub builds a push<a class="headerlink" href="#how-github-builds-a-push" title="Permanent link">¶</a></h2>
-<p>The workflow Build (<code>.github/<wbr/>workflows/<wbr/>build.yml</code>) runs for each push to <code>v7-dev</code>, for a pull request against that branch, and when somebody starts it by hand. It has three jobs:</p>
+<p>The workflow Build (<code>.github/<wbr/>workflows/<wbr/>build.yml</code>) runs for each push to <code>v7-dev</code>, and when somebody starts it by hand. It has three jobs:</p>
 <ol>
-<li>Program, on an x64 machine: <code>sources.sh</code>, <code>inputs.sh</code>, <code>build.sh</code> and <code>payload.sh</code>. The package goes into the archive.</li>
+<li>Program, on an x64 machine: the tests of the helpers, then <code>sources.sh</code>, <code>inputs.sh</code>, <code>build.sh</code> and <code>payload.sh</code>. The package goes into the archive.</li>
 <li>Image, on an arm64 machine, where the Pi’s own programs run as they are: <code>release.sh</code> with that package. The image, its entry for Imager and the list of its packages’ source go into the archive.</li>
 <li>Release latest-v7-dev, after a push alone. It puts these files under the tag <code>latest-v7-dev</code>.</li>
 </ol>
@@ -4981,26 +4987,25 @@ gcc<span class="w"> </span>-O2<span class="w"> </span>-Wall<span class="w"> </sp
 <p>The first line of a build’s <code>-sources.txt</code> names the release with the source. The notes of <code>latest-v7-dev</code> name it too.</p>
 <p>Builds do not always end in the order of their pushes. So the third job looks at the branch as it is at that moment. It leaves out a commit that is no longer in the branch’s history, and one that is older than what is published. One run at a time does this, and the others wait. It fills a draft, checks that every file is there and then puts it in the place of the old release. If it breaks off after the old release is gone, start the job again.</p>
 <p>A Pi with <strong>Include Pre-Releases</strong> on reads <code>latest-v7-dev</code>. It takes the number and the commit from the release’s title, which is <code>PadForge rN@COMMIT</code>, and finds the package by its name. So the tag, the title and the package’s name have to keep their form.</p>
-<p>A pull request and a run by hand publish nothing. The package and the image stay with the run as its artifacts.</p>
+<p>A run by hand publishes nothing. The package and the image stay with the run as its artifacts.</p>
 <h2 id="make-a-release">Make a release<a class="headerlink" href="#make-a-release" title="Permanent link">¶</a></h2>
-<p>A release takes the files of a development build. Nothing is built again, so people get the image that was tried.</p>
+<p>A release takes the files of one build. Nothing is built again after the image was tried.</p>
 <ol>
 <li>The version stands in <code>tools/<wbr/>box/<wbr/>model/<wbr/>SharedVersion.cs</code>, in two numbers. Change both if the release needs another one, and push the commit to <code>v7-dev</code>.</li>
-<li>Wait until its build is over. Write its image to a card and try it.</li>
-<li>Bring <code>main</code> to this very commit. A merge commit has a hash of its own, and the archive has no build of it.</li>
-<li>On GitHub, start the workflow Release on <code>main</code>.</li>
-<li>It leaves a draft with the tag <code>v7.0.0</code>, or whatever the version is. Write the notes.</li>
-<li>Publish the draft. This sets the tag, and an installed Pi finds the release from then on.</li>
+<li>Bring <code>main</code> to this very commit. The package has the name of the commit that it was built from, and a merge commit has a hash of its own.</li>
+<li><a href="#build-the-package">Build the package</a> from this commit, with the update address of your repository, and then <a href="#build-the-image">the image</a>, without <code>IMAGE_URL</code>. The entry for Imager then has the address that the image gets in the release.</li>
+<li>Write the image to a card and try it. <a href="#try-it-on-a-pi">Try it on a Pi</a> says how Imager finds it on your computer.</li>
+<li>
+<p>Make a draft on GitHub, with every file of <code>../release</code>. Its tag is <code>v</code> and the version:</p>
+<div class="language-bash highlight"><pre><span></span><code>gh<span class="w"> </span>release<span class="w"> </span>create<span class="w"> </span>v7.0.0<span class="w"> </span>--draft<span class="w"> </span>--target<span class="w"> </span>main<span class="w"> </span>--title<span class="w"> </span><span class="s2">"PadForge Embedded 7.0.0"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--notes-file<span class="w"> </span>NOTES.md<span class="w"> </span>../release/*
+</code></pre></div>
+</li>
+<li>
+<p>Publish the draft. This sets the tag, and an installed Pi finds the release from then on.</p>
+</li>
 </ol>
-<p>The workflow (<code>.github/<wbr/>workflows/<wbr/>release.yml</code>) takes the build’s files from the archive and the packages’ source from the release that the build names. Then it checks them. It stops if</p>
-<ul>
-<li>the package’s version, commit, number or update address is wrong,</li>
-<li>the source is not that of the image’s packages,</li>
-<li>a source file that <code>NOTICES</code> promises is missing, or</li>
-<li>the image is not the one that its entry for Imager describes.</li>
-</ul>
-<p>It changes one thing: the entry for Imager gets the image’s address in the release. Then it writes a new <code>SHA256SUMS</code>, fills the draft and compares the files on GitHub with its own.</p>
-<p>You can run it again before you publish. It replaces the draft’s files and leaves the notes. Once a version is out, the workflow does not touch it, and the next release needs a new number.</p>
+<p>The development builds of GitHub have no part in this. The archive holds one of the same commit, which has the same program in it.</p>
 <h2 id="take-a-newer-padforge">Take a newer PadForge<a class="headerlink" href="#take-a-newer-padforge" title="Permanent link">¶</a></h2>
 <p>The program is built from one commit of PadForge and does not follow PadForge by itself. <a href="../windows-layer/#taking-a-new-commit-of-padforge">The Windows Layer</a> says more about the lines it takes. These steps move it:</p>
 <ol>

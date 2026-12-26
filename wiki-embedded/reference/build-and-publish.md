@@ -1,6 +1,6 @@
 # Build and Publish
 
-*How to build PadForge Embedded from an empty folder, how GitHub builds each push and fills a release, how the program moves to a newer PadForge, and what a version of your own needs.*
+*How to build PadForge Embedded from an empty folder, how GitHub builds each push, how a release is made, how the program moves to a newer PadForge, and what a version of your own needs.*
 
 The build gives two files:
 
@@ -239,6 +239,8 @@ IMAGE_URL=file:///home/you/release/padforge-embedded.img.zst
 
 Then open the finished `.rpi-imager-manifest` with a double click.
 
+The entry is a JSON file, and Imager reads the image from the address in its line `url`. So a copy with another address in that line does the same for an image that is built already.
+
 The package installs on a Pi that already runs. Unpack it there and run `sudo ./install.sh` in its folder, as [Installation](../start/installation.md#raspberry-pi-os-or-debian) describes. The Pi keeps the update address that it has. If that belongs to another repository than yours, change `/etc/padforge-embedded/update.json`, or the Pi goes on asking there. [Updates and Recovery Internals](updates-internals.md#an-update-address-of-your-own) shows how to try an update before you publish it.
 
 ## What comes out the same twice
@@ -259,7 +261,7 @@ Two things differ each time. The `.tar.gz` keeps the times of its files, so its 
 
 ## Checks
 
-GitHub compiles the program and runs none of these checks. Run the ones that touch your change before you push.
+GitHub compiles the program and runs [the tests of the helpers](#the-helpers-and-the-installer) that need neither a Pi nor root. Run the others that touch your change before you push.
 
 ### Does it compile
 
@@ -360,6 +362,7 @@ These tests need no Pi. The first lines of each give its command:
 | `tools/box-install/test_update_helper.py` | The update helper, with a feed of its own | Linux, without root |
 | `tools/box-install/setup-network-test.py` | What a guest of the setup network can reach, with real packets | Linux as root, with nftables, iproute2 and dnsmasq |
 | `tools/box-image/test_firstboot.py` | The scripts of the image's first start | Linux, any user |
+| `tools/box-image/preseed-test/test_imager_toml.py` | `imager_toml.py`, which writes the settings file as Raspberry Pi Imager does | Any machine |
 | `.github/test_workflows.py` | The workflows, with a stand-in for GitHub's tool `gh` | Linux with bash, jq and python3-yaml |
 
 Three more test a finished image or package on an x64 Debian as root, where qemu runs the Pi's programs: `resize-test.sh` in `tools/box-image`, and `sandbox.sh` and `update-test.sh` in its folder `preseed-test`. [Card Image Internals](card-image-internals.md#the-tests) says what they do.
@@ -387,9 +390,9 @@ Some tests take a whole Pi, restart it or cut its writes short: `keyboard-keys-t
 
 ## How GitHub builds a push
 
-The workflow Build (`.github/workflows/build.yml`) runs for each push to `v7-dev`, for a pull request against that branch, and when somebody starts it by hand. It has three jobs:
+The workflow Build (`.github/workflows/build.yml`) runs for each push to `v7-dev`, and when somebody starts it by hand. It has three jobs:
 
-1. Program, on an x64 machine: `sources.sh`, `inputs.sh`, `build.sh` and `payload.sh`. The package goes into the archive.
+1. Program, on an x64 machine: the tests of the helpers, then `sources.sh`, `inputs.sh`, `build.sh` and `payload.sh`. The package goes into the archive.
 2. Image, on an arm64 machine, where the Pi's own programs run as they are: `release.sh` with that package. The image, its entry for Imager and the list of its packages' source go into the archive.
 3. Release latest-v7-dev, after a push alone. It puts these files under the tag `latest-v7-dev`.
 
@@ -411,29 +414,26 @@ Builds do not always end in the order of their pushes. So the third job looks at
 
 A Pi with **Include Pre-Releases** on reads `latest-v7-dev`. It takes the number and the commit from the release's title, which is `PadForge rN@COMMIT`, and finds the package by its name. So the tag, the title and the package's name have to keep their form.
 
-A pull request and a run by hand publish nothing. The package and the image stay with the run as its artifacts.
+A run by hand publishes nothing. The package and the image stay with the run as its artifacts.
 
 ## Make a release
 
-A release takes the files of a development build. Nothing is built again, so people get the image that was tried.
+A release takes the files of one build. Nothing is built again after the image was tried.
 
 1. The version stands in `tools/box/model/SharedVersion.cs`, in two numbers. Change both if the release needs another one, and push the commit to `v7-dev`.
-2. Wait until its build is over. Write its image to a card and try it.
-3. Bring `main` to this very commit. A merge commit has a hash of its own, and the archive has no build of it.
-4. On GitHub, start the workflow Release on `main`.
-5. It leaves a draft with the tag `v7.0.0`, or whatever the version is. Write the notes.
+2. Bring `main` to this very commit. The package has the name of the commit that it was built from, and a merge commit has a hash of its own.
+3. [Build the package](#build-the-package) from this commit, with the update address of your repository, and then [the image](#build-the-image), without `IMAGE_URL`. The entry for Imager then has the address that the image gets in the release.
+4. Write the image to a card and try it. [Try it on a Pi](#try-it-on-a-pi) says how Imager finds it on your computer.
+5. Make a draft on GitHub, with every file of `../release`. Its tag is `v` and the version:
+
+    ```bash
+    gh release create v7.0.0 --draft --target main --title "PadForge Embedded 7.0.0" \
+        --notes-file NOTES.md ../release/*
+    ```
+
 6. Publish the draft. This sets the tag, and an installed Pi finds the release from then on.
 
-The workflow (`.github/workflows/release.yml`) takes the build's files from the archive and the packages' source from the release that the build names. Then it checks them. It stops if
-
-- the package's version, commit, number or update address is wrong,
-- the source is not that of the image's packages,
-- a source file that `NOTICES` promises is missing, or
-- the image is not the one that its entry for Imager describes.
-
-It changes one thing: the entry for Imager gets the image's address in the release. Then it writes a new `SHA256SUMS`, fills the draft and compares the files on GitHub with its own.
-
-You can run it again before you publish. It replaces the draft's files and leaves the notes. Once a version is out, the workflow does not touch it, and the next release needs a new number.
+The development builds of GitHub have no part in this. The archive holds one of the same commit, which has the same program in it.
 
 ## Take a newer PadForge
 

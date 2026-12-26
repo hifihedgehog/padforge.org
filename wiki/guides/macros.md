@@ -26,7 +26,7 @@ Each slot has its own macro list. Open a controller, go to its **Macros & Menus*
 4. Add one or more **actions**. The steps that run when the trigger fires.
 5. Pick a **fire mode** and a **repeat mode**.
 
-Each macro has an **Enabled** switch at the top of its editor. A macro switched off stays in your settings but does not fire. The macros of a virtual controller that is [turned off](../features/controller-slots.md#enable-and-disable) rest too, except one with a **Profile Shortcut** step.
+Each macro has an **Enabled** switch at the top of its editor. A macro switched off stays in your settings but does not fire. The macros of a virtual controller that is [turned off](../features/controller-slots.md#enable-and-disable) rest too, except one with a **Profile Shortcut** step other than **Show or Hide PadForge**.
 
 ---
 
