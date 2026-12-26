@@ -309,7 +309,7 @@ internal sealed class HMaestroFfbDecoder
 }
 ```
 
-The decoder's `Apply(Vibration vib)` step collapses every active effect into a `Vibration` (a class in `PadForge.Engine/Common/ForceFeedbackState.cs`, null-checked on entry with `if (vib == null) return;`) carrying `LeftMotorSpeed` / `RightMotorSpeed` plus a directional / condition payload. Step 2's `ApplyForceFeedback` reads that `Vibration` through `VibrationStates[padIndex]` and hands it off to the per-pad-family writer (UserEffectsDispatcher for Sony, XboxImpulseHidWriter for Xbox One+, `ForceFeedbackState.SetDeviceForces` for SDL-rumble devices). Mirrors the v2 `ApplyMotorOutput` polar-split + dominant-effect-passthrough semantics but lives inside the decoder now.
+The decoder's `Apply(Vibration vib)` step collapses every active effect into a `Vibration` (a class in `PadForge.Engine/Common/ForceFeedbackState.cs`, null-checked on entry with `if (vib == null) return;`) carrying `LeftMotorSpeed` / `RightMotorSpeed` plus a directional / condition payload. Step 2's `ApplyForceFeedback` reads that `Vibration` through `VibrationStates[padIndex]` and hands it off to the per-pad-family writer (UserEffectsDispatcher for Sony, XboxImpulseHidWriter for Xbox One+, `ForceFeedbackState.SetDeviceForces` for SDL-rumble devices). It splits the motors by direction as the v2 `ApplyMotorOutput` did, and makes one force of the forces that run at once.
 
 ---
 

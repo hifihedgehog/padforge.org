@@ -2089,7 +2089,7 @@ The slot's HID descriptor. Picking a different profile rewires the slot, so the 
 
 The `ProfileId` setter, in order. Steps 1 and 2 run on a live re-target only: the setter reads `SettingsManager.GetWireStamp` before translating, and restore, apply, and import paths stamp the incoming wire first, so they no-op through both. An unknown stamp adopts the incoming profile and moves nothing, since the data was saved with it, so the next change on the slot reads as the live change it is. The `OutputType` setter stamps the new category's default before it assigns the profile, so a type change never reads the incoming set as a re-target from the outgoing wire.
 
-1. Translates existing raw bindings by role, with the SOCD pairs and each device's per-mapping deadzone and Bidirectional entries, on a Nintendo slot, or on any slot where both the outgoing and incoming wires are lettered (`NintendoPreviewMap.IsLettered`). Every other live re-target only re-stamps the wire (`StampNintendoWire`). An Extended slot's change between a numbered preset, such as Custom, and a lettered one has no role to move a row by, so `DeviceService.MapUntouchedDevicesAgain` maps a device again when every raw row it has is still the one the automap made. One row the user bound, tuned or put on a shift layer keeps all of that device's rows at their numbers. Raw targets are wire-relative and the lettered families share almost no indices, so without the translation every binding keeps its index and silently changes meaning.
+1. Translates existing raw bindings by role, with the SOCD pairs and each device's per-mapping deadzone and Bidirectional entries, on a Nintendo slot, or on any slot where both the outgoing and incoming wires are lettered (`NintendoPreviewMap.IsLettered`). Every other live re-target only re-stamps the wire (`StampNintendoWire`). An Extended slot's change from or to a numbered preset, such as Custom, has no role to move a row by, so `DeviceService.MapUntouchedDevicesAgain` maps a device again if the two automaps differ for it and every raw row it has is still the one the automap made. One row the user bound, tuned, put on a shift layer or set to combine its inputs another way keeps all of that device's rows at their numbers. A preset without a row for the device puts it on the Custom preset's rows (`RawDefault`). They show nowhere there, and the next preset maps the device from them. Raw targets are wire-relative and the lettered families share almost no indices, so without the translation every binding keeps its index and silently changes meaning.
 2. On an Extended or Nintendo slot, fills empty auto-mappings for what the new profile added (`DeviceService.FillEmptyAutoMappingsForSlot`, then `SettingsService.RefreshMappingSetsFromLegacy`), merged into the slot's `MappingSet` before the rebuild, since the grid rebuilds from the set and the save pipeline regenerates settings from the grid. Fill is additive, so a binding the user authored or deliberately cleared survives.
 3. Reseeds `ExtendedConfig` from the profile (`SyncExtendedConfigFromProfile`): `ThumbstickCount` and `TriggerCount` from `HMProfile.StickCount` / `TriggerCount`, `PovCount` from `HasHat`, `ButtonCount` from `HMProfile.ButtonCount`, or on a Nintendo lettered profile from its own lettered count. That lettered count is authoritative rather than a `Min` against the SDK-reported one: taking a `Min` let a low reported count truncate the surface, which is how Capture, GR, GL, and C went missing from the Switch 2 Pro grid. A Valve lettered profile takes all four counts from `NintendoPreviewMap` instead, because those descriptors declare almost nothing and the real shape lives in the extended report. Picking the synthetic Custom entry also forces `ExtendedConfig.Customize` on.
 4. Rebuilds mappings, stick configs, and trigger configs, re-derives macro and menu button lettering (`SyncMacroButtonStyle`), and re-gates the Bass Shakers group.
@@ -3589,7 +3589,7 @@ Single mapping row linking a physical input to an output target in the controlle
 | `TargetSettingName` | `string` | PadSetting property name (e.g., `"ButtonA"`, `"LeftThumbAxisX"`). Read-only. |
 | `Category` | `MappingCategory` | Grouping: `Buttons`, `DPad`, `Triggers`, `LeftStick`, `RightStick`, `Touchpad`, `Motion`. |
 | `NegSettingName` | `string` | Negative-direction PadSetting property. Null for non-axis targets. |
-| `HasNegDirection` | `bool` | Computed: `NegSettingName != null`. |
+| `HasNegDirection` | `bool` | Computed: `NegSettingName != null`. Drives per-source direction-badge visibility. |
 
 ### Source (Physical Input)
 
@@ -3697,18 +3697,18 @@ A row's primary source stays on `SourceDescriptor`. Additional sources live in `
 | `CombineExpression` | `string` | `""` | Custom formula, only meaningful when `CombineMode == "Custom"`. |
 | `IsCustomCombine` | `bool` | - | Computed: `CombineMode == "Custom"`. |
 | `ShouldShowCustomExpression` | `bool` | - | Computed: `IsCustomCombine && (IsMultiSource \|\| IsTouchpadAxisTarget)`. A touchpad axis row evaluates a Custom formula at any source count, so its editor shows with one source. |
-| `IsBipolarAxisTarget` | `bool` | - | Computed: target is a bipolar stick axis (`LeftThumbAxisX/Y`, `RightThumbAxisX/Y`). Drives per-source direction-badge visibility. |
+| `IsBipolarAxisTarget` | `bool` | - | Computed: target is a bipolar stick axis (`LeftThumbAxisX/Y`, `RightThumbAxisX/Y`) or a Motion Pitch, Yaw or Roll row. Two sources of one device that push such a row both ways share a formula letter, and its live bar rests in the middle. |
 | `IsTouchpadAxisTarget` | `bool` | - | Computed: target is a touchpad X/Y axis (`TouchpadX1/Y1/X2/Y2`). |
 | `PrimarySourceDeviceGuid` | `string` | `""` | DeviceGuid of the primary source on the per-VC MappingSet row. Empty = first available device on this VC. |
 | `PrimarySourceDeviceLabel` | `string` | `""` | Friendly device name for the primary source. |
 | `NoInherit` | `bool` | `false` | Shift-layer "do not inherit from Base" flag. Round-trips to `MappingRow.NoInherit`. Visible only when authoring a non-Base layer. |
-| `ShouldShowEmptyDirectionHint` | `bool` | - | Computed: a bipolar-axis row with exactly one non-inverted button-class primary source, nudging the user to map the opposite direction. |
+| `ShouldShowEmptyDirectionHint` | `bool` | - | Computed: a row with `HasNegDirection` and exactly one button-class source whose **Invert** is as the row gave it, nudging the user to map the opposite direction. |
 
 | Command | Description |
 |---------|-------------|
 | `AddExtraSourceCommand` | Appends a blank `MappingSourceItem`, seeding `CombineMode` to the per-target default. |
 | `RemoveExtraSourceCommand` | `RelayCommand<MappingSourceItem>`. Removes the passed source. |
-| `AddOppositeDirectionCommand` | Adds an extra source mirroring the primary descriptor with `Invert=true`, filling a single-button bipolar-axis row's negative direction in one click. |
+| `AddOppositeDirectionCommand` | Adds an extra source mirroring the primary descriptor with the other `Invert`, filling the second direction of a row with two directions in one click. |
 
 ### Stick Trim (#155)
 
@@ -3768,7 +3768,7 @@ The five settings reset through `ResetSettingCommand` with their property names.
 | `IsInputActive` | `bool` | - | True while live input flows on this row (#175 rowfire). Set by InputService from the numeric value with a deadband, so stick rows at rest stay dark. |
 | `LiveLevel` | `double` | - | The row's live value as a share of its full scale, 0 to 1: what the value meter beside the row fills to (#574). Set by InputService with the value itself (`InputService.LiveLevelOf`). A row whose value is no one number, as the two motion rows that list three axes, stays at 0. |
 | `IsRowSelected` | `bool` | - | Mirror of the row's DataGrid selection state (#175 phase two item 10). Written by the controller page's SelectionChanged handler so the row template can tell the open row, which is the selected one, with a plain DataContext binding (#574). UI-only state, never persisted. |
-| `ApplyScrollUpAuthoringDefault` | method | - | E7 authoring default (2026-07-14 audit, closed 2026-07-18), the ONE seam shared by the dropdown pick and the recorder: the wire contract makes an un-inverted press on the vertical scroll target read DOWN (Step 3's documented negation, which the Workshop translator compensates for with SCROLL_UP => Invert). A user attaching a plain press expects scroll UP, so direction-free press-class sources (buttons, POV directions, touchpad clicks / finger downs) get Invert stamped as the authoring default. Hydration and existing rows are untouched (no migration), the user can turn Invert off for scroll down, and KbmScrollNeg (the explicit down leg) plus horizontal scroll are never stamped. |
+| `ApplyScrollUpAuthoringDefault` | method | - | E7 authoring default (2026-07-14 audit, closed 2026-07-18), the ONE seam shared by the dropdown pick and the recorder: the wire contract makes an un-inverted press on the vertical scroll target read DOWN (Step 3's documented negation, which the Workshop translator compensates for with SCROLL_UP => Invert). A user attaching a plain press expects scroll UP, so every input that pushes one way from rest (`MappingSourceItem.IsButtonClass`) gets Invert stamped as the authoring default. Hydration and existing rows are untouched (no migration), the user can turn Invert off for scroll down, and KbmScrollNeg (the explicit down leg) plus horizontal scroll are never stamped. |
 | `PromoteNegDescriptorToExtraSource` | method | - | Issue #61: promotes the legacy `NegSourceDescriptor` into a visible `ExtraSources` entry with Invert flipped. Called by the recording pipeline so the user sees both directions immediately after a two-phase recording, instead of having to toggle the Device dropdown to trigger a load- time migration. The new ExtraSource inherits its device origin from `PrimarySourceDeviceGuid`, which `RecorderService.CompleteRecording` reliably stamps with the device that physically fired. Does nothing when the Neg is empty or when an equivalent extra already exists on the row. |
 | `IsMouseMotionSource` | `bool` | - | True for a "Mouse Motion X/Y" primary source (#154). Mirrors `IsMouseMotionSource` so the per-source sensitivity slider's visibility binding resolves on the legacy-row template too (a missing property leaves the failed binding at Visibility's default, which is Visible on EVERY row). |
 | `IsHalfAxisApplicable` | `bool` | - | True when the **Half** switch (and the dependent **Bidirectional**) is meaningful for this row's source: a continuous one, on a row that reads its Half (`SourceSwitches.ReadsHalf`). Discrete sources (Button, POV direction, Touchpad Click / Finger Down) have no upper or lower half to pick. |
@@ -3808,7 +3808,7 @@ The row as the mapping list draws it: its first source's line (the row implement
 | `IsLineAway` | `bool` | - | See `ShowsLineDeadZone`. |
 | `IsLineUnassigned` | `bool` | - | See `ShowsLineDeadZone`. |
 | `LineLetter` | `string` | `string.Empty` | See `ShowsLineDeadZone`. |
-| `LineDirection` | `string` | - | Which way the first source pushes a stick's axis: a button, a hat's direction or a touchpad's press on a row with two directions. The same mark an added source carries. |
+| `LineDirection` | `string` | - | Which way the first source pushes a row with two directions, where it pushes one way (`MappingSourceItem.IsButtonClass`). The same mark an added source carries. |
 | `IsTrimStick` | `bool` | - | This source is the trim stick: the last source of a row that trims. |
 | `LineInvert` | `bool` | - | See `ShowsLineDeadZone`. |
 | `LineHalf` | `bool` | - | See `ShowsLineDeadZone`. |
@@ -3950,7 +3950,7 @@ One source row within a multi-source `MappingItem` (#61). Represents a single `E
 | `IsGyroSource` / `IsMouseCursorSource` / `IsIrPointerSource` / `IsMouseMotionSource` | `bool` | - | Computed from the descriptor prefix. Gate the matching per-source sensitivity sliders. `IsGyroSource` excludes the gravity-tilt family (#292). |
 | `IsGyroLeanSource` | `bool` | - | Computed: the gravity-lean pair (`"Gyro Lean X"` / `"Gyro Lean Y"`, #292). Gates the lean row's dial, which binds `Sensitivity`, the field `ReadGyroLean` scales by. |
 | `IsParamAccelApplicable` | `bool` | - | Computed: gates the per-source Acceleration slider. The continuous-source family minus the gravity-tilt pairs, whose engine path never applies `ParamAccel` (#292), and minus a Mouse Travel source (#600), on a row that reads it (`SourceSwitches.ReadsAcceleration`). |
-| `IsButtonClassDescriptor` | `bool` | - | Computed: the descriptor yields a bool. Gamepad aliases resolve first, then button, POV, touchpad-click, NFC tag (#241), and voice phrase (#317). |
+| `IsButtonClassDescriptor` | `bool` | - | Computed: the source pushes one way from rest, as a button does (`IsButtonClass`). |
 | `DirectionBadge` | `string` | - | Computed: `"→ +"` / `"← −"` for button-class sources, per `Invert`. Empty otherwise. |
 
 ### Options and per-source deadzone
@@ -4044,7 +4044,7 @@ An added source's line under its row, the same `IMappingSourceLine` members the 
 |--------|------|---------|-------------|
 | `DirectionPositive` | `string` (const) | - | The mark of a button that pushes a stick's axis its positive way, and the opposite way. |
 | `DirectionNegative` | `string` (const) | - | The two `LineDirection` marks (`DirectionPositive`, `DirectionNegative`). |
-| `IsButtonClass` | method (internal, static) | - | Whether an input is pressed or not, as against moved: a button, a hat's direction, a touchpad's press, an NFC tag or a voice phrase. Such an input pushes a stick's axis one way, so it carries a direction there. The input is given with no flag before it. |
+| `IsButtonClass` | method (internal, static) | - | Whether an input pushes an axis one way from rest, as against moving it both ways: a button, a hat's direction, an NFC tag (#241), a voice phrase (#317), an analog keyboard's key, a MIDI note, a step of a MIDI knob, a touch-sensitive cap, IR Offscreen, a mouse gesture, a menu's item, Always On, Gyro Engaged, a part of another input's range, and what a touchpad has beside the inputs that move both ways. Such an input carries a direction on a row with two. Gamepad aliases resolve first. The input is given with no flag before it. |
 | `Row` | `MappingItem` | - | The row this source line belongs to. |
 | `ModeHolder` | `MappingSourceItem` | - | The source that holds the line's mode: the row's `PrimaryKindSource` for the first source, the source itself for an added one. |
 | `ModeChoices` | `IReadOnlyList<KindChoice>` | - | The modes the source's picker offers. The first source leaves out Invert On Hold while no other source is there for it to turn around (`PrimaryKindOptions`). Both leave out Rapid Trigger where it cannot act. |
@@ -5355,8 +5355,8 @@ Selection binds to a stable ID, not a display name. The previous name-keyed prop
 | `ButtonComboDisplay` | `string` (computed) | Human-readable trigger combo. Joins entries with " + ", resolving each to a friendly name (e.g., "A (Xbox Controller) + LT+ (Xbox Controller)"). During recording, appends countdown. |
 
 Name resolution helpers:
-- `ResolveButtonName(int index, Guid deviceGuid)`. Gamepad-type devices use A, B, X, Y, then the localized Left Shoulder, Right Shoulder, Back, Start, Left Stick Button, Right Stick Button, and Guide for indices 0–10. Keyboard devices resolve via the `VirtualKey` enum. Others fall back to `Macro_Btn_Format`, "Btn N" with N one-based.
-- `ResolveAxisName(int index, Guid deviceGuid, AxisTriggerDirection direction)`. Gamepad axes use LX/LY/LT/RX/RY/RT names with +/– suffix. Others use "Axis N+/–".
+- `ResolveButtonName(int index, Guid deviceGuid)`. Gamepad-type devices use A, B, X, Y, then the localized Left Shoulder, Right Shoulder, Back, Start, Left Stick Button, Right Stick Button, and Guide for indices 0–10. Keyboard devices resolve via the `VirtualKey` enum. Others fall back to `Macro_Btn_Format`, "Btn N" with N one-based. A gamepad in **Force Raw Joystick Mode** has the names of its raw input list (`MappingDisplayResolver.RawModeObjects`), such as "Button 4".
+- `ResolveAxisName(int index, Guid deviceGuid, AxisTriggerDirection direction)`. Gamepad axes use LX/LY/LT/RX/RY/RT names with +/– suffix. Others use "Axis N+/–", and so does a gamepad in **Force Raw Joystick Mode**, with its joystick's numbers (`MappingDisplayResolver.ReadsJoystickNumbers`).
 - `ResolveDeviceName(Guid deviceGuid)`. Returns `ResolvedName` from `UserDevices`, or `null` for `Guid.Empty`.
 
 ### Recording State

@@ -685,7 +685,7 @@ Decision tree determining whether a device uses simple rumble (`SDL_RumbleJoysti
 | 2 | `SDL_HAPTIC_SINE` | `HapticEffectStrategy.Sine` | Racing wheels, flight sticks |
 | 3 | `SDL_HAPTIC_CONSTANT` | `HapticEffectStrategy.Constant` | Older FFB devices |
 
-`ForceFeedbackState` reads `NumHapticAxes` for directional effects. On a single-axis device (a wheel), constant and periodic forces use the steering axis (`SDL_HAPTIC_STEERING_AXIS`), with a constant force and a wave's offset scaled by the X component of the game's direction. A wave from the other side begins half a turn later. A device with two or more axes gets a polar direction. Condition effects (Spring, Damper, Friction, Inertia) take their axis count from the game's Set Condition reports instead (`ConditionAxisCount`, at most 2).
+`ForceFeedbackState` reads `NumHapticAxes` for directional effects. On a single-axis device (a wheel), constant and periodic forces use the steering axis (`SDL_HAPTIC_STEERING_AXIS`), with a constant force, a wave's strength and its offset scaled by the X component of the game's direction. A wave from the other side begins half a turn later. A device with two or more axes gets a polar direction. Condition effects (Spring, Damper, Friction, Inertia) take their axis count from the game's Set Condition reports instead (`ConditionAxisCount`, at most 2).
 
 ---
 

@@ -48,7 +48,7 @@ Arabic, Central Kurdish, Persian and Urdu lay the interface out right to left. C
 | Basque | Euskara | `eu` | 6913 of 6946 |
 | Belarusian | Беларуская | `be` | all |
 | Bengali | বাংলা | `bn` | all |
-| Bikol | Bikol | `bik` | 5739 of 6946 |
+| Bikol | Bikol | `bik` | 5740 of 6946 |
 | Bislama | Bislama | `bi` | 6147 of 6946 |
 | Bulgarian | Български | `bg` | all |
 | Burmese | မြန်မာ | `my` | 6899 of 6946 |
@@ -57,11 +57,11 @@ Arabic, Central Kurdish, Persian and Urdu lay the interface out right to left. C
 | Catalan | Català | `ca` | all |
 | Cebuano | Cebuano | `ceb` | 6669 of 6946 |
 | Central Kurdish | کوردیی ناوەندی | `ckb` | 6901 of 6946, right to left |
-| Chichewa | Chichewa | `ny` | 5226 of 6946 |
+| Chichewa | Chichewa | `ny` | 5228 of 6946 |
 | Chinese (Pinyin) | Hànyǔ Pīnyīn | `zh-Latn` | 6924 of 6946 |
 | Chinese (Simplified) | 中文（简体） | `zh-Hans` | all |
 | Chinese (Traditional) | 中文（繁體） | `zh-Hant` | all |
-| Chuukese | Fosun Chuuk | `chk` | 1795 of 6946 |
+| Chuukese | Fosun Chuuk | `chk` | 1797 of 6946 |
 | Croatian | Hrvatski | `hr` | 6925 of 6946 |
 | Czech | Čeština | `cs` | all |
 | Danish | Dansk | `da` | all |
@@ -70,63 +70,63 @@ Arabic, Central Kurdish, Persian and Urdu lay the interface out right to left. C
 | English (United States) | English (United States) | `en-US` | all |
 | Estonian | Eesti | `et` | 6936 of 6946 |
 | Fiji Hindi | Fiji Hindi | `hif` | 6295 of 6946 |
-| Fijian | Vosa Vakaviti | `fj` | 3244 of 6946 |
+| Fijian | Vosa Vakaviti | `fj` | 3245 of 6946 |
 | Finnish | Suomi | `fi` | all |
 | French | Français | `fr` | all |
 | Galactic Basic (Aurebesh) | Galactic Basic | `en-Qaaa` | all |
 | Georgian | ქართული | `ka` | 6915 of 6946 |
 | German | Deutsch | `de` | all |
 | Greek | Ελληνικά | `el` | all |
-| Guarani | Avañeʼẽ | `gn` | 3421 of 6946 |
+| Guarani | Avañeʼẽ | `gn` | 3423 of 6946 |
 | Gujarati | ગુજરાતી | `gu` | 6939 of 6946 |
 | Haitian Creole | Kreyòl ayisyen | `ht` | 6899 of 6946 |
-| Hawaiian | ʻŌlelo Hawaiʻi | `haw` | 3285 of 6946 |
+| Hawaiian | ʻŌlelo Hawaiʻi | `haw` | 3287 of 6946 |
 | Hiligaynon | Hiligaynon | `hil` | 6300 of 6946 |
 | Hindi | हिन्दी | `hi` | all |
 | Hmong | Hmoob | `hmn` | 5417 of 6946 |
 | Hungarian | Magyar | `hu` | all |
 | Icelandic | Íslenska | `is` | all |
-| Igbo | Igbo | `ig` | 5143 of 6946 |
-| Ilocano | Ilokano | `ilo` | 5613 of 6946 |
+| Igbo | Igbo | `ig` | 5145 of 6946 |
+| Ilocano | Ilokano | `ilo` | 5614 of 6946 |
 | Indonesian | Bahasa Indonesia | `id` | all |
 | Italian | Italiano | `it` | all |
 | Japanese | 日本語 | `ja` | all |
 | Kannada | ಕನ್ನಡ | `kn` | 6920 of 6946 |
 | Kazakh | Қазақша | `kk` | 6921 of 6946 |
 | Khmer | ភាសាខ្មែរ | `km` | 6919 of 6946 |
-| Kinyarwanda | Ikinyarwanda | `rw` | 4410 of 6946 |
+| Kinyarwanda | Ikinyarwanda | `rw` | 4412 of 6946 |
 | Klingon | tlhIngan Hol | `tlh` | all |
 | Korean | 한국어 | `ko` | all |
 | Lao | ລາວ | `lo` | 6883 of 6946 |
 | Latvian | Latviešu | `lv` | all |
-| Lingala | Lingála | `ln` | 6199 of 6946 |
+| Lingala | Lingála | `ln` | 6201 of 6946 |
 | Lithuanian | Lietuvių | `lt` | 6902 of 6946 |
-| Luganda | Luganda | `lg` | 2916 of 6946 |
+| Luganda | Luganda | `lg` | 2918 of 6946 |
 | Luxembourgish | Lëtzebuergesch | `lb` | 6899 of 6946 |
 | Macedonian | Македонски | `mk` | all |
-| Malagasy | Malagasy | `mg` | 6011 of 6946 |
+| Malagasy | Malagasy | `mg` | 6012 of 6946 |
 | Malay | Bahasa Melayu | `ms` | 6944 of 6946 |
 | Malayalam | മലയാളം | `ml` | 6927 of 6946 |
 | Maltese | Malti | `mt` | 6874 of 6946 |
 | Marathi | मराठी | `mr` | 6930 of 6946 |
 | Mongolian | Монгол | `mn` | 6917 of 6946 |
-| Māori | Te Reo Māori | `mi` | 5017 of 6946 |
+| Māori | Te Reo Māori | `mi` | 5019 of 6946 |
 | Nepali | नेपाली | `ne` | all |
-| Northern Sotho | Sepedi | `nso` | 3932 of 6946 |
+| Northern Sotho | Sepedi | `nso` | 3934 of 6946 |
 | Norwegian | Norsk | `no` | all |
-| Oromo | Afaan Oromoo | `om` | 4437 of 6946 |
+| Oromo | Afaan Oromoo | `om` | 4439 of 6946 |
 | Papiamento | Papiamentu | `pap` | 6346 of 6946 |
 | Persian | فارسی | `fa` | all, right to left |
 | Polish | Polski | `pl` | all |
 | Portuguese (Brazil) | Português (Brasil) | `pt-BR` | all |
 | Portuguese (Portugal) | Português (Portugal) | `pt-PT` | 6914 of 6946 |
-| Quechua (Bolivia) | Qhichwa (Bolivia) | `quh` | 5044 of 6946 |
+| Quechua (Bolivia) | Qhichwa (Bolivia) | `quh` | 5046 of 6946 |
 | Romanian | Română | `ro` | all |
 | Russian | Русский | `ru` | all |
-| Samoan | Gagana Sāmoa | `sm` | 4155 of 6946 |
+| Samoan | Gagana Sāmoa | `sm` | 4157 of 6946 |
 | Serbian | Српски | `sr` | all |
-| Sesotho | Sesotho | `st` | 5205 of 6946 |
-| Shona | ChiShona | `sn` | 4310 of 6946 |
+| Sesotho | Sesotho | `st` | 5207 of 6946 |
+| Shona | ChiShona | `sn` | 4312 of 6946 |
 | Sindarin (Elvish) | Eglathrin | `sjn` | all |
 | Sinhala | සිංහල | `si` | 6904 of 6946 |
 | Slovak | Slovenčina | `sk` | all |
@@ -138,18 +138,18 @@ Arabic, Central Kurdish, Persian and Urdu lay the interface out right to left. C
 | Tamil | தமிழ் | `ta` | all |
 | Telugu | తెలుగు | `te` | all |
 | Thai | ไทย | `th` | all |
-| Tok Pisin | Tok Pisin | `tpi` | 5790 of 6946 |
-| Tongan | Lea faka-Tonga | `to` | 3132 of 6946 |
-| Tswana | Setswana | `tn` | 4503 of 6946 |
+| Tok Pisin | Tok Pisin | `tpi` | 5792 of 6946 |
+| Tongan | Lea faka-Tonga | `to` | 3134 of 6946 |
+| Tswana | Setswana | `tn` | 4505 of 6946 |
 | Turkish | Türkçe | `tr` | all |
-| Twi | Twi | `tw` | 2498 of 6946 |
+| Twi | Twi | `tw` | 2500 of 6946 |
 | Ukrainian | Українська | `uk` | 6919 of 6946 |
 | Urdu | اردو | `ur` | all, right to left |
 | Vietnamese | Tiếng Việt | `vi` | all |
-| Waray | Winaray | `war` | 5991 of 6946 |
+| Waray | Winaray | `war` | 5992 of 6946 |
 | Welsh | Cymraeg | `cy` | 6936 of 6946 |
 | Western Armenian | Արեւմտահայերէն | `hyw` | 6877 of 6946 |
-| Xhosa | IsiXhosa | `xh` | 5175 of 6946 |
+| Xhosa | IsiXhosa | `xh` | 5177 of 6946 |
 | Yoruba | Èdè Yorùbá | `yo` | 5301 of 6946 |
 | Zulu | IsiZulu | `zu` | 6323 of 6946 |
 
@@ -243,7 +243,7 @@ Turn it off if you want PadForge to open without making virtual devices live.
 
 Keeps the engine running when PadForge is not the foreground window.
 
-**Leave this on.** Without it, the engine stops the moment you tab into a game and virtual controllers go dead. Turn it off only if you use PadForge as a passive diagnostic.
+**Leave this on.** Without it, the engine stops the moment you tab into a game, virtual controllers go dead, wheels let go and rumble stops. Turn it off only if you use PadForge as a passive diagnostic.
 
 ### Polling Rate
 

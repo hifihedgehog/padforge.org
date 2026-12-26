@@ -352,9 +352,9 @@ public struct KbmRawState
     public ulong Keys3;             // VK 192-255
 
     // Mouse output
-    public short MouseDeltaX;       // Mouse X delta (signed, pixels per frame)
-    public short MouseDeltaY;       // Mouse Y delta (signed, pixels per frame)
-    public short ScrollDelta;       // Mouse scroll delta (positive = up)
+    public int MouseDeltaX;         // Mouse X delta (signed, 32767 = full push at Speed 1)
+    public int MouseDeltaY;         // Mouse Y delta (signed, 32767 = full push at Speed 1)
+    public int ScrollDelta;         // Mouse scroll delta (positive = up, 32767 = full push at Speed 1)
     public byte MouseButtons;       // Bit 0=LMB, 1=RMB, 2=MMB, 3=X1, 4=X2
 
     // Pre-deadzone values (for UI stick/trigger preview)
@@ -363,7 +363,7 @@ public struct KbmRawState
     public short PreDzScrollDelta;  // Scroll before deadzone
 
     // Horizontal tilt-wheel (#154)
-    public short ScrollDeltaH;      // Horizontal scroll (+ = right), sent as MOUSEEVENTF_HWHEEL
+    public int ScrollDeltaH;        // Horizontal scroll (+ = right), sent as MOUSEEVENTF_HWHEEL
     public short PreDzScrollDeltaH; // Horizontal scroll before deadzone
 
     // Absolute pointer aim (#146 Wii IR)
@@ -944,7 +944,7 @@ public enum HapticEffectStrategy
     None,       // No haptic support
     LeftRight,  // Best: SDL_HAPTIC_LEFTRIGHT (dual-motor)
     Sine,       // Periodic effect (period varies by motor)
-    Constant    // Fallback: constant level from dominant motor
+    Constant    // Fallback: constant force that swings to both sides, from the stronger motor
 }
 ```
 

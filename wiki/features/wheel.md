@@ -84,7 +84,7 @@ The game decides which effects to send. What reaches the wheel depends on what t
 | Periodic (sine, square, triangle, sawtooth) | host-sampled into constant force | host-sampled into constant force | firmware-rendered |
 | Auto centering (Spring mode) | firmware spring | software spring | firmware spring |
 
-A game's force plays together with its spring, damper and friction. A Logitech or Thrustmaster wheel takes one effect of each of the three kinds, and an inertia effect in the damper's place while no damper plays. A Fanatec base takes one of these effects at a time beside the force, and so does a wheel on the generic path. A wheel there whose driver holds a single effect plays the force, and the other effect while no force plays. No wheel has run a force and one of them side by side yet.
+A game's force plays together with its spring, damper and friction. A Logitech or Thrustmaster wheel takes one effect of each of the three kinds, and an inertia effect in the damper's place while no damper plays. A Fanatec base takes the strongest of these effects beside the force, and so does a wheel on the generic path. A wheel there whose driver holds a single effect plays the force, and the other effect while no force plays. No wheel has run a force and one of them side by side yet.
 
 Thrustmaster wheels have an onboard periodic generator. Logitech and Fanatec do not, so a periodic effect is sampled each frame and sent as a moving constant force, which feels the same at PadForge's polling rate.
 

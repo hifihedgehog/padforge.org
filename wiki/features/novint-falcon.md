@@ -107,7 +107,7 @@ Rumble reaches the Falcon after the Force Feedback card's **Overall Gain**, **Le
 A game that plays force feedback effects, on a slot whose preset takes them, reaches the handle too:
 
 - A constant force, a ramp or a periodic effect pushes the handle away from the direction it comes from, the way SDL and USB force feedback devices define direction. An effect from the right pushes the handle left.
-- A spring, damper, friction or inertia acts on Left/Right and Up/Down around its center. A game's spring takes the Joystick feel's spring's place while it plays.
+- A spring, damper, friction or inertia acts on Left/Right and Up/Down around its center. The strongest of them plays together with the game's force. A game's spring takes the Joystick feel's spring's place while it plays.
 
 Such an effect moves the handle and does not shake or kick it as well. Rumble from the game, a macro, audio or the steering cue comes beside it.
 

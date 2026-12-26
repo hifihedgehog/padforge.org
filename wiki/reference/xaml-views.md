@@ -483,7 +483,7 @@ Grid MappingsTabRoot (3 rows)
 
 #### Picture View
 
-The picture keeps its height, and the picked control's rows and the output cards sit under it in a page that scrolls (`SyncButtonsLayout`). A click on a control in the picture picks it (`PictureHost_PreviewMouseLeftButtonDown`, `PictureHost_MouseLeftButtonUp`): `PadViewModel.PickedTarget` names it, the ember `PickRing` stands around it, and `PictureBar` shows its name (`PickedName`), kind (`PickedKind`, such as `Pad_Kind_FaceButton`) and rows (`PickedRow`). A click that lands on no control lets go of the pick, as do `PickedLetGo` (`PickedLetGo_Click`) and Escape (`PadPage_KeyDown`, unless a text box owns the key). `PictureLine` shows while a recording listens, with `ListeningStopButton`. `PictureHint` says how to map a control (`PictureHintText`, in the words of the slot's picture).
+The picture keeps its height, and the picked control's rows and the output cards sit under it in a page that scrolls (`SyncButtonsLayout`). A click on a control in the picture picks it (`PictureHost_PreviewMouseLeftButtonDown`, `PictureHost_MouseLeftButtonUp`): `PadViewModel.PickedTarget` names it, the ember `PickRing` stands around it, and `PictureBar` shows its name (`PickedName`), kind (`PickedKind`, such as `Pad_Kind_FaceButton`) and rows (`PickedRow`). A click that lands on no control lets go of the pick, as do `PickedLetGo` (`PickedLetGo_Click`) and Escape (`PadPage_KeyDown`, unless a text box owns the key or a recording took it). `PictureLine` shows while a recording listens, with `ListeningStopButton`. `PictureHint` says how to map a control (`PictureHintText`, in the words of the slot's picture).
 
 #### List View
 
