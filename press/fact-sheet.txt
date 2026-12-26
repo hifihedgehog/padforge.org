@@ -244,7 +244,8 @@ https://www.softpedia.com/get/Gaming-Related/PadForge.shtml
 FILMS
 
 PadForge 7: 1 min 28 s, 1920 x 1080 MP4, with music and words on the screen and no voice.
-  The Christmas cut has the same length.
+  The Christmas cut has the same length. Both also come upright (1080 x 1920) and square
+  (1080 x 1080).
 PadForge 7, narrated: 2 min 25 s, 1920 x 1080 MP4 with a generated voice, English captions
   and a transcript.
 Credits of the PadForge 7 films: The controllers are 3D models by hado and 3doverstock,
@@ -255,7 +256,8 @@ Credits of the PadForge 7 films: The controllers are 3D models by hado and 3dove
   The Christmas cut plays Shchedryk by Mykola Leontovych and Joy to the World by Lowell
   Mason.
 PadForge Embedded: 58 seconds, 1920 x 1080 MP4, with music and words on the screen and no
-  voice. The Christmas cut has the same length.
+  voice. The Christmas cut has the same length. Both also come upright (1080 x 1920) and
+  square (1080 x 1080).
 PadForge Embedded, narrated: 1 min 34 s, 1920 x 1080 MP4 with a generated voice, English
   captions and a transcript.
 Credits of the PadForge Embedded films: The controllers are 3D models by hado, bought on
