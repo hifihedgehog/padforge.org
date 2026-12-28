@@ -112,7 +112,7 @@ That first press can arrive up to 50 milliseconds late, once for each trigger af
 
 ## What has been tried
 
-On a Raspberry Pi 400, the settings of this card with the effects **Weapon**, **Vibration** and **Slope Feedback** have reached a stand-in for a DualSense, a program that takes what the real controller is documented to take. A trigger effect from a laptop with Windows 11 has reached a real DualSense on the Pi's USB port, with a test program in the game's place. What a game reads back, fightsticks without analog triggers, the Flydigi Apex and the Steam Controller of 2026 have run with stand-ins alone. What the effects feel like on a real DualSense has not been checked yet.
+On a Raspberry Pi 400, the settings of this card with the effects **Weapon**, **Vibration** and **Slope Feedback** have reached a stand-in for a DualSense, a program that takes what the real controller is documented to take. A trigger effect from a laptop with Windows 11 has reached a real DualSense on the Pi's USB port, with a test program in the game's place. With PadForge Embedded, what a game reads back, fightsticks without analog triggers, the Flydigi Apex and the Steam Controller of 2026 have run with stand-ins alone. On a real Steam Controller of 2026 the effect **Weapon** works on the left trigger over Bluetooth, with PadForge 7.1.0 for Windows. What the effects feel like on a real DualSense has not been checked yet.
 
 ## Related pages
 

@@ -258,7 +258,7 @@ Every setting has a reset button beside it. **Reset All** at the top of the card
 
 ## What has been tried
 
-On a Raspberry Pi 400, rumble from a laptop with Windows 11 has reached a real Xbox Series controller, and **Test Rumble** and both **Test** buttons have reached a real DualSense. The other features here have run with stand-ins alone, which are programs that take what the real device is documented to take, and Trigger Routing not yet on a DualSense. For sound and haptics, the Pi's own Linux took the computer's place. No wheel, force feedback stick, haptic mouse or Padix converter has been connected yet.
+On a Raspberry Pi 400, rumble from a laptop with Windows 11 has reached a real Xbox Series controller, and **Test Rumble** and both **Test** buttons have reached a real DualSense. The other features here have run with stand-ins alone, which are programs that take what the real device is documented to take, and Trigger Routing not yet on a DualSense. For sound and haptics, the Pi's own Linux took the computer's place, and a Windows 11 PC has played haptics to the Pi over the cable. No wheel, force feedback stick, haptic mouse or Padix converter has been connected yet.
 
 ## Related pages
 

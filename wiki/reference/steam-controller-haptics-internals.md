@@ -337,7 +337,7 @@ All in `PadForge.Tests`:
 | `TritonPcmTests` | The bytes of 0x86 and 0x88, mu-law against known values, the low-pass, the ring without an event. |
 | `PersonaIdleDrainTests` | The idle catch-up drain. |
 
-The person who asked for the stream in discussion #371 ran PadForge 4.4.0's on their pad. The stream of 7.1.0 has not been run on a real pad. Its timing rests on the model, and the model on the sources below.
+The person who asked for the stream in discussion #371 ran PadForge 4.4.0's on their pad. The stream of 7.1.0 ran on a real pad over Bluetooth on December 28, 2026. Each channel played on its own grip only, and rumble and the Weapon effect of a trigger came through. Nothing was measured on the pad. The timing on this page rests on the model, and the model on the sources below.
 
 ---
 

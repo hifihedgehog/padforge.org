@@ -117,7 +117,7 @@ A trigger you hold still plays nothing unless its effect vibrates. A game's gall
 
 The effects go out in the stream that [Steam Controller 2026 grips](controller-audio.md#steam-controller-2026-grips) describes, beside the game's haptics and its rumble. A pad that does not take the stream plays no trigger effects. The trigger rumble of an Xbox game reaches the grips when [Fold Trigger Rumble into Main Motors](force-feedback.md#rumble-settings) is on.
 
-No Steam Controller 2026 was run with this build.
+The Weapon effect ran on a real Steam Controller 2026 over Bluetooth with PadForge 7.1.0, with its click, its ticks and its knock. The other effects have run in tests only.
 
 ---
 

@@ -189,7 +189,8 @@ every browser took H.264, and none has shown HEVC. A Raspberry Pi 400 with PadFo
 Embedded took both. The window for another PC has not run with a second real PC. None of
 the controllers and lit devices that are new in 7.0.0 has been tried on hardware, and
 neither have the menus that open other menus and the new shaker sliders. The haptics of
-7.1.0 have not run on a 2026 Steam Controller yet.
+7.1.0 have been felt on a 2026 Steam Controller over Bluetooth, with test sounds. The
+cable and the wireless dongle are still to be tried.
 
 
 PADFORGE EMBEDDED, THE NEWS

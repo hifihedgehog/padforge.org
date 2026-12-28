@@ -128,7 +128,7 @@ What to expect:
 
 A Steam Controller 2026 that is connected to a [linked PC](../guides/remote-link.md) gets no stream. It plays one tone at a time and its own rumble.
 
-A user confirmed the stream of PadForge 4.4.0 on their own pad, over the cable and the dongle. The stream of 7.1.0 sends the same reports there at a steadier pace, and the one over Bluetooth is new. It was tested against a model of the pad's buffer and has not been run on a real pad. Detail on the protocol is on [Steam Controller Haptics Internals](../reference/steam-controller-haptics-internals.md).
+A user confirmed the stream of PadForge 4.4.0 on their own pad, over the cable and the dongle. The stream of 7.1.0 sends the same reports there at a steadier pace. The one over Bluetooth is new in 7.1.0, and it ran on a real pad on December 28, 2026: each channel played on its own grip only, and rumble and a trigger effect came through. Detail on the protocol is on [Steam Controller Haptics Internals](../reference/steam-controller-haptics-internals.md).
 
 ---
 
@@ -307,7 +307,7 @@ Every setting row has its own reset button that returns just that setting to its
 - **Haptic-tone pads render one pitch, not audio.** Joy-Con, Pro, Steam, Deck, and SInput pads reduce a sound to a single vibrating tone. Use them for beeps and short cues. Speech and music will not survive the trip.
 - **An SInput pad on OpenPuck firmware plays no pitch.** Its motors take the tone's strength only.
 - **The Steam Controller 2026 plays the stream on its grips only.** Its firmware does not play one on the actuators under the touchpads. PadForge's own sounds play below the Sound Cutoff, apart from the Test button's tone. The grips are a vibration channel, not a speaker.
-- **The new stream has not been run on a Steam Controller 2026.** PadForge 7.1.0 sends the reports of 4.4.0, which a user confirmed, at a steadier pace.
+- **The stream of 7.1.0 has run on a real Steam Controller 2026 over Bluetooth only.** Over the cable and the dongle it sends the reports of 4.4.0, which a user confirmed, at a steadier pace.
 - **No Flydigi pad was run with this build.** The Apex 6 Pro's grip stream follows ApexSenseBridge, which drives the same grips.
 - **A dual-connected DualSense needs the radio dropped.** The pad's own firmware mutes USB audio while a Bluetooth link stands. PadForge drops that link when it builds the wired audio path. A DualSense whose radio was dropped while the cable is in does not re-link on the PS button until you unplug it.
 - **The Wii Remote speaker is low-rate.** Expect beeps and short cues, not clean playback.
