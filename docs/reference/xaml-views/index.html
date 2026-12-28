@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -8150,7 +8150,7 @@
 <h3 id="offer-band">Offer Band<a class="headerlink" href="#offer-band" title="Permanent link">¶</a></h3>
 <p><code>HomeOffer</code> shows while <code>HasHomeOffer</code> is true: a device PadForge has just met that is connected and on no virtual controller (Settings &gt; Assignment Prompts). <code>HomeOfferLine</code> (polite) is three runs, <code>HomeOfferLead</code>, the device’s name in SemiBold, and the tail. <code>HomeOfferUse</code> (<code>EmberPrimaryButton</code>, <code>Home_Offer_Use</code>, “Use It”, AutomationId <code>HomeOfferUse</code>) raises <code>HomeOfferUseRequested</code>, which opens Add a Controller for the device. <code>HomeOfferDismiss</code> (<code>QuietButton</code>, <code>Pad_AssignOffer_Dismiss</code>, “Not Now”, AutomationId <code>HomeOfferDismiss</code>) runs <code>DismissHomeOfferCommand</code>.</p>
 <h3 id="controller-cards">Controller Cards<a class="headerlink" href="#controller-cards" title="Permanent link">¶</a></h3>
-<p><code>SlotsItemsControl</code> shows a <code>CompositeCollection</code>: a <code>CollectionContainer</code> (<code>Slots<wbr/>Collection<wbr/>Container</code>, handed <code>SlotSummaries</code> in <code>DataContextChanged</code>, since a container outside the visual tree cannot bind) and the Add Controller tile. The panel is a <code>TileGridPanel</code> with <code>Gap</code> = <code>HomePage.CardGap</code> (16). A typed <code>DataTemplate</code> for <code>SlotSummary</code> picks <code>SlotCardDetailed</code> or <code>SlotCardCompact</code>, so the tile, a <code>UIElement</code>, never meets a card template.</p>
+<p><code>SlotsItemsControl</code> shows a <code>CompositeCollection</code>: a <code>CollectionContainer</code> (<code>Slots<wbr/>Collection<wbr/>Container</code>, handed <code>SlotSummaries</code> in <code>DataContextChanged</code>, since a container outside the visual tree cannot bind) and the Add Controller tile. The panel is a <code>TileGridPanel</code> with <code>Gap</code> = <code>HomePage.CardGap</code> (16). A typed <code>DataTemplate</code> for <code>SlotSummary</code> picks <code>SlotCardDetailed</code> or <code>SlotCardCompact</code>, so the tile, a <code>UIElement</code>, never meets a card template. <code>NumberCards</code> gives a screen reader each card’s place among the cards, with the Add Controller tile counted while it shows.</p>
 <p><code>CardsChoice</code> sets the size: three <code>SegmentRadio</code> buttons, <code>Home_Cards_Detailed</code>, <code>Home_Cards_Compact</code> and <code>Home_Cards_Auto</code> (AutomationIds <code>Home_Cards_Detailed</code>, <code>Home_Cards_Compact</code>, <code>Home_Cards_Auto</code>), bound to <code>DashboardViewModel.<wbr/>HomeCards</code> and handled by <code>Cards_Checked</code>. Auto (tooltip “Detailed while the cards fit the window, compact once they would run past it”) is detailed while the detailed grid ends inside the window. <code>HomePage.Cards.cs</code> measures that (<code>ReadCardsFit</code>), with least widths <code>DetailedCardMinWidth</code> 470 and <code>CompactCardMinWidth</code> 300.</p>
 <p>A detailed card (<code>SlotCardDetailed</code>) is a <code>Border</code> in <code>SlotCardEdge</code> tagged with <code>PadIndex</code>, with a <code>SlotCardHalo</code> around it:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="2 3" style='--c2:"Element";--c3:"Binding and behavior"'>
@@ -8513,7 +8513,7 @@
 </tr>
 <tr>
 <td><code>Tab<wbr/>Adaptive<wbr/>Triggers</code></td>
-<td>A DualSense (product 0x0CE6) or DualSense Edge (0x0DF2), or a Flydigi Apex pad</td>
+<td>A DualSense (product 0x0CE6) or DualSense Edge (0x0DF2), a Flydigi Apex pad, or a 2026 Steam Controller of this PC, whose grips play the effects (<code class="pf-long">Haptic<wbr/>Tone<wbr/>Service.<wbr/>HasSampledGrips</code>, #381)</td>
 </tr>
 <tr>
 <td><code>TabWheel</code></td>
@@ -8541,7 +8541,7 @@
 </tr>
 <tr>
 <td><code>TabAudio</code></td>
-<td>A DualSense, DualSense Edge or DualShock 4 speaker, a Wii Remote speaker (<code class="pf-long">Wii<wbr/>Speaker<wbr/>Service.<wbr/>DeviceHasSpeaker</code>), or a device that plays haptic tones (<code class="pf-long">Haptic<wbr/>Tone<wbr/>Service.<wbr/>DeviceHasHaptics</code>)</td>
+<td>A DualSense, DualSense Edge or DualShock 4 speaker, a Wii Remote speaker (<code class="pf-long">Wii<wbr/>Speaker<wbr/>Service.<wbr/>DeviceHasSpeaker</code>), or a device that plays sounds on its haptic actuators (<code class="pf-long">Haptic<wbr/>Tone<wbr/>Service.<wbr/>DeviceHasHaptics</code>)</td>
 </tr>
 <tr>
 <td>Output (tab 17)</td>
@@ -8598,7 +8598,7 @@
 <p>The first section maps every control of the virtual controller. One mapping table, two views of it.</p>
 <div class="pf-tree"><ul><li><div class="pf-tree__row"><code>Grid MappingsTabRoot (3 rows)</code></div><ul><li><div class="pf-tree__row"><code>ButtonsCardHead (Border, corner 10,10,0,0) &gt; ButtonsTopRow (HeadRowPanel)</code></div><ul><li><div class="pf-tree__row"><code>ButtonsTopLeft: Picture / List switch (SegmentTrack), ShiftLayerTrack with ShiftLayerTabStrip (a ShiftLayerTabChip per PadViewModel.<wbr/>LayerTabs entry) and AddShiftLayerButton, PictureHint over the picture</code></div></li><li><div class="pf-tree__row"><code>ButtonsTopRight:<wbr/> ListTools (Mapping<wbr/>Filter<wbr/>Search<wbr/>Box, Mapping<wbr/>Device<wbr/>Filter<wbr/>Toggle, Mapping<wbr/>Surface<wbr/>Scope<wbr/>Box), Map All, ListMoreButton (Pad_ListMore)</code></div></li></ul></li><li><div class="pf-tree__row"><code>ListChipsRow: the pipeline chips, and the tips (TipHeader, TipLine)</code></div></li><li><div class="pf-tree__row"><code>ButtonsScroll &gt; ButtonsPage (rows set by SyncButtonsLayout)</code></div><ul><li><div class="pf-tree__row"><code>ButtonsCardBody (the card's sides and foot, behind the rows)</code></div></li><li><div class="pf-tree__row"><code>PictureGround &gt; PictureHost (ControllerModelHost):<wbr/> the six views, TouchSensors, PickRingLayer (PickRingBand, PickRing), ViewModeToggle</code></div></li><li><div class="pf-tree__row"><code>PictureLineRow &gt; PictureLine (Pad_<wbr/>PictureLine):<wbr/> the line a recording shows, ListeningStopButton (Pad_<wbr/>ListeningStop)</code></div></li><li><div class="pf-tree__row"><code>PictureBar: PickedHead (PickedLetGo, PickedNameText, PickedKindText), PickedBlocks, PickedLines (the picked control's rows)</code></div></li><li><div class="pf-tree__row"><code>ListHead (ListHeadLine, ListHeadCells) and MappingDataGrid (the list)</code></div></li><li><div class="pf-tree__row"><code>ListCellsScroll</code></div></li><li><div class="pf-tree__row"><code>KbmDeviceBar, ExtendedConfigBar, MidiConfigBar, VrFootNote</code></div></li><li><div class="pf-tree__row"><code>OutputGroup (AutomationId OutputTab): SocdFoldCard, KbmSocdFoldCard, KeepAwakeFoldCard</code></div></li></ul></li></ul></li></ul></div>
 <h4 id="picture-view">Picture View<a class="headerlink" href="#picture-view" title="Permanent link">¶</a></h4>
-<p>The picture keeps its height, and the picked control’s rows and the output cards sit under it in a page that scrolls (<code>SyncButtonsLayout</code>). A click on a control in the picture picks it (<code>PictureHost_<wbr/>Preview<wbr/>Mouse<wbr/>Left<wbr/>Button<wbr/>Down</code>, <code>PictureHost_<wbr/>MouseLeftButtonUp</code>): <code>PadViewModel.<wbr/>PickedTarget</code> names it, the ember <code>PickRing</code> stands around it, and <code>PictureBar</code> shows its name (<code>PickedName</code>), kind (<code>PickedKind</code>, such as <code>Pad_Kind_FaceButton</code>) and rows (<code>PickedRow</code>). A click that lands on no control lets go of the pick, as do <code>PickedLetGo</code> (<code>PickedLetGo_Click</code>) and Escape (<code>PadPage_KeyDown</code>, unless a text box owns the key). <code>PictureLine</code> shows while a recording listens, with <code>ListeningStopButton</code>. <code>PictureHint</code> says how to map a control (<code>PictureHintText</code>, in the words of the slot’s picture).</p>
+<p>The picture keeps its height, and the picked control’s rows and the output cards sit under it in a page that scrolls (<code>SyncButtonsLayout</code>). A click on a control in the picture picks it (<code>PictureHost_<wbr/>Preview<wbr/>Mouse<wbr/>Left<wbr/>Button<wbr/>Down</code>, <code>PictureHost_<wbr/>MouseLeftButtonUp</code>): <code>PadViewModel.<wbr/>PickedTarget</code> names it, the ember <code>PickRing</code> stands around it, and <code>PictureBar</code> shows its name (<code>PickedName</code>), kind (<code>PickedKind</code>, such as <code>Pad_Kind_FaceButton</code>) and rows (<code>PickedRow</code>). A click that lands on no control lets go of the pick, as do <code>PickedLetGo</code> (<code>PickedLetGo_Click</code>) and Escape (<code>PadPage_KeyDown</code>, unless a text box owns the key or a recording took it). <code>PictureLine</code> shows while a recording listens, with <code>ListeningStopButton</code>. <code>PictureHint</code> says how to map a control (<code>PictureHintText</code>, in the words of the slot’s picture).</p>
 <h4 id="list-view">List View<a class="headerlink" href="#list-view" title="Permanent link">¶</a></h4>
 <p><code>MappingDataGrid</code> (name <code>Pad_Mappings</code>) lists every row, grouped (<code>ListGroupTitle</code>, <code>ListGroup_Toggled</code>). A row’s template (<code>DGR_Border</code>) holds <code>RowLine</code> and <code>RowCells</code>, a <code>CombineTag</code>, <code>RowChevron</code>, the live <code>Rowfire</code>, and <code>RowBody</code>, which opens under the row with its sources. <code>MappingRow_<wbr/>Preview<wbr/>Mouse<wbr/>Left<wbr/>Button<wbr/>Down</code>, <code>MappingRowToggle_Click</code> and <code>MappingRow_<wbr/>PreviewKeyDown</code> open and close a row, and <code>RecordFlash</code> flashes while it records. The list fills the page and scrolls its own rows (<code>MappingDataGrid_<wbr/>PreviewMouseWheel</code>, <code>MappingDataGrid_<wbr/>ScrollChanged</code>).</p>
 <ul>
@@ -8735,7 +8735,7 @@
 <tbody>
 <tr>
 <td><code>TabForceFeedback</code></td>
-<td><code>FalconCard</code> (<code>Pad_<wbr/>Falcon_<wbr/>Header</code>, “Novint Falcon”, <code>SyncFalconCard</code>), the Force Feedback card (<code>Pad_<wbr/>ForceFeedback_<wbr/>Header</code>) with its motor activity rows (<code>Pad_<wbr/>MotorActivity</code>: <code>Device<wbr/>Left<wbr/>Motor<wbr/>Display</code> and <code>Device<wbr/>Right<wbr/>Motor<wbr/>Display</code> as live bars, a click on a bar runs <code>LeftMotor_Click</code> or <code>RightMotor_Click</code> to test that motor) and the constant-force pad (<code class="pf-long">Constant<wbr/>Force<wbr/>Pad_<wbr/>Mouse<wbr/>Left<wbr/>Button<wbr/>Down</code>, <code>_MouseMove</code>, <code>_Mouse<wbr/>Left<wbr/>Button<wbr/>Up</code>), <code>Audio<wbr/>Rumble<wbr/>Fold<wbr/>Card</code> (<code>Settings_<wbr/>AudioRumble</code>, “Audio Rumble”, <code>Pad.Rumble.Audio</code>) and <code>Trigger<wbr/>Routing<wbr/>Fold<wbr/>Card</code> (<code class="pf-long">Pad_<wbr/>TriggerRouting_<wbr/>Header</code>, “Trigger Routing”, <code class="pf-long">Pad.<wbr/>Rumble.<wbr/>TriggerRouting</code>). <code>Peripheral<wbr/>Haptics<wbr/>Route</code> says where a haptic peripheral’s rumble comes from</td>
+<td><code>FalconCard</code> (<code>Pad_<wbr/>Falcon_<wbr/>Header</code>, “Novint Falcon”, <code>SyncFalconCard</code>), the Force Feedback card (<code>Pad_<wbr/>ForceFeedback_<wbr/>Header</code>) with its motor activity rows (<code>Pad_<wbr/>MotorActivity</code>: <code>Device<wbr/>Left<wbr/>Motor<wbr/>Display</code> and <code>Device<wbr/>Right<wbr/>Motor<wbr/>Display</code> as live bars, a click on a bar runs <code>LeftMotor_Click</code> or <code>RightMotor_Click</code> to test that motor) and the constant-force pad (<code class="pf-long">Constant<wbr/>Force<wbr/>Pad_<wbr/>Mouse<wbr/>Left<wbr/>Button<wbr/>Down</code>, <code>_MouseMove</code>, <code>_Mouse<wbr/>Left<wbr/>Button<wbr/>Up</code>), <code>Audio<wbr/>Rumble<wbr/>Fold<wbr/>Card</code> (<code>Settings_<wbr/>AudioRumble</code>, “Audio Rumble”, <code>Pad.Rumble.Audio</code>) and <code>Trigger<wbr/>Routing<wbr/>Fold<wbr/>Card</code> (<code class="pf-long">Pad_<wbr/>TriggerRouting_<wbr/>Header</code>, “Trigger Routing”, <code class="pf-long">Pad.<wbr/>Rumble.<wbr/>TriggerRouting</code>). On a 2026 Steam Controller the Force Feedback card also has Steady Rumble (<code>Pad_SteadyRumble</code>). <code>Peripheral<wbr/>Haptics<wbr/>Route</code> says where a haptic peripheral’s rumble comes from</td>
 </tr>
 <tr>
 <td><code>Tab<wbr/>Impulse<wbr/>Triggers</code></td>
@@ -8743,7 +8743,7 @@
 </tr>
 <tr>
 <td><code>Tab<wbr/>Adaptive<wbr/>Triggers</code></td>
-<td>The Adaptive Triggers card (<code class="pf-long">Pad_<wbr/>Adaptive<wbr/>Triggers_<wbr/>Header</code>), its effect cards and <code>Trigger<wbr/>Effect<wbr/>Graph</code> previews</td>
+<td>The Adaptive Triggers card (<code class="pf-long">Pad_<wbr/>Adaptive<wbr/>Triggers_<wbr/>Header</code>), its effect cards and <code>Trigger<wbr/>Effect<wbr/>Graph</code> previews, and on a 2026 Steam Controller Trigger Effect Strength (<code>Pad_<wbr/>AT_<wbr/>GripStrength</code>)</td>
 </tr>
 <tr>
 <td><code>TabWheel</code></td>
@@ -9292,7 +9292,7 @@
 </tr>
 <tr>
 <td><code>BatchCard</code></td>
-<td>Several picked devices (#611): <code>BatchStage</code> with up to three tiles stacked (<code>BatchStack</code>), <code>BatchTitle</code> and <code>BatchKinds</code>, the first four names and how many more (<code>BatchNames</code>, <code>BatchMore</code>), Used By for all of them (<code>BatchUsedByChips</code> over <code>BatchSlotItems</code>: a chip filled while every picked device is assigned to that controller and edged in ember while some are, a click running <code>Batch<wbr/>Toggle<wbr/>Slot<wbr/>Command</code>), Hide from List and Show in List (<code class="pf-long">Devices_<wbr/>Batch<wbr/>Hide<wbr/>From<wbr/>List</code>, <code>Devices_<wbr/>BatchShowInList</code>), Copy Details (<code>Devices_<wbr/>BatchCopyDetails</code>) and Remove Devices (<code>Devices_<wbr/>RemoveDevices</code>, <code>RemoveDevices_<wbr/>Click</code>, one confirm for all). It has no New Controller</td>
+<td>Several picked devices (#611): <code>BatchStage</code> with up to three tiles stacked (<code>BatchStack</code>), <code>BatchTitle</code> and <code>BatchKinds</code>, the first four names and how many more (<code>BatchNames</code>, <code>BatchMore</code>), Used By for all of them (<code>BatchUsedByChips</code> over <code>BatchSlotItems</code>: a chip filled while every picked device is assigned to that controller and edged in ember while some are, a click running <code>Batch<wbr/>Toggle<wbr/>Slot<wbr/>Command</code>, and numbered for a screen reader without the label before them), Hide from List and Show in List (<code class="pf-long">Devices_<wbr/>Batch<wbr/>Hide<wbr/>From<wbr/>List</code>, <code>Devices_<wbr/>BatchShowInList</code>), Copy Details (<code>Devices_<wbr/>BatchCopyDetails</code>) and Remove Devices (<code>Devices_<wbr/>RemoveDevices</code>, <code>RemoveDevices_<wbr/>Click</code>, one confirm for all). It has no New Controller</td>
 </tr>
 </tbody>
 </table></div>
@@ -10085,7 +10085,7 @@
 <p>The sound picker for a macro’s sound action and for a sound package’s entries, built with the items the controller page hands it.</p>
 <h3 id="colorpickercontrol">ColorPickerControl<a class="headerlink" href="#colorpickercontrol" title="Permanent link">¶</a></h3>
 <div class="pf-facts"><dl><div><dt>Files</dt><dd><code>Views/<wbr/>ColorPickerControl.xaml</code>, <code>Views/<wbr/>ColorPickerControl.<wbr/>xaml.cs</code></dd></div></dl></div>
-<p>An HSV color picker <code>UserControl</code>: a 200 by 200 saturation and value square over a hue layer, and a hue strip. It feeds the lightbar and RGB color rows. The hue layer is rebuilt in code on a change of hue.</p>
+<p>An HSV color picker <code>UserControl</code>: a 200 by 200 saturation and value square over a hue layer, and a hue strip. It feeds the lightbar and RGB color rows. The hue layer is rebuilt in code on a change of hue. A press in the square or on the strip ends there, so a drag picks a color and does not move the dialog around it.</p>
 <h3 id="shiftactivatordialog">ShiftActivatorDialog<a class="headerlink" href="#shiftactivatordialog" title="Permanent link">¶</a></h3>
 <div class="pf-facts"><dl><div><dt>Files</dt><dd><code>Views/<wbr/>Shift<wbr/>Activator<wbr/>Dialog.xaml</code>, <code>Views/<wbr/>ShiftActivatorDialog.<wbr/>xaml.cs</code></dd></div></dl></div>
 <p>The shift-layer editor. It records the activator combo and sets up the layer, with RGB color rows in the Lights section’s style. The square button left of the name shows the layer’s icon, a picture (<code>IconPickerImage</code>) when the reference resolves and the glyph (<code>IconPickerGlyph</code>) otherwise, both through <code>MenuIconResolver.<wbr/>ResolveLayerIcon</code>, and opens <a href="#iconpicker">IconPicker</a>. The emoji catalog (<code>EmojiCatalog</code>, <code>EmojiCategory</code>) is in this file, and the picker reads it.</p>
@@ -10873,7 +10873,11 @@
 </tr>
 <tr>
 <td><code>EmberFocusVisual</code></td>
-<td>The ember keyboard-focus ring</td>
+<td>The ember keyboard-focus ring, 2 pixels outside its control. <code class="pf-long">Default<wbr/>Control<wbr/>Focus<wbr/>Visual<wbr/>Style</code> and the system focus key are based on it</td>
+</tr>
+<tr>
+<td><code>Inside<wbr/>Focus<wbr/>Visual</code></td>
+<td>The same ring drawn 2 pixels inside: for a row as wide as the list or card that clips it, and for a control that clips itself</td>
 </tr>
 <tr>
 <td><code>ProgressRing</code> (implicit)</td>
@@ -10893,6 +10897,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>A Wpf.Ui control takes its focus ring from <code>Default<wbr/>Control<wbr/>Focus<wbr/>Visual<wbr/>Style</code>. The system focus key reaches only a control whose Windows look sets no mark, such as a slider or a link. Windows’ look for a button, a check box, a radio button, a list item, a tab or a combo box sets a dashed line that wins over that key. So a style of the app’s own for one of these, with its own template and no Wpf.Ui style under it, sets <code>FocusVisualStyle</code> itself: to <code>Default<wbr/>Control<wbr/>Focus<wbr/>Visual<wbr/>Style</code>, or to <code>InsideFocusVisual</code> where a ring outside the control would be cut. <code>FocusMarkTests</code> holds the styles to it.</p>
 <h3 id="controllericonsxaml">ControllerIcons.xaml<a class="headerlink" href="#controllericonsxaml" title="Permanent link">¶</a></h3>
 <p><code>Resources/<wbr/>ControllerIcons.xaml</code> holds the shared card, chip and part styles and the stick and trigger geometries:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
@@ -10965,7 +10970,7 @@
 </tr>
 <tr>
 <td><code>TypeTileButton</code>, <code>Type<wbr/>Tile<wbr/>Focus<wbr/>Visual</code></td>
-<td>Add a Controller’s type tiles</td>
+<td>Add a Controller’s type tiles, and the focus ring for tiles with corners of 10 to 12: a type tile, an Extras tile, a starter profile</td>
 </tr>
 <tr>
 <td><code>HomeExtraTile</code>, <code>Extra<wbr/>Tile<wbr/>Open<wbr/>Button</code></td>
@@ -11181,7 +11186,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -11266,12 +11271,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

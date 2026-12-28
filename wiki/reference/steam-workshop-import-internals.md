@@ -256,7 +256,7 @@ Same config + same options = identical output, asserted by test. Ordering: prese
 
 ## TranslationReport
 
-`TranslationStatus`: `Clean = 0`, `Partial = 1`, `Skipped = 2`, `Error = 3`. Entries carry `Status`, `ReasonKey`, `ReasonArgs`, `SourcePath`, `Binding` (raw binding text), and `Emitted` (the unlocalized `{target} <- {descriptor}` line, like `KbmKey57 <- Touchpad 0 DPadUp`, which the browse dialog splits to fill the manifest's source and target columns). The report also counts rows per set, plus macros, menus (`MenuCount`), and shift activators across both sets, and `ToSummaryString()` renders the provenance digest (`v7 rows:x0+k46 macros:2 menus:1 layers:3 clean:48 partial:6 skipped:23 errors:0`).
+`TranslationStatus`: `Clean = 0`, `Partial = 1`, `Skipped = 2`, `Error = 3`. Entries carry `Status`, `ReasonKey`, `ReasonArgs`, `SourcePath`, `Binding` (raw binding text), and `Emitted` (the unlocalized `{target} <- {descriptor}` line, like `KbmKey57 <- Touchpad 0 DPadUp`, which the browse dialog splits to fill the manifest's source and target columns). Each status has its count (`CleanCount`, `PartialCount`, `SkippedCount`, `ErrorCount`), and `ChangeStatus(entry, status)` gives an entry another status and moves the counts along. The report also counts rows per set, plus macros, menus (`MenuCount`), and shift activators across both sets, and `ToSummaryString()` renders the provenance digest (`v7 rows:x0+k46 macros:2 menus:1 layers:3 clean:48 partial:6 skipped:23 errors:0`).
 
 Reason keys are resx keys in the `Workshop_Tr_*` namespace, resolved at display time so the manifest localizes. A report lives only as long as the import that made it: the profile keeps the `ToSummaryString()` digest, which names no key, and no entry is stored. So a retired key is deleted with its locale strings (each deletion is named in the changelog comment in `TranslationReport.cs`), and `ReasonVocabularyTests` fails on a key that nothing gives. The live vocabulary is exactly the `Workshop_Tr_*` set in `Strings.resx` at HEAD. The family taxonomy below is the v7-era snapshot and reads as historical structure, not the current key list. Twenty of the keys it lists have since been deleted, each marked in place with the version that deleted it. Nine keys that arrived after the snapshot are listed separately below the taxonomy.
 
@@ -543,4 +543,4 @@ All dispatch in the gamepad-state and Extended raw-state switches of `InputManag
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

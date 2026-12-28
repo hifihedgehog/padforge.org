@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4889,9 +4889,13 @@
 <td><code>box-gadget: the bridge ended while its port was plugged in. Starting it again.</code></td>
 <td>It ended by itself.</td>
 </tr>
+<tr>
+<td><code>box-gadget: the bridge ended while its port was plugged in, five times in a row. Starting it again in a minute.</code></td>
+<td>It keeps ending. From here on, a line that the bridge says at every start stands in the log once.</td>
+</tr>
 </tbody>
 </table></div>
-<p>A game can send rumble 1,000 times a second. Each OUT endpoint, and endpoint 0 for class and vendor requests, may therefore write 200 lines and earns one more each second. A line such as <code>out 0x03: 512 reports without a line</code> counts the rest.</p>
+<p>A game can send rumble 1,000 times a second. Each OUT endpoint, and endpoint 0 for class and vendor requests, may therefore write 200 lines and earns one more every 10 minutes. A line such as <code>out 0x03: 512 reports without a line</code> counts the rest.</p>
 <p><code>--trace FILE</code> adds a line a second for each IN endpoint, with the number of reports, the gaps between them and how long the program took to answer. The file gets the time and the first 16 bytes of each report. The service does not use it. To turn it on, add <code>--trace</code> and a path to the program’s own command line in the service, and take it out again, because a trace grows without a limit.</p>
 <h2 id="tests-without-padforge">Tests without PadForge<a class="headerlink" href="#tests-without-padforge" title="Permanent link">¶</a></h2>
 <p><code>usbip-gadget --probe SOCKET</code> prints the descriptors and the first reports of a device that no bridge holds. It asks for the bus ID <code>1-1</code>, which is port 0. Its last line starts with <code>probe:</code>. Its exit status is 0 when a report came, 3 when none came within 3 seconds, 4 when the device has no input endpoint for reports, and 5 when a report descriptor came incomplete. A Nintendo controller waits for the computer’s first word, so 3 is right for it.</p>
@@ -4925,7 +4929,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
 
                 
               </article>
@@ -5008,12 +5012,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

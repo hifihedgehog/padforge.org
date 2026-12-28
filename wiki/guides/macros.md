@@ -26,7 +26,7 @@ Each slot has its own macro list. Open a controller, go to its **Macros & Menus*
 4. Add one or more **actions**. The steps that run when the trigger fires.
 5. Pick a **fire mode** and a **repeat mode**.
 
-Each macro has an **Enabled** switch at the top of its editor. A macro switched off stays in your settings but does not fire. The macros of a virtual controller that is [turned off](../features/controller-slots.md#enable-and-disable) rest too, except one with a **Profile Shortcut** step other than **Show or Hide PadForge**. When the controller is turned off, PadForge lets go of a rumble or a cursor that its resting macros hold. Deleting the controller ends everything its macros hold.
+Each macro has an **Enabled** switch at the top of its editor. A macro switched off stays in your settings but does not fire. The macros of a virtual controller that is [turned off](../features/controller-slots.md#enable-and-disable) rest too, except one with a **Profile Shortcut** step other than **Show or Hide PadForge**. What a macro holds ends with the macro: a rumble, a cursor fixed in place or kept inside a region, a trigger effect, key colors, a light bar color, or a gyro it turned on or off. That is when its controller is turned off, when another profile brings its own macros, or when you delete the macro. After a change of profile or a deleted macro, one with a set time runs it out. Deleting the controller ends everything its macros hold.
 
 ---
 
@@ -72,6 +72,8 @@ An Assigned Devices trigger does not have to name a specific device. Entries pic
 3. Hold the buttons and the D-pad direction you want, all at the same time.
 4. Recording stops 5 seconds after it starts, or when you click the icon again (tooltip **Stop**). That click is not recorded, even from a mouse assigned to the slot. With nothing pressed, the trigger stays as it was.
 
+The trigger runs nothing while you record it. Buttons you still hold when the recording ends are no press, for this macro or for another one on the same buttons. Let them go and press again to run it.
+
 Buttons and D-pad directions count as you held them together, however unevenly you let go. The first press after all of them are up starts a new combination.
 
 On **Assigned Devices**, recording also hears a MIDI device: its notes, its pedals, faders and knobs, and an endless encoder's steps. All but the notes stay once they are listed.
@@ -91,7 +93,7 @@ A mixed example: LB + Right Stick X (Positive) + D-pad Up. All three must hold f
 
 When the trigger has a **Virtual Controller** axis, a **Threshold** slider appears (1 to 100 percent, default 50) with a **Direction** dropdown (Any, Positive, Negative). Recording sets the direction to the way you moved the axis.
 
-- **Positive** and **Negative** measure from the middle of the axis toward that end, and the threshold is a percent of that half. On a stick, 10 percent fires on a tiny push and 90 percent needs a push almost all the way.
+- **Positive** and **Negative** measure from the middle of the axis toward that end, and the threshold is a percent of that half. On a stick, 10 percent fires on a tiny push and 90 percent needs a push almost all the way. On a stick's Y, **Positive** is up on an Xbox or PlayStation controller and down on an Extended, Nintendo or Valve one. When you change the controller's type or copy the macro to another controller, PadForge turns the direction where the two count differently, so the same push still fires it.
 - **Any** measures a stick's push from the middle in either direction, as a percent of that half.
 - A trigger is measured from rest whatever the direction, so 50 percent fires at a half pull.
 
@@ -102,7 +104,7 @@ When the trigger has a **Virtual Controller** axis, a **Threshold** slider appea
 A trigger can be a touchpad gesture or a mouse gesture instead of a button combo. You pick these from a list, not by recording. Recording deliberately skips gestures so a stray swipe cannot overwrite the combo.
 
 1. Open the **Add from List** dropdown under **Source**.
-2. The dropdown lists the slot's buttons, POV directions, stick and trigger axes, the touchpad click and finger contacts, gyro axes, and gestures, along with on/off sources such as NFC tags, voice phrases, menu cells, MIDI notes, CCs and encoder detents, and **IR Offscreen**. A MIDI CC fires from 64 by default, where a sustain pedal turns on.
+2. The dropdown lists the slot's buttons, POV directions, stick and trigger axes, every axis and slider of a named device, such as a flight stick's throttle and rudder, the touchpad click and finger contacts, gyro axes, and gestures, along with on/off sources such as NFC tags, voice phrases, menu cells, MIDI notes, CCs and encoder detents, and **IR Offscreen**. A MIDI CC fires from 64 by default, where a sustain pedal turns on.
 3. Pick the gesture you want. It joins the trigger the same as a recorded input.
 
 <!-- SCREENSHOT: macro-add-from-list -->
@@ -172,6 +174,8 @@ Rising-edge detection. The macro fires once when the formula's value crosses 0.5
 
 Boolean variables (button held, POV match) read as 0 or 1. A trigger axis reads 0 at rest and 1 fully pulled. A stick axis reads 0.5 at rest, falling toward 0 as you push one way and rising toward 1 as you push the other. A chord of two buttons crosses 0.5 when both go high.
 
+In a formula, **Left Stick Y** and **Right Stick Y** of the **Virtual Controller** run from 0 to 1 and rest at 0.5. All the way up is 1 on an Xbox or PlayStation controller and 0 on an Extended, Nintendo or Valve one.
+
 A stick sits at 0.5 at rest, which already meets the fire threshold, so a bare stick variable is active before you touch it. To fire on stick deflection, measure distance from center. `abs(a - 0.5)` reaches 0.25 once the stick passes halfway in either direction, so `abs(a - 0.5) > 0.25` fires past that point. The **Axis past 50%** recipe writes that formula for you.
 
 See [Button and Axis Mappings](../features/mappings.md) for the mapping editor's formula box, whose operator palette and shared recipes the Trigger Formula box reuses.
@@ -192,7 +196,7 @@ The **Fire** dropdown sets when the macro runs.
 | **On Short Press** | Once, when the trigger is released before the Hold Time elapses. Holding past the threshold fires nothing. |
 | **On Double Press** | When the trigger is pressed twice within the Press Window. If held on the second press, it stays active until release. |
 | **On Triple Press** | When the trigger is pressed three times, each press within the Press Window of the one before. If held on the third press, it stays active until release. |
-| **Toggle** | First press latches the actions on. Press again to release. Holds and repeats stay active until the second press. |
+| **Toggle** | First press latches the actions on. Press again to release. Holds and repeats stay active until the second press. With a [Combo Break](#combo-break) in the list, a press at the break goes on behind it, the part behind the last break repeats, and the press after that turns the toggle off. |
 | **Turbo** | Repeats the actions at the Interval for as long as the trigger is held. |
 | **Always** | Over and over with no trigger. The sequence starts again each time it finishes. Good for stick-to-mouse and a permanent volume knob. |
 | **Custom Expression** | On the rising edge of a formula you write. See [Custom Expression trigger mode](#custom-expression-trigger-mode). |
@@ -204,6 +208,8 @@ Three fields appear beside the modes that use them:
 | **Hold Time** (ms, default 500) | On Long Press, On Short Press | The tap-vs-hold boundary. |
 | **Press Window** (ms, default 442) | On Single Press, On Double Press, On Triple Press | How close together the presses must land. |
 | **Interval** (ms, default 100) | Toggle, Turbo | The repeat pacing. These two modes repeat until release on their own, so the Repeat section is replaced by this one field. |
+
+Picking another mode ends the macro's run: the keys and buttons the run holds go up, its looped sound stops, and a Toggle is off. A button you hold at that moment starts **While Held** and **Turbo**. For the other modes it is no new press.
 
 Tap-vs-hold on one button: two macros, **On Short Press** on the first and **On Long Press** on the second, same trigger. The tap fires one, the hold fires the other, and neither double-fires.
 
@@ -342,6 +348,8 @@ A key and a click go down and up at once. Buttons and axes are held for 50 ms. O
 
 Does what a [profile shortcut](profiles.md) does. The **Profile Shortcut** list picks **Specific Profile**, **Next Profile**, **Previous Profile**, **Show or Hide PadForge** or **Turn Virtual Controllers On or Off**. Specific Profile adds a box for the profile's name, matched without regard to case. A name no profile has does nothing. The action runs once and the macro moves on. A macro with this step also runs while its own controller is turned off, except for **Show or Hide PadForge**.
 
+After a profile loads, its own macros that switch profiles wait until their trigger was let go once, so the button you still hold does not switch again. A macro set to **On Release** does not wait: On Press in one profile and On Release in the other keep a profile for as long as you hold the button. Neither does a formula that reads no button or axis.
+
 ### Problem Recording
 
 Starts or stops a [problem recording](../features/problem-recorder.md), marks the one that runs, or saves the last 60 seconds, without leaving the game. The **Problem Recording** list picks **Start or Stop Recording**, **Mark the Recording** or **Save the Last 60 Seconds**. A mark lands at the moment the macro fires. Saving the last 60 seconds needs [Keep the Last 60 Seconds](../features/problem-recorder.md#keep-the-last-60-seconds) on.
@@ -362,7 +370,7 @@ Pause the sequence for the given number of milliseconds.
 
 ### Combo Break
 
-The sequence pauses here. Press the trigger again to continue. A held trigger must be released first. Chain several to split one macro into a press-by-press combo.
+The sequence pauses here. Press the trigger again to continue. A held trigger must be released first. Chain several to split one macro into a press-by-press combo. Each part belongs to its own press. A step that lasts, such as **Mouse Move** or **Repeat Key While Held**, runs with its part and ends with it, and a repeat plays the part again that the press went on with.
 
 ### Set Axis
 
@@ -370,7 +378,7 @@ Force a virtual controller axis to a fixed value for one frame. **Hold Axis** ke
 
 | Axis | Value |
 |---|---|
-| Stick (LX, LY, RX, RY) | -100 to 100 percent. 0 is center. |
+| Stick (LX, LY, RX, RY) | -100 to 100 percent. 0 is center. On LY and RY a positive value is up, on every controller. |
 | Trigger (LT, RT) | Percent of pull. 0 is released and 100 is a full pull. |
 | Button pressure (✕, ○, ◻, △, L1, R1, D-pad) | Percent of a full press, on either DualShock 3 preset. 0 releases the button. See [Button pressure](#button-pressure). |
 
@@ -449,7 +457,7 @@ Play a sound file through the slot's audio output. A Sony pad or Wii Remote play
 
 - **Sound File.** The file to play (.wav, .mp3, .m4a, .aac, .wma, or .flac).
 - **Volume.** Scales the file against the slot's master volume.
-- **Loop Until Stopped.** The sound repeats until a **Stop Sounds** action runs or its macro lets go of it. A **While Held** macro lets go at the release, and so do the repeat mode **Until Release** and the Turbo and Toggle fire modes. An **Always** macro lets go when its layer closes. An **On Press** macro that runs once does not let go, so give it a **Stop Sounds**. Turning the macro off or giving it another fire mode ends the loop as well. A loop that a held button or an open layer keeps also ends when PadForge stops reading: with **Continue Polling When Window Loses Focus** off and another window in front, or once no virtual controller is left. One-shots play to the end.
+- **Loop Until Stopped.** The sound repeats until a **Stop Sounds** action runs or its macro lets go of it. A **While Held** macro lets go at the release, and so do the repeat mode **Until Release** and the Turbo and Toggle fire modes. An **Always** macro lets go when its layer closes. An **On Press** macro that runs once does not let go, so give it a **Stop Sounds**. Turning the macro off or giving it another fire mode ends the loop as well. Deleting another controller leaves it playing. A loop that a held button or an open layer keeps also ends when PadForge stops reading: with **Continue Polling When Window Loses Focus** off and another window in front, or once no virtual controller is left. One-shots play to the end.
 
 **Stop Sounds** ends every macro sound on the slot. Pair it with a looping Play Sound to stop it from another macro. See [Controller Audio](../features/controller-audio.md) for how sounds route to the selected controller, the **Output Path** setting, and sound packages.
 
@@ -510,7 +518,7 @@ A toggle that fences the cursor inside an inset rectangle. Fire once to clamp, f
 - **Inset X / Inset Y.** How far in from each screen edge the fence sits.
 - **Offset X / Offset Y.** How far the fence sits from the center of the screen, in pixels: right and down when positive, left and up when negative. Zero keeps it centered. Each is limited to half the primary monitor's width or height, and each has a reset button.
 
-These three pair with the **Mouse Position X / Y** mapping sources (see [Button and Axis Mappings](../features/mappings.md)). While a pin or clamp is active, PadForge writes the cursor every frame, so a game that also moves the cursor can fight it. The action editor notes this.
+These three pair with the **Mouse Position X / Y** mapping sources (see [Button and Axis Mappings](../features/mappings.md)). While a pin or clamp is active, PadForge writes the cursor every frame, so a game that also moves the cursor can fight it. The action editor notes this. With **Continue Polling When Window Loses Focus** off, the cursor is free while another window is in front.
 
 ### Move Mouse to Position
 
@@ -532,7 +540,7 @@ Push an RGB color to the slot's lights as a temporary override. The override bea
 Two hold modes:
 
 - **Reactive (Fade).** Run at full brightness, then fade to black over the Fade window. Good for damage flashes and kill confirms.
-- **Sticky (Hold).** Hold the color at full brightness until a **Clear Lightbar Override** action or a fresh override replaces it. Good for armed / disarmed markers.
+- **Sticky (Hold).** Hold the color at full brightness until a **Clear Lightbar Override** action runs, a fresh override replaces it, or the macro that set it is gone. Good for armed / disarmed markers.
 
 It takes effect on DualShock 4, DualSense, and DualSense Edge lightbars, the PS Move sphere, and the mice, keyboards and vendor rows the slot lights through its [Lighting](../features/lighting.md#mice-keyboards-and-vendor-rows) card.
 
@@ -557,7 +565,7 @@ Lights keys in one color on the keyboards and other devices the macro's virtual 
 | **Time** | Milliseconds, 1 to 600,000, 3000 by default. Shown when the action runs for a time. |
 | **Other Lights** | What the lights this action leaves out show while it runs: **Keep Their Colors**, **Off** or **One Color**. |
 
-With **Until Cleared** the colors stay until a **Clear Key Colors** action ends them.
+With **Until Cleared** the colors stay until a **Clear Key Colors** action ends them or the macro that set them is gone.
 
 ### Clear Key Colors
 
@@ -650,7 +658,7 @@ Step through an ordered list of base lightbar modes. Each fire advances one step
 Drive the slot's physical rumble from a macro. Per-motor strength from 0 to 100 percent, so a macro can hit one motor by itself or both together. Two hold modes match Set Lightbar Color:
 
 - **Reactive (Fade).** Run at full strength across the Hold window, then fade to zero across the Fade window. Good for hit / shoot / confirm pulses.
-- **Sticky (Hold).** Hold at full strength until a **Stop Rumble** action runs. Good for armed states and click-and-hold sustain.
+- **Sticky (Hold).** Hold at full strength until a **Stop Rumble** action runs or the macro that started it is gone. Good for armed states and click-and-hold sustain.
 
 Macro rumble combines with game rumble by taking the stronger of the two, so macro feedback always reaches the motors. It drives every rumble-capable pad on the slot, whatever the brand, and the haptic mice and Razer Sensa row assigned to it.
 
@@ -672,7 +680,7 @@ Play a DualSense adaptive trigger effect on **Right (R2)**, **Left (L2)** or **B
 
 ### Stop Adaptive Trigger Effect
 
-End the adaptive trigger effect a macro holds on the chosen trigger. Pair it with an effect that holds **Until Stopped**.
+End the adaptive trigger effect a macro holds on the chosen trigger. Pair it with an effect that holds **Until Stopped**. Such an effect also ends when the macro that set it is gone.
 
 ### Toggle Touchpad Overlay
 
@@ -713,7 +721,7 @@ Drives the slot's macro gyro-engage bit, OR-combined with the [Gyro](gyro.md) ca
 | **On** | Forces the bit true. |
 | **Off** | Forces the bit false. |
 
-Per slot, volatile (resets on profile switch and app restart, and once the slot has no enabled macro with this action). Lets a macro hold gyro on for one trigger pull then release it without rebinding the engage button. Combines with the Aim Engage button via OR. Either source can engage. Both must release to disengage.
+Per slot, volatile (resets on profile switch and app restart, when the macro that switched it is gone, and once the slot has no enabled macro with this action). Lets a macro hold gyro on for one trigger pull then release it without rebinding the engage button. Combines with the Aim Engage button via OR. Either source can engage. Both must release to disengage.
 
 Without an **Aim Engage Button** the gyro is on until this action first runs, and from then on the action decides, so **Toggle** turns the gyro off first. A profile switch or a restart of PadForge turns it on again. To start with the gyro off, set the **Aim Engage Button** to an input you never press.
 
@@ -768,9 +776,11 @@ System Volume, App Volume, Mouse Move, and Mouse Scroll all read from one of two
 
 Pick **Assigned Devices** when the axis is unmapped (a throttle lever you want for volume) or you want to skip the deadzone and curve math.
 
+A step set to **Assigned Devices** reads the device's own axis, and a gamepad's own Y axis counts down on every controller type: with the stick pushed up, **Mouse Scroll** scrolls down and the volume steps turn the sound down. **Invert Axis** turns that around.
+
 ### Axis options
 
-- **Invert Axis.** Reverse the direction. Volume: release-to-louder. Mouse: opposite cursor.
+- **Invert Axis.** Reverse the direction. Volume: release-to-louder. Mouse: opposite cursor. Without it, a stick of the **Virtual Controller** pushed up moves the pointer and the wheel up and turns the volume up, on every controller type.
 - **Show Volume Indicator.** The Windows volume flyout. System Volume only. On by default.
 
 ### Build the sequence
@@ -804,7 +814,7 @@ Stick-to-mouse aiming (Always mode):
 | **Until Release** | Loops while the trigger is held and stops on release. Unavailable with **On Short Press** and **On Release**. |
 | **Until Next Press** | Loops until the trigger is pressed again. The press that started the run does not count, and releasing it changes nothing. The press that ends the run does nothing else, and the macro cannot start again until the trigger is released. A closed layer also ends the run. |
 
-Fixed Count, Until Release and Until Next Press all have a **Delay** in milliseconds between runs.
+Fixed Count, Until Release and Until Next Press all have a **Delay** in milliseconds between runs. With a [Combo Break](#combo-break) in the list, a repeat plays the part that the last press went on with, and **Fixed Count** counts that part.
 
 In the Toggle and Turbo fire modes, the Repeat section hides. Those modes repeat until release on their own, and their pacing is the inline **Interval** field beside the fire mode. On Short Press and On Release keep the section but disable **Until Release**, because the trigger is already released when such a macro fires. **Fixed Count** still works there.
 
@@ -952,4 +962,4 @@ An Extended slot carries up to 128 buttons, set in its **Buttons** field with **
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

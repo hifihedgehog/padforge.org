@@ -140,7 +140,7 @@ With no rate saved, PadForge measures how long a pass takes when its engine star
 
 ### Priorities
 
-PadForge gives some of its threads a higher priority, which .NET ignores on Linux. So the Windows layer does it: a thread that calls Windows' `timeBeginPeriod` gets the real-time class `SCHED_FIFO` with priority 10 from `libwinshim.so`. These are the input loop and the threads that time sound and vibration for controllers. The bridge's threads for sound have priority 20. `LimitRTPRIO=20` in `padforge-embedded.service` allows both.
+PadForge gives some of its threads a higher priority, which .NET ignores on Linux. So the Windows layer does it: a thread that calls Windows' `timeBeginPeriod` or `AvSetMmThreadCharacteristics` gets the real-time class `SCHED_FIFO` with priority 10 from `libwinshim.so`. These are the input loop and the threads that time sound and vibration for controllers. The bridge's threads for sound have priority 20. `LimitRTPRIO=20` in `padforge-embedded.service` allows both.
 
 ### What belongs to the model thread
 
@@ -225,4 +225,4 @@ Two rules follow from this split:
 - [Page Server Internals](page-server-internals.md): how the page gets PadForge's state.
 - [Services and Rights](services-and-rights.md): the units and what each may do.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

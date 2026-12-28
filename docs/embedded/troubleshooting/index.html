@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -3200,6 +3200,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#a-virtual-wheel-has-wrong-pedals-after-the-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A virtual wheel has wrong pedals after the update
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#a-stick-drifts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4770,6 +4781,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#a-virtual-wheel-has-wrong-pedals-after-the-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A virtual wheel has wrong pedals after the update
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#a-stick-drifts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5570,6 +5592,14 @@
 <li>If no layout fits, click the controller on <strong>Devices</strong>, open <strong>Details</strong> and turn on <strong>Force Raw Joystick Mode (Bypass Gamepad Remapping)</strong>. PadForge then takes <a href="../features/devices/#force-raw-joystick-mode">the controller’s own numbers</a>, and you map each control yourself.</li>
 </ol>
 <p>A controller with a switch for its mode, such as X and D, reports different buttons in each. Leave the switch where it was when you mapped.</p>
+<h3 id="a-virtual-wheel-has-wrong-pedals-after-the-update">A virtual wheel has wrong pedals after the update<a class="headerlink" href="#a-virtual-wheel-has-wrong-pedals-after-the-update" title="Permanent link">¶</a></h3>
+<p>Version 7.1.0 gives the virtual wheels and flight sticks the axes of the real ones. With <strong>Customize</strong> turned off, one that you set up with 7.0.0 can need a step from you:</p>
+<ul>
+<li>The game finds no pedal, or another one. Assign the pedals again in the game. Nine wheels have them in another place now: the Logitech G920, G923 (Xbox) and G PRO (Xbox), and the Thrustmaster T300RS (PS3 Normal Mode), T500 RS, TS-PC Racer, TS-XW, TX and T80. On the G PRO only the clutch moved. On the T80 the steering moved too, so assign it again as well.</li>
+<li>A pedal or a throttle runs backward, or a stick of the Nintendo Switch 2 Pro Controller does. The virtual controller keeps the direction that it had in 7.0.0. Pick another preset and then its own again. Then turn off an <strong>Invert</strong> that you turned on for it.</li>
+<li>A pedal of the Logitech Formula Vibration Feedback Wheel does nothing. Delete this virtual controller and add it again.</li>
+</ul>
+<p>A gamepad that you assigned to a virtual wheel in 7.0.0 accelerates with its left trigger. Take it off that virtual controller under <strong>Used By</strong> on the Devices page and assign it again. Then the right trigger is the accelerator.</p>
 <h3 id="a-stick-drifts">A stick drifts<a class="headerlink" href="#a-stick-drifts" title="Permanent link">¶</a></h3>
 <ol>
 <li>Put the controller down and take your hands off its sticks.</li>
@@ -5861,7 +5891,7 @@
 <td>The file was damaged on its way. Install it again.</td>
 </tr>
 <tr>
-<td><em>PadForge could not install the update:</em> and a reason, or <em>The update to PadForge 7.0.1 did not finish installing.</em></td>
+<td><em>PadForge could not install the update:</em> and a reason, or <em>The update to PadForge 7.1.0 did not finish installing.</em></td>
 <td>The version you have goes on running. <em>This device’s storage is full.</em> means that the card has no room for the update. With any other reason, try again. If it fails again, <a href="#tell-us-about-a-fault">tell us</a> with the message.</td>
 </tr>
 <tr>
@@ -5893,7 +5923,7 @@
 <div class="language-text highlight"><pre><span></span><code>ssh -t USER@NAME.local "sudo journalctl -b -u padforge-embedded &gt; padforge.log"
 scp USER@NAME.local:padforge.log .
 </code></pre></div>
-<p>The file is now in the folder that the terminal was in. Read it before you send it. It can hold the Pi’s name, the public address of your network, the serial numbers of your controllers and the phrases that voice macros heard.</p>
+<p>The file is now in the folder that the terminal was in. Read it before you send it. It can hold the Pi’s name, the public address of your network and the phrases that voice macros heard.</p>
 <hr/>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
@@ -5922,7 +5952,7 @@ scp USER@NAME.local:padforge.log .
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
 
                 
               </article>
@@ -6005,12 +6035,12 @@ scp USER@NAME.local:padforge.log .
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

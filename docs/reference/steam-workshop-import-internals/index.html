@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -5802,7 +5802,7 @@
 <p>Same config + same options = identical output, asserted by test. Ordering: presets ascending by id, group entries by <code>(slotToken, groupId)</code>, inputs by name, final rows by <code>(Kbm, Base-first, Layer, Target)</code> ordinal, and activators by <code>(LayerMask, Descriptor, Mode)</code> with a dedup key. Constants: <code>MaxRowsPerSlot = 5000</code> per slot class (exceeding it emits Error <code>RowCapExceeded</code> and stops adding rows for that slot), <code>MaxReferenceDepth = 4</code> for <code>reference</code>-mode group chains (cycles and overruns emit Error <code>ReferenceCycle</code>). All emitted sources carry an empty <code>DeviceGuid</code>.</p>
 <hr/>
 <h2 id="translationreport">TranslationReport<a class="headerlink" href="#translationreport" title="Permanent link">¶</a></h2>
-<p><code>TranslationStatus</code>: <code>Clean = 0</code>, <code>Partial = 1</code>, <code>Skipped = 2</code>, <code>Error = 3</code>. Entries carry <code>Status</code>, <code>ReasonKey</code>, <code>ReasonArgs</code>, <code>SourcePath</code>, <code>Binding</code> (raw binding text), and <code>Emitted</code> (the unlocalized <code>{target} &lt;- {descriptor}</code> line, like <code>KbmKey57 &lt;- Touchpad 0 DPadUp</code>, which the browse dialog splits to fill the manifest’s source and target columns). The report also counts rows per set, plus macros, menus (<code>MenuCount</code>), and shift activators across both sets, and <code>ToSummaryString()</code> renders the provenance digest (<code>v7 rows:x0+k46 macros:2 menus:1 layers:3 clean:48 partial:6 skipped:23 errors:0</code>).</p>
+<p><code>TranslationStatus</code>: <code>Clean = 0</code>, <code>Partial = 1</code>, <code>Skipped = 2</code>, <code>Error = 3</code>. Entries carry <code>Status</code>, <code>ReasonKey</code>, <code>ReasonArgs</code>, <code>SourcePath</code>, <code>Binding</code> (raw binding text), and <code>Emitted</code> (the unlocalized <code>{target} &lt;- {descriptor}</code> line, like <code>KbmKey57 &lt;- Touchpad 0 DPadUp</code>, which the browse dialog splits to fill the manifest’s source and target columns). Each status has its count (<code>CleanCount</code>, <code>PartialCount</code>, <code>SkippedCount</code>, <code>ErrorCount</code>), and <code>ChangeStatus(entry, status)</code> gives an entry another status and moves the counts along. The report also counts rows per set, plus macros, menus (<code>MenuCount</code>), and shift activators across both sets, and <code>ToSummaryString()</code> renders the provenance digest (<code>v7 rows:x0+k46 macros:2 menus:1 layers:3 clean:48 partial:6 skipped:23 errors:0</code>).</p>
 <p>Reason keys are resx keys in the <code>Workshop_Tr_*</code> namespace, resolved at display time so the manifest localizes. A report lives only as long as the import that made it: the profile keeps the <code>ToSummaryString()</code> digest, which names no key, and no entry is stored. So a retired key is deleted with its locale strings (each deletion is named in the changelog comment in <code>TranslationReport.cs</code>), and <code>ReasonVocabularyTests</code> fails on a key that nothing gives. The live vocabulary is exactly the <code>Workshop_Tr_*</code> set in <code>Strings.resx</code> at HEAD. The family taxonomy below is the v7-era snapshot and reads as historical structure, not the current key list. Twenty of the keys it lists have since been deleted, each marked in place with the version that deleted it. Nine keys that arrived after the snapshot are listed separately below the taxonomy.</p>
 <h3 id="emission-clean">Emission (Clean)<a class="headerlink" href="#emission-clean" title="Permanent link">¶</a></h3>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
@@ -6436,7 +6436,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -6521,12 +6521,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

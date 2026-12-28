@@ -57,7 +57,7 @@ The switch is off at first. Once it is on, it stays on when the Pi restarts. A m
 
 ### Write Typed Letters and Numbers as One Key
 
-With this switch on, a recording shows that a letter or a number was typed, but not which one. It is under **More** too and off at first. Keys that a mapping or a macro uses are written as pressed, and so is every key that is no letter and no number.
+With this switch on, a recording shows that a letter or a number was typed, but not which one. It is under **More** too and off at first. Keys that a mapping, a macro or another setting uses are written as pressed, and so is every key that is no letter and no number. If you turn it on later, it covers the minute that is kept already, too.
 
 An [analog keyboard](analog-keyboards.md) that PadForge reads is the exception. How far each of its keys is pressed is written key by key all the same. Turn off **Input** if that must stay out.
 
@@ -155,4 +155,4 @@ Recording a problem, the window that reads it, **Keep the Last 60 Seconds** and 
 
 ---
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4968,9 +4968,14 @@ works. Rewind also needs RetroArch’s Rewind Support setting, which is
 off by default.</p>
 <p>The hotkeys come from a second, Keyboard + Mouse virtual controller in
 the same profile, so assign your controller to both of its slots.</p>
-<p>Back is the modifier and nothing else. A shift-layer activator eats its
-own input, so while Back is held the pad’s own Back output is suppressed
-and the emulator never sees a stray press.</p>
+<p>Tap Back, and the profile’s <strong>Select</strong> macro sends the console’s Select
+when you let go within a quarter of a second. Held longer, Back is the
+modifier and nothing else. A shift-layer activator eats its own input, so
+the emulator sees no stray Back press while you use the hotkeys.</p>
+<div class="admonition note"><p class="admonition-title">Note</p>
+<p>An Emulation profile you saved before PadForge 7.1.0 sends no
+Select. Save the starter again to get it.</p>
+</div>
 <p>The left stick also drives the D-pad, because NES, SNES and Genesis cores
 have no analog sticks at all. Without that, a stick-first player gets
 nothing.</p>
@@ -5072,7 +5077,7 @@ and taking one back is the thing this design exists to avoid.</p>
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -5157,12 +5162,12 @@ and taking one back is the thing this design exists to avoid.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

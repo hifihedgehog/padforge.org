@@ -21,7 +21,7 @@ No Flydigi pad ran this code. Every byte layout and timing below is copied from 
 | `PadForge.App/Common/Input/Flydigi/FlydigiApexService.cs` | The sessions, keyed by device and by collection path: when a pad is asked, kept, retried and let go. |
 | `PadForge.App/Common/Input/Flydigi/FlydigiScreenSender.cs` | Both screen uploads, the serial port and the Apex 4's WinUSB pipes. |
 | `PadForge.App/Common/Input/Flydigi/FlydigiScreenPictures.cs` | Pictures, GIFs and text drawn as screen frames, on the UI thread. |
-| `PadForge.App/Common/Input/UserEffectsDispatcher.Flydigi.cs` | The dispatcher's Flydigi lane: which block each trigger shows. |
+| `PadForge.App/Common/Input/UserEffectsDispatcher.TriggerEffectPads.cs` and `ITriggerEffectPad.cs` | The dispatcher's lane for the pads that play a DualSense's trigger effects and are none: which block each trigger shows. A 2026 Steam Controller goes the same way. |
 | `PadForge.App/Common/Input/Peripherals/HidFamilies/FlydigiApexLighting.cs` | The lighting family, one model per pad. |
 | `PadForge.App/Views/FlydigiScreenDialog.xaml.cs` and `PadForge.App/MainWindow.FlydigiScreen.cs` | The Controller Screen dialog, and its wiring to the settings and the SDL hint. |
 
@@ -122,7 +122,7 @@ A pad assigned to no slot has its triggers released and its rumble stopped once 
 
 ### Which block
 
-The dispatcher's Flydigi lane (`UserEffectsDispatcher.DriveFlydigiTriggers`) resolves the 11-byte DualSense block each trigger should show, in the DualSense lane's order: a game's effect on the slot's virtual DualSense, a game mod's hold, a macro's effect (the three latched from `TryGetInboundTriggerEffects`), the Impulse Triggers levels as a vibration block with the DualSense lane's 100 ms linger, the steering lock's pulse and resistance on a trigger the Adaptive Triggers card leaves off, and the card's own effect (`Ds5EffectSynthesizer.EncodeUserTrigger`). The lowest live slot the pad is assigned to drives it. An inbound off stands for 100 ms (`FlydigiOffHoldMs`) before PadForge's own layers show through, after ApexSenseBridge `AdaptiveTriggerBridge.cpp` `apply`.
+A pad's session is an `ITriggerEffectPad`, and so are the grips of a 2026 Steam Controller ([Steam Controller Haptics Internals](steam-controller-haptics-internals.md#the-trigger-effects)). The dispatcher's lane for these pads (`UserEffectsDispatcher.DriveTriggerEffectPad`) resolves the 11-byte DualSense block each trigger should show, in the DualSense lane's order: a game's effect on the virtual DualSense of any slot the pad is on, a game mod's hold, a macro's effect (the three latched from `TryGetInboundTriggerEffects`), the Impulse Triggers levels as a vibration block with the DualSense lane's 100 ms linger, the steering lock's pulse and resistance on a trigger the Adaptive Triggers card leaves off, and the card's own effect (`Ds5EffectSynthesizer.EncodeUserTrigger`). The levels and the steering lock's cues go only to a pad whose triggers move (`MovesTriggers`), as every Apex pad's do. The lowest live slot the pad is assigned to drives it. On a pad of several slots each trigger shows the effect a game wrote last (`TakeSharedTriggers`). One game's off takes no other game's effect away, and a slot counts while its controller runs and until its game is taken for gone. Where no game has an effect, the trigger shows what a mod or a macro of any of these slots holds (`SharedHold`): the one set last, and a mod's before any macro's. An inbound off stands for 100 ms (`TriggerOffHoldMs`) before PadForge's own layers show through, after ApexSenseBridge `AdaptiveTriggerBridge.cpp` `apply`.
 
 ### Apex 4 and Apex 5
 
@@ -142,7 +142,7 @@ The dispatcher's Flydigi lane (`UserEffectsDispatcher.DriveFlydigiTriggers`) res
 
 ## Rumble and haptics
 
-Step 2's force feedback (`InputManager.Step2.UpdateInputStates.cs`) gives a candidate pad's rumble to `FlydigiApexService.TakeRumble`. While the session takes it, SDL's rumble call is not made, so one writer paces every packet, and on the pass the writer changes SDL's level is stopped (`StopDeviceForces`). The trigger levels are not folded into the grips: the Flydigi lane plays them on the triggers. An Apex 6 Pro's session takes the rumble only while its stream runs.
+Step 2's force feedback (`InputManager.Step2.UpdateInputStates.cs`) gives a candidate pad's rumble to `FlydigiApexService.TakeRumble`. While the session takes it, SDL's rumble call is not made, so one writer paces every packet, and on the pass the writer changes SDL's level is stopped (`StopDeviceForces`). The trigger levels are not folded into the grips: the dispatcher's lane plays them on the triggers. An Apex 6 Pro's session takes the rumble only while its stream runs.
 
 `HapticToneService` gives an Apex 6 Pro with voice coils the family `FlydigiApex6`. Its mix, macro sounds and the persona haptic track, is low-passed at 400 Hz (`FlydigiLowPassHz`), resampled to 8 kHz, and each millisecond's eight frames are averaged into one grip sample, as ApexSenseBridge averages each millisecond of the 48 kHz haptic track. The samples go to the session (`SubmitGripPcm`), never through the sink's own handle. The Test button and a linked pad's tone play as a sine held under 400 Hz. The tone filter is hidden for this pad (`PadViewModel.SelectedDeviceHasToneFilter`). The Play DualSense Haptics on This Controller switch and its Haptics Gain show, in a panel gated on `SelectedDeviceHasHapticTones`.
 
@@ -225,7 +225,7 @@ SDL's own Flydigi driver (`SDL_hidapi_flydigi.c` in the SDL fork) reads the pads
 
 ## Tests
 
-`FlydigiApexProtocolTests` builds the reports byte for byte against the references. `FlydigiApexRuntimeTests` drives the session, the service, the trigger engine, the dispatcher lane and the lighting family against scripted pads. `FlydigiAuditFixTests` holds the 2026-11-20 audit's fixes: the Apex 6 Pro's motors staying handed back after a crash stop, the Apex 4's three releases, the switch back after a send that stops midway, a send to a closed session, each failure's own line, and the dialog's Send following the pad's session. `FlydigiScreenDialogTests` opens the dialog. No test runs against a pad.
+`FlydigiApexProtocolTests` builds the reports byte for byte against the references. `FlydigiApexRuntimeTests` drives the session, the service, the trigger engine, the dispatcher lane and the lighting family against scripted pads. `FlydigiAuditFixTests` holds the 2026-11-20 audit's fixes: the Apex 6 Pro's motors staying handed back after a crash stop, the Apex 4's three releases, the switch back after a send that stops midway, a send to a closed session, each failure's own line, and the dialog's Send following the pad's session. `FlydigiScreenDialogTests` opens the dialog. `SharedTriggerPadTests` puts an Apex pad or a DualSense on two controllers and checks whose effect a trigger shows and when it ends. No test runs against a pad.
 
 ---
 
@@ -238,4 +238,4 @@ SDL's own Flydigi driver (`SDL_hidapi_flydigi.c` in the SDL fork) reads the pads
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

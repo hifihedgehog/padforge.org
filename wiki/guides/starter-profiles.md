@@ -150,9 +150,13 @@ off by default.
 The hotkeys come from a second, Keyboard + Mouse virtual controller in
 the same profile, so assign your controller to both of its slots.
 
-Back is the modifier and nothing else. A shift-layer activator eats its
-own input, so while Back is held the pad's own Back output is suppressed
-and the emulator never sees a stray press.
+Tap Back, and the profile's **Select** macro sends the console's Select
+when you let go within a quarter of a second. Held longer, Back is the
+modifier and nothing else. A shift-layer activator eats its own input, so
+the emulator sees no stray Back press while you use the hotkeys.
+
+> **Note:** An Emulation profile you saved before PadForge 7.1.0 sends no
+> Select. Save the starter again to get it.
 
 The left stick also drives the D-pad, because NES, SNES and Genesis cores
 have no analog sticks at all. Without that, a stick-first player gets
@@ -258,4 +262,4 @@ and taking one back is the thing this design exists to avoid.
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

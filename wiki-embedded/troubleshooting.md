@@ -287,6 +287,16 @@ The controller's own layout and the one that PadForge has for it do not agree.
 
 A controller with a switch for its mode, such as X and D, reports different buttons in each. Leave the switch where it was when you mapped.
 
+### A virtual wheel has wrong pedals after the update
+
+Version 7.1.0 gives the virtual wheels and flight sticks the axes of the real ones. With **Customize** turned off, one that you set up with 7.0.0 can need a step from you:
+
+- The game finds no pedal, or another one. Assign the pedals again in the game. Nine wheels have them in another place now: the Logitech G920, G923 (Xbox) and G PRO (Xbox), and the Thrustmaster T300RS (PS3 Normal Mode), T500 RS, TS-PC Racer, TS-XW, TX and T80. On the G PRO only the clutch moved. On the T80 the steering moved too, so assign it again as well.
+- A pedal or a throttle runs backward, or a stick of the Nintendo Switch 2 Pro Controller does. The virtual controller keeps the direction that it had in 7.0.0. Pick another preset and then its own again. Then turn off an **Invert** that you turned on for it.
+- A pedal of the Logitech Formula Vibration Feedback Wheel does nothing. Delete this virtual controller and add it again.
+
+A gamepad that you assigned to a virtual wheel in 7.0.0 accelerates with its left trigger. Take it off that virtual controller under **Used By** on the Devices page and assign it again. Then the right trigger is the accelerator.
+
 ### A stick drifts
 
 1. Put the controller down and take your hands off its sticks.
@@ -526,7 +536,7 @@ The Pi cannot join with what it knows. Give it three minutes, look for `PadForge
 | *GitHub is limiting requests from this network. Try again later.* | Wait an hour. Your settings and your controllers do not need the update. |
 | *Could not check for updates:* and a reason | See whether the Pi's network has internet, and press **Check Now** again. |
 | *The download did not match the checksum GitHub published for it, so PadForge did not install it.* | The file was damaged on its way. Install it again. |
-| *PadForge could not install the update:* and a reason, or *The update to PadForge 7.0.1 did not finish installing.* | The version you have goes on running. *This device’s storage is full.* means that the card has no room for the update. With any other reason, try again. If it fails again, [tell us](#tell-us-about-a-fault) with the message. |
+| *PadForge could not install the update:* and a reason, or *The update to PadForge 7.1.0 did not finish installing.* | The version you have goes on running. *This device’s storage is full.* means that the card has no room for the update. With any other reason, try again. If it fails again, [tell us](#tell-us-about-a-fault) with the message. |
 | *The newest version has no build for this device's processor yet.* | Wait for the next version. |
 
 [Updates](features/updates.md#messages) has all of the messages.
@@ -560,7 +570,7 @@ ssh -t USER@NAME.local "sudo journalctl -b -u padforge-embedded > padforge.log"
 scp USER@NAME.local:padforge.log .
 ```
 
-The file is now in the folder that the terminal was in. Read it before you send it. It can hold the Pi's name, the public address of your network, the serial numbers of your controllers and the phrases that voice macros heard.
+The file is now in the folder that the terminal was in. Read it before you send it. It can hold the Pi's name, the public address of your network and the phrases that voice macros heard.
 
 ---
 
@@ -573,4 +583,4 @@ The file is now in the folder that the terminal was in. Read it before you send 
 
 ---
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

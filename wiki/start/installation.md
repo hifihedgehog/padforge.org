@@ -74,7 +74,7 @@ The **About** page, at the foot of the sidebar, shows PadForge's version, an ove
 
 HIDMaestro is the user-mode driver that creates the virtual controllers. PadForge needs it for the Xbox, PlayStation, Nintendo, and Extended controller types. Keyboard + Mouse and MIDI use their own paths and do not need it. The VR type rides HIDMaestro's OpenVR driver, which registers itself with SteamVR instead of creating a HID device.
 
-The driver ships embedded in `PadForge.exe`. It installs automatically the first time an online device is assigned to an Xbox, PlayStation, Nintendo, or Extended controller. On Windows on ARM, HIDMaestro installs usbip-win2's virtual USB host controller in place of its own driver, and every virtual controller runs there as a USB device. Creating the slot alone does not install it, because PadForge only builds the virtual controller once something is feeding it. There's no button to click, and the startup UAC prompt covers it. Under **[Settings](../features/settings.md) > Drivers**, the HIDMaestro row reads **Not Installed** until that first install puts the driver in Windows' driver store, or on Windows on ARM installs the host controller, then **Installed**. It always shows the HIDMaestro version PadForge carries. After that, every Xbox, PlayStation, Nintendo, or Extended slot with an assigned device becomes a fresh HIDMaestro device. Delete the slot and the device disappears. Slots and devices stay 1:1.
+The driver ships embedded in `PadForge.exe`. It installs automatically the first time an online device is assigned to an Xbox, PlayStation, Nintendo, or Extended controller. On Windows on ARM, HIDMaestro installs usbip-win2's virtual USB host controller in place of its own driver, and every virtual controller runs there as a USB device. Creating the slot alone does not install it, because PadForge only builds the virtual controller once something is feeding it. There's no button to click, and the startup UAC prompt covers it. Under **[Settings](../features/settings.md) > Drivers**, the HIDMaestro row reads **Not Installed** until that first install puts the driver in Windows' driver store, or on Windows on ARM installs the host controller, then **Installed**. Beside it stands the version of the installed driver, except on Windows on ARM, where HIDMaestro installs no driver of its own. After that, every Xbox, PlayStation, Nintendo, or Extended slot with an assigned device becomes a fresh HIDMaestro device. Delete the slot and the device disappears. Slots and devices stay 1:1.
 
 If you upgraded from PadForge v2, HIDMaestro replaces ViGEmBus and vJoy. The legacy driver cleanup dialog on first launch handles uninstalling them.
 
@@ -171,4 +171,4 @@ If you previously had ViGEmBus or vJoy installed from PadForge v2, the legacy dr
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

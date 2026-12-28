@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4848,7 +4848,7 @@
 </tbody>
 </table></div>
 <p><code>Register</code> assigns the lowest free button index (from 0, there is no “any” button on this row) unless the entry already carries a free one, which is how import keeps indices. <code>Remove</code> never renumbers survivors. <code>LoadRegistry</code> honors stored indices and reassigns collisions. Names are deduplicated with <code>(2)</code>, <code>(3)</code> suffixes.</p>
-<p><code>Remove</code> raises <code>ButtonFreed</code> with the removed entry’s index, outside the registry lock and before <code>RegistryChanged</code>, because the next learned entry takes the lowest free index. <code>InputService.<wbr/>OnHandheldButtonFreed</code> queues <code>FreedButtonCleanup.<wbr/>ForHandheldButton</code> on the dispatcher, which clears every mapping that names that <code>Button N</code> on a Hidden Buttons row, so the next entry does not inherit what was mapped to the old one. The voice phrase, NFC tag and Twitch chat word registries raise the same event.</p>
+<p><code>Remove</code> raises <code>ButtonFreed</code> with the removed entry’s index, outside the registry lock and before <code>RegistryChanged</code>, because the next learned entry takes the lowest free index. <code>SettingsService.<wbr/>OnHandheldButtonFreed</code> runs <code>FreedButtonCleanup.<wbr/>ForHandheldButton</code> on the window’s thread, with the engine stopped too, which clears every mapping that names that <code>Button N</code> on a Hidden Buttons row, so the next entry does not inherit what was mapped to the old one. The voice phrase, NFC tag and Twitch chat word registries raise the same event.</p>
 <p>Persistence is <code>AppSettingsData.<wbr/>HandheldButtons</code>, an array of <code>HandheldButtonData</code> with every field as an XML attribute (<code>Keys</code> is comma-joined), plus <code>HandheldMachineKey</code> and <code>HandheldButtonsEnabled</code>. The registry loads before the toggle. The export file is the same DTO under <code>{"padforge<wbr/>Handheld<wbr/>Buttons":<wbr/> 1, "machine": "...", "buttons": [...]}</code>.</p>
 <p>Two flags on the registry drive the hooks: <code>FeatureEnabled</code> (the Settings switch, Enable Handheld PC Buttons) and <code>LearnCaptureActive</code> (the dialog is open). Either flipping raises <code>ActivityChanged</code>, which sends <code>InputService.<wbr/>ApplyDeviceHiding</code> back through <code>ApplyInputHooks</code>, where <code>HandheldChordRuntime.<wbr/>NeedsHooks</code> is the one extra term beside the suppression sets. The hooks stay installed with nothing to suppress while a chord is defined or a capture is armed, and come down when neither holds.</p>
 <hr/>
@@ -5145,7 +5145,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -5230,12 +5230,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

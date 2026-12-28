@@ -98,7 +98,7 @@
 - **[Controller Audio Internals](controller-audio-internals.md)**
   The speaker and haptic audio paths, over USB and Bluetooth.
 - **[Steam Controller Haptics Internals](steam-controller-haptics-internals.md)**
-  The 2026 pad’s sound stream to its actuators, and the tones it falls back to.
+  A game’s haptics, rumble and trigger effects as one stream to the 2026 pad’s grips.
 - **[Sensa Haptics Internals](sensa-haptics-internals.md)**
   Rumble as a Razer Sensa HD effect through Interhaptics.
 - **[Wheel Force Feedback Internals](wheel-ffb-internals.md)**
@@ -158,4 +158,4 @@
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

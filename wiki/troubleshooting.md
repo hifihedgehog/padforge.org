@@ -81,6 +81,7 @@ Related pages: [Installation](start/installation.md), [Settings](features/settin
 5. Restart the game. Some games only scan for controllers at startup.
 6. Check the game's input settings. Some games require manual controller selection.
 7. For Extended controllers, verify in `joy.cpl` (Win+R > `joy.cpl`). If controllers are not listed, see "Extended Controllers Not Working" below.
+8. Read the message line at the bottom of the window. If it says that another copy of PadForge is open, close that copy, also in another Windows account, and restart PadForge. If it says that this PC has a newer HIDMaestro driver, update PadForge.
 
 ---
 
@@ -135,7 +136,7 @@ The game is reading both the physical controller and PadForge's virtual controll
 **Audio Rumble is enabled but the controller does not vibrate, or the Level meter stays flat.**
 
 1. Confirm audio plays through the system default render device. The Level meter should show activity.
-2. Level meter flat during playback? Toggle **Enable Audio Rumble** off and on to restart WASAPI capture.
+2. Level meter flat during playback? When Windows ends the WASAPI capture, PadForge opens it again by itself, with up to 30 seconds between tries. Toggle **Enable Audio Rumble** off and on to restart it at once.
 3. Set **Overall Gain** above 0%. It applies to audio rumble too.
 4. Increase **sensitivity** (default 4, try 8-12, range 1-20).
 5. Raise **Bass Cutoff (Hz)** (default 80, range 20-200) to capture more mid-bass.
@@ -168,7 +169,7 @@ The game is reading both the physical controller and PadForge's virtual controll
 2. The HIDMaestro row of the **Drivers** card on the [Settings](features/settings.md) page reads "Installed" once the driver is in Windows' driver store, or on Windows on ARM once usbip-win2's host controller is installed, which happens with the first virtual controller. It does not show whether a virtual controller exists right now.
 3. Check `joy.cpl` (Win+R > `joy.cpl`). An empty slot creates no controller: start the engine, turn the Extended slot on, assign an online device to it, and look again. If the controller is still missing, read the slot's status.
 4. A failed HIDMaestro setup leaves "Error: HIDMaestro could not be set up. The diagnostics log has the cause." in the message line at the bottom of the window. It runs again when you turn the slot off and on, change its type or profile, or reconnect its controller, and the message clears once it succeeds.
-5. If a slot stays stuck on "Initializing," check the **Inactivity Timeout** in [Settings](features/settings.md). After the timeout, a slot whose mapped devices stay offline has its live virtual controller torn down to free its kernel slot. The slot configuration (mappings, profile, position) is preserved. The virtual controller recreates automatically when the devices return online.
+5. On a PC where usbip-win2's own setup has run, a slot can stay on "Initializing" until Windows has been up for 30 seconds (see [Runtime issues](features/driver-management.md#runtime-issues)). If it stays there longer, check the **Inactivity Timeout** in [Settings](features/settings.md). After the timeout, a slot whose mapped devices stay offline has its live virtual controller torn down to free its kernel slot. The slot configuration (mappings, profile, position) is preserved. The virtual controller recreates automatically when the devices return online.
 
 ---
 
@@ -733,10 +734,10 @@ SDL3's gamepad mapping does not match the device's HID report layout (common wit
 
 **Audio routed to a controller's haptic actuator plays beeps fine but speech and music come through as buzz.**
 
-1. This is a hardware limit, not a bug. These controllers (Nintendo Joy-Con and Switch Pro, Steam Controller 2015, Steam Deck, Steam Controller 2026) reproduce sound through haptic actuators, not a speaker.
+1. This is a hardware limit, not a bug. These controllers (Nintendo Joy-Con and Switch Pro, Steam Controller 2015, Steam Deck) reproduce sound through haptic actuators, not a speaker.
 2. A haptic actuator plays one frequency at a time. PadForge reduces the audio to that one dominant tone plus a volume envelope each tick. Simple alert tones and melodic cues survive. Speech and full music do not.
 3. Joy-Con and Pro tones fold into roughly 41-626 Hz. A note outside that band is shifted by whole octaves until it fits, so it keeps its pitch class but not its register. The 2015 Steam Controller and Steam Deck play pitch only, with no working volume, so they feel flatter.
-4. DualSense and DualShock 4 do not use this path. They play through their actual speaker. A Wii Remote likewise uses its speaker.
+4. DualSense and DualShock 4 do not use this path. They play through their actual speaker. A Wii Remote likewise uses its speaker. A Steam Controller 2026 plays the sound itself on its grips, below the **Sound Cutoff** of its [Controller Audio](features/controller-audio.md#sound-cutoff) card.
 5. Switch 2 (Joy-Con 2, Pro Controller 2) does not play haptic tones. Its actuator is driven for rumble feel only.
 
 ---
@@ -934,4 +935,4 @@ If PadForge has not crashed there is no `crash.log`, and that is normal.
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

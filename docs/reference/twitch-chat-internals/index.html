@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4780,7 +4780,7 @@
 </tbody>
 </table></div>
 <p><code>Check</code> returns a <code>WordProblem</code>: <code>Empty</code>, <code>TooLong</code>, <code>Characters</code> (not a letter first, or a character that is not a letter or digit), <code>EndsInTime</code> (the parser’s time pattern matches the end) or <code>Reserved</code>. <code>Add</code> takes the lowest free button and never changes it. <code>LoadRegistry(null)</code> registers the usual words at buttons 1 to 16, and the list starts with them before any load, so a first run with no <code>PadForge.xml</code> saves them too. An empty saved list stays empty, because the streamer removed them. A saved entry with a bad, out-of-range or taken button gets the lowest free one.</p>
-<p><code>Remove</code> raises <code>ButtonFreed</code>, which <code>InputService.<wbr/>OnChatWordFreed</code> turns into <code>FreedButtonCleanup.<wbr/>ForChatWord</code> on the UI thread. That clears every mapping that reads the button on the row: pad settings, saved profiles, the default profile’s pending snapshot, global and per-pad macros, and the output-surface mappings. <code>RegistryChanged</code> makes <code>InputService.<wbr/>On<wbr/>Chat<wbr/>Command<wbr/>Registry<wbr/>Changed</code> re-derive the row’s objects (<code>RefreshChatObjects</code>), refresh the Devices preview and the mapping pickers, and save.</p>
+<p><code>Remove</code> raises <code>ButtonFreed</code>, which <code>SettingsService.<wbr/>OnChatWordFreed</code> turns into <code>FreedButtonCleanup.<wbr/>ForChatWord</code> on the UI thread, with the engine stopped too. That clears every mapping that reads the button on the row: pad settings, saved profiles, the default profile’s pending snapshot, global and per-pad macros, and the output-surface mappings. <code>RegistryChanged</code> makes <code>InputService.<wbr/>On<wbr/>Chat<wbr/>Command<wbr/>Registry<wbr/>Changed</code> re-derive the row’s objects (<code>RefreshChatObjects</code>), refresh the Devices preview and the mapping pickers, and save.</p>
 <h2 id="chatgamepadplacement">ChatGamepadPlacement<a class="headerlink" href="#chatgamepadplacement" title="Permanent link">¶</a></h2>
 <p><code>Chat<wbr/>Gamepad<wbr/>Placement.For()</code> gives <code>SettingsManager.<wbr/>CreateDefaultPadSetting</code> the positions of the words the list holds now: a, b, x, y, lb, rb, select, start, ls, rs on the ten gamepad buttons, lt and rt on the trigger axes, and up, down, left, right on the D-pad. It is the placement path Bliss-Box ports use. A removed preset word yields no source. Home and the touchpad are never placed.</p>
 <h2 id="chatcommandparser">ChatCommandParser<a class="headerlink" href="#chatcommandparser" title="Permanent link">¶</a></h2>
@@ -4946,7 +4946,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -5031,12 +5031,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

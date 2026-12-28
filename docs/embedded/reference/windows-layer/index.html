@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4371,7 +4371,7 @@
 <ol>
 <li>PadForge declares a function, for example with <code>DllImport("user32.dll")</code>.</li>
 <li>.NET looks for a library of that name and finds none. It then asks the program (<code>Resolve</code> in <code>tools/<wbr/>box/<wbr/>model/<wbr/>BoxCore.cs</code>).</li>
-<li>For ten names the answer is <code>libwinshim.so</code>: <code>user32</code>, <code>kernel32</code>, <code>winmm</code>, <code>setupapi</code>, <code>hid</code>, <code>winusb</code>, <code>cfgmgr32</code>, <code>winscard</code>, <code>shell32</code> and <code>advapi32</code>. HIDMaestro gets it for <code>kernel32</code>, <code>advapi32</code> and <code>cfgmgr32</code>.</li>
+<li>For eleven names the answer is <code>libwinshim.so</code>: <code>user32</code>, <code>kernel32</code>, <code>winmm</code>, <code>avrt</code>, <code>setupapi</code>, <code>hid</code>, <code>winusb</code>, <code>cfgmgr32</code>, <code>winscard</code>, <code>shell32</code> and <code>advapi32</code>. HIDMaestro gets it for <code>kernel32</code>, <code>advapi32</code> and <code>cfgmgr32</code>.</li>
 <li>.NET looks for the function under the name in the declaration. On Windows, a declaration with Unicode text would also find the name with a <code>W</code> at its end. So the library has 11 functions under both names.</li>
 <li>Where a declaration asks for the last error, .NET on Linux reads <code>errno</code>. The library writes Windows’ error code there.</li>
 </ol>
@@ -4392,8 +4392,8 @@
 <td>Objects inside the program. HIDMaestro’s emulated devices run on them.</td>
 </tr>
 <tr>
-<td>A finer clock</td>
-<td><code>winmm</code></td>
+<td>A finer clock, or a thread that keeps time for sound</td>
+<td><code>winmm</code>, <code>avrt</code></td>
 <td>Real-time priority for the thread that asks</td>
 </tr>
 <tr>
@@ -4460,13 +4460,13 @@
 </table></div>
 <p>The last two rows show the rule for everything that the Pi does not have. The library answers as Windows does on a PC without that thing, and PadForge goes the way it goes there.</p>
 <h3 id="a-call-that-nothing-answers">A call that nothing answers<a class="headerlink" href="#a-call-that-nothing-answers" title="Permanent link">¶</a></h3>
-<p>A library that is not among the ten stays missing, and the call throws <code>DllNotFoundException</code>. A function that <code>winshim.c</code> lacks throws <code>Entry<wbr/>Point<wbr/>Not<wbr/>Found<wbr/>Exception</code>. Both leave lines in the log:</p>
+<p>A library that is not among the eleven stays missing, and the call throws <code>DllNotFoundException</code>. A function that <code>winshim.c</code> lacks throws <code>Entry<wbr/>Point<wbr/>Not<wbr/>Found<wbr/>Exception</code>. Both leave lines in the log:</p>
 <div class="language-text highlight"><pre><span></span><code>NATIVE missing LIBRARY asked by ASSEMBLY
 EXC TYPE @ CLASS.METHOD: MESSAGE
 </code></pre></div>
 <p>The first line comes once for each library. The second comes for every exception in the program, also for one that PadForge catches, once for each type and method. The message is cut at 160 characters. <code>sudo journalctl -u padforge-embedded</code> shows both. <a href="../logs-and-diagnostics/">Logs and Diagnostics</a> is about the rest of the log.</p>
 <p>PadForge expects some of these failures. Its input loop asks <code>ntdll.dll</code> how fine Windows’ clock is. On the Pi nothing answers, PadForge catches that and counts on one millisecond. Its reader for some analog keyboards wants a named mutex, gets none and goes on without it.</p>
-<p>PadForge’s compiled source declares about 300 functions of the ten libraries, and about 140 of them have no answer. Most of those are for work that belongs to Windows: installing a driver, starting a service, keeping a program in a job, injecting touch.</p>
+<p>PadForge’s compiled source declares about 300 functions of the eleven libraries, and about 140 of them have no answer. Most of those are for work that belongs to Windows: installing a driver, starting a service, keeping a program in a job, injecting touch.</p>
 <p>An exception that nobody catches ends the program, and systemd starts it again after 3 seconds. The two classes that read keyboards and mice, <code>InputHookManager</code> and <code>RawInputListener</code>, run on threads of their own where that could happen. The check <code>CoreCheck --wifi</code> looks up the functions that they declare.</p>
 <p>To answer one more function, write it into <code>winshim.c</code> with <code>EXPORT</code> in front and the exact name from the declaration. Set <code>errno</code> before it returns. <a href="../build-and-publish/#the-c-code">Build and Publish</a> says how to run the tests that stand beside the file.</p>
 <h2 id="taking-a-new-commit-of-padforge">Taking a new commit of PadForge<a class="headerlink" href="#taking-a-new-commit-of-padforge" title="Permanent link">¶</a></h2>
@@ -4576,7 +4576,7 @@ EXC TYPE @ CLASS.METHOD: MESSAGE
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
 
                 
               </article>
@@ -4659,12 +4659,12 @@ EXC TYPE @ CLASS.METHOD: MESSAGE
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

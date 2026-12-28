@@ -841,7 +841,7 @@ On each `DeviceRowViewModel`: `ScriptId` is the short id a script finds the devi
 
 **File:** `SdlMappingCard.cs`. `DevicesViewModel.SdlMapping` holds the one card.
 
-The SDL Mapping card on the device panel: how SDL reads the selected device, under what name and id, from which source, the mapping row, and beside each row of the picked controller the place SDL's row gives it. `Refresh()` reads the facts again.
+The SDL Mapping card on the device panel: how SDL reads the selected device, under what name and id, from which source, the mapping row, and beside each row of the picked controller the place SDL's row gives it. The card reads the facts when a device is picked, when it goes on or offline, when its id, its type or Force Raw Joystick Mode changes, and when the controllers it is on, or their names, change. That last read waits until the new controller has its rows for the device. `Refresh()` reads the facts again.
 
 | Member | Description |
 |--------|-------------|
@@ -1521,7 +1521,7 @@ Ctrl+click and Shift+click pick several rows, across the main list and its folds
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `RawAxes` | `ObservableCollection<AxisDisplayItem>` | Axis values (progress bars). |
+| `RawAxes` | `ObservableCollection<AxisDisplayItem>` | Axis values (progress bars). A language change names these rows again, and those of the named buttons, media keys, NFC tags, voice phrases, analog keys and Bliss-Box pressures (`NamedDisplayItem`). |
 | `RawButtons` | `ObservableCollection<ButtonDisplayItem>` | Button states (circles). |
 | `RawPovs` | `ObservableCollection<PovDisplayItem>` | POV hat values (compass). |
 | `KeyboardKeys` | `ObservableCollection<KeyboardKeyItem>` | Keyboard layout items. |
@@ -1707,6 +1707,18 @@ Single slot toggle chip for the selected device on the Devices page.
 | `VcType` | `VirtualControllerType` | The slot's output type. Notifies the two icon properties below. |
 | `TypeGeometry` | `Geometry` | Branded type icon path from `SlotTypeIconMap.GeometryFor`. Null for the glyph-drawn types. |
 | `TypeGlyph` | `string` | Segoe glyph from `SlotTypeIconMap.GlyphFor` for the types with no path geometry (MIDI `E8D6`, Keyboard+Mouse `E961`, VR `F119`). |
+
+### NamedDisplayItem
+
+**File:** `DevicesViewModel.cs`
+
+The base of the live preview's rows that carry a name: `AxisDisplayItem`, `ConsumerButtonDisplayItem`, `NfcTagDisplayItem` and `AnalogKeyDisplayItem`.
+
+| Member | Type | Description |
+|--------|------|-------------|
+| `Name` | `string` | The row's name. Notifies. |
+| `Wording` | `Func<string>` (internal, init) | Makes the name in the language of the moment. Setting it names the row. A name the user gave, such as a tag's, has none. |
+| `NameAgain()` | method (internal) | Makes the name again. `DevicesViewModel.OnCultureChanged` calls it on every row the preview shows, since the rows stay through a language change. |
 
 ### AxisDisplayItem
 
@@ -2070,7 +2082,7 @@ The controller page is a header and six sections: Buttons (`Section_Buttons`, na
 | `PadIndex` | `int` | - | Zero-based slot index (0–15). Read-only. |
 | `SlotNumber` | `int` | `PadIndex + 1` | 1-based number among active slots. |
 | `SlotLabel` | `string` | - | Display label (e.g., `"Virtual Controller 1"`). |
-| `OutputType` | `VirtualControllerType` | `Xbox` | Output type. Resets deadzones, rebuilds mappings/stick/trigger configs, syncs macro button style. A Home card's type chip and a sidebar pill's type chip open the type bar (`MainWindow.ShowTypeBar`), which changes it through `ChangeSlotType`. |
+| `OutputType` | `VirtualControllerType` | `Xbox` | Output type. Resets deadzones, rebuilds mappings/stick/trigger configs, syncs macro button style. Between a type whose sticks count Y down (Extended, Nintendo) and one that counts it up, it turns the Y directions of the macros' axis triggers around, so the same push still fires them. A Home card's type chip and a sidebar pill's type chip open the type bar (`MainWindow.ShowTypeBar`), which changes it through `ChangeSlotType`. |
 | `TypeInstanceLabel` | `string` | `"1"` | Per-type instance label. Set by `RefreshNavControllerItems`. |
 | `OutputTypeDisplayName` | `string` | - | Computed: localized type name for the tier-1 header. Re-raised on `OutputType` and culture changes. |
 | `PresetDisplayName` | `string` | - | Computed: the name the slot's Preset chip shows on its controller page. The HIDMaestro profile's name for an Xbox, PlayStation, Nintendo or Extended slot (a null `ProfileId` falls back to `InputManager.GetDefaultProfileId(OutputType)`, as `CreateVirtualController` does), the surface mode's name for a Keyboard + Mouse slot (`KbmConfig.AvailableKbmSurfaces`), and the type name for MIDI and VR, which have no Preset. The sidebar entry and the Home card print it (discussion #543). Raised wherever an input changes: `ProfileId`, `OutputType`, the Keyboard + Mouse halves and the culture. The display lane reads it at 30 Hz, so the lookups are index loops that allocate nothing. `MainViewModel.OnPadPresetChanged` forwards it. |
@@ -2087,11 +2099,11 @@ The slot's HID descriptor. Picking a different profile rewires the slot, so the 
 | `PresetChoices` | `IReadOnlyList<PresetChoice>` | The Preset picker's list: `AvailableProfiles` as an id and the name PadForge shows (`HMaestroProfileCatalog.DisplayName`: a profile's product name, and `Pad_Preset_Custom` for the synthetic Custom profile, which keeps "Custom" as the name HIDMaestro reads). Made again when the list changes, and renamed in place when the language changes (`PresetChoice` is observable), so the closed picker shows its entry in the new language. Equal by id, so a list made again for a new set of profiles keeps the pick. |
 | `HasHMaestroProfileBar` | `bool` | Computed: the slot's category uses an HIDMaestro profile. Gates the Preset chip on the controller page's header. True for Xbox, PlayStation, Nintendo, and Extended. |
 
-The `ProfileId` setter, in order. Steps 1 and 2 run on a live re-target only: the setter reads `SettingsManager.GetWireStamp` before translating, and restore, apply, and import paths stamp the incoming wire first, so they no-op through both. An unknown stamp adopts the incoming profile and moves nothing, since the data was saved with it, so the next change on the slot reads as the live change it is. The `OutputType` setter stamps the new category's default before it assigns the profile, so a type change never reads the incoming set as a re-target from the outgoing wire.
+The `ProfileId` setter, in order. Steps 1 and 2 run on a live re-target only: the setter reads `SettingsManager.GetWireStamp` before translating, and restore, apply, and import paths stamp the incoming wire first, so they no-op through both. An unknown stamp adopts the incoming profile and moves nothing, since the data was saved with it, so the next change on the slot reads as the live change it is. The `OutputType` setter stamps the new category's default before it assigns the profile, so a type change never reads the incoming set as a re-target from the outgoing wire. A live re-target first writes the page's pending edits into the stored rows (`CommitEditsCallback`, which `MainWindow` sets to `SettingsService.FlushPendingDeviceEdits`), since the steps below read those.
 
 1. Translates existing raw bindings by role, with the SOCD pairs and each device's per-mapping deadzone and Bidirectional entries, on a Nintendo slot, or on any slot where both the outgoing and incoming wires are lettered (`NintendoPreviewMap.IsLettered`). Every other live re-target only re-stamps the wire (`StampNintendoWire`). An Extended slot's change from or to a numbered preset, such as Custom, has no role to move a row by, so `DeviceService.MapUntouchedDevicesAgain` maps a device again if the two automaps differ for it and every raw row it has is still the one the automap made. One row the user bound, tuned, put on a shift layer or set to combine its inputs another way keeps all of that device's rows at their numbers. A preset without a row for the device puts it on the Custom preset's rows (`RawDefault`). They show nowhere there, and the next preset maps the device from them. Raw targets are wire-relative and the lettered families share almost no indices, so without the translation every binding keeps its index and silently changes meaning.
 2. On an Extended or Nintendo slot, fills empty auto-mappings for what the new profile added (`DeviceService.FillEmptyAutoMappingsForSlot`, then `SettingsService.RefreshMappingSetsFromLegacy`), merged into the slot's `MappingSet` before the rebuild, since the grid rebuilds from the set and the save pipeline regenerates settings from the grid. Fill is additive, so a binding the user authored or deliberately cleared survives.
-3. Reseeds `ExtendedConfig` from the profile (`SyncExtendedConfigFromProfile`): `ThumbstickCount` and `TriggerCount` from `HMProfile.StickCount` / `TriggerCount`, `PovCount` from `HasHat`, `ButtonCount` from `HMProfile.ButtonCount`, or on a Nintendo lettered profile from its own lettered count. That lettered count is authoritative rather than a `Min` against the SDK-reported one: taking a `Min` let a low reported count truncate the surface, which is how Capture, GR, GL, and C went missing from the Switch 2 Pro grid. A Valve lettered profile takes all four counts from `NintendoPreviewMap` instead, because those descriptors declare almost nothing and the real shape lives in the extended report. Picking the synthetic Custom entry also forces `ExtendedConfig.Customize` on.
+3. Reseeds `ExtendedConfig` from the profile (`SyncExtendedConfigFromProfile`): `ThumbstickCount` and `TriggerCount` from the rows `HMaestroProfileCatalog.RowsOf` makes of the preset, `PovCount` from `HasHat`, `ButtonCount` from `HMProfile.ButtonCount`, or on a Nintendo lettered profile from its own lettered count. That lettered count is authoritative rather than a `Min` against the SDK-reported one: taking a `Min` let a low reported count truncate the surface, which is how Capture, GR, GL, and C went missing from the Switch 2 Pro grid. A Valve lettered profile takes all four counts from `NintendoPreviewMap` instead, because those descriptors declare almost nothing and the real shape lives in the extended report. `AxesThatCountDown` takes the names of the preset's [axes that count down](../features/virtual-controllers.md#axes-that-count-down). `KeepsPresetReport` is set, and `ForceFeedbackEnabled` takes whether the preset's descriptor has a PID FFB block. Picking the synthetic Custom entry also forces `ExtendedConfig.Customize` on.
 4. Rebuilds mappings, stick configs, and trigger configs, re-derives macro and menu button lettering (`SyncMacroButtonStyle`), and re-gates the Bass Shakers group.
 
 Xbox and PlayStation slots have fixed layouts, so they skip the reseed. They rebuild mappings and re-derive the macro and menu lettering (`SyncMacroButtonStyle`, which also stamps each macro's `CarriesPressure`, #530). On a PlayStation slot, a live preset change first fills, from the slot's pads, what the new preset's default maps and the outgoing one's does not (`DeviceService.FillEmptyPresetMappingsForSlot`): the Full preset's pressure rows, and the touchpad, Mic Mute and Edge rows a DualShock 3 preset withheld. A field the outgoing default mapped and the user cleared on that wire stays cleared. Profile-gated rows exist inside those fixed layouts too (Xbox Series adds Share, the DualSense family adds Mic Mute, the Edge adds its paddle and Fn pairs, the Full preset adds the ten pressure rows, and both DualShock 3 presets drop the touchpad rows and label Back and Start as Select and Start), so a profile change within the category still has to rebuild the row list. The lettering follows for the same reason: `MacroButtonNames.DeriveStyle` returns `DualShock3` for a PlayStation slot on either DualShock 3 preset (`HMaestroProfileCatalog.IsDualShock3`).
@@ -2100,7 +2112,7 @@ Xbox and PlayStation slots have fixed layouts, so they skip the reseed. They reb
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `ExtendedConfig` | `ExtendedSlotConfig` | Per-slot Extended config (preset, axis/button/POV counts). Drives the HID descriptor handed to HIDMaestro for Extended slots. Only meaningful when `OutputType == Extended`. Subscribes to `PropertyChanged` for dynamic rebuilds. |
+| `ExtendedConfig` | `ExtendedSlotConfig` | The slot's layout: its counts of sticks, triggers, hats and buttons, and on an Extended slot what Customize changes in the HID descriptor handed to HIDMaestro. A Nintendo slot has its preset's counts, and every other type reads none of it. Subscribes to `PropertyChanged` for dynamic rebuilds. |
 
 ### MIDI Configuration
 
@@ -2257,7 +2269,7 @@ On a Nintendo or Valve slot these come from `UpdateNintendoPreviewFromRaw`, whic
 |----------|------|-------------|
 | `Mappings` | `ObservableCollection<MappingItem>` | Rows linking physical inputs to output targets. Rebuilt by `RebuildMappings()`. |
 | `ActiveLayerMask` | `string` | The layer being authored in the mapping list (the selected layer tab). Defaults to `Base`. A change raises `LayerChanging` first, then `LayerActivated`, so the grid reloads that layer's rows. |
-| `LayerTabs` | `ObservableCollection<ShiftLayerInfo>` | Layer tab strip entries above the mapping list, one per layer (Base + each shift layer). Populated by `RebuildLayerTabs` from the slot's `ShiftActivators`. |
+| `LayerTabs` | `ObservableCollection<ShiftLayerInfo>` | Layer tab strip entries above the mapping list, one per layer (Base + each shift layer). Populated by `RebuildLayerTabs` from the slot's `ShiftActivators`: as the settings file or a profile loads, and at each change of the slot's layers. When the active layer is no longer among them, the list goes back to Base. |
 | `HasShiftLayers` | `bool` | True when at least one shift activator is authored (i.e. at least one tab beyond Base). |
 
 | Event | Description |
@@ -2760,7 +2772,7 @@ Drive the `ItemsControl`-based Sticks and Triggers groups. Gamepad presets: 2 st
 
 ### Bass Shakers (#236)
 
-The per-slot Bass Shakers group's surface, MappingSet-backed like Menus and persisted through the same dirty callback. `RumbleAudioTabVisible` gates the group on slot type: Xbox, PlayStation, and Nintendo always, plus Extended slots whose surface carries force feedback. With Customize on, the **Force Feedback** switch (`ForceFeedbackEnabled`) decides. With Customize off, the catalog profile descriptor must carry a PID FFB block, except the `steam-deck-composite` persona, whose vendor feedback PadForge decodes without one. The card binds `RumbleAudioEnabled`, `RumbleAudioEndpointId` (output device picker), `RumbleAudioChannelMode` (Mono / Controller Stereo), `RumbleAudioMasterGain`, `RumbleAudioMinimumOutput` and `RumbleAudioResponseCurve` (#631), and `RumbleAudioVoices`, an `ObservableCollection` of the four per-channel voice rows (Low Motor, High Motor, Left Trigger, Right Trigger: enable, 20–120 Hz frequency, gain, per-voice Test). The frequency sweep and Stop live beside the voices. Everything writes into `MappingSet.RumbleAudio` (`RumbleAudioConfig`), so the routing travels with profiles and Copy / Paste.
+The per-slot Bass Shakers group's surface, MappingSet-backed like Menus and persisted through the same dirty callback. `RumbleAudioTabVisible` gates the group on slot type: Xbox, PlayStation, and Nintendo always, plus Extended slots whose surface carries force feedback. On a report made from the slot's counts (`ExtendedSlotConfig.SendsPlainReport`), the **Force Feedback** switch (`ForceFeedbackEnabled`) decides. On the preset's own report the descriptor must carry a PID FFB block, except on the personas whose feedback PadForge decodes without one (`HMaestroVirtualController.DecodesFeedbackWithoutPidBlock`): `steam-deck-composite`, `sinput`, `joypad-steam-input`, `joycon-charging-grip`, and `joycon-l`, `joycon-r` and `n64-nso` with their USB forms. The card binds `RumbleAudioEnabled`, `RumbleAudioEndpointId` (output device picker), `RumbleAudioChannelMode` (Mono / Controller Stereo), `RumbleAudioMasterGain`, `RumbleAudioMinimumOutput` and `RumbleAudioResponseCurve` (#631), and `RumbleAudioVoices`, an `ObservableCollection` of the four per-channel voice rows (Low Motor, High Motor, Left Trigger, Right Trigger: enable, 20–120 Hz frequency, gain, per-voice Test). The frequency sweep and Stop live beside the voices. Everything writes into `MappingSet.RumbleAudio` (`RumbleAudioConfig`), so the routing travels with profiles and Copy / Paste.
 
 ### Output Cards: Slot SOCD (#245) and Keep Controller Awake
 
@@ -2789,7 +2801,7 @@ Keep Controller Awake holds a stick off-center so a console-style pad never idle
 
 | Method | Description |
 |--------|-------------|
-| `ReloadKeepAwake()` | Re-raises the whole card off the live `MappingSet`. Called on profile apply and output-type change. |
+| `ReloadKeepAwake()` | Re-raises the whole card off the live `MappingSet`. Called beside `ReloadMenus()`, on a profile apply, an output-type change and a load of the settings file among others. |
 
 ### Menus (#9)
 
@@ -2825,7 +2837,7 @@ Radial / touch menus for this slot. Slot-level like Macros: the collection wraps
 |--------|-------------|
 | `KbmSlotChoicesProvider` / `KbmSlotChoices()` / `IsKeyboardMouseSlot` | Internal. The Keyboard + Mouse slots a keyboard menu can type through, supplied by `MainViewModel.KeyboardMouseSlots` (a pad holds the delegate rather than a static, which would keep a main view model alive), and whether this slot is one. Each menu row's `KbmSlotsProvider` is set to `KbmSlotChoices`. |
 | `DescribeSlotInput(descriptor, deviceGuid)` | Internal. The name the slot's input lists give an input on a device: that device's entry, else any entry of the input, else the descriptor. An axis half carries the `I` or `H` prefix, which no entry does, so its base input is looked up and its direction (`+` or `-`) added. |
-| `ReloadMenus()` | Rebuilds `Menus` from the slot's live `MappingSet` and selects the first entry. Called from `RebuildMappings()`, so profile applies, Workshop imports, output-type changes, and Reset to Defaults all refresh the group. |
+| `ReloadMenus()` | Rebuilds `Menus` from the slot's live `MappingSet` and selects the first entry. Called from `RebuildMappings()`, so profile applies, Workshop imports, output-type changes, and Reset to Defaults all refresh the group. The load of the settings file calls it too, and so does a return to the default with no snapshot. |
 
 **Slot context stamped onto every row.** `ApplyMenuButtonStyle` runs on each item at reload, add, duplicate, and whenever the slot's macro button style is re-derived. It sets `ButtonStyle` from `MacroButtonNames.DeriveStyle(OutputType)`, `RawButtonCount` (the Extended / Nintendo `ExtendedConfig.ButtonCount`, else 11), `RawProfileId`, and `SupportsControllerButtons`, true on Xbox, PlayStation, Nintendo and Extended only. A MIDI or Keyboard+Mouse output cannot press a controller button, so its cells omit the choice rather than offering it with a warning. It also hands the row its providers: `DescriptorDisplayProvider`, `InputChoicesProvider` (the slot's `SlotAvailableInputs`), `RowBoundProvider`, `LayerChoicesProvider` (the slot's `MacroLayerChoices`, for the #413 layer gate), `MacroNamesProvider`, which lists this slot's macro names live for the #390 macro cells, and `MenusProvider`, the slot's live menu list, for the Open Menu cells and the line under an empty Opens With. Two callbacks ride along: `StructureChanged` fires `MenusStructureChanged`, and `RuntimeEdit` routes an edit through `InputService.TryEditMenuConfiguration`.
 
@@ -3095,7 +3107,9 @@ The Gyro card's activation rows: Layer (`Pad_GyroActivation_Layer`), Gyro On (`P
 |--------|------|---------|-------------|
 | `SettingsSyncDirty` | `bool` (internal) | - | Set by any PropertyChanged on this VM. Cleared by InputService after SyncViewModelToPadSettings pushes the VM into the selected device's PadSetting. Idle pads (no engine feed changes, no user edits) raise nothing because every VM write is SetProperty equality-guarded, so the 30 Hz sync's ~80 string formats per pad skip entirely. Starts true so the first tick always syncs. UI-thread only. |
 | `SuppressSettingsDirty` | `bool` (internal) | - | Set by InputService around its 30 Hz telemetry-mirror block (live sticks/gyro/meters): those writes are display state, not settings, and without this every frame of controller motion re-armed the full ~80-format settings serialization. UI-thread only, always cleared in a finally. |
-| `SeedExtendedConfigFromProfile` | method (internal) | - | Fills an `ExtendedSlotConfig` from the slot's selected HIDMaestro profile in `AvailableProfiles`: triggers to zero first, since the stick and trigger setters share an axis budget. No profile, no change. |
+| `SeedExtendedConfigFromProfile` | method (internal) | - | Fills an `ExtendedSlotConfig` from the slot's selected HIDMaestro profile in `AvailableProfiles`: triggers to zero first, since the stick and trigger setters share an axis budget. It also names the preset's axes that count down. No profile, no change. |
+| `ExtendedConfigToStore` | method (internal) | - | The `ExtendedSlotConfigData` the settings file and a profile keep for the slot, or null for nothing. An Extended slot always has one, a Nintendo slot only while it names an axis that counts down. |
+| `TakeStoredExtendedConfig` | method (internal) | - | Takes the entry a settings file or a profile holds for the slot, null where it holds none. A Nintendo slot takes the axis names alone, and names none without an entry. An Extended slot takes every field, and stays as it is without an entry. |
 | `RekeyDeviceConfig` | method (internal) | - | Moves a per-device slot config to a device's new identity after an adoption re-key. The INSTANCE moves rather than being copied, so effect-dispatcher subscriptions anchored to it stay valid. No-op when the old key is absent. When the new key ALREADY holds a config that entry is the newer truth and the old instance is dropped, so subscriptions anchored to the dropped one do not survive: the destination-wins policy matches the UserSetting migration's, and the loss is bounded to a collision that only an orphaned entry can produce. |
 | `PeekDeviceConfig` | method | - | Non-creating read of a device's config. For provider lambdas that run on audio/worker threads: a miss means "not this slot", and materializing a default entry from a reader would race EnsureDeviceSlotConfigsForMappedDevices. |
 | `PruneDeviceSlotConfigsToAssigned` | method | - | Drops the per-device config of every device that is no longer assigned to this slot. The dictionary is keyed by device guid and nothing removed entries: unassigning a DualSense left its crossfeed, limiter and EQ in here, and the next assignment of the same pad found them through GetOrAdd and showed them as if the user had set them again (owner report 2026-08-25). An assigned device's config is per-assignment state and leaves with the assignment. Offline is not unassigned: the caller passes the slot's UserSetting guids, never its online set. The anchor (empty guid) is reset only when it was bound to a dropped config, so the page never keeps editing an orphan. |
@@ -3433,9 +3447,10 @@ The Gyro card's activation rows: Layer (`Pad_GyroActivation_Layer`), Gyro On (`P
 | `SelectedDeviceHasDs5AudioBuffer` | `bool` | - | The selected device takes the DS5 audio buffer-length byte. That byte exists only in the DualSense BLUETOOTH packet 0x11 header (every ResolveAudioBufferLength call site is a BT report builder), so gating its slider on the headphone-jack rule showed a control that does nothing on a USB DualSense: same PID, no packet 0x11. The transport test is the one SelectedDeviceHasDspChain already uses for the DualShock 4. |
 | `SelectedDeviceHasSpeaker` | `bool` | - | True when PadForge has a path to a speaker on the SELECTED assigned device over its link (DualSense / Edge, a DualShock 4 on a link that carries audio, and the Wii and haptic-tone devices). It does not say whether the device has a speaker: a first-model DualShock 4 on USB has one and no path from PadForge. The Audio group is per assigned device by convention. This gates the mirror toggle and the routing notes, and the line that says there is no path (Pad_Audio_NoSpeakerRoute). |
 | `SelectedDeviceHasNoSpeaker` | `bool` | - | Computed: `!SelectedDeviceHasSpeaker`. |
-| `SelectedDeviceHasHapticTones` | `bool` | - | True when the SELECTED assigned device plays haptic TONES (Joy-Con, Switch Pro, Steam family, a Flydigi Apex 6 Pro with voice coils) rather than real speaker audio (`HapticToneService.DeviceHasHaptics`). Gates the mirror engage row (#185): the engage gate exists because a resonant actuator buzzing with music is intrusive in a way a real speaker is not, so Sony / Wii speaker devices do not show it. It also gates the Audio card's panel that holds Play DualSense Haptics on This Controller, Haptics Gain and the Steam Controller (2026)'s Actuator Low-Pass Cutoff. That panel is apart from the high-tone filter's, so an Apex 6 Pro, which hides the filter, shows the switch and its gain. |
-| `SelectedDeviceHasToneFilter` | `bool` | - | True when the SELECTED assigned device reduces what it plays to one pitch a tick, which is what the high-tone filter acts on. A Flydigi Apex 6 Pro plays the mix as samples (#586), so the filter has nothing to act on there and is not shown. |
-| `SelectedDeviceIsTritonPcm` | `bool` | - | True when the SELECTED assigned device is a Steam Controller 2026 on a PCM-capable transport (wired 0x1302 or a dongle 0x1304/0x1305), the set the #381 native PCM stream drives. Gates the actuator low-pass card: on BLE (0x1303) and every other haptic family the setting has no effect, so it is not shown there. |
+| `SelectedDeviceHasHapticTones` | `bool` | - | True when the SELECTED assigned device plays haptic TONES (Joy-Con, Switch Pro, Steam family, a Flydigi Apex 6 Pro with voice coils) rather than real speaker audio (`HapticToneService.DeviceHasHaptics`). Gates the mirror engage row (#185): the engage gate exists because a resonant actuator buzzing with music is intrusive in a way a real speaker is not, so Sony / Wii speaker devices do not show it. It also gates the Audio card's panel that holds Play DualSense Haptics on This Controller, Haptics Gain and a 2026 Steam Controller's two cutoffs. That panel is apart from the high-tone filter's, so a pad that hides the filter shows the switch and its gain. |
+| `SelectedDeviceHasToneFilter` | `bool` | - | True when the SELECTED assigned device reduces what it plays to one pitch a tick, which is what the high-tone filter acts on. A Flydigi Apex 6 Pro (#586) and a 2026 Steam Controller of this PC play the mix as samples, so the filter has nothing to act on there and is not shown. |
+| `SelectedDeviceHasSampledGrips` | `bool` | - | True when the SELECTED assigned device is a 2026 Steam Controller of this PC (`HapticToneService.HasSampledGrips`, #381). Gates what is set for its grips alone: Haptics Cutoff, Sound Cutoff, Steady Rumble and Trigger Effect Strength. A linked PC's pad gets tones from here, and none of them reaches it. |
+| `SelectedDevicePlaysHaptics` | `bool` | - | Play DualSense Haptics on This Controller for the SELECTED assigned device, read and written through `DeviceSlotConfig.PlaysPersonaHaptics` and `SetPersonaHaptics`. A 2026 Steam Controller starts with it on, every other pad with it off. |
 | `SelectedDeviceHasTouchpadPulse` | `bool` | - | True when the SELECTED assigned device has a touchpad AND a haptic lane the swipe-tick feature can drive (Steam Controller family actuators, or a dispatcher-driven Sony pad). Gates the Touchpad group's Swipe Haptics card (#219) so devices whose touchpads have no haptics (Precision Touchpads, the overlay, web controllers) don't show a dead toggle. |
 
 ### Audio Group: Mirror and Haptic Tones
@@ -3449,7 +3464,7 @@ The Gyro card's activation rows: Layer (`Pad_GyroActivation_Layer`), Gyro On (`P
 | `MirrorEngageRecordRequested` | `EventHandler` | - | Fires when the user clicks the Record button next to the engage-input picker. MainWindow starts or cancels a freeform recorder session, matching the Aim Engage pattern. |
 | `FireMirrorEngageRecord` | method | - | Raises `MirrorEngageRecordRequested`. |
 | `MirrorEngageRecordCommand` | `RelayCommand` | - | Runs the matching `Fire…Record` method. |
-| `ResetMirrorEngageModeCommand` | `RelayCommand` | - | Per-row resets of the Sound Output rows on the selected device's config: the mirror engage mode and release time (#185), the tone filter mode and limit (#202), persona haptics and its gain (#271), and the Steam Controller 2026's actuator low-pass (#381). |
+| `ResetMirrorEngageModeCommand` | `RelayCommand` | - | Per-row resets of the Sound Output rows on the selected device's config: the mirror engage mode and release time (#185), the tone filter mode and limit (#202), persona haptics and its gain (#271), and the Steam Controller 2026's Sound Cutoff (#381). |
 | `ResetMirrorEngageInputCommand` | `RelayCommand` | - | The sanctioned clear path for the engage input (the picker's null-writeback guard exists because of it). |
 | `ResetMirrorEngageReleaseMsCommand` | `RelayCommand` | - | See `ResetMirrorEngageModeCommand`. |
 | `ResetToneFilterModeCommand` | `RelayCommand` | - | See `ResetMirrorEngageModeCommand`. |
@@ -3503,7 +3518,7 @@ The Gyro card's activation rows: Layer (`Pad_GyroActivation_Layer`), Gyro On (`P
 |--------|------|---------|-------------|
 | `RumbleAudioEndpointOptions` | `ObservableCollection<MirrorSourceOption>` | - | Active render endpoints for the output picker. Reuses the mirror-source option shape (Id "" = system default). |
 | `RefreshRumbleAudioEndpoints` | method | - | Repopulates `RumbleAudioEndpointOptions` from the active render endpoints. Diff-syncs in place so the ComboBox selection rides through a refresh (never Clear()). A configured endpoint that is currently absent stays listed as unavailable so the fail-closed selection remains visible. |
-| `ReloadRumbleAudio` | method | - | Rebuilds the Bass Shakers group's state from the slot's live MappingSet. Called beside `ReloadMenus` from every path that swaps or rewrites the slot set (profile apply, Workshop import, output-type change, Reset to Defaults, paste, Copy From Slot, slot delete). |
+| `ReloadRumbleAudio` | method | - | Rebuilds the Bass Shakers group's state from the slot's live MappingSet. Called beside `ReloadMenus` from every path that swaps or rewrites the slot set (profile apply, a load of the settings file, Workshop import, output-type change, Reset to Defaults, paste, Copy From Slot, slot delete). |
 | `WriteRumbleAudioVoice` | method (internal) | - | Writes one voice row's edits into the DTO voice, authoring the voice entry when the config predates it. Clamped to 0 to 100. |
 | `ResetRumbleAudioEnabledCommand` | `RelayCommand` | - | Per-row reset for the enable toggle. Default is off. |
 | `ResetRumbleAudioEndpointCommand` | `RelayCommand` | - | Resets `RumbleAudioEndpointId` to `string.Empty`. |
@@ -3540,7 +3555,7 @@ The Gyro card's activation rows: Layer (`Pad_GyroActivation_Layer`), Gyro On (`P
 
 | Member | Type | Default | Description |
 |--------|------|---------|-------------|
-| `ReloadSocd` | method | - | Re-seeds the SOCD card from the slot's MappingSet. Called on the same paths that reload Menus and RumbleAudio (RebuildMappings, slot delete, Paste, Copy From Slot). |
+| `ReloadSocd` | method | - | Re-seeds the SOCD card from the slot's MappingSet. Called on the same paths that reload Menus and RumbleAudio (RebuildMappings, profile apply, a load of the settings file, slot delete, Paste, Copy From Slot). |
 | `AddSocdPairCommand` | `RelayCommand` | - | Appends a fresh pair for the user to retarget: the D-Pad Left / Right opposites on gamepad slots, raw indices 0 and 1 on Extended slots. |
 | `RemoveSocdPairCommand` | `RelayCommand<SlotSocdPairItem>` | - | Removes the pair passed as its parameter. |
 | `ResetSocdModeCommand` | `RelayCommand` | - | Per-row reset for the mode combo. Default is off. |
@@ -3786,7 +3801,7 @@ The five settings reset through `ResetSettingCommand` with their property names.
 | `VariableBTooltip` | `string` | - | See `VariableATooltip`. |
 | `VariableCTooltip` | `string` | - | See `VariableATooltip`. |
 | `VariableDTooltip` | `string` | - | See `VariableATooltip`. |
-| `IsCombineExpressionWarning` | `bool` | - | True when the expression is valid but references variables beyond the row's actual source count: those silently evaluate to 0 in the engine, which is rarely what the user intended. |
+| `IsCombineExpressionWarning` | `bool` | - | True when the expression is valid but references variables beyond the row's actual source count: those silently evaluate to 0 in the engine, which is rarely what the user intended. The status line's color follows it, and it is read again with each change of the formula. |
 | `IsVrAxisTarget` | method (internal, static) | - | True for the VR axis-class targets (stick axes, trigger and grip pulls). The "...Click" button names end past these suffixes, so they classify as discrete. |
 
 ### The Row in the List (#574)
@@ -4244,7 +4259,7 @@ A trigger combination of inputs that produces a sequence of output actions. Eval
 | `TriggerAxisTargets` | `MacroAxisTarget[]` | `[]` | Axes that must all exceed threshold. Not serialized. |
 | `TriggerAxisTargetList` | `string` | `null` | Serializable comma-separated form. |
 | `TriggerAxisThreshold` | `int` | `50` | Threshold % (1–100). |
-| `UsesAxisTrigger` | `bool` | - | Computed: `TriggerAxisTargets.Length > 0`, or any `TriggerInputs` entry has `AxisTarget != MacroAxisTarget.None`. |
+| `UsesAxisTrigger` | `bool` | - | Computed: `TriggerAxisTargets.Length > 0`, or any `TriggerInputs` entry has `AxisIndex >= 0`. |
 | `TriggerAxisDirections` | `MacroAxisDirection[]` | `[]` | Direction filter per axis. Parallel array. Not serialized. |
 | `TriggerAxisDirectionList` | `string` | `null` | Serializable comma-separated form. |
 | `TriggerAxisDirectionIndex` | `int` | - | UI index for direction (0=Any, 1=Positive, 2=Negative). Sets all uniformly. |
@@ -4265,7 +4280,7 @@ An entry with `DeviceGuid == Guid.Empty` is device-free: the evaluator resolves 
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `TriggerMode` | `MacroTriggerMode` | `OnPress` | Twelve modes, ordinals pinned: `OnPress` (0), `OnRelease` (1), `WhileHeld` (2), `Always` (3), `CustomExpression` (4, v3.2), `HoldForMs` (5, On Long Press), `DoublePress` (6), `TriplePress` (7), `SinglePress` (8), `Toggle` (9), `Turbo` (10), `ShortPress` (11, On Short Press, #253). |
+| `TriggerMode` | `MacroTriggerMode` | `OnPress` | Twelve modes, ordinals pinned: `OnPress` (0), `OnRelease` (1), `WhileHeld` (2), `Always` (3), `CustomExpression` (4, v3.2), `HoldForMs` (5, On Long Press), `DoublePress` (6), `TriplePress` (7), `SinglePress` (8), `Toggle` (9), `Turbo` (10), `ShortPress` (11, On Short Press, #253). The engine takes a change with its next pass and ends the old mode's run there (`InputManager.TakeFireModes`), so the setter clears none of the run. |
 | `TriggerHoldMs` | `int` | `500` | Hold threshold shared by `HoldForMs` and `ShortPress`, the tap-vs-hold pair (#9 wave 1b). Clamped 50-10000. `ResetTriggerHoldMsCommand` puts it back to 500. |
 | `TriggerDoublePressMs` | `int` | `442` | Multi-press window for the Single / Double / Triple modes. Clamped 50-5000. The default is the double-tap window Valve's own shipped `controller_base` templates author (`basicui.vdf` / `basicui_neptune.vdf`, `"double_tap_time" "442"`). `ResetTriggerDoublePressMsCommand` puts it back to 442. |
 | `LayerMask` | `string` | `""` | Per-macro shift-layer scope (#254). Empty fires on any layer. `"Base"` opens only while Base is effectively engaged, honoring the engaged layer's `InheritUnmapped` exactly like a Base row does. Any other value opens only while that layer is engaged, scoped to the macro's own slot. When the macro's own slot does not declare the mask at all, any slot's engagement still opens it. A null write is ignored: the editor's Layer ComboBox coerces `SelectedValue` to null when the selected choice disappears, which silently downgraded a scoped macro to "any layer". `HasLayerScope` and `ShowsLayerRow` both read `LayerMask` non-empty. |
@@ -4385,6 +4400,8 @@ An entry with `DeviceGuid == Guid.Empty` is device-free: the evaluator resolves 
 | `ReleaseLingerMs` | `int` | - | Release linger for UntilRelease macros (translator v22, Steam's activator `delay_end` on autofire: "wait for this period of time after the button has been released before deactivating"). When nonzero, the trigger's release does not stop the executing macro immediately. The pulse train keeps running this many milliseconds past the release, and a re-press inside the window cancels the pending stop (the M6 cancel-on-re-press shape applied to the pulse stop leg). 0 = stop at release, every macro the editor creates. Persisted via `MacroData.ReleaseLingerMs`, like `PairId`. |
 | `ReleaseLingerStartUtc` | `DateTime` | `MinValue` | Runtime deadline of the pending linger stop (UTC). MinValue = no pending stop. Owned by the Step4b evaluators. |
 | `LastEvaluatedUtc` | `DateTime` | `DateTime.MinValue` | UTC time of the last evaluator tick that OBSERVED this macro's trigger (audit 2026-07-25 round four, replacing the round-three sticky bool). `WasTriggerActive` is only trustworthy when observation was CONTINUOUS: after any gap (engine stop, the macro disabled, its slot idle-skipped, a profile hot-retain), the previous sample is stale and an apparent edge on the first tick back may have happened entirely unwatched. The sticky bool modeled "sampled sometime", so every one of those gap sources re-created the held-at-start bug it was added to fix. A stamp self-heals them all: a rising edge only arms On Short Press when the previous tick is recent. Poll-thread transient. |
+| `EngineTriggerMode` | `MacroTriggerMode?` (internal) | `null` | The Fire Mode the engine runs this macro under: each pass takes it from `TriggerMode` once and decides by it alone. Null before the first pass and while the macro is off. Poll thread only. |
+| `FireModeIsNew` | `bool` (internal) | `false` | Set when the engine takes another Fire Mode, until it has read the trigger under it. That first reading is no press and no release (`InputManager.TakeTriggerAsItIs`). Poll thread only. |
 | `TriggerLastPressUtc` | `DateTime` (internal) | `DateTime.MinValue` | Transient timing state for `DoublePress`: the UTC time of the previous rising edge, or `MinValue` when no first press is armed. Never serialized. |
 | `TriggerPressStreak` | `int` (internal) | - | TriplePress chain length so far (#238): how many rising edges the current fast-press chain holds. Volatile runtime state, reset when a press lands outside the window and consumed on fire. |
 | `TriggerHoldStartUtc` | `DateTime` (internal) | `DateTime.MinValue` | Transient timing state for `HoldForMs`: the UTC time the trigger combo last went active (rising edge). The evaluator arms it on each press and fires once the hold crosses `TriggerHoldMs`. Never serialized. |
@@ -4395,8 +4412,10 @@ An entry with `DeviceGuid == Guid.Empty` is device-free: the evaluator resolves 
 | `MenuTriggerExitLayer` | `string` | - | The layer a cell's commit was made in, when leaving that layer made it (DC20), stamped beside `MenuTriggerTick`. The macro's Layer scope reads that commit against this layer, not the one engaged after the exit. Null for every other fire. Poll thread only. |
 | `ToggleRawWasActive` | `bool` | - | Raw trigger state on the previous frame for the Toggle mode's edge detector (#238). Separate from `WasTriggerActive`, which stores the LATCH the evaluator presents downstream. Runtime only. |
 | `ToggleTriggerLatched` | `bool` | - | The Toggle mode's latch (#238): flipped on each raw rising edge, presented downstream as the trigger state, cleared on disable, mode switch, and layer close. Runtime only. |
-| `ComboResumeIndex` | `int` | - | Combo-break park position (discussion #237): the action index the NEXT start resumes from. 0 = start from the top. Set by a `ComboBreak` action, cleared on normal sequence completion, UntilRelease stop, disable, profile switch, engine stop, and app restart (volatile). |
+| `ComboResumeIndex` | `int` | - | Combo-break park position (discussion #237): the action index the NEXT start resumes from, which is also where a repeat of that run begins. 0 = start from the top. Set by a `ComboBreak` action, cleared on normal sequence completion, UntilRelease stop, disable, profile switch, engine stop, and app restart (volatile). |
 | `AwaitReleaseAfterBreak` | `bool` | - | Set when a combo break parks the sequence while the trigger is still held: hold-shaped trigger modes (WhileHeld, Always) must not auto-resume through the break, so the start gate stays closed until the trigger reads inactive once. The press that ends an Until Next Press run sets it for the same reason. |
+| `TriggerWait` | `int` (internal) | `0` | Whether the macro's own trigger counts as up, whatever is held: 2 while it is recorded (`WaitForRecording`), 1 after that until it was up once (`WaitForRelease`), 0 otherwise. What is pressed for a recording is no press of the trigger. A macro that switches the profile gets the 1 too when it comes with a profile just loaded. The poll thread takes the 1 back (`EndWaitForRelease`). |
+| `TriggerIsHeld` | `bool` (internal) | - | Whether the last pass found the trigger held. |
 
 ### MacroItem: Commands and Resets
 
@@ -4466,9 +4485,9 @@ One `Is*Type` flag per action family, plus the rolled-up families the editor gat
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `AxisValue` | `short` | `0` | AxisSet: signed value (−32768 to 32767). |
+| `AxisValue` | `short` | `0` | AxisSet and the other steps that write an axis: signed value (−32768 to 32767). On a stick's Y a positive value is up on every controller. |
 | `AxisTarget` | `MacroAxisTarget` | `None` | Which axis to set/read. |
-| `InvertAxis` | `bool` | `false` | Invert axis value. |
+| `InvertAxis` | `bool` | `false` | Invert axis value. Without it a stick of the virtual controller pushed up moves the pointer and the wheel up and turns the volume up, on every controller type. A device's own axis is read as it counts, and a gamepad's own Y counts down. |
 
 ### Volume Action Properties
 
@@ -4507,7 +4526,7 @@ Applies to the repeat-interval action family (`RepeatKeyWhileHeld`, `RepeatVcBut
 **Pressure direction comes from the trigger (#393).** The read used to be the raw axis position, `raw / 65535`, so on a stick's lower half a harder push read as falling pressure and a gentle push repeated faster than a hard one. A macro that fires on a stick half already says which half, so the engine takes the direction from there rather than adding a knob. `InputManager.ResolveTurboPressure01` resolves the 0..1 pressure in three steps:
 
 1. A `TriggerInputs` entry on the pressure source's axis, on the same device or device-free (`Guid.Empty`, the picker's "(Any device)" form). An entry pinned to the source device outranks a device-free one on the same axis. A half-axis entry reads deflection from center into the half it selects: `Invert` takes the lower half, `Bidirectional` takes both sides. A full-axis entry is trigger-style and reads `raw / 65535`, flipped by `Invert`.
-2. Otherwise a legacy `TriggerAxisTargets` slot target on the corresponding gamepad axis: `Positive` and `Negative` read deflection from center into that half, `Any` reads `raw / 65535`.
+2. Otherwise a legacy `TriggerAxisTargets` slot target on the corresponding gamepad axis: `Positive` and `Negative` read deflection from center into that half, `Any` reads `raw / 65535`. The two count as the virtual controller does, so on an Xbox or PlayStation controller, whose sticks count up, `Positive` on a stick's Y is the lower half of the device's axis (`slotCountsYUp`).
 3. Otherwise `raw / 65535`, byte-identical to the #290 read. A pressure source that is not the macro's trigger keeps exactly what it shipped with.
 
 Every direction now ramps 0 at rest to 1 at full push, which is what the ramp endpoints, the curve, and the rate blend were written against. The volume and mouse actions keep `ReadAxisFromDevice`, where absolute position is the meaning.
@@ -5284,6 +5303,7 @@ A cell's `Icon` is one reference string, resolved by `PadForge.Common.MenuIconRe
 | `Scheme` / `FileExtension` | `"pficon://"` and `".pficons"`. |
 | `Packages` | The registry: `PackageRef` rows of `Name` and `Path`. The stored path is relative to the exe directory when the pack lives under it, absolute otherwise. |
 | `RegistryChanged` | Raised on any registry change. `MenuIconResolver` subscribes and drops its whole cache, since a registration, rename, or removal changes what `pficon://` references resolve to and misses are cached. |
+| `ListEdited` | Raised when the user adds a pack, takes one off the list or lists one again under another name. `SettingsService` marks the settings changed on it. Loading the saved list does not raise it. |
 | `Register(string filePath)` / `Register(string, out string probedName)` | Adds a pack, returning its registered name. |
 | `Unregister(string name)` | Removes a pack. |
 | `LoadRegistry(...)` / `SaveRegistry()` | Settings round-trip. |
@@ -5343,7 +5363,7 @@ Selection binds to a stable ID, not a display name. The previous name-keyed prop
 | Member | Type | Description |
 |--------|------|-------------|
 | `TriggerDeviceGuid` | `Guid` | Two-way selection target. `Guid.Empty` is the localized "Any Connected Device" sentinel (`Profiles_ShortcutDevice_Any`). Getter/setter proxy `Data.TriggerDeviceGuid` and invoke the save callback on change. |
-| `DeviceChoices` | `ObservableCollection<DeviceChoice>` | Persistent dropdown items: the "Any Connected Device" sentinel plus one per connected, named `SettingsManager.UserDevices` entry, and the shortcut's own device while it is not connected. Its record gone after Remove Device, that device reads `Profiles_ShortcutDevice_Removed`. Names follow the Devices page's (`InputService.LocalizedDeviceName`). `RefreshDeviceNames()` (internal) names every entry again in place on a language change and on each walk of the device list, so the box keeps its pick. |
+| `DeviceChoices` | `ObservableCollection<DeviceChoice>` | Persistent dropdown items: the "Any Connected Device" sentinel plus one per connected, named `SettingsManager.UserDevices` entry, and the shortcut's own device while it is not connected. Its record gone after Remove Device, that device reads `Profiles_ShortcutDevice_Removed`. Names follow the Devices page's (`InputService.LocalizedDeviceName`). `RefreshNames()` (internal) names every entry and the recorded inputs again in place on a language change, on each walk of the device list and at a switch of **Force Raw Joystick Mode**, so the box keeps its pick. |
 | `RebuildDeviceChoices()` | method | Rebuilds `DeviceChoices` in place from `SettingsManager.UserDevices`. Called from the page's DropDownOpened handler so newly-connected / disconnected devices surface without a row teardown. |
 
 `ProfileChoice` and `DeviceChoice` are the same mutable-wrapper pattern as `SwitchProfileModeItem`: a stable key (`ProfileId` / `DeviceGuid`) plus a `DisplayName` that updates in place on culture change, with `ToString()` returning `DisplayName`. Selection is unaffected by a language switch because no item is added or removed.
@@ -5352,12 +5372,11 @@ Selection binds to a stable ID, not a display name. The previous name-keyed prop
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `ButtonComboDisplay` | `string` (computed) | Human-readable trigger combo. Joins entries with " + ", resolving each to a friendly name (e.g., "A (Xbox Controller) + LT+ (Xbox Controller)"). During recording, appends countdown. |
+| `ButtonComboDisplay` | `string` (computed) | Human-readable trigger combo. Joins entries with " + ", resolving each to a friendly name (e.g., "A (Xbox Controller) + B (Xbox Controller)"). During recording, appends countdown. |
 
 Name resolution helpers:
-- `ResolveButtonName(int index, Guid deviceGuid)`. Gamepad-type devices use A, B, X, Y, then the localized Left Shoulder, Right Shoulder, Back, Start, Left Stick Button, Right Stick Button, and Guide for indices 0–10. Keyboard devices resolve via the `VirtualKey` enum. Others fall back to `Macro_Btn_Format`, "Btn N" with N one-based. A gamepad in **Force Raw Joystick Mode** has the names of its raw input list (`MappingDisplayResolver.RawModeObjects`), such as "Button 4".
-- `ResolveAxisName(int index, Guid deviceGuid, AxisTriggerDirection direction)`. Gamepad axes use LX/LY/LT/RX/RY/RT names with +/– suffix. Others use "Axis N+/–", and so does a gamepad in **Force Raw Joystick Mode**, with its joystick's numbers (`MappingDisplayResolver.ReadsJoystickNumbers`).
-- `ResolveDeviceName(Guid deviceGuid)`. Returns `ResolvedName` from `UserDevices`, or `null` for `Guid.Empty`.
+- `NameOf(TriggerButtonEntry e)`. Names a recorded input as its device's input list does (`MappingDisplayResolver.InputName`), so a flight stick's button reads "Button 4" and a gamepad in **Force Raw Joystick Mode** has the names of its raw input list. An axis carries the way it was moved behind its name. A phrase said into a controller's own microphone has the phrase's name.
+- `ResolveDeviceName(Guid deviceGuid)`. The device's name as the Devices page shows it (`InputService.LocalizedDeviceName`), or `null` for a device that `UserDevices` does not hold.
 
 ### Recording State
 
@@ -5642,7 +5661,7 @@ Per-slot Extended-controller configuration. Drives stick/trigger/POV/button coun
 
 | Property | Type | Default | Range | Description |
 |----------|------|---------|-------|-------------|
-| `Customize` | `bool` | `false` | - | Master toggle for the override fields. When `false`, the VC is built from the catalog HM profile with no customizations (Product String, layout counts, OEM-name override are ignored even if they hold values). When `true`, each sub-field is applied on top of the catalog profile via `HMProfileBuilder`. |
+| `Customize` | `bool` | `false` | - | Master toggle for the override fields. When `false`, the VC is built from the catalog HM profile with no customizations (Product String, layout counts, OEM-name override are ignored even if they hold values). When `true`, the name and the IDs are applied on top of the catalog profile via `HMProfileBuilder`, and counts or a force feedback switch that are not the preset's replace its report with a plain one (`SendsPlainReport`). |
 | `ThumbstickCount` | `int` | `2` | 0–`(MaxAxes - TriggerCount) / 2` | Thumbsticks (2 axes each). Applied only when `Customize` is true. |
 | `TriggerCount` | `int` | `2` | 0–`MaxAxes - ThumbstickCount * 2` | Triggers (1 axis each). Applied only when `Customize` is true. |
 | `PovCount` | `int` | `1` | 0–4 | POV hat switches. Applied only when `Customize` is true. |
@@ -5654,18 +5673,24 @@ Per-slot Extended-controller configuration. Drives stick/trigger/POV/button coun
 | `ProductString` | `string` | `""` | - | Custom product string applied to the HID descriptor when `Customize` is true. |
 | `VendorId` | `int` | `0` | - | VID override. `0` means "use the active profile's VID" (the box then shows the profile value). Customize-gated. Applied at profile-build time via `HMProfileBuilder.Vid`. |
 | `ProductId` | `int` | `0` | - | PID override. `0` means "use the active profile's PID". Customize-gated. Applied via `HMProfileBuilder.Pid`. |
-| `ForceFeedbackEnabled` | `bool` | `true` | - | Whether the HID PID 1.0 force-feedback block is appended to the descriptor. Customize-gated. Toggling on a live VC forces a destroy + recreate because HIDMaestro bakes the descriptor at create time. |
+| `ForceFeedbackEnabled` | `bool` | `true` | - | Whether the controller has DirectInput force feedback, the HID PID 1.0 block of its descriptor. A picked preset sets it to what its own descriptor has. Any other value makes the report from the counts, with the block or without it. Customize-gated. Toggling on a live VC forces a destroy + recreate because HIDMaestro bakes the descriptor at create time. |
+| `KeepsPresetReport` | `bool` | `true` | - | Whether the controller sends its preset's own report until a count or the force feedback switch differs from the preset's. A picked preset sets it. It is `false` on a controller saved with `Customize` on through 7.0.0, whose report was always made from the counts. |
+| `AxesThatCountDown` | `string` | `""` | - | The [axes that counted down](../features/virtual-controllers.md#axes-that-count-down) on the preset when it was picked, by name (`"Y Z Rz"`). An axis that counts down and is missing here keeps the direction it had through 7.0.0. |
 
 | Method | Description |
 |--------|-------------|
 | `ComputeAxisLayout(out int[], out int[], out int[])` | Computes interleaved axis indices per group. |
+| `ToStored(int slotIndex)` | The settings as `ExtendedSlotConfigData`, for the settings file, a profile and the clipboard. |
+| `TakeStored(ExtendedSlotConfigData stored, HMProfile preset)` | Takes stored settings in place, triggers to zero first. A name or an ID equal to the preset's own counts as none of the user's. What it makes of a file through 7.0.0 is under [ExtendedSlotConfigData](settings-and-serialization.md#extendedslotconfigdata). |
+| `SendsPlainReport(HMProfile preset)` | Whether the controller sends a plain report made from the counts in place of the preset's own. It asks `HMaestroProfileCatalog.SendsPlainReport`, as the engine does when it builds the controller. |
+| `TakePlainReport(HMProfile preset)` | Readies the settings for a device cloned one to one, whose report is always made from the counts. |
 | `ResetToDefaults()` | Resets every field to its fresh-install default in place. Never replaces the instance (MainWindow's autosave hook binds to this object's `PropertyChanged`). Triggers drop to `0` first so the stick default isn't clamped away by the shared-axis budget. |
 
 The v2 `ExtendedPreset` enum (`Xbox360` / `DualShock4` / `Custom`) and the `ApplyPresetDefaults()` method that paired with it were dropped in v3 (commit `824b4224`). v3 picks layouts from HIDMaestro.Core's embedded catalog instead. HIDMaestro 2.4.4 ships 344 profiles in 60 vendor folders, and PadForge's pickers offer 246 of the 247 that can be deployed (`HMaestroProfileCatalog` keeps only `IsDeployable` profiles and withholds the GameCube adapter's Full persona). `Customize` is the single boolean that gates user overrides on top of the catalog profile.
 
 ### ExtendedSlotConfigData
 
-Serializable DTO for persisting in PadForge.xml. All properties have `[XmlAttribute]`.
+Serializable DTO for persisting in PadForge.xml. All properties have `[XmlAttribute]`. `AxesThatCountDown` is written only when it names an axis, and `KeepsPresetReport` only when it is `true`.
 
 | Property | Type | Default |
 |----------|------|---------|
@@ -5680,6 +5705,8 @@ Serializable DTO for persisting in PadForge.xml. All properties have `[XmlAttrib
 | `VendorId` | `int` | `0` |
 | `ProductId` | `int` | `0` |
 | `ForceFeedbackEnabled` | `bool` | `true` |
+| `AxesThatCountDown` | `string` | `""` |
+| `KeepsPresetReport` | `bool` | `false` |
 
 `VendorId` / `ProductId` default to `0`, meaning "use the active profile's VID/PID" (no override).
 
@@ -5797,16 +5824,22 @@ Filters the single (pitch, amplitude) pair the haptic-tone sinks reduce everythi
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `AudioPersonaHapticsEnabled` | `bool` | `false` | Render the virtual DualSense's authored haptic audio (persona UAC channels 3/4) on this device's actuators. The track joins the device's haptic mix, which a tone sink plays as tones derived from the audio and a PCM-capable sink plays as samples. Off by default, since on a tone sink the derived tones only approximate the designer's track. While it is off the device takes the track as rumble instead (`PersonaHapticRumble`, #522). |
+| `AudioPersonaHapticsEnabled` | `bool` | `false` | Render the virtual DualSense's authored haptic audio (persona UAC channels 3/4) on this device's actuators. The track joins the device's haptic mix, which a tone sink plays as tones derived from the audio and a PCM-capable sink plays as samples. Off by default, since on a tone sink the derived tones only approximate the designer's track. While it is off the device takes the track as rumble instead (`PersonaHapticRumble`, #522). A 2026 Steam Controller goes by the next row. |
+| `AudioPersonaHapticsOff` | `bool` | `false` | (7.1.0) The track is turned off on a 2026 Steam Controller, which plays it unless told not to. `PlaysPersonaHaptics(byDefault)` and `SetPersonaHaptics(on, byDefault)` pick the field that counts for a pad. |
 | `AudioPersonaHapticsGain` | `int` | `100` | Input gain percent (25–300) applied to the persona track before it joins the device's haptic mix, so a quiet authored track can still reach the actuators. |
 
 Reset commands: `ResetPersonaHapticsCommand`, `ResetPersonaHapticsGainCommand` (both on `PadViewModel`, alongside the Audio group's other row resets).
 
-### Steam Controller 2026 PCM haptics (#381)
+### Steam Controller 2026 grips (#381)
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `AudioTritonLowPassHz` | `int` | `250` | Low-pass cutoff in Hz for the Steam Controller 2026 PCM haptic stream, clamped 60-1000. Past roughly 250 Hz the pad's actuators start behaving like small speakers. 250 is one requester's hardware-measured threshold on their own unit, not a device specification, which is why it stays tunable. |
+| `AudioTritonLowPassHz` | `int` | `250` | Sound Cutoff: the low-pass in Hz for the sounds PadForge plays on the grips, its own and the PC's, clamped 60-1000. Past roughly 250 Hz the pad's actuators start behaving like small speakers. 250 is one requester's hardware-measured threshold on their own unit, not a device specification, which is why it stays tunable. |
+| `AudioHapticsTopHz` | `int` | `3600` | (7.1.0) Haptics Cutoff: where a game's own haptics end, clamped 60-3600. At 3600 they play whole. |
+| `SteadyGripRumble` | `bool` | `true` | (7.1.0) Steady Rumble: the grips play a game's rumble as steady tones, in one stream with its haptics. Off, the pad's own rumble plays. |
+| `GripTriggerStrength` | `int` | `50` | (7.1.0) Trigger Effect Strength in percent, clamped 0-100. At 0 the grips play no trigger effects. |
+
+Reset commands: `ResetHapticsTopCommand`, `ResetSteadyGripRumbleCommand`, `ResetGripTriggerStrengthCommand`, and `ResetTritonLowPassCommand` on `PadViewModel`. Reset All on Sound Output, on Force Feedback and on Adaptive Triggers also resets the rows on that card.
 
 ### Audio DSP chain (#347)
 
@@ -5988,7 +6021,7 @@ Each row of the Lighting, Adaptive Triggers and Screen Color cards has a reset t
 
 ### DeviceSlotConfigData
 
-Serializable DTO. All scalar properties are `[XmlAttribute]`. The two palettes are `[XmlArray]`. Key defaults: `LeftEndPosition`/`RightEndPosition` = 255, `LeftStrength`/`RightStrength` = 200, `LeftFrequency`/`RightFrequency` = 10, `LightbarBlue` = 0xFF, `AudioMirrorEngageMode` = "Always", `AudioMirrorEngageReleaseMs` = 500, `AudioToneFilterMode` = "Off", `AudioToneLimitHz` = 800, `TouchpadSyntheticPressure` = false, `TouchpadSyntheticTouchPercent` = 50, `AudioPersonaHapticsEnabled` = false, `AudioPersonaHapticsGain` = 100, `AudioTritonLowPassHz` = 250, `HeadphoneVolume` = 100 (a missing attribute on legacy XML keeps the initializer, so old configs load at full volume, the pre-feature effective behavior), `Ds5AudioBufferLength` = 48, `AudioOutputPath` = Automatic, `AudioCrossfeedLevel` = 0, `AudioCrossfeedCutHz` = 700, `AudioCrossfeedFeedDb` = 4.5, `AudioEqEnabled` = false, `AudioEqBands` = "", `AudioEqPreampDb` = 0, `AudioLimiterEnabled` = true, `AudioLimiterCeiling` = 98, `GuideLedMode` = DeviceDefault, `GuideLedBrightness` = 100, `PeripheralLightingEnabled` = false (#494: a config saved before the switch leaves every mouse and keyboard to its own software), `GameColorHoldSeconds` = 15 (#629, left out of the file at that value), `LightbarMode` = Off (the DTO default, migrated to PlayerNumber via `LightingRev`), `PlayerLedMode` = Off (likewise). It also carries a `DeviceGuid` (per-device key, empty = a legacy slot-level entry the loader fans out) and `LightingRev` (schema revision: 0 predates the PlayerNumber default and triggers the Off→PlayerNumber lift on load). `LightbarPaletteEntryData` is the palette element (`R`, `G`, `B` byte attributes).
+Serializable DTO. All scalar properties are `[XmlAttribute]`. The two palettes are `[XmlArray]`. Defaults: `LeftEndPosition`/`RightEndPosition` = 255, `LeftStrength`/`RightStrength` = 200, `LeftFrequency`/`RightFrequency` = 10, `LightbarBlue` = 0xFF, `AudioMirrorEngageMode` = "Always", `AudioMirrorEngageReleaseMs` = 500, `AudioToneFilterMode` = "Off", `AudioToneLimitHz` = 800, `TouchpadSyntheticPressure` = false, `TouchpadSyntheticTouchPercent` = 50, `AudioPersonaHapticsEnabled` = false, `AudioPersonaHapticsOff` = false, `AudioPersonaHapticsGain` = 100, `AudioTritonLowPassHz` = 250, `AudioHapticsTopHz` = 0 (a file without it is older than 7.1.0, and `SettingsService.HapticsTopOf` decides what it meant), `SteadyGripRumble` = true, `GripTriggerStrength` = 50, `HeadphoneVolume` = 100 (a missing attribute on legacy XML keeps the initializer, so old configs load at full volume, the pre-feature effective behavior), `Ds5AudioBufferLength` = 48, `AudioOutputPath` = Automatic, `AudioCrossfeedLevel` = 0, `AudioCrossfeedCutHz` = 700, `AudioCrossfeedFeedDb` = 4.5, `AudioEqEnabled` = false, `AudioEqBands` = "", `AudioEqPreampDb` = 0, `AudioLimiterEnabled` = true, `AudioLimiterCeiling` = 98, `GuideLedMode` = DeviceDefault, `GuideLedBrightness` = 100, `PeripheralLightingEnabled` = false (#494: a config saved before the switch leaves every mouse and keyboard to its own software), `GameColorHoldSeconds` = 15 (#629, left out of the file at that value), `LightbarMode` = Off (the DTO default, migrated to PlayerNumber via `LightingRev`), `PlayerLedMode` = Off (likewise). It also carries a `DeviceGuid` (per-device key, empty = a legacy slot-level entry the loader fans out) and `LightingRev` (schema revision: 0 predates the PlayerNumber default and triggers the Off→PlayerNumber lift on load). `LightbarPaletteEntryData` is the palette element (`R`, `G`, `B` byte attributes).
 
 ---
 
@@ -6258,4 +6291,4 @@ One PadForge PC discovered on the LAN (#138), shown in the "Nearby PCs" list. Im
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

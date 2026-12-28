@@ -42,8 +42,8 @@ The card shows for a device that can play sound in one of these ways.
 | DualSense, DualSense Edge | The sound itself, on a cable or over Bluetooth |
 | DualShock 4 | The sound itself, over Bluetooth, on Sony's USB wireless adapter, or on a cable if it is the second model (CUH-ZCT2) |
 | Wii Remote | The sound itself at a very low quality, from its built-in speaker |
-| Steam Controller 2026 on a cable or its dongle, Flydigi Apex 6 Pro | The low part of the sound, as vibration |
-| Joy-Con, Switch Pro Controller, Steam Controller (2015), Steam Controller 2026 over Bluetooth, SInput controllers such as the ProGCC and the GC Ultimate | One tone at a time, as vibration |
+| Steam Controller 2026, Flydigi Apex 6 Pro | The low part of the sound, as vibration |
+| Joy-Con, Switch Pro Controller, Steam Controller (2015), SInput controllers such as the ProGCC and the GC Ultimate | One tone at a time, as vibration |
 
 A first-model DualShock 4 (CUH-ZCT1) has no sound on a cable. Its card says "PadForge has no path to a speaker on the selected device over this connection. Macro sounds for this pad play on the system default output." That output is [the Pi's own](#macro-sounds).
 
@@ -97,27 +97,36 @@ This is what happens to pitches above **Tone Limit**. It counts for the mirror, 
 | **Cut Them Off** | Are silent |
 | **Fold Them Down an Octave** | Drop by octaves until they are under the limit |
 
-**Tone Limit** goes from 100 to 1300 Hz. The default of 800 Hz keeps the rumble of engines and impacts and catches high beeps. A Flydigi Apex 6 Pro has neither row, and a Steam Controller 2026 on a cable or its dongle does not follow them.
+**Tone Limit** goes from 100 to 1300 Hz. The default of 800 Hz keeps the rumble of engines and impacts and catches high beeps. A Flydigi Apex 6 Pro and a Steam Controller 2026 have neither row.
 
 ### Play DualSense Haptics on This Controller
 
-A game can send haptics to a virtual DualSense as sound. This switch plays them on the controller's own actuators. It is off by default. While it is off, you feel them as [rumble](force-feedback.md#dualsense-haptics-played-as-audio). **Haptics Gain** appears with the switch, from 25 to 300%, default 100%.
+A game can send haptics to a virtual DualSense as sound. This switch plays them on the controller's own actuators. It is on by default for a Steam Controller 2026 and off for every other controller. While it is off, you feel them as [rumble](force-feedback.md#dualsense-haptics-played-as-audio). **Haptics Gain** appears with the switch, from 25 to 300%, default 100%.
 
-A controller that plays one tone at a time only comes close to what the game sends. A Steam Controller 2026 on a cable or its dongle and a Flydigi Apex 6 Pro play the haptics themselves, up to their highest frequency.
+A controller that plays one tone at a time only comes close to what the game sends. A Steam Controller 2026 and a Flydigi Apex 6 Pro play the haptics themselves.
 
-### Actuator Low-Pass Cutoff
+On a Steam Controller 2026, **Haptics Cutoff** appears with the switch too. It holds back the part of a game's haptics above this frequency. The range is 60 to 3600 Hz. At the default of 3600 Hz they play whole. Lower it if you hear the grips more than you feel them.
 
-This row shows only for a Steam Controller 2026 on a cable or its dongle. Sound above this frequency is held back, so the controller vibrates and does not play audibly. The range is 60 to 1000 Hz and the default 250 Hz. Raise it for sharper detail, and lower it if you hear the actuators.
+### Sound Cutoff {#actuator-low-pass-cutoff}
+
+This row shows only for a Steam Controller 2026. It counts for the mirror and for macro sounds. Sound above this frequency is held back, so the grips vibrate and do not play audibly. The range is 60 to 1000 Hz and the default 250 Hz. Raise it for sharper detail, and lower it if you hear the grips.
 
 ---
 
-## Steam Controller 2026 over USB or the dongle
+## Steam Controller 2026 grips {#steam-controller-2026-over-usb-or-the-dongle}
 
-On these two connections the controller takes a stream of sound at 8 kHz for its four actuators. The mirror, macro sounds and a game's haptics are mixed into it, so none of them silences another. Bass, engines and impacts come through as vibration. Above the cutoff the sound falls off by 24 dB per octave.
+This controller takes one stream of sound for its two grips, on a cable, on its dongle and over Bluetooth. PadForge mixes everything into it that there is to feel, so nothing silences anything else:
 
-The stream starts with the first sound and stops two seconds after the last one. **Test** is not mixed in. For 350 ms it replaces everything with a tone of 880 Hz that skips the cutoff.
+- the mirror and macro sounds. Bass, engines and impacts come through as vibration.
+- a game's [haptics](force-feedback.md#dualsense-haptics-played-as-audio)
+- a game's rumble, while [**Steady Rumble**](force-feedback.md#rumble-settings) is on
+- [trigger effects](adaptive-triggers.md#steam-controller-of-2026)
 
-Over Bluetooth the controller plays one tone at a time.
+The left side plays in the left grip and the right side in the right one. Above **Sound Cutoff** and **Haptics Cutoff** the sound falls off by 24 dB per octave.
+
+The stream starts with the first thing to feel and stops ten seconds after the last one. **Test** adds a tone of 880 Hz for 350 ms, which skips the cutoffs.
+
+A controller that turns the stream down plays one tone at a time, like a Joy-Con, and its own rumble. So does one that is connected to a [linked PC](../guides/remote-link.md).
 
 ---
 
@@ -235,9 +244,9 @@ When a PlayStation controller has just connected, PadForge first opens its sound
 
 A DualSense, a DualSense Edge and a DualShock 4 play the sound itself. A Wii Remote does too, but at 2,000 samples a second. That is enough for beeps and short cues and too little for speech or music.
 
-Joy-Con, the Switch Pro Controller, the Steam Controller (2015), the Steam Controller 2026 over Bluetooth and SInput controllers have no speaker. PadForge finds the strongest pitch in the sound and plays that one tone, as loud as the sound is. Beeps and simple melodies come through. Speech and music do not. A pair of Joy-Cons plays the tone on both sides. While a game rumbles on one side alone, the tone plays on that side.
+Joy-Con, the Switch Pro Controller, the Steam Controller (2015) and SInput controllers have no speaker. PadForge finds the strongest pitch in the sound and plays that one tone, as loud as the sound is. Beeps and simple melodies come through. Speech and music do not. A pair of Joy-Cons plays the tone on both sides. While a game rumbles on one side alone, the tone plays on that side.
 
-A Steam Controller 2026 on a cable or its dongle and a Flydigi Apex 6 Pro play the low part of the sound itself. You feel a deep sound, and a high beep is filtered out.
+A Steam Controller 2026 and a Flydigi Apex 6 Pro play the low part of the sound itself. You feel a deep sound, and a high beep is filtered out.
 
 ---
 
@@ -270,7 +279,7 @@ A [shared profile](../guides/profiles.md) carries the packages its macros use. I
 
 ## What has been tried
 
-The computer's sound, the mirror, macro sounds, haptics, the jack and the three sound lines have run on a Raspberry Pi 400 with stand-ins, programs that send and take what the real controllers are documented to. A Linux system stood in for the computer. No Windows PC has played sound to a Pi over the cable yet, and nobody has heard a Pi on a real controller, a display or a real sound card. The sound of a DualShock 4 on USB has not been tried at all.
+The computer's sound, the mirror, macro sounds, haptics, the jack and the three sound lines have run on a Raspberry Pi 400 with stand-ins, programs that send and take what the real controllers are documented to. A Linux system stood in for the computer. No Windows PC has played sound to a Pi over the cable yet, and nobody has heard a Pi on a real controller, a display or a real sound card. The sound of a DualShock 4 on USB has not been tried at all, and neither has the stream to a Steam Controller 2026 over Bluetooth.
 
 ---
 
@@ -284,4 +293,4 @@ The computer's sound, the mirror, macro sounds, haptics, the jack and the three 
 
 ---
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

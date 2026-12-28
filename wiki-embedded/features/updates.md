@@ -16,7 +16,7 @@
 
 The card **Updates** is in **Settings**, at the end of the group **General**. Its first row says which version runs and what the last check found. **About** says the same under PadForge's name and has the buttons **Check for Updates** and **Release Notes**.
 
-![The card Updates in Settings. Its first row says that PadForge 7.0.1 is available, with the buttons Check Now, Release Notes and Install and Restart, and three switches are under it](../images/updates-card.webp)
+![The card Updates in Settings. Its first row says that PadForge 7.1.0 is available, with the buttons Check Now, Release Notes and Install and Restart, and three switches are under it](../images/updates-card.webp)
 
 ---
 
@@ -58,7 +58,7 @@ When one of these checks finds a new version, the message line at the lower left
 
 ### Installing at the next start
 
-With **Install Updates Automatically** on, the card says *PadForge 7.0.1 is downloaded and installs the next time PadForge starts.* That is the next time the Pi gets power. It then installs the update first and needs no network for it. The controllers work once the new version runs, so they come later than usual that time.
+With **Install Updates Automatically** on, the card says *PadForge 7.1.0 is downloaded and installs the next time PadForge starts.* That is the next time the Pi gets power. It then installs the update first and needs no network for it. The controllers work once the new version runs, so they come later than usual that time.
 
 To drop an update that waits, turn one of the two automatic switches off.
 
@@ -136,7 +136,7 @@ A check asks `api.github.com`, and the file comes from `github.com` and its down
 | Message | What it means |
 |---|---|
 | *PadForge 7.0.0 (r3690@c4a1b2d) is up to date.* | There is nothing newer. |
-| *PadForge 7.0.1 is available.* | There is a newer release. |
+| *PadForge 7.1.0 is available.* | There is a newer release. |
 | *Downloading the update: 42%* | The file is on its way. |
 | *Installing the update. PadForge restarts when it is done, and then this page comes back by itself.* | The file is there, and the installation runs. Leave the Pi plugged in. |
 | *Could not check for updates:* and a reason | GitHub did not answer, or answered with an error. See whether the Pi's network has internet, and press **Check Now** again. |
@@ -147,7 +147,7 @@ A check asks `api.github.com`, and the file comes from `github.com` and its down
 | *PadForge could not install the update: The download is a different build from the one this update names.* | The version was being replaced on GitHub. Press **Check Now** and install it then. |
 | *PadForge could not install the update: This device’s storage is full.* | There is no room on the card for the update. Over SSH you can make some, or [write a larger card](../guides/moving-and-recovery.md#a-new-card-with-the-old-settings). |
 | *PadForge could not install the update:* and another reason | The version you have goes on running. |
-| *The update to PadForge 7.0.1 did not finish installing. Install it from Settings to try again.* | The power went, or the installer ended with an error. The old version runs. |
+| *The update to PadForge 7.1.0 did not finish installing. Install it from Settings to try again.* | The power went, or the installer ended with an error. The old version runs. |
 
 What the last installation did is in a file on the Pi, which you can read over SSH:
 
@@ -171,4 +171,4 @@ Two updates have gone through on a Raspberry Pi 400, both from an address made f
 - [Troubleshooting](../troubleshooting.md#the-page-does-not-come-back-after-an-update): when the page does not come back.
 - [Updates and Recovery Internals](../reference/updates-internals.md): each step of a check, a download and an installation.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

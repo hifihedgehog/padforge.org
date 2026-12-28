@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4279,7 +4279,7 @@
 <h3 id="the-rate-of-the-input-loop">The rate of the input loop<a class="headerlink" href="#the-rate-of-the-input-loop" title="Permanent link">¶</a></h3>
 <p>With no rate saved, PadForge measures how long a pass takes when its engine starts. It then picks the fastest of its levels, 1,000 passes a second at most, that stays within a budget. On a PC the budget is 0.5 percent of the whole processor, since games run beside it. On the Pi it is half of one core (<code>tools/<wbr/>box/<wbr/>model/<wbr/>BoxRatePick.cs</code>). A rate that you set yourself can be anything from 60 to 10,000.</p>
 <h3 id="priorities">Priorities<a class="headerlink" href="#priorities" title="Permanent link">¶</a></h3>
-<p>PadForge gives some of its threads a higher priority, which .NET ignores on Linux. So the Windows layer does it: a thread that calls Windows’ <code>timeBeginPeriod</code> gets the real-time class <code>SCHED_FIFO</code> with priority 10 from <code>libwinshim.so</code>. These are the input loop and the threads that time sound and vibration for controllers. The bridge’s threads for sound have priority 20. <code>LimitRTPRIO=20</code> in <code>padforge-embedded.<wbr/>service</code> allows both.</p>
+<p>PadForge gives some of its threads a higher priority, which .NET ignores on Linux. So the Windows layer does it: a thread that calls Windows’ <code>timeBeginPeriod</code> or <code>Av<wbr/>Set<wbr/>Mm<wbr/>Thread<wbr/>Characteristics</code> gets the real-time class <code>SCHED_FIFO</code> with priority 10 from <code>libwinshim.so</code>. These are the input loop and the threads that time sound and vibration for controllers. The bridge’s threads for sound have priority 20. <code>LimitRTPRIO=20</code> in <code>padforge-embedded.<wbr/>service</code> allows both.</p>
 <h3 id="what-belongs-to-the-model-thread">What belongs to the model thread<a class="headerlink" href="#what-belongs-to-the-model-thread" title="Permanent link">¶</a></h3>
 <p>PadForge’s view models and dialogs belong to the model thread, as they belong to the window’s thread on Windows. Work from any other thread goes into its queue: PadForge’s through WPF’s <code>Dispatcher</code>, whose stand-in is in <code>WpfShims.cs</code>, and the Pi’s own through <code>BoxCore.Post</code>. The queue runs in the order in which the work came. A dialog that waits for an answer goes on running the queue meanwhile, so every open page keeps getting its changes.</p>
 <p>The model thread never waits for a browser. What it has for a page goes into a queue for that page, and a page whose queue is full is cut off and connects again.</p>
@@ -4466,7 +4466,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
 
                 
               </article>
@@ -4549,12 +4549,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

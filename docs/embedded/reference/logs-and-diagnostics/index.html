@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4136,7 +4136,7 @@
 </tbody>
 </table></div>
 <p><code>-b</code> means since the last start of the Pi. <code>-o cat</code> leaves out what the journal puts in front of each line. <a href="../services-and-rights/#the-units">Services and Rights</a> says what each unit runs.</p>
-<p>To pass a log on, write it into a file. Read the file first, because it can hold your Pi’s name, the public address of your network, the serial numbers of your controllers and the phrases that voice macros heard.</p>
+<p>To pass a log on, write it into a file. Read the file first, because it can hold your Pi’s name, the public address of your network and the phrases that voice macros heard.</p>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>journalctl<span class="w"> </span>-b<span class="w"> </span>-u<span class="w"> </span>padforge-embedded<span class="w"> </span>&gt;<span class="w"> </span>padforge.log
 </code></pre></div>
 <p>This writes it on the Pi. To bring it to your own computer, type <code>scp USER@NAME.<wbr/>local:<wbr/>padforge.log .</code> there.</p>
@@ -4246,10 +4246,11 @@ a page asked for a new access code. Sockets of other pages closed: 1
 <li>The names and passwords of networks. The setup helper writes <code>joining the chosen network</code>.</li>
 <li>What a page sends. A slow message stands there with its command and its size.</li>
 <li>PadForge’s lines about pairing a Wii controller, because they hold the address of every Bluetooth device nearby.</li>
-<li>The serial number of a controller whose Bluetooth link PadForge ends. The line has <code>serial=(left out)</code>.</li>
-<li>Lines that would fill the card: each press of a button, the counts of a microphone, of a controller’s sound and of a game’s effects, and what goes beyond 20 lines a minute about controllers in a browser.</li>
+<li>The serial numbers and Bluetooth addresses of controllers. <code>(left out)</code> stands in their place.</li>
+<li>Lines that would fill the card: each press of a button, and the counts of a microphone, of a controller’s sound and of a game’s effects.</li>
+<li>What comes too often. PadForge’s own lines are counted by kind, and their first two words tell the kind. Each kind has 200 places and gets one back every 10 minutes. <code>[59 more like it before]</code> at the end of a line counts the ones that found no place.</li>
 </ul>
-<p>PadForge’s memory holds the last three kinds all the same. A recording and a snapshot put <a href="#what-is-replaced">stand-ins</a> in place of the addresses and serial numbers in them, and <code>crash.log</code> has them as they are. Other services write their own lines into the same journal. Pass on the log of one unit, not the whole journal.</p>
+<p>PadForge’s memory holds the last four kinds all the same. A recording and a snapshot put <a href="#what-is-replaced">stand-ins</a> in place of the addresses and serial numbers in them, and <code>crash.log</code> has them as they are. Other services write their own lines into the same journal. Pass on the log of one unit, not the whole journal.</p>
 <h2 id="padforges-own-lines">PadForge’s own lines<a class="headerlink" href="#padforges-own-lines" title="Permanent link">¶</a></h2>
 <p>PadForge’s engine writes a line when something comes, goes or fails. The newest 4,000 stay in memory. SDL’s lines are among them, down to its level for debugging, as <code>SDL [category/priority]</code> and the text.</p>
 <p>On the Pi they go to the journal as well, with <code>DIAG</code> in front. They call a virtual controller a slot and count from 0.</p>
@@ -4263,7 +4264,7 @@ a page asked for a new access code. Sockets of other pages closed: 1
 <tbody>
 <tr>
 <td><code>HEARTBEAT</code></td>
-<td><a href="#the-heartbeat">The input loop</a>, every 10 seconds</td>
+<td><a href="#the-heartbeat">The input loop</a>, every 10 seconds for half an hour, and then every 10 minutes</td>
 </tr>
 <tr>
 <td><code>STALL</code>, <code>DEV +</code>, <code>DEV -</code>, <code>MAPPINGS</code></td>
@@ -4316,7 +4317,7 @@ a page asked for a new access code. Sockets of other pages closed: 1
 <p>PadForge on a PC has a switch for such a file, <strong>Keep a Diagnostics Log</strong>. The Pi’s page has none, and a settings file from a PC does not turn it on.</p>
 <h2 id="how-padforge-measures-itself">How PadForge measures itself<a class="headerlink" href="#how-padforge-measures-itself" title="Permanent link">¶</a></h2>
 <h3 id="the-heartbeat">The heartbeat<a class="headerlink" href="#the-heartbeat" title="Permanent link">¶</a></h3>
-<p>Every 10 seconds the input loop writes one line, whatever it is doing. If the line is there, the loop runs and the log works. Then a time without other lines means that nothing happened. This is its form, with dots in place of the figures:</p>
+<p>Every 10 seconds the input loop makes one line, whatever it is doing. The journal gets all of them for about half an hour, and then one every 10 minutes. If the line is there, the loop runs and the log works. Then a time without other lines means that nothing happened. This is its form, with dots in place of the figures:</p>
 <div class="language-text highlight"><pre><span></span><code>DIAG HEARTBEAT poll hz=.. idle=0 cycle=..ms load passes=../s sleeps=../s work=..us longest=..us late=..us latest=..us gc=../../.. pause=..ms line=..us thread=..% alloc=..B Sdl=.. Sweep=.. Read=.. Engage=.. Map=.. Macros=.. Motion=.. Virtual=.. Output=.. quiet=on skipped=../..
 </code></pre></div>
 <div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
@@ -4766,7 +4767,7 @@ sudo<span class="w"> </span>python3<span class="w"> </span>stackcollect.py<span 
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
 
                 
               </article>
@@ -4849,12 +4850,12 @@ sudo<span class="w"> </span>python3<span class="w"> </span>stackcollect.py<span 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

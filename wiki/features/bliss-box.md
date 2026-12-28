@@ -80,6 +80,8 @@ Each controller follows SDL's own mapping for its console's pad where SDL has on
 
 Sticks and the D-pad land on the virtual controller's sticks and D-pad, and Start on Start, wherever a controller has them. A controller with named inputs that no source places gets no default mapping: the Atari 5200 controller, the paddle and dial controllers, the Bally Astrocade controller, the Pippin, CD-i and FM Towns pads, the PC gameport joystick, the Virtual Boy and the XE-1 AP. Neither does a controller without named inputs, which includes every controller on a 2.x adapter. On a GPA the Neo Geo pad's four buttons stay unmapped, since DeviceBuddy leaves them unlabeled.
 
+A mapping you cleared stays cleared when you change the preset while the port is empty. PadForge goes by the controller it last mapped there.
+
 The N64 follows SDL's mapping exactly. Its C buttons do not form a right stick, and C-Right lands on Misc 2, which only the Switch 2 Pro's C button and the 18th button of a numbered Extended layout take. Bind them yourself if a game wants them elsewhere.
 
 A port assigned while it is empty, unplugged or holding a controller with no default mapping gets its default mapping once PadForge can place its controls: with the switch on, when the adapter reports a controller that has a default mapping, and with the switch off, when the port connects. Until then the slot shows nothing from the port. A row you set, record or clear in the meantime keeps what you gave it, and the rest fill in. **Clear All** on the Base layer, **Paste** and **Copy From…** on the slot, and turning on **Force Raw Joystick Mode (Bypass Gamepad Remapping)** for the port cancel the pending mapping. A change to a **DualShock 3 (SIXAXIS)** preset, plain or **Full**, while the port's DualShock 2 is unplugged fills its pressure rows the same way once it is back.
@@ -200,4 +202,4 @@ If the adapter refuses its own picture back, PadForge leaves the player number a
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

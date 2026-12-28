@@ -91,7 +91,7 @@ With more than one row picked, the panel has one card for all of them.
 
 The panel begins with a picture of the device, gray while it is not connected, and its name and type. For some devices a line says more, for example which controller is in a port of a [Bliss-Box](bliss-box.md) or whether [Twitch Chat](twitch-chat.md) is being read.
 
-**Test Rumble** makes the controller rumble, so that you can tell which of two you have in your hand. A device without rumble has no such button.
+**Test Rumble** makes the controller rumble, so that you can tell which of two you have in your hand. A device without rumble has no such button. Some wheels, and Fanatec's pedals, have it only while a virtual controller uses them.
 
 ### Used By
 
@@ -442,6 +442,8 @@ It is saved for this controller. The switch shows only for gamepads. Joysticks a
 ### What changes
 
 - **Test Inputs** follows at once. The numbers of buttons and axes start at 0 and can differ from the ones in [Buttons](#buttons).
+- The lists of inputs, the macros, the profile shortcuts and a linked PC call the inputs by these numbers, such as **Button 4** and **Axis 2**.
+- What you picked under **(Any Device)** reads nothing from this controller any more. Pick those inputs again under the controller's own name.
 - The mappings that you have now were made for the old numbers. Record them again with [Map All](mappings.md#3-map-all).
 - A new assignment gets no mappings by itself.
 
@@ -507,4 +509,4 @@ On a Raspberry Pi 400, a DualSense on its cable and over Bluetooth, and an Xbox 
 
 ---
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

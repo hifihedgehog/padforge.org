@@ -60,11 +60,11 @@ Select a DualSense, Bluetooth DualShock 4 or Microphone row on the Devices page,
 
 ## Limitations, stated plainly
 
-- The recognition model is English (en-US). A phrase in another language, or one with a word that the model does not know, would never fire, so **Register** turns it down. A phrase from before PadForge 7.0.0 was not checked. If one never lights, remove it and type it again.
+- The recognition model is English (en-US). A phrase in another language, or one with a word that the model does not know, would never fire, so **Register** turns it down. A phrase from before PadForge 7.0.0 was not checked. Once the speech model is loaded, the row of a phrase that is never heard says so. Remove it and type it again.
 - A recognition is a single 175 ms press. Drawing a word out does not hold the button.
 - On the full DualSense or DualShock 4 profile, the virtual device's headset microphone carries the phrases, and the pad does not double-listen beside it.
 - The first time you type a phrase, or voice macros are on with one registered, PadForge unpacks the model from inside itself, which takes a few seconds. A phrase you register in those seconds is not checked. Until it finishes, recognition falls back to the Windows speech engine, which is markedly worse at single words. Nothing is downloaded, so this works on a machine that has never been online. If the Vosk library itself will not load, recognition stays on the Windows speech engine for that run, and the diagnostics log says why.
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

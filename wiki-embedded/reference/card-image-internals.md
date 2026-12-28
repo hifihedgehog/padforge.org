@@ -164,7 +164,7 @@ Raspberry Pi Imager offers its settings only for an image whose entry says how t
   ]},
   "os_list": [{
     "name": "PadForge Embedded",
-    "url": "https://github.com/hifihedgehog/PadForge-Embedded/releases/download/v7.0.0/padforge-embedded.img.zst",
+    "url": "https://github.com/hifihedgehog/PadForge-Embedded/releases/download/v7.1.0/padforge-embedded.img.zst",
     "extract_size": 9135194112,
     "init_format": "rpi-preseed",
     "devices": ["pi5-64bit", "pi4-64bit"],
@@ -349,4 +349,4 @@ Two Raspberry Pi 400s have started from cards with an image built this way. On c
 
 ---
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

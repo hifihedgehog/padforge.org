@@ -100,7 +100,7 @@ The registry is the voice phrase registry's shape: a static list, a stable butto
 
 `Check` returns a `WordProblem`: `Empty`, `TooLong`, `Characters` (not a letter first, or a character that is not a letter or digit), `EndsInTime` (the parser's time pattern matches the end) or `Reserved`. `Add` takes the lowest free button and never changes it. `LoadRegistry(null)` registers the usual words at buttons 1 to 16, and the list starts with them before any load, so a first run with no `PadForge.xml` saves them too. An empty saved list stays empty, because the streamer removed them. A saved entry with a bad, out-of-range or taken button gets the lowest free one.
 
-`Remove` raises `ButtonFreed`, which `InputService.OnChatWordFreed` turns into `FreedButtonCleanup.ForChatWord` on the UI thread. That clears every mapping that reads the button on the row: pad settings, saved profiles, the default profile's pending snapshot, global and per-pad macros, and the output-surface mappings. `RegistryChanged` makes `InputService.OnChatCommandRegistryChanged` re-derive the row's objects (`RefreshChatObjects`), refresh the Devices preview and the mapping pickers, and save.
+`Remove` raises `ButtonFreed`, which `SettingsService.OnChatWordFreed` turns into `FreedButtonCleanup.ForChatWord` on the UI thread, with the engine stopped too. That clears every mapping that reads the button on the row: pad settings, saved profiles, the default profile's pending snapshot, global and per-pad macros, and the output-surface mappings. `RegistryChanged` makes `InputService.OnChatCommandRegistryChanged` re-derive the row's objects (`RefreshChatObjects`), refresh the Devices preview and the mapping pickers, and save.
 
 ## ChatGamepadPlacement
 
@@ -197,4 +197,4 @@ The web controller's landing page and controller pages send the viewer's name (`
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

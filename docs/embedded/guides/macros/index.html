@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -5981,6 +5981,7 @@
 <p>On a PlayStation virtual controller the two buttons are called Cross and Circle.</p>
 <p>Your game no longer gets the left shoulder button itself, because a new macro hides its trigger. <a href="#consume-trigger-buttons">Turn that off</a> under <strong>More</strong> if the game should see it too.</p>
 <p><strong>Enabled</strong> at the top turns a macro off without deleting it. A macro that you turn off stops at once, and its toggles and held axes let go. The macros of a virtual controller that is turned off rest too, except one with a step that can turn a controller on again.</p>
+<p>What a macro holds ends with the macro: a rumble, a trigger effect, the color of a light, key colors, or a gyro that it turned on or off. That is when you turn its controller off or delete it, when you delete the macro, and when another profile brings its own macros. After a change of profile or a deleted macro, one with a set time runs it out.</p>
 <h2 id="manage-macros">Manage macros<a class="headerlink" href="#manage-macros" title="Permanent link">¶</a></h2>
 <p>The commands are in two menus behind three dots (<strong>More</strong>). One stands beside <strong>Macros</strong>, over the list. The other stands at the top of the open macro.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="3" style='--c2:"Menu"'>
@@ -6076,7 +6077,7 @@
 </ol>
 <p>PadForge keeps what you held last. If you let go of two buttons one after the other, only the second one stays in the trigger. With a stick or a trigger of an assigned device in the combination, hold the buttons until recording has ended. Otherwise only the stick or trigger stays. Look at the inputs under <strong>When</strong> and record again if one is missing.</p>
 <p><strong>Record</strong> catches buttons, keys, D-pads, sticks, triggers, analog keys and spoken phrases. Everything else comes from <a href="#gesture-triggers">the list</a>.</p>
-<p>A new recording replaces the old trigger, even when you press nothing. Only gestures that you picked from the list stay.</p>
+<p>A new recording replaces the old trigger. Only gestures that you picked from the list stay. If you press nothing, the old trigger stays as it was.</p>
 <h3 id="trigger-input-types">Trigger input types<a class="headerlink" href="#trigger-input-types" title="Permanent link">¶</a></h3>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
@@ -6099,7 +6100,7 @@
 <td>Like a button. It counts on a diagonal too.</td>
 </tr>
 <tr>
-<td>Stick or trigger of an assigned device</td>
+<td>Stick, trigger, pedal or slider of an assigned device</td>
 <td>Past its <strong>Deadzone</strong>, as the settings below say.</td>
 </tr>
 <tr>
@@ -6143,7 +6144,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Record</strong> sets them for you. A stick gets <strong>Half</strong>, and <strong>Invert</strong> for one of its two sides. A trigger gets neither. An axis that you pick from the list gets the same, but without <strong>Invert</strong>. Turn that on if a stick should count toward its other side. Leave <strong>Half</strong> on for a stick. It rests in the middle of its whole travel, so without <strong>Half</strong> it can count before you push it.</p>
+<p><strong>Record</strong> sets them for you. A stick gets <strong>Half</strong>, and <strong>Invert</strong> for one of its two sides. A trigger gets neither. An axis that you pick from the list gets the same, but without <strong>Invert</strong>. Turn that on if a stick should count toward its other side. Leave <strong>Half</strong> on for a stick. It rests in the middle of its whole travel, so without <strong>Half</strong> it can count before you push it. A pedal from the list counts from the end where it is when you pick it, so keep your foot off it then. A mouse wheel from the list gets <strong>Half</strong> too and counts at one notch away from you, or toward you with <strong>Invert</strong>.</p>
 <h3 id="axis-threshold">Axis threshold<a class="headerlink" href="#axis-threshold" title="Permanent link">¶</a></h3>
 <p>For an axis of the <strong>Virtual Controller</strong>, two rows appear under <strong>More</strong>:</p>
 <ul>
@@ -6155,6 +6156,7 @@
 <p><strong>Add from List</strong> adds an input without recording it. The list is grouped by device and has everything that can fire a macro:</p>
 <ul>
 <li>buttons, the four directions of a D-pad, sticks, triggers and stick rings</li>
+<li>every other axis and slider of a device, such as the throttle and the rudder of a flight stick</li>
 <li>touchpad clicks, fingers, their pressure and rings, and gestures</li>
 <li>gyro axes and touch sensors</li>
 <li>mouse gestures</li>
@@ -6344,7 +6346,7 @@
 </tr>
 <tr>
 <td><strong>Toggle</strong></td>
-<td>One press starts them, and the next one stops them. They repeat at the <strong>Interval</strong> in between.</td>
+<td>One press starts them, and the next one stops them. They repeat at the <strong>Interval</strong> in between. With a <a href="#combo-break"><strong>Combo Break</strong></a>, the next press goes on behind the break, and the press after the last part stops them.</td>
 </tr>
 <tr>
 <td><strong>Turbo</strong></td>
@@ -6598,6 +6600,7 @@
 <p>Waits for the <strong>Duration</strong>, 0 ms or more, 50 in a new step.</p>
 <h3 id="combo-break">Combo Break<a class="headerlink" href="#combo-break" title="Permanent link">¶</a></h3>
 <p>The macro stops here and goes on with the next step at the next press. A held trigger has to be let go first. With several breaks you press through a combination one part at a time.</p>
+<p>Each part belongs to its own press. A step that lasts, such as <strong>Mouse Move</strong>, ends with its part. A macro that repeats repeats the part that the last press went on with.</p>
 <h3 id="cycle-tap-list">Cycle Tap List<a class="headerlink" href="#cycle-tap-list" title="Permanent link">¶</a></h3>
 <p>Each fire sends the next entry of <strong>Steps</strong>. With <strong>Wrap</strong>, which a new step has turned on, the list begins again after the last entry. Without it, nothing more is sent.</p>
 <p>Entries are separated by commas, and the parts of one entry are joined by <code>+</code>:</p>
@@ -6649,7 +6652,7 @@
 <h3 id="stop-trigger-vibration">Stop Trigger Vibration<a class="headerlink" href="#stop-trigger-vibration" title="Permanent link">¶</a></h3>
 <p>Ends what <strong>Rumble Trigger Override</strong> started.</p>
 <h3 id="adaptive-trigger-effect">Adaptive Trigger Effect<a class="headerlink" href="#adaptive-trigger-effect" title="Permanent link">¶</a></h3>
-<p>Puts an effect on the triggers of every DualSense, DualSense Edge and Flydigi Apex that is assigned to this virtual controller.</p>
+<p>Puts an effect on the triggers of every DualSense, DualSense Edge and Flydigi Apex that is assigned to this virtual controller. A Steam Controller of 2026 plays it in its grips.</p>
 <ul>
 <li><strong>Trigger</strong>: <strong>Right (R2)</strong>, <strong>Left (L2)</strong> or <strong>Both (L2 and R2)</strong>. A new step has the right one.</li>
 <li><strong>Effect</strong>: one from the table. A new step has <strong>Feedback</strong>. The settings of the effect stand under it.</li>
@@ -6776,7 +6779,7 @@
 <li><strong>Volume</strong>: 0 to 100%, 100% in a new step. It counts on top of the controller’s own volume.</li>
 <li><strong>Loop Until Stopped</strong>: repeats the sound until <strong>Stop Sounds</strong>.</li>
 </ul>
-<p>In a <strong>While Held</strong> or a <strong>Turbo</strong> macro the loop ends when you let go of the button, and in a <strong>Toggle</strong> macro at the second press. With <strong>On Press</strong>, set the repeat <strong>Mode</strong> to <strong>Until Release</strong> to end it that way. A loop also ends when you turn its macro off or delete it, with <a href="../../features/controller-audio/#test-stop-and-reset"><strong>Stop All Sounds</strong></a> and with a change of profile.</p>
+<p>In a <strong>While Held</strong> or a <strong>Turbo</strong> macro the loop ends when you let go of the button, and in a <strong>Toggle</strong> macro at the second press. With <strong>On Press</strong>, set the repeat <strong>Mode</strong> to <strong>Until Release</strong> to end it that way. A loop also ends when you turn its macro off, delete it or give it another fire mode, with <a href="../../features/controller-audio/#test-stop-and-reset"><strong>Stop All Sounds</strong></a>, with a change of profile, and once no virtual controller is left.</p>
 <p>Play a sound without the loop from <strong>On Press</strong>. A <strong>While Held</strong> macro would start it again in every round, over the sounds that still play.</p>
 <p>The sound plays on every assigned controller that can play one. A controller with haptics in place of a speaker, such as a Switch controller, plays it as a tone. When no assigned controller can play sound, it comes from the Pi’s own sound output. A sound runs for up to 5 minutes and 49 seconds. See <a href="../../features/controller-audio/#macro-sounds">Macro sounds</a>.</p>
 <p><strong>Stop Sounds</strong> ends every macro sound of this virtual controller.</p>
@@ -6784,7 +6787,7 @@
 <p>Moves the headphone volume by 10 points per fire, from 0 to 100, on every controller assigned to this virtual controller. It is the same value as <strong>Headphone Volume</strong> on the controller’s page.</p>
 <h3 id="set-gyro-engaged">Set Gyro Engaged<a class="headerlink" href="#set-gyro-engaged" title="Permanent link">¶</a></h3>
 <p>Turns gyro aiming on or off. <strong>Mode</strong> is <strong>Toggle</strong>, which a new step has, <strong>On</strong> or <strong>Off</strong>.</p>
-<p>The step works beside the <a href="../gyro/#aim-engage-button"><strong>Aim Engage Button</strong></a>, and either of the two can turn the gyro on. Without such a button the gyro is on until this step first runs, and from then on the step decides, so <strong>Toggle</strong> turns it off first. The other <a href="../gyro/#engage-gates">gates of the gyro</a> still count. A change of profile turns off what the step has turned on. Without an <strong>Aim Engage Button</strong> it turns the gyro on again, and so does a restart.</p>
+<p>The step works beside the <a href="../gyro/#aim-engage-button"><strong>Aim Engage Button</strong></a>, and either of the two can turn the gyro on. Without such a button the gyro is on until this step first runs, and from then on the step decides, so <strong>Toggle</strong> turns it off first. The other <a href="../gyro/#engage-gates">gates of the gyro</a> still count. A change of profile turns off what the step has turned on. Without an <strong>Aim Engage Button</strong> it turns the gyro on again, and so does a restart. The same happens once no macro with this step is turned on.</p>
 <h3 id="gyro-recenter">Gyro Recenter<a class="headerlink" href="#gyro-recenter" title="Permanent link">¶</a></h3>
 <p>Starts the gyro anew. The way you hold the controller now becomes the center of <strong>Motion Lean</strong>, <strong>Gyro Lean</strong> and <strong>Gyro Tilt</strong>. What <strong>Motion Pitch</strong>, <strong>Motion Yaw</strong> and <strong>Motion Roll</strong> have turned goes back to level.</p>
 <h3 id="switch-layer">Switch Layer<a class="headerlink" href="#switch-layer" title="Permanent link">¶</a></h3>
@@ -6852,7 +6855,7 @@
 <p><strong>Mouse Move</strong> and <strong>Mouse Scroll</strong> have a choice <strong>Axis From</strong>:</p>
 <ul>
 <li><strong>Virtual Controller</strong>, which a new step has, is what the virtual controller sends, after your dead zones and curves.</li>
-<li><strong>Assigned Devices</strong> is one axis of one device, before them. The pointer then moves sideways only, whichever axis you pick. A stick axis moves it both ways. A trigger moves it one way, from nothing at rest to full speed all the way down.</li>
+<li><strong>Assigned Devices</strong> is one axis of one device, before them. The pointer then moves sideways only, whichever axis you pick. A stick axis moves it both ways. A trigger moves it one way, from nothing at rest to full speed all the way down. So does a pedal, from the end where it is when you pick it. With a step from PadForge 7.0.0, the pointer can move while nobody touches the pedal. Pick the axis again then.</li>
 </ul>
 <h2 id="macros-from-a-pc">Macros from a PC<a class="headerlink" href="#macros-from-a-pc" title="Permanent link">¶</a></h2>
 <p>A profile from PadForge on Windows brings its macros along. The Pi keeps every step, so the profile still works on the PC. These parts do not work on the Pi:</p>
@@ -6986,7 +6989,7 @@
 <ul>
 <li>Macros run on the Pi alone. They cannot see which program or window your computer shows.</li>
 <li>On an Extended controller whose buttons have numbers, and on the presets for the Switch Pro Controller, the Steam Deck and the Steam Controller of 2015, macros cannot press the D-pad. As a trigger it works there too.</li>
-<li>A trigger takes the six stick and trigger axes of a device. To use another axis or a slider, map it to the virtual controller and set <strong>Source</strong> to <strong>Virtual Controller</strong>.</li>
+<li><strong>Record</strong> takes six axes of a device for a trigger, those of a gamepad’s sticks and triggers. Pick any other axis or slider with <strong>Add from List</strong>.</li>
 </ul>
 <h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
 <p>The triggers, modes and steps on this page have run on a Raspberry Pi 400, with programs in place of the controllers, keyboards and mice. Keys, text, clicks and pointer moves have gone over USB to the Pi’s own Linux alone, which stood in for a computer, and text came out right with the US, United Kingdom, French, German, Spanish and Russian layouts. The steps for the display have run with no display connected, so nobody has seen what they show. <strong>Disconnect Controller</strong> has not ended the link of a real controller yet.</p>
@@ -7017,7 +7020,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
 
                 
               </article>
@@ -7100,12 +7103,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

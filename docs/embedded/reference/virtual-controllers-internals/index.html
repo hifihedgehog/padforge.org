@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4388,6 +4388,7 @@
 <li>Endpoint <code>0x81</code> carries input. Endpoint <code>0x01</code> is there when the report descriptor has an output report. Both are interrupt endpoints with a period of 1 ms, and as large as the longest report.</li>
 </ul>
 <p>The configuration is 34 bytes long, or 41 with the second endpoint.</p>
+<p>Three presets name values of the real controller instead: <strong>Nintendo Switch Joy-Con Charging Grip</strong>, <strong>N64 Controller (Nintendo Switch Online) (USB)</strong> and <strong>SNES Controller (Nintendo Switch Online) (USB)</strong>. Their endpoints have a period of 8 ms, and their configuration says that the controller can wake the computer. The N64 controller has its output endpoint at <code>0x02</code>.</p>
 <h3 id="the-wired-xbox-360-controller">The wired Xbox 360 controller<a class="headerlink" href="#the-wired-xbox-360-controller" title="Permanent link">¶</a></h3>
 <div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--short pf-table--rows" data-long="" style='--c2:"Class";--c3:"Endpoints, address/bInterval";--c4:"On the real controller"'>
 <thead>
@@ -4673,9 +4674,9 @@
 <td>Motors and the light bar</td>
 </tr>
 <tr>
-<td>Nintendo Switch Pro</td>
+<td>Nintendo Switch Pro, the N64 and Joy-Con presets</td>
 <td>Rumble in the reports <code>0x01</code> and <code>0x10</code></td>
-<td>Both motors</td>
+<td>Both motors, or the one that an N64 controller or a single Joy-Con has</td>
 </tr>
 <tr>
 <td>DualShock 3, <strong>Nintendo Switch 2 Pro Controller: Full</strong>, <strong>SInput Gamepad</strong>, <strong>Joypad-OS Steam Input Gamepad</strong>, <strong>Steam Deck Controller (Composite)</strong></td>
@@ -4745,6 +4746,7 @@
 </table></div>
 <p>PadForge reads a report only at its full length, and drops one from a Bluetooth preset whose checksum is wrong. The motor levels count when their flags are set. Without those flags the report ends the rumble on a DualSense, and it changes nothing on a DualShock 4.</p>
 <p>The report also goes to every real DualSense on the slot, with the trigger effects as the game wrote them. PadForge takes the color of the light bar out of it for a real DualShock 4 on the slot, and for the slot’s keyboards, mice and other lit devices. The color that a game sends to a virtual DualShock 4 goes to those lit devices alone, and to no PlayStation controller.</p>
+<p>The controller’s own report <code>0x01</code> tells the game what its triggers do. Byte 48 holds the number of the effect that runs on each trigger: 1 for resistance, 2 for a weapon, 3 for vibration. The upper halves of bytes 42 and 43 say how far the pull has come in it, 42 for the right trigger and 43 for the left one. PadForge leaves these bytes at zero unless a real DualSense drives the controller, and HIDMaestro then fills them in (<code>TriggerEffects.cs</code>). In the presets for Bluetooth they stay zero.</p>
 <p>A game asks a DualSense or a DualShock 4 for more than its buttons. HIDMaestro answers from a model file. For a DualSense these are the calibration of the motion sensors (<code>0x05</code>), a Bluetooth address that ends in the port number (<code>0x09</code>) and the firmware’s version (<code>0x20</code>). A DualShock 4 has the same three under <code>0x02</code>, <code>0x12</code> and <code>0xA3</code>.</p>
 <h3 id="force-feedback">Force feedback<a class="headerlink" href="#force-feedback" title="Permanent link">¶</a></h3>
 <p>A preset has force feedback when its report descriptor holds HID’s block for it. <strong>Custom</strong> and <strong>SideWinder Force Feedback 2 Joystick</strong> have one, and the switch <strong>Force Feedback</strong> under <a href="#extended">Extended</a> adds it to others. HIDMaestro’s device gives out the places for the effects, 16 at once, and PadForge plays them.</p>
@@ -4851,7 +4853,7 @@
 <p>Your computer takes the first three for a USB sound card. Channels 1 and 2 are the speaker, and channels 3 and 4 drive the two vibration motors. The sound endpoints are there only while your computer plays or records.</p>
 <p>The DualSense Edge has the same card. <strong>DualShock 4 v2 (CUH-ZCT2): Full</strong> has 32,000 Hz stereo for a headset and a microphone with 16,000 Hz and one channel. <a href="../sound-internals/">Sound Internals</a> says where the sound goes and where it comes from.</p>
 <h2 id="extended">Extended<a class="headerlink" href="#extended" title="Permanent link">¶</a></h2>
-<p>With <strong>Customize</strong> on, you can change a preset of Extended: <strong>Product String</strong>, <strong>VID</strong>, <strong>PID</strong>, the number of <strong>Sticks</strong>, <strong>Triggers</strong>, <strong>POVs</strong> and <strong>Buttons</strong>, and <strong>Force Feedback</strong>. PadForge then builds a new report descriptor in this order: sticks, triggers, POVs, buttons, force feedback. HIDMaestro fills the buttons up to whole bytes, so 11 buttons become 16, of which 5 are never pressed. The widest layout has eight axes, four POVs and 128 buttons in 36 bytes, and one more byte for the report’s ID with force feedback.</p>
+<p>With <strong>Customize</strong> on, you can change a preset of Extended: <strong>Product String</strong>, <strong>VID</strong>, <strong>PID</strong>, the number of <strong>Sticks</strong>, <strong>Triggers</strong>, <strong>POVs</strong> and <strong>Buttons</strong>, and <strong>Force Feedback</strong>. A name, a <strong>VID</strong> or a <strong>PID</strong> leaves the preset’s report descriptor as it is. Once a count or <strong>Force Feedback</strong> differs from the preset’s, PadForge builds a new one in this order: sticks, triggers, POVs, buttons, force feedback. <code>HMaestroProfileCatalog.<wbr/>SendsPlainReport</code> decides that. A controller that 7.0.0 saved with <strong>Customize</strong> on has <code>KeepsPresetReport</code> off and gets a new descriptor every time, until somebody picks a preset or clicks <strong>Reset All</strong>. HIDMaestro fills the buttons up to whole bytes, so 11 buttons become 16, of which 5 are never pressed. The widest layout has eight axes, four POVs and 128 buttons in 36 bytes, and one more byte for the report’s ID with force feedback.</p>
 <p>If a layout cannot be built, PadForge says so and presents the preset without your changes. Five presets keep a report of their own, whatever the numbers say, because PadForge builds it byte by byte: <strong>SInput Gamepad</strong>, <strong>Steam Controller (2026)</strong>, <strong>Steam Controller (Composite)</strong>, <strong>Steam Controller (Wired)</strong> and <strong>Steam Deck Controller (Composite)</strong>.</p>
 <h2 id="keyboard-mouse-and-midi">Keyboard + Mouse and MIDI<a class="headerlink" href="#keyboard-mouse-and-midi" title="Permanent link">¶</a></h2>
 <p>A slot of the type Keyboard + Mouse has two devices. It has one when it is set to <strong>Keyboard Only</strong> or <strong>Mouse Only</strong>, or when the same model is picked for both halves. With nothing picked they are the <strong>HP USB Keyboard</strong> and the <strong>ZOWIE Gaming Mouse</strong>, and they join the cable once something is mapped to a key, a button or a movement. A model that you pick does not wait for a mapping.</p>
@@ -4966,7 +4968,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
 
                 
               </article>
@@ -5049,12 +5051,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

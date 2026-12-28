@@ -115,7 +115,7 @@ To go back, leave the game, exit PadForge from the tray, restore your hiding cho
 
 DS4Windows comes in several forks. Note where yours came from and its exact version, and whether it runs on ViGEm or on the newer VIIPER backend. Back up its profiles, settings and Auto Profiles as its documentation describes. Write down the output type, touchpad mode, gyro mode, special actions, deadzones, trigger curves, HidHide permissions, and any DSU server and port an emulator reads motion from.
 
-For the trial, close the game and exit DS4Windows, plus any separate VIIPER tray program your fork runs. Keep the drivers installed. PadForge's HIDMaestro carries its own usbip-win2 host controller and moves only one it installed itself, so another program's driver keeps its version.
+For the trial, close the game and exit DS4Windows, plus any separate VIIPER tray program your fork runs. Keep the drivers installed. PadForge's HIDMaestro uses version 0.9.8.1 of usbip-win2, the driver that VIIPER uses too, and updates an older one to it when nothing has used the driver since Windows started and no program has it open. VIIPER works with 0.9.8.1 from its own version 0.8.0 on, so update an older VIIPER before you go back to it.
 
 ### Import it
 
@@ -271,4 +271,4 @@ Mark a check "not tested" when you lack the hardware or the game. When a require
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

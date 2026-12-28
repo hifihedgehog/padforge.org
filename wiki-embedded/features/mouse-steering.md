@@ -102,7 +102,7 @@ In a profile from a Windows PC, such a source sends the center, and its **Source
 
 ## A trackball or a spinner
 
-A trackball or a spinner that reports itself as a mouse has all the sources above. If it reports itself as a joystick, pick its numbered axis, such as `Axis 0`, and turn on **Moves Relatively** on its line. The axis then works as Mouse Travel does and has the same settings. Sticks, triggers and pedals have the switch too. Leave it off there.
+A trackball or a spinner that reports itself as a mouse has all the sources above. If it reports itself as a joystick, pick its numbered axis, such as `Axis 0`, and turn on **Moves Relatively** on its line. The axis then works as Mouse Travel does and has the same settings. Sticks, triggers and pedals have the switch too. Leave it off there. For a joystick that a PC shares over [Remote Link](../guides/remote-link.md), the switch shows if that PC has PadForge 7.1.0 or later.
 
 ## Centimeters
 
@@ -119,4 +119,4 @@ All of this has run on a Raspberry Pi with a stand-in, a program that sends what
 - [Steering](../guides/steering.md): steer with a stick or by tilting the controller, and feel the lock.
 - [Wheels](wheel.md): use a real steering wheel.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

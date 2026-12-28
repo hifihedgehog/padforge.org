@@ -261,6 +261,7 @@ This is what the Pi makes of a PC's file:
 | The rows of the **Controller Database** | Rows for Windows are dropped, since the Pi takes only those for Linux |
 | The access code of the **Web Controller** | The Pi makes a new one |
 | A polling rate that PadForge picked | It is dropped, and the Pi picks its own. One that you chose stays. |
+| **Continue Polling When Window Loses Focus**, turned off | It counts as on, since the Pi has no window |
 | The update switches | They count on the Pi too |
 
 A polling rate that another Pi picked stays, because PadForge tells two Pis apart only by their number of processor cores. If the new one is another model, press **Pick again** under the polling rate.
@@ -295,4 +296,4 @@ A Raspberry Pi 400 was reset twelve times in a way that loses all unwritten data
 - [Another network, a lost code](../guides/moving-and-recovery.md): the steps for a new card.
 - [Coming from PadForge on Windows](../guides/from-windows.md): profiles and themes from a PC, on the page.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

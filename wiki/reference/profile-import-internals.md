@@ -78,7 +78,7 @@ Every name the builder and the translators store comes from the string table, so
 
 `ImportInput` is one physical input in PadForge's source grammar. `Control` is the identity a layer overrides: the same physical input carries the same string on every layer (`kb:<vk>`, `ms:<id>`, `ds:<control>`). `Gate` is a second read on the same device, `Band` a bounded read of the same input (below), and `EdgeOnly` marks a moment such as a touch start that only a macro can carry. `ToSource` gives a `MappingSource`, and `ToTriggerEntry` a `MacroItem.TriggerInputEntry`: a named keyboard or mouse button rides the raw-button form the macro editor records, everything else the descriptor form.
 
-`ImportOutput` is one thing the file sends. `HasRow` is false for a key outside the keyboard row engine's closed list (`SteamInputVkTable.IsRowKey`) and for a stick or trigger value below full scale or relative, because a press reads full scale on a stick row whatever its `Sensitivity`. Those ride macros. It lowers to actions with `Tap`, `Down`/`Up`/`Flip` (`ToggleKey`, `ToggleMouseButton`, `ToggleVcButton` with `LatchDirection`, or `AxisSetLatched`/`AxisLatchRelease`/`ToggleVcAxis`), `Pulse` (the repeat-while-held actions), and `Add` (`AxisAdd`). `AxisPayload` uses the Workshop materializer's frames: triggers on 0..32767, stick Y negated.
+`ImportOutput` is one thing the file sends. `HasRow` is false for a key outside the keyboard row engine's closed list (`SteamInputVkTable.IsRowKey`) and for a stick or trigger value below full scale or relative, because a press reads full scale on a stick row whatever its `Sensitivity`. Those ride macros. It lowers to actions with `Tap`, `Down`/`Up`/`Flip` (`ToggleKey`, `ToggleMouseButton`, `ToggleVcButton` with `LatchDirection`, or `AxisSetLatched`/`AxisLatchRelease`/`ToggleVcAxis`), `Pulse` (the repeat-while-held actions), and `Add` (`AxisAdd`). `AxisPayload` uses the Workshop materializer's frames: triggers on 0..32767, stick Y negated. `Finish` passes each macro through `SettingsService.OfThisVersion`, so that a positive stick Y is up on every controller type.
 
 ### Slots
 
@@ -96,7 +96,7 @@ In reWASD and DS4Windows a layer overrides by input: while it is on, a control i
 
 A macro has one layer mask, and `MacroLayerGateOpen` (`InputManager.Step4b.EvaluateMacros.cs`) leaves "Base" open on an inheriting layer. So a layer that owns a control driving a Base macro sets `Expand`. So does a layer that owns a control Base unmaps, one with a row that reads the input Base unmaps through another control (Mouse Right reads the axis an unmap of mouse X holds), and one whose own macro shares a control with a Base macro, such as a lightbar pattern over Base's. An expanded layer does not inherit: its activators get `InheritUnmapped = false`, it gets rows for every Base target, and it takes its own copy of every Base macro and block for a control it does not own, with fresh pair keys. A macro marked `RunsBesideLayers` (a solid lightbar color) never forces this, since Base writes first and the layer's write ends the frame. Only the layers that need it pay for the copies.
 
-A layer with no activator gets a `Passive` (No Button) one, because an activator owns the layer's tab. A layer that no input or `SwitchLayer` action opens is reported Partial (`LayerNoInput`). Duplicate activators collapse.
+A layer with no activator gets a `Passive` (No Button) one, because an activator owns the layer's tab. A layer that no input or `SwitchLayer` action opens is reported Partial (`LayerNoInput`). `ImportBuilder.ActivatorFor` makes one activator of up to four inputs held at once, each with its own direction: the activator's own input, a chord's second one, `GateDescriptor`, `Gate2Descriptor` and `Gate3Descriptor`. One direction of a touchpad's diagonal is two of the four. A combo that one activator cannot read (`ActivatorReads`), past four inputs or with more than one on a second device, opens nothing, and the report names it. Two activators collapse into one only when everything that says when the layer opens is the same.
 
 ### Macros
 
@@ -210,4 +210,4 @@ PadForge reads users' own files from published facts. It ships no copy of any to
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

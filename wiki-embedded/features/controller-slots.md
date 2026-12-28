@@ -246,7 +246,7 @@ Below that are the buttons of the sections:
 | **Mouse Gestures** | A mouse |
 | **Force Feedback** | A gamepad, joystick, wheel, flight stick or Novint Falcon, and a mouse that can play rumble |
 | **Impulse Triggers** | A controller with motors in its triggers, and a Flydigi Apex |
-| **Adaptive Triggers** | A DualSense, a DualSense Edge or a Flydigi Apex |
+| **Adaptive Triggers** | A DualSense, a DualSense Edge, a Flydigi Apex or a Steam Controller of 2026 |
 | **Wheel** | A wheel by Logitech, Fanatec or Thrustmaster that PadForge knows. Another wheel with force feedback has **Centering** alone. |
 | **Bass Shakers** | **Xbox**, **PlayStation** and **Nintendo**, and **Extended** with force feedback or rumble |
 | **Gyro** | A device with a gyro or an accelerometer |
@@ -344,4 +344,4 @@ On a Raspberry Pi 400, controllers were added, reordered, turned into other type
 
 ---
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

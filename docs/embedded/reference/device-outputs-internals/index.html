@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -3284,6 +3284,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#steam-controller-of-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steam Controller of 2026
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#wheels-and-pedals" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3967,6 +3978,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#steam-controller-of-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steam Controller of 2026
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#wheels-and-pedals" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4148,7 +4170,7 @@
                 
                   
 <h1 id="outputs-to-devices">Outputs to Devices<a class="headerlink" href="#outputs-to-devices" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How rumble, trigger effects, lights, wheel forces and pictures get from PadForge to the devices plugged into the Pi: the path each one takes on Linux, who may write, and what happens when a device leaves.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#from-a-level-to-a-device">From a level to a device</a></li><li><a href="#which-way-each-output-goes">Which way each output goes</a></li><li><a href="#xbox-controllers">Xbox controllers</a></li><li><a href="#dualsense-and-dualshock-4">DualSense and DualShock 4</a></li><li><a href="#dualshock-3">DualShock 3</a></li><li><a href="#flydigi-apex">Flydigi Apex</a></li><li><a href="#wheels-and-pedals">Wheels and pedals</a></li><li><a href="#keyboards-mice-and-light-strips">Keyboards, mice and light strips</a></li><li><a href="#screens">Screens</a></li><li><a href="#who-may-write">Who may write</a></li><li><a href="#when-a-device-leaves">When a device leaves</a></li><li><a href="#when-the-computer-leaves">When the computer leaves</a></li><li><a href="#what-has-no-path-on-the-pi">What has no path on the Pi</a></li><li><a href="#in-the-log">In the log</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How rumble, trigger effects, lights, wheel forces and pictures get from PadForge to the devices plugged into the Pi: the path each one takes on Linux, who may write, and what happens when a device leaves.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#from-a-level-to-a-device">From a level to a device</a></li><li><a href="#which-way-each-output-goes">Which way each output goes</a></li><li><a href="#xbox-controllers">Xbox controllers</a></li><li><a href="#dualsense-and-dualshock-4">DualSense and DualShock 4</a></li><li><a href="#dualshock-3">DualShock 3</a></li><li><a href="#flydigi-apex">Flydigi Apex</a></li><li><a href="#steam-controller-of-2026">Steam Controller of 2026</a></li><li><a href="#wheels-and-pedals">Wheels and pedals</a></li><li><a href="#keyboards-mice-and-light-strips">Keyboards, mice and light strips</a></li><li><a href="#screens">Screens</a></li><li><a href="#who-may-write">Who may write</a></li><li><a href="#when-a-device-leaves">When a device leaves</a></li><li><a href="#when-the-computer-leaves">When the computer leaves</a></li><li><a href="#what-has-no-path-on-the-pi">What has no path on the Pi</a></li><li><a href="#in-the-log">In the log</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>PadForge’s own code decides what a device gets and when, and it builds most of the reports itself. That code is the same as on Windows. The last step differs. Where PadForge calls a Windows driver, the Pi writes to one of these:</p>
 <ul>
 <li>A hidraw node, the kernel’s raw access to one HID device. What is written there goes to the device as one report.</li>
@@ -4259,6 +4281,11 @@
 <tr>
 <td>Flydigi Apex 4, 5 and 6 Pro</td>
 <td>SDL, and PadForge once the controller has answered it</td>
+<td>hidraw</td>
+</tr>
+<tr>
+<td>Steam Controller of 2026</td>
+<td>PadForge for what its grips play, SDL for the rest</td>
 <td>hidraw</td>
 </tr>
 <tr>
@@ -4386,6 +4413,9 @@
 <li>The Apex 6 Pro gets samples, in a report every 8 ms: eight for the triggers, eight for the left grip and eight for the right one. After 3 quiet seconds the motors go back to the controller’s own rumble.</li>
 </ul>
 <p>A controller that has not been read for 3 seconds counts as gone, and its thread ends.</p>
+<h2 id="steam-controller-of-2026">Steam Controller of 2026<a class="headerlink" href="#steam-controller-of-2026" title="Permanent link">¶</a></h2>
+<p>Its grips play <a href="../sound-internals/#the-grips-of-a-steam-controller-2026">one stream of samples</a>. A game’s rumble goes into it while <strong>Steady Rumble</strong> is on and the controller has said that it takes the stream. Otherwise SDL sends the rumble, and the controller plays it itself.</p>
+<p><code>UserEffectsDispatcher.<wbr/>TriggerEffectPads.cs</code> hands the trigger effects to this controller and to the Flydigi Apex. For each trigger it takes the first of these that is there: the game’s effect, a macro’s, and the one set under <strong>Adaptive Triggers</strong>. On an Apex, trigger rumble and the cues of the steering lock come before the last. When a game turns its effect off, the trigger keeps it for another 100 ms, since games turn effects off and on many times a second.</p>
 <h2 id="wheels-and-pedals">Wheels and pedals<a class="headerlink" href="#wheels-and-pedals" title="Permanent link">¶</a></h2>
 <p>PadForge builds the reports for these wheels itself:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
@@ -4659,7 +4689,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
 
                 
               </article>
@@ -4742,12 +4772,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

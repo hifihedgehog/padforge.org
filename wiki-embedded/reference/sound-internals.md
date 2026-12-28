@@ -137,7 +137,7 @@ A pass that comes too late is left out and never made up for. After two seconds 
 A game that drives a DualSense's haptics plays them as sound on channels 3 and 4. Who feels them depends on what is on the slot:
 
 - A DualSense plays them itself. On a cable they are channels 3 and 4 of its card. Over Bluetooth 16 samples become one, so it gets 3,000 Hz with 8 bits.
-- A controller that takes sound as vibration plays them if **Play DualSense Haptics on This Controller** is on.
+- A controller that takes sound as vibration plays them if **Play DualSense Haptics on This Controller** is on. A Steam Controller 2026 starts with it on.
 - Every other controller gets them as rumble, and bass shakers follow them too. `PersonaHapticRumble.cs` measures how loud each channel is, the left one for the low motor and the right one for the high motor. A new level comes every 10 ms at most, and one older than 100 ms counts as none.
 
 ### Sound as vibration
@@ -148,14 +148,27 @@ A game that drives a DualSense's haptics plays them as sound on channels 3 and 4
 |---|---|
 | Steam Controller 2026 on a cable | The sound at 8,000 Hz in stereo with 16 bits, in report `0x88` |
 | Steam Controller 2026 on its dongle | The sound at 8,000 Hz in stereo with 8 bits (mu-law), in report `0x88` |
+| Steam Controller 2026 over Bluetooth | The sound at 4,000 Hz in stereo with 8 bits (mu-law), in report `0x88` |
 | Flydigi Apex 6 Pro | The sound up to 400 Hz, 1,000 samples a second for each grip |
 | Wii Remote | The sound at 2,000 Hz with 8 bits, 20 samples in a report `0x18` |
 | Joy-Con, Switch Pro Controller | A tone every 10 ms, 41 to 626 Hz, in report `0x10` |
 | Steam Controller (2015) | A pitch, in feature report `0x8F` |
-| Steam Controller 2026 over Bluetooth | A tone, in report `0x83` |
 | SInput controllers | A tone, 41 to 1,252 Hz, in report `0x03` |
 
 For a tone the sound is resampled to 8,000 Hz and reduced to one channel. A hundred times a second `HapticToneReducer` looks at the last 83 ms and finds one loudness and one pitch between 40 and 1,300 Hz. Noise without a pitch keeps the last one.
+
+### The grips of a Steam Controller 2026
+
+This controller plays samples, so everything there is to feel goes into one stream (`HapticToneService.Triton.cs`): the mirror and macro sounds, a game's haptics, its rumble and its trigger effects.
+
+1. PadForge asks the controller with report `0x86` whether it takes the format. The controller answers in input report `0x44` within 250 ms. PadForge asks three times at most.
+2. After a yes, the rumble goes into the stream too: the heavy motor as a tone of 40 to 52 Hz in the left grip, the light one as a tone of 56 to 74 Hz in the right one. Without an answer the stream runs beside the controller's own rumble. After a no, the controller gets tones in report `0x83`.
+3. A trigger effect becomes clicks, ticks, knocks and tones in `TritonTriggerHaptics`, which follows the position of the trigger.
+4. The samples leave in reports of 15 frames on a cable and of 31 on the other two connections. That is 533 a second on a cable, 258 on the dongle and 129 over Bluetooth. If the dongle does not keep up, PadForge goes on with 4,000 samples a second there.
+
+The stream stops ten seconds after the last thing to feel.
+
+On Windows eight reports can wait in the driver at once. A write to a hidraw node waits until the controller has taken the report, so `libwinshim.so` has two threads for each controller that write in turns. While the first waits for the controller, the second already has the next report in line.
 
 ## The microphone
 
@@ -281,7 +294,7 @@ Lines that come all the time stay [out of the journal](logs-and-diagnostics.md#w
 
 ## What has been tried
 
-Remote Play's sound from a Windows 11 PC was recorded on a Raspberry Pi 400 whose HDMI port was told that a display is there. It came in stereo without a gap. Most other paths have run on that Pi against stand-ins alone: a Linux system in the computer's place, programs that answer as the controllers do, and the kernel's loopback card. No Windows PC has played sound to a Pi over the cable. Nobody has heard a Pi on a real controller, display or amplifier, and nobody has spoken into a real microphone. The sound of a DualShock 4 on USB has not been tried in any form, and neither has sound between two machines over Remote Link.
+Remote Play's sound from a Windows 11 PC was recorded on a Raspberry Pi 400 whose HDMI port was told that a display is there. It came in stereo without a gap. Most other paths have run on that Pi against stand-ins alone: a Linux system in the computer's place, programs that answer as the controllers do, and the kernel's loopback card. No Windows PC has played sound to a Pi over the cable. Nobody has heard a Pi on a real controller, display or amplifier, and nobody has spoken into a real microphone. The stream to a Steam Controller 2026 has run on a PC with Linux, with a program that answers as the controller does on a cable and on the dongle, and not over Bluetooth. The sound of a DualShock 4 on USB has not been tried in any form, and neither has sound between two machines over Remote Link.
 
 ## Related pages
 
@@ -291,4 +304,4 @@ Remote Play's sound from a Windows 11 PC was recorded on a Raspberry Pi 400 whos
 - [Controller Audio](../features/controller-audio.md): the settings on the page
 - [Voice Macros](../features/voice-macros.md): phrases and their settings
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

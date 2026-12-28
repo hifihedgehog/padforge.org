@@ -219,14 +219,14 @@ These lines stand on the **Updates** card. **About** repeats them under PadForge
 |---|---|
 | A check that you asked for is running | *Checking for updates…* |
 | There is nothing newer | *PadForge 7.0.0 (r3690@c4a1b2d) is up to date.* |
-| A release is newer | *PadForge 7.0.1 is available.* |
+| A release is newer | *PadForge 7.1.0 is available.* |
 | A development build is newer | *Pre-release r3701 (9be0f12) is available.* |
 | The release has no file for this processor | *The newest version has no build for this device’s processor yet.* |
 | Too many questions from your network | *GitHub is limiting requests from this network. Try again later.* |
 | The check failed in another way | *Could not check for updates:* and the reason |
 | The file is arriving | *Downloading the update: 42%* |
 | The installer works | *Installing the update. PadForge restarts when it is done, and then this page comes back by itself.* |
-| It waits for the next start | *PadForge 7.0.1 is downloaded and installs the next time PadForge starts.* |
+| It waits for the next start | *PadForge 7.1.0 is downloaded and installs the next time PadForge starts.* |
 | The hash is wrong | *The download did not match the checksum GitHub published for it, so PadForge did not install it.* |
 | Something else failed | *PadForge could not install the update:* and the reason |
 
@@ -238,9 +238,9 @@ Three more come up at the lower left of the page:
 
 | When | The line | How long |
 |---|---|---|
-| An automatic check found an update | *PadForge 7.0.1 is available. Install it from Settings.* | Until another message comes |
-| The first start after an update | *PadForge was updated to 7.0.1 (r3712@1a2b3c4).* | Up to 10 seconds, so only an open page shows it |
-| The first start after a failed one | *The update to PadForge 7.0.1 did not finish installing. Install it from Settings to try again.* | Until another message comes |
+| An automatic check found an update | *PadForge 7.1.0 is available. Install it from Settings.* | Until another message comes |
+| The first start after an update | *PadForge was updated to 7.1.0 (r3712@1a2b3c4).* | Up to 10 seconds, so only an open page shows it |
+| The first start after a failed one | *The update to PadForge 7.1.0 did not finish installing. Install it from Settings to try again.* | Until another message comes |
 
 ## What an update keeps
 
@@ -283,4 +283,4 @@ Two whole updates ran on a Raspberry Pi 400 from a test address. One was served 
 - [Services and Rights](services-and-rights.md): the units and the users they run as.
 - [Build and Publish](build-and-publish.md): how a package and a release come about.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

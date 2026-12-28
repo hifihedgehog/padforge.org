@@ -155,7 +155,7 @@ PadForge also calls the functions of Windows' libraries directly. Most of those 
 
 1. PadForge declares a function, for example with `DllImport("user32.dll")`.
 2. .NET looks for a library of that name and finds none. It then asks the program (`Resolve` in `tools/box/model/BoxCore.cs`).
-3. For ten names the answer is `libwinshim.so`: `user32`, `kernel32`, `winmm`, `setupapi`, `hid`, `winusb`, `cfgmgr32`, `winscard`, `shell32` and `advapi32`. HIDMaestro gets it for `kernel32`, `advapi32` and `cfgmgr32`.
+3. For eleven names the answer is `libwinshim.so`: `user32`, `kernel32`, `winmm`, `avrt`, `setupapi`, `hid`, `winusb`, `cfgmgr32`, `winscard`, `shell32` and `advapi32`. HIDMaestro gets it for `kernel32`, `advapi32` and `cfgmgr32`.
 4. .NET looks for the function under the name in the declaration. On Windows, a declaration with Unicode text would also find the name with a `W` at its end. So the library has 11 functions under both names.
 5. Where a declaration asks for the last error, .NET on Linux reads `errno`. The library writes Windows' error code there.
 
@@ -166,7 +166,7 @@ The same method answers for `SDL3`, with `libsdlbox.so`. That is the layer with 
 | What PadForge asks for | Library | What comes back |
 |---|---|---|
 | Named memory, events, timers and waits | `kernel32` | Objects inside the program. HIDMaestro's emulated devices run on them. |
-| A finer clock | `winmm` | Real-time priority for the thread that asks |
+| A finer clock, or a thread that keeps time for sound | `winmm`, `avrt` | Real-time priority for the thread that asks |
 | A file or device by name | `kernel32` | A keyboard or mouse, a `hidraw` node, a serial port, or a file that is there, for reading. Any other name is not found. |
 | HID reports and what they mean | `kernel32`, `hid` | The `hidraw` node. The library reads the report descriptor itself. |
 | Raw Input, message windows, keyboard and mouse hooks | `user32` | A thread that reads the event nodes in `/dev/input`, and message queues inside the program |
@@ -184,7 +184,7 @@ The last two rows show the rule for everything that the Pi does not have. The li
 
 ### A call that nothing answers
 
-A library that is not among the ten stays missing, and the call throws `DllNotFoundException`. A function that `winshim.c` lacks throws `EntryPointNotFoundException`. Both leave lines in the log:
+A library that is not among the eleven stays missing, and the call throws `DllNotFoundException`. A function that `winshim.c` lacks throws `EntryPointNotFoundException`. Both leave lines in the log:
 
 ```text
 NATIVE missing LIBRARY asked by ASSEMBLY
@@ -195,7 +195,7 @@ The first line comes once for each library. The second comes for every exception
 
 PadForge expects some of these failures. Its input loop asks `ntdll.dll` how fine Windows' clock is. On the Pi nothing answers, PadForge catches that and counts on one millisecond. Its reader for some analog keyboards wants a named mutex, gets none and goes on without it.
 
-PadForge's compiled source declares about 300 functions of the ten libraries, and about 140 of them have no answer. Most of those are for work that belongs to Windows: installing a driver, starting a service, keeping a program in a job, injecting touch.
+PadForge's compiled source declares about 300 functions of the eleven libraries, and about 140 of them have no answer. Most of those are for work that belongs to Windows: installing a driver, starting a service, keeping a program in a job, injecting touch.
 
 An exception that nobody catches ends the program, and systemd starts it again after 3 seconds. The two classes that read keyboards and mice, `InputHookManager` and `RawInputListener`, run on threads of their own where that could happen. The check `CoreCheck --wifi` looks up the functions that they declare.
 
@@ -254,4 +254,4 @@ The build stops when the source is not the one that it was written for. The word
 - [Page Server Internals](page-server-internals.md): how the state of PadForge's view models gets to the page.
 - [Logs and Diagnostics](logs-and-diagnostics.md): the program's log and how to read it.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

@@ -1,6 +1,6 @@
 # Adaptive Triggers
 
-*Per-trigger feedback effects for DualSense and DualSense Edge, with mode cards that preview each effect and track your live trigger pull.*
+*Per-trigger feedback effects for the DualSense, the Flydigi Apex and the Steam Controller 2026, with mode cards that preview each effect and track your live trigger pull.*
 
 <!-- SCREENSHOT: pad-adaptive-triggers -->
 ![Adaptive Triggers card with a trigger's effect picker and its live graph](../images/pad-adaptive-triggers.png)
@@ -19,9 +19,11 @@
 
 ## When the card shows
 
-The **Adaptive Triggers** card sits in the **Rumble & Haptics** section of a controller's page. It follows the device picked in the **Driven by** row of the controller's header, the same way the [Lighting](lighting.md) card does, so its chip reads **This device**. It appears when that device is a DualSense or DualSense Edge and hides for anything else. On a slot with a DualSense plus another pad, the card hides while the other pad is selected. Pick the DualSense in the Driven by row again and the card comes back.
+The **Adaptive Triggers** card sits in the **Rumble & Haptics** section of a controller's page. It follows the device picked in the **Driven by** row of the controller's header, the same way the [Lighting](lighting.md) card does, so its chip reads **This device**. It appears when that device is a DualSense or DualSense Edge, or one of the pads named below, and hides for anything else. On a slot with a DualSense plus an Xbox pad, the card hides while the Xbox pad is selected. Pick the DualSense in the Driven by row again and the card comes back.
 
 A [Flydigi Apex](flydigi-apex.md) 4, 5 or 6 Pro gets the card too. An Apex 4 and 5 play the effects with their force triggers. An Apex 6 Pro's triggers vibrate and do not resist, so each effect plays as a vibration that follows what the effect does. The card title's tooltip says which. No Flydigi pad was run with this build.
+
+A [Steam Controller 2026](#steam-controller-2026) gets the card too. Its triggers have no motors, so the grip on the same side plays each effect while you pull the trigger.
 
 These settings drive the trigger when no game is writing to it. A game that programs the triggers itself writes through a separate path, and its effects override this card while it runs.
 
@@ -95,6 +97,30 @@ Every slider has its own reset button. Range snaps to 0% to 100%. Strength snaps
 
 ---
 
+## Steam Controller 2026
+
+The triggers of a Steam Controller 2026 have no motors. PadForge plays each effect on the grip of the same side while you pull the trigger, the left trigger's on the left grip and the right trigger's on the right. That holds for a game's effects on a virtual DualSense, for a [game mod](game-mods.md)'s, for a macro's and for the ones you set on this card.
+
+| What the effect does | What the grip plays |
+|---|---|
+| A resistance sets in | One click |
+| You pull on against a resistance | A tick every twentieth of the travel, stronger the stronger the resistance is, and weaker on the way back |
+| The trigger gives way, as at the end point of Weapon | One hard knock |
+| The trigger vibrates, at 45 Hz or more | A vibration at that frequency |
+| The trigger vibrates, below 45 Hz | That many separate blows a second |
+
+A trigger you hold still plays nothing unless its effect vibrates. A game's galloping and machine effects keep their own rhythm.
+
+**Trigger Effect Strength**, the first row of the card, sets how strongly the grips play all of this, a game's effects included. It goes from 0 to 100% and starts at 50%. At 0% the grips play no trigger effects. **Reset All** on the card returns it to 50%.
+
+![The Adaptive Triggers card of a Steam Controller 2026, with Trigger Effect Strength over the effects](../images/pad-triggers-steam-grips.png)
+
+The effects go out in the stream that [Steam Controller 2026 grips](controller-audio.md#steam-controller-2026-grips) describes, beside the game's haptics and its rumble. A pad that does not take the stream plays no trigger effects. The trigger rumble of an Xbox game reaches the grips when [Fold Trigger Rumble into Main Motors](force-feedback.md#rumble-settings) is on.
+
+No Steam Controller 2026 was run with this build.
+
+---
+
 ## GameCube preset
 
 Each trigger's row carries a **GameCube** button at its end. It stays visible whatever the trigger's mode, so you can find it first.
@@ -116,20 +142,25 @@ each, and a byte of active effect-mode nibbles. Games that drive adaptive
 triggers read those back to decide whether a trigger is being held against
 its effect.
 
-A virtual DualSense used to send zeros there. A game that checks the
-bytes then saw no effect running, so holding L2 against a resistance it
-had itself commanded did nothing. Since 4.5.0 PadForge copies the eight
-bytes at payload offsets 40 through 47 from the physical pad into the
-virtual report, so the game reads the real state of the triggers under
-your finger.
+A virtual DualSense answers with any controller on the slot. It works the
+state out itself, from the effect the game last set and how far the
+trigger is pulled, for the three effects a real pad reports: resistance
+(mode 0x21), weapon (0x25) and vibration (0x26). HIDMaestro 2.4.4 does
+this on the USB and the Bluetooth presets, so it needs PadForge 7.1.0 or
+later.
 
-This needs a physical DualSense or DualSense Edge on the slot and a USB
-DualSense preset on the virtual pad: DualSense (PS5), DualSense Edge
-(PS5), or their Full forms. The Bluetooth DualSense presets do not carry
-the bytes. The bytes come from the bundled SDL fork, which publishes them
-as a joystick property. SDL upstream parses nothing from that range.
-Without the fork build the property is absent and the virtual report is
-unchanged.
+With a physical DualSense or DualSense Edge on the slot and a USB preset
+on the virtual pad, which are DualSense (PS5), DualSense Edge (PS5) and
+their Full forms, the game reads the real pad's own answer. PadForge
+copies the eight bytes at payload offsets 40 through 47 from the physical
+pad into the virtual report. They come from the bundled SDL fork, which
+publishes them as a joystick property. SDL upstream parses nothing from
+that range.
+
+Before 4.5.0 a virtual DualSense sent zeros there, and through 7.0.0 it
+did so without a real DualSense on the slot. A game that checks the bytes
+saw no effect running, so holding L2 against a resistance it had itself
+commanded did nothing.
 
 ---
 
@@ -172,8 +203,9 @@ The rule is in the SDL fork's `SDL_hidapi_ps_trigger.h`, and [SDL3 Integration](
 - [Impulse Triggers](impulse-triggers.md): Xbox impulse trigger motors, audio bass trigger rumble, and constant trigger force.
 - [Lighting](lighting.md): lightbar modes, palettes, and Input Reactive overlay.
 - [Flydigi Apex](flydigi-apex.md): the Apex pads, whose triggers play these effects.
+- [Controller Audio](controller-audio.md#steam-controller-2026-grips): the stream that carries these effects to a Steam Controller 2026's grips.
 - [Button and Axis Mappings](mappings.md): the trigger axis source picker.
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

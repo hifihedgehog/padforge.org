@@ -37,6 +37,8 @@ The **Adaptive Triggers** and **Impulse Triggers** cards show in the controller 
 5. The [steering lock's](wheel.md) pulse and resistance, on a trigger the Adaptive Triggers card leaves off.
 6. The **Adaptive Triggers** card's own effect.
 
+A pad on several virtual controllers takes the first three from each of them that is on: the game effect set last, else the mod's hold set last, else the macro's effect that began last.
+
 A game that clears its effect gets 100 ms before PadForge's own layers show through. Games set and clear effects many times a second, and releasing the trigger on each clear makes it flutter.
 
 **Apex 4 and Apex 5.** The triggers resist. Each DualSense effect becomes one of the pad's five modes: off, constant resistance, a vibration, a band that gives way, or a hard stop, using the table Flydigi Space Station uses for its own DualSense mode. The pad holds one effect per trigger, so on an Apex 5 three kinds of effect are played from the PC as the trigger moves: a bow that breaks at the end of its draw, effects whose ten zones differ in strength, and the Galloping and Machine rhythms. An Apex 4 plays the plain table.
@@ -172,4 +174,4 @@ Space Station's service talks to the pad over the same vendor interface. While i
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

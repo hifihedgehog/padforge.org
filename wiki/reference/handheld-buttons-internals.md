@@ -75,7 +75,7 @@ The registry stamps `MachineKey` when the first button is learned. Definitions s
 
 `Register` assigns the lowest free button index (from 0, there is no "any" button on this row) unless the entry already carries a free one, which is how import keeps indices. `Remove` never renumbers survivors. `LoadRegistry` honors stored indices and reassigns collisions. Names are deduplicated with ` (2)`, ` (3)` suffixes.
 
-`Remove` raises `ButtonFreed` with the removed entry's index, outside the registry lock and before `RegistryChanged`, because the next learned entry takes the lowest free index. `InputService.OnHandheldButtonFreed` queues `FreedButtonCleanup.ForHandheldButton` on the dispatcher, which clears every mapping that names that `Button N` on a Hidden Buttons row, so the next entry does not inherit what was mapped to the old one. The voice phrase, NFC tag and Twitch chat word registries raise the same event.
+`Remove` raises `ButtonFreed` with the removed entry's index, outside the registry lock and before `RegistryChanged`, because the next learned entry takes the lowest free index. `SettingsService.OnHandheldButtonFreed` runs `FreedButtonCleanup.ForHandheldButton` on the window's thread, with the engine stopped too, which clears every mapping that names that `Button N` on a Hidden Buttons row, so the next entry does not inherit what was mapped to the old one. The voice phrase, NFC tag and Twitch chat word registries raise the same event.
 
 Persistence is `AppSettingsData.HandheldButtons`, an array of `HandheldButtonData` with every field as an XML attribute (`Keys` is comma-joined), plus `HandheldMachineKey` and `HandheldButtonsEnabled`. The registry loads before the toggle. The export file is the same DTO under `{"padforgeHandheldButtons": 1, "machine": "...", "buttons": [...]}`.
 
@@ -244,4 +244,4 @@ The WMI path has run on real hardware: a Lenovo Legion Pro 7 learned its Vantage
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4311,7 +4311,7 @@
 <p>Every device on the virtual controller gets this rumble with its own settings, and <a href="../bass-shakers/">Bass Shakers</a> play it too. Two kinds of controller do not, because they play the haptics themselves:</p>
 <ul>
 <li>a DualSense or DualSense Edge. If the Pi cannot reach its sound, it gets the rumble.</li>
-<li>a controller with <a href="../controller-audio/#play-dualsense-haptics-on-this-controller"><strong>Play DualSense Haptics on This Controller</strong></a> turned on.</li>
+<li>a controller with <a href="../controller-audio/#play-dualsense-haptics-on-this-controller"><strong>Play DualSense Haptics on This Controller</strong></a> turned on. On a Steam Controller of 2026 it is on from the start.</li>
 </ul>
 <h2 id="rumble-settings">Rumble settings<a class="headerlink" href="#rumble-settings" title="Permanent link">¶</a></h2>
 <p><strong>Overall Gain</strong> is on the card. The rest is under <strong>More</strong>.</p>
@@ -4348,6 +4348,12 @@
 <td>On or off</td>
 <td>Off</td>
 <td>Each side plays on the other motor. <strong>Left Motor</strong> and its <strong>Test</strong> then belong to the right motor, and <strong>Right Motor</strong> to the left. Haptic mice have one motor and no swap.</td>
+</tr>
+<tr>
+<td><strong>Steady Rumble</strong></td>
+<td>On or off</td>
+<td>On</td>
+<td>It shows only for a Steam Controller of 2026. Its grips play the rumble as steady tones, together with a game’s haptics. With this off, the controller’s own rumble plays, and it silences the haptics on a grip whose motor stands still.</td>
 </tr>
 </tbody>
 </table></div>
@@ -4569,7 +4575,7 @@
 </tr>
 <tr>
 <td>A steady force only</td>
-<td>A push as strong as the stronger motor</td>
+<td>The same shake, as a push that swings to both sides</td>
 </tr>
 <tr>
 <td>Neither</td>
@@ -4579,8 +4585,8 @@
 </table></div>
 <p>A game’s own force goes first. Rumble waits while it plays.</p>
 <h3 id="directional-forces">Directional forces<a class="headerlink" href="#directional-forces" title="Permanent link">¶</a></h3>
-<p>A force from a game has a direction, and PadForge keeps it. A stick with motors for both axes pushes the way the game says. A wheel gets the part of the force that turns it. If the device cannot play the kind of force that the game sends, it gets rumble instead.</p>
-<p>Each effect plays at the strength that the game gave it, and after its start delay. A wave begins where the game set it, and swings around the steady force that the game put under it.</p>
+<p>A force from a game has a direction, and PadForge keeps it. A stick with motors for both axes pushes the way the game says. A wheel gets the part of the force that turns it. If the device cannot play the kind of force that the game sends, it gets rumble instead. A device that plays steady forces only gets a wave as a push that swings to both sides. A spring, a damper, friction or inertia that it lacks does nothing on it.</p>
+<p>Each effect plays at the strength that the game gave it, and after its start delay. A wave begins where the game set it, and swings around the steady force that the game put under it. On a wheel, a stick with force feedback or a Novint Falcon, steady forces that play at once add up, and a wave along the same line swings around their sum. Of two waves, or of a wave and a steady force from another side, the stronger one plays.</p>
 <h2 id="condition-effects">Condition effects<a class="headerlink" href="#condition-effects" title="Permanent link">¶</a></h2>
 <p>Some forces depend on how you move the wheel or the stick. Racing and flight games use them.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
@@ -4609,6 +4615,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>A wheel, a stick or a Novint Falcon plays the game’s force and the strongest of these effects together. If its driver takes one effect at a time, the force goes first, and the other effect plays while there is no force. A Logitech or Thrustmaster wheel takes a spring, a damper and friction at once (<a href="../wheel/#force-feedback-effects-by-vendor">Wheel</a>).</p>
 <p><strong>Overall Gain</strong> sets their strength, and that of a force that plays beside them. A controller with motors rumbles in their place. If the game keeps a spring on, that rumble does not stop.</p>
 <h2 id="extended-force-feedback">Extended force feedback<a class="headerlink" href="#extended-force-feedback" title="Permanent link">¶</a></h2>
 <p>An <strong>Extended</strong> virtual controller takes the forces that games send to wheels and flight sticks. A new one does so from the start. <a href="../virtual-controllers/#force-feedback-of-an-extended-controller">Virtual Controllers</a> shows the switch that turns this off, and what other presets do. For a wheel, follow <a href="../wheel/#setup">Setup</a> on the page Wheels.</p>
@@ -4732,7 +4739,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
 
                 
               </article>
@@ -4815,12 +4822,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

@@ -956,7 +956,7 @@ as a generic joystick.
 | **Joy-Con, Joy-Con 2** | Per-half motion, HD Rumble, the right Joy-Con IR camera brightness, the Joy-Con 2 optical mouse, combined-pair motion. Joy-Con 2 clones such as the NYXI Hyperion 3 over Bluetooth: buttons, stick and accelerometer. The report they send leaves out the gyroscope. A Joy-Con 2 or Switch 2 Pro that loses its Bluetooth link keeps its place for up to 12 seconds. A clone that drops its link about every 30 seconds, such as the Mobapad M12-S, should show a short gap there. Nobody has confirmed that on a clone | [Wii Controllers](wii-controllers.md) |
 | **Wii Remote, Nunchuk, Classic, Wii U Pro** | Motion, Motion Plus, the IR pointer, the extension port, the speaker | [Wii Controllers](wii-controllers.md) |
 | **Wii Balance Board** | Total weight and lean on both axes | [Wii Controllers](wii-controllers.md) |
-| **Steam Controller (2015), Steam Controller 2026, Steam Deck** | Trackpads, gyro, haptics, and the 2026 pad's PCM haptic stream. The Steam Deck and the Steam Controller 2026 are also virtual-controller personas, each with its own 2D and 3D body | [Touchpad](../features/touchpad.md), [Virtual Controllers](../features/virtual-controllers.md) |
+| **Steam Controller (2015), Steam Controller 2026, Steam Deck** | Trackpads, gyro and haptics. The grips of the 2026 pad play a game's DualSense haptics, its rumble and its trigger effects in one stream. The Steam Deck and the Steam Controller 2026 are also virtual-controller personas, each with its own 2D and 3D body | [Touchpad](../features/touchpad.md), [Steam Controller 2026 grips](../features/controller-audio.md#steam-controller-2026-grips), [Virtual Controllers](../features/virtual-controllers.md) |
 | **Xbox One, Elite, Series** | Impulse triggers, Guide LED brightness, paddles | [Impulse Triggers](../features/impulse-triggers.md) |
 | **Buffalo BSGC101, BSGC201 (Padix PSX/USB converter)** | Rumble on the PS1 or PS2 pad behind the converter, without Buffalo's driver package | [Force Feedback](../features/force-feedback.md#playstation-pads-through-a-padix-converter) |
 | **3Dconnexion SpaceMouse** | All six axes of the puck, as ordinary mapping sources | [SpaceMouse](spacemouse.md) |
@@ -1105,4 +1105,4 @@ The preview draws each keyboard as its board's key set. A board drawn as the nea
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

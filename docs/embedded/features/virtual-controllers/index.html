@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1741,10 +1741,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#turn-customize-off-for-a-products-own-layout" class="md-nav__link">
+  <a href="#a-products-own-layout-and-the-plain-one" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Turn Customize off for a product&rsquo;s own layout
+        A product&rsquo;s own layout and the plain one
       
     </span>
   </a>
@@ -4484,10 +4484,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#turn-customize-off-for-a-products-own-layout" class="md-nav__link">
+  <a href="#a-products-own-layout-and-the-plain-one" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Turn Customize off for a product&rsquo;s own layout
+        A product&rsquo;s own layout and the plain one
       
     </span>
   </a>
@@ -5081,7 +5081,7 @@
 </tr>
 <tr>
 <td>Trigger effects, with a DualSense preset</td>
-<td>To a real DualSense or DualSense Edge, as the game made them. The trigger motors of an Xbox controller can play the vibrations among them. See <a href="../impulse-triggers/#translate-adaptive-trigger-vibrations">Translate Adaptive Trigger Vibrations</a>.</td>
+<td>To a real DualSense or DualSense Edge, as the game made them. A Flydigi Apex and a Steam Controller of 2026 play them as <a href="../adaptive-triggers/#when-the-card-shows">Adaptive Triggers</a> says. The trigger motors of an Xbox controller can play the vibrations among them. See <a href="../impulse-triggers/#translate-adaptive-trigger-vibrations">Translate Adaptive Trigger Vibrations</a>.</td>
 </tr>
 <tr>
 <td>The color of the light bar</td>
@@ -5284,15 +5284,22 @@
 </tbody>
 </table></div>
 <p>Sticks and triggers share eight axes. Three sticks and two triggers fit. For a fourth stick, set <strong>Triggers</strong> to 0 first. A number that does not fit is cut, and the field shows what PadForge took.</p>
-<p>A field counts when you press Enter or leave it. A new number of <strong>Sticks</strong> or <strong>Triggers</strong> puts the deadzones of the device under <strong>Driven by</strong> back to their defaults. The arrow beside a row puts that row back. <strong>Reset All</strong> puts back the name, the USB numbers and the counts of the preset, and it leaves <strong>Force Feedback</strong> as it is.</p>
+<p>A field counts when you press Enter or leave it. A new number of <strong>Sticks</strong> or <strong>Triggers</strong> puts the deadzones of the device under <strong>Driven by</strong> back to their defaults. The arrow beside a row puts that row back. <strong>Reset All</strong> puts back the name, the USB numbers, the counts and the <strong>Force Feedback</strong> of the preset.</p>
 <p>The rows in <strong>Mappings</strong> follow the counts: <strong>Stick 1 X</strong>, <strong>Trigger 1</strong>, <strong>Button 1</strong> and so on. In Windows, stick 1 of <strong>Custom</strong> is X and Y, stick 2 is Z and Z rotation, and the two triggers are X rotation and Y rotation. When you assign a gamepad, PadForge fills the rows in order.</p>
-<h3 id="turn-customize-off-for-a-products-own-layout">Turn Customize off for a product’s own layout<a class="headerlink" href="#turn-customize-off-for-a-products-own-layout" title="Permanent link">¶</a></h3>
-<p><strong>Custom</strong> turns <strong>Customize</strong> on, and it stays on when you pick another preset. PadForge then builds the controller from the numbers on the card. Your computer reads the name and the USB numbers of the product, but the axes and buttons have PadForge’s plain order.</p>
-<p>If you want the product as its maker built it, turn <strong>Customize</strong> off. A game that knows a wheel or a joystick by its numbers expects that layout.</p>
-<p>SInput Gamepad and the Steam presets keep their own layout either way. Steam Deck Controller, the entry without (Composite), is the exception and follows the switch.</p>
+<p>On the preset of a wheel, <strong>Stick 1 X</strong> turns the wheel, <strong>Trigger 1</strong> is the accelerator, <strong>Trigger 2</strong> the brake and <strong>Trigger 3</strong> the clutch, if the wheel has one. Each pedal of a pedal set has a trigger row too, and a rudder has the X row of a stick. A gamepad accelerates with its right trigger and brakes with its left one, and it works no clutch.</p>
+<h3 id="a-products-own-layout-and-the-plain-one">A product’s own layout and the plain one<a class="headerlink" href="#a-products-own-layout-and-the-plain-one" title="Permanent link">¶</a></h3>
+<p>The preset of a product brings the layout that its maker built: its axes and buttons, their order and their steps. A game that knows a wheel or a joystick by its USB numbers expects that layout. A name, a <strong>VID</strong> or a <strong>PID</strong> of your own leaves it as it is.</p>
+<p>Change a count or the switch <strong>Force Feedback</strong>, and PadForge builds the controller from the numbers on the card. Your computer still reads the name and the USB numbers of the product, but the axes and buttons have PadForge’s plain order now, and a game that knows the product can misread them. Put the numbers back or click <strong>Reset All</strong>, and the product’s own layout is back.</p>
+<p>On many real steering wheels a pedal that nobody presses is at its highest value, and so is the throttle of some flight sticks. The virtual one counts the same way. In the plain layout a released pedal is at its lowest value.</p>
+<p>A controller that you made with version 7.0.0 keeps what it had:</p>
+<ul>
+<li>With <strong>Customize</strong> on it has the plain layout. <strong>Reset All</strong> gives it the product’s own, and so does picking a preset.</li>
+<li>A wheel or a flight stick with <strong>Customize</strong> off keeps its old direction. Pick another preset and then its own again, and it counts as the real one does.</li>
+</ul>
+<p>SInput Gamepad and the Steam presets keep their own layout whatever the card says. Only Steam Deck Controller, the entry without (Composite), can get the plain one.</p>
 <h3 id="force-feedback-of-an-extended-controller">Force feedback of an Extended controller<a class="headerlink" href="#force-feedback-of-an-extended-controller" title="Permanent link">¶</a></h3>
-<p>With <strong>Customize</strong> and <strong>Force Feedback</strong> on, a game finds a controller that plays forces on two axes. It can send constant forces, ramps, vibrations and conditions such as a spring or a damper. A wheel or a joystick with force feedback that drives this controller plays them as forces. A gamepad rumbles in their place. See <a href="../wheel/">Wheel</a> and <a href="../force-feedback/">Force Feedback</a>.</p>
-<p>With <strong>Customize</strong> off, two presets take forces: <strong>Custom</strong> and SideWinder Force Feedback 2 Joystick. The real wheels among the presets use languages of their makers for their forces, and PadForge does not read those. If you want forces, take <strong>Custom</strong>, or leave both switches on with another preset.</p>
+<p>With force feedback, a game finds a controller that plays forces on two axes. It can send constant forces, ramps, vibrations and conditions such as a spring or a damper. A wheel or a joystick with force feedback that drives this controller plays them as forces. A gamepad rumbles in their place. See <a href="../wheel/">Wheel</a> and <a href="../force-feedback/">Force Feedback</a>.</p>
+<p>Two presets have it: <strong>Custom</strong>, which a new Extended controller has, and SideWinder Force Feedback 2 Joystick. The real wheels among the presets use languages of their makers for their forces, and PadForge does not read those. The switch <strong>Force Feedback</strong> on the card shows what the preset has. If you want forces, take <strong>Custom</strong>. You can also turn <strong>Force Feedback</strong> on for another preset, which then gets <a href="#a-products-own-layout-and-the-plain-one">the plain layout</a>.</p>
 <h3 id="presets-of-your-own">Presets of your own<a class="headerlink" href="#presets-of-your-own" title="Permanent link">¶</a></h3>
 <p><strong>Controller Presets…</strong> on the card opens a window for the presets that you add.</p>
 <ul>
@@ -5341,12 +5348,12 @@
 <tr>
 <td>Joypad-OS Steam Input Gamepad</td>
 <td>No</td>
-<td>Its rows have numbers. Rumble comes back. Turn <strong>Customize</strong> off for it, or programs do not know it.</td>
+<td>Its rows have numbers. Rumble comes back. Leave its counts and <strong>Force Feedback</strong> as they are, or programs do not know it.</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="nintendo-presets-among-the-extended-ones">Nintendo presets among the Extended ones<a class="headerlink" href="#nintendo-presets-among-the-extended-ones" title="Permanent link">¶</a></h3>
-<p>The N64, SNES, Sega Genesis and Joy-Con presets wait for a program that speaks Nintendo’s language, like the <a href="#nintendo">Switch Pro Controller</a>. Only Nintendo Switch Joy-Con Charging Grip, the entry without a side, sends at once. No rumble comes back from any of them.</p>
+<p>The N64, SNES, Sega Genesis and Joy-Con presets wait for a program that speaks Nintendo’s language, like the <a href="#nintendo">Switch Pro Controller</a>. Rumble comes back from the N64 and Joy-Con presets. The real SNES and Sega Genesis controllers have no motors.</p>
 <h3 id="settings-of-an-extended-controller">Settings of an Extended controller<a class="headerlink" href="#settings-of-an-extended-controller" title="Permanent link">¶</a></h3>
 <p>Under the picture are the <strong>Extended Controller</strong> card and <a href="../mappings/#socd-cleaning"><strong>SOCD</strong></a>, which counts numbered buttons from 0, so that 0 is <strong>Button 1</strong>.</p>
 <hr/>
@@ -5532,7 +5539,7 @@
 <li>Open <strong>Preset</strong> at the top of its page and pick the model.</li>
 </ol>
 <p>Your computer loses the controller and finds the new one after about a second. If other controllers share the cable, they leave and come back with it. A game that looks for controllers only when it starts has to be started again.</p>
-<p>Your mappings and macros stay. Between an <strong>Extended</strong> preset with numbered rows and a Steam or SInput preset, PadForge maps a device again if you have changed none of its rows. Otherwise its rows keep their numbers, so a shoulder button can land on the D-pad. Then take that device off and <a href="../mappings/#valve-profiles-carry-lettered-rows">assign it again</a>. On an <strong>Extended</strong> controller, the deadzones of the device under <strong>Driven by</strong> go back to their defaults. Buttons that only the new preset has are mapped from the devices you assigned, where they have such a button. The arrow beside <strong>Preset</strong> goes back to the one a new controller of the type gets.</p>
+<p>Your mappings and macros stay. If the old or the new <strong>Extended</strong> preset has numbered rows, PadForge maps a device again as long as you have changed none of its rows. Rows that you cleared stay empty. Otherwise its rows keep their numbers, so a shoulder button can land on the D-pad. Then take that device off and <a href="../mappings/#valve-profiles-carry-lettered-rows">assign it again</a>. On an <strong>Extended</strong> controller, the deadzones of the device under <strong>Driven by</strong> go back to their defaults. Buttons that only the new preset has are mapped from the devices you assigned, where they have such a button. The arrow beside <strong>Preset</strong> goes back to the one a new controller of the type gets.</p>
 <p>The name, the <strong>VID</strong> and the <strong>PID</strong> on the <strong>Extended Controller</strong> card can stay as well, and with <strong>Customize</strong> on your computer then reads the old ones for the new product. If that happens, click <strong>Reset All</strong> on the card.</p>
 <hr/>
 <h2 id="names-ids-and-serial-numbers">Names, IDs and serial numbers<a class="headerlink" href="#names-ids-and-serial-numbers" title="Permanent link">¶</a></h2>
@@ -5790,7 +5797,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
 
                 
               </article>
@@ -5873,12 +5880,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

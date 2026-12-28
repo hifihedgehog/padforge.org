@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -6812,7 +6812,7 @@
 <li>Add one or more <strong>actions</strong>. The steps that run when the trigger fires.</li>
 <li>Pick a <strong>fire mode</strong> and a <strong>repeat mode</strong>.</li>
 </ol>
-<p>Each macro has an <strong>Enabled</strong> switch at the top of its editor. A macro switched off stays in your settings but does not fire. The macros of a virtual controller that is <a href="../../features/controller-slots/#enable-and-disable">turned off</a> rest too, except one with a <strong>Profile Shortcut</strong> step other than <strong>Show or Hide PadForge</strong>.</p>
+<p>Each macro has an <strong>Enabled</strong> switch at the top of its editor. A macro switched off stays in your settings but does not fire. The macros of a virtual controller that is <a href="../../features/controller-slots/#enable-and-disable">turned off</a> rest too, except one with a <strong>Profile Shortcut</strong> step other than <strong>Show or Hide PadForge</strong>. What a macro holds ends with the macro: a rumble, a cursor fixed in place or kept inside a region, a trigger effect, key colors, a light bar color, or a gyro it turned on or off. That is when its controller is turned off, when another profile brings its own macros, or when you delete the macro. After a change of profile or a deleted macro, one with a set time runs it out. Deleting the controller ends everything its macros hold.</p>
 <hr/>
 <h2 id="manage-macros">Manage macros<a class="headerlink" href="#manage-macros" title="Permanent link">¶</a></h2>
 <p>The <strong>More</strong> button beside <strong>Macros</strong> and the selected macro’s own <strong>More</strong> button move macros around.</p>
@@ -6887,8 +6887,9 @@
 <li>Click the record icon (tooltip <strong>Record Trigger</strong>).</li>
 <li>Push a stick or pull a trigger past the threshold if the combination needs one. It stays once it is listed.</li>
 <li>Hold the buttons and the D-pad direction you want, all at the same time.</li>
-<li>Recording stops 5 seconds after it starts, or when you click the icon again (tooltip <strong>Stop</strong>). That click is not recorded, even from a mouse assigned to the slot.</li>
+<li>Recording stops 5 seconds after it starts, or when you click the icon again (tooltip <strong>Stop</strong>). That click is not recorded, even from a mouse assigned to the slot. With nothing pressed, the trigger stays as it was.</li>
 </ol>
+<p>The trigger runs nothing while you record it. Buttons you still hold when the recording ends are no press, for this macro or for another one on the same buttons. Let them go and press again to run it.</p>
 <p>Buttons and D-pad directions count as you held them together, however unevenly you let go. The first press after all of them are up starts a new combination.</p>
 <p>On <strong>Assigned Devices</strong>, recording also hears a MIDI device: its notes, its pedals, faders and knobs, and an endless encoder’s steps. All but the notes stay once they are listed.</p>
 <h3 id="trigger-input-types">Trigger input types<a class="headerlink" href="#trigger-input-types" title="Permanent link">¶</a></h3>
@@ -6922,16 +6923,16 @@
 <h3 id="axis-threshold">Axis threshold<a class="headerlink" href="#axis-threshold" title="Permanent link">¶</a></h3>
 <p>When the trigger has a <strong>Virtual Controller</strong> axis, a <strong>Threshold</strong> slider appears (1 to 100 percent, default 50) with a <strong>Direction</strong> dropdown (Any, Positive, Negative). Recording sets the direction to the way you moved the axis.</p>
 <ul>
-<li><strong>Positive</strong> and <strong>Negative</strong> measure from the middle of the axis toward that end, and the threshold is a percent of that half. On a stick, 10 percent fires on a tiny push and 90 percent needs a push almost all the way.</li>
+<li><strong>Positive</strong> and <strong>Negative</strong> measure from the middle of the axis toward that end, and the threshold is a percent of that half. On a stick, 10 percent fires on a tiny push and 90 percent needs a push almost all the way. On a stick’s Y, <strong>Positive</strong> is up on an Xbox or PlayStation controller and down on an Extended, Nintendo or Valve one. When you change the controller’s type or copy the macro to another controller, PadForge turns the direction where the two count differently, so the same push still fires it.</li>
 <li><strong>Any</strong> measures a stick’s push from the middle in either direction, as a percent of that half.</li>
 <li>A trigger is measured from rest whatever the direction, so 50 percent fires at a half pull.</li>
 </ul>
-<p><strong>Assigned Devices</strong> axis entries do not use this slider. Each one carries its own per-entry <strong>Invert</strong>, <strong>Half</strong>, <strong>Bidirectional</strong>, and <strong>Deadzone</strong> controls instead. A stick you pick from <strong>Add from List</strong> comes with <strong>Half</strong> on, as a recorded one does, and counts from half of its way right or down. <strong>Invert</strong> takes the other side. A trigger comes with the whole pull.</p>
+<p><strong>Assigned Devices</strong> axis entries do not use this slider. Each one carries its own per-entry <strong>Invert</strong>, <strong>Half</strong>, <strong>Bidirectional</strong>, and <strong>Deadzone</strong> controls instead. A stick you pick from <strong>Add from List</strong> comes with <strong>Half</strong> on, as a recorded one does, and counts from half of its way right or down. <strong>Invert</strong> takes the other side. A trigger comes with the whole pull, and a pedal with its whole way from the end it is at when you pick it. A mouse wheel comes with <strong>Half</strong> on too and fires at one notch away from you, and <strong>Invert</strong> takes the turn toward you.</p>
 <h3 id="gesture-triggers">Gesture triggers<a class="headerlink" href="#gesture-triggers" title="Permanent link">¶</a></h3>
 <p>A trigger can be a touchpad gesture or a mouse gesture instead of a button combo. You pick these from a list, not by recording. Recording deliberately skips gestures so a stray swipe cannot overwrite the combo.</p>
 <ol>
 <li>Open the <strong>Add from List</strong> dropdown under <strong>Source</strong>.</li>
-<li>The dropdown lists the slot’s buttons, POV directions, stick and trigger axes, the touchpad click and finger contacts, gyro axes, and gestures, along with on/off sources such as NFC tags, voice phrases, menu cells, MIDI notes, CCs and encoder detents, and <strong>IR Offscreen</strong>. A MIDI CC fires from 64 by default, where a sustain pedal turns on.</li>
+<li>The dropdown lists the slot’s buttons, POV directions, stick and trigger axes, every axis and slider of a named device, such as a flight stick’s throttle and rudder, the touchpad click and finger contacts, gyro axes, and gestures, along with on/off sources such as NFC tags, voice phrases, menu cells, MIDI notes, CCs and encoder detents, and <strong>IR Offscreen</strong>. A MIDI CC fires from 64 by default, where a sustain pedal turns on.</li>
 <li>Pick the gesture you want. It joins the trigger the same as a recorded input.</li>
 </ol>
 
@@ -7005,6 +7006,7 @@
 <h3 id="how-it-fires">How it fires<a class="headerlink" href="#how-it-fires" title="Permanent link">¶</a></h3>
 <p>Rising-edge detection. The macro fires once when the formula’s value crosses 0.5 going up. It does not fire again until the value drops below 0.5 and rises past it.</p>
 <p>Boolean variables (button held, POV match) read as 0 or 1. A trigger axis reads 0 at rest and 1 fully pulled. A stick axis reads 0.5 at rest, falling toward 0 as you push one way and rising toward 1 as you push the other. A chord of two buttons crosses 0.5 when both go high.</p>
+<p>In a formula, <strong>Left Stick Y</strong> and <strong>Right Stick Y</strong> of the <strong>Virtual Controller</strong> run from 0 to 1 and rest at 0.5. All the way up is 1 on an Xbox or PlayStation controller and 0 on an Extended, Nintendo or Valve one.</p>
 <p>A stick sits at 0.5 at rest, which already meets the fire threshold, so a bare stick variable is active before you touch it. To fire on stick deflection, measure distance from center. <code>abs(a - 0.5)</code> reaches 0.25 once the stick passes halfway in either direction, so <code>abs(a - 0.5) &gt; 0.25</code> fires past that point. The <strong>Axis past 50%</strong> recipe writes that formula for you.</p>
 <p>See <a href="../../features/mappings/">Button and Axis Mappings</a> for the mapping editor’s formula box, whose operator palette and shared recipes the Trigger Formula box reuses.</p>
 <hr/>
@@ -7052,7 +7054,7 @@
 </tr>
 <tr>
 <td><strong>Toggle</strong></td>
-<td>First press latches the actions on. Press again to release. Holds and repeats stay active until the second press.</td>
+<td>First press latches the actions on. Press again to release. Holds and repeats stay active until the second press. With a <a href="#combo-break">Combo Break</a> in the list, a press at the break goes on behind it, the part behind the last break repeats, and the press after that turns the toggle off.</td>
 </tr>
 <tr>
 <td><strong>Turbo</strong></td>
@@ -7095,6 +7097,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>Picking another mode ends the macro’s run: the keys and buttons the run holds go up, its looped sound stops, and a Toggle is off. A button you hold at that moment starts <strong>While Held</strong> and <strong>Turbo</strong>. For the other modes it is no new press.</p>
 <p>Tap-vs-hold on one button: two macros, <strong>On Short Press</strong> on the first and <strong>On Long Press</strong> on the second, same trigger. The tap fires one, the hold fires the other, and neither double-fires.</p>
 <hr/>
 <h2 id="layer">Layer<a class="headerlink" href="#layer" title="Permanent link">¶</a></h2>
@@ -7302,6 +7305,7 @@
 <p>A key and a click go down and up at once. Buttons and axes are held for 50 ms. On an Extended or a Nintendo controller the <code>B</code> and <code>A</code> parts do nothing.</p>
 <h3 id="profile-shortcut">Profile Shortcut<a class="headerlink" href="#profile-shortcut" title="Permanent link">¶</a></h3>
 <p>Does what a <a href="../profiles/">profile shortcut</a> does. The <strong>Profile Shortcut</strong> list picks <strong>Specific Profile</strong>, <strong>Next Profile</strong>, <strong>Previous Profile</strong>, <strong>Show or Hide PadForge</strong> or <strong>Turn Virtual Controllers On or Off</strong>. Specific Profile adds a box for the profile’s name, matched without regard to case. A name no profile has does nothing. The action runs once and the macro moves on. A macro with this step also runs while its own controller is turned off, except for <strong>Show or Hide PadForge</strong>.</p>
+<p>After a profile loads, its own macros that switch profiles wait until their trigger was let go once, so the button you still hold does not switch again. A macro set to <strong>On Release</strong> does not wait: On Press in one profile and On Release in the other keep a profile for as long as you hold the button. Neither does a formula that reads no button or axis.</p>
 <h3 id="problem-recording">Problem Recording<a class="headerlink" href="#problem-recording" title="Permanent link">¶</a></h3>
 <p>Starts or stops a <a href="../../features/problem-recorder/">problem recording</a>, marks the one that runs, or saves the last 60 seconds, without leaving the game. The <strong>Problem Recording</strong> list picks <strong>Start or Stop Recording</strong>, <strong>Mark the Recording</strong> or <strong>Save the Last 60 Seconds</strong>. A mark lands at the moment the macro fires. Saving the last 60 seconds needs <a href="../../features/problem-recorder/#keep-the-last-60-seconds">Keep the Last 60 Seconds</a> on.</p>
 <h3 id="run-program">Run Program<a class="headerlink" href="#run-program" title="Permanent link">¶</a></h3>
@@ -7315,7 +7319,7 @@
 <h3 id="delay">Delay<a class="headerlink" href="#delay" title="Permanent link">¶</a></h3>
 <p>Pause the sequence for the given number of milliseconds.</p>
 <h3 id="combo-break">Combo Break<a class="headerlink" href="#combo-break" title="Permanent link">¶</a></h3>
-<p>The sequence pauses here. Press the trigger again to continue. A held trigger must be released first. Chain several to split one macro into a press-by-press combo.</p>
+<p>The sequence pauses here. Press the trigger again to continue. A held trigger must be released first. Chain several to split one macro into a press-by-press combo. Each part belongs to its own press. A step that lasts, such as <strong>Mouse Move</strong> or <strong>Repeat Key While Held</strong>, runs with its part and ends with it, and a repeat plays the part again that the press went on with.</p>
 <h3 id="set-axis">Set Axis<a class="headerlink" href="#set-axis" title="Permanent link">¶</a></h3>
 <p>Force a virtual controller axis to a fixed value for one frame. <strong>Hold Axis</strong> keeps a value for a duration, and <strong>Set Axis (Latched)</strong> keeps it until released. The <strong>Value</strong> box is a percent of full deflection.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
@@ -7328,7 +7332,7 @@
 <tbody>
 <tr>
 <td>Stick (LX, LY, RX, RY)</td>
-<td>-100 to 100 percent. 0 is center.</td>
+<td>-100 to 100 percent. 0 is center. On LY and RY a positive value is up, on every controller.</td>
 </tr>
 <tr>
 <td>Trigger (LT, RT)</td>
@@ -7389,7 +7393,7 @@
 <ul>
 <li><strong>Sound File.</strong> The file to play (.wav, .mp3, .m4a, .aac, .wma, or .flac).</li>
 <li><strong>Volume.</strong> Scales the file against the slot’s master volume.</li>
-<li><strong>Loop Until Stopped.</strong> The sound repeats until a <strong>Stop Sounds</strong> action runs or its macro lets go of it. A <strong>While Held</strong> macro lets go at the release, and so do the repeat mode <strong>Until Release</strong> and the Turbo and Toggle fire modes. An <strong>Always</strong> macro lets go when its layer closes. An <strong>On Press</strong> macro that runs once does not let go, so give it a <strong>Stop Sounds</strong>. Turning the macro off ends the loop as well. One-shots play to the end.</li>
+<li><strong>Loop Until Stopped.</strong> The sound repeats until a <strong>Stop Sounds</strong> action runs or its macro lets go of it. A <strong>While Held</strong> macro lets go at the release, and so do the repeat mode <strong>Until Release</strong> and the Turbo and Toggle fire modes. An <strong>Always</strong> macro lets go when its layer closes. An <strong>On Press</strong> macro that runs once does not let go, so give it a <strong>Stop Sounds</strong>. Turning the macro off or giving it another fire mode ends the loop as well. Deleting another controller leaves it playing. A loop that a held button or an open layer keeps also ends when PadForge stops reading: with <strong>Continue Polling When Window Loses Focus</strong> off and another window in front, or once no virtual controller is left. One-shots play to the end.</li>
 </ul>
 <p><strong>Stop Sounds</strong> ends every macro sound on the slot. Pair it with a looping Play Sound to stop it from another macro. See <a href="../../features/controller-audio/">Controller Audio</a> for how sounds route to the selected controller, the <strong>Output Path</strong> setting, and sound packages.</p>
 <h3 id="mouse-move">Mouse Move<a class="headerlink" href="#mouse-move" title="Permanent link">¶</a></h3>
@@ -7397,7 +7401,7 @@
 <ul>
 <li><strong>Sensitivity</strong> (1 to 100). Each step of it is about 1,000 pixels a second at full deflection, at every polling rate. Start with 1 to 3. The default of 10 crosses a 1920-pixel screen in a fifth of a second.</li>
 <li>With the Virtual Controller source, X axes move horizontally and Y axes move vertically. With the Assigned Devices source the picked device axis always moves the cursor horizontally.</li>
-<li>A stick moves the cursor both ways. A trigger moves it one way, from a standstill at rest to full speed at the full pull.</li>
+<li>A stick moves the cursor both ways. A trigger moves it one way, from a standstill at rest to full speed at the full pull. So does a pedal, from the end it is at when you pick it. A step from PadForge 7.0.0 or earlier can move the cursor while nobody touches its pedal: pick the axis there again.</li>
 <li>Sub-pixel accumulation keeps the cursor smooth at low sensitivity.</li>
 </ul>
 <h3 id="mouse-button-press-mouse-button-release">Mouse Button Press / Mouse Button Release<a class="headerlink" href="#mouse-button-press-mouse-button-release" title="Permanent link">¶</a></h3>
@@ -7408,7 +7412,7 @@
 <p>Turns the scroll wheel with an axis, faster the further you push it.</p>
 <ul>
 <li><strong>Sensitivity</strong> (1 to 100). Each step of it is 1,000 wheel notches a second at full deflection, at every polling rate. Set it to 1 and push gently. For slower scrolling, map the stick to the <strong>Scroll</strong> row of a Keyboard + Mouse controller. Full deflection turns the wheel at about 33 notches a second there.</li>
-<li>A stick scrolls both ways. A trigger scrolls one way.</li>
+<li>A stick scrolls both ways. A trigger or a pedal scrolls one way.</li>
 </ul>
 <h3 id="mouse-wheel-tick">Mouse Wheel Tick<a class="headerlink" href="#mouse-wheel-tick" title="Permanent link">¶</a></h3>
 <p>Sends a fixed number of wheel detents per fire. The <strong>Value</strong> is the signed tick count, and 0 sends one tick. Positive scrolls up, or right with <strong>Scroll Horizontal</strong> on.</p>
@@ -7434,7 +7438,7 @@
 <li><strong>Inset X / Inset Y.</strong> How far in from each screen edge the fence sits.</li>
 <li><strong>Offset X / Offset Y.</strong> How far the fence sits from the center of the screen, in pixels: right and down when positive, left and up when negative. Zero keeps it centered. Each is limited to half the primary monitor’s width or height, and each has a reset button.</li>
 </ul>
-<p>These three pair with the <strong>Mouse Position X / Y</strong> mapping sources (see <a href="../../features/mappings/">Button and Axis Mappings</a>). While a pin or clamp is active, PadForge writes the cursor every frame, so a game that also moves the cursor can fight it. The action editor notes this.</p>
+<p>These three pair with the <strong>Mouse Position X / Y</strong> mapping sources (see <a href="../../features/mappings/">Button and Axis Mappings</a>). While a pin or clamp is active, PadForge writes the cursor every frame, so a game that also moves the cursor can fight it. The action editor notes this. With <strong>Continue Polling When Window Loses Focus</strong> off, the cursor is free while another window is in front.</p>
 <h3 id="move-mouse-to-position">Move Mouse to Position<a class="headerlink" href="#move-mouse-to-position" title="Permanent link">¶</a></h3>
 <p>Warp the cursor to a fixed screen spot in one press. One jump, no pinning: the cursor is free again the instant it lands.</p>
 <ul>
@@ -7449,7 +7453,7 @@
 <p>Two hold modes:</p>
 <ul>
 <li><strong>Reactive (Fade).</strong> Run at full brightness, then fade to black over the Fade window. Good for damage flashes and kill confirms.</li>
-<li><strong>Sticky (Hold).</strong> Hold the color at full brightness until a <strong>Clear Lightbar Override</strong> action or a fresh override replaces it. Good for armed / disarmed markers.</li>
+<li><strong>Sticky (Hold).</strong> Hold the color at full brightness until a <strong>Clear Lightbar Override</strong> action runs, a fresh override replaces it, or the macro that set it is gone. Good for armed / disarmed markers.</li>
 </ul>
 <p>It takes effect on DualShock 4, DualSense, and DualSense Edge lightbars, the PS Move sphere, and the mice, keyboards and vendor rows the slot lights through its <a href="../../features/lighting/#mice-keyboards-and-vendor-rows">Lighting</a> card.</p>
 <h3 id="set-chroma-color">Set Chroma Color<a class="headerlink" href="#set-chroma-color" title="Permanent link">¶</a></h3>
@@ -7489,7 +7493,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>With <strong>Until Cleared</strong> the colors stay until a <strong>Clear Key Colors</strong> action ends them.</p>
+<p>With <strong>Until Cleared</strong> the colors stay until a <strong>Clear Key Colors</strong> action ends them or the macro that set them is gone.</p>
 <h3 id="clear-key-colors">Clear Key Colors<a class="headerlink" href="#clear-key-colors" title="Permanent link">¶</a></h3>
 <p>Ends the Set Key Colors actions running on the virtual controller that light one of the keys picked here, or every one when none is picked (the list reads <strong>Clear all key colors</strong>).</p>
 <h3 id="show-dreamcast-screen">Show Dreamcast Screen<a class="headerlink" href="#show-dreamcast-screen" title="Permanent link">¶</a></h3>
@@ -7582,7 +7586,7 @@
 <p>Drive the slot’s physical rumble from a macro. Per-motor strength from 0 to 100 percent, so a macro can hit one motor by itself or both together. Two hold modes match Set Lightbar Color:</p>
 <ul>
 <li><strong>Reactive (Fade).</strong> Run at full strength across the Hold window, then fade to zero across the Fade window. Good for hit / shoot / confirm pulses.</li>
-<li><strong>Sticky (Hold).</strong> Hold at full strength until a <strong>Stop Rumble</strong> action runs. Good for armed states and click-and-hold sustain.</li>
+<li><strong>Sticky (Hold).</strong> Hold at full strength until a <strong>Stop Rumble</strong> action runs or the macro that started it is gone. Good for armed states and click-and-hold sustain.</li>
 </ul>
 <p>Macro rumble combines with game rumble by taking the stronger of the two, so macro feedback always reaches the motors. It drives every rumble-capable pad on the slot, whatever the brand, and the haptic mice and Razer Sensa row assigned to it.</p>
 <h3 id="stop-rumble">Stop Rumble<a class="headerlink" href="#stop-rumble" title="Permanent link">¶</a></h3>
@@ -7594,7 +7598,7 @@
 <h3 id="adaptive-trigger-effect">Adaptive Trigger Effect<a class="headerlink" href="#adaptive-trigger-effect" title="Permanent link">¶</a></h3>
 <p>Play a DualSense adaptive trigger effect on <strong>Right (R2)</strong>, <strong>Left (L2)</strong> or <strong>Both (L2 and R2)</strong>, on every DualSense and DualSense Edge on the slot. The effects are the ones game mods for DSX send: Off, Feedback, Weapon, Vibration, Bow, Galloping, Machine, Slope Feedback, Multiple-Position Feedback, Multiple-Position Vibration and ten named presets. The editor shows the chosen effect’s settings with their ranges. <strong>Holds</strong> picks how long it lasts: <strong>While the Macro’s Trigger Is Held</strong>, <strong>For a Set Time</strong>, or <strong>Until Stopped</strong>. A game’s own trigger effect and a game mod’s come first. See <a href="../../features/game-telemetry/#adaptive-trigger-effect">Game Telemetry</a>.</p>
 <h3 id="stop-adaptive-trigger-effect">Stop Adaptive Trigger Effect<a class="headerlink" href="#stop-adaptive-trigger-effect" title="Permanent link">¶</a></h3>
-<p>End the adaptive trigger effect a macro holds on the chosen trigger. Pair it with an effect that holds <strong>Until Stopped</strong>.</p>
+<p>End the adaptive trigger effect a macro holds on the chosen trigger. Pair it with an effect that holds <strong>Until Stopped</strong>. Such an effect also ends when the macro that set it is gone.</p>
 <h3 id="toggle-touchpad-overlay">Toggle Touchpad Overlay<a class="headerlink" href="#toggle-touchpad-overlay" title="Permanent link">¶</a></h3>
 <p>Toggles the on-screen <a href="../../features/dashboard/#touchpad-overlay">Touchpad Overlay</a> visibility. Each fire flips it: open if closed, close if open. Useful for binding a controller chord to “show me a touchpad on screen for the next gesture” without leaving the game.</p>
 <h3 id="switch-layer">Switch Layer<a class="headerlink" href="#switch-layer" title="Permanent link">¶</a></h3>
@@ -7642,7 +7646,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Per slot, volatile (resets on profile switch and app restart). Lets a macro hold gyro on for one trigger pull then release it without rebinding the engage button. Combines with the Aim Engage button via OR. Either source can engage. Both must release to disengage.</p>
+<p>Per slot, volatile (resets on profile switch and app restart, when the macro that switched it is gone, and once the slot has no enabled macro with this action). Lets a macro hold gyro on for one trigger pull then release it without rebinding the engage button. Combines with the Aim Engage button via OR. Either source can engage. Both must release to disengage.</p>
 <p>Without an <strong>Aim Engage Button</strong> the gyro is on until this action first runs, and from then on the action decides, so <strong>Toggle</strong> turns the gyro off first. A profile switch or a restart of PadForge turns it on again. To start with the gyro off, set the <strong>Aim Engage Button</strong> to an input you never press.</p>
 <h3 id="gyro-recenter">Gyro Recenter<a class="headerlink" href="#gyro-recenter" title="Permanent link">¶</a></h3>
 <p>Zeroes the pad’s accumulated gyro aim references on press. Smoothing history clears, the Motion Lean neutral re-captures, and the gravity estimate re-seeds from the controller’s current pose. Imported Steam configs use it for their camera-reset bindings.</p>
@@ -7713,9 +7717,10 @@
 </tbody>
 </table></div>
 <p>Pick <strong>Assigned Devices</strong> when the axis is unmapped (a throttle lever you want for volume) or you want to skip the deadzone and curve math.</p>
+<p>A step set to <strong>Assigned Devices</strong> reads the device’s own axis, and a gamepad’s own Y axis counts down on every controller type: with the stick pushed up, <strong>Mouse Scroll</strong> scrolls down and the volume steps turn the sound down. <strong>Invert Axis</strong> turns that around.</p>
 <h3 id="axis-options">Axis options<a class="headerlink" href="#axis-options" title="Permanent link">¶</a></h3>
 <ul>
-<li><strong>Invert Axis.</strong> Reverse the direction. Volume: release-to-louder. Mouse: opposite cursor.</li>
+<li><strong>Invert Axis.</strong> Reverse the direction. Volume: release-to-louder. Mouse: opposite cursor. Without it, a stick of the <strong>Virtual Controller</strong> pushed up moves the pointer and the wheel up and turns the volume up, on every controller type.</li>
 <li><strong>Show Volume Indicator.</strong> The Windows volume flyout. System Volume only. On by default.</li>
 </ul>
 <h3 id="build-the-sequence">Build the sequence<a class="headerlink" href="#build-the-sequence" title="Permanent link">¶</a></h3>
@@ -7765,7 +7770,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Fixed Count, Until Release and Until Next Press all have a <strong>Delay</strong> in milliseconds between runs.</p>
+<p>Fixed Count, Until Release and Until Next Press all have a <strong>Delay</strong> in milliseconds between runs. With a <a href="#combo-break">Combo Break</a> in the list, a repeat plays the part that the last press went on with, and <strong>Fixed Count</strong> counts that part.</p>
 <p>In the Toggle and Turbo fire modes, the Repeat section hides. Those modes repeat until release on their own, and their pacing is the inline <strong>Interval</strong> field beside the fire mode. On Short Press and On Release keep the section but disable <strong>Until Release</strong>, because the trigger is already released when such a macro fires. <strong>Fixed Count</strong> still works there.</p>
 <p>Turbo fire: While Held plus Until Release, Button Press A (50 ms), repeat delay 50 ms. A presses every 100 ms (about 10 times a second) while held.</p>
 <hr/>
@@ -7955,7 +7960,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -8040,12 +8045,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

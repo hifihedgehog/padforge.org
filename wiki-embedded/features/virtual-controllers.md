@@ -134,7 +134,7 @@ PadForge fills these rows by itself when the controller you assign has the same 
 | From the game | Where it goes |
 |---|---|
 | Rumble | To every device that drives the controller and has motors |
-| Trigger effects, with a DualSense preset | To a real DualSense or DualSense Edge, as the game made them. The trigger motors of an Xbox controller can play the vibrations among them. See [Translate Adaptive Trigger Vibrations](impulse-triggers.md#translate-adaptive-trigger-vibrations). |
+| Trigger effects, with a DualSense preset | To a real DualSense or DualSense Edge, as the game made them. A Flydigi Apex and a Steam Controller of 2026 play them as [Adaptive Triggers](adaptive-triggers.md#when-the-card-shows) says. The trigger motors of an Xbox controller can play the vibrations among them. See [Translate Adaptive Trigger Vibrations](impulse-triggers.md#translate-adaptive-trigger-vibrations). |
 | The color of the light bar | With a DualSense preset to a real DualSense, DualSense Edge or DualShock 4, and to mice, keyboards and other lit devices. With a DualShock 4 preset only to those other lit devices. See [Lighting](lighting.md#priority-chain). |
 | Player lights and the light of the microphone button, with a DualSense preset | To a real DualSense or DualSense Edge |
 | Sound and haptics, with a preset that has a sound card | To your controller's speaker or headset jack, and to its motors. See [Controller Audio](controller-audio.md#the-computers-sound). |
@@ -244,23 +244,32 @@ The card stands under the picture. With it you design a controller, or change th
 
 Sticks and triggers share eight axes. Three sticks and two triggers fit. For a fourth stick, set **Triggers** to 0 first. A number that does not fit is cut, and the field shows what PadForge took.
 
-A field counts when you press Enter or leave it. A new number of **Sticks** or **Triggers** puts the deadzones of the device under **Driven by** back to their defaults. The arrow beside a row puts that row back. **Reset All** puts back the name, the USB numbers and the counts of the preset, and it leaves **Force Feedback** as it is.
+A field counts when you press Enter or leave it. A new number of **Sticks** or **Triggers** puts the deadzones of the device under **Driven by** back to their defaults. The arrow beside a row puts that row back. **Reset All** puts back the name, the USB numbers, the counts and the **Force Feedback** of the preset.
 
 The rows in **Mappings** follow the counts: **Stick 1 X**, **Trigger 1**, **Button 1** and so on. In Windows, stick 1 of **Custom** is X and Y, stick 2 is Z and Z rotation, and the two triggers are X rotation and Y rotation. When you assign a gamepad, PadForge fills the rows in order.
 
-### Turn Customize off for a product's own layout
+On the preset of a wheel, **Stick 1 X** turns the wheel, **Trigger 1** is the accelerator, **Trigger 2** the brake and **Trigger 3** the clutch, if the wheel has one. Each pedal of a pedal set has a trigger row too, and a rudder has the X row of a stick. A gamepad accelerates with its right trigger and brakes with its left one, and it works no clutch.
 
-**Custom** turns **Customize** on, and it stays on when you pick another preset. PadForge then builds the controller from the numbers on the card. Your computer reads the name and the USB numbers of the product, but the axes and buttons have PadForge's plain order.
+### A product's own layout and the plain one
 
-If you want the product as its maker built it, turn **Customize** off. A game that knows a wheel or a joystick by its numbers expects that layout.
+The preset of a product brings the layout that its maker built: its axes and buttons, their order and their steps. A game that knows a wheel or a joystick by its USB numbers expects that layout. A name, a **VID** or a **PID** of your own leaves it as it is.
 
-SInput Gamepad and the Steam presets keep their own layout either way. Steam Deck Controller, the entry without (Composite), is the exception and follows the switch.
+Change a count or the switch **Force Feedback**, and PadForge builds the controller from the numbers on the card. Your computer still reads the name and the USB numbers of the product, but the axes and buttons have PadForge's plain order now, and a game that knows the product can misread them. Put the numbers back or click **Reset All**, and the product's own layout is back.
+
+On many real steering wheels a pedal that nobody presses is at its highest value, and so is the throttle of some flight sticks. The virtual one counts the same way. In the plain layout a released pedal is at its lowest value.
+
+A controller that you made with version 7.0.0 keeps what it had:
+
+- With **Customize** on it has the plain layout. **Reset All** gives it the product's own, and so does picking a preset.
+- A wheel or a flight stick with **Customize** off keeps its old direction. Pick another preset and then its own again, and it counts as the real one does.
+
+SInput Gamepad and the Steam presets keep their own layout whatever the card says. Only Steam Deck Controller, the entry without (Composite), can get the plain one.
 
 ### Force feedback of an Extended controller
 
-With **Customize** and **Force Feedback** on, a game finds a controller that plays forces on two axes. It can send constant forces, ramps, vibrations and conditions such as a spring or a damper. A wheel or a joystick with force feedback that drives this controller plays them as forces. A gamepad rumbles in their place. See [Wheel](wheel.md) and [Force Feedback](force-feedback.md).
+With force feedback, a game finds a controller that plays forces on two axes. It can send constant forces, ramps, vibrations and conditions such as a spring or a damper. A wheel or a joystick with force feedback that drives this controller plays them as forces. A gamepad rumbles in their place. See [Wheel](wheel.md) and [Force Feedback](force-feedback.md).
 
-With **Customize** off, two presets take forces: **Custom** and SideWinder Force Feedback 2 Joystick. The real wheels among the presets use languages of their makers for their forces, and PadForge does not read those. If you want forces, take **Custom**, or leave both switches on with another preset.
+Two presets have it: **Custom**, which a new Extended controller has, and SideWinder Force Feedback 2 Joystick. The real wheels among the presets use languages of their makers for their forces, and PadForge does not read those. The switch **Force Feedback** on the card shows what the preset has. If you want forces, take **Custom**. You can also turn **Force Feedback** on for another preset, which then gets [the plain layout](#a-products-own-layout-and-the-plain-one).
 
 ### Presets of your own
 
@@ -285,11 +294,11 @@ Steam and games with SDL know these controllers by name. All but the last have n
 | Steam Controller (Composite), Steam Controller (Wired) | Yes | The model of 2015. Take the one with (Composite), which is the complete controller. Programs with SDL read no other. No rumble comes back. |
 | Steam Controller (2026) | Yes | No rumble comes back. |
 | SInput Gamepad | Yes | Rumble comes back, and the game sees the battery of your device. |
-| Joypad-OS Steam Input Gamepad | No | Its rows have numbers. Rumble comes back. Turn **Customize** off for it, or programs do not know it. |
+| Joypad-OS Steam Input Gamepad | No | Its rows have numbers. Rumble comes back. Leave its counts and **Force Feedback** as they are, or programs do not know it. |
 
 ### Nintendo presets among the Extended ones
 
-The N64, SNES, Sega Genesis and Joy-Con presets wait for a program that speaks Nintendo's language, like the [Switch Pro Controller](#nintendo). Only Nintendo Switch Joy-Con Charging Grip, the entry without a side, sends at once. No rumble comes back from any of them.
+The N64, SNES, Sega Genesis and Joy-Con presets wait for a program that speaks Nintendo's language, like the [Switch Pro Controller](#nintendo). Rumble comes back from the N64 and Joy-Con presets. The real SNES and Sega Genesis controllers have no motors.
 
 ### Settings of an Extended controller
 
@@ -397,7 +406,7 @@ To read a MIDI keyboard at the Pi, see [MIDI Input](midi-input.md).
 
 Your computer loses the controller and finds the new one after about a second. If other controllers share the cable, they leave and come back with it. A game that looks for controllers only when it starts has to be started again.
 
-Your mappings and macros stay. Between an **Extended** preset with numbered rows and a Steam or SInput preset, PadForge maps a device again if you have changed none of its rows. Otherwise its rows keep their numbers, so a shoulder button can land on the D-pad. Then take that device off and [assign it again](mappings.md#valve-profiles-carry-lettered-rows). On an **Extended** controller, the deadzones of the device under **Driven by** go back to their defaults. Buttons that only the new preset has are mapped from the devices you assigned, where they have such a button. The arrow beside **Preset** goes back to the one a new controller of the type gets.
+Your mappings and macros stay. If the old or the new **Extended** preset has numbered rows, PadForge maps a device again as long as you have changed none of its rows. Rows that you cleared stay empty. Otherwise its rows keep their numbers, so a shoulder button can land on the D-pad. Then take that device off and [assign it again](mappings.md#valve-profiles-carry-lettered-rows). On an **Extended** controller, the deadzones of the device under **Driven by** go back to their defaults. Buttons that only the new preset has are mapped from the devices you assigned, where they have such a button. The arrow beside **Preset** goes back to the one a new controller of the type gets.
 
 The name, the **VID** and the **PID** on the **Extended Controller** card can stay as well, and with **Customize** on your computer then reads the old ones for the new product. If that happens, click **Reset All** on the card.
 
@@ -565,4 +574,4 @@ A real Raspberry Pi 400 has presented every type on this page to a laptop with W
 - [Force Feedback](force-feedback.md): the strength of the rumble that comes back.
 - [Troubleshooting](../troubleshooting.md): when your computer or a game does not see the controller.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

@@ -18,7 +18,7 @@ The programs of PadForge Embedded write to the journal, the log that systemd kee
 
 `-b` means since the last start of the Pi. `-o cat` leaves out what the journal puts in front of each line. [Services and Rights](services-and-rights.md#the-units) says what each unit runs.
 
-To pass a log on, write it into a file. Read the file first, because it can hold your Pi's name, the public address of your network, the serial numbers of your controllers and the phrases that voice macros heard.
+To pass a log on, write it into a file. Read the file first, because it can hold your Pi's name, the public address of your network and the phrases that voice macros heard.
 
 ```bash
 sudo journalctl -b -u padforge-embedded > padforge.log
@@ -75,10 +75,11 @@ PadForge and its helpers leave these out:
 - The names and passwords of networks. The setup helper writes `joining the chosen network`.
 - What a page sends. A slow message stands there with its command and its size.
 - PadForge's lines about pairing a Wii controller, because they hold the address of every Bluetooth device nearby.
-- The serial number of a controller whose Bluetooth link PadForge ends. The line has `serial=(left out)`.
-- Lines that would fill the card: each press of a button, the counts of a microphone, of a controller's sound and of a game's effects, and what goes beyond 20 lines a minute about controllers in a browser.
+- The serial numbers and Bluetooth addresses of controllers. `(left out)` stands in their place.
+- Lines that would fill the card: each press of a button, and the counts of a microphone, of a controller's sound and of a game's effects.
+- What comes too often. PadForge's own lines are counted by kind, and their first two words tell the kind. Each kind has 200 places and gets one back every 10 minutes. `[59 more like it before]` at the end of a line counts the ones that found no place.
 
-PadForge's memory holds the last three kinds all the same. A recording and a snapshot put [stand-ins](#what-is-replaced) in place of the addresses and serial numbers in them, and `crash.log` has them as they are. Other services write their own lines into the same journal. Pass on the log of one unit, not the whole journal.
+PadForge's memory holds the last four kinds all the same. A recording and a snapshot put [stand-ins](#what-is-replaced) in place of the addresses and serial numbers in them, and `crash.log` has them as they are. Other services write their own lines into the same journal. Pass on the log of one unit, not the whole journal.
 
 ## PadForge's own lines
 
@@ -88,7 +89,7 @@ On the Pi they go to the journal as well, with `DIAG` in front. They call a virt
 
 | After `DIAG` | What it is about |
 |---|---|
-| `HEARTBEAT` | [The input loop](#the-heartbeat), every 10 seconds |
+| `HEARTBEAT` | [The input loop](#the-heartbeat), every 10 seconds for half an hour, and then every 10 minutes |
 | `STALL`, `DEV +`, `DEV -`, `MAPPINGS` | [The input loop and the controllers](input-path.md#in-the-log) |
 | `VCTRACE`, `VCGATE`, `FFBANY` | [Virtual controllers](virtual-controllers-internals.md#in-the-log) |
 | `KBMHID` | A virtual keyboard or mouse that took no report |
@@ -119,7 +120,7 @@ PadForge on a PC has a switch for such a file, **Keep a Diagnostics Log**. The P
 
 ### The heartbeat
 
-Every 10 seconds the input loop writes one line, whatever it is doing. If the line is there, the loop runs and the log works. Then a time without other lines means that nothing happened. This is its form, with dots in place of the figures:
+Every 10 seconds the input loop makes one line, whatever it is doing. The journal gets all of them for about half an hour, and then one every 10 minutes. If the line is there, the loop runs and the log works. Then a time without other lines means that nothing happened. This is its form, with dots in place of the figures:
 
 ```text
 DIAG HEARTBEAT poll hz=.. idle=0 cycle=..ms load passes=../s sleeps=../s work=..us longest=..us late=..us latest=..us gc=../../.. pause=..ms line=..us thread=..% alloc=..B Sdl=.. Sweep=.. Read=.. Engage=.. Map=.. Macros=.. Motion=.. Virtual=.. Output=.. quiet=on skipped=../..
@@ -352,4 +353,4 @@ On two Raspberry Pi 400s the installed program passed `--languages`, `--art`, `-
 - [Settings and Files](settings-and-files.md): what else lies in PadForge's folder.
 - [Build and Publish](build-and-publish.md): the checks on a computer.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

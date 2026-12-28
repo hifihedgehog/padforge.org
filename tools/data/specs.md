@@ -153,7 +153,7 @@ Tap a tag on a contactless reader such as an ACR122U and a macro runs. Each tag 
 # Virtual controllers {virtual}
 
 ## {profiles} controller profiles
-HIDMaestro 2.4.3 is built in and brings {profiles} device profiles. PadForge offers {offered-pads} controllers, {offered-keyboards} keyboards and {offered-mice} mice of them. Up to {slots} virtual controllers run at once. It installs by itself the first time a virtual controller starts.
+HIDMaestro 2.4.4 is built in and brings {profiles} device profiles. PadForge offers {offered-pads} controllers, {offered-keyboards} keyboards and {offered-mice} mice of them. Up to {slots} virtual controllers run at once. It installs by itself the first time a virtual controller starts.
 
 ## PlayStation
 A DualSense, a DualSense Edge or a DualShock 4 with motion, touchpad, light, player lights, trigger effects and haptics. A virtual Bluetooth DualSense works for programs that write to one directly.
@@ -191,7 +191,10 @@ A game’s impulse triggers play on your Xbox One, Elite or Series pad, and on a
 Seven trigger modes and a GameCube preset, with a preview that draws the resistance as you drag. They work in games that have never heard of a DualSense.
 
 ## DualSense haptics as rumble
-Some games play a DualSense’s haptics as sound. PadForge turns them into rumble for every pad on that virtual controller, and sends them to your bass shakers.
+Some games play a DualSense’s haptics as sound. PadForge turns them into rumble for every controller that does not play them itself, and sends them to your bass shakers.
+
+## DualSense haptics on a Steam Controller
+A 2026 Steam Controller plays them in its two grips, left and right, the way the game made them. Rumble joins in as steady tones, and where the game stiffens a trigger, the grip on that side clicks, ticks or vibrates. By cable, through the wireless dongle and over Bluetooth. Not yet run on a real one.
 
 ## Bass shakers
 The rumble and force feedback of a game as low tones on any sound output: four voices from 20 to 120 Hz, each with its own gain. Minimum Output starts a tone strong enough to move the weight, and Response Curve lifts weak rumble. A frequency sweep finds where your shaker answers best.
@@ -220,7 +223,7 @@ Sets how long a device keeps the color and player lights a game gave it: 1 secon
 The Guide button of an Xbox One, Elite or Series pad over USB, the light of the 2015 Steam Controller and the HOME button of a Switch Pro or right Joy-Con glow as bright as you set, or as full as the battery is.
 
 ## The speaker in your hands
-A DualSense over USB or Bluetooth and a DualShock 4 over Bluetooth play your PC’s sound or a macro’s. A Joy-Con, a Switch Pro, a Steam Controller and a Steam Deck play sounds as a tone on their haptics, and a Wii Remote through its own speaker.
+A DualSense over USB or Bluetooth and a DualShock 4 over Bluetooth play your PC’s sound or a macro’s. A Joy-Con, a Switch Pro, a 2015 Steam Controller and a Steam Deck play sounds as a tone on their haptics, the 2026 Steam Controller plays the low part of a sound in its grips, and a Wii Remote has a speaker of its own.
 
 ## Headphones on the controller
 Crossfeed for the headset jack, an equalizer you drag into shape or load from an AutoEq profile, and a limiter that keeps a raised band clean.
@@ -347,7 +350,7 @@ Update Now fetches the community’s SDL_GameControllerDB and keeps the mappings
 Made for the Raspberry Pi 4 Model B, 400, 5, 500 and 500+. It was built on the 400 and runs on it every day. Nobody has tried the other four yet.
 
 ## What your PC finds
-An Xbox 360 or Xbox Series controller in XInput with rumble. A DualSense with rumble, trigger effects, lights, speaker and microphone. A DualShock 4. A Switch Pro Controller with rumble. A keyboard and mouse. A game controller of your own design. A USB MIDI device.
+An Xbox 360 or Xbox Series controller in XInput with rumble. A DualSense with rumble, haptics, trigger effects, lights, speaker and microphone. A DualShock 4. A Switch Pro Controller with rumble. A keyboard and mouse. A game controller of your own design. A USB MIDI device.
 
 ## On one cable
 One Xbox controller, with the cable to itself. Or up to three DualSense controllers with their speaker and microphone. Or up to seven of the others together, a DualShock 4 or a DualSense without its speaker among them. A keyboard with a mouse counts as two.

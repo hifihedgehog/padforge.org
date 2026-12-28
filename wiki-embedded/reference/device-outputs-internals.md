@@ -51,6 +51,7 @@ With **Fold Trigger Rumble into Main Motors** on, a device without trigger motor
 | DualSense, DualSense Edge, DualShock 4 | PadForge | hidraw |
 | DualShock 3, Navigation controller | PadForge | hidraw, behind the Windows layer's WinUSB calls |
 | Flydigi Apex 4, 5 and 6 Pro | SDL, and PadForge once the controller has answered it | hidraw |
+| Steam Controller of 2026 | PadForge for what its grips play, SDL for the rest | hidraw |
 | Joy-Cons, the Switch Pro Controller and others that SDL has a HID driver for | SDL | hidraw |
 | Switch 2 controllers on Bluetooth | SDL's driver for them, in `libsdlble.so` | BlueZ |
 | Microsoft's Xbox One, Elite and Series controllers on a cable | SDL | libusb |
@@ -114,6 +115,12 @@ After the answer, one thread in `FlydigiApexSession` writes everything PadForge 
 - The Apex 6 Pro gets samples, in a report every 8 ms: eight for the triggers, eight for the left grip and eight for the right one. After 3 quiet seconds the motors go back to the controller's own rumble.
 
 A controller that has not been read for 3 seconds counts as gone, and its thread ends.
+
+## Steam Controller of 2026
+
+Its grips play [one stream of samples](sound-internals.md#the-grips-of-a-steam-controller-2026). A game's rumble goes into it while **Steady Rumble** is on and the controller has said that it takes the stream. Otherwise SDL sends the rumble, and the controller plays it itself.
+
+`UserEffectsDispatcher.TriggerEffectPads.cs` hands the trigger effects to this controller and to the Flydigi Apex. For each trigger it takes the first of these that is there: the game's effect, a macro's, and the one set under **Adaptive Triggers**. On an Apex, trigger rumble and the cues of the steering lock come before the last. When a game turns its effect off, the trigger keeps it for another 100 ms, since games turn effects off and on many times a second.
 
 ## Wheels and pedals
 
@@ -252,4 +259,4 @@ On a Raspberry Pi 400 a wired DualSense took a computer's rumble, a trigger effe
 - [Services and Rights](services-and-rights.md): the user, the groups and the udev rules
 - [Force Feedback](../features/force-feedback.md): the settings on the page
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

@@ -69,7 +69,7 @@ On the chip **Base**, **Configure Activator…** opens the window as **Configure
 | Kind | The layer reacts when |
 |---|---|
 | **Button** | one button, key or D-pad direction is pressed. This is the default. |
-| **Chord (A + B)** | two inputs are held together. They can be on two devices, for example a paddle on the wheel and a button on the shifter. |
+| **Chord (A + B)** | two inputs are held together. They can be on two devices, for example a paddle on the wheel and a button on the shifter. A layer from an imported profile can need up to four inputs, and the page shows two of them. If you pick another input under **Held With**, the further ones are gone. Another one under **And With** leaves them in place. |
 | **Axis Past Threshold** | an axis reaches the threshold. The trigger of a gamepad counts from its rest position, a stick from its middle in both directions. The pedal of a wheel and the throttle of a flight stick count from the end where they stand when you click **Save**, so keep your foot off the pedal then. |
 
 Pick the kind before you click **Record**. The row takes only inputs of the kind that is set, so a trigger or a stick needs **Axis Past Threshold** first.
@@ -221,4 +221,4 @@ Every mode and every kind of activator has run on a Raspberry Pi 400 with a stan
 
 ---
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

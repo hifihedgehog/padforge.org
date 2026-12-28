@@ -81,7 +81,7 @@ A GameCube controller needs [an adapter](#gamecube-adapters).
 | Controller | Connection | What works |
 |---|---|---|
 | Steam Controller of 2015 | Cable, its wireless adapter, or [Bluetooth](../guides/bluetooth.md#steam-controller) | Buttons, both trackpads and motion. It has no motors, so its trackpads play the rumble. |
-| Steam Controller of 2026 | Cable, its wireless adapter, or Bluetooth | Buttons with the four on the back, both trackpads, motion, rumble, and the touch sensors in the sticks and the grips |
+| Steam Controller of 2026 | Cable, its wireless adapter, or Bluetooth | Buttons with the four on the back, both trackpads, motion, rumble, a DualSense's haptics and trigger effects in the grips, and the touch sensors in the sticks and the grips |
 | HORI Wireless HORIPAD for Steam | Cable or Bluetooth | Buttons, motion, and the touch sensors in the sticks. No rumble. |
 
 ### Flydigi
@@ -346,4 +346,4 @@ Nobody has tried the other devices on this page on a Pi, neither a real one nor 
 
 ---
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

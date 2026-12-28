@@ -84,9 +84,9 @@ The game decides which effects to send. What reaches the wheel depends on what t
 | Periodic (sine, square, triangle, sawtooth) | host-sampled into constant force | host-sampled into constant force | firmware-rendered |
 | Auto centering (Spring mode) | firmware spring | software spring | firmware spring |
 
-A game's force plays together with its spring, damper and friction. A Logitech or Thrustmaster wheel takes one effect of each of the three kinds, and an inertia effect in the damper's place while no damper plays. A Fanatec base takes the strongest of these effects beside the force, and so does a wheel on the generic path. A wheel there whose driver holds a single effect plays the force, and the other effect while no force plays. No wheel has run a force and one of them side by side yet.
+A game's force plays together with its spring, damper and friction. A Logitech or Thrustmaster wheel takes one effect of each of the three kinds, with two of one kind added up into one, and an inertia effect in the damper's place while no damper plays. A Fanatec base takes the strongest of these effects beside the force, and so does a wheel on the generic path. A wheel there whose driver holds a single effect plays the force, and the other effect while no force plays. No wheel has run a force and one of them side by side yet.
 
-Thrustmaster wheels have an onboard periodic generator. Logitech and Fanatec do not, so a periodic effect is sampled each frame and sent as a moving constant force, which feels the same at PadForge's polling rate.
+Thrustmaster wheels have an onboard periodic generator. Logitech and Fanatec do not, so PadForge plays the wave itself and sends the wheel a new level of its constant force every 2 ms, as the Linux drivers new-lg4ff and hid-fanatecff do.
 
 Overall force strength is set by the gain controls on the [Force Feedback](force-feedback.md) card. The Wheel card does not duplicate them.
 
@@ -172,4 +172,4 @@ A supported wheel plugged into another PC and shared over [Remote Link](../guide
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

@@ -198,7 +198,7 @@ These are starting points. Fine-tune them in the game.
 
 On a Keyboard + Mouse controller the two cards are **Mouse Movement** and **Scroll Wheel**. Their output is a speed: a full push moves the mouse by 1,200 counts a second and turns the wheel by about 33 notches a second. The mouse settings of your computer decide how far the pointer goes for a count.
 
-**Speed** (0.1 to 5.0 ×, default 1.0 ×) multiplies the output, which cannot go past those two limits. At 2.0 × the pointer is at its top speed with the stick about halfway. At 0.5 × its top speed is 600 counts a second.
+**Speed** (0.1 to 5.0 ×, default 1.0 ×) multiplies that speed. At 2.0 × a full push moves the mouse by 2,400 counts a second, and at 0.5 × by 600.
 
 **Mouse Movement** always has a deadzone, because a drifting stick would keep the pointer moving. While **Deadzone** shows 0%, a deadzone of 10% is at work, and the live view does not show it. Any value above 0% replaces it. **Scroll Wheel** has no hidden deadzone.
 
@@ -253,4 +253,4 @@ The deadzone has run on a real Raspberry Pi with a real controller, and a comput
 - [Steering](../guides/steering.md): use a stick as a steering wheel.
 - [Gyro](../guides/gyro.md): aim by moving the controller.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

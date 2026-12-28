@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -5792,6 +5792,7 @@
 <li>Restart the game. Some games only scan for controllers at startup.</li>
 <li>Check the game’s input settings. Some games require manual controller selection.</li>
 <li>For Extended controllers, verify in <code>joy.cpl</code> (Win+R &gt; <code>joy.cpl</code>). If controllers are not listed, see “Extended Controllers Not Working” below.</li>
+<li>Read the message line at the bottom of the window. If it says that another copy of PadForge is open, close that copy, also in another Windows account, and restart PadForge. If it says that this PC has a newer HIDMaestro driver, update PadForge.</li>
 </ol>
 <hr/>
 <h2 id="nintendo-slot-not-seen-by-a-game">Nintendo Slot Not Seen by a Game<a class="headerlink" href="#nintendo-slot-not-seen-by-a-game" title="Permanent link">¶</a></h2>
@@ -5837,7 +5838,7 @@
 <p><strong>Audio Rumble is enabled but the controller does not vibrate, or the Level meter stays flat.</strong></p>
 <ol>
 <li>Confirm audio plays through the system default render device. The Level meter should show activity.</li>
-<li>Level meter flat during playback? Toggle <strong>Enable Audio Rumble</strong> off and on to restart WASAPI capture.</li>
+<li>Level meter flat during playback? When Windows ends the WASAPI capture, PadForge opens it again by itself, with up to 30 seconds between tries. Toggle <strong>Enable Audio Rumble</strong> off and on to restart it at once.</li>
 <li>Set <strong>Overall Gain</strong> above 0%. It applies to audio rumble too.</li>
 <li>Increase <strong>sensitivity</strong> (default 4, try 8-12, range 1-20).</li>
 <li>Raise <strong>Bass Cutoff (Hz)</strong> (default 80, range 20-200) to capture more mid-bass.</li>
@@ -5866,7 +5867,7 @@
 <li>The HIDMaestro row of the <strong>Drivers</strong> card on the <a href="../features/settings/">Settings</a> page reads “Installed” once the driver is in Windows’ driver store, or on Windows on ARM once usbip-win2’s host controller is installed, which happens with the first virtual controller. It does not show whether a virtual controller exists right now.</li>
 <li>Check <code>joy.cpl</code> (Win+R &gt; <code>joy.cpl</code>). An empty slot creates no controller: start the engine, turn the Extended slot on, assign an online device to it, and look again. If the controller is still missing, read the slot’s status.</li>
 <li>A failed HIDMaestro setup leaves “Error: HIDMaestro could not be set up. The diagnostics log has the cause.” in the message line at the bottom of the window. It runs again when you turn the slot off and on, change its type or profile, or reconnect its controller, and the message clears once it succeeds.</li>
-<li>If a slot stays stuck on “Initializing,” check the <strong>Inactivity Timeout</strong> in <a href="../features/settings/">Settings</a>. After the timeout, a slot whose mapped devices stay offline has its live virtual controller torn down to free its kernel slot. The slot configuration (mappings, profile, position) is preserved. The virtual controller recreates automatically when the devices return online.</li>
+<li>On a PC where usbip-win2’s own setup has run, a slot can stay on “Initializing” until Windows has been up for 30 seconds (see <a href="../features/driver-management/#runtime-issues">Runtime issues</a>). If it stays there longer, check the <strong>Inactivity Timeout</strong> in <a href="../features/settings/">Settings</a>. After the timeout, a slot whose mapped devices stay offline has its live virtual controller torn down to free its kernel slot. The slot configuration (mappings, profile, position) is preserved. The virtual controller recreates automatically when the devices return online.</li>
 </ol>
 <hr/>
 <h2 id="force-feedback-not-working">Force Feedback Not Working<a class="headerlink" href="#force-feedback-not-working" title="Permanent link">¶</a></h2>
@@ -6339,10 +6340,10 @@
 <h2 id="hd-haptic-tones-sound-wrong-or-garbled">HD Haptic Tones Sound Wrong or Garbled<a class="headerlink" href="#hd-haptic-tones-sound-wrong-or-garbled" title="Permanent link">¶</a></h2>
 <p><strong>Audio routed to a controller’s haptic actuator plays beeps fine but speech and music come through as buzz.</strong></p>
 <ol>
-<li>This is a hardware limit, not a bug. These controllers (Nintendo Joy-Con and Switch Pro, Steam Controller 2015, Steam Deck, Steam Controller 2026) reproduce sound through haptic actuators, not a speaker.</li>
+<li>This is a hardware limit, not a bug. These controllers (Nintendo Joy-Con and Switch Pro, Steam Controller 2015, Steam Deck) reproduce sound through haptic actuators, not a speaker.</li>
 <li>A haptic actuator plays one frequency at a time. PadForge reduces the audio to that one dominant tone plus a volume envelope each tick. Simple alert tones and melodic cues survive. Speech and full music do not.</li>
 <li>Joy-Con and Pro tones fold into roughly 41-626 Hz. A note outside that band is shifted by whole octaves until it fits, so it keeps its pitch class but not its register. The 2015 Steam Controller and Steam Deck play pitch only, with no working volume, so they feel flatter.</li>
-<li>DualSense and DualShock 4 do not use this path. They play through their actual speaker. A Wii Remote likewise uses its speaker.</li>
+<li>DualSense and DualShock 4 do not use this path. They play through their actual speaker. A Wii Remote likewise uses its speaker. A Steam Controller 2026 plays the sound itself on its grips, below the <strong>Sound Cutoff</strong> of its <a href="../features/controller-audio/#sound-cutoff">Controller Audio</a> card.</li>
 <li>Switch 2 (Joy-Con 2, Pro Controller 2) does not play haptic tones. Its actuator is driven for rumble feel only.</li>
 </ol>
 <hr/>
@@ -6394,7 +6395,7 @@
 <li>If you used Automation, open it from <strong>Extras</strong>. Select <strong>Remove</strong> on each row of the <strong>Assistants</strong> card that reads “Added.”, which takes PadForge’s entry and its skill out of that program. Under the <strong>Scripts</strong> card’s <strong>More</strong>, select <strong>Remove All</strong>, which takes the script libraries out of Documents and out of each Python’s user site. Under the <strong>Assistants</strong> card’s <strong>More</strong>, turn off <strong>Reach PadForge From This Network</strong>, which removes the firewall rule <strong>PadForge Assistants on This Network</strong> and its address reservation (<a href="../features/assistants/">Assistants</a>, <a href="../features/scripts/">Scripts</a>).</li>
 <li>PadForge’s firewall rules and its certificate for the web pages stay in Windows. Open <strong>Windows Defender Firewall with Advanced Security</strong>, select <strong>Inbound Rules</strong> and delete each rule whose name starts with “PadForge”: “PadForge Web Controller” and “PadForge Remote Play” where those pages ran, “PadForge Head Tracking” and “PadForge Game Telemetry” where those listened. The certificate is “PadForge Web Controller” in the computer’s <strong>Personal</strong> store, which <code>certlm.msc</code> opens.</li>
 <li>Close PadForge and delete its folder (<a href="../start/installation/#uninstalling">Installation</a>).</li>
-<li>Already deleted PadForge? Download <code>HIDMaestro-v2.4.3.zip</code> (<code>HIDMaestro-v2.<wbr/>4.<wbr/>3-arm64.zip</code> on Windows on ARM), or the same files of a later version, from the <a href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">HIDMaestro releases</a> and extract it. In a terminal opened as administrator, change to its <code>HIDMaestroUninstall</code> folder and run <code>.\<wbr/>HIDMaestroUninstall.exe</code>. Add <code>--include-usbip</code> to also remove usbip-win2 that an older PadForge set up with usbip-win2’s own installer, its USB root hub filter included. Taking the filter off restarts every USB 3 root hub, so USB devices disconnect for a moment. Then uninstall HidHide (on an x64 PC) and the Windows MIDI Services runtime in Windows under <strong>Settings → Apps → Installed apps</strong>, delete the SteamVR folder PadForge installed (<code>C:\SteamVR</code> unless you picked another), and delete the <code>PadForge</code> task in Task Scheduler and <code>C:\ProgramData\PadForge</code>. PadForge’s entry and skill in an assistant program, the script libraries and PadForge’s firewall rules stay until you remove them by hand. BthPS3 and a DualShock 3 left on Windows’ WinUSB driver come off from the <strong>BthPS3 Bluetooth</strong> row, so run PadForge once more for them.</li>
+<li>Already deleted PadForge? Download <code>HIDMaestro-v2.4.4.zip</code> (<code>HIDMaestro-v2.<wbr/>4.<wbr/>4-arm64.zip</code> on Windows on ARM), or the same files of a later version, from the <a href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">HIDMaestro releases</a> and extract it. In a terminal opened as administrator, change to its <code>HIDMaestroUninstall</code> folder and run <code>.\<wbr/>HIDMaestroUninstall.exe</code>. Add <code>--include-usbip</code> to also remove usbip-win2 that an older PadForge set up with usbip-win2’s own installer, its USB root hub filter included. Taking the filter off restarts every USB 3 root hub, so USB devices disconnect for a moment. Then uninstall HidHide (on an x64 PC) and the Windows MIDI Services runtime in Windows under <strong>Settings → Apps → Installed apps</strong>, delete the SteamVR folder PadForge installed (<code>C:\SteamVR</code> unless you picked another), and delete the <code>PadForge</code> task in Task Scheduler and <code>C:\ProgramData\PadForge</code>. PadForge’s entry and skill in an assistant program, the script libraries and PadForge’s firewall rules stay until you remove them by hand. BthPS3 and a DualShock 3 left on Windows’ WinUSB driver come off from the <strong>BthPS3 Bluetooth</strong> row, so run PadForge once more for them.</li>
 <li>Each item the removal keeps is listed with the reason. A USB persona’s device record waits for the next restart, and a removal run after it takes the record. A program that still uses HIDMaestro blocks the removal until you close it.</li>
 </ol>
 <hr/>
@@ -6749,7 +6750,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -6834,12 +6835,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -5444,7 +5444,7 @@
 <p><strong>Uninstall</strong> on the HIDMaestro row removes HIDMaestro from the PC. It first shows what HIDMaestro left: each item it would remove, each item it keeps and why, and any running program that uses HIDMaestro. Such a program blocks the removal until you close it and click <strong>Refresh</strong> in the preview, which reads the PC again. <strong>Also remove usbip-win2</strong> also takes what usbip-win2’s installer left on a PC where an older PadForge set it up that way, its USB root hub filter included, unless another program uses usbip-win2. Taking the filter off restarts every USB 3 root hub, so the USB devices on them disconnect for a moment.</p>
 <figure class="pf-figure pf-figure--window" style="--ratio: 1.6754; --most: 1206px; --shot: 2560"><a aria-label="Open the picture: The HIDMaestro uninstall preview, with the items it would remove from this PC" class="pf-zoom" href="../../images/settings-hidmaestro-uninstall.png"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../../images/settings-hidmaestro-uninstall-800.avif 800w, ../../images/settings-hidmaestro-uninstall-1600.avif 1600w" type="image/avif"/><img alt="" decoding="async" height="1528" loading="lazy" src="../../images/settings-hidmaestro-uninstall.png" width="2560"/></picture></a><figcaption>The HIDMaestro uninstall preview, with the items it would remove from this PC</figcaption></figure>
 <p>When you confirm, PadForge stops its engine, and HIDMaestro removes every virtual controller and the records Windows keeps of them, its driver packages, its signing certificate, its registry keys and its files. The controller names and GameInput tables it changed go back to what they held, unless another program changed them since. A file in use under <code>%ProgramFiles%\<wbr/>HIDMaestro</code> goes when Windows next starts, and so does the filter’s service after a removal that took usbip-win2’s filter. The status line says how the removal ended, and one that could not take everything lists what stayed and why. The engine stays stopped, and PadForge installs HIDMaestro again the next time it starts a virtual controller. Other programs that use HIDMaestro lose its driver until they next start.</p>
-<p>On a PC where PadForge is already gone, download <code>HIDMaestro-v2.4.3.zip</code> (<code>HIDMaestro-v2.<wbr/>4.<wbr/>3-arm64.zip</code> on Windows on ARM), or the same files of a later version, from the <a href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">HIDMaestro releases</a> and extract it. In a terminal opened as administrator, change to its <code>HIDMaestroUninstall</code> folder and run <code>.\<wbr/>HIDMaestroUninstall.exe</code>. It lists what it would remove and keep, asks before it removes anything, and then prints what it removed and kept. It needs no .NET runtime. Removing the devices in Device Manager leaves the driver packages, the certificate and the files behind.</p>
+<p>On a PC where PadForge is already gone, download <code>HIDMaestro-v2.4.4.zip</code> (<code>HIDMaestro-v2.<wbr/>4.<wbr/>4-arm64.zip</code> on Windows on ARM), or the same files of a later version, from the <a href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">HIDMaestro releases</a> and extract it. In a terminal opened as administrator, change to its <code>HIDMaestroUninstall</code> folder and run <code>.\<wbr/>HIDMaestroUninstall.exe</code>. It lists what it would remove and keep, asks before it removes anything, and then prints what it removed and kept. It needs no .NET runtime. Removing the devices in Device Manager leaves the driver packages, the certificate and the files behind.</p>
 <p>For the contract between PadForge and HIDMaestro, see <a href="../../reference/hidmaestro-deep-dive/">HIDMaestro Deep Dive</a>.</p>
 <hr/>
 <h2 id="bthps3">BthPS3<a class="headerlink" href="#bthps3" title="Permanent link">¶</a></h2>
@@ -5867,7 +5867,11 @@
 </tr>
 <tr>
 <td>HIDMaestro slot stuck on “Initializing”</td>
-<td>Give it a few seconds. If it never finishes, check the inactivity timeout under <strong>Settings</strong>. A slot whose devices go offline drops its virtual controller after that timeout. The slot itself stays and comes back when the devices return.</td>
+<td>Give it a few seconds. The first controller on a PC with an older usbip-win2 takes longer, because that driver is updated first. On a PC where usbip-win2’s own setup has run, it can take until Windows has been up for 30 seconds. PadForge 5.0 ran that setup, and VIIPER’s install script runs it. Its Windows task can take every USB/IP device off right after a start, so PadForge waits for it. <strong>Uninstall</strong> on the HIDMaestro row with <strong>Also remove usbip-win2</strong> takes the task away, unless another program uses usbip-win2. If it never finishes, check the inactivity timeout under <strong>Settings</strong>. A slot whose devices go offline drops its virtual controller after that timeout. The slot itself stays and comes back when the devices return.</td>
+</tr>
+<tr>
+<td>A virtual DualSense or DualShock 4 on a <strong>Full</strong> preset leaves and returns once more after you turn it off and on in Device Manager</td>
+<td>Expected. HIDMaestro plugs it in again so that its sound keeps its pace.</td>
 </tr>
 </tbody>
 </table></div>
@@ -5928,7 +5932,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -6013,12 +6017,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

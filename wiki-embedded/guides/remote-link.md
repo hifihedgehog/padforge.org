@@ -89,7 +89,7 @@ Both sides now show six digits.
 
 The two check boxes set what the other side may do here. They are explained under [Gamepad only](#staying-safe-gamepad-only) and [Assign devices](#assign-devices-from-the-other-pc).
 
-The question waits for two minutes. If the Pi has a display, it is there as well, and the first answer counts. You can also [start at the display](../features/the-display.md#link-a-pc).
+The question waits for two minutes. It closes earlier when the other side presses **Reject** or leaves. If the Pi has a display, it is there as well, and the first answer counts. You can also [start at the display](../features/the-display.md#link-a-pc).
 
 You pair two devices once. After that they [connect by themselves](#automatic-reconnect).
 
@@ -246,4 +246,4 @@ A Raspberry Pi 400 and a Windows 11 PC found each other on a home network, showe
 - [The Display](../features/the-display.md#link-a-pc): pair with a controller in your hands and no browser.
 - [Network](../features/network.md): every port the Pi has open, and what it asks for on the internet.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -3534,6 +3534,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#the-grips-of-a-steam-controller-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The grips of a Steam Controller 2026
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4062,6 +4073,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#the-grips-of-a-steam-controller-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The grips of a Steam Controller 2026
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4496,7 +4518,7 @@
 <p>A game that drives a DualSense’s haptics plays them as sound on channels 3 and 4. Who feels them depends on what is on the slot:</p>
 <ul>
 <li>A DualSense plays them itself. On a cable they are channels 3 and 4 of its card. Over Bluetooth 16 samples become one, so it gets 3,000 Hz with 8 bits.</li>
-<li>A controller that takes sound as vibration plays them if <strong>Play DualSense Haptics on This Controller</strong> is on.</li>
+<li>A controller that takes sound as vibration plays them if <strong>Play DualSense Haptics on This Controller</strong> is on. A Steam Controller 2026 starts with it on.</li>
 <li>Every other controller gets them as rumble, and bass shakers follow them too. <code>PersonaHapticRumble.cs</code> measures how loud each channel is, the left one for the low motor and the right one for the high motor. A new level comes every 10 ms at most, and one older than 100 ms counts as none.</li>
 </ul>
 <h3 id="sound-as-vibration">Sound as vibration<a class="headerlink" href="#sound-as-vibration" title="Permanent link">¶</a></h3>
@@ -4518,6 +4540,10 @@
 <td>The sound at 8,000 Hz in stereo with 8 bits (mu-law), in report <code>0x88</code></td>
 </tr>
 <tr>
+<td>Steam Controller 2026 over Bluetooth</td>
+<td>The sound at 4,000 Hz in stereo with 8 bits (mu-law), in report <code>0x88</code></td>
+</tr>
+<tr>
 <td>Flydigi Apex 6 Pro</td>
 <td>The sound up to 400 Hz, 1,000 samples a second for each grip</td>
 </tr>
@@ -4534,16 +4560,22 @@
 <td>A pitch, in feature report <code>0x8F</code></td>
 </tr>
 <tr>
-<td>Steam Controller 2026 over Bluetooth</td>
-<td>A tone, in report <code>0x83</code></td>
-</tr>
-<tr>
 <td>SInput controllers</td>
 <td>A tone, 41 to 1,252 Hz, in report <code>0x03</code></td>
 </tr>
 </tbody>
 </table></div>
 <p>For a tone the sound is resampled to 8,000 Hz and reduced to one channel. A hundred times a second <code>HapticToneReducer</code> looks at the last 83 ms and finds one loudness and one pitch between 40 and 1,300 Hz. Noise without a pitch keeps the last one.</p>
+<h3 id="the-grips-of-a-steam-controller-2026">The grips of a Steam Controller 2026<a class="headerlink" href="#the-grips-of-a-steam-controller-2026" title="Permanent link">¶</a></h3>
+<p>This controller plays samples, so everything there is to feel goes into one stream (<code>HapticToneService.<wbr/>Triton.cs</code>): the mirror and macro sounds, a game’s haptics, its rumble and its trigger effects.</p>
+<ol>
+<li>PadForge asks the controller with report <code>0x86</code> whether it takes the format. The controller answers in input report <code>0x44</code> within 250 ms. PadForge asks three times at most.</li>
+<li>After a yes, the rumble goes into the stream too: the heavy motor as a tone of 40 to 52 Hz in the left grip, the light one as a tone of 56 to 74 Hz in the right one. Without an answer the stream runs beside the controller’s own rumble. After a no, the controller gets tones in report <code>0x83</code>.</li>
+<li>A trigger effect becomes clicks, ticks, knocks and tones in <code>TritonTriggerHaptics</code>, which follows the position of the trigger.</li>
+<li>The samples leave in reports of 15 frames on a cable and of 31 on the other two connections. That is 533 a second on a cable, 258 on the dongle and 129 over Bluetooth. If the dongle does not keep up, PadForge goes on with 4,000 samples a second there.</li>
+</ol>
+<p>The stream stops ten seconds after the last thing to feel.</p>
+<p>On Windows eight reports can wait in the driver at once. A write to a hidraw node waits until the controller has taken the report, so <code>libwinshim.so</code> has two threads for each controller that write in turns. While the first waits for the controller, the second already has the next report in line.</p>
 <h2 id="the-microphone">The microphone<a class="headerlink" href="#the-microphone" title="Permanent link">¶</a></h2>
 <p>The virtual controller’s microphone has one source. PadForge takes the first of these that is on the slot:</p>
 <ol>
@@ -4716,7 +4748,7 @@
 </tbody>
 </table></div>
 <h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>Remote Play’s sound from a Windows 11 PC was recorded on a Raspberry Pi 400 whose HDMI port was told that a display is there. It came in stereo without a gap. Most other paths have run on that Pi against stand-ins alone: a Linux system in the computer’s place, programs that answer as the controllers do, and the kernel’s loopback card. No Windows PC has played sound to a Pi over the cable. Nobody has heard a Pi on a real controller, display or amplifier, and nobody has spoken into a real microphone. The sound of a DualShock 4 on USB has not been tried in any form, and neither has sound between two machines over Remote Link.</p>
+<p>Remote Play’s sound from a Windows 11 PC was recorded on a Raspberry Pi 400 whose HDMI port was told that a display is there. It came in stereo without a gap. Most other paths have run on that Pi against stand-ins alone: a Linux system in the computer’s place, programs that answer as the controllers do, and the kernel’s loopback card. No Windows PC has played sound to a Pi over the cable. Nobody has heard a Pi on a real controller, display or amplifier, and nobody has spoken into a real microphone. The stream to a Steam Controller 2026 has run on a PC with Linux, with a program that answers as the controller does on a cable and on the dongle, and not over Bluetooth. The sound of a DualShock 4 on USB has not been tried in any form, and neither has sound between two machines over Remote Link.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../usb-bridge-internals/">USB Bridge Internals</a>: how sound packets come off the cable</li>
@@ -4744,7 +4776,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
 
                 
               </article>
@@ -4827,12 +4859,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

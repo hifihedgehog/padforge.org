@@ -33,6 +33,8 @@ Your game no longer gets the left shoulder button itself, because a new macro hi
 
 **Enabled** at the top turns a macro off without deleting it. A macro that you turn off stops at once, and its toggles and held axes let go. The macros of a virtual controller that is turned off rest too, except one with a step that can turn a controller on again.
 
+What a macro holds ends with the macro: a rumble, a trigger effect, the color of a light, key colors, or a gyro that it turned on or off. That is when you turn its controller off or delete it, when you delete the macro, and when another profile brings its own macros. After a change of profile or a deleted macro, one with a set time runs it out.
+
 ## Manage macros
 
 The commands are in two menus behind three dots (**More**). One stands beside **Macros**, over the list. The other stands at the top of the open macro.
@@ -102,7 +104,7 @@ PadForge keeps what you held last. If you let go of two buttons one after the ot
 
 **Record** catches buttons, keys, D-pads, sticks, triggers, analog keys and spoken phrases. Everything else comes from [the list](#gesture-triggers).
 
-A new recording replaces the old trigger, even when you press nothing. Only gestures that you picked from the list stay.
+A new recording replaces the old trigger. Only gestures that you picked from the list stay. If you press nothing, the old trigger stays as it was.
 
 ### Trigger input types
 
@@ -111,7 +113,7 @@ A new recording replaces the old trigger, even when you press nothing. Only gest
 | Button, key or mouse button | While it is down. |
 | D-pad direction of an assigned device | While the D-pad points there. A diagonal is a direction of its own, and only **Record** gives you one. |
 | D-pad direction of the **Virtual Controller** | Like a button. It counts on a diagonal too. |
-| Stick or trigger of an assigned device | Past its **Deadzone**, as the settings below say. |
+| Stick, trigger, pedal or slider of an assigned device | Past its **Deadzone**, as the settings below say. |
 | Key of an [analog keyboard](../features/analog-keyboards.md) | Past its **Deadzone**. Two macros on one key can be a light press and a full one. |
 | **Left Stick Ring**, **Right Stick Ring**, ring of a touchpad | While the stick or the finger is farther out than the **Deadzone**, to any side. |
 | Gyro axis | While the controller turns faster than 30 degrees a second. |
@@ -125,7 +127,7 @@ A **Deadzone** goes from 1 to 100% and is 50% unless you change it. An axis has 
 | **Half** | Measures one side of a stick from its center. Turned off, the whole travel counts, which suits triggers. |
 | **Bidirectional** | Needs **Half**. Counts a push to either side, and **Invert** has no effect then. |
 
-**Record** sets them for you. A stick gets **Half**, and **Invert** for one of its two sides. A trigger gets neither. An axis that you pick from the list gets the same, but without **Invert**. Turn that on if a stick should count toward its other side. Leave **Half** on for a stick. It rests in the middle of its whole travel, so without **Half** it can count before you push it.
+**Record** sets them for you. A stick gets **Half**, and **Invert** for one of its two sides. A trigger gets neither. An axis that you pick from the list gets the same, but without **Invert**. Turn that on if a stick should count toward its other side. Leave **Half** on for a stick. It rests in the middle of its whole travel, so without **Half** it can count before you push it. A pedal from the list counts from the end where it is when you pick it, so keep your foot off it then. A mouse wheel from the list gets **Half** too and counts at one notch away from you, or toward you with **Invert**.
 
 ### Axis threshold
 
@@ -141,6 +143,7 @@ A stick is measured from its center, so 10% is a light push and 90% is almost al
 **Add from List** adds an input without recording it. The list is grouped by device and has everything that can fire a macro:
 
 - buttons, the four directions of a D-pad, sticks, triggers and stick rings
+- every other axis and slider of a device, such as the throttle and the rudder of a flight stick
 - touchpad clicks, fingers, their pressure and rings, and gestures
 - gyro axes and touch sensors
 - mouse gestures
@@ -241,7 +244,7 @@ A stick rests at 0.5, so the formula `a` with a stick is true before you touch i
 | **On Short Press** | Once, at the release, if the trigger was held for less than the **Hold Time**. |
 | **On Double Press** | On the second of two presses within the **Press Window**. |
 | **On Triple Press** | On the third of three presses, each within the **Press Window** of the one before. |
-| **Toggle** | One press starts them, and the next one stops them. They repeat at the **Interval** in between. |
+| **Toggle** | One press starts them, and the next one stops them. They repeat at the **Interval** in between. With a [**Combo Break**](#combo-break), the next press goes on behind the break, and the press after the last part stops them. |
 | **Turbo** | Over and over at the **Interval** while the trigger is held. |
 | **Always** | Over and over with no trigger, as long as the Pi has a virtual controller in use. |
 | **Custom Expression** | Once, when [your formula](#custom-expression-trigger-mode) becomes true. |
@@ -449,6 +452,8 @@ Waits for the **Duration**, 0 ms or more, 50 in a new step.
 
 The macro stops here and goes on with the next step at the next press. A held trigger has to be let go first. With several breaks you press through a combination one part at a time.
 
+Each part belongs to its own press. A step that lasts, such as **Mouse Move**, ends with its part. A macro that repeats repeats the part that the last press went on with.
+
 ### Cycle Tap List
 
 Each fire sends the next entry of **Steps**. With **Wrap**, which a new step has turned on, the list begins again after the last entry. Without it, nothing more is sent.
@@ -487,7 +492,7 @@ Ends what **Rumble Trigger Override** started.
 
 ### Adaptive Trigger Effect
 
-Puts an effect on the triggers of every DualSense, DualSense Edge and Flydigi Apex that is assigned to this virtual controller.
+Puts an effect on the triggers of every DualSense, DualSense Edge and Flydigi Apex that is assigned to this virtual controller. A Steam Controller of 2026 plays it in its grips.
 
 - **Trigger**: **Right (R2)**, **Left (L2)** or **Both (L2 and R2)**. A new step has the right one.
 - **Effect**: one from the table. A new step has **Feedback**. The settings of the effect stand under it.
@@ -602,7 +607,7 @@ Moves a **Chosen Picture** that is larger than the screen. On a screen overlay, 
 - **Volume**: 0 to 100%, 100% in a new step. It counts on top of the controller's own volume.
 - **Loop Until Stopped**: repeats the sound until **Stop Sounds**.
 
-In a **While Held** or a **Turbo** macro the loop ends when you let go of the button, and in a **Toggle** macro at the second press. With **On Press**, set the repeat **Mode** to **Until Release** to end it that way. A loop also ends when you turn its macro off or delete it, with [**Stop All Sounds**](../features/controller-audio.md#test-stop-and-reset) and with a change of profile.
+In a **While Held** or a **Turbo** macro the loop ends when you let go of the button, and in a **Toggle** macro at the second press. With **On Press**, set the repeat **Mode** to **Until Release** to end it that way. A loop also ends when you turn its macro off, delete it or give it another fire mode, with [**Stop All Sounds**](../features/controller-audio.md#test-stop-and-reset), with a change of profile, and once no virtual controller is left.
 
 Play a sound without the loop from **On Press**. A **While Held** macro would start it again in every round, over the sounds that still play.
 
@@ -618,7 +623,7 @@ Moves the headphone volume by 10 points per fire, from 0 to 100, on every contro
 
 Turns gyro aiming on or off. **Mode** is **Toggle**, which a new step has, **On** or **Off**.
 
-The step works beside the [**Aim Engage Button**](gyro.md#aim-engage-button), and either of the two can turn the gyro on. Without such a button the gyro is on until this step first runs, and from then on the step decides, so **Toggle** turns it off first. The other [gates of the gyro](gyro.md#engage-gates) still count. A change of profile turns off what the step has turned on. Without an **Aim Engage Button** it turns the gyro on again, and so does a restart.
+The step works beside the [**Aim Engage Button**](gyro.md#aim-engage-button), and either of the two can turn the gyro on. Without such a button the gyro is on until this step first runs, and from then on the step decides, so **Toggle** turns it off first. The other [gates of the gyro](gyro.md#engage-gates) still count. A change of profile turns off what the step has turned on. Without an **Aim Engage Button** it turns the gyro on again, and so does a restart. The same happens once no macro with this step is turned on.
 
 ### Gyro Recenter
 
@@ -700,7 +705,7 @@ A controller on a cable stays. A pair of Joy-Con 2 turns off together.
 **Mouse Move** and **Mouse Scroll** have a choice **Axis From**:
 
 - **Virtual Controller**, which a new step has, is what the virtual controller sends, after your dead zones and curves.
-- **Assigned Devices** is one axis of one device, before them. The pointer then moves sideways only, whichever axis you pick. A stick axis moves it both ways. A trigger moves it one way, from nothing at rest to full speed all the way down.
+- **Assigned Devices** is one axis of one device, before them. The pointer then moves sideways only, whichever axis you pick. A stick axis moves it both ways. A trigger moves it one way, from nothing at rest to full speed all the way down. So does a pedal, from the end where it is when you pick it. With a step from PadForge 7.0.0, the pointer can move while nobody touches the pedal. Pick the axis again then.
 
 ## Macros from a PC
 
@@ -807,7 +812,7 @@ The buttons are called Btn 1, Btn 2 and so on. On the presets for the Steam Deck
 
 - Macros run on the Pi alone. They cannot see which program or window your computer shows.
 - On an Extended controller whose buttons have numbers, and on the presets for the Switch Pro Controller, the Steam Deck and the Steam Controller of 2015, macros cannot press the D-pad. As a trigger it works there too.
-- A trigger takes the six stick and trigger axes of a device. To use another axis or a slider, map it to the virtual controller and set **Source** to **Virtual Controller**.
+- **Record** takes six axes of a device for a trigger, those of a gamepad's sticks and triggers. Pick any other axis or slider with **Add from List**.
 
 ## What has been tried
 
@@ -821,4 +826,4 @@ The triggers, modes and steps on this page have run on a Raspberry Pi 400, with 
 - [Several controllers on one cable](several-controllers.md): what fits beside the keyboard and the mouse.
 - [Profiles](profiles.md): where macros are saved, and how they travel.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

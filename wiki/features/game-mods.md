@@ -58,7 +58,7 @@ A mod's lightbar color also reaches the mice, keyboards and lighting rows this v
 
 An Xbox controller with impulse triggers plays a mod's trigger vibrations on them when **Translate Adaptive Trigger Vibrations** is on, in the [Impulse Triggers](impulse-triggers.md) card of the controller page's **Rumble & Haptics** section. Resistance has no impulse equivalent.
 
-A Flydigi Apex pad on that virtual controller plays a mod's trigger effects the way it plays a game's: as resistance on an Apex 4 or Apex 5, rendered as vibration on an Apex 6 Pro. It plays them only on a virtual controller that also has a DualSense or DualShock 4 on it, since a mod's numbers count only those. No Flydigi pad was run with this build.
+A Flydigi Apex or a Steam Controller 2026 on that virtual controller plays a mod's trigger effects the way it plays a game's: as resistance on an Apex 4 or Apex 5, as vibration on an Apex 6 Pro, and [in the grips](adaptive-triggers.md#steam-controller-2026) of a Steam Controller. Either plays them only on a virtual controller that also has a DualSense or DualShock 4 on it, since a mod's numbers count only those. Neither was run with this build.
 
 ### Trigger thresholds
 
@@ -115,4 +115,4 @@ See the technical page, [Game Mods Internals](../reference/game-mods-internals.m
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

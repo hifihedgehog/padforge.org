@@ -718,6 +718,7 @@ Links a physical device (`InstanceGuid`) to a virtual controller slot (`MapTo`) 
 | `IsEnabled` | `bool` | `<IsEnabled>` | `true` | Active mapping. Disabled mappings are skipped. |
 | `BlissBoxOwed` | `BlissBoxOwedMapping` | `<BlissBoxOwed>` | `None` | (#469) What a Bliss-Box port still owes this slot: a default built while the port had nothing to place its controls through, an assignment's or a live profile change's fill, or the button pressure rows of a change to the DualShock 3 (SIXAXIS): Full. The port completes it once it can be placed (`DeviceService.AutoMapIdentifiedPort`). A Wii Remote assigned with nothing plugged in owes the rows of its first extension the same way. Clear All, a paste, Copy From and Force Raw Joystick Mode drop it. `None` writes nothing. |
 | `BlissBoxKeptTargets` | `string[]` | `<BlissBoxKeptTargets><Target>` | `null` | (#469) The slot's targets the user bound, recorded or cleared while `BlissBoxOwed` was pending, which its completion leaves as the user left them. |
+| `BlissBoxMappedFor` | `string` | `<BlissBoxMappedFor>` | `null` | (7.1.0) The controller a Bliss-Box port's rows on this slot were last made for (`BlissBoxGamepadMap.Key`), such as `121 4 8`: its type code, its major firmware version and its first pressure axis. A change of preset with nothing in the port goes by it (`BlissBoxRuntime.MapFor`). Null for any other device and for a port no controller was in yet, which writes nothing. `ProfileEntry` carries the same field. |
 | `DualShock3PressureOwed` | `bool` | `<DualShock3PressureOwed>` | `false` | (6.1.0) True when the first load after HIDMaestro 2.4.1 could not fill this plain DualShock 3 (SIXAXIS) slot's pressure rows from the pad's saved record: a record with no SDL GUID, or no record of the pad on this PC. The rows are filled once the pad connects, or at a change to a DualShock 3 preset with the pad there. `[DefaultValue(false)]`, so false writes nothing. `ProfileEntry` carries the same flag. |
 | `DateCreated` | `DateTime` | `<DateCreated>` | `DateTime.Now` | Creation time. |
 | `DateUpdated` | `DateTime` | `<DateUpdated>` | `DateTime.Now` | Last modified time. |
@@ -1251,7 +1252,7 @@ v4.3 extends the mouse-feel block with four momentum knobs (#291): `MouseMomentu
 
 v4.2 replaces the v4.1 pointer stretch pair with the absolute-pointer region (#9): `PointerRegionSizeX` / `PointerRegionSizeY` (default `1.0`, the screen rectangle this pad maps onto as a fraction of screen width and height) and `PointerRegionCenterX` / `PointerRegionCenterY` (default `0.5`, with Y measured from the TOP edge because the translator flips Steam's bottom-origin `position_y`). Size supersedes stretch: the two are algebraically identical at the default center, and stretch's floor of `1.0` could not express a region smaller than the screen, which is what most Steam `mouse_region` configs author. `PointerRegionAuthored` marks the pad's region as user-owned so a reset stays honest against an imported mapping source, and `RegionSchema` is the one-time repair counter. `PointerStretchX` / `PointerStretchY` remain as deserialize-only aliases onto the size pair (both `ShouldSerialize` hooks return false), so an old file converges to the region names after one save.
 
-**Lookup at runtime:** the engine reads through `InputManager.TouchpadGestureSettingsProvider`, an instance `Func<int, Guid, int, TouchpadGestureSettings>` (slot, device `InstanceGuid`, touchpad index) the App layer binds at engine start. The Func reads a 250 ms snapshot that walks `UserSettings` for the (slot, device) `PadSetting` and resolves its `TouchpadSettings` through `TouchpadGestureSettings.ResolveForPad`: the exact `(deviceGuid, touchpadIndex)` entry, else the device's lowest-indexed entry, which is how a file written before the per-pad split keeps applying its single entry to every pad. A missing PadSetting returns `TouchpadGestureSettings.Default()` (every feature off). On a Workshop-authoritative slot, the gesture families the imported mappings reference arm themselves.
+**Lookup at runtime:** the engine reads through `InputManager.TouchpadGestureSettingsProvider`, an instance `Func<int, Guid, int, TouchpadGestureSettings>` (slot, device `InstanceGuid`, touchpad index) the App layer binds at engine start. The Func reads a 250 ms snapshot that walks `UserSettings` for the (slot, device) `PadSetting` and resolves its `TouchpadSettings` through `TouchpadGestureSettings.ResolveForPad`: the exact `(deviceGuid, touchpadIndex)` entry, else the device's lowest-indexed entry, which is how a file written before the per-pad split keeps applying its single entry to every pad. A missing PadSetting returns `TouchpadGestureSettings.Default()` (every feature off). On a Workshop-authoritative slot, the gesture families the imported mappings reference arm themselves. The source lists of a controller's page read the same settings without the snapshot (`InputService.ResolveTouchpadGestureSettingsForSlot`), with the engine stopped too. A list built right after a switch on a Touchpad card shows its new state.
 
 **Excluded from `CopyablePropertyNames`:** `TouchpadSettings` is deep-copied separately in `CopyFrom()` (a fresh array of `TouchpadSettingsEntry` clones) so reflection's reference copy doesn't share entries between profiles. JSON key for clipboard round-trip: `__TouchpadSettings`.
 
@@ -1386,11 +1387,12 @@ Last-engaged-wins resolves conflicts between simultaneously-active activators (t
 | `MotionAngle` | `[XmlAttribute]` | `int` (85) | (#475) Angle: lean at full deflection, degrees, 1 to 90. |
 | `MotionDeadzone` | `[XmlAttribute]` | `int` (20) | (#475) Percent of full deflection read as rest, 0 to 90. |
 | `MotionFilled` | `[XmlAttribute]` | `string` (null) | Motion Gyro and Motion Accelerometer: the ids of the devices that auto-mapping found on the row or put there, with `;` between them. One of them that the row no longer holds was taken off by the user, and stays off until it is assigned to the slot again. A file from before 7.0.0 has no list, and its rows are filled once more. |
+| `CameFrom` | `[XmlAttribute]` | `string` (null) | (7.1.0) A row on a place that two controls share, as the 2015 Steam Controller's right click is the right stick's click and the right pad's: the control it was before a change of preset made the two one, and the inputs it had there, such as `RightThumbButton=Button 9;Button 12`. The change that parts the two again reads it. |
 | `Sources` | `[XmlElement("Source")]` | `List<MappingSource>` | Physical inputs feeding this row. Letter-tagged a, b, c, ... in order. |
 
-Every row writes the `Trim*` and `Motion*` attributes, whatever its target, and the engine reads them only on the targets that use them. `MotionFilled` alone is written only where it has a list. A file saved before #475 has no `Motion*` attributes, and its rows read the defaults.
+Every row writes the `Trim*` and `Motion*` attributes, whatever its target, and the engine reads them only on the targets that use them. `MotionFilled` and `CameFrom` are written only where they hold something. A file saved before #475 has no `Motion*` attributes, and its rows read the defaults.
 
-`MappingRow.CopySettingsTo(MappingRow target)` copies every setting but the row's identity: the combine mode and formula, `NoInherit`, the `Trim*` fields and the `Motion*` fields. The target, the layer, the sources and `SuppressBipolarPair` stay with the caller, because each lane sets them its own way. Every lane that copies a row to a row goes through it: `InputService.CloneMappingSetDeep`, `ExtractAllRowsForSlot` / `ApplySlotMappingSetFromRows` (Copy and Paste), `ReplaceSlotMappingSet` (Copy From), `ExtractDeviceScopedRowsForSlot` / `ApplyMultiSourceRowsToCurrentDevice` (a device's copy and paste), `PadPage.CloneLayerRow`, and the engine's `LayerExitCommitStandIn` (the row a layer-exit menu commit is evaluated on). The grid's load and save and **Clear All** move the settings between rows and `MappingItem` instead. `MotionRowsCarryTests` holds every lane to every persisted attribute by reflection.
+`MappingRow.CopySettingsTo(MappingRow target)` copies every setting but the row's identity: the combine mode and formula, `NoInherit`, the `Trim*` fields, the `Motion*` fields and `CameFrom`. The target, the layer, the sources and `SuppressBipolarPair` stay with the caller, because each lane sets them its own way. Every lane that copies a row to a row goes through it: `InputService.CloneMappingSetDeep`, `ExtractAllRowsForSlot` / `ApplySlotMappingSetFromRows` (Copy and Paste), `ReplaceSlotMappingSet` (Copy From), `ExtractDeviceScopedRowsForSlot` / `ApplyMultiSourceRowsToCurrentDevice` (a device's copy and paste), `PadPage.CloneLayerRow`, and the engine's `LayerExitCommitStandIn` (the row a layer-exit menu commit is evaluated on). The grid's load and save and **Clear All** move the settings between rows and `MappingItem` instead. `MotionRowsCarryTests` holds every lane to every persisted attribute by reflection.
 
 ### MappingSource
 
@@ -1493,6 +1495,7 @@ Every field is an `[XmlAttribute]` (no child elements).
 | `AxisInvert` | `bool` | `false` | Half selector for `AxisHalf`: `false` = positive direction (axis >= threshold), `true` = negative (axis <= -threshold). |
 | `GateDescriptor` | `string` | `""` | Axis-kind AND companion: a button-class descriptor that must also be held for the wedge to engage, read against the activator's own device. The activator-lane twin of `MappingSource.GateDescriptor`. Ignored by the Button and Chord kinds. |
 | `Gate2Descriptor` | `string` | `""` | A third input that must also be held, on every kind, read against the activator's own device. It lets a layer or mode shift share a chord built on a gated wedge. Empty = no third leg. |
+| `Gate3Descriptor` | `string` | `""` | (7.1.0) A fourth input that must also be held, on every kind, read as `Gate2Descriptor` is. An imported profile can open a layer with four inputs held at once, and one direction of a touchpad's diagonal is two of the four. Empty = no fourth leg. |
 | `HostLayerMask` | `string` | `""` | (#370 follow-up) The activator's input counts only while this layer is engaged on the slot, sampled when the input goes down and held for the whole press. Empty = any layer, `"Base"` = only on the base layer. One physical button can carry a different activator per engaged layer. A mask the slot no longer declares leaves the activator inert. |
 | `DoublePressMs` | `int` | `0` | (4.1.0) When > 0, the activator's input only counts as engaged during the SECOND press of a press-release-press pair landing within this window (Steam's `double_tap_time`, Valve's shipped default 442). Every mode sees the gated read. `0` = plain read. |
 | `FireOnRelease` | `bool` | `false` | (4.1.0) The edge modes (Toggle / Custom / Cycle / Sticky) fire when the input is let GO instead of on the press. `DelayMs` gates the press that ARMS the release, so a delay-gated activator reads "long-press, then let go". Ignored by Hold. |
@@ -1682,7 +1685,7 @@ Application-level settings stored as a single `<AppSettings>` element.
 | `ICadePads` | `string[]` | `[XmlArray][XmlArrayItem("Pair")]` | `null` | Pads in iCade mode marked on the Devices page (hifihedgehog/SDL#33 Part 16), `0xVVVV/0xPPPP` pairs handed to SDL as `SDL_JOYSTICK_ICADE_DEVICES`. |
 | `DjiRemoteHosts` | `string[]` | `[XmlArray][XmlArrayItem("Host")]` | `null` | DJI RC and RC 2 remotes added by address in the pairing dialog (hifihedgehog/SDL#33 Part 6), `a.b.c.d:port` keys handed to SDL as `SDL_JOYSTICK_DJI_REMOTE_TCP_HOSTS`. |
 | `UsioLayout` | `string` | `[XmlElement]` | `null` | The Namco USIO's layout (hifihedgehog/SDL#33 Part 14): `"tekken"`, or null for the fork's default, Taiko. |
-| `ExtendedConfigs` | `ExtendedSlotConfigData[]` | `[XmlArray][XmlArrayItem("Config")]` | `null` | Per-slot Extended config (Customize toggle, axis/trigger/POV/button counts, HIDMaestro OEM/product overrides) |
+| `ExtendedConfigs` | `ExtendedSlotConfigData[]` | `[XmlArray][XmlArrayItem("Config")]` | `null` | Per-slot Extended config (Customize toggle, axis/trigger/POV/button counts, HIDMaestro OEM/product overrides, axes that count down, whether the preset's report is kept). A Nintendo slot has an entry only while its preset has axes that count down and it names them |
 | `DeviceSlotConfigs` | `DeviceSlotConfigData[]` | `[XmlArray("DeviceSlotConfigs")][XmlArrayItem("Config")]` | `null` | Per-(slot, device) config (adaptive triggers, lighting, audio mirror, tone filter) for any hardware on any slot type, a lit mouse, keyboard, unit row or vendor row included (#494). Its `PeripheralLightingEnabled` attribute is the Lights & Sound section's Control This Device’s Lighting switch, and a config written before #494 reads it as off. Its `PeripheralClaimLevel` attribute is the Lighting Hold under that switch, saved by name (`Colors`, `Power` or `HostMode`), and a config without it reads `Colors`. Its `GameColorHoldSeconds` attribute (7.0.0, #629) is Keep the Game’s Color in seconds, with -1 for Until the Game Closes. It is left out of the file at the default of 15, and any other number loads as the nearest choice. Renamed from `PlayStationConfigs` / `PlayStationSlotConfigData` in v4. |
 | `LegacyDeviceSlotConfigs` | `DeviceSlotConfigData[]` | `[XmlArray("PlayStationConfigs")][XmlArrayItem("Config")]` | `null` | Read-only pre-v4 spelling. `MigrateLegacySchema()` moves it into `DeviceSlotConfigs` on load. `ShouldSerializeLegacyDeviceSlotConfigs()` returns false so it never re-serializes. |
 | `UserProfiles` | `UserProfileData[]` | `[XmlArray][XmlArrayItem("Profile")]` | `null` | User-imported HIDMaestro profile JSONs (captured via HMDeviceExtractor). Appear in the Extended dropdown alongside the catalog. |
@@ -1745,8 +1748,16 @@ public class ExtendedSlotConfigData
     // Default true so v3.0.0/v3.0.1/v3.0.2 PadForge.xml files (which never
     // wrote this attribute) deserialize with FFB enabled.
     [XmlAttribute] public bool ForceFeedbackEnabled { get; set; } = true;
+    // Not written while empty. Files through 7.0.0 never have it.
+    [XmlAttribute, DefaultValue("")] public string AxesThatCountDown { get; set; } = string.Empty;
+    // Not written while false. Files through 7.0.0 never have it.
+    [XmlAttribute, DefaultValue(false)] public bool KeepsPresetReport { get; set; }
 }
 ```
+
+`AxesThatCountDown` holds the [axes that counted down](../features/virtual-controllers.md#axes-that-count-down) on the preset when it was picked, by HIDMaestro's names (`"Y Z Rz"`). A file through 7.0.0 has no such attribute, and its controllers keep the direction their axes had. `PadViewModel.ExtendedConfigToStore` makes the entry and `TakeStoredExtendedConfig` takes it, for the settings file and for a profile. An Extended slot stores every field. A Nintendo slot has its preset's counts, so it is stored only when it names an axis, and it reads nothing but the names. 7.0.0 ignores a Nintendo slot's entry.
+
+`KeepsPresetReport` is true on a controller whose preset was picked since 7.1.0. With Customize on, it sends the preset's own report until a count or the force feedback switch differs from the preset's. A file through 7.0.0 has no such attribute. A controller it holds with Customize on goes on sending a report made from its counts, as it did. One with Customize off sent its preset's report and is read as keeping it. The force feedback switch stood on there for every preset, so with Customize off a stored `true` is read as what the preset has, and a stored `false` stays.
 
 The v2 `Preset` attribute (an `ExtendedPreset` enum: `Xbox360` / `DualShock4` / `Custom`) was dropped in commit `d57a725`. Older v2 `PadForge.xml` files still containing the attribute deserialize cleanly (the unknown attribute is ignored) and the slot picks up v3 defaults from the field initializers above.
 
@@ -2006,6 +2017,7 @@ public class MacroData
     // (Any/Positive/Negative), parallel to TriggerAxisTargets. Null = Any
     // for every axis (the pre-#154 shape).
     [XmlElement] public string TriggerAxisDirections { get; set; }
+    [XmlElement] public bool? StickYCountsDown { get; set; }   // a copy alone
     [XmlElement] public int TriggerAxisThreshold { get; set; } = 50;
     [XmlArray("TriggerPovs")][XmlArrayItem("Pov")]
     public string[] TriggerPovs { get; set; }
@@ -2053,6 +2065,7 @@ public class MacroData
 | `TriggerCustomButtons` | `string` | Hex-encoded Extended button words (e.g., "00000003,...") |
 | `TriggerAxisTargets` | `string` | Comma-separated axis names (e.g., "LeftStickX,LeftTrigger") |
 | `TriggerAxisDirections` | `string` | (v3.6, #120/#154) Comma-separated per-axis direction filters (`Any` / `Positive` / `Negative`), parallel to `TriggerAxisTargets`. Null = `Any` for every axis (the pre-#154 shape). Round-trips through both macro converters. |
+| `StickYCountsDown` | `bool?` | (7.1.0) What `TriggerAxisDirections` counts a stick's Y from: `true` for a Y that goes down, `false` for one that goes up. Only a copy carries it, so that a macro pasted onto a controller of the other kind fires on the same push. It is never in the settings file, where the directions count from the Y of the controller the macro is on |
 | `TriggerAxisThreshold` | `int` | Axis threshold (1–100%, default 50). Normalized value must exceed to match. |
 | `TriggerPovs` | `string[]` | POV directions as `"povIndex:centidegrees"` (e.g., "0:0" = POV 0 Up). |
 | `TriggerSource` | `MacroTriggerSource` | `InputDevice` or `OutputController` |
@@ -2066,7 +2079,7 @@ public class MacroData
 | `RepeatDelayMs` | `int` | Delay between repeats. Default `100`. |
 | `PairId` | `int` | Nonzero links the two legs of a materialized hold pair. Default `0` = unpaired, so profiles saved before the field existed load unchanged. |
 | `ReleaseLingerMs` | `int` | Release linger for `UntilRelease` macros (Steam's activator `delay_end` on autofire). Default `0` = stop at release. |
-| `TriggerInputs` | `string` | (v3.2) Pipe-separated `TriggerInputEntry.Spec` entries for the multi-device trigger combo. When non-empty, authoritative over the legacy fields above. A D-pad direction of the slot's own virtual controller, on one that sends its D-pad as a hat, is `in:ffffffff-ffff-ffff-ffff-ffffffffffff:pov:{hat}:{centidegrees}`. |
+| `TriggerInputs` | `string` | (v3.2) Pipe-separated `TriggerInputEntry.Spec` entries for the multi-device trigger combo. When non-empty, authoritative over the legacy fields above. A D-pad direction of the slot's own virtual controller, on one that sends its D-pad as a hat, is `in:ffffffff-ffff-ffff-ffff-ffffffffffff:pov:{hat}:{centidegrees}`. An axis past the sixth and a slider have no name in the gamepad layout and are saved as `axn:{number}` in place of `ax:{name}`, which 7.0.0 and older drop. |
 | `TriggerExpression` | `string` | (v3.2) Custom-expression formula. Used when `TriggerMode == CustomExpression`. |
 | `TriggerExpressionVariables` | `string` | (v3.2) Pipe-separated `MacroExpressionVariable.Spec` entries in `a`/`b`/`c`/... order. A Game Telemetry variable (#531) is `tel:<TelemetryChannel>`, such as `tel:SpeedKmh`, or `tel:var:<name>` for a custom variable. |
 | `Actions` | `ActionData[]` | Ordered action sequence run when the macro fires. |
@@ -2094,6 +2107,7 @@ public class ActionData
     [XmlElement] public float MouseSensitivity { get; set; } = 10f;
     [XmlElement] public MacroMouseButton MouseButton { get; set; }
     [XmlElement] public bool InvertAxis { get; set; }
+    [XmlElement] public bool? StickYCountsDown { get; set; }
 
     // MouseWheelTap / MouseNudge / CycleTapList / latch detail
     [XmlElement] public bool WheelHorizontal { get; set; }
@@ -2257,6 +2271,7 @@ The Rumble / RumbleTrigger action's per-motor strength + hold/fade fields (`Rumb
 | `MouseSensitivity` | `float` | `10` | Mouse Move: pixels per millisecond at full deflection. Mouse Scroll: wheel notches per millisecond. The polling rate does not matter |
 | `MouseButton` | `MacroMouseButton` | none | `Left`, `Right`, `Middle`, `X1`, `X2` |
 | `InvertAxis` | `bool` | `false` | Invert axis value |
+| `StickYCountsDown` | `bool?` | `null` | (7.1.0) What a step with a stick's Y of the virtual controller counts from: `true` for a Y that goes down, `false` for one that goes up. It gives the meaning of `InvertAxis` on a Mouse Move, Mouse Scroll, System Volume or App Volume step, and of `AxisValue` on a step that pushes the stick (`AxisSet`, `AxisHold`, `AxisAdd`, `AxisSetLatched`, `ToggleVcAxis`, `RepeatVcAxisWhileHeld`). Left out on every other step. A step without it is from 7.0.0 or before and counts from its controller's own Y, which goes down on Extended and Nintendo. In memory every step counts from up, so the load turns a step that counts from down around. The file and the profiles hold `true` for a step on an Extended or Nintendo controller, with the inversion or the value that 7.0.0 reads the same way, and `false` for any other. A copied step holds `false`, and so does one that an import or a program makes (`SettingsService.OfThisVersion`) |
 | `WheelHorizontal` | `bool` | `false` | `MouseWheelTap`: tick the horizontal (`MOUSEEVENTF_HWHEEL`) lane instead of the vertical wheel. |
 | `NudgeDx` / `NudgeDy` | `int` | `0` | `MouseNudge`: signed pixel delta per fire, screen frame (+x right, +y down). |
 | `CycleStepsCsv` | `string` | `null` | `CycleTapList`: the ordered step list. |
@@ -2527,7 +2542,7 @@ public class ProfileData
 | `SlotControllerTypes` | `int[]` | Per-slot controller types. Null on old profiles. |
 | `SlotProfileIds` | `string[]` | (v3.0) Per-slot HM profile slug. Null on profiles saved by v2.x. |
 | `SlotModel3DAppearances` | `string[]` | Per-slot 3D preview appearance, XML `<ProfileSlotModel3DAppearances><Appearance/>`. Null on older profiles, which resolve their appearance from the legacy `PadSetting.Model3DAppearances` map on load (`SlotAppearancePersistence.ResolveProfile`). |
-| `ExtendedConfigs` | `ExtendedSlotConfigData[]` | Extended slot configs for this profile |
+| `ExtendedConfigs` | `ExtendedSlotConfigData[]` | Extended slot configs for this profile, and the axes that count down of its Nintendo slots |
 | `MidiConfigs` | `MidiSlotConfigData[]` | MIDI configs for this profile |
 | `DeviceSlotConfigs` | `DeviceSlotConfigData[]` | Per-(slot, device) config (adaptive triggers, lighting, audio, tone filter), a lit mouse's or keyboard's Control This Device’s Lighting switch and Lighting Hold (`PeripheralLightingEnabled`, `PeripheralClaimLevel`, #494) and Keep the Game’s Color (`GameColorHoldSeconds`, #629) included. XML `<ProfileDeviceSlotConfigs><Config/>`. Renamed from `ProfilePlayStationConfigs` in v4. The legacy spelling loads read-only via `LegacyDeviceSlotConfigs`. |
 | `KbmConfigs` | `KbmSlotConfigData[]` | (#205) Per-slot KB+M surfaces and SOCD / Snap-Tap config. XML `<ProfileKbmConfigs><KbmConfig/>`. |
@@ -2591,6 +2606,11 @@ public class ProfileEntry
     public BlissBoxOwedMapping BlissBoxOwed { get; set; }
     [XmlArray][XmlArrayItem("Target")]
     public string[] BlissBoxKeptTargets { get; set; }
+    // The controller a Bliss-Box port's rows were last made for.
+    [XmlElement] public string BlissBoxMappedFor { get; set; }
+    // The inputs the automatic rows were made over, and what the user cleared of them.
+    [XmlElement] public string AutoMappedInputs { get; set; }
+    [XmlElement] public string UnmappedInputs { get; set; }
     // 6.1.0: this assignment's plain DualShock 3 pressure fill is owed
     // (UserSetting.DualShock3PressureOwed). False writes nothing.
     [XmlElement][DefaultValue(false)]
@@ -2854,10 +2874,13 @@ Slot swap lives on `InputService`, not on `SettingsManager`, because it is a vis
 public static PadSetting CreateDefaultPadSetting(UserDevice ud,
     VirtualControllerType outputType = VirtualControllerType.Xbox,
     string profileId = null,
-    ExtendedSlotConfig extended = null)
+    ExtendedSlotConfig extended = null,
+    bool pedalsByPlace = false)
 ```
 
 Creates a default PadSetting with auto-mapped inputs. Auto-maps only while `ForceRawJoystickMode` is off, and only for a device that is either `InputDeviceType.Gamepad` (SDL's layout) or has a `GamepadPlacement`: where it puts its inputs in that layout. The placement is a Bliss-Box port's controller read raw (`BlissBoxRuntime.GamepadMapFor`), the Twitch Chat row's usual words (#555), or (6.1.0, #600) the user's own controller database row for a device SDL does not read, such as a plugin's (`ControllerDatabaseMine.PlacementFor`). A Bliss-Box port read raw with no placement, and every other device, gets an empty PadSetting. `profileId` names the HIDMaestro profile the SLOT will use: Nintendo automaps are wire-relative and the two Switch families share almost no indices, so it decides which wire the defaults bind. Null falls back to the original Pro Controller's. `extended` is the slot's Extended layout, so an Extended slot on a raw (non-gamepad) layout gets a raw-surface auto-map instead of standard gamepad fields its surface never reads.
+
+On a preset whose HIDMaestro layout names its pedals (`HMaestroProfileCatalog.PedalsOf`), a pedal's role picks its trigger (7.1.0): the right one for the accelerator or throttle, the left one for the brake, and none for a clutch. Rudder pedals have two brakes, the right one listed first, and each gets the trigger of its side. A trigger row with any other axis keeps the trigger of its place. `pedalsByPlace` gives every row the trigger of its place, as the auto-map did through 7.0.0. `DeviceService.MadeOn` compares a slot's rows with both, so a preset change also recognizes the rows that an older version mapped.
 
 Only inputs the device actually exposes get bound. Binding an output to a source the device lacks is not harmless, because a missing axis reads 0 and the stick mapper turns 0 into a hard upper-left deflection instead of a resting center. Each axis, button, and hat is gated against `DeviceObjects`. When `DeviceObjects` is unavailable (a capability-less ghost record), the full standard layout is used so a real gamepad assigned offline still maps.
 
@@ -3008,8 +3031,8 @@ The autosave tick raises `AutoSaved` after `Save()` returns. A direct `Save()` c
         - Apply the named profile's Extended, per-device, MIDI and KB+M configs, gestures, server and overlay settings, and service-toggle opinions
 10. **Step 8: `LoadMacros(data.Macros)`**
     - Clear all pad macros, reconstruct from serialized data. Runs after LoadProfiles: it drops every macro on an uncreated slot, so it must see the active profile's topology, or a named profile's macros on a slot only that profile owns are lost (discussion #467)
-11. **Step 9: `MaskMappingSetsForUncreatedSlots()`**, then `EnsureMotionRowsForAllSlots()`
-    - Authored sets at uncreated slot indices are replaced with empty ones, judged against the topology LoadProfiles left. Then motion rows are backfilled for motion-capable slots, and `RebuildGridsWhereMotionChanged` rebuilds the grid of each slot that gained a source
+11. **Step 9: `MaskMappingSetsForUncreatedSlots()`**, then each pad's `RebuildLayerTabs`, its mapping list when that was shown before, and its cards that hold parts of the set (`ReloadMenus`, `ReloadRumbleAudio`, `ReloadSocd`, `ReloadKeepAwake`), then `EnsureMotionRowsForAllSlots()`
+    - Authored sets at uncreated slot indices are replaced with empty ones, judged against the topology LoadProfiles left. The layer tabs follow the sets that are left, and a mapping list open on a layer the file does not have goes back to Base. Then motion rows are backfilled for motion-capable slots, and `RebuildGridsWhereMotionChanged` rebuilds the grid of each slot that gained a source
 12. **Step 9b: `FillDualShock3Pressure(data)`** (6.1.0)
     - A file or profile from before HIDMaestro 2.4.1 has its plain DualShock 3 (SIXAXIS) slots' ten pressure fields filled once, in the live slots, every stored profile and the Default snapshot, after LoadProfiles for the reason the ghost guard gives. A slot whose pad has no saved record to fill from is marked DualShock3PressureOwed
 13. **Step 10: `PeripheralSwitchMigration.Run`** (#494)
@@ -3106,7 +3129,7 @@ Array.Copy(appSettings.SlotCreated, SettingsManager.SlotCreated, count);
 |---|---|
 | `SlotEnabled` | All `true` |
 | `SlotControllerTypes` | Xbox (`Xbox = 0`). Uncreated slots skipped to prevent stale values. |
-| `ExtendedConfigs` | Nothing is applied, so every slot keeps its `ExtendedSlotConfig` defaults (`ThumbstickCount=2`, `TriggerCount=2`, `PovCount=1`, `ButtonCount=11`) and `Customize=false`. The v2 `Preset` enum that previously seeded these defaults was dropped in commit `d57a725`. The same numeric defaults now come from the field initializers. |
+| `ExtendedConfigs` | Nothing is applied, so every slot keeps its `ExtendedSlotConfig` defaults (`ThumbstickCount=2`, `TriggerCount=2`, `PovCount=1`, `ButtonCount=11`) and `Customize=false`. The v2 `Preset` enum that previously seeded these defaults was dropped in commit `d57a725`. The same numeric defaults now come from the field initializers. A Nintendo slot without an entry names no axis that counts down. |
 | `MidiConfigs` | Channel 1, 6 CCs at CC 1, 11 notes at note 60, velocity 127, no output port |
 
 ### Anti-Deadzone Migration
@@ -3194,4 +3217,4 @@ A file or profile from before HIDMaestro 2.4.1 has no `DualShock3PressureFilled`
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

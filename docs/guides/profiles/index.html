@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -5459,6 +5459,8 @@ its target every cycle, so a new rate takes effect on the next tick.</p>
 <li>Axes. Triggers and sticks count as inputs, with direction (left-stick-left can be Previous, left-stick-right can be Next). A trigger recorded with a light pull fires from a light pull, and one recorded with a full pull from 60% of its way. A wheel’s pedal fires from 60% of its way at the earliest.</li>
 <li>Cross-device combos. With <strong>Any Connected Device</strong>, buttons from different controllers can combine into one shortcut. One recorded across two gamepads fires from those two.</li>
 <li>Other devices. With <strong>Any Connected Device</strong>, a keyboard’s shortcut fires from every keyboard and a mouse’s from every mouse. A shortcut of any other device, such as a button box, fires from every one of the same model.</li>
+<li>Another recording. Recording a second shortcut ends the first one’s recording and keeps what it heard.</li>
+<li>Held buttons. No shortcut runs while you record one. Buttons you still hold when the recording ends run none either, until you let them go and press again.</li>
 </ul>
 <hr/>
 <h2 id="external-control-from-launchers-and-scripts">External control from launchers and scripts<a class="headerlink" href="#external-control-from-launchers-and-scripts" title="Permanent link">¶</a></h2>
@@ -5740,7 +5742,7 @@ already up.</p>
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -5825,12 +5827,12 @@ already up.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

@@ -85,6 +85,8 @@ The ten are **DualSense (PS5): Full**, **DualSense Edge (PS5): Full**, **DualSho
 
 The configuration is 34 bytes long, or 41 with the second endpoint.
 
+Three presets name values of the real controller instead: **Nintendo Switch Joy-Con Charging Grip**, **N64 Controller (Nintendo Switch Online) (USB)** and **SNES Controller (Nintendo Switch Online) (USB)**. Their endpoints have a period of 8 ms, and their configuration says that the controller can wake the computer. The N64 controller has its output endpoint at `0x02`.
+
 ### The wired Xbox 360 controller
 
 | Interface | Class | Endpoints, address/`bInterval` | On the real controller |
@@ -206,7 +208,7 @@ What your computer sends goes into a ring with 64 places. A thread looks into it
 | Xbox 360 | `00 08` and two levels from 0 to 255 | Both motors. It ignores the command for the ring of lights. |
 | DualSense | Report `0x02`, 48 bytes | Motors, trigger effects and lights |
 | DualShock 4 | Report `0x05`, 32 bytes | Motors and the light bar |
-| Nintendo Switch Pro | Rumble in the reports `0x01` and `0x10` | Both motors |
+| Nintendo Switch Pro, the N64 and Joy-Con presets | Rumble in the reports `0x01` and `0x10` | Both motors, or the one that an N64 controller or a single Joy-Con has |
 | DualShock 3, **Nintendo Switch 2 Pro Controller: Full**, **SInput Gamepad**, **Joypad-OS Steam Input Gamepad**, **Steam Deck Controller (Composite)** | Rumble in reports of their own | Both motors |
 | Presets with force feedback | HID's force feedback reports | [Effects](#force-feedback) |
 | A keyboard | One byte for its lights | Num Lock, Caps Lock and Scroll Lock, for the picture of the keyboard on the page |
@@ -230,6 +232,8 @@ The levels become the slot's four motor levels, and [Outputs to Devices](device-
 PadForge reads a report only at its full length, and drops one from a Bluetooth preset whose checksum is wrong. The motor levels count when their flags are set. Without those flags the report ends the rumble on a DualSense, and it changes nothing on a DualShock 4.
 
 The report also goes to every real DualSense on the slot, with the trigger effects as the game wrote them. PadForge takes the color of the light bar out of it for a real DualShock 4 on the slot, and for the slot's keyboards, mice and other lit devices. The color that a game sends to a virtual DualShock 4 goes to those lit devices alone, and to no PlayStation controller.
+
+The controller's own report `0x01` tells the game what its triggers do. Byte 48 holds the number of the effect that runs on each trigger: 1 for resistance, 2 for a weapon, 3 for vibration. The upper halves of bytes 42 and 43 say how far the pull has come in it, 42 for the right trigger and 43 for the left one. PadForge leaves these bytes at zero unless a real DualSense drives the controller, and HIDMaestro then fills them in (`TriggerEffects.cs`). In the presets for Bluetooth they stay zero.
 
 A game asks a DualSense or a DualShock 4 for more than its buttons. HIDMaestro answers from a model file. For a DualSense these are the calibration of the motion sensors (`0x05`), a Bluetooth address that ends in the port number (`0x09`) and the firmware's version (`0x20`). A DualShock 4 has the same three under `0x02`, `0x12` and `0xA3`.
 
@@ -269,7 +273,7 @@ The DualSense Edge has the same card. **DualShock 4 v2 (CUH-ZCT2): Full** has 32
 
 ## Extended
 
-With **Customize** on, you can change a preset of Extended: **Product String**, **VID**, **PID**, the number of **Sticks**, **Triggers**, **POVs** and **Buttons**, and **Force Feedback**. PadForge then builds a new report descriptor in this order: sticks, triggers, POVs, buttons, force feedback. HIDMaestro fills the buttons up to whole bytes, so 11 buttons become 16, of which 5 are never pressed. The widest layout has eight axes, four POVs and 128 buttons in 36 bytes, and one more byte for the report's ID with force feedback.
+With **Customize** on, you can change a preset of Extended: **Product String**, **VID**, **PID**, the number of **Sticks**, **Triggers**, **POVs** and **Buttons**, and **Force Feedback**. A name, a **VID** or a **PID** leaves the preset's report descriptor as it is. Once a count or **Force Feedback** differs from the preset's, PadForge builds a new one in this order: sticks, triggers, POVs, buttons, force feedback. `HMaestroProfileCatalog.SendsPlainReport` decides that. A controller that 7.0.0 saved with **Customize** on has `KeepsPresetReport` off and gets a new descriptor every time, until somebody picks a preset or clicks **Reset All**. HIDMaestro fills the buttons up to whole bytes, so 11 buttons become 16, of which 5 are never pressed. The widest layout has eight axes, four POVs and 128 buttons in 36 bytes, and one more byte for the report's ID with force feedback.
 
 If a layout cannot be built, PadForge says so and presents the preset without your changes. Five presets keep a report of their own, whatever the numbers say, because PadForge builds it byte by byte: **SInput Gamepad**, **Steam Controller (2026)**, **Steam Controller (Composite)**, **Steam Controller (Wired)** and **Steam Deck Controller (Composite)**.
 
@@ -333,4 +337,4 @@ A Raspberry Pi 400 has presented the defaults of Xbox, PlayStation, Nintendo and
 - [Sound Internals](sound-internals.md): the sound of a virtual DualSense.
 - [Input Path](input-path.md): how a device at the Pi reaches PadForge's loop.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

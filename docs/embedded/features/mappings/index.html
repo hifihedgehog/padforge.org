@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -5452,13 +5452,13 @@
 </table></div>
 <p>Sticks and triggers have no <strong>Sensitivity</strong> here. Bend them on the cards in <strong>Sticks &amp; Triggers</strong> (<a href="../stick-deadzones/">Stick Deadzones</a>, <a href="../trigger-deadzones/">Trigger Deadzones</a>) or with the <a href="#source-shaping">shaping rows</a>. <strong>Mouse Speed</strong> and <strong>Mouse Travel</strong> have more settings, which stand in <a href="../mouse-steering/#the-settings-on-the-sources-line">Mouse Steering</a>.</p>
 <h3 id="direction-badges">Direction badges<a class="headerlink" href="#direction-badges" title="Permanent link">¶</a></h3>
-<p>A button, a MIDI note or one step of a MIDI knob on a stick row pushes the stick to one side. On Xbox and PlayStation controllers, and on the <a href="#motion-pitch-yaw-and-roll">motion rows</a>, a badge beside the device’s name shows which:</p>
+<p>A stick’s axis, <strong>Mouse X</strong>, <strong>Mouse Y</strong>, <strong>Scroll</strong>, <strong>Scroll Horizontal</strong>, a MIDI CC and the <a href="#motion-pitch-yaw-and-roll">motion rows</a> have two directions. Some inputs push such a row to one side only: a button, a key, a direction of the D-pad, a click or a swipe on a touchpad, a cell of a menu, a MIDI note, one step of a MIDI knob, a key of an analog keyboard, and a reading that only goes up from rest, such as the weight on a Balance Board, the squeeze of a Ring-Con or the ring of a stick. A badge beside the device’s name shows which side:</p>
 <ul>
 <li><code>→ +</code> pushes right on X and down on Y.</li>
 <li><code>← −</code> pushes left on X and up on Y.</li>
 </ul>
 <p><strong>Invert</strong> switches between the two.</p>
-<p>On such a row, while its only source is a button that pushes right or down, <strong>+ Opposite Direction</strong> stands beside <strong>Add Source</strong>. It adds the same button again with <strong>Invert</strong> turned on. Then pick the button for the other way in the <strong>Source</strong> list, or record it.</p>
+<p>While such an input is the only source of the row, and you have not changed its <strong>Invert</strong>, <strong>+ Opposite Direction</strong> stands beside <strong>Add Source</strong>. It adds the same input again for the other direction. Then pick the input for the other way in the <strong>Source</strong> list, or record it. On <strong>Scroll</strong> the first source has <strong>Invert</strong> on from the start and scrolls up, and the added one scrolls down.</p>
 <h2 id="combine-modes">Combine modes<a class="headerlink" href="#combine-modes" title="Permanent link">¶</a></h2>
 <p><strong>Combine</strong> decides what a row with several sources sends. It also shows for a single source whose mode is <strong>Incremental</strong> or <strong>Ramp</strong>. A closed row shows the mode’s name at its end.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
@@ -5880,7 +5880,7 @@
 </table></div>
 <p>The picker leaves out a mode that cannot work on the row. The first source offers <strong>Invert On Hold</strong> once the row has a second source to reverse.</p>
 <h3 id="toggle">Toggle<a class="headerlink" href="#toggle" title="Permanent link">¶</a></h3>
-<p>A button row stays pressed. A trigger row holds a full pull, and a stick row holds a full push to the side that you pressed. A trigger or stick counts as pressed past the <a href="#axis-to-button-deadzone">Axis-to-Button Deadzone</a> on a button row. On the other rows it counts past half.</p>
+<p>A button row stays pressed. A trigger row holds a full pull, and a stick row holds a full push to the side that you pressed. A trigger or stick counts as pressed past the <a href="#axis-to-button-deadzone">Axis-to-Button Deadzone</a> on a button row and on a touchpad’s X and Y rows. On the other rows it counts past half.</p>
 <p>The output lets go when its layer closes and when its device disconnects. An input that you still hold when the row comes back does not switch it.</p>
 <h3 id="rapid-trigger">Rapid Trigger<a class="headerlink" href="#rapid-trigger" title="Permanent link">¶</a></h3>
 <p>Rapid Trigger makes repeated presses faster on inputs that have depth: analog keys, triggers, sticks and other axes, MIDI controls, a Ring-Con, and the pressure of a touchpad. The output presses at the <strong>Axis-to-Button Deadzone</strong>. From there on, lifting the input by more than <strong>Distance</strong> releases it, and pushing it back by more than <strong>Distance</strong> presses it again. If you lift the input back past the deadzone, it starts over.</p>
@@ -5928,7 +5928,7 @@
 <h3 id="invert-on-hold">Invert On Hold<a class="headerlink" href="#invert-on-hold" title="Permanent link">¶</a></h3>
 <p><strong>Modifier</strong> is the key. While you hold it, a stick row turns around and a trigger row sends the opposite pull: released becomes full. Button rows ignore it.</p>
 <h3 id="ramp">Ramp<a class="headerlink" href="#ramp" title="Permanent link">¶</a></h3>
-<p><strong>Ramp</strong> drives an axis with keys the way a racing game reads a keyboard. <strong>Up</strong> pushes right on X and up on Y, and <strong>Down</strong> pushes left on X and down on Y. To drive a Y axis with W and S, put W on <strong>Up</strong> and S on <strong>Down</strong>. <strong>Invert</strong> swaps the two. It is on from the start on a row that goes up and down.</p>
+<p><strong>Ramp</strong> drives an axis with keys the way a racing game reads a keyboard. <strong>Up</strong> pushes right on X and up on Y, and <strong>Down</strong> pushes left on X and down on Y. To drive a Y axis with W and S, put W on <strong>Up</strong> and S on <strong>Down</strong>. <strong>Invert</strong> swaps the two. It is on from the start on a row that goes up and down, a touchpad’s Y rows included.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="2" style='--c3:"Range and default"'>
 <thead>
 <tr>
@@ -6007,7 +6007,7 @@
 <h3 id="bidirectional">Bidirectional<a class="headerlink" href="#bidirectional" title="Permanent link">¶</a></h3>
 <p>Can be turned on while <strong>Half</strong> is on. Both sides of the center then count, so a button presses when the stick moves either way. <strong>Invert</strong> has no effect meanwhile.</p>
 <h3 id="flip-output">Flip Output<a class="headerlink" href="#flip-output" title="Permanent link">¶</a></h3>
-<p>Shows where <strong>Half</strong> is on and <strong>Invert</strong> already picks the side. On a stick row it turns the result around, so you can read one half and still reverse it. On a button or a trigger it changes nothing.</p>
+<p>Shows on a row that is an axis itself, such as a stick, the mouse or a MIDI CC, while <strong>Half</strong> is on and <strong>Invert</strong> picks the side. It turns the result around, so you can read one half and still reverse it. A button, a key and a trigger have no side to turn to, so their rows do not show it.</p>
 <h3 id="descriptor-prefixes">Descriptor prefixes<a class="headerlink" href="#descriptor-prefixes" title="Permanent link">¶</a></h3>
 <p>Where a source is named in text, its switches stand before the name: <code>Inverted Left Stick X</code>, <code>Half Axis 0</code>, <code>Inverted Half Axis 2</code>.</p>
 <h2 id="how-each-input-reads">How each input reads<a class="headerlink" href="#how-each-input-reads" title="Permanent link">¶</a></h2>
@@ -6117,7 +6117,7 @@
 </tr>
 <tr>
 <td><strong>Only While</strong></td>
-<td>The source counts only while this input is pressed too. An axis counts past half.</td>
+<td>The source counts only while this input is pressed too. A stick counts past half of its way right or down, a pedal past half of its way from the end where it rests, and any other axis past half of its travel.</td>
 <td>Set by an import</td>
 </tr>
 <tr>
@@ -6138,7 +6138,7 @@
 <h2 id="axis-to-button-deadzone">Axis-to-Button Deadzone<a class="headerlink" href="#axis-to-button-deadzone" title="Permanent link">¶</a></h2>
 <p>When an analog input drives a button, a key or a note, this setting is the point at which it presses. Each source has its own, from 1 to 100%, and 50% is the default. A higher value needs a longer push.</p>
 <p>Some controllers have buttons in place of triggers, such as <strong>ZL</strong> and <strong>ZR</strong> on a Switch controller. For those, 50% counts as <a href="#nintendo-virtual-controllers">the first touch of a trigger</a>.</p>
-<p>It shows only where it does something. A stick row and a trigger row follow the input itself, so their deadzones are on the cards in <strong>Sticks &amp; Triggers</strong>. A trigger row shows it in the mode <strong>Rapid Trigger</strong>.</p>
+<p>It shows only where it does something. A stick row and a trigger row follow the input itself, so their deadzones are on the cards in <strong>Sticks &amp; Triggers</strong>. A trigger row shows it in the mode <strong>Rapid Trigger</strong>, and a touchpad’s X and Y rows in the mode <strong>Toggle</strong>.</p>
 <h3 id="mapping-a-centered-axis-to-two-buttons">Mapping a centered axis to two buttons<a class="headerlink" href="#mapping-a-centered-axis-to-two-buttons" title="Permanent link">¶</a></h3>
 <p>A stick, a wheel and a joystick rest in the middle. To give each side its own button, use one row per side:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--5 pf-table--short pf-table--rows" data-long="" style='--c2:"Source";--c3:"Invert";--c4:"Half";--c5:"Deadzone"'>
@@ -6577,6 +6577,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>A gyro on its own row, such as <strong>Gyro Pitch</strong> on <strong>Motion Pitch</strong>, turns the virtual controller the way you turn the real one, in both modes.</p>
 <p>The motion of a real controller stays. A turn is added to its gyro, and a lean to its accelerometer. Without a real sensor the virtual controller lies level and still until you push. Once one of the three rows has a source, it sends motion all the time.</p>
 <p>The macro action <a href="../../guides/macros/#gyro-recenter"><strong>Gyro Recenter</strong></a> levels what <strong>Speed</strong> has turned. A lean that you hold stays.</p>
 <p>Not every preset has motion in its report. A note on the row says so for <strong>Nintendo Switch 2 Pro Controller</strong> and <strong>Steam Deck Controller</strong>. The <a href="../motion-server/">motion server</a> still sends the motion of the first four virtual controllers. The two DualShock 3 presets have the accelerometer and one gyro axis. In <strong>Speed</strong>, <strong>Motion Pitch</strong> and <strong>Motion Roll</strong> reach the game there only as a tilt, and only while no real accelerometer feeds the <strong>Motion Accelerometer</strong> row.</p>
@@ -6892,7 +6893,7 @@
 <td>Turn on <strong>Invert</strong> on its source. If <strong>Half</strong> is on, use <strong>Flip Output</strong>.</td>
 </tr>
 <tr>
-<td><strong>Up</strong> in the mode <strong>Ramp</strong> or <strong>Incremental</strong> pushes a stick down</td>
+<td><strong>Up</strong> in the mode <strong>Ramp</strong> or <strong>Incremental</strong> goes down</td>
 <td>Turn on <strong>Invert</strong> in that source. A row from a settings file of an older PadForge can have it off.</td>
 </tr>
 <tr>
@@ -6961,7 +6962,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
 
                 
               </article>
@@ -7044,12 +7045,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

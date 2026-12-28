@@ -170,7 +170,7 @@ A macro whose name starts with *Block* kept a key from Windows. You can delete i
 | Radial menus | Radial [menus](menus.md) on the layer that opens them. The stick from the file picks a slot, or the right one if it names none, and the slot fires when you let go. A sub-menu is a menu of its own. They show on [the Pi's display](../features/the-display.md). |
 | Commands | Virtual controllers on and off, disconnect, gyro on, off and recenter, Win + Print Screen and Alt + F4. The commands for reWASD's crosshairs work the [crosshair on the Pi's display](../features/crosshair.md#imported-profiles). |
 | Light bar | A color for each layer, or the patterns rainbow, breath, heartbeat, stroboscope and shimmer |
-| Gyro | Gyro mode reads roll and pitch, Tilt mode the lean of the controller. A stick or a mouse that drives the gyro of a PlayStation or Nintendo controller drives its motion here too. |
+| Gyro | Gyro mode reads roll and pitch, Tilt mode the lean of the controller. A stick, a mouse or a gyro that drives the gyro of a PlayStation or Nintendo controller drives its motion here too. |
 | Use for UDP server | The profile turns the [Motion Server](../features/motion-server.md) on while it is loaded. |
 | Zones of a stick | Rows that answer between the edges from the file |
 
@@ -231,7 +231,7 @@ The preview gives each reason in full. The table has those that leave something 
 
 | Reason | What to do |
 |---|---|
-| *Nothing in this file opens this layer. …* | On the controller's page, open **Mappings**. Right-click the layer, or press and hold it with a finger, and pick **Configure Activator…**. |
+| *No input opens this layer yet. …* | On the controller's page, open **Mappings**. Right-click the layer, or press and hold it with a finger, and pick **Configure Activator…**. |
 | *In reWASD, … still reaches Windows because the file maps it without an unmap. …* | If the game needs the key too, give it a row of its own. |
 | *reWASD sent this controller to another device through an adapter. …* | Nothing. The Pi is the adapter now. |
 | *This file keeps two controllers apart. …* | Each controller that you assign works all the rows. For two players, [add a virtual controller](../features/controller-slots.md#add-a-controller) for the second. |
@@ -272,4 +272,4 @@ A reWASD file and a DS4Windows file have been read on a Raspberry Pi 400. No DSX
 
 ---
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

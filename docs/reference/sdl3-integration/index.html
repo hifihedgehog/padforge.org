@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -6930,7 +6930,7 @@
 <li>Same unit re-identifying inside the disconnect debounce: its own row</li>
 <li>Exact match by InstanceGuid: return existing</li>
 <li>Offline row keyed by PathInstanceGuid: re-key it to the serial GUID (#562)</li>
-<li>Fallback match by ProductGuid (offline device): migrate GUID</li>
+<li>Fallback match by ProductGuid (offline device), for a device with no assignment of its own: migrate GUID</li>
 <li>No match: create a new UserDevice</li>
 <li>If the row’s InstanceGuid differs (a same-serial twin): <code>wrapper.<wbr/>OverrideInstanceGuid(<wbr/>ud.<wbr/>InstanceGuid)</code></li>
 </ul>
@@ -6974,7 +6974,7 @@
 <ol>
 <li><strong>Exact match</strong> by <code>InstanceGuid</code>. Returns existing device with preserved settings. When a live, present device already holds that row (two units reporting one serial), the newcomer takes an offline row of the same product and keeps that row’s GUID, or gets a session GUID when no such row exists</li>
 <li><strong>Path-keyed entry</strong> (#562). A device that reports a serial but whose <code>PathInstanceGuid</code> names an offline row takes that row: the row’s <code>InstanceGuid</code> becomes the serial GUID, <code>MigrateUserSettingGuid</code> and <code>Pending<wbr/>Device<wbr/>Guid<wbr/>Migrations</code> carry the settings and references over. A Wii Remote on a Mayflash DolphinBar had no serial until fork commit <code>258b8575ec</code> gave it one from its calibration, so its saved entry is keyed by the bar slot’s path. Without this tier the next tier would hand the remote the first offline entry of its model, another slot’s or another remote’s. A device whose path-keyed row is still online, while that row’s SDL instance has left the present set, is the same device connected again under a new SDL ID, as a first-generation Flydigi pad is once a late ID reply gives it a serial (<code>SDL#63</code>). It takes that row back as it is, and the row takes the serial key at a later arrival, once it is offline</li>
-<li><strong>Fallback match</strong> by <code>ProductGuid</code> against offline devices. Handles Bluetooth reconnections with changed device paths/<code>InstanceGuid</code>. Migrates the old GUID, updates <code>UserSetting</code> via <code>Migrate<wbr/>User<wbr/>Setting<wbr/>Guid()</code>, and queues the device-pinned references (mapping rows, activators, menus, per-pad slot configs) in <code>Pending<wbr/>Device<wbr/>Guid<wbr/>Migrations</code> for the UI thread to re-key</li>
+<li><strong>Fallback match</strong> by <code>ProductGuid</code> against offline devices, for a device that has no assignment of its own. Handles Bluetooth reconnections with changed device paths/<code>InstanceGuid</code>. Migrates the old GUID, updates <code>UserSetting</code> via <code>Migrate<wbr/>User<wbr/>Setting<wbr/>Guid()</code>, and queues the device-pinned references (mapping rows, activators, menus, per-pad slot configs) in <code>Pending<wbr/>Device<wbr/>Guid<wbr/>Migrations</code> for the UI thread to re-key</li>
 <li><strong>Create new</strong>. Adds a fresh <code>UserDevice</code></li>
 </ol>
 <p>All lookups use manual <code>for</code> loops (not LINQ) to avoid closure allocations in the hot path.</p>
@@ -7368,7 +7368,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><code>ForceFeedbackState</code> reads <code>NumHapticAxes</code> for directional effects. On a single-axis device (a wheel), constant and periodic forces use the steering axis (<code>SDL_<wbr/>HAPTIC_<wbr/>STEERING_AXIS</code>), with a constant force and a wave’s offset scaled by the X component of the game’s direction. A wave from the other side begins half a turn later. A device with two or more axes gets a polar direction. Condition effects (Spring, Damper, Friction, Inertia) take their axis count from the game’s Set Condition reports instead (<code>ConditionAxisCount</code>, at most 2).</p>
+<p><code>ForceFeedbackState</code> reads <code>NumHapticAxes</code> for directional effects. On a single-axis device (a wheel), constant and periodic forces use the steering axis (<code>SDL_<wbr/>HAPTIC_<wbr/>STEERING_AXIS</code>), with a constant force, a wave’s strength and its offset scaled by the X component of the game’s direction. A wave from the other side begins half a turn later. A device with two or more axes gets a polar direction. Condition effects (Spring, Damper, Friction, Inertia) take their axis count from the game’s Set Condition reports instead (<code>ConditionAxisCount</code>, at most 2).</p>
 <hr/>
 <h2 id="gamepad-vs-joystick-api">Gamepad vs Joystick API<a class="headerlink" href="#gamepad-vs-joystick-api" title="Permanent link">¶</a></h2>
 <p>PadForge uses two SDL APIs depending on whether the device is in SDL’s gamecontrollerdb. The choice is made at open time and cannot change without re-opening.</p>
@@ -8800,7 +8800,7 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -8885,12 +8885,12 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

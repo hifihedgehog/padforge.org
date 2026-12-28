@@ -270,7 +270,7 @@ It contains every key that is pressed on every device meanwhile, keyboards and m
 |---|---|---|
 | **What to Record** | All on | The eight parts that a recording can hold: **Settings and Devices**, **Input**, **Output**, **Feedback**, **Timing**, **Window and Errors**, **Activity** and **Diagnostics Lines**. You can change them while no recording runs. |
 | **Keep the Last 60 Seconds** | Off | Holds the last minute in memory while the engine runs. When a rare problem has just happened, press **Save the Last 60 Seconds** beside the switch. |
-| **Write Typed Letters and Numbers as One Key** | Off | A recording then writes all letters and numbers as the same key, so nobody can read what was typed. Keys that a mapping or a macro uses are still written as pressed. |
+| **Write Typed Letters and Numbers as One Key** | Off | A recording then writes all letters and numbers as the same key, so nobody can read what was typed. Keys that a mapping, a macro or another setting uses are still written as pressed. |
 
 The program's log is on the Pi, and you read it over SSH. [Logs and Diagnostics](../reference/logs-and-diagnostics.md) has the commands.
 
@@ -288,4 +288,4 @@ Each row of this page has been used on a Raspberry Pi 400. The battery notice, t
 - [Problem Recorder](problem-recorder.md): recordings, step by step.
 - [Another network, a lost code](../guides/moving-and-recovery.md): getting back in, and moving a setup to a new card.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

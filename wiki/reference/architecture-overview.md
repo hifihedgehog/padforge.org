@@ -621,7 +621,7 @@ The `Common/Input/`, `Services/`, `Engine/Data/`, and `Engine/RemoteLink/` trees
 - `SoundMacroService.cs`. Sound playback for macro actions (#83)
 - `BluetoothBatteryService.cs`. Bluetooth battery percent read from the device's own PnP battery property (#187)
 - `BluetoothLinkHelper.cs`. Host-side Bluetooth disconnect / power-off via `IOCTL_BTH_DISCONNECT_DEVICE` (#162)
-- `HapticToneService.cs` (HD haptic tones #147), `MidiInputDevice.cs` (MIDI input #128), `NfcReaderDevice.cs` / `NfcTagRegistry.cs` / `WinScard.cs` (NFC #150), `AudioPassthroughService.cs`, `WiiSpeakerService.cs`
+- `HapticToneService.cs` (HD haptic tones #147) with `HapticToneService.Triton.cs` (the grips of a 2026 Steam Controller, #381), `MidiInputDevice.cs` (MIDI input #128), `NfcReaderDevice.cs` / `NfcTagRegistry.cs` / `WinScard.cs` (NFC #150), `AudioPassthroughService.cs`, `WiiSpeakerService.cs`
 
 **Engine `Common/`**
 
@@ -640,7 +640,7 @@ The `Common/Input/`, `Services/`, `Engine/Data/`, and `Engine/RemoteLink/` trees
 
 **Engine namespaces**
 
-- `Haptics/` (`HapticToneEncoder`, `HapticToneReducer`, `WiiSpeakerAdpcm`, and since 4.4.0 `TritonPcmEncoder` for the 2026 Steam Controller's native PCM haptics, #381). Since 4.1.0: `Menus/` (`MenuDefinitionEntry`, `MenuEvaluator`, `MenuSelectionMath`, and since 7.0.0 `MenuLinks` and `MenuPush`) and `Touchpad/SwipeHapticsEvaluator.cs`, joined by `Touchpad/ClickHapticsEvaluator.cs` (#622). The `RemoteLink/` subtree is listed in full above.
+- `Haptics/` (`HapticToneEncoder`, `HapticToneReducer`, `WiiSpeakerAdpcm`, since 4.4.0 `TritonPcmEncoder` for the 2026 Steam Controller's native PCM haptics, #381, and since 7.1.0 the classes that make and time that stream, among them `TritonHapticStream`, `HapticPlayoutRing`, `TritonGripRumble` and `TritonTriggerHaptics`). Since 4.1.0: `Menus/` (`MenuDefinitionEntry`, `MenuEvaluator`, `MenuSelectionMath`, and since 7.0.0 `MenuLinks` and `MenuPush`) and `Touchpad/SwipeHapticsEvaluator.cs`, joined by `Touchpad/ClickHapticsEvaluator.cs` (#622). The `RemoteLink/` subtree is listed in full above.
 
 New `InputDeviceType` values `Touchpad = 26`, `Midi = 27`, `Nfc = 28`, `ConsumerControl = 29` (append-only, serialized as ints in `PadForge.xml`) make NFC readers, Consumer Control collections, and MIDI devices device sources. Later cycles appended `HeadsetMotion = 30`, `Microphone = 31`, `HandheldButtons = 32`, `SystemMotion = 33`, `HeadTracker = 34`, `Tablet = 35`, `VrController = 36`, `LogitechGKeys = 37`, `AnalogKeyboard = 38`, `WebMenus = 39`, the vendor rows' `PeripheralLighting = 40` and `PeripheralHaptics = 41` (#494), `KeyboardScreenKeys = 42` (#519), `NovintFalcon = 43` (#521), `GameTelemetry = 44` (#531), `TwitchChat = 45` (#555) and `Program = 46` (a device a script, assistant or plugin adds over the Automation pipe, #600) under the same rule. A Remote Link peer's shared controller surfaces through `RemotePeerDevice` (an `ISdlInputDevice`), carrying the peer's own device type.
 
@@ -859,7 +859,7 @@ Engine `Common/Tablets/` holds the pen tablet capture (`WindowsTabletDevice`, `T
 
 **SInput pads** (#584). Engine `Common/SInputControllerIdentity.cs` names the SInput pads SDL opens, and App `Common/Input/SInputReportPacker.cs` packs report 0x01 of the Extended SInput Gamepad persona. `Common/Input/HMaestroSubmitLane.cs` sends a virtual controller's frames from a thread of its own on a profile with a protocol host, whose submit can wait up to 200 ms for the driver, so the poll thread does not wait.
 
-**Flydigi Apex** (#586). Engine `Flydigi/` (the protocol, the trigger effects and their translator, the screen format) and App `Common/Input/Flydigi/` (the service, the session, the screen's pictures and sender), with `UserEffectsDispatcher.Flydigi.cs`, `Peripherals/HidFamilies/FlydigiApexLighting.cs`, `MainWindow.FlydigiScreen.cs` and `Views/FlydigiScreenDialog.xaml(.cs)`. Detail on [Flydigi Apex Internals](flydigi-apex-internals.md).
+**Flydigi Apex** (#586). Engine `Flydigi/` (the protocol, the trigger effects and their translator, the screen format) and App `Common/Input/Flydigi/` (the service, the session, the screen's pictures and sender), with `UserEffectsDispatcher.TriggerEffectPads.cs`, `Peripherals/HidFamilies/FlydigiApexLighting.cs`, `MainWindow.FlydigiScreen.cs` and `Views/FlydigiScreenDialog.xaml(.cs)`. Detail on [Flydigi Apex Internals](flydigi-apex-internals.md).
 
 **Crosshairs and the magnifier** (#585). App `Common/Crosshairs/`, `Services/CrosshairData.cs`, `Services/MagnifierService.cs`, `Services/InputService.Crosshairs.cs`, `Common/Input/InputManager.Crosshairs.cs` (the macro toggles), `Controls/CrosshairView.cs`, `Controls/MagnifierViews.cs` and `Views/PixelOverlay.cs`. Detail on [Crosshair and Magnifier Internals](crosshair-magnifier-internals.md).
 
@@ -1137,7 +1137,7 @@ The passes stand on one schedule (`PollSchedule`), and the thread sleeps between
 - `PollingLoop` is compiled optimized before its first pass (`AggressiveOptimization`), so the runtime's mid-loop recompile no longer holds the thread between two passes.
 - The process opts out of Windows' power throttling (`InputManager.PollQos.cs`, `SetProcessInformation` with `ProcessPowerThrottling`), so Windows neither slows its threads nor ignores its timer resolution requests while the window is hidden or minimized. A Windows that refuses both is asked for execution speed alone.
 
-**Auto-idle** (about 20 passes a second, `Thread.Sleep(50)`) activates when no created and enabled slot has an online mapped device, unless a paired Remote Link peer is connected or a virtual controller is still waiting out its inactivity timeout. With **Continue Polling When Window Loses Focus** off and PadForge in the background, the loop sends neutral states once and then runs about 10 passes a second (`ApplyFocusSuspension`, `RestSuspended(100, ...)`). In that rest a program that follows devices, or a problem recording, has every online device read at the polling rate, and a program's single read is answered with one read of every device. Both branches restart the schedule, so no burst follows them.
+**Auto-idle** (about 20 passes a second, `Thread.Sleep(50)`) activates when no created and enabled slot has an online mapped device, unless a paired Remote Link peer is connected or a virtual controller is still waiting out its inactivity timeout. With **Continue Polling When Window Loses Focus** off and PadForge in the background, the loop sends neutral states once and then runs about 10 passes a second (`ApplyFocusSuspension`, `RestSuspended(100, ...)`). What macros hold rests meanwhile (`RestMacroHolds`): trigger effects, key colors and light bar colors are let go and the pointer is free, and the first macro pass after it gives them back. In that rest a program that follows devices, or a problem recording, has every online device read at the polling rate, and a program's single read is answered with one read of every device. Both branches restart the schedule, so no burst follows them.
 
 ### 2. UI Thread (WPF Dispatcher, ~30 Hz)
 
@@ -1155,9 +1155,9 @@ All WPF binding occurs on this thread. Engine results use atomic reference swap 
 
 ### 3. WASAPI Audio Thread (AudioBassDetector)
 
-`AudioBassDetector` uses NAudio's `WasapiCapture` in loopback mode. NAudio's internal capture thread delivers audio buffers via `DataAvailable`. The callback runs an 8th-order cascaded IIR low-pass filter (configurable cutoff, 20 to 2000 Hz, default 80 Hz) and updates a volatile `_bassEnergy` float (0.0–1.0). The engine reads this in Step 2 via `AudioBassDetector.MotorValue` (the 0..65535 projection of `BassEnergy`) and merges it with game rumble via `max()`. The UI meter reads `BassEnergy`.
+`AudioBassDetector` captures the loopback of the default output with an `EndpointCapture`, whose own thread delivers audio buffers via `DataAvailable`. The callback runs an 8th-order cascaded IIR low-pass filter (configurable cutoff, 20 to 2000 Hz, default 80 Hz) and updates a volatile `_bassEnergy` float (0.0–1.0). The engine reads this in Step 2 via `AudioBassDetector.MotorValue` (the 0..65535 projection of `BassEnergy`) and merges it with game rumble via `max()`. The UI meter reads `BassEnergy`.
 
-Implements `IMMNotificationClient` to restart capture on default audio device change.
+Implements `IMMNotificationClient` to restart capture on default audio device change. A capture that Windows ends, or that does not open because there is no output yet, is opened again after a pause, half a second at first and up to half a minute while the tries fail (`RestartLater`).
 
 ### 4. Raw Input Thread (Hidden HWND_MESSAGE Window)
 
@@ -1628,4 +1628,4 @@ Pad indices are data identity. A pad's mappings, profile, devices, and settings 
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

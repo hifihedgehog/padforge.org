@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4328,10 +4328,11 @@
 </tr>
 </tbody>
 </table></div>
-<p>When a game plays several effects at once, the wheel plays them together: its force, and a spring, a damper and friction beside it. Of several forces it plays the strongest.</p>
+<p>On a Logitech or Fanatec wheel PadForge plays a wave itself and sends a new level of the constant force every 2 ms.</p>
+<p>When a game plays several effects at once, the wheel plays them together: its force, and a spring, a damper and friction beside it. On a Logitech or Thrustmaster wheel two springs or two dampers add up to one. Steady forces add up, and a wave swings around their sum. Of two waves it plays the stronger one.</p>
 <p><strong>Overall Gain</strong> on the <a href="../force-feedback/">Force Feedback</a> card sets how strong the game’s force is.</p>
 <h3 id="rumble-plays-on-top-of-the-centering-spring-on-the-generic-path">Rumble plays on top of the centering spring on the generic path<a class="headerlink" href="#rumble-plays-on-top-of-the-centering-spring-on-the-generic-path" title="Permanent link">¶</a></h3>
-<p>A wheel has no rumble motor, so rumble comes out as shaking, about 8 times a second for the strong motor and 25 times a second for the light one. A wheel of another make that cannot play waves gets a steady push instead.</p>
+<p>A wheel has no rumble motor, so rumble comes out as shaking, about 8 times a second for the strong motor and 25 times a second for the light one. A wheel of another make that cannot play waves gets a push that swings to both sides instead.</p>
 <p>On a wheel of another make, rumble plays on top of Spring mode’s centering spring. The game’s own force and Constant Force take the wheel from the spring while they play, and the spring comes back when they stop. A wheel that can hold only one effect keeps the spring, and rumble waits.</p>
 <hr/>
 <h2 id="over-remote-link">Over Remote Link<a class="headerlink" href="#over-remote-link" title="Permanent link">¶</a></h2>
@@ -4373,7 +4374,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
 
                 
               </article>
@@ -4456,12 +4457,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

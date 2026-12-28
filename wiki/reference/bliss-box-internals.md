@@ -17,7 +17,7 @@ The engine side lives in `PadForge.Engine/Common/BlissBox/`:
 | `BlissBoxPsx.cs` | The PlayStation pad poll and its decoder. |
 | `BlissBoxSession.cs` | One port's state machine: polls, motors, the VMU picture, the native channel and the jobs. |
 | `BlissBoxApi.cs` | The switch as the engine sees it, and the hook that names a port's objects. |
-| `BlissBoxGamepadMap.cs` | The placement `BlissBoxControllers.GamepadMap` returns: the port input behind each standardized gamepad position, whether the hat is the D-pad, and a DualShock 2's pressure axes. |
+| `BlissBoxGamepadMap.cs` | The placement `BlissBoxControllers.GamepadMap` returns: the port input behind each standardized gamepad position, whether the hat is the D-pad, and a DualShock 2's pressure axes. `Key` names the controller it is for, and `BlissBoxControllers.GamepadMapFromKey` makes the placement from that name again. |
 
 The app side: `PadForge.App/Common/Input/BlissBoxPort.cs` (the HID channel and the worker thread), `BlissBoxRuntime.cs` (the ports, their pairing with SDL rows, the state merge, the object names), `InputManager.BlissBox.cs` (Step 1's phase 1l), `PadForge.App/Services/DreamcastScreenService.cs` (the VMU screens and the ports' saved choices), `InputService.BlissBox.cs` (status lines and the port's panel on the Devices page), `MainWindow.BlissBox.cs` (the port's actions), and the two dialogs `BlissBoxPlayerDialog` and `DreamcastScreenDialog`.
 
@@ -161,6 +161,8 @@ A default built while a port had nothing to place its controls through leaves th
 
 Clear All on the Base layer, a paste (`InputService.ApplySlotMappingSetFromRows`), Copy From (`InputService.ReplaceSlotMappingSet`, an empty source included) and a device copy (`ApplyPadSettingToCurrentDeviceTranslated`) drop what the slot is owed, and Force Raw Joystick Mode going on drops what the port owes every slot. The request and its kept rows save with the assignment and in profile snapshots (`ProfileEntry`), `ApplyProfile` restores the incoming profile's own, and a live wire change renames the kept rows with the bindings (`SettingsManager.TranslateNintendoRawMappings`). A slot mapped while a placed controller was in the port keeps that mapping when another controller is plugged in.
 
+An assignment also notes the controller its rows were last made for (`UserSetting.BlissBoxMappedFor`, written by `DeviceService.NoteMappedFor`). A change of preset asks `BlissBoxRuntime.MapFor`, which answers with the controller in the port, and with the noted one while the port is empty. The rows then move, and one the user cleared stays cleared, as with the controller still there.
+
 ---
 
 ## Rumble
@@ -253,4 +255,4 @@ No test runs against an adapter. PadForge's reading of every report is unverifie
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

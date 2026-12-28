@@ -142,13 +142,15 @@ The force comes from the game. PadForge adds only what you turn on yourself: [ce
 | Waves (sine, square, triangle, sawtooth) | PadForge moves the constant force | PadForge moves the constant force | The wheel plays the wave |
 | Spring mode of the Centering card | The wheel's own spring | A spring that PadForge keeps sending | The wheel's own spring |
 
-When a game plays several effects at once, the wheel plays them together: its force, and a spring, a damper and friction beside it. Of several forces it plays the strongest.
+On a Logitech or Fanatec wheel PadForge plays a wave itself and sends a new level of the constant force every 2 ms.
+
+When a game plays several effects at once, the wheel plays them together: its force, and a spring, a damper and friction beside it. On a Logitech or Thrustmaster wheel two springs or two dampers add up to one. Steady forces add up, and a wave swings around their sum. Of two waves it plays the stronger one.
 
 **Overall Gain** on the [Force Feedback](force-feedback.md) card sets how strong the game's force is.
 
 ### Rumble plays on top of the centering spring on the generic path
 
-A wheel has no rumble motor, so rumble comes out as shaking, about 8 times a second for the strong motor and 25 times a second for the light one. A wheel of another make that cannot play waves gets a steady push instead.
+A wheel has no rumble motor, so rumble comes out as shaking, about 8 times a second for the strong motor and 25 times a second for the light one. A wheel of another make that cannot play waves gets a push that swings to both sides instead.
 
 On a wheel of another make, rumble plays on top of Spring mode's centering spring. The game's own force and Constant Force take the wheel from the spring while they play, and the spring comes back when they stop. A wheel that can hold only one effect keeps the spring, and rumble waits.
 
@@ -179,4 +181,4 @@ No real wheel has been connected to a Pi yet, and no wheel has been tried over R
 - [Trigger Deadzones](trigger-deadzones.md): the pedals' dead zones and curves.
 - [Remote Link](../guides/remote-link.md): how to pair the Pi with PadForge on a PC.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

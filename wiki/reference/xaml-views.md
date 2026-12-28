@@ -281,7 +281,7 @@ ScrollViewer HomeScroll
 
 ### Controller Cards
 
-`SlotsItemsControl` shows a `CompositeCollection`: a `CollectionContainer` (`SlotsCollectionContainer`, handed `SlotSummaries` in `DataContextChanged`, since a container outside the visual tree cannot bind) and the Add Controller tile. The panel is a `TileGridPanel` with `Gap` = `HomePage.CardGap` (16). A typed `DataTemplate` for `SlotSummary` picks `SlotCardDetailed` or `SlotCardCompact`, so the tile, a `UIElement`, never meets a card template.
+`SlotsItemsControl` shows a `CompositeCollection`: a `CollectionContainer` (`SlotsCollectionContainer`, handed `SlotSummaries` in `DataContextChanged`, since a container outside the visual tree cannot bind) and the Add Controller tile. The panel is a `TileGridPanel` with `Gap` = `HomePage.CardGap` (16). A typed `DataTemplate` for `SlotSummary` picks `SlotCardDetailed` or `SlotCardCompact`, so the tile, a `UIElement`, never meets a card template. `NumberCards` gives a screen reader each card's place among the cards, with the Add Controller tile counted while it shows.
 
 `CardsChoice` sets the size: three `SegmentRadio` buttons, `Home_Cards_Detailed`, `Home_Cards_Compact` and `Home_Cards_Auto` (AutomationIds `Home_Cards_Detailed`, `Home_Cards_Compact`, `Home_Cards_Auto`), bound to `DashboardViewModel.HomeCards` and handled by `Cards_Checked`. Auto (tooltip "Detailed while the cards fit the window, compact once they would run past it") is detailed while the detailed grid ends inside the window. `HomePage.Cards.cs` measures that (`ReadCardsFit`), with least widths `DetailedCardMinWidth` 470 and `CompactCardMinWidth` 300.
 
@@ -427,14 +427,14 @@ How a section is chosen:
 | `TabMouse` | The selected device is a mouse (`UserDevice.IsMouse`) |
 | `TabForceFeedback` | The device's `CapType` is Gamepad, Joystick, Driving, Flight, FirstPerson or NovintFalcon, or it is a haptic mouse, keyboard or the Razer Sensa row (`PeripheralOutputs.IsHapticPeripheral`) |
 | `TabImpulseTriggers` | `UserDevice.HasRumbleTriggers`, or a Flydigi Apex pad (`FlydigiApexService.ModelOf`) |
-| `TabAdaptiveTriggers` | A DualSense (product 0x0CE6) or DualSense Edge (0x0DF2), or a Flydigi Apex pad |
+| `TabAdaptiveTriggers` | A DualSense (product 0x0CE6) or DualSense Edge (0x0DF2), a Flydigi Apex pad, or a 2026 Steam Controller of this PC, whose grips play the effects (`HapticToneService.HasSampledGrips`, #381) |
 | `TabWheel` | The wheel facts report a native wheel, or a wheel card (`hasWheel` or `hasGenericWheel`). `WheelCard` shows on a native wheel only |
 | `TabBassShakers` | `RumbleAudioTabVisible`: Xbox, PlayStation and Nintendo slots, and Extended slots with a force-feedback surface |
 | `TabGyro` | Any motion sensor (`HasGyro` or `HasAccel`). On an accelerometer-only device the gyroscope cards collapse |
 | `TabTouchpad` | `UserDevice.HasTouchpad` |
 | `TabPointer` | `UserDevice.HasIrCamera` (a Wii Remote's IR camera) |
 | `TabLighting` | A lightbar (DualSense family, DualShock 4, PS Move, or a web controller drawing one), a Guide or HOME LED, or a lit mouse, keyboard or vendor lighting row |
-| `TabAudio` | A DualSense, DualSense Edge or DualShock 4 speaker, a Wii Remote speaker (`WiiSpeakerService.DeviceHasSpeaker`), or a device that plays haptic tones (`HapticToneService.DeviceHasHaptics`) |
+| `TabAudio` | A DualSense, DualSense Edge or DualShock 4 speaker, a Wii Remote speaker (`WiiSpeakerService.DeviceHasSpeaker`), or a device that plays sounds on its haptic actuators (`HapticToneService.DeviceHasHaptics`) |
 | Output (tab 17) | `OutputTabVisible`: false on MIDI and VR slots |
 
 `OnPeripheralOutputsChanged` runs the sync again when `PeripheralOutputs.LinksChanged`, `StatusChanged` or `ClaimsChanged`, `FlydigiApexService.Changed` or `PeripheralLightMaps.Changed` fire. `PadPage_Loaded` subscribes these and `SdlDeviceWrapper.RumbleFoundAfterOpen`, and `PadPage_Unloaded` drops them.
@@ -539,9 +539,9 @@ A mouse source holding a position (#600) shows its Mouse Travel rows only where 
 
 | Group | Cards |
 |-------|-------|
-| `TabForceFeedback` | `FalconCard` (`Pad_Falcon_Header`, "Novint Falcon", `SyncFalconCard`), the Force Feedback card (`Pad_ForceFeedback_Header`) with its motor activity rows (`Pad_MotorActivity`: `DeviceLeftMotorDisplay` and `DeviceRightMotorDisplay` as live bars, a click on a bar runs `LeftMotor_Click` or `RightMotor_Click` to test that motor) and the constant-force pad (`ConstantForcePad_MouseLeftButtonDown`, `_MouseMove`, `_MouseLeftButtonUp`), `AudioRumbleFoldCard` (`Settings_AudioRumble`, "Audio Rumble", `Pad.Rumble.Audio`) and `TriggerRoutingFoldCard` (`Pad_TriggerRouting_Header`, "Trigger Routing", `Pad.Rumble.TriggerRouting`). `PeripheralHapticsRoute` says where a haptic peripheral's rumble comes from |
+| `TabForceFeedback` | `FalconCard` (`Pad_Falcon_Header`, "Novint Falcon", `SyncFalconCard`), the Force Feedback card (`Pad_ForceFeedback_Header`) with its motor activity rows (`Pad_MotorActivity`: `DeviceLeftMotorDisplay` and `DeviceRightMotorDisplay` as live bars, a click on a bar runs `LeftMotor_Click` or `RightMotor_Click` to test that motor) and the constant-force pad (`ConstantForcePad_MouseLeftButtonDown`, `_MouseMove`, `_MouseLeftButtonUp`), `AudioRumbleFoldCard` (`Settings_AudioRumble`, "Audio Rumble", `Pad.Rumble.Audio`) and `TriggerRoutingFoldCard` (`Pad_TriggerRouting_Header`, "Trigger Routing", `Pad.Rumble.TriggerRouting`). On a 2026 Steam Controller the Force Feedback card also has Steady Rumble (`Pad_SteadyRumble`). `PeripheralHapticsRoute` says where a haptic peripheral's rumble comes from |
 | `TabImpulseTriggers` | The Impulse Triggers card (`Pad_ImpulseTriggers_Header`, its title's tooltip `Pad_ImpulseTriggers_Subtitle` or, on a Flydigi pad, `Pad_ImpulseTriggers_Subtitle_Flydigi`) with live trigger-motor bars, and `AudioTriggerRumbleFoldCard` (`Pad_AudioTriggerRumble_Header`, "Audio Bass Trigger Rumble") |
-| `TabAdaptiveTriggers` | The Adaptive Triggers card (`Pad_AdaptiveTriggers_Header`), its effect cards and `TriggerEffectGraph` previews |
+| `TabAdaptiveTriggers` | The Adaptive Triggers card (`Pad_AdaptiveTriggers_Header`), its effect cards and `TriggerEffectGraph` previews, and on a 2026 Steam Controller Trigger Effect Strength (`Pad_AT_GripStrength`) |
 | `TabWheel` | `WheelCard` (`Pad_Wheel`, "Wheel", native wheels) and `CenteringCard` (`Pad_Centering`, "Centering"): Mode with Vehicle (`CenteringIsVehicle`, `CenteringVehicleAvailable`), Speed (From the Game or Fixed Speed), Grip (Dry, Wet, Snow, Ice), Steering Weight, Power Assist, On-Center Feel, Damping, Friction (shown on `CenteringFrictionShown`, hidden on a wheel with no friction effect, `CenteringFrictionNm` 0 to 1.5), Peak Torque, Torque Stiffness, Linearity, Wheel Range (`CenteringWheelRangeShown`), the Steering Torque chart (`SteeringTorqueChart`) and live readout (`CenteringLiveShown`, `SyncCenteringLiveTimer`), and Release Test (`Pad_Centering_ReleaseTest`, `CenteringReleaseTest_Click`, which opens [ReleaseTestDialog](#releasetestdialog)) |
 | `TabBassShakers` | `Pad_RumbleAudio_Header` ("Bass Shakers"), the slot's audio endpoints (`RumbleAudioEndpoint_DropDownOpened` fills the picker), Minimum Output with its Test and Response Curve (`RumbleAudioMinimumOutput`, `RumbleAudioResponseCurve`, #631), the tones and live meters (`SyncBassShakerMeterTimer`, `UpdateBassShakerMeters`) |
 
@@ -778,7 +778,7 @@ The table has two forms. `ListCard_SizeChanged` sets the inherited attached prop
 | `SdlMappingCard` | `SdlMapping_Title` ("SDL Mapping"), on `DevicesViewModel.SdlMapping` (an `SdlMappingCard`), shown on its `ShowCard`: what SDL reads the device as and where the mapping came from, its id and row, with Copy, Remove Mine, Paste SDL Mapping… (`SdlPaste_Click`), Find a Mapping… (`SdlFind_Click`), Guess a Layout (`SdlGuess_Click`), Map Again and Community Database Page (`SdlCommunity_Click`). Paste, Find and Guess open [SdlMappingDialog](#dialog-windows) |
 | `PluginDeviceCard` | A device a plugin added (#600): the plugin's settings for it in a `PluginSettingsView`, with Reset All (`Devices_PluginResetAll`), shown while it has rows |
 | `DetailsFold` | The device's identifiers, with Copy Details (`Devices_CopyDetails`, `CopyDossier_Click`) and Submit Mapping (`Devices_SubmitMapping`, `SubmitMapping_Click`) |
-| `BatchCard` | Several picked devices (#611): `BatchStage` with up to three tiles stacked (`BatchStack`), `BatchTitle` and `BatchKinds`, the first four names and how many more (`BatchNames`, `BatchMore`), Used By for all of them (`BatchUsedByChips` over `BatchSlotItems`: a chip filled while every picked device is assigned to that controller and edged in ember while some are, a click running `BatchToggleSlotCommand`), Hide from List and Show in List (`Devices_BatchHideFromList`, `Devices_BatchShowInList`), Copy Details (`Devices_BatchCopyDetails`) and Remove Devices (`Devices_RemoveDevices`, `RemoveDevices_Click`, one confirm for all). It has no New Controller |
+| `BatchCard` | Several picked devices (#611): `BatchStage` with up to three tiles stacked (`BatchStack`), `BatchTitle` and `BatchKinds`, the first four names and how many more (`BatchNames`, `BatchMore`), Used By for all of them (`BatchUsedByChips` over `BatchSlotItems`: a chip filled while every picked device is assigned to that controller and edged in ember while some are, a click running `BatchToggleSlotCommand`, and numbered for a screen reader without the label before them), Hide from List and Show in List (`Devices_BatchHideFromList`, `Devices_BatchShowInList`), Copy Details (`Devices_BatchCopyDetails`) and Remove Devices (`Devices_RemoveDevices`, `RemoveDevices_Click`, one confirm for all). It has no New Controller |
 
 Device-specific buttons open their dialogs: `RegisterNfcTag_Click` ([RegisterNfcTagDialog](#registernfctagdialog)), `LearnHandheldButton_Click` ([LearnHandheldButtonDialog](#learnhandheldbuttondialog)), `ManageVoicePhrases_Click` ([RegisterVoicePhraseDialog](#registervoicephrasedialog)), `ManageChatCommands_Click` ([ChatCommandsDialog](#chatcommandsdialog)), `MapKeyLights_Click` ([MapKeyLightsDialog](#mapkeylightsdialog)), `KeyboardScreen_Click` ([KeyboardScreenDialog](#keyboardscreendialog)), `FlydigiScreen_Click` ([FlydigiScreenDialog](#flydigiscreendialog)), `BlissBoxPlayer_Click` ([BlissBoxPlayerDialog](#blissboxplayerdialog)) and `DreamcastScreen_Click` ([DreamcastScreenDialog](#dreamcastscreendialog)). Others act in place: `FalconCalibrate_Click`, `ReadAsICade_Click`, `ReadAsKeyboard_Click`, `PakBackup_Click`, `PakRestore_Click`, `UsioTaiko_Click`, `UsioTekken_Click` and `ClearModEffects_Click`.
 
@@ -1250,7 +1250,7 @@ The sound picker for a macro's sound action and for a sound package's entries, b
 
 **Files:** `Views/ColorPickerControl.xaml`, `Views/ColorPickerControl.xaml.cs`
 
-An HSV color picker `UserControl`: a 200 by 200 saturation and value square over a hue layer, and a hue strip. It feeds the lightbar and RGB color rows. The hue layer is rebuilt in code on a change of hue.
+An HSV color picker `UserControl`: a 200 by 200 saturation and value square over a hue layer, and a hue strip. It feeds the lightbar and RGB color rows. The hue layer is rebuilt in code on a change of hue. A press in the square or on the strip ends there, so a drag picks a color and does not move the dialog around it.
 
 ### ShiftActivatorDialog
 
@@ -1620,11 +1620,14 @@ PadForge 6 uses one family for every word and number, Segoe UI Variable: `BodyFo
 | `EmberSelectListItem` | A `ListBoxItem` with an ember wash when selected |
 | `EmberSlider` | The single-thumb slider with an ember fill |
 | `InstrumentBarRaw` / `InstrumentBarOut` | The raw and output level `ProgressBar`s |
-| `EmberFocusVisual` | The ember keyboard-focus ring |
+| `EmberFocusVisual` | The ember keyboard-focus ring, 2 pixels outside its control. `DefaultControlFocusVisualStyle` and the system focus key are based on it |
+| `InsideFocusVisual` | The same ring drawn 2 pixels inside: for a row as wide as the list or card that clips it, and for a control that clips itself |
 | `ProgressRing` (implicit) | wpf-ui's ring with a storyboard that ends when the ring is gone from view. wpf-ui's own only pauses it, and WPF draws at every frame while a storyboard is paused |
 | `EntranceFade` | A short fade on `Loaded` for page and card roots |
 | `MiniTypeButtonActiveStyle` | A type chip's tile: the pill's chip and the type bar's lit choice, its `Background` set by the caller (`EmberBrush` or `SteelLineBrush`) |
 | `LivenessFlameBase` | An outline flame at rest, which a site fills ember while its device is online |
+
+A Wpf.Ui control takes its focus ring from `DefaultControlFocusVisualStyle`. The system focus key reaches only a control whose Windows look sets no mark, such as a slider or a link. Windows' look for a button, a check box, a radio button, a list item, a tab or a combo box sets a dashed line that wins over that key. So a style of the app's own for one of these, with its own template and no Wpf.Ui style under it, sets `FocusVisualStyle` itself: to `DefaultControlFocusVisualStyle`, or to `InsideFocusVisual` where a ring outside the control would be cut. `FocusMarkTests` holds the styles to it.
 
 ### ControllerIcons.xaml
 
@@ -1647,7 +1650,7 @@ PadForge 6 uses one family for every word and number, Segoe UI Variable: `BodyFo
 | `LegendPill`, `LegendPillEmber`, `LegendPillCold` | The legend tags |
 | `StageGlyphText`, `StageGlyphShape`, `StageChipTemplate` | A card's stage chips |
 | `SwitchCheckBox` | A `CheckBox` drawn as a switch |
-| `TypeTileButton`, `TypeTileFocusVisual` | Add a Controller's type tiles |
+| `TypeTileButton`, `TypeTileFocusVisual` | Add a Controller's type tiles, and the focus ring for tiles with corners of 10 to 12: a type tile, an Extras tile, a starter profile |
 | `HomeExtraTile`, `ExtraTileOpenButton` | Home's extra tiles |
 | `ZackslyStickOuterRingGeometry`, `ZackslyStickInnerDiscGeometry`, `ZackslyStickGeometry`, `ZackslyTriggerOuterBodyGeometry`, `ZackslyTriggerOuterBodyRightGeometry`, `SteeringWheelGeometry`, `TouchpadStickIconGeometry` | Stick, trigger, wheel and touchpad icon geometries |
 
@@ -1851,4 +1854,4 @@ private void ExtendedCustomize_Toggled(object sender, RoutedEventArgs e)
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

@@ -1598,6 +1598,7 @@ Mirrors `SoundPackageManager` leg for leg.
 | `ImageExtensions` | `.png`, `.jpg`, `.jpeg`, `.bmp`, `.gif` (WPF's stock decoder set, shared by the pack probe, the entry lister, and the editor's loose-file gate) |
 | `Packages` / `PackageRef { Name, Path }` | The registry. `Path` is exe-relative when the file sits under the application directory, absolute otherwise. |
 | `RegistryChanged` | Raised on every `LoadRegistry`, `Register`, and `Unregister`. The Icon Packages card refreshes its list on it, and `MenuIconResolver` drops its cache. |
+| `ListEdited` | Raised when the user adds a pack, takes one off the list or lists one again under another name, and never by `LoadRegistry`. `SettingsService` saves on it. |
 | `Register(filePath, out probedName)` | Probes the pack, dedups the display name against other entries with a `" (n)"` suffix, refreshes an existing entry for the same file. Returns null for a zip with no image entry. |
 | `Unregister(name)` | Removes the entry. The file stays. |
 | `ResolvePackageFile(name)` | Registered name to the resolved file path. |
@@ -1712,4 +1713,4 @@ Key differences:
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

@@ -48,7 +48,7 @@ A game that supports the DualSense's haptics sends them as sound, and then it se
 Every device on the virtual controller gets this rumble with its own settings, and [Bass Shakers](bass-shakers.md) play it too. Two kinds of controller do not, because they play the haptics themselves:
 
 - a DualSense or DualSense Edge. If the Pi cannot reach its sound, it gets the rumble.
-- a controller with [**Play DualSense Haptics on This Controller**](controller-audio.md#play-dualsense-haptics-on-this-controller) turned on.
+- a controller with [**Play DualSense Haptics on This Controller**](controller-audio.md#play-dualsense-haptics-on-this-controller) turned on. On a Steam Controller of 2026 it is on from the start.
 
 ## Rumble settings
 
@@ -60,6 +60,7 @@ Every device on the virtual controller gets this rumble with its own settings, a
 | **Left Motor**, **Right Motor** | 0 to 100% | 100% | Strength of one motor. It multiplies with **Overall Gain**, so 50% in both leaves a quarter. |
 | **Fold Trigger Rumble into Main Motors** | On or off | Off | Plays a game's trigger rumble in the main motor on the same side. It shows only for a device without trigger motors. |
 | **Swap Left and Right Motors** | On or off | Off | Each side plays on the other motor. **Left Motor** and its **Test** then belong to the right motor, and **Right Motor** to the left. Haptic mice have one motor and no swap. |
+| **Steady Rumble** | On or off | On | It shows only for a Steam Controller of 2026. Its grips play the rumble as steady tones, together with a game's haptics. With this off, the controller's own rumble plays, and it silences the haptics on a grip whose motor stands still. |
 
 The gains also apply to rumble from sound, steering, Constant Force and macros.
 
@@ -178,16 +179,16 @@ A wheel or a stick with force feedback has no rumble motors. PadForge turns the 
 | What the device can play | What rumble becomes |
 | --- | --- |
 | Waves | A shake as strong as the stronger motor, 25 times a second if that is the right motor and about 8 times otherwise |
-| A steady force only | A push as strong as the stronger motor |
+| A steady force only | The same shake, as a push that swings to both sides |
 | Neither | Nothing |
 
 A game's own force goes first. Rumble waits while it plays.
 
 ### Directional forces
 
-A force from a game has a direction, and PadForge keeps it. A stick with motors for both axes pushes the way the game says. A wheel gets the part of the force that turns it. If the device cannot play the kind of force that the game sends, it gets rumble instead.
+A force from a game has a direction, and PadForge keeps it. A stick with motors for both axes pushes the way the game says. A wheel gets the part of the force that turns it. If the device cannot play the kind of force that the game sends, it gets rumble instead. A device that plays steady forces only gets a wave as a push that swings to both sides. A spring, a damper, friction or inertia that it lacks does nothing on it.
 
-Each effect plays at the strength that the game gave it, and after its start delay. A wave begins where the game set it, and swings around the steady force that the game put under it.
+Each effect plays at the strength that the game gave it, and after its start delay. A wave begins where the game set it, and swings around the steady force that the game put under it. On a wheel, a stick with force feedback or a Novint Falcon, steady forces that play at once add up, and a wave along the same line swings around their sum. Of two waves, or of a wave and a steady force from another side, the stronger one plays.
 
 ## Condition effects
 
@@ -199,6 +200,8 @@ Some forces depend on how you move the wheel or the stick. Racing and flight gam
 | Damper | It resists more, the faster you move. |
 | Friction | It resists every movement the same. |
 | Inertia | It resists when you start, stop or turn around. |
+
+A wheel, a stick or a Novint Falcon plays the game's force and the strongest of these effects together. If its driver takes one effect at a time, the force goes first, and the other effect plays while there is no force. A Logitech or Thrustmaster wheel takes a spring, a damper and friction at once ([Wheel](wheel.md#force-feedback-effects-by-vendor)).
 
 **Overall Gain** sets their strength, and that of a force that plays beside them. A controller with motors rumbles in their place. If the game keeps a spring on, that rumble does not stop.
 
@@ -265,4 +268,4 @@ On a Raspberry Pi 400, rumble from a laptop with Windows 11 has reached a real X
 - [Bass Shakers](bass-shakers.md): a game's rumble as low tones on a shaker or a subwoofer.
 - [Controller Audio](controller-audio.md): your computer's sound on the controller's speaker.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

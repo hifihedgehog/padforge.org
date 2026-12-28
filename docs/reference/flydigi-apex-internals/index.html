@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4930,8 +4930,8 @@
 <td>Pictures, GIFs and text drawn as screen frames, on the UI thread.</td>
 </tr>
 <tr>
-<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Common/<wbr/>Input/<wbr/>User<wbr/>Effects<wbr/>Dispatcher.<wbr/>Flydigi.cs</code></td>
-<td>The dispatcher’s Flydigi lane: which block each trigger shows.</td>
+<td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Common/<wbr/>Input/<wbr/>User<wbr/>Effects<wbr/>Dispatcher.<wbr/>Trigger<wbr/>Effect<wbr/>Pads.cs</code> and <code>ITrigger<wbr/>Effect<wbr/>Pad.cs</code></td>
+<td>The dispatcher’s lane for the pads that play a DualSense’s trigger effects and are none: which block each trigger shows. A 2026 Steam Controller goes the same way.</td>
 </tr>
 <tr>
 <td><code class="pf-long">PadForge.<wbr/>App/<wbr/>Common/<wbr/>Input/<wbr/>Peripherals/<wbr/>HidFamilies/<wbr/>Flydigi<wbr/>Apex<wbr/>Lighting.cs</code></td>
@@ -5056,7 +5056,7 @@
 <hr/>
 <h2 id="triggers">Triggers<a class="headerlink" href="#triggers" title="Permanent link">¶</a></h2>
 <h3 id="which-block">Which block<a class="headerlink" href="#which-block" title="Permanent link">¶</a></h3>
-<p>The dispatcher’s Flydigi lane (<code>UserEffectsDispatcher.<wbr/>DriveFlydigiTriggers</code>) resolves the 11-byte DualSense block each trigger should show, in the DualSense lane’s order: a game’s effect on the slot’s virtual DualSense, a game mod’s hold, a macro’s effect (the three latched from <code>Try<wbr/>Get<wbr/>Inbound<wbr/>Trigger<wbr/>Effects</code>), the Impulse Triggers levels as a vibration block with the DualSense lane’s 100 ms linger, the steering lock’s pulse and resistance on a trigger the Adaptive Triggers card leaves off, and the card’s own effect (<code>Ds5EffectSynthesizer.<wbr/>EncodeUserTrigger</code>). The lowest live slot the pad is assigned to drives it. An inbound off stands for 100 ms (<code>FlydigiOffHoldMs</code>) before PadForge’s own layers show through, after ApexSenseBridge <code>Adaptive<wbr/>Trigger<wbr/>Bridge.cpp</code> <code>apply</code>.</p>
+<p>A pad’s session is an <code>ITriggerEffectPad</code>, and so are the grips of a 2026 Steam Controller (<a href="../steam-controller-haptics-internals/#the-trigger-effects">Steam Controller Haptics Internals</a>). The dispatcher’s lane for these pads (<code>UserEffectsDispatcher.<wbr/>DriveTriggerEffectPad</code>) resolves the 11-byte DualSense block each trigger should show, in the DualSense lane’s order: a game’s effect on the virtual DualSense of any slot the pad is on, a game mod’s hold, a macro’s effect (the three latched from <code>Try<wbr/>Get<wbr/>Inbound<wbr/>Trigger<wbr/>Effects</code>), the Impulse Triggers levels as a vibration block with the DualSense lane’s 100 ms linger, the steering lock’s pulse and resistance on a trigger the Adaptive Triggers card leaves off, and the card’s own effect (<code>Ds5EffectSynthesizer.<wbr/>EncodeUserTrigger</code>). The levels and the steering lock’s cues go only to a pad whose triggers move (<code>MovesTriggers</code>), as every Apex pad’s do. The lowest live slot the pad is assigned to drives it. On a pad of several slots each trigger shows the effect a game wrote last (<code>TakeSharedTriggers</code>). One game’s off takes no other game’s effect away, and a slot counts while its controller runs and until its game is taken for gone. Where no game has an effect, the trigger shows what a mod or a macro of any of these slots holds (<code>SharedHold</code>): the one set last, and a mod’s before any macro’s. An inbound off stands for 100 ms (<code>TriggerOffHoldMs</code>) before PadForge’s own layers show through, after ApexSenseBridge <code>Adaptive<wbr/>Trigger<wbr/>Bridge.cpp</code> <code>apply</code>.</p>
 <h3 id="apex-4-and-apex-5">Apex 4 and Apex 5<a class="headerlink" href="#apex-4-and-apex-5" title="Permanent link">¶</a></h3>
 <p><code>Flydigi<wbr/>Trigger<wbr/>Translator</code> is a port of ApexSenseBridge’s <code>Adaptive<wbr/>Trigger<wbr/>Translation.cpp</code>, function for function, whose table came from openflydigi’s transcription of Space Station’s own DualSense mode. The modes are <code>FlydigiTriggerMode</code>: 0 off, 1 constant resistance (start, force, match), 2 a vibration (start, pressure, strength, frequency, match), 3 a band that gives way (start, length, force, 0, match), 4 a hard stop (start, 255, match). Start is 0 to 192 of the pull. Space Station’s labels for 2 and 3 are crossed against its enum’s names, and the pad follows the labels, so the names here say what the trigger does.</p>
 <p><code>FlydigiTriggerEngine</code> sends one command per block and skips a command equal to the last one sent to that trigger. A block the table has no entry for, and a game’s block of type 0, leave the trigger as it is: games interleave empty blocks with live effects. PadForge’s own off releases the trigger. On an Apex 5 three kinds of block are played from the PC as the trigger moves: a bow whose draw spans four zones or more swaps its draw for a break past the end zone and back again (<code>FlydigiBow</code>), effects whose zones differ in strength swap the command as the trigger crosses a zone with a margin (<code>FlydigiZones</code>, <code>FlydigiZoneTracker</code>), and Galloping and Machine are stepped as a rhythm every 2 ms, no two commands closer than 10 ms (<code>FlydigiRhythm</code>, <code>StepRhythm</code>). The Apex 4 keeps the plain table, as ApexSenseBridge keeps it there.</p>
@@ -5066,7 +5066,7 @@
 <p><code>PadPage.<wbr/>SyncTabVisibility</code> shows the Adaptive Triggers and Impulse Triggers cards for a pad with a model, live or kept. Their tooltips name the pad’s triggers (<code>Pad_<wbr/>AdaptiveTriggers_<wbr/>Subtitle_<wbr/>Flydigi</code>, <code>Pad_<wbr/>AdaptiveTriggers_<wbr/>Subtitle_<wbr/>FlydigiVibration</code> for the Apex 6 Pro, <code>Pad_<wbr/>ImpulseTriggers_<wbr/>Subtitle_<wbr/>Flydigi</code>), and the Translate Adaptive Trigger Vibrations row is hidden, since the pad takes the whole effect.</p>
 <hr/>
 <h2 id="rumble-and-haptics">Rumble and haptics<a class="headerlink" href="#rumble-and-haptics" title="Permanent link">¶</a></h2>
-<p>Step 2’s force feedback (<code>InputManager.<wbr/>Step2.<wbr/>UpdateInputStates.cs</code>) gives a candidate pad’s rumble to <code>FlydigiApexService.<wbr/>TakeRumble</code>. While the session takes it, SDL’s rumble call is not made, so one writer paces every packet, and on the pass the writer changes SDL’s level is stopped (<code>StopDeviceForces</code>). The trigger levels are not folded into the grips: the Flydigi lane plays them on the triggers. An Apex 6 Pro’s session takes the rumble only while its stream runs.</p>
+<p>Step 2’s force feedback (<code>InputManager.<wbr/>Step2.<wbr/>UpdateInputStates.cs</code>) gives a candidate pad’s rumble to <code>FlydigiApexService.<wbr/>TakeRumble</code>. While the session takes it, SDL’s rumble call is not made, so one writer paces every packet, and on the pass the writer changes SDL’s level is stopped (<code>StopDeviceForces</code>). The trigger levels are not folded into the grips: the dispatcher’s lane plays them on the triggers. An Apex 6 Pro’s session takes the rumble only while its stream runs.</p>
 <p><code>HapticToneService</code> gives an Apex 6 Pro with voice coils the family <code>FlydigiApex6</code>. Its mix, macro sounds and the persona haptic track, is low-passed at 400 Hz (<code>FlydigiLowPassHz</code>), resampled to 8 kHz, and each millisecond’s eight frames are averaged into one grip sample, as ApexSenseBridge averages each millisecond of the 48 kHz haptic track. The samples go to the session (<code>SubmitGripPcm</code>), never through the sink’s own handle. The Test button and a linked pad’s tone play as a sine held under 400 Hz. The tone filter is hidden for this pad (<code>PadViewModel.<wbr/>Selected<wbr/>Device<wbr/>Has<wbr/>Tone<wbr/>Filter</code>). The Play DualSense Haptics on This Controller switch and its Haptics Gain show, in a panel gated on <code>Selected<wbr/>Device<wbr/>Has<wbr/>Haptic<wbr/>Tones</code>.</p>
 <hr/>
 <h2 id="lighting">Lighting<a class="headerlink" href="#lighting" title="Permanent link">¶</a></h2>
@@ -5171,7 +5171,7 @@
 <p>SDL’s own Flydigi driver (<code>SDL_hidapi_flydigi.c</code> in the SDL fork) reads the pads’ input and is the rumble path without a session. It sends a changed rumble at most every 50 ms (<code>FLYDIGI_<wbr/>RUMBLE_<wbr/>INTERVAL_MS</code>), because a pad’s input reports stall while it takes one. It names the Apex 4 and its editions by the same device types as <code>IsApex4DeviceType</code> and gives them motion (hifihedgehog/SDL#63). When its device-type query to a first-generation pad goes unanswered at the start, it asks again while the pad sends input, at once and then after waits that double from 1 s to 30 s, and reconnects the pad once under a new SDL id. <code>InputManager.<wbr/>Step1.<wbr/>UpdateDevices.cs</code> hands a joystick that arrives on the path of a row still online to that row, so the pad keeps its row through the reconnect.</p>
 <hr/>
 <h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">¶</a></h2>
-<p><code>Flydigi<wbr/>Apex<wbr/>Protocol<wbr/>Tests</code> builds the reports byte for byte against the references. <code>FlydigiApexRuntimeTests</code> drives the session, the service, the trigger engine, the dispatcher lane and the lighting family against scripted pads. <code>FlydigiAuditFixTests</code> holds the 2026-11-20 audit’s fixes: the Apex 6 Pro’s motors staying handed back after a crash stop, the Apex 4’s three releases, the switch back after a send that stops midway, a send to a closed session, each failure’s own line, and the dialog’s Send following the pad’s session. <code>Flydigi<wbr/>Screen<wbr/>Dialog<wbr/>Tests</code> opens the dialog. No test runs against a pad.</p>
+<p><code>Flydigi<wbr/>Apex<wbr/>Protocol<wbr/>Tests</code> builds the reports byte for byte against the references. <code>FlydigiApexRuntimeTests</code> drives the session, the service, the trigger engine, the dispatcher lane and the lighting family against scripted pads. <code>FlydigiAuditFixTests</code> holds the 2026-11-20 audit’s fixes: the Apex 6 Pro’s motors staying handed back after a crash stop, the Apex 4’s three releases, the switch back after a send that stops midway, a send to a closed session, each failure’s own line, and the dialog’s Send following the pad’s session. <code>Flydigi<wbr/>Screen<wbr/>Dialog<wbr/>Tests</code> opens the dialog. <code>SharedTriggerPadTests</code> puts an Apex pad or a DualSense on two controllers and checks whose effect a trigger shows and when it ends. No test runs against a pad.</p>
 <hr/>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
@@ -5200,7 +5200,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -5285,12 +5285,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

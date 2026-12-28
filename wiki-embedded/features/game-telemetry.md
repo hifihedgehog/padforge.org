@@ -184,7 +184,7 @@ Each **Variable** becomes an axis of the row, after Steering, and a value for Cu
 
 ## Adaptive Trigger Effect
 
-The macro step [Adaptive Trigger Effect](../guides/macros.md#adaptive-trigger-effect) makes the triggers of a DualSense, a DualSense Edge or a Flydigi Apex stiff, or shakes them. With a telemetry formula in front of it, the triggers follow the car. The game's own trigger effects go first, and the macro's plays on a trigger that the game leaves alone.
+The macro step [Adaptive Trigger Effect](../guides/macros.md#adaptive-trigger-effect) makes the triggers of a DualSense, a DualSense Edge or a Flydigi Apex stiff, or shakes them. A Steam Controller of 2026 plays the effect in its grips. With a telemetry formula in front of it, the triggers follow the car. The game's own trigger effects go first, and the macro's plays on a trigger that the game leaves alone.
 
 An Xbox controller with motors in its triggers can play the vibrating effects, with [Translate Adaptive Trigger Vibrations](impulse-triggers.md#translate-adaptive-trigger-vibrations) turned on.
 
@@ -212,4 +212,4 @@ Test programs have sent the Pi the packets of a game. The row, a custom format a
 - [Devices](devices.md): the row and its inputs
 - [Network](network.md): the Pi's address and the ports it answers on
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

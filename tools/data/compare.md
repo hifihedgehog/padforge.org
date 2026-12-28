@@ -29,4 +29,4 @@ A row that starts with a star is on the home page too.
 | Layouts from other players | From the Steam Workshop | The most used settings for a controller | From its community site | - | In Steam |
 | Polling rate | 60 to {polling} Hz | Up to 4,000 Hz | Up to 1,000 Hz | Up to 1,000 Hz | Not stated |
 
-Each was read on December 25, 2026, in its own documentation, and in its source where that is public. PadForge is read at version 7.0.0, x360ce at 4.34.14, reWASD at 9.6.0 with the list prices of its store, and DS4Windows at release candidate 4.6.7 of hbashton's fork. Steam Input is read in the Steamworks documentation and on Steam's own pages.
+The other four were read on December 25, 2026, in their own documentation, and in their source where that is public. PadForge is read at version 7.1.0, x360ce at 4.34.14, reWASD at 9.6.0 with the list prices of its store, and DS4Windows at release candidate 4.6.7 of hbashton's fork. Steam Input is read in the Steamworks documentation and on Steam's own pages.

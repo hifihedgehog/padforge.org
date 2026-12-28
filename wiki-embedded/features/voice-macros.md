@@ -81,7 +81,7 @@ Pick the microphone or the controller on the Devices page. Under **Test Inputs**
 
 ## Limitations, stated plainly
 
-- The Pi knows about 150,000 English words. It refuses a phrase with any other word, such as an invented name or a number in digits, and names that word.
+- The Pi knows about 150,000 English words. It refuses a phrase with any other word, such as an invented name or a number in digits, and names that word. If a phrase in your list has such a word all the same, the line under it says so. Remove it and register another one.
 - A phrase is one short press of 175 ms. You cannot hold it by speaking longer.
 - A virtual PlayStation controller can pass your controller's microphone on to the [computer](controller-audio.md#the-computers-sound). Whoever listens there hears the phrases too.
 
@@ -100,4 +100,4 @@ A Raspberry Pi 400 has heard recorded sentences through stand-ins for a USB micr
 
 ---
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

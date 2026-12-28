@@ -35,6 +35,16 @@
 .pr-take { display: grid; gap: 18px; }
 .pr-take .t-lede { font-size: clamp(1.0625rem, 1.32vw, 1.375rem); text-wrap: balance; }
 
+/* ── The newest release: one wide picture and its words beside it ────── */
+
+.pr-latest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr); align-items: center; margin-top: clamp(24px, 3vw, 52px); overflow: clip; }
+.pr-latest figure { grid-column: 2; grid-row: 1; margin: 0; }
+.pr-latest img { width: 100%; }
+.pr-latest figcaption { max-width: 44em; padding: 10px max(var(--gutter), (100vw - 1440px) / 2) 0 clamp(24px, 3.4vw, 56px); font-size: 14px; line-height: 1.5; color: var(--text-3); text-wrap: pretty; }
+.pr-latest figcaption a { color: inherit; white-space: nowrap; }
+.pr-latest .pr-copy { grid-column: 1; grid-row: 1; padding: 0 0 0 max(var(--gutter), (100vw - 1440px) / 2); }
+.pr-latest + .pr-news { margin-top: clamp(72px, 8vw, 128px); }
+
 /* ── The news: two products in one dark room ──────────────────────────
    Both pictures end in the ground color, so they meet without an edge. */
 
@@ -173,6 +183,10 @@ html:not(.js) .pr-take-text, html:not(.js) .pr-pick { display: none; }
     .pr-take { max-width: 40rem; }
 }
 @media (max-width: 1040px) {
+    .pr-latest { grid-template-columns: 1fr; gap: 28px; }
+    .pr-latest figure { grid-column: 1; }
+    .pr-latest figcaption { padding: 10px var(--gutter) 0; }
+    .pr-latest .pr-copy { grid-row: 2; padding: 0 var(--gutter); }
     .pr-tables, .pr-about-in { grid-template-columns: 1fr; }
     /* A phone's screenshot stands beside its words and has a line to itself. */
     .pr-row:has(.pr-tall) { flex-direction: column; gap: clamp(40px, 4.4vw, 72px); }

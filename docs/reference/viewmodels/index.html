@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4167,6 +4167,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#nameddisplayitem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NamedDisplayItem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#axisdisplayitem" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6753,10 +6764,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#steam-controller-2026-pcm-haptics-381" class="md-nav__link">
+  <a href="#steam-controller-2026-grips-381" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Steam Controller 2026 PCM haptics (#381)
+        Steam Controller 2026 grips (#381)
       
     </span>
   </a>
@@ -9358,6 +9369,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#nameddisplayitem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NamedDisplayItem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#axisdisplayitem" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -11944,10 +11966,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#steam-controller-2026-pcm-haptics-381" class="md-nav__link">
+  <a href="#steam-controller-2026-grips-381" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Steam Controller 2026 PCM haptics (#381)
+        Steam Controller 2026 grips (#381)
       
     </span>
   </a>
@@ -15035,7 +15057,7 @@
 <p>On each <code>DeviceRowViewModel</code>: <code>ScriptId</code> is the short id a script finds the device by, the same in every run, made from its identity and naming nothing of its serial number or path (<code>AutomationDevices.IdOf</code>). <code>ScriptControlNames</code> / <code>HasScriptControlNames</code> list its controls by the names scripts use, under Test Inputs’ More. <code>CopyScriptIdCommand</code> copies the id, and <code>ScriptIdNote</code> says “Copied.” until the device shown changes.</p>
 <h2 id="sdlmappingcard-600">SdlMappingCard (#600)<a class="headerlink" href="#sdlmappingcard-600" title="Permanent link">¶</a></h2>
 <div class="pf-facts"><dl><div><dt>File</dt><dd><code>SdlMappingCard.cs</code>. <code>DevicesViewModel.<wbr/>SdlMapping</code> holds the one card.</dd></div></dl></div>
-<p>The SDL Mapping card on the device panel: how SDL reads the selected device, under what name and id, from which source, the mapping row, and beside each row of the picked controller the place SDL’s row gives it. <code>Refresh()</code> reads the facts again.</p>
+<p>The SDL Mapping card on the device panel: how SDL reads the selected device, under what name and id, from which source, the mapping row, and beside each row of the picked controller the place SDL’s row gives it. The card reads the facts when a device is picked, when it goes on or offline, when its id, its type or Force Raw Joystick Mode changes, and when the controllers it is on, or their names, change. That last read waits until the new controller has its rows for the device. <code>Refresh()</code> reads the facts again.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
 <tr>
@@ -17421,7 +17443,7 @@
 <tr>
 <td><code>RawAxes</code></td>
 <td><code class="pf-long">Observable<wbr/>Collection<wbr/>&lt;Axis<wbr/>Display<wbr/>Item&gt;</code></td>
-<td>Axis values (progress bars).</td>
+<td>Axis values (progress bars). A language change names these rows again, and those of the named buttons, media keys, NFC tags, voice phrases, analog keys and Bliss-Box pressures (<code>NamedDisplayItem</code>).</td>
 </tr>
 <tr>
 <td><code>RawButtons</code></td>
@@ -18115,6 +18137,35 @@
 <td><code>TypeGlyph</code></td>
 <td><code>string</code></td>
 <td>Segoe glyph from <code>SlotTypeIconMap.<wbr/>GlyphFor</code> for the types with no path geometry (MIDI <code>E8D6</code>, Keyboard+Mouse <code>E961</code>, VR <code>F119</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="nameddisplayitem">NamedDisplayItem<a class="headerlink" href="#nameddisplayitem" title="Permanent link">¶</a></h3>
+<div class="pf-facts"><dl><div><dt>File</dt><dd><code>DevicesViewModel.cs</code></dd></div></dl></div>
+<p>The base of the live preview’s rows that carry a name: <code>AxisDisplayItem</code>, <code>Consumer<wbr/>Button<wbr/>Display<wbr/>Item</code>, <code>NfcTagDisplayItem</code> and <code>AnalogKeyDisplayItem</code>.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="3" style='--c2:"Type"'>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Name</code></td>
+<td><code>string</code></td>
+<td>The row’s name. Notifies.</td>
+</tr>
+<tr>
+<td><code>Wording</code></td>
+<td><code>Func&lt;string&gt;</code> (internal, init)</td>
+<td>Makes the name in the language of the moment. Setting it names the row. A name the user gave, such as a tag’s, has none.</td>
+</tr>
+<tr>
+<td><code>NameAgain()</code></td>
+<td>method (internal)</td>
+<td>Makes the name again. <code class="pf-long">Devices<wbr/>View<wbr/>Model.<wbr/>OnCultureChanged</code> calls it on every row the preview shows, since the rows stay through a language change.</td>
 </tr>
 </tbody>
 </table></div>
@@ -19362,7 +19413,7 @@
 <td><code>OutputType</code></td>
 <td><code>Virtual<wbr/>Controller<wbr/>Type</code></td>
 <td><code>Xbox</code></td>
-<td>Output type. Resets deadzones, rebuilds mappings/stick/trigger configs, syncs macro button style. A Home card’s type chip and a sidebar pill’s type chip open the type bar (<code>MainWindow.<wbr/>ShowTypeBar</code>), which changes it through <code>ChangeSlotType</code>.</td>
+<td>Output type. Resets deadzones, rebuilds mappings/stick/trigger configs, syncs macro button style. Between a type whose sticks count Y down (Extended, Nintendo) and one that counts it up, it turns the Y directions of the macros’ axis triggers around, so the same push still fires them. A Home card’s type chip and a sidebar pill’s type chip open the type bar (<code>MainWindow.<wbr/>ShowTypeBar</code>), which changes it through <code>ChangeSlotType</code>.</td>
 </tr>
 <tr>
 <td><code>Type<wbr/>Instance<wbr/>Label</code></td>
@@ -19423,11 +19474,11 @@
 </tr>
 </tbody>
 </table></div>
-<p>The <code>ProfileId</code> setter, in order. Steps 1 and 2 run on a live re-target only: the setter reads <code>SettingsManager.<wbr/>GetWireStamp</code> before translating, and restore, apply, and import paths stamp the incoming wire first, so they no-op through both. An unknown stamp adopts the incoming profile and moves nothing, since the data was saved with it, so the next change on the slot reads as the live change it is. The <code>OutputType</code> setter stamps the new category’s default before it assigns the profile, so a type change never reads the incoming set as a re-target from the outgoing wire.</p>
+<p>The <code>ProfileId</code> setter, in order. Steps 1 and 2 run on a live re-target only: the setter reads <code>SettingsManager.<wbr/>GetWireStamp</code> before translating, and restore, apply, and import paths stamp the incoming wire first, so they no-op through both. An unknown stamp adopts the incoming profile and moves nothing, since the data was saved with it, so the next change on the slot reads as the live change it is. The <code>OutputType</code> setter stamps the new category’s default before it assigns the profile, so a type change never reads the incoming set as a re-target from the outgoing wire. A live re-target first writes the page’s pending edits into the stored rows (<code>CommitEditsCallback</code>, which <code>MainWindow</code> sets to <code>SettingsService.<wbr/>FlushPendingDeviceEdits</code>), since the steps below read those.</p>
 <ol>
-<li>Translates existing raw bindings by role, with the SOCD pairs and each device’s per-mapping deadzone and Bidirectional entries, on a Nintendo slot, or on any slot where both the outgoing and incoming wires are lettered (<code>NintendoPreviewMap.<wbr/>IsLettered</code>). Every other live re-target only re-stamps the wire (<code>StampNintendoWire</code>). An Extended slot’s change between a numbered preset, such as Custom, and a lettered one has no role to move a row by, so <code>DeviceService.<wbr/>Map<wbr/>Untouched<wbr/>Devices<wbr/>Again</code> maps a device again when every raw row it has is still the one the automap made. One row the user bound, tuned or put on a shift layer keeps all of that device’s rows at their numbers. Raw targets are wire-relative and the lettered families share almost no indices, so without the translation every binding keeps its index and silently changes meaning.</li>
+<li>Translates existing raw bindings by role, with the SOCD pairs and each device’s per-mapping deadzone and Bidirectional entries, on a Nintendo slot, or on any slot where both the outgoing and incoming wires are lettered (<code>NintendoPreviewMap.<wbr/>IsLettered</code>). Every other live re-target only re-stamps the wire (<code>StampNintendoWire</code>). An Extended slot’s change from or to a numbered preset, such as Custom, has no role to move a row by, so <code>DeviceService.<wbr/>Map<wbr/>Untouched<wbr/>Devices<wbr/>Again</code> maps a device again if the two automaps differ for it and every raw row it has is still the one the automap made. One row the user bound, tuned, put on a shift layer or set to combine its inputs another way keeps all of that device’s rows at their numbers. A preset without a row for the device puts it on the Custom preset’s rows (<code>RawDefault</code>). They show nowhere there, and the next preset maps the device from them. Raw targets are wire-relative and the lettered families share almost no indices, so without the translation every binding keeps its index and silently changes meaning.</li>
 <li>On an Extended or Nintendo slot, fills empty auto-mappings for what the new profile added (<code>DeviceService.<wbr/>Fill<wbr/>Empty<wbr/>Auto<wbr/>Mappings<wbr/>For<wbr/>Slot</code>, then <code>SettingsService.<wbr/>Refresh<wbr/>Mapping<wbr/>Sets<wbr/>From<wbr/>Legacy</code>), merged into the slot’s <code>MappingSet</code> before the rebuild, since the grid rebuilds from the set and the save pipeline regenerates settings from the grid. Fill is additive, so a binding the user authored or deliberately cleared survives.</li>
-<li>Reseeds <code>ExtendedConfig</code> from the profile (<code>Sync<wbr/>Extended<wbr/>Config<wbr/>From<wbr/>Profile</code>): <code>ThumbstickCount</code> and <code>TriggerCount</code> from <code>HMProfile.StickCount</code> / <code>TriggerCount</code>, <code>PovCount</code> from <code>HasHat</code>, <code>ButtonCount</code> from <code>HMProfile.ButtonCount</code>, or on a Nintendo lettered profile from its own lettered count. That lettered count is authoritative rather than a <code>Min</code> against the SDK-reported one: taking a <code>Min</code> let a low reported count truncate the surface, which is how Capture, GR, GL, and C went missing from the Switch 2 Pro grid. A Valve lettered profile takes all four counts from <code>NintendoPreviewMap</code> instead, because those descriptors declare almost nothing and the real shape lives in the extended report. Picking the synthetic Custom entry also forces <code>ExtendedConfig.<wbr/>Customize</code> on.</li>
+<li>Reseeds <code>ExtendedConfig</code> from the profile (<code>Sync<wbr/>Extended<wbr/>Config<wbr/>From<wbr/>Profile</code>): <code>ThumbstickCount</code> and <code>TriggerCount</code> from the rows <code>HMaestroProfileCatalog.<wbr/>RowsOf</code> makes of the preset, <code>PovCount</code> from <code>HasHat</code>, <code>ButtonCount</code> from <code>HMProfile.ButtonCount</code>, or on a Nintendo lettered profile from its own lettered count. That lettered count is authoritative rather than a <code>Min</code> against the SDK-reported one: taking a <code>Min</code> let a low reported count truncate the surface, which is how Capture, GR, GL, and C went missing from the Switch 2 Pro grid. A Valve lettered profile takes all four counts from <code>NintendoPreviewMap</code> instead, because those descriptors declare almost nothing and the real shape lives in the extended report. <code>AxesThatCountDown</code> takes the names of the preset’s <a href="../../features/virtual-controllers/#axes-that-count-down">axes that count down</a>. <code>KeepsPresetReport</code> is set, and <code>ForceFeedbackEnabled</code> takes whether the preset’s descriptor has a PID FFB block. Picking the synthetic Custom entry also forces <code>ExtendedConfig.<wbr/>Customize</code> on.</li>
 <li>Rebuilds mappings, stick configs, and trigger configs, re-derives macro and menu button lettering (<code>SyncMacroButtonStyle</code>), and re-gates the Bass Shakers group.</li>
 </ol>
 <p>Xbox and PlayStation slots have fixed layouts, so they skip the reseed. They rebuild mappings and re-derive the macro and menu lettering (<code>SyncMacroButtonStyle</code>, which also stamps each macro’s <code>CarriesPressure</code>, #530). On a PlayStation slot, a live preset change first fills, from the slot’s pads, what the new preset’s default maps and the outgoing one’s does not (<code>DeviceService.<wbr/>Fill<wbr/>Empty<wbr/>Preset<wbr/>Mappings<wbr/>For<wbr/>Slot</code>): the Full preset’s pressure rows, and the touchpad, Mic Mute and Edge rows a DualShock 3 preset withheld. A field the outgoing default mapped and the user cleared on that wire stays cleared. Profile-gated rows exist inside those fixed layouts too (Xbox Series adds Share, the DualSense family adds Mic Mute, the Edge adds its paddle and Fn pairs, the Full preset adds the ten pressure rows, and both DualShock 3 presets drop the touchpad rows and label Back and Start as Select and Start), so a profile change within the category still has to rebuild the row list. The lettering follows for the same reason: <code>MacroButtonNames.<wbr/>DeriveStyle</code> returns <code>DualShock3</code> for a PlayStation slot on either DualShock 3 preset (<code>HMaestroProfileCatalog.<wbr/>IsDualShock3</code>).</p>
@@ -19444,7 +19495,7 @@
 <tr>
 <td><code>ExtendedConfig</code></td>
 <td><code>Extended<wbr/>Slot<wbr/>Config</code></td>
-<td>Per-slot Extended config (preset, axis/button/POV counts). Drives the HID descriptor handed to HIDMaestro for Extended slots. Only meaningful when <code>OutputType == Extended</code>. Subscribes to <code>PropertyChanged</code> for dynamic rebuilds.</td>
+<td>The slot’s layout: its counts of sticks, triggers, hats and buttons, and on an Extended slot what Customize changes in the HID descriptor handed to HIDMaestro. A Nintendo slot has its preset’s counts, and every other type reads none of it. Subscribes to <code>PropertyChanged</code> for dynamic rebuilds.</td>
 </tr>
 </tbody>
 </table></div>
@@ -20015,7 +20066,7 @@
 <tr>
 <td><code>LayerTabs</code></td>
 <td><code class="pf-long">Observable<wbr/>Collection<wbr/>&lt;ShiftLayerInfo&gt;</code></td>
-<td>Layer tab strip entries above the mapping list, one per layer (Base + each shift layer). Populated by <code>RebuildLayerTabs</code> from the slot’s <code>ShiftActivators</code>.</td>
+<td>Layer tab strip entries above the mapping list, one per layer (Base + each shift layer). Populated by <code>RebuildLayerTabs</code> from the slot’s <code>ShiftActivators</code>: as the settings file or a profile loads, and at each change of the slot’s layers. When the active layer is no longer among them, the list goes back to Base.</td>
 </tr>
 <tr>
 <td><code>HasShiftLayers</code></td>
@@ -21956,7 +22007,7 @@
 </table></div>
 <p><strong>Action-type picker.</strong> The editor’s type dropdown binds <code>MacroTypeCatalog.View</code>, a grouped <code>ICollectionView</code> over <code>MacroTypeCatalog.<wbr/>Choices</code> keyed on <code>MacroTypeChoice.<wbr/>Category</code>. Each <code>MacroTypeChoice</code> carries the <code>MacroActionType</code>, a localized <code>Label</code>, the localized <code>Category</code> header, and an optional <code>Tooltip</code>, and equals another by <code>Type</code>, so a box finds its pick in a list made again. The picker was fifty-six flat entries in enum-history order. The catalog orders them by what they act on, under eleven headers: Virtual Buttons, Virtual Axes &amp; Wheel, Keyboard &amp; Text, Mouse, Timing &amp; Flow, Rumble, Lightbar &amp; LEDs, Sound &amp; Volume, Motion &amp; Pointer, Layers &amp; Overlays, and System &amp; Apps. A census test pins that every enum member appears exactly once, so a new action type cannot ship without choosing its shelf. The catalog holds one list instance for its lifetime and refills it in place on <code>Strings.CultureChanged</code>, then refreshes the view: a fresh list per culture would strand the <code>x:Static</code>-bound view on the old one.</p>
 <h3 id="bass-shakers-236">Bass Shakers (#236)<a class="headerlink" href="#bass-shakers-236" title="Permanent link">¶</a></h3>
-<p>The per-slot Bass Shakers group’s surface, MappingSet-backed like Menus and persisted through the same dirty callback. <code>RumbleAudioTabVisible</code> gates the group on slot type: Xbox, PlayStation, and Nintendo always, plus Extended slots whose surface carries force feedback. With Customize on, the <strong>Force Feedback</strong> switch (<code>ForceFeedbackEnabled</code>) decides. With Customize off, the catalog profile descriptor must carry a PID FFB block, except the <code>steam-deck-composite</code> persona, whose vendor feedback PadForge decodes without one. The card binds <code>RumbleAudioEnabled</code>, <code>RumbleAudioEndpointId</code> (output device picker), <code>RumbleAudioChannelMode</code> (Mono / Controller Stereo), <code>RumbleAudioMasterGain</code>, <code>Rumble<wbr/>Audio<wbr/>Minimum<wbr/>Output</code> and <code>Rumble<wbr/>Audio<wbr/>Response<wbr/>Curve</code> (#631), and <code>RumbleAudioVoices</code>, an <code>ObservableCollection</code> of the four per-channel voice rows (Low Motor, High Motor, Left Trigger, Right Trigger: enable, 20–120 Hz frequency, gain, per-voice Test). The frequency sweep and Stop live beside the voices. Everything writes into <code>MappingSet.RumbleAudio</code> (<code>RumbleAudioConfig</code>), so the routing travels with profiles and Copy / Paste.</p>
+<p>The per-slot Bass Shakers group’s surface, MappingSet-backed like Menus and persisted through the same dirty callback. <code>RumbleAudioTabVisible</code> gates the group on slot type: Xbox, PlayStation, and Nintendo always, plus Extended slots whose surface carries force feedback. On a report made from the slot’s counts (<code>ExtendedSlotConfig.<wbr/>SendsPlainReport</code>), the <strong>Force Feedback</strong> switch (<code>ForceFeedbackEnabled</code>) decides. On the preset’s own report the descriptor must carry a PID FFB block, except on the personas whose feedback PadForge decodes without one (<code>HMaestro<wbr/>Virtual<wbr/>Controller.<wbr/>Decodes<wbr/>Feedback<wbr/>Without<wbr/>Pid<wbr/>Block</code>): <code>steam-deck-composite</code>, <code>sinput</code>, <code>joypad-steam-input</code>, <code>joycon-charging-grip</code>, and <code>joycon-l</code>, <code>joycon-r</code> and <code>n64-nso</code> with their USB forms. The card binds <code>RumbleAudioEnabled</code>, <code>RumbleAudioEndpointId</code> (output device picker), <code>RumbleAudioChannelMode</code> (Mono / Controller Stereo), <code>RumbleAudioMasterGain</code>, <code>Rumble<wbr/>Audio<wbr/>Minimum<wbr/>Output</code> and <code>Rumble<wbr/>Audio<wbr/>Response<wbr/>Curve</code> (#631), and <code>RumbleAudioVoices</code>, an <code>ObservableCollection</code> of the four per-channel voice rows (Low Motor, High Motor, Left Trigger, Right Trigger: enable, 20–120 Hz frequency, gain, per-voice Test). The frequency sweep and Stop live beside the voices. Everything writes into <code>MappingSet.RumbleAudio</code> (<code>RumbleAudioConfig</code>), so the routing travels with profiles and Copy / Paste.</p>
 <h3 id="output-cards-slot-socd-245-and-keep-controller-awake">Output Cards: Slot SOCD (#245) and Keep Controller Awake<a class="headerlink" href="#output-cards-slot-socd-245-and-keep-controller-awake" title="Permanent link">¶</a></h3>
 <p>Both cards stand under the picture in the first section (<code>FirstSectionName</code>: Mappings on a gamepad slot) (<code>OutputTabIndex</code> 17, <code>ShowOutputGroup</code>). <code>OutputTabVisible</code> is a slot-type gate: every type except MIDI and VR, the two with no output-behavior surface at all.</p>
 <p>Controller-button SOCD is distinct from <code>KbmSlotConfig</code>’s key SOCD (#205). <code>SocdCardVisible</code> and <code>KbmSocdCardVisible</code> are mutually exclusive by slot type. On a Keyboard + Mouse slot, <code>KbmSocdEditorVisible</code> also hides the key-pair editor while the slot’s keyboard half is off (#408). The card binds <code>SocdMode</code> over <code>MappingSet.SocdMode</code> (<code>AvailableSlotSocdModes</code>, in dropdown order: Off / Last Wins / Neutral / First Wins), and <code>SocdPairItems</code> (<code>SlotSocdPairItem</code>) edits the opposing button pairs from <code>SocdButtonOptions</code>. <code>SocdUsesRawIndices</code> says which pair grammar the slot stores: Extended and Nintendo slots write flat raw indices (<code>"12:13"</code>), Xbox and PlayStation slots write the <code>WriteBoolTarget</code> names, mirroring the engine’s own raw-surface gate. The engine applies the cleaning to the combined output right before submit, on both the Gamepad bitmap and the raw-HID button words.</p>
@@ -22049,7 +22100,7 @@
 <tbody>
 <tr>
 <td><code>Reload<wbr/>Keep<wbr/>Awake()</code></td>
-<td>Re-raises the whole card off the live <code>MappingSet</code>. Called on profile apply and output-type change.</td>
+<td>Re-raises the whole card off the live <code>MappingSet</code>. Called beside <code>ReloadMenus()</code>, on a profile apply, an output-type change and a load of the settings file among others.</td>
 </tr>
 </tbody>
 </table></div>
@@ -22181,7 +22232,7 @@
 </tr>
 <tr>
 <td><code>ReloadMenus()</code></td>
-<td>Rebuilds <code>Menus</code> from the slot’s live <code>MappingSet</code> and selects the first entry. Called from <code>Rebuild<wbr/>Mappings()</code>, so profile applies, Workshop imports, output-type changes, and Reset to Defaults all refresh the group.</td>
+<td>Rebuilds <code>Menus</code> from the slot’s live <code>MappingSet</code> and selects the first entry. Called from <code>Rebuild<wbr/>Mappings()</code>, so profile applies, Workshop imports, output-type changes, and Reset to Defaults all refresh the group. The load of the settings file calls it too, and so does a return to the default with no snapshot.</td>
 </tr>
 </tbody>
 </table></div>
@@ -23452,7 +23503,19 @@
 <td><code class="pf-long">Seed<wbr/>Extended<wbr/>Config<wbr/>From<wbr/>Profile</code></td>
 <td>method (internal)</td>
 <td>-</td>
-<td>Fills an <code>Extended<wbr/>Slot<wbr/>Config</code> from the slot’s selected HIDMaestro profile in <code>Available<wbr/>Profiles</code>: triggers to zero first, since the stick and trigger setters share an axis budget. No profile, no change.</td>
+<td>Fills an <code>Extended<wbr/>Slot<wbr/>Config</code> from the slot’s selected HIDMaestro profile in <code>Available<wbr/>Profiles</code>: triggers to zero first, since the stick and trigger setters share an axis budget. It also names the preset’s axes that count down. No profile, no change.</td>
+</tr>
+<tr>
+<td><code>Extended<wbr/>Config<wbr/>To<wbr/>Store</code></td>
+<td>method (internal)</td>
+<td>-</td>
+<td>The <code>Extended<wbr/>Slot<wbr/>Config<wbr/>Data</code> the settings file and a profile keep for the slot, or null for nothing. An Extended slot always has one, a Nintendo slot only while it names an axis that counts down.</td>
+</tr>
+<tr>
+<td><code>Take<wbr/>Stored<wbr/>Extended<wbr/>Config</code></td>
+<td>method (internal)</td>
+<td>-</td>
+<td>Takes the entry a settings file or a profile holds for the slot, null where it holds none. A Nintendo slot takes the axis names alone, and names none without an entry. An Extended slot takes every field, and stays as it is without an entry.</td>
 </tr>
 <tr>
 <td><code>Rekey<wbr/>Device<wbr/>Config</code></td>
@@ -25253,19 +25316,25 @@
 <td><code class="pf-long">Selected<wbr/>Device<wbr/>Has<wbr/>Haptic<wbr/>Tones</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>True when the SELECTED assigned device plays haptic TONES (Joy-Con, Switch Pro, Steam family, a Flydigi Apex 6 Pro with voice coils) rather than real speaker audio (<code class="pf-long">Haptic<wbr/>Tone<wbr/>Service.<wbr/>DeviceHasHaptics</code>). Gates the mirror engage row (#185): the engage gate exists because a resonant actuator buzzing with music is intrusive in a way a real speaker is not, so Sony / Wii speaker devices do not show it. It also gates the Audio card’s panel that holds Play DualSense Haptics on This Controller, Haptics Gain and the Steam Controller (2026)’s Actuator Low-Pass Cutoff. That panel is apart from the high-tone filter’s, so an Apex 6 Pro, which hides the filter, shows the switch and its gain.</td>
+<td>True when the SELECTED assigned device plays haptic TONES (Joy-Con, Switch Pro, Steam family, a Flydigi Apex 6 Pro with voice coils) rather than real speaker audio (<code class="pf-long">Haptic<wbr/>Tone<wbr/>Service.<wbr/>DeviceHasHaptics</code>). Gates the mirror engage row (#185): the engage gate exists because a resonant actuator buzzing with music is intrusive in a way a real speaker is not, so Sony / Wii speaker devices do not show it. It also gates the Audio card’s panel that holds Play DualSense Haptics on This Controller, Haptics Gain and a 2026 Steam Controller’s two cutoffs. That panel is apart from the high-tone filter’s, so a pad that hides the filter shows the switch and its gain.</td>
 </tr>
 <tr>
 <td><code class="pf-long">Selected<wbr/>Device<wbr/>Has<wbr/>Tone<wbr/>Filter</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>True when the SELECTED assigned device reduces what it plays to one pitch a tick, which is what the high-tone filter acts on. A Flydigi Apex 6 Pro plays the mix as samples (#586), so the filter has nothing to act on there and is not shown.</td>
+<td>True when the SELECTED assigned device reduces what it plays to one pitch a tick, which is what the high-tone filter acts on. A Flydigi Apex 6 Pro (#586) and a 2026 Steam Controller of this PC play the mix as samples, so the filter has nothing to act on there and is not shown.</td>
 </tr>
 <tr>
-<td><code class="pf-long">Selected<wbr/>Device<wbr/>Is<wbr/>Triton<wbr/>Pcm</code></td>
+<td><code class="pf-long">Selected<wbr/>Device<wbr/>Has<wbr/>Sampled<wbr/>Grips</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>True when the SELECTED assigned device is a Steam Controller 2026 on a PCM-capable transport (wired 0x1302 or a dongle 0x1304/0x1305), the set the #381 native PCM stream drives. Gates the actuator low-pass card: on BLE (0x1303) and every other haptic family the setting has no effect, so it is not shown there.</td>
+<td>True when the SELECTED assigned device is a 2026 Steam Controller of this PC (<code class="pf-long">Haptic<wbr/>Tone<wbr/>Service.<wbr/>HasSampledGrips</code>, #381). Gates what is set for its grips alone: Haptics Cutoff, Sound Cutoff, Steady Rumble and Trigger Effect Strength. A linked PC’s pad gets tones from here, and none of them reaches it.</td>
+</tr>
+<tr>
+<td><code class="pf-long">Selected<wbr/>Device<wbr/>Plays<wbr/>Haptics</code></td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>Play DualSense Haptics on This Controller for the SELECTED assigned device, read and written through <code class="pf-long">Device<wbr/>Slot<wbr/>Config.<wbr/>Plays<wbr/>Persona<wbr/>Haptics</code> and <code>Set<wbr/>Persona<wbr/>Haptics</code>. A 2026 Steam Controller starts with it on, every other pad with it off.</td>
 </tr>
 <tr>
 <td><code class="pf-long">Selected<wbr/>Device<wbr/>Has<wbr/>Touchpad<wbr/>Pulse</code></td>
@@ -25332,7 +25401,7 @@
 <td><code class="pf-long">Reset<wbr/>Mirror<wbr/>Engage<wbr/>Mode<wbr/>Command</code></td>
 <td><code>RelayCommand</code></td>
 <td>-</td>
-<td>Per-row resets of the Sound Output rows on the selected device’s config: the mirror engage mode and release time (#185), the tone filter mode and limit (#202), persona haptics and its gain (#271), and the Steam Controller 2026’s actuator low-pass (#381).</td>
+<td>Per-row resets of the Sound Output rows on the selected device’s config: the mirror engage mode and release time (#185), the tone filter mode and limit (#202), persona haptics and its gain (#271), and the Steam Controller 2026’s Sound Cutoff (#381).</td>
 </tr>
 <tr>
 <td><code class="pf-long">Reset<wbr/>Mirror<wbr/>Engage<wbr/>Input<wbr/>Command</code></td>
@@ -25594,7 +25663,7 @@
 <td><code>Reload<wbr/>Rumble<wbr/>Audio</code></td>
 <td>method</td>
 <td>-</td>
-<td>Rebuilds the Bass Shakers group’s state from the slot’s live MappingSet. Called beside <code>ReloadMenus</code> from every path that swaps or rewrites the slot set (profile apply, Workshop import, output-type change, Reset to Defaults, paste, Copy From Slot, slot delete).</td>
+<td>Rebuilds the Bass Shakers group’s state from the slot’s live MappingSet. Called beside <code>ReloadMenus</code> from every path that swaps or rewrites the slot set (profile apply, a load of the settings file, Workshop import, output-type change, Reset to Defaults, paste, Copy From Slot, slot delete).</td>
 </tr>
 <tr>
 <td><code>Write<wbr/>Rumble<wbr/>Audio<wbr/>Voice</code></td>
@@ -25782,7 +25851,7 @@
 <td><code>ReloadSocd</code></td>
 <td>method</td>
 <td>-</td>
-<td>Re-seeds the SOCD card from the slot’s MappingSet. Called on the same paths that reload Menus and RumbleAudio (RebuildMappings, slot delete, Paste, Copy From Slot).</td>
+<td>Re-seeds the SOCD card from the slot’s MappingSet. Called on the same paths that reload Menus and RumbleAudio (RebuildMappings, profile apply, a load of the settings file, slot delete, Paste, Copy From Slot).</td>
 </tr>
 <tr>
 <td><code>Add<wbr/>Socd<wbr/>Pair<wbr/>Command</code></td>
@@ -25931,7 +26000,7 @@
 <tr>
 <td><code>HasNegDirection</code></td>
 <td><code>bool</code></td>
-<td>Computed: <code>NegSettingName != null</code>.</td>
+<td>Computed: <code>NegSettingName != null</code>. Drives per-source direction-badge visibility.</td>
 </tr>
 </tbody>
 </table></div>
@@ -26344,7 +26413,7 @@
 <td><code>Is<wbr/>Bipolar<wbr/>Axis<wbr/>Target</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>Computed: target is a bipolar stick axis (<code>LeftThumbAxisX/Y</code>, <code>Right<wbr/>Thumb<wbr/>Axis<wbr/>X/Y</code>). Drives per-source direction-badge visibility.</td>
+<td>Computed: target is a bipolar stick axis (<code>LeftThumbAxisX/Y</code>, <code>Right<wbr/>Thumb<wbr/>Axis<wbr/>X/Y</code>) or a Motion Pitch, Yaw or Roll row. Two sources of one device that push such a row both ways share a formula letter, and its live bar rests in the middle.</td>
 </tr>
 <tr>
 <td><code>Is<wbr/>Touchpad<wbr/>Axis<wbr/>Target</code></td>
@@ -26374,7 +26443,7 @@
 <td><code class="pf-long">Should<wbr/>Show<wbr/>Empty<wbr/>Direction<wbr/>Hint</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>Computed: a bipolar-axis row with exactly one non-inverted button-class primary source, nudging the user to map the opposite direction.</td>
+<td>Computed: a row with <code>HasNegDirection</code> and exactly one button-class source whose <strong>Invert</strong> is as the row gave it, nudging the user to map the opposite direction.</td>
 </tr>
 </tbody>
 </table></div>
@@ -26396,7 +26465,7 @@
 </tr>
 <tr>
 <td><code class="pf-long">Add<wbr/>Opposite<wbr/>Direction<wbr/>Command</code></td>
-<td>Adds an extra source mirroring the primary descriptor with <code>Invert=true</code>, filling a single-button bipolar-axis row’s negative direction in one click.</td>
+<td>Adds an extra source mirroring the primary descriptor with the other <code>Invert</code>, filling the second direction of a row with two directions in one click.</td>
 </tr>
 </tbody>
 </table></div>
@@ -26661,7 +26730,7 @@
 <td><code class="pf-long">Apply<wbr/>Scroll<wbr/>Up<wbr/>Authoring<wbr/>Default</code></td>
 <td>method</td>
 <td>-</td>
-<td>E7 authoring default (2026-07-14 audit, closed 2026-07-18), the ONE seam shared by the dropdown pick and the recorder: the wire contract makes an un-inverted press on the vertical scroll target read DOWN (Step 3’s documented negation, which the Workshop translator compensates for with SCROLL_UP =&gt; Invert). A user attaching a plain press expects scroll UP, so direction-free press-class sources (buttons, POV directions, touchpad clicks / finger downs) get Invert stamped as the authoring default. Hydration and existing rows are untouched (no migration), the user can turn Invert off for scroll down, and KbmScrollNeg (the explicit down leg) plus horizontal scroll are never stamped.</td>
+<td>E7 authoring default (2026-07-14 audit, closed 2026-07-18), the ONE seam shared by the dropdown pick and the recorder: the wire contract makes an un-inverted press on the vertical scroll target read DOWN (Step 3’s documented negation, which the Workshop translator compensates for with SCROLL_UP =&gt; Invert). A user attaching a plain press expects scroll UP, so every input that pushes one way from rest (<code class="pf-long">Mapping<wbr/>Source<wbr/>Item.<wbr/>IsButtonClass</code>) gets Invert stamped as the authoring default. Hydration and existing rows are untouched (no migration), the user can turn Invert off for scroll down, and KbmScrollNeg (the explicit down leg) plus horizontal scroll are never stamped.</td>
 </tr>
 <tr>
 <td><code class="pf-long">Promote<wbr/>Neg<wbr/>Descriptor<wbr/>To<wbr/>Extra<wbr/>Source</code></td>
@@ -26769,7 +26838,7 @@
 <td><code class="pf-long">Is<wbr/>Combine<wbr/>Expression<wbr/>Warning</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>True when the expression is valid but references variables beyond the row’s actual source count: those silently evaluate to 0 in the engine, which is rarely what the user intended.</td>
+<td>True when the expression is valid but references variables beyond the row’s actual source count: those silently evaluate to 0 in the engine, which is rarely what the user intended. The status line’s color follows it, and it is read again with each change of the formula.</td>
 </tr>
 <tr>
 <td><code>IsVrAxisTarget</code></td>
@@ -26862,7 +26931,7 @@
 <td><code>LineDirection</code></td>
 <td><code>string</code></td>
 <td>-</td>
-<td>Which way the first source pushes a stick’s axis: a button, a hat’s direction or a touchpad’s press on a row with two directions. The same mark an added source carries.</td>
+<td>Which way the first source pushes a row with two directions, where it pushes one way (<code class="pf-long">Mapping<wbr/>Source<wbr/>Item.<wbr/>IsButtonClass</code>). The same mark an added source carries.</td>
 </tr>
 <tr>
 <td><code>IsTrimStick</code></td>
@@ -27470,7 +27539,7 @@
 <td><code>Is<wbr/>Button<wbr/>Class<wbr/>Descriptor</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>Computed: the descriptor yields a bool. Gamepad aliases resolve first, then button, POV, touchpad-click, NFC tag (#241), and voice phrase (#317).</td>
+<td>Computed: the source pushes one way from rest, as a button does (<code>IsButtonClass</code>).</td>
 </tr>
 <tr>
 <td><code>DirectionBadge</code></td>
@@ -27882,7 +27951,7 @@
 <td><code>IsButtonClass</code></td>
 <td>method (internal, static)</td>
 <td>-</td>
-<td>Whether an input is pressed or not, as against moved: a button, a hat’s direction, a touchpad’s press, an NFC tag or a voice phrase. Such an input pushes a stick’s axis one way, so it carries a direction there. The input is given with no flag before it.</td>
+<td>Whether an input pushes an axis one way from rest, as against moving it both ways: a button, a hat’s direction, an NFC tag (#241), a voice phrase (#317), an analog keyboard’s key, a MIDI note, a step of a MIDI knob, a touch-sensitive cap, IR Offscreen, a mouse gesture, a menu’s item, Always On, Gyro Engaged, a part of another input’s range, and what a touchpad has beside the inputs that move both ways. Such an input carries a direction on a row with two. Gamepad aliases resolve first. The input is given with no flag before it.</td>
 </tr>
 <tr>
 <td><code>Row</code></td>
@@ -28758,7 +28827,7 @@
 <td><code>UsesAxisTrigger</code></td>
 <td><code>bool</code></td>
 <td>-</td>
-<td>Computed: <code class="pf-long">Trigger<wbr/>Axis<wbr/>Targets.<wbr/>Length &gt; 0</code>, or any <code>TriggerInputs</code> entry has <code>AxisTarget != Macro<wbr/>Axis<wbr/>Target.None</code>.</td>
+<td>Computed: <code class="pf-long">Trigger<wbr/>Axis<wbr/>Targets.<wbr/>Length &gt; 0</code>, or any <code>TriggerInputs</code> entry has <code>AxisIndex &gt;= 0</code>.</td>
 </tr>
 <tr>
 <td><code>Trigger<wbr/>Axis<wbr/>Directions</code></td>
@@ -28828,7 +28897,7 @@
 <td><code>TriggerMode</code></td>
 <td><code>MacroTriggerMode</code></td>
 <td><code>OnPress</code></td>
-<td>Twelve modes, ordinals pinned: <code>OnPress</code> (0), <code>OnRelease</code> (1), <code>WhileHeld</code> (2), <code>Always</code> (3), <code>CustomExpression</code> (4, v3.2), <code>HoldForMs</code> (5, On Long Press), <code>DoublePress</code> (6), <code>TriplePress</code> (7), <code>SinglePress</code> (8), <code>Toggle</code> (9), <code>Turbo</code> (10), <code>ShortPress</code> (11, On Short Press, #253).</td>
+<td>Twelve modes, ordinals pinned: <code>OnPress</code> (0), <code>OnRelease</code> (1), <code>WhileHeld</code> (2), <code>Always</code> (3), <code>CustomExpression</code> (4, v3.2), <code>HoldForMs</code> (5, On Long Press), <code>DoublePress</code> (6), <code>TriplePress</code> (7), <code>SinglePress</code> (8), <code>Toggle</code> (9), <code>Turbo</code> (10), <code>ShortPress</code> (11, On Short Press, #253). The engine takes a change with its next pass and ends the old mode’s run there (<code class="pf-long">InputManager.<wbr/>TakeFireModes</code>), so the setter clears none of the run.</td>
 </tr>
 <tr>
 <td><code>TriggerHoldMs</code></td>
@@ -29350,6 +29419,18 @@
 <td>UTC time of the last evaluator tick that OBSERVED this macro’s trigger (audit 2026-07-25 round four, replacing the round-three sticky bool). <code>WasTriggerActive</code> is only trustworthy when observation was CONTINUOUS: after any gap (engine stop, the macro disabled, its slot idle-skipped, a profile hot-retain), the previous sample is stale and an apparent edge on the first tick back may have happened entirely unwatched. The sticky bool modeled “sampled sometime”, so every one of those gap sources re-created the held-at-start bug it was added to fix. A stamp self-heals them all: a rising edge only arms On Short Press when the previous tick is recent. Poll-thread transient.</td>
 </tr>
 <tr>
+<td><code>Engine<wbr/>Trigger<wbr/>Mode</code></td>
+<td><code>Macro<wbr/>Trigger<wbr/>Mode?</code> (internal)</td>
+<td><code>null</code></td>
+<td>The Fire Mode the engine runs this macro under: each pass takes it from <code>TriggerMode</code> once and decides by it alone. Null before the first pass and while the macro is off. Poll thread only.</td>
+</tr>
+<tr>
+<td><code>FireModeIsNew</code></td>
+<td><code>bool</code> (internal)</td>
+<td><code>false</code></td>
+<td>Set when the engine takes another Fire Mode, until it has read the trigger under it. That first reading is no press and no release (<code class="pf-long">InputManager.<wbr/>Take<wbr/>Trigger<wbr/>As<wbr/>It<wbr/>Is</code>). Poll thread only.</td>
+</tr>
+<tr>
 <td><code>Trigger<wbr/>Last<wbr/>Press<wbr/>Utc</code></td>
 <td><code>DateTime</code> (internal)</td>
 <td><code>DateTime.<wbr/>MinValue</code></td>
@@ -29413,13 +29494,25 @@
 <td><code>ComboResumeIndex</code></td>
 <td><code>int</code></td>
 <td>-</td>
-<td>Combo-break park position (discussion #237): the action index the NEXT start resumes from. 0 = start from the top. Set by a <code>ComboBreak</code> action, cleared on normal sequence completion, UntilRelease stop, disable, profile switch, engine stop, and app restart (volatile).</td>
+<td>Combo-break park position (discussion #237): the action index the NEXT start resumes from, which is also where a repeat of that run begins. 0 = start from the top. Set by a <code>ComboBreak</code> action, cleared on normal sequence completion, UntilRelease stop, disable, profile switch, engine stop, and app restart (volatile).</td>
 </tr>
 <tr>
 <td><code>Await<wbr/>Release<wbr/>After<wbr/>Break</code></td>
 <td><code>bool</code></td>
 <td>-</td>
 <td>Set when a combo break parks the sequence while the trigger is still held: hold-shaped trigger modes (WhileHeld, Always) must not auto-resume through the break, so the start gate stays closed until the trigger reads inactive once. The press that ends an Until Next Press run sets it for the same reason.</td>
+</tr>
+<tr>
+<td><code>TriggerWait</code></td>
+<td><code>int</code> (internal)</td>
+<td><code>0</code></td>
+<td>Whether the macro’s own trigger counts as up, whatever is held: 2 while it is recorded (<code>WaitForRecording</code>), 1 after that until it was up once (<code>WaitForRelease</code>), 0 otherwise. What is pressed for a recording is no press of the trigger. A macro that switches the profile gets the 1 too when it comes with a profile just loaded. The poll thread takes the 1 back (<code>End<wbr/>Wait<wbr/>For<wbr/>Release</code>).</td>
+</tr>
+<tr>
+<td><code>TriggerIsHeld</code></td>
+<td><code>bool</code> (internal)</td>
+<td>-</td>
+<td>Whether the last pass found the trigger held.</td>
 </tr>
 </tbody>
 </table></div>
@@ -29663,7 +29756,7 @@
 <td><code>AxisValue</code></td>
 <td><code>short</code></td>
 <td><code>0</code></td>
-<td>AxisSet: signed value (−32768 to 32767).</td>
+<td>AxisSet and the other steps that write an axis: signed value (−32768 to 32767). On a stick’s Y a positive value is up on every controller.</td>
 </tr>
 <tr>
 <td><code>AxisTarget</code></td>
@@ -29675,7 +29768,7 @@
 <td><code>InvertAxis</code></td>
 <td><code>bool</code></td>
 <td><code>false</code></td>
-<td>Invert axis value.</td>
+<td>Invert axis value. Without it a stick of the virtual controller pushed up moves the pointer and the wheel up and turns the volume up, on every controller type. A device’s own axis is read as it counts, and a gamepad’s own Y counts down.</td>
 </tr>
 </tbody>
 </table></div>
@@ -29803,7 +29896,7 @@
 <p><strong>Pressure direction comes from the trigger (#393).</strong> The read used to be the raw axis position, <code>raw / 65535</code>, so on a stick’s lower half a harder push read as falling pressure and a gentle push repeated faster than a hard one. A macro that fires on a stick half already says which half, so the engine takes the direction from there rather than adding a knob. <code>InputManager.<wbr/>ResolveTurboPressure01</code> resolves the 0..1 pressure in three steps:</p>
 <ol>
 <li>A <code>TriggerInputs</code> entry on the pressure source’s axis, on the same device or device-free (<code>Guid.Empty</code>, the picker’s “(Any device)” form). An entry pinned to the source device outranks a device-free one on the same axis. A half-axis entry reads deflection from center into the half it selects: <code>Invert</code> takes the lower half, <code>Bidirectional</code> takes both sides. A full-axis entry is trigger-style and reads <code>raw / 65535</code>, flipped by <code>Invert</code>.</li>
-<li>Otherwise a legacy <code>TriggerAxisTargets</code> slot target on the corresponding gamepad axis: <code>Positive</code> and <code>Negative</code> read deflection from center into that half, <code>Any</code> reads <code>raw / 65535</code>.</li>
+<li>Otherwise a legacy <code>TriggerAxisTargets</code> slot target on the corresponding gamepad axis: <code>Positive</code> and <code>Negative</code> read deflection from center into that half, <code>Any</code> reads <code>raw / 65535</code>. The two count as the virtual controller does, so on an Xbox or PlayStation controller, whose sticks count up, <code>Positive</code> on a stick’s Y is the lower half of the device’s axis (<code>slotCountsYUp</code>).</li>
 <li>Otherwise <code>raw / 65535</code>, byte-identical to the #290 read. A pressure source that is not the macro’s trigger keeps exactly what it shipped with.</li>
 </ol>
 <p>Every direction now ramps 0 at rest to 1 at full push, which is what the ramp endpoints, the curve, and the rate blend were written against. The volume and mouse actions keep <code>ReadAxisFromDevice</code>, where absolute position is the meaning.</p>
@@ -32885,6 +32978,10 @@
 <td>Raised on any registry change. <code>MenuIconResolver</code> subscribes and drops its whole cache, since a registration, rename, or removal changes what <code>pficon://</code> references resolve to and misses are cached.</td>
 </tr>
 <tr>
+<td><code>ListEdited</code></td>
+<td>Raised when the user adds a pack, takes one off the list or lists one again under another name. <code>SettingsService</code> marks the settings changed on it. Loading the saved list does not raise it.</td>
+</tr>
+<tr>
 <td><code>Register(string filePath)</code> / <code>Register(string, out string probedName)</code></td>
 <td>Adds a pack, returning its registered name.</td>
 </tr>
@@ -33006,7 +33103,7 @@
 <tr>
 <td><code>DeviceChoices</code></td>
 <td><code class="pf-long">Observable<wbr/>Collection<wbr/>&lt;DeviceChoice&gt;</code></td>
-<td>Persistent dropdown items: the “Any Connected Device” sentinel plus one per connected, named <code class="pf-long">SettingsManager.<wbr/>UserDevices</code> entry, and the shortcut’s own device while it is not connected. Its record gone after Remove Device, that device reads <code class="pf-long">Profiles_<wbr/>ShortcutDevice_<wbr/>Removed</code>. Names follow the Devices page’s (<code class="pf-long">InputService.<wbr/>Localized<wbr/>Device<wbr/>Name</code>). <code>Refresh<wbr/>Device<wbr/>Names()</code> (internal) names every entry again in place on a language change and on each walk of the device list, so the box keeps its pick.</td>
+<td>Persistent dropdown items: the “Any Connected Device” sentinel plus one per connected, named <code class="pf-long">SettingsManager.<wbr/>UserDevices</code> entry, and the shortcut’s own device while it is not connected. Its record gone after Remove Device, that device reads <code class="pf-long">Profiles_<wbr/>ShortcutDevice_<wbr/>Removed</code>. Names follow the Devices page’s (<code class="pf-long">InputService.<wbr/>Localized<wbr/>Device<wbr/>Name</code>). <code>RefreshNames()</code> (internal) names every entry and the recorded inputs again in place on a language change, on each walk of the device list and at a switch of <strong>Force Raw Joystick Mode</strong>, so the box keeps its pick.</td>
 </tr>
 <tr>
 <td><code>Rebuild<wbr/>Device<wbr/>Choices()</code></td>
@@ -33029,14 +33126,13 @@
 <tr>
 <td><code>Button<wbr/>Combo<wbr/>Display</code></td>
 <td><code>string</code> (computed)</td>
-<td>Human-readable trigger combo. Joins entries with “ + ”, resolving each to a friendly name (e.g., “A (Xbox Controller) + LT+ (Xbox Controller)”). During recording, appends countdown.</td>
+<td>Human-readable trigger combo. Joins entries with “ + ”, resolving each to a friendly name (e.g., “A (Xbox Controller) + B (Xbox Controller)”). During recording, appends countdown.</td>
 </tr>
 </tbody>
 </table></div>
 <p>Name resolution helpers:
-- <code>ResolveButtonName(int index, Guid deviceGuid)</code>. Gamepad-type devices use A, B, X, Y, then the localized Left Shoulder, Right Shoulder, Back, Start, Left Stick Button, Right Stick Button, and Guide for indices 0–10. Keyboard devices resolve via the <code>VirtualKey</code> enum. Others fall back to <code>Macro_Btn_Format</code>, “Btn N” with N one-based.
-- <code>ResolveAxisName(int index, Guid deviceGuid, AxisTriggerDirection direction)</code>. Gamepad axes use LX/LY/LT/RX/RY/RT names with +/– suffix. Others use “Axis N+/–”.
-- <code>ResolveDeviceName(Guid deviceGuid)</code>. Returns <code>ResolvedName</code> from <code>UserDevices</code>, or <code>null</code> for <code>Guid.Empty</code>.</p>
+- <code>NameOf(<wbr/>TriggerButtonEntry e)</code>. Names a recorded input as its device’s input list does (<code>MappingDisplayResolver.<wbr/>InputName</code>), so a flight stick’s button reads “Button 4” and a gamepad in <strong>Force Raw Joystick Mode</strong> has the names of its raw input list. An axis carries the way it was moved behind its name. A phrase said into a controller’s own microphone has the phrase’s name.
+- <code>ResolveDeviceName(Guid deviceGuid)</code>. The device’s name as the Devices page shows it (<code>InputService.<wbr/>LocalizedDeviceName</code>), or <code>null</code> for a device that <code>UserDevices</code> does not hold.</p>
 <h3 id="recording-state">Recording State<a class="headerlink" href="#recording-state" title="Permanent link">¶</a></h3>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="3" style='--c2:"Type"'>
 <thead>
@@ -34056,7 +34152,7 @@
 <td><code>bool</code></td>
 <td><code>false</code></td>
 <td>-</td>
-<td>Master toggle for the override fields. When <code>false</code>, the VC is built from the catalog HM profile with no customizations (Product String, layout counts, OEM-name override are ignored even if they hold values). When <code>true</code>, each sub-field is applied on top of the catalog profile via <code>HMProfileBuilder</code>.</td>
+<td>Master toggle for the override fields. When <code>false</code>, the VC is built from the catalog HM profile with no customizations (Product String, layout counts, OEM-name override are ignored even if they hold values). When <code>true</code>, the name and the IDs are applied on top of the catalog profile via <code>HMProfileBuilder</code>, and counts or a force feedback switch that are not the preset’s replace its report with a plain one (<code>SendsPlainReport</code>).</td>
 </tr>
 <tr>
 <td><code>ThumbstickCount</code></td>
@@ -34140,7 +34236,21 @@
 <td><code>bool</code></td>
 <td><code>true</code></td>
 <td>-</td>
-<td>Whether the HID PID 1.0 force-feedback block is appended to the descriptor. Customize-gated. Toggling on a live VC forces a destroy + recreate because HIDMaestro bakes the descriptor at create time.</td>
+<td>Whether the controller has DirectInput force feedback, the HID PID 1.0 block of its descriptor. A picked preset sets it to what its own descriptor has. Any other value makes the report from the counts, with the block or without it. Customize-gated. Toggling on a live VC forces a destroy + recreate because HIDMaestro bakes the descriptor at create time.</td>
+</tr>
+<tr>
+<td><code>Keeps<wbr/>Preset<wbr/>Report</code></td>
+<td><code>bool</code></td>
+<td><code>true</code></td>
+<td>-</td>
+<td>Whether the controller sends its preset’s own report until a count or the force feedback switch differs from the preset’s. A picked preset sets it. It is <code>false</code> on a controller saved with <code>Customize</code> on through 7.0.0, whose report was always made from the counts.</td>
+</tr>
+<tr>
+<td><code>Axes<wbr/>That<wbr/>Count<wbr/>Down</code></td>
+<td><code>string</code></td>
+<td><code>""</code></td>
+<td>-</td>
+<td>The <a href="../../features/virtual-controllers/#axes-that-count-down">axes that counted down</a> on the preset when it was picked, by name (<code>"Y Z Rz"</code>). An axis that counts down and is missing here keeps the direction it had through 7.0.0.</td>
 </tr>
 </tbody>
 </table></div>
@@ -34157,14 +34267,30 @@
 <td>Computes interleaved axis indices per group.</td>
 </tr>
 <tr>
+<td><code>ToStored(int slotIndex)</code></td>
+<td>The settings as <code>Extended<wbr/>Slot<wbr/>Config<wbr/>Data</code>, for the settings file, a profile and the clipboard.</td>
+</tr>
+<tr>
+<td><code class="pf-long">TakeStored(<wbr/>Extended<wbr/>Slot<wbr/>Config<wbr/>Data stored, HMProfile preset)</code></td>
+<td>Takes stored settings in place, triggers to zero first. A name or an ID equal to the preset’s own counts as none of the user’s. What it makes of a file through 7.0.0 is under <a href="../settings-and-serialization/#extendedslotconfigdata">ExtendedSlotConfigData</a>.</td>
+</tr>
+<tr>
+<td><code class="pf-long">Sends<wbr/>Plain<wbr/>Report(<wbr/>HMProfile preset)</code></td>
+<td>Whether the controller sends a plain report made from the counts in place of the preset’s own. It asks <code class="pf-long">HMaestro<wbr/>Profile<wbr/>Catalog.<wbr/>SendsPlainReport</code>, as the engine does when it builds the controller.</td>
+</tr>
+<tr>
+<td><code class="pf-long">TakePlainReport(<wbr/>HMProfile preset)</code></td>
+<td>Readies the settings for a device cloned one to one, whose report is always made from the counts.</td>
+</tr>
+<tr>
 <td><code>Reset<wbr/>To<wbr/>Defaults()</code></td>
 <td>Resets every field to its fresh-install default in place. Never replaces the instance (MainWindow’s autosave hook binds to this object’s <code>PropertyChanged</code>). Triggers drop to <code>0</code> first so the stick default isn’t clamped away by the shared-axis budget.</td>
 </tr>
 </tbody>
 </table></div>
-<p>The v2 <code>ExtendedPreset</code> enum (<code>Xbox360</code> / <code>DualShock4</code> / <code>Custom</code>) and the <code>ApplyPresetDefaults()</code> method that paired with it were dropped in v3 (commit <code>824b4224</code>). v3 picks layouts from HIDMaestro.Core’s embedded catalog instead. HIDMaestro 2.4.3 ships 344 profiles in 60 vendor folders, and PadForge’s pickers offer 246 of the 247 that can be deployed (<code>HMaestroProfileCatalog</code> keeps only <code>IsDeployable</code> profiles and withholds the GameCube adapter’s Full persona). <code>Customize</code> is the single boolean that gates user overrides on top of the catalog profile.</p>
+<p>The v2 <code>ExtendedPreset</code> enum (<code>Xbox360</code> / <code>DualShock4</code> / <code>Custom</code>) and the <code>ApplyPresetDefaults()</code> method that paired with it were dropped in v3 (commit <code>824b4224</code>). v3 picks layouts from HIDMaestro.Core’s embedded catalog instead. HIDMaestro 2.4.4 ships 344 profiles in 60 vendor folders, and PadForge’s pickers offer 246 of the 247 that can be deployed (<code>HMaestroProfileCatalog</code> keeps only <code>IsDeployable</code> profiles and withholds the GameCube adapter’s Full persona). <code>Customize</code> is the single boolean that gates user overrides on top of the catalog profile.</p>
 <h3 id="extendedslotconfigdata">ExtendedSlotConfigData<a class="headerlink" href="#extendedslotconfigdata" title="Permanent link">¶</a></h3>
-<p>Serializable DTO for persisting in PadForge.xml. All properties have <code>[XmlAttribute]</code>.</p>
+<p>Serializable DTO for persisting in PadForge.xml. All properties have <code>[XmlAttribute]</code>. <code>AxesThatCountDown</code> is written only when it names an axis, and <code>KeepsPresetReport</code> only when it is <code>true</code>.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="" style='--c2:"Type";--c3:"Default"'>
 <thead>
 <tr>
@@ -34228,6 +34354,16 @@
 <td><code>Force<wbr/>Feedback<wbr/>Enabled</code></td>
 <td><code>bool</code></td>
 <td><code>true</code></td>
+</tr>
+<tr>
+<td><code>Axes<wbr/>That<wbr/>Count<wbr/>Down</code></td>
+<td><code>string</code></td>
+<td><code>""</code></td>
+</tr>
+<tr>
+<td><code>Keeps<wbr/>Preset<wbr/>Report</code></td>
+<td><code>bool</code></td>
+<td><code>false</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -34602,7 +34738,13 @@
 <td><code class="pf-long">Audio<wbr/>Persona<wbr/>Haptics<wbr/>Enabled</code></td>
 <td><code>bool</code></td>
 <td><code>false</code></td>
-<td>Render the virtual DualSense’s authored haptic audio (persona UAC channels 3/4) on this device’s actuators. The track joins the device’s haptic mix, which a tone sink plays as tones derived from the audio and a PCM-capable sink plays as samples. Off by default, since on a tone sink the derived tones only approximate the designer’s track. While it is off the device takes the track as rumble instead (<code>Persona<wbr/>Haptic<wbr/>Rumble</code>, #522).</td>
+<td>Render the virtual DualSense’s authored haptic audio (persona UAC channels 3/4) on this device’s actuators. The track joins the device’s haptic mix, which a tone sink plays as tones derived from the audio and a PCM-capable sink plays as samples. Off by default, since on a tone sink the derived tones only approximate the designer’s track. While it is off the device takes the track as rumble instead (<code>Persona<wbr/>Haptic<wbr/>Rumble</code>, #522). A 2026 Steam Controller goes by the next row.</td>
+</tr>
+<tr>
+<td><code>Audio<wbr/>Persona<wbr/>Haptics<wbr/>Off</code></td>
+<td><code>bool</code></td>
+<td><code>false</code></td>
+<td>(7.1.0) The track is turned off on a 2026 Steam Controller, which plays it unless told not to. <code class="pf-long">Plays<wbr/>Persona<wbr/>Haptics(<wbr/>byDefault)</code> and <code>Set<wbr/>Persona<wbr/>Haptics(on, byDefault)</code> pick the field that counts for a pad.</td>
 </tr>
 <tr>
 <td><code>Audio<wbr/>Persona<wbr/>Haptics<wbr/>Gain</code></td>
@@ -34613,7 +34755,7 @@
 </tbody>
 </table></div>
 <p>Reset commands: <code>Reset<wbr/>Persona<wbr/>Haptics<wbr/>Command</code>, <code>Reset<wbr/>Persona<wbr/>Haptics<wbr/>Gain<wbr/>Command</code> (both on <code>PadViewModel</code>, alongside the Audio group’s other row resets).</p>
-<h3 id="steam-controller-2026-pcm-haptics-381">Steam Controller 2026 PCM haptics (#381)<a class="headerlink" href="#steam-controller-2026-pcm-haptics-381" title="Permanent link">¶</a></h3>
+<h3 id="steam-controller-2026-grips-381">Steam Controller 2026 grips (#381)<a class="headerlink" href="#steam-controller-2026-grips-381" title="Permanent link">¶</a></h3>
 <div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--short pf-table--rows" data-long="4" style='--c2:"Type";--c3:"Default"'>
 <thead>
 <tr>
@@ -34628,10 +34770,29 @@
 <td><code>Audio<wbr/>Triton<wbr/>Low<wbr/>Pass<wbr/>Hz</code></td>
 <td><code>int</code></td>
 <td><code>250</code></td>
-<td>Low-pass cutoff in Hz for the Steam Controller 2026 PCM haptic stream, clamped 60-1000. Past roughly 250 Hz the pad’s actuators start behaving like small speakers. 250 is one requester’s hardware-measured threshold on their own unit, not a device specification, which is why it stays tunable.</td>
+<td>Sound Cutoff: the low-pass in Hz for the sounds PadForge plays on the grips, its own and the PC’s, clamped 60-1000. Past roughly 250 Hz the pad’s actuators start behaving like small speakers. 250 is one requester’s hardware-measured threshold on their own unit, not a device specification, which is why it stays tunable.</td>
+</tr>
+<tr>
+<td><code>Audio<wbr/>Haptics<wbr/>Top<wbr/>Hz</code></td>
+<td><code>int</code></td>
+<td><code>3600</code></td>
+<td>(7.1.0) Haptics Cutoff: where a game’s own haptics end, clamped 60-3600. At 3600 they play whole.</td>
+</tr>
+<tr>
+<td><code>SteadyGripRumble</code></td>
+<td><code>bool</code></td>
+<td><code>true</code></td>
+<td>(7.1.0) Steady Rumble: the grips play a game’s rumble as steady tones, in one stream with its haptics. Off, the pad’s own rumble plays.</td>
+</tr>
+<tr>
+<td><code>Grip<wbr/>Trigger<wbr/>Strength</code></td>
+<td><code>int</code></td>
+<td><code>50</code></td>
+<td>(7.1.0) Trigger Effect Strength in percent, clamped 0-100. At 0 the grips play no trigger effects.</td>
 </tr>
 </tbody>
 </table></div>
+<p>Reset commands: <code>ResetHapticsTopCommand</code>, <code>Reset<wbr/>Steady<wbr/>Grip<wbr/>Rumble<wbr/>Command</code>, <code>Reset<wbr/>Grip<wbr/>Trigger<wbr/>Strength<wbr/>Command</code>, and <code>Reset<wbr/>Triton<wbr/>Low<wbr/>Pass<wbr/>Command</code> on <code>PadViewModel</code>. Reset All on Sound Output, on Force Feedback and on Adaptive Triggers also resets the rows on that card.</p>
 <h3 id="audio-dsp-chain-347_1">Audio DSP chain (#347)<a class="headerlink" href="#audio-dsp-chain-347_1" title="Permanent link">¶</a></h3>
 <p>Per (slot, device) like the rest of the bag, never gated on OutputType. The chain runs on the <code>AudioPassthroughService</code> sink only, upstream of the Opus encoder. Edited from the <code>PadViewModel.<wbr/>AudioDsp.cs</code> cards.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--short pf-table--rows" data-long="4" style='--c2:"Type";--c3:"Default"'>
@@ -35214,7 +35375,7 @@
 <p><strong>LightbarPaletteEntry</strong> (<code>ObservableObject</code>): <code>R</code>, <code>G</code>, <code>B</code> (byte), <code>Hex</code> (two-way <code>"RRGGBB"</code> shim, <code>[XmlIgnore]</code>).</p>
 <p><strong>GameColorHoldChoice</strong> (<code>INotifyPropertyChanged</code>, #629): one line of the Keep the Game’s Color box, with <code>Seconds</code> and its <code>Label</code> in words. <code>All</code> is one list for every page, from 1 second to 60 minutes with Until the Game Closes last. A line words itself again when the language changes, so the list is never replaced under a selection.</p>
 <h3 id="deviceslotconfigdata">DeviceSlotConfigData<a class="headerlink" href="#deviceslotconfigdata" title="Permanent link">¶</a></h3>
-<p>Serializable DTO. All scalar properties are <code>[XmlAttribute]</code>. The two palettes are <code>[XmlArray]</code>. Key defaults: <code>LeftEndPosition</code>/<code>RightEndPosition</code> = 255, <code>LeftStrength</code>/<code>RightStrength</code> = 200, <code>LeftFrequency</code>/<code>RightFrequency</code> = 10, <code>LightbarBlue</code> = 0xFF, <code>AudioMirrorEngageMode</code> = “Always”, <code>Audio<wbr/>Mirror<wbr/>Engage<wbr/>Release<wbr/>Ms</code> = 500, <code>AudioToneFilterMode</code> = “Off”, <code>AudioToneLimitHz</code> = 800, <code>Touchpad<wbr/>Synthetic<wbr/>Pressure</code> = false, <code>Touchpad<wbr/>Synthetic<wbr/>Touch<wbr/>Percent</code> = 50, <code>Audio<wbr/>Persona<wbr/>Haptics<wbr/>Enabled</code> = false, <code>AudioPersonaHapticsGain</code> = 100, <code>AudioTritonLowPassHz</code> = 250, <code>HeadphoneVolume</code> = 100 (a missing attribute on legacy XML keeps the initializer, so old configs load at full volume, the pre-feature effective behavior), <code>Ds5AudioBufferLength</code> = 48, <code>AudioOutputPath</code> = Automatic, <code>AudioCrossfeedLevel</code> = 0, <code>AudioCrossfeedCutHz</code> = 700, <code>AudioCrossfeedFeedDb</code> = 4.5, <code>AudioEqEnabled</code> = false, <code>AudioEqBands</code> = “”, <code>AudioEqPreampDb</code> = 0, <code>AudioLimiterEnabled</code> = true, <code>AudioLimiterCeiling</code> = 98, <code>GuideLedMode</code> = DeviceDefault, <code>GuideLedBrightness</code> = 100, <code>Peripheral<wbr/>Lighting<wbr/>Enabled</code> = false (#494: a config saved before the switch leaves every mouse and keyboard to its own software), <code>GameColorHoldSeconds</code> = 15 (#629, left out of the file at that value), <code>LightbarMode</code> = Off (the DTO default, migrated to PlayerNumber via <code>LightingRev</code>), <code>PlayerLedMode</code> = Off (likewise). It also carries a <code>DeviceGuid</code> (per-device key, empty = a legacy slot-level entry the loader fans out) and <code>LightingRev</code> (schema revision: 0 predates the PlayerNumber default and triggers the Off→PlayerNumber lift on load). <code>Lightbar<wbr/>Palette<wbr/>Entry<wbr/>Data</code> is the palette element (<code>R</code>, <code>G</code>, <code>B</code> byte attributes).</p>
+<p>Serializable DTO. All scalar properties are <code>[XmlAttribute]</code>. The two palettes are <code>[XmlArray]</code>. Defaults: <code>LeftEndPosition</code>/<code>RightEndPosition</code> = 255, <code>LeftStrength</code>/<code>RightStrength</code> = 200, <code>LeftFrequency</code>/<code>RightFrequency</code> = 10, <code>LightbarBlue</code> = 0xFF, <code>AudioMirrorEngageMode</code> = “Always”, <code>Audio<wbr/>Mirror<wbr/>Engage<wbr/>Release<wbr/>Ms</code> = 500, <code>AudioToneFilterMode</code> = “Off”, <code>AudioToneLimitHz</code> = 800, <code>Touchpad<wbr/>Synthetic<wbr/>Pressure</code> = false, <code>Touchpad<wbr/>Synthetic<wbr/>Touch<wbr/>Percent</code> = 50, <code>Audio<wbr/>Persona<wbr/>Haptics<wbr/>Enabled</code> = false, <code>AudioPersonaHapticsOff</code> = false, <code>AudioPersonaHapticsGain</code> = 100, <code>AudioTritonLowPassHz</code> = 250, <code>AudioHapticsTopHz</code> = 0 (a file without it is older than 7.1.0, and <code>SettingsService.<wbr/>HapticsTopOf</code> decides what it meant), <code>SteadyGripRumble</code> = true, <code>GripTriggerStrength</code> = 50, <code>HeadphoneVolume</code> = 100 (a missing attribute on legacy XML keeps the initializer, so old configs load at full volume, the pre-feature effective behavior), <code>Ds5AudioBufferLength</code> = 48, <code>AudioOutputPath</code> = Automatic, <code>AudioCrossfeedLevel</code> = 0, <code>AudioCrossfeedCutHz</code> = 700, <code>AudioCrossfeedFeedDb</code> = 4.5, <code>AudioEqEnabled</code> = false, <code>AudioEqBands</code> = “”, <code>AudioEqPreampDb</code> = 0, <code>AudioLimiterEnabled</code> = true, <code>AudioLimiterCeiling</code> = 98, <code>GuideLedMode</code> = DeviceDefault, <code>GuideLedBrightness</code> = 100, <code>Peripheral<wbr/>Lighting<wbr/>Enabled</code> = false (#494: a config saved before the switch leaves every mouse and keyboard to its own software), <code>GameColorHoldSeconds</code> = 15 (#629, left out of the file at that value), <code>LightbarMode</code> = Off (the DTO default, migrated to PlayerNumber via <code>LightingRev</code>), <code>PlayerLedMode</code> = Off (likewise). It also carries a <code>DeviceGuid</code> (per-device key, empty = a legacy slot-level entry the loader fans out) and <code>LightingRev</code> (schema revision: 0 predates the PlayerNumber default and triggers the Off→PlayerNumber lift on load). <code>Lightbar<wbr/>Palette<wbr/>Entry<wbr/>Data</code> is the palette element (<code>R</code>, <code>G</code>, <code>B</code> byte attributes).</p>
 <hr/>
 <h2 id="kbmslotconfig">KbmSlotConfig<a class="headerlink" href="#kbmslotconfig" title="Permanent link">¶</a></h2>
 <div class="pf-facts"><dl><div><dt>File</dt><dd><code>KbmSlotConfig.cs</code></dd></div></dl></div>
@@ -35952,7 +36113,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -36037,12 +36198,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

@@ -14,7 +14,7 @@ Each slot has its own:
 - [Force Feedback](force-feedback.md) / rumble settings
 - Bass Shakers (routes the game rumble and force feedback the slot receives to an audio output as low-frequency tones for bass shakers and subwoofers)
 - [Impulse Triggers](impulse-triggers.md) (Xbox One / Elite / Series sources, routed to DualSense as AT Vibration)
-- [Adaptive Triggers](adaptive-triggers.md) (DualSense / DualSense Edge)
+- [Adaptive Triggers](adaptive-triggers.md) (DualSense, DualSense Edge, Flydigi Apex, Steam Controller 2026)
 - [Lighting](lighting.md) (DualSense / DualSense Edge / DualShock 4 lightbar, PS Move sphere, Guide button LED brightness for Xbox One / Elite / Series pads and the 2015 Steam Controller, and HOME button LED brightness for the Switch Pro Controller, right Joy-Con, combined Joy-Con pair, and charging grip)
 - [Gyro](../guides/gyro.md) tuning, calibration, engage gates, and Motion Passthrough
 - [Touchpad](touchpad.md) outputs (stick / D-pad / mouse) and gesture engine
@@ -82,7 +82,7 @@ Pick the type when you add the controller. You can also switch an existing contr
 
 ### Xbox
 
-The default. 2 sticks, 2 triggers, 1 D-Pad, 11 buttons, plus Share on the Xbox Series presets. HIDMaestro-backed. Almost every PC game with controller support reads Xbox-style input natively, so this is what to pick when you do not know what to pick.
+The default. 2 sticks, 2 triggers, 1 D-Pad, 11 buttons, plus Share on the Xbox Series presets. HIDMaestro-backed. Almost every PC game with controller support reads Xbox-style input natively, so this is what to pick when you do not know what to pick. A new one has the preset **Xbox Series X|S Controller (Bluetooth)**, which games show as a wireless controller.
 
 ### PlayStation
 
@@ -102,7 +102,7 @@ On either Switch Pro preset, map a motion source on the slot, or a stick on the 
 
 The two Switch 2 Pro presets are one pad in two forms, and the program that reads it decides which to pick.
 
-**Nintendo Switch 2 Pro Controller** is a HID gamepad. DirectInput, Windows.Gaming.Input, browsers and every other program read its buttons and sticks. It carries neither motion nor rumble: its input report has no motion data, and HIDMaestro decodes no rumble for it.
+**Nintendo Switch 2 Pro Controller** is a HID gamepad. DirectInput, Windows.Gaming.Input, browsers and every other program read its buttons and sticks. It carries neither motion nor rumble: its input report has no motion data, and HIDMaestro decodes no rumble for it. A stick held up is at the high end of its axis, as on the real controller. On one you added before PadForge 7.1.0 it stays at the low end, where it was.
 
 **Nintendo Switch 2 Pro Controller: Full** is the pad as it appears over USB, with the second interface a program has to start it through. Steam reads it, and so does a program whose SDL is built with libusb. They get the gyro and the accelerometer, from a motion source on the slot or from the Motion rows, and the rumble they send comes back to the mapped device and Bass Shakers. Every other program sees a gamepad that never reports, which is what a real Switch 2 Pro Controller on a cable gives it on Windows. Like the default PlayStation preset, it rides HIDMaestro's USB transport, which installs the first time a slot needs it (see [Driver Management](driver-management.md)).
 
@@ -116,9 +116,15 @@ Joy-Cons, the NSO retro pads, and the GameCube adapter are not in this category.
 
 A customizable virtual joystick. Up to 8 axes, 128 buttons, 4 POV hats. The **Preset** picker picks the Custom entry or one of the 102 HIDMaestro profiles it lists for Extended, and the Extended card under the picture sets how many of each the device exposes with **Customize** (HOTAS, wheels, third-party gamepads, and Valve's controllers). The DirectInput device name Windows reports comes from the active profile. A schematic view shows the live HID layout, except on the Valve profiles, which draw the pad itself.
 
-With **Customize** on, the **Product String**, **VID** and **PID** on the card replace the preset's own, and Windows gets a plain report with the sticks, triggers, POVs and buttons you set. A game that knows a product by its IDs may expect that product's own report and misread this one. The Valve presets and the SInput preset keep their own report.
+With **Customize** on, the **Product String**, **VID** and **PID** on the card replace the preset's own. Change only those, and the controller still sends the preset's own report. Change a count, or turn **Force Feedback** on or off, and Windows gets a plain report with the sticks, triggers, POVs and buttons you set. A game that knows a product by its IDs may expect that product's own report and misread a plain one. The Valve presets and the SInput preset always keep their own report, so the counts and the switch change nothing on them.
 
-Picking another preset resets the counts to its own. **Customize** stays on, and a name or an ID you set stays as well. Click **Reset All** on the card after the change, or turn **Customize** off, and the controller goes out under the new preset's name and IDs.
+A controller you customized before PadForge 7.1.0 still sends the plain report it sent then. To give it the preset's own, click **Reset All** on the card and enter your name and IDs again. That turns **Force Feedback** off on every preset but the **SideWinder Force Feedback 2 Joystick**, because the report of the others has no force feedback for games. Turn it on again, and Windows gets the plain report again.
+
+On a wheel's preset, Stick 1 X turns the wheel, Trigger 1 is the accelerator, Trigger 2 is the brake, and Trigger 3 is the clutch if the wheel has one. Each pedal of a pedal set is a trigger as well, and a rudder is a stick with one way.
+
+Many real wheels send their highest value for a released pedal, and some flight sticks do for an idle throttle. The ones you add do the same. One you added before PadForge 7.1.0 keeps the direction it had then, so an **Invert** you turned on for it still fits.
+
+Picking another preset resets the counts and **Force Feedback** to its own. **Customize** stays on, and a name or an ID you set stays as well. Click **Reset All** on the card after the change, or turn **Customize** off, and the controller goes out under the new preset's name and IDs.
 
 Sim titles (DCS World, MSFS, X-Plane, iRacing) read DirectInput best. Extended slots also deliver [force feedback](force-feedback.md) to sim titles that support it.
 
@@ -156,7 +162,7 @@ Every profile but the plain **Steam Deck Controller** carries both trackpads, as
 
 Assign a Steam Deck, a Steam Controller, or any other gamepad and the slot auto-maps it: the face buttons, bumpers, sticks, triggers, View / Menu, Steam, and Quick Access from the pad's buttons, the rear buttons from SDL's four paddle positions (the two grips on the 2015 wire), the D-Pad from the device's hat, each trackpad from the device's matching touchpad (a one-pad device lands on the left pad), the pad clicks from the click buttons the device advertises, gyro and accelerometer from the device's sensors, and the stick and grip touch sensors from the ones the pad has. A Steam Deck lists its two stick tops and a 2026 Steam Controller its stick tops and grips under the pad's own name in the source picker. Over the preview, a row of capsules shows each sensor the slot's pad carries: a capsule lights while its output is on, and a click on it records its row.
 
-Switching one Valve profile to another moves every binding to the same control on the new pad, drops bindings for controls the new pad lacks, and auto-maps the controls the old pad never had, such as the 2026 pad's D-Pad buttons after a Steam Deck. A profile restored at launch changes nothing. The same rule covers the two Nintendo presets.
+Switching one Valve profile to another moves every binding to the same control on the new pad, drops bindings for controls the new pad lacks, and auto-maps the controls the old pad never had, such as the 2026 pad's D-Pad buttons after a Steam Deck. A control you cleared stays empty. The 2015 pad has one place for the right stick's click and the right pad's click, and each goes back to its own control on the next pad. A profile restored at launch changes nothing. The same rule covers the two Nintendo presets.
 
 #### Presets for a controller PadForge does not ship
 
@@ -388,7 +394,7 @@ The header holds the type tile, the type name and number, the **Preset** picker 
 
 A section shows only while one of its parts has something for this controller and its selected device, so a controller with no gyro, touchpad or pointer has no Motion & Touch. Mappings and Macros & Menus are always there.
 
-**Bass Shakers** shows on Xbox, PlayStation and Nintendo controllers, and on Extended controllers with force feedback enabled (the Force Feedback switch decides when Customize is on, the profile's own descriptor when it is off). With Customize off it also shows on the Steam Deck Controller (Composite), SInput Gamepad and Joypad-OS Steam Input Gamepad profiles, whose rumble commands PadForge decodes without a force feedback descriptor. It routes the game rumble and force feedback the virtual controller receives to an audio output as low-frequency tones for bass shakers and subwoofers. Extended controllers without force feedback, Keyboard + Mouse, MIDI and VR controllers have no feedback surface and hide it.
+**Bass Shakers** shows on Xbox, PlayStation and Nintendo controllers, and on Extended controllers with force feedback, from the preset or from the **Force Feedback** switch under **Customize**. It also shows on the Steam Deck Controller (Composite) and SInput Gamepad presets, and on Joypad-OS Steam Input Gamepad, the Joy-Con presets, their charging grips and the N64 Controller presets while those send their own report. PadForge decodes their rumble commands without a force feedback descriptor. The section routes the game rumble and force feedback the virtual controller receives to an audio output as low-frequency tones for bass shakers and subwoofers. Extended controllers without force feedback, Keyboard + Mouse, MIDI and VR controllers have no feedback surface and hide it.
 
 The output cards show on every type except MIDI and VR. The SOCD cleaner is among them for every type that shows them. **Keep Controller Awake** sits beside it on Xbox and PlayStation controllers only. That card holds a small stick deflection so games that switch their prompts the moment they see mouse or keyboard input keep treating the pad as the active device.
 
@@ -401,13 +407,13 @@ The other parts follow the physical device selected in the header, not the contr
 | Mouse gestures | Sticks & Triggers | a mouse |
 | [Force Feedback](force-feedback.md) | Rumble & Haptics | a stick-class input, a haptic mouse or keyboard, or a Novint Falcon (hidden for other keyboards, mice, touchpads and MIDI) |
 | [Impulse Triggers](impulse-triggers.md) | Rumble & Haptics | Xbox One / Elite / Series trigger motors |
-| [Adaptive Triggers](adaptive-triggers.md) | Rumble & Haptics | a DualSense or DualSense Edge |
+| [Adaptive Triggers](adaptive-triggers.md) | Rumble & Haptics | a DualSense or DualSense Edge, a Flydigi Apex 4, 5 or 6 Pro, or a Steam Controller 2026 |
 | [Wheel](wheel.md) | Rumble & Haptics | a racing wheel. A recognized Logitech, Fanatec or Thrustmaster model gets the Wheel card (rotation range, RPM shift LEDs) and the Centering card. A wheel routed through SDL with a spring or a constant force gets the Centering card alone |
 | [Gyro](../guides/gyro.md) | Motion & Touch | a gyro or an accelerometer. The gyro-rate cards need a gyro |
 | [Touchpad](touchpad.md) | Motion & Touch | a touch surface (DualShock 4, DualSense, the Steam Controller family, Steam Deck, Windows Precision Touchpads) |
 | IR pointer | Motion & Touch | an IR camera ([Wii Remote](../devices/wii-controllers.md)) |
 | [Lighting](lighting.md) | Lights & Sound | a lightbar or lit sphere (DualSense family, DualShock 4, PS Move), a Guide LED (Xbox One / Elite / Series, 2015 Steam Controller), a HOME button LED (Switch Pro Controller, right Joy-Con, combined Joy-Con pair, charging grip), or the lighting of a keyboard, mouse or vendor row |
-| [Controller Audio](controller-audio.md) | Lights & Sound | a speaker (DualSense family, DualShock 4, Wii Remote), or a haptic actuator that plays macro sounds as tones (Joy-Con, Switch Pro Controller, Steam Controller 2015, Steam Deck, Steam Controller 2026) |
+| [Controller Audio](controller-audio.md) | Lights & Sound | a speaker (DualSense family, DualShock 4, Wii Remote), a haptic actuator that plays macro sounds as tones (Joy-Con, Switch Pro Controller, Steam Controller 2015, Steam Deck, SInput pads), or grips that play the sound itself (Steam Controller 2026, Flydigi Apex 6 Pro) |
 
 Keyboard + Mouse controllers keep [Stick Deadzones](stick-deadzones.md) for mapping the sticks to mouse movement and scroll. MIDI controllers hide the stick and trigger parts, since a MIDI controller maps to CC and note values, not sticks and triggers.
 
@@ -445,7 +451,7 @@ Each pairing of a device and a controller has its own mappings, deadzones and se
 - [Menus](../guides/menus.md): on-screen ring and grid menus.
 - [Stick Deadzones](stick-deadzones.md) and [Trigger Deadzones](trigger-deadzones.md): stick and trigger tuning.
 - [Force Feedback](force-feedback.md) and [Impulse Triggers](impulse-triggers.md): body-rumble and trigger-motor effects.
-- [Adaptive Triggers](adaptive-triggers.md) and [Lighting](lighting.md): DualSense-specific effects.
+- [Adaptive Triggers](adaptive-triggers.md) and [Lighting](lighting.md): trigger effects and lights.
 - [Touchpad](touchpad.md) and [Controller Audio](controller-audio.md): touchpad gestures and speaker output.
 - [Gyro](../guides/gyro.md): motion-sensor mapping.
 - [Wheel](wheel.md): native force-feedback wheel settings.
@@ -454,4 +460,4 @@ Each pairing of a device and a controller has its own mappings, deadzones and se
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4308,6 +4308,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="TritonPcmEncoder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-classes-beside-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The classes beside it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -8245,6 +8262,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="TritonPcmEncoder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-classes-beside-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The classes beside it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -9705,7 +9739,7 @@
 </tr>
 <tr>
 <td><code>PadForge.<wbr/>Engine.<wbr/>Haptics</code></td>
-<td>(v3.6) HD haptic tone path (#147): <code>Haptic<wbr/>Tone<wbr/>Encoder</code> (per-family wire bytes), <code>Haptic<wbr/>Tone<wbr/>Reducer</code> (PCM to tone), <code>WiiSpeakerAdpcm</code> (Yamaha 4-bit ADPCM, off the live path). (v4.4) <code>TritonPcmEncoder</code> (Steam Controller 2026 PCM stream reports, #381)</td>
+<td>(v3.6) HD haptic tone path (#147): <code>Haptic<wbr/>Tone<wbr/>Encoder</code> (per-family wire bytes), <code>Haptic<wbr/>Tone<wbr/>Reducer</code> (PCM to tone), <code>WiiSpeakerAdpcm</code> (Yamaha 4-bit ADPCM, off the live path). (v4.4 and v7.1, #381) The sample stream of a Steam Controller 2026: <code>TritonPcmEncoder</code> and <a href="#the-classes-beside-it">the classes beside it</a></td>
 </tr>
 <tr>
 <td><code>PadForge.<wbr/>Engine.<wbr/>Touchpad</code></td>
@@ -9999,6 +10033,7 @@
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Sticks</span><span class="p">;</span><span class="w">     </span><span class="c1">// Number of thumbsticks (each consumes 2 of Axes)</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Triggers</span><span class="p">;</span><span class="w">   </span><span class="c1">// Number of triggers (each consumes 1 of Axes)</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">TriggerClickButtonMask</span><span class="p">;</span><span class="w"> </span><span class="c1">// bit i = raw button i is a LeftTriggerClick/RightTriggerClick role (e.g. ZL/ZR), derived at slot sync from the HM profile layout</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">AxesThatCountDown</span><span class="p">;</span><span class="w">   </span><span class="c1">// the preset's axes that count down, as the controller remembers them ("Y Z Rz"), null or empty for none</span>
 
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">IsTriggerSlot</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">axisIndex</span><span class="p">);</span>
 <span class="p">}</span>
@@ -10017,9 +10052,9 @@
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">ulong</span><span class="w"> </span><span class="n">Keys3</span><span class="p">;</span><span class="w">             </span><span class="c1">// VK 192-255</span>
 
 <span class="w">    </span><span class="c1">// Mouse output</span>
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">short</span><span class="w"> </span><span class="n">MouseDeltaX</span><span class="p">;</span><span class="w">       </span><span class="c1">// Mouse X delta (signed, pixels per frame)</span>
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">short</span><span class="w"> </span><span class="n">MouseDeltaY</span><span class="p">;</span><span class="w">       </span><span class="c1">// Mouse Y delta (signed, pixels per frame)</span>
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">short</span><span class="w"> </span><span class="n">ScrollDelta</span><span class="p">;</span><span class="w">       </span><span class="c1">// Mouse scroll delta (positive = up)</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">MouseDeltaX</span><span class="p">;</span><span class="w">         </span><span class="c1">// Mouse X delta (signed, 32767 = full push at Speed 1)</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">MouseDeltaY</span><span class="p">;</span><span class="w">         </span><span class="c1">// Mouse Y delta (signed, 32767 = full push at Speed 1)</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ScrollDelta</span><span class="p">;</span><span class="w">         </span><span class="c1">// Mouse scroll delta (positive = up, 32767 = full push at Speed 1)</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="n">MouseButtons</span><span class="p">;</span><span class="w">       </span><span class="c1">// Bit 0=LMB, 1=RMB, 2=MMB, 3=X1, 4=X2</span>
 
 <span class="w">    </span><span class="c1">// Pre-deadzone values (for UI stick/trigger preview)</span>
@@ -10028,7 +10063,7 @@
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">short</span><span class="w"> </span><span class="n">PreDzScrollDelta</span><span class="p">;</span><span class="w">  </span><span class="c1">// Scroll before deadzone</span>
 
 <span class="w">    </span><span class="c1">// Horizontal tilt-wheel (#154)</span>
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">short</span><span class="w"> </span><span class="n">ScrollDeltaH</span><span class="p">;</span><span class="w">      </span><span class="c1">// Horizontal scroll (+ = right), sent as MOUSEEVENTF_HWHEEL</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ScrollDeltaH</span><span class="p">;</span><span class="w">        </span><span class="c1">// Horizontal scroll (+ = right), sent as MOUSEEVENTF_HWHEEL</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">short</span><span class="w"> </span><span class="n">PreDzScrollDeltaH</span><span class="p">;</span><span class="w"> </span><span class="c1">// Horizontal scroll before deadzone</span>
 
 <span class="w">    </span><span class="c1">// Absolute pointer aim (#146 Wii IR)</span>
@@ -11245,6 +11280,11 @@
 <td>Raised on the poll thread when a joystick gains its rumble capability after the open: a joystick without rumble asks SDL’s <code class="pf-long">SDL_<wbr/>PROP_<wbr/>JOYSTICK_<wbr/>CAP_<wbr/>RUMBLE_<wbr/>BOOLEAN</code> again every 5 s (<code>Rumble<wbr/>Capability<wbr/>Reread<wbr/>Ms</code>), since the fork’s Bluetooth Switch 2 recovery and the HID drivers’ property updates can set it late. The Devices row and the controller page read it again.</td>
 </tr>
 <tr>
+<td><code>GiveRumbleTo</code> / <code>TakeRumbleFrom</code></td>
+<td><code class="pf-long">bool GiveRumbleTo(<wbr/>Action<wbr/>&lt;ushort, ushort&gt; writer)</code> / <code class="pf-long">void TakeRumbleFrom(<wbr/>Action<wbr/>&lt;ushort, ushort&gt; writer)</code></td>
+<td>(7.1.0, #381) Hands the pad’s rumble to somebody who plays it in SDL’s place, and gives it back. From then on every level goes to <code>writer</code>, the one in force first, under the lock that orders the levels. <code>GiveRumbleTo</code> returns true when SDL was playing a rumble, whose stop the pad was sent. The grips of a 2026 Steam Controller take it, since SDL’s rumble report would stop the haptics on them.</td>
+</tr>
+<tr>
 <td><code>Home<wbr/>Led<wbr/>Percent<wbr/>To<wbr/>Byte</code></td>
 <td><code>internal static byte Home<wbr/>Led<wbr/>Percent<wbr/>To<wbr/>Byte(int percent)</code></td>
 <td>(4.1.0) 0–100 percent to the equal-RGB LED byte: <code>ceil(percent * 255 / 100)</code>. Ceiling is deliberate. SDL recovers percent as <code>(int)((v / 255.0f) * 100.0f)</code>, and the ceiling makes that round-trip exact for every percent where plain rounding slips low on some values (99 to 98). Unit-tested (<code>GuideLedTests</code>).</td>
@@ -11382,7 +11422,7 @@
 <span class="w">    </span><span class="n">None</span><span class="p">,</span><span class="w">       </span><span class="c1">// No haptic support</span>
 <span class="w">    </span><span class="n">LeftRight</span><span class="p">,</span><span class="w">  </span><span class="c1">// Best: SDL_HAPTIC_LEFTRIGHT (dual-motor)</span>
 <span class="w">    </span><span class="n">Sine</span><span class="p">,</span><span class="w">       </span><span class="c1">// Periodic effect (period varies by motor)</span>
-<span class="w">    </span><span class="n">Constant</span><span class="w">    </span><span class="c1">// Fallback: constant level from dominant motor</span>
+<span class="w">    </span><span class="n">Constant</span><span class="w">    </span><span class="c1">// Fallback: constant force that swings to both sides, from the stronger motor</span>
 <span class="p">}</span>
 </code></pre></div>
 <hr/>
@@ -12669,7 +12709,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Static helpers for the native wheel writers: <code>Compute<wbr/>Wheel<wbr/>Steering<wbr/>Level</code> (gain-scaled magnitude projected onto the steering axis, sampled through the periodic waveform, with the wave’s offset on top), <code>Compute<wbr/>Wheel<wbr/>Steering<wbr/>Peak</code> (the same projection without the waveform, for firmware periodic effects), <code>Compute<wbr/>Wheel<wbr/>Steering<wbr/>Offset</code> (a wave’s offset on the same axis), <code>ComputeWheelRumbleLevel</code> (rumble turned into a steering-axis buzz, 120 ms period for the heavy channel and 40 ms for the light one), <code>IsPeriodicEffect</code>, <code>Is<wbr/>Generic<wbr/>Wheel<wbr/>Spring<wbr/>Capable</code> (haptic handle, spring support, and <code>InputDeviceType.Driving</code>, shared with the Centering card’s gate), <code>Is<wbr/>Generic<wbr/>Wheel<wbr/>Vehicle<wbr/>Capable</code> (haptic handle, constant-force support, and <code>InputDeviceType.Driving</code>: a wheel routed through SDL that can run Vehicle mode), and <code>Fold<wbr/>Triggers<wbr/>For<wbr/>Direct<wbr/>Writer</code> (max-folds the trigger levels into the body motors for a direct writer without trigger motors, the Padix converter or a Bliss-Box port, when <code>TriggerRumbleFold</code> is on). <code>CenteringLevelStep</code> (8) is the least change in the centering force’s level that is written, a 4000th of the range.</p>
+<p>Static helpers for the native wheel writers: <code>Compute<wbr/>Wheel<wbr/>Steering<wbr/>Level</code> (gain-scaled magnitude projected onto the steering axis, sampled through the periodic waveform, with the wave’s offset on top), <code>Compute<wbr/>Wheel<wbr/>Steering<wbr/>Peak</code> (the same projection without the waveform, for firmware periodic effects), <code>Compute<wbr/>Wheel<wbr/>Steering<wbr/>Offset</code> (a wave’s offset on the same axis), <code>ComputeWheelRumbleLevel</code> (rumble turned into a steering-axis buzz, 120 ms period for the heavy channel and 40 ms for the light one), <code>WheelWaveOf</code> (the wave behind either level, a <code>WheelWave</code> whose <code>LevelNow</code> gives the level of the moment, kept for 2 ms on a wheel that is sent its levels and for 16 ms where each one is waited for), <code>IsPeriodicEffect</code>, <code>Is<wbr/>Generic<wbr/>Wheel<wbr/>Spring<wbr/>Capable</code> (haptic handle, spring support, and <code>InputDeviceType.Driving</code>, shared with the Centering card’s gate), <code>Is<wbr/>Generic<wbr/>Wheel<wbr/>Vehicle<wbr/>Capable</code> (haptic handle, constant-force support, and <code>InputDeviceType.Driving</code>: a wheel routed through SDL that can run Vehicle mode), and <code>Fold<wbr/>Triggers<wbr/>For<wbr/>Direct<wbr/>Writer</code> (max-folds the trigger levels into the body motors for a direct writer without trigger motors, the Padix converter or a Bliss-Box port, when <code>TriggerRumbleFold</code> is on). <code>CenteringLevelStep</code> (8) is the least change in the centering force’s level that is written, a 4000th of the range.</p>
 <h3 id="private-methods">Private Methods<a class="headerlink" href="#private-methods" title="Permanent link">¶</a></h3>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
@@ -12996,7 +13036,7 @@
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">uint</span><span class="w"> </span><span class="n">NegativeSaturation</span><span class="p">;</span><span class="w">      </span><span class="c1">// 0–10000</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><code>Vibration.Beside</code> is made of three small types in the same file. <code>WheelEffects</code> names the kind of the effect in <code>ConditionAxes</code> and holds a <code>ConditionSet</code> and a <code>ForceEffect</code>. <code>ConditionSet</code> is the steering axis of one spring, one damper and one friction effect, with inertia in the damper’s place where no damper plays, since a Logitech and a Thrustmaster wheel take it as one. <code>ForceEffect</code> is the strongest constant, ramp or periodic effect: its type, signed magnitude, direction, period and, for a wave, its <code>WavePlacement</code>.</p>
+<p><code>Vibration.Beside</code> is made of three small types in the same file. <code>WheelEffects</code> names the kind of the effect in <code>ConditionAxes</code> and holds a <code>ConditionSet</code> and a <code>ForceEffect</code>. <code>ConditionSet</code> is the steering axis of one spring, one damper and one friction effect, with inertia in the damper’s place where no damper plays, since a Logitech and a Thrustmaster wheel take it as one. Two effects of one kind are added up into one (<code>ConditionAxisData.And</code>). <code>ForceEffect</code> is the game’s constant, ramp and periodic effects as one force: its type, signed magnitude, direction, period and, for a wave, its <code>WavePlacement</code>.</p>
 <hr/>
 <h2 id="inputhookmanager">InputHookManager<a class="headerlink" href="#inputhookmanager" title="Permanent link">¶</a></h2>
 <div class="pf-facts"><dl><div><dt>File</dt><dd><code>PadForge.<wbr/>Engine/<wbr/>Common/<wbr/>InputHookManager.cs</code></dd></div><div><dt>Namespace</dt><dd><code>PadForge.Engine.Common</code></dd></div></dl></div>
@@ -14121,7 +14161,7 @@
 <td>Joy-Con / Switch Pro</td>
 <td>0x10 rumble payload</td>
 <td><code class="pf-long">Encode<wbr/>Joy<wbr/>Con<wbr/>Rumble(<wbr/>freqHz, amp)</code></td>
-<td>Closed-form log2 encoding. <code>Fold<wbr/>Joy<wbr/>Con<wbr/>Frequency</code> octave-folds out-of-band notes into [41, 626] Hz. Float32 math (MathF) to stay bit-faithful to the on-hardware reference.</td>
+<td>Closed-form log2 encoding. <code>Fold<wbr/>Joy<wbr/>Con<wbr/>Frequency</code> octave-folds out-of-band notes into [41, 626] Hz. The high band starts at 82 Hz, so a tone of 80 Hz or less plays there one octave up, while the low band keeps its pitch. An amplitude of 0 gives the neutral payload (<code>JoyConNeutral</code>) at any frequency. Float32 math (MathF) to stay bit-faithful to the on-hardware reference.</td>
 </tr>
 <tr>
 <td>Steam Controller 2015 / Deck</td>
@@ -14130,7 +14170,7 @@
 <td>Square-wave, pitch-only. The Deck’s built-in controller reuses this exact path (no separate Deck encoder). <code>Stamp<wbr/>Steam2015<wbr/>Gain</code> turns a blob for a 2015 pad into Valve’s whole <code>Msg<wbr/>Fire<wbr/>Haptic<wbr/>Pulse</code> (#621): length <code>Steam<wbr/>Full<wbr/>Pulse<wbr/>Length</code> (0x0A), <code>Steam2015<wbr/>Pulse<wbr/>Gain<wbr/>Db</code> (+6 dB) little-endian in bytes 9 and 10, and normal priority (0) in byte 11. A blob that is not 0x8F, or too short, is left alone. No 2015 pad has run the gain with this build, and no source gives the gain Steam itself sends.</td>
 </tr>
 <tr>
-<td>Steam Controller 2026 (Triton)</td>
+<td>Steam Controller 2026 (Triton) that takes no samples</td>
 <td>0x83 LFO-tone output</td>
 <td><code>Encode<wbr/>Triton<wbr/>Tone(<wbr/>haptic, freqHz, amp)</code></td>
 <td>10-byte output report. Byte 2 is a signed int8 <code>gain_db</code> (0 dB at amp=1, floored at −40, never positive). Actuator index 0/1/3/4 over BLE. Wired (PID 0x1302) and the puck relay drive the <code>Triton<wbr/>Actuators<wbr/>Wired</code> {0, 3} pad+grip pair, because four simultaneous actuators garble on serialized delivery (bench 2026-07-27). Grips driven through the per-note trackpad→grip frequency map so both sound the same pitch.</td>
@@ -14148,7 +14188,7 @@
 <hr/>
 <h2 id="tritonpcmencoder">TritonPcmEncoder<a class="headerlink" href="#tritonpcmencoder" title="Permanent link">¶</a></h2>
 <div class="pf-facts"><dl><div><dt>File</dt><dd><code>PadForge.<wbr/>Engine/<wbr/>Haptics/<wbr/>TritonPcmEncoder.cs</code></dd></div><div><dt>Namespace</dt><dd><code>PadForge.Engine.Haptics</code></dd></div></dl></div>
-<p>(4.4.0, #381, asked in discussion #371) Steam Controller 2026 (Triton) PCM haptic stream encoding. The firmware takes continuous PCM through a streaming interface that sits beyond the 0x80–0x85 tone family Valve’s SDL driver exposes: output report 0x86 configures the stream, 0x88 carries stereo sample data, and input report 0x44 reports per-actuator stream state. Pure byte assembly, unit-tested without hardware. Transport, pacing, lifecycle and the choice of pads and transports live in the App-side <code>HapticToneService</code> (<code>ArmTritonPcm</code>, <code>StreamTritonPcmTick</code>). <code>PadForge.<wbr/>App/<wbr/>Common/<wbr/>Input/<wbr/>TritonPcmSupport.cs</code> holds its helpers: <code>Triton<wbr/>Pcm<wbr/>Low<wbr/>Pass<wbr/>Provider</code>, the fourth-order Butterworth low-pass applied at the 48 kHz mix rate before the downsample, and <code>TritonPcmWriteRing</code>, the overlapped write ring.</p>
+<p>(4.4.0, #381, asked in discussion #371) The bytes of the Steam Controller 2026’s (Triton) sample stream. The firmware takes continuous PCM through a streaming interface that sits beyond the 0x80–0x85 tone family Valve’s SDL driver exposes: output report 0x86 configures the stream, 0x88 carries stereo sample data for the two grips, and input report 0x44 reports per-actuator stream state. Pure byte assembly, unit-tested without hardware. What goes into the packets and when they leave is the work of the classes below. The pad itself, its handle and its settings belong to the App-side <code>HapticToneService.<wbr/>Triton.cs</code> and <code>TritonPcmSupport.cs</code>. The whole path is on <a href="../steam-controller-haptics-internals/">Steam Controller Haptics Internals</a>.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="3" style='--c2:"Value"'>
 <thead>
 <tr>
@@ -14171,12 +14211,7 @@
 <tr>
 <td><code>Target<wbr/>Internal<wbr/>Both</code></td>
 <td><code>2</code></td>
-<td>0x86 target: both internal (grip) actuators. The 0x86 target table is not the 0x83 tone side table, so no enum is shared across the two reports.</td>
-</tr>
-<tr>
-<td><code>Target<wbr/>Trackpad<wbr/>Both</code></td>
-<td><code>5</code></td>
-<td>0x86 target: both trackpad actuators.</td>
+<td>0x86 target: both grips, which are all that a report 0x88 reaches. The 0x86 target table is not the 0x83 tone side table, so no enum is shared across the two reports.</td>
 </tr>
 <tr>
 <td><code>ModeWired8k16</code></td>
@@ -14189,9 +14224,9 @@
 <td>8 kHz stereo G.711 mu-law, the dongle (Puck) format. The dongle’s USB interrupt interval halves its bandwidth, so 16-bit is blocked on wireless.</td>
 </tr>
 <tr>
-<td><code>SampleRate</code></td>
-<td><code>8000</code></td>
-<td>Stream sample rate for both shipped modes.</td>
+<td><code>Mode4kMuLaw</code></td>
+<td><code>9</code></td>
+<td>4 kHz stereo G.711 mu-law, for a connection that does not carry 258 packets a second: Bluetooth, and a dongle on a poor radio.</td>
 </tr>
 <tr>
 <td><code>Frames<wbr/>Per<wbr/>Packet16</code></td>
@@ -14210,7 +14245,7 @@
 </tr>
 </tbody>
 </table></div>
-<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2 3" style='--c2:"Signature";--c3:"Description"'>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="2 3" style='--c2:"Signature";--c3:"Description"'>
 <thead>
 <tr>
 <th>Method</th>
@@ -14220,11 +14255,6 @@
 </thead>
 <tbody>
 <tr>
-<td><code>Packet<wbr/>Period<wbr/>Microseconds</code></td>
-<td><code class="pf-long">static int Packet<wbr/>Period<wbr/>Microseconds(bool muLaw)</code></td>
-<td>Packet period at 8 kHz for the mode’s frame count: 1875 for 16-bit, 3875 for mu-law.</td>
-</tr>
-<tr>
 <td><code>FramesPerPacket</code></td>
 <td><code>static int Frames<wbr/>Per<wbr/>Packet(bool muLaw)</code></td>
 <td>Frames carried per packet for the mode.</td>
@@ -14232,7 +14262,7 @@
 <tr>
 <td><code>Encode<wbr/>Stream<wbr/>Command</code></td>
 <td><code>static byte[] Encode<wbr/>Stream<wbr/>Command(bool enable, byte target, byte mode)</code></td>
-<td>The 4-byte 0x86 command <code>[0x86, operation, target, mode]</code>, operation 1 = disable and 2 = enable. A disable sends mode 0. The arm sequence is disable both targets, wait 10 ms, then enable both with the mode, because reconfiguring a running stream is rejected (0x44 bit 6). The transport pads to the interface’s <code>Output<wbr/>Report<wbr/>Byte<wbr/>Length</code>.</td>
+<td>The 4-byte 0x86 command <code>[0x86, operation, target, mode]</code>, operation 1 = disable and 2 = enable. A disable sends mode 0. A start is a disable, 10 ms of waiting, and an enable with the mode, because reconfiguring a running stream is rejected (0x44 bit 6). The transport pads to the interface’s <code>Output<wbr/>Report<wbr/>Byte<wbr/>Length</code>.</td>
 </tr>
 <tr>
 <td><code>Encode<wbr/>Stereo<wbr/>Packet</code></td>
@@ -14256,7 +14286,51 @@
 </tr>
 </tbody>
 </table></div>
-<p>Mu-law silence is <code>0xFF</code>, not zero. TritonLib pads mu-law tails with zero, which decodes to −8031, near full-scale negative, and clicks at every track end.</p>
+<p>Mu-law silence is <code>0xFF</code>, not zero. TritonLib pads mu-law tails with zero, which decodes to −8031 on G.711’s 14-bit scale, near full-scale negative, and clicks at every track end.</p>
+<h3 id="the-classes-beside-it">The classes beside it<a class="headerlink" href="#the-classes-beside-it" title="Permanent link">¶</a></h3>
+<p>(7.1.0, #381) All in <code>PadForge.Engine/Haptics</code>, one file each, with no device access. Times are <code>MediaClock</code>’s, 100 ns units.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Class</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TritonPcmFormat</code></td>
+<td>One of the four ways a connection carries samples: <code>Cable</code>, <code>Puck</code>, <code>PuckNarrow</code>, <code>Bluetooth</code>. It holds the mode, the rate, the frames in a packet, the packets that leave together (<code>PacketsPerBeat</code>) and the packets of a fill (<code>FillPackets</code>), and derives <code>StartPacket</code>, <code>SpareTime</code> and <code>StallTime</code> from them.</td>
+</tr>
+<tr>
+<td><code>Triton<wbr/>Haptic<wbr/>Stream</code></td>
+<td>The stream’s states and its clock. <code>Step(now, wanted)</code> does what is due and returns the time of the next call. It writes through <code>ITriton<wbr/>Stream<wbr/>Port</code>, so tests run it against a model of the pad. <code>Add</code> lets the caller mix its own sounds into a packet, <code>Disturb</code> says that an order stopped the grips, and <code>Unfit</code> that the connection does not carry the format.</td>
+</tr>
+<tr>
+<td><code>Haptic<wbr/>Playout<wbr/>Ring</code></td>
+<td>A game’s samples at 48 kHz between the thread they arrive on (<code>Write</code>) and the thread that plays them (<code>Read</code>). It keeps what waits as small as the arrivals allow.</td>
+</tr>
+<tr>
+<td><code>HapticDecimator</code></td>
+<td>48 kHz to 8 or 4 kHz with one windowed sinc, the same delay at every frequency.</td>
+</tr>
+<tr>
+<td><code>HapticLowPass</code></td>
+<td>A fourth-order low-pass at the user’s Haptics Cutoff.</td>
+</tr>
+<tr>
+<td><code>Haptic<wbr/>Peak<wbr/>Limiter</code></td>
+<td>Turns a mix down that would pass 97 % of full scale, and lets go over 100 ms.</td>
+</tr>
+<tr>
+<td><code>TritonGripRumble</code></td>
+<td>A gamepad’s two rumble motors as two tones, one per grip.</td>
+</tr>
+<tr>
+<td><code>Triton<wbr/>Trigger<wbr/>Haptics</code></td>
+<td>A DualSense’s trigger effects as clicks, ticks, knocks and vibration, from the effect blocks (<code>Set</code>) and the triggers’ positions (<code>Move</code>).</td>
+</tr>
+</tbody>
+</table></div>
 <hr/>
 <h2 id="haptictonereducer">HapticToneReducer<a class="headerlink" href="#haptictonereducer" title="Permanent link">¶</a></h2>
 <div class="pf-facts"><dl><div><dt>File</dt><dd><code>PadForge.<wbr/>Engine/<wbr/>Haptics/<wbr/>HapticToneReducer.cs</code></dd></div><div><dt>Namespace</dt><dd><code>PadForge.Engine.Haptics</code></dd></div></dl></div>
@@ -14266,10 +14340,12 @@
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">SilenceRms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.02f</span><span class="p">;</span><span class="w">   </span><span class="c1">// below this the window is silence (amp 0)</span>
 
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">HapticToneReducer</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">rate</span><span class="p">);</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Skip</span><span class="p">();</span><span class="w">                      </span><span class="c1">// this tick is not pushed</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">Hz</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Amp</span><span class="p">)</span><span class="w"> </span><span class="n">Push</span><span class="p">(</span><span class="kt">float</span><span class="p">[]</span><span class="w"> </span><span class="n">samples</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Detects ~40 Hz to ~1300 Hz over an ~83 ms ring. Near-silent or unvoiced windows hold the last detected pitch and report the true loudness (0 for silence) so an unvoiced burst does not jump the coil.</p>
+<p>Loudness and pitch are read from the samples pushed since the last <code>Skip()</code>, so a new sound does not start with the pitch and the loudness of the one before it. When those are too few to show a period, the whole ring is searched for the pitch, and a run of short pulses keeps its own. <code>HapticToneService</code> calls <code>Skip()</code> on each tick it does not push: a silent one, and one on which a test tone or a linked PC’s tone plays.</p>
 <hr/>
 <h2 id="wiispeakeradpcm">WiiSpeakerAdpcm<a class="headerlink" href="#wiispeakeradpcm" title="Permanent link">¶</a></h2>
 <div class="pf-facts"><dl><div><dt>File</dt><dd><code>PadForge.<wbr/>Engine/<wbr/>Haptics/<wbr/>WiiSpeakerAdpcm.cs</code></dd></div><div><dt>Namespace</dt><dd><code>PadForge.Engine.Haptics</code></dd></div></dl></div>
@@ -16496,6 +16572,13 @@
 <td><code class="pf-long">[XmlArray] [XmlArrayItem(<wbr/>"Target")]</code></td>
 <td><code>null</code></td>
 <td>The slot’s targets the user bound while <code>BlissBoxOwed</code> was pending, which its completion leaves as the user left them</td>
+</tr>
+<tr>
+<td><code>Bliss<wbr/>Box<wbr/>Mapped<wbr/>For</code></td>
+<td><code>string</code></td>
+<td><code>[XmlElement]</code></td>
+<td><code>null</code></td>
+<td>The controller a Bliss-Box port’s rows on this slot were last made for (<code class="pf-long">Bliss<wbr/>Box<wbr/>Gamepad<wbr/>Map.Key</code>). A change of preset with nothing in the port goes by it</td>
 </tr>
 </tbody>
 </table></div>
@@ -19002,7 +19085,7 @@
 <hr/>
 <h2 id="menuevaluator">MenuEvaluator<a class="headerlink" href="#menuevaluator" title="Permanent link">¶</a></h2>
 <div class="pf-facts"><dl><div><dt>File</dt><dd><code>PadForge.<wbr/>Engine/<wbr/>Menus/<wbr/>MenuEvaluator.cs</code></dd></div><div><dt>Namespace</dt><dd><code>PadForge.Engine.Menus</code></dd></div></dl></div>
-<p>The per-menu commit state machine. <code>MenuRuntimeState</code> (same file) is one menu’s runtime state, one instance per <code>(slot, device, menu id)</code>, owned by the poll thread: <code>Engaged</code> / <code>Clicked</code> (last-frame edges), <code>PhysicalEngaged</code> (stay-open menus only: the surface was physically engaged last frame while the menu was open), <code>HoveredIndex</code> (<code>-1</code> = none), <code>AssertedIndex</code> (item held by the hold-shaped fire types), <code>PulsedIndex</code> + <code>PulseUntilMs</code> (item fired by the one-shot fire types), <code>PulseSeq</code> (counts every commit pulse and never resets, so a reader can tell a pulse armed this frame from one still running), <code>StepIndex</code> (button-pair grid stepped selection, −1 = nothing selected yet, persisting across presses), <code>PrevStepMask</code> (previous frame’s direction bools for the stepping edge detector, bit 0 up, 1 down, 2 left, 3 right, or a hotbar’s own bits, below), the hotbar’s <code>HotbarShown</code>, <code>HotbarHeld</code> (−1 = none), <code>HotbarReleaseAtMs</code> and <code>HotbarArmed</code>, and <code>Reset()</code>, which clears all of them.</p>
+<p>The per-menu commit state machine. <code>MenuRuntimeState</code> (same file) is one menu’s runtime state, one instance per <code>(slot, device, menu id)</code>, owned by the poll thread: <code>Engaged</code> / <code>Clicked</code> (last-frame edges), <code>PhysicalEngaged</code> (stay-open menus only: the surface was physically engaged last frame while the menu was open), <code>HoveredIndex</code> (<code>-1</code> = none), <code>AssertedIndex</code> (item held by the hold-shaped fire types), <code>PulsedIndex</code> + <code>PulseUntilMs</code> (item fired by the one-shot fire types), <code>PulseSeq</code> (counts every commit pulse and never resets, so a reader can tell a pulse armed this frame from one still running), <code>StepIndex</code> (button-pair grid stepped selection, −1 = nothing selected yet, persisting across presses), <code>PrevStepMask</code> (previous frame’s direction bools for the stepping edge detector, bit 0 up, 1 down, 2 left, 3 right, or a hotbar’s own bits, below), the hotbar’s <code>HotbarShown</code>, <code>HotbarHeld</code> (−1 = none), <code>HotbarReleaseAtMs</code>, <code>HotbarArmed</code> and <code>HotbarFireType</code> (last frame’s fire type), and <code>Reset()</code>, which clears all of them but <code>PulseSeq</code> and <code>HotbarFireType</code>.</p>
 <p><code>Update(state, def, surfaceActive, clicked, dx, dy, nx, ny, nowMs)</code> advances one surface-mode menu per poll frame. <code>surfaceActive</code> = physically engaged AND the hosting layer active, so a layer ending lands as a release edge, which is exactly Steam’s mode-shift-end commit. <code>Compute<wbr/>Surface<wbr/>Active(def, physical, layerOk)</code> decides whether a menu is open: the layer gate alone for a stay-open menu (<code>LayerHolds(def)</code>: <code>LayerHoldsOpen</code> on a named layer, #413, and never on a hotbar), the layer gate AND physical engagement otherwise. The (#603) overload <code>Compute<wbr/>Surface<wbr/>Active(def, physical, layerOk, openerSet, openerOpen)</code> takes Opens With: with it set, the menu is open while <code>MenuOpener</code> holds it open, in the surface’s place, so the surface only steers, and the layer gate still applies. A layer that holds the menu open holds it either way. Stay-open menus advance through <code>UpdateLayerEngaged(<wbr/>state, def, menuActive, physical, clicked, centerAtRest, dx, dy, nx, ny, nowMs)</code> instead, where Touch Release commits on the physical lift or re-center while the menu stays open, and the layer ending commits only an interaction still in progress. Hover comes from <code>MenuSelectionMath</code>: radial menus use the center-relative deflection <code>(dx, dy)</code>, grids the absolute normalized position <code>(nx, ny)</code>. Fire-type semantics are grounded on Valve’s shipped configurator strings (“Touch Menu Activation Style” / “Radial Menu Button Type”):</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="3" style='--c2:"Shape";--c3:"Behavior"'>
 <thead>
@@ -19095,6 +19178,7 @@
 </table></div>
 <p><code>Step</code> resets the state and returns when <code>layerActive</code> is false or <code>CellCount</code> is 0, so the bar starts over hidden with nothing held. Otherwise the selection starts at <code>StepIndex</code>, or at <code>CellCount / 2</code> when there is none. Edges come from a mask of Steam’s direction bits (Fire 1, Show 2, Next 4, Previous 8) against <code>PrevStepMask</code>. A rising Show toggles <code>HotbarShown</code>, and hiding this way drops the selection, so the bar opens on the middle cell next time whatever <code>HotbarRecenter</code> says. While shown, a rising Next and a rising Previous each step from the selection the poll began with (<code>TryStep</code>: one cell at a time, at most a lap, to the next bound cell, stopping at an end unless <code>HotbarWrap</code>), Previous applied last.</p>
 <p>Fire counts only while the bar is shown. Each fire type then runs as Steam’s does, with two differences. Steam never lets go of a cell with nothing in it that <code>ClickRelease</code> or <code>TouchRelease</code> pressed, and no other cell fires from then on. It also drops the selection the moment Fire hides a bar with Re-Center on, so <code>ClickRelease</code> fires the middle cell there. Here every pressed cell is let go, and <code>ClickRelease</code> fires the selected one.</p>
+<p><code>Step</code> reads the fire type once per poll. A change of it while the bar is up fires nothing by itself: what armed a cell under the old type is dropped (<code>HotbarFireType</code> against <code>HotbarArmed</code>), and a cell that is pressed lets go by the new type’s rule.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
 <thead>
 <tr>
@@ -19123,7 +19207,7 @@
 </table></div>
 <p>After the fire step, a held Fire with <code>HotbarDismissOnFire</code> hides the bar, and a hidden bar with <code>HotbarRecenter</code> drops the selection, under <code>ClickRelease</code> once the cell has been pressed. <code>AssertedIndex</code> takes <code>HotbarHeld</code>, so <code>MenuEvaluator.<wbr/>IsItemFired</code> reads the held cell, <code>HoveredIndex</code> takes the selection while shown, and <code>Engaged</code> takes <code>HotbarShown</code>. A hotbar never pulses.</p>
 <p><code>DefaultControl</code> gives <code>Gamepad DPadDown</code>, <code>DPadLeft</code>, <code>DPadRight</code> and <code>DPadUp</code> for Show, Previous, Next and Fire on a D-pad host, and <code>Gamepad ButtonA</code>, <code>ButtonX</code>, <code>ButtonB</code> and <code>ButtonY</code> on a face-button host. On a stick or touchpad host it returns a <code>BoundedReads.Wedge</code> read of the host’s ring descriptor (<code>SourceCoercion.<wbr/>LeftStickRingDescriptor</code>, <code>Right<wbr/>Stick<wbr/>Ring<wbr/>Descriptor</code>, or <code>Touchpad N Finger 0 Ring</code> with <code>Left</code> or <code>Right</code> for a <code>HostHalf</code>): a 90-degree span centered east for Next, north for Fire, west for Previous and south for Show, a margin of 90 / 50 degrees, engaging at <code>EngageDeadzonePercent</code> (clamped 1 to 95) plus 1.25 and holding down to it less 1.25, gated on the pad’s click for a touchpad. A <code>Custom</code> host has no directions and returns <code>""</code>.</p>
-<p><code>MenuHotbarTests</code> hold the toggle, stepping, wrap, the Previous-wins rule, each fire type, the re-center rules, the layer reset, the default controls, the settings round trip and the copy. <code>MenuHotbarEditorTests</code> hold the Menus tab rows.</p>
+<p><code>MenuHotbarTests</code> hold the toggle, stepping, wrap, the Previous-wins rule, each fire type, a change of the fire type, the re-center rules, the layer reset, the default controls, the settings round trip and the copy. <code>MenuHotbarEditorTests</code> hold the Menus tab rows.</p>
 <hr/>
 <h2 id="menuopener">MenuOpener<a class="headerlink" href="#menuopener" title="Permanent link">¶</a></h2>
 <div class="pf-facts"><dl><div><dt>File</dt><dd><code>PadForge.<wbr/>Engine/<wbr/>Menus/<wbr/>MenuOpener.cs</code></dd></div><div><dt>Namespace</dt><dd><code>PadForge.Engine.Menus</code></dd></div></dl></div>
@@ -19334,7 +19418,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -19419,12 +19503,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

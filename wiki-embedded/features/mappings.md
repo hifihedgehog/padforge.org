@@ -167,14 +167,14 @@ Sticks and triggers have no **Sensitivity** here. Bend them on the cards in **St
 
 ### Direction badges
 
-A button, a MIDI note or one step of a MIDI knob on a stick row pushes the stick to one side. On Xbox and PlayStation controllers, and on the [motion rows](#motion-pitch-yaw-and-roll), a badge beside the device's name shows which:
+A stick's axis, **Mouse X**, **Mouse Y**, **Scroll**, **Scroll Horizontal**, a MIDI CC and the [motion rows](#motion-pitch-yaw-and-roll) have two directions. Some inputs push such a row to one side only: a button, a key, a direction of the D-pad, a click or a swipe on a touchpad, a cell of a menu, a MIDI note, one step of a MIDI knob, a key of an analog keyboard, and a reading that only goes up from rest, such as the weight on a Balance Board, the squeeze of a Ring-Con or the ring of a stick. A badge beside the device's name shows which side:
 
 - `→ +` pushes right on X and down on Y.
 - `← −` pushes left on X and up on Y.
 
 **Invert** switches between the two.
 
-On such a row, while its only source is a button that pushes right or down, **+ Opposite Direction** stands beside **Add Source**. It adds the same button again with **Invert** turned on. Then pick the button for the other way in the **Source** list, or record it.
+While such an input is the only source of the row, and you have not changed its **Invert**, **+ Opposite Direction** stands beside **Add Source**. It adds the same input again for the other direction. Then pick the input for the other way in the **Source** list, or record it. On **Scroll** the first source has **Invert** on from the start and scrolls up, and the added one scrolls down.
 
 ## Combine modes
 
@@ -343,7 +343,7 @@ The picker leaves out a mode that cannot work on the row. The first source offer
 
 ### Toggle
 
-A button row stays pressed. A trigger row holds a full pull, and a stick row holds a full push to the side that you pressed. A trigger or stick counts as pressed past the [Axis-to-Button Deadzone](#axis-to-button-deadzone) on a button row. On the other rows it counts past half.
+A button row stays pressed. A trigger row holds a full pull, and a stick row holds a full push to the side that you pressed. A trigger or stick counts as pressed past the [Axis-to-Button Deadzone](#axis-to-button-deadzone) on a button row and on a touchpad's X and Y rows. On the other rows it counts past half.
 
 The output lets go when its layer closes and when its device disconnects. An input that you still hold when the row comes back does not switch it.
 
@@ -375,7 +375,7 @@ On a button row the button is pressed while the value is above a half.
 
 ### Ramp
 
-**Ramp** drives an axis with keys the way a racing game reads a keyboard. **Up** pushes right on X and up on Y, and **Down** pushes left on X and down on Y. To drive a Y axis with W and S, put W on **Up** and S on **Down**. **Invert** swaps the two. It is on from the start on a row that goes up and down.
+**Ramp** drives an axis with keys the way a racing game reads a keyboard. **Up** pushes right on X and up on Y, and **Down** pushes left on X and down on Y. To drive a Y axis with W and S, put W on **Up** and S on **Down**. **Invert** swaps the two. It is on from the start on a row that goes up and down, a touchpad's Y rows included.
 
 | Setting | What it does | Range and default |
 |---|---|---|
@@ -426,7 +426,7 @@ Can be turned on while **Half** is on. Both sides of the center then count, so a
 
 ### Flip Output
 
-Shows where **Half** is on and **Invert** already picks the side. On a stick row it turns the result around, so you can read one half and still reverse it. On a button or a trigger it changes nothing.
+Shows on a row that is an axis itself, such as a stick, the mouse or a MIDI CC, while **Half** is on and **Invert** picks the side. It turns the result around, so you can read one half and still reverse it. A button, a key and a trigger have no side to turn to, so their rows do not show it.
 
 ### Descriptor prefixes
 
@@ -461,7 +461,7 @@ A source can have a curve and a deadzone of its own. They act on this one source
 | **Anti-Deadzone** | The output starts at this much as soon as the input moves | 0 to 99%, 0% |
 | **Deadzone Shape** | **Off**, **Axial** for this axis alone, or **Radial** for both axes of the stick together | **Off** |
 | **Inner Deadzone** | Travel below this reads as 0. It works only while a shape is picked. | 0 to 99%, 0% |
-| **Only While** | The source counts only while this input is pressed too. An axis counts past half. | Set by an import |
+| **Only While** | The source counts only while this input is pressed too. A stick counts past half of its way right or down, a pedal past half of its way from the end where it rests, and any other axis past half of its travel. | Set by an import |
 | **And While** | A second input that has to be pressed | Set by an import |
 
 A source shows the shaping rows that its row reads. A button or key row asks only whether the input is past its deadzone, so it has them in **Rapid Trigger** alone. A finger that moves **Mouse X** or **Mouse Y** has none. On the stick and trigger rows of an Xbox or PlayStation controller they show only when one of them holds a value, because the cards in **Sticks & Triggers** do the same there.
@@ -486,7 +486,7 @@ When an analog input drives a button, a key or a note, this setting is the point
 
 Some controllers have buttons in place of triggers, such as **ZL** and **ZR** on a Switch controller. For those, 50% counts as [the first touch of a trigger](#nintendo-virtual-controllers).
 
-It shows only where it does something. A stick row and a trigger row follow the input itself, so their deadzones are on the cards in **Sticks & Triggers**. A trigger row shows it in the mode **Rapid Trigger**.
+It shows only where it does something. A stick row and a trigger row follow the input itself, so their deadzones are on the cards in **Sticks & Triggers**. A trigger row shows it in the mode **Rapid Trigger**, and a touchpad's X and Y rows in the mode **Toggle**.
 
 ### Mapping a centered axis to two buttons
 
@@ -660,6 +660,8 @@ They read a source like a stick row does, with one difference: a trigger or an a
 | **Motion Pitch** | Up raises the far edge, as when a camera looks up | Up tips the far edge down |
 | **Motion Yaw** | Right turns right | Not offered |
 | **Motion Roll** | Right lowers the right side | Right leans the right side down |
+
+A gyro on its own row, such as **Gyro Pitch** on **Motion Pitch**, turns the virtual controller the way you turn the real one, in both modes.
 
 The motion of a real controller stays. A turn is added to its gyro, and a lean to its accelerometer. Without a real sensor the virtual controller lies level and still until you push. Once one of the three rows has a source, it sends motion all the time.
 
@@ -838,7 +840,7 @@ A typed number counts when you leave its box. A slider acts while you move it.
 | What you see | What to do |
 |---|---|
 | An axis goes the wrong way | Turn on **Invert** on its source. If **Half** is on, use **Flip Output**. |
-| **Up** in the mode **Ramp** or **Incremental** pushes a stick down | Turn on **Invert** in that source. A row from a settings file of an older PadForge can have it off. |
+| **Up** in the mode **Ramp** or **Incremental** goes down | Turn on **Invert** in that source. A row from a settings file of an older PadForge can have it off. |
 | A stick on a trigger row pulls half at rest | Turn on **Half** |
 | A stick at rest presses a button | Turn on **Half**, and set the deadzone to 50% |
 | A button presses at the slightest touch of a stick | Raise the **Axis-to-Button Deadzone** |
@@ -860,4 +862,4 @@ The mapping table, custom formulas and **Keep Controller Awake** have run on a r
 - [Macros](../guides/macros.md): sequences, turbo, long and double presses.
 - [Stick Deadzones](stick-deadzones.md) and [Trigger Deadzones](trigger-deadzones.md): bend the response after mapping.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

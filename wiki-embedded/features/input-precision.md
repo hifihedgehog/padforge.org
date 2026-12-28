@@ -93,15 +93,13 @@ A [slot](controller-slots.md) holds one virtual controller. Its report has a fix
 
 ### Extended slots
 
-A new Extended controller has the finest report of all, with 65,536 steps for every stick axis and trigger. It keeps that with other presets as long as **Customize** is on. Only SInput Gamepad and most of the Steam presets have a layout of their own either way.
-
-With **Customize** off, your computer gets the steps of the real product:
+A new Extended controller has the finest report of all, with 65,536 steps for every stick axis and trigger. With the preset of a product, your computer gets the steps of the real one:
 
 - Logitech G29 Driving Force Racing Wheel: 65,536 for the wheel and 256 for each pedal.
 - Thrustmaster T.16000M Joystick: 16,384 for the stick, 256 for its twist and its throttle.
 - Saitek X52 Flight Control System: 2,048 for the stick, 1,024 for its twist and 256 for the throttle.
 
-If a game lets you assign the axes of any controller, take **Custom** for a wheel or a flight stick.
+If a game lets you assign the axes of any controller, take **Custom** for a wheel or a flight stick. A product's preset has 65,536 steps too once you change a count or the switch **Force Feedback** on its card, because it then gets [PadForge's plain layout](virtual-controllers.md#a-products-own-layout-and-the-plain-one). SInput Gamepad and most of the Steam presets always keep their own.
 
 ### Xbox slots
 
@@ -190,4 +188,4 @@ On a Raspberry Pi 400, PadForge picked **Responsive** and held 1,000 passes a se
 - [Virtual Controllers](virtual-controllers.md#how-often-your-computer-hears-from-a-controller): the types, their presets and what each one can do.
 - [Input Path](../reference/input-path.md#the-loop): the loop behind the polling rate, for readers of the code.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

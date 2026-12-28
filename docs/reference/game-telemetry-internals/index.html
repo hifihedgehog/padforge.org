@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4892,15 +4892,15 @@
 </tr>
 </tbody>
 </table></div>
-<p>Both slot evaluators play the action into <code>InputManager.<wbr/>Macro<wbr/>Trigger<wbr/>Effects[slot]</code> and advance at once, the Rumble action’s shape. An until-release effect is owned by its macro: the frame its trigger goes inactive, <code>Release<wbr/>Held<wbr/>Trigger<wbr/>Effects</code> ends it, whatever the run is doing. The pass also ends the effects of a macro that left the slot or was turned off (<code>ReleaseOwnersNotIn</code>), since neither reaches the release hook again. A timed effect ends at its time when the store is read. The store wakes the effects dispatcher only when a side’s program changes, so a macro that repeats while held does not flood it.</p>
-<p>The effects dispatcher reads the store once per pass, beside a mod’s hold. <code>FillFromMacroEffects</code> puts a macro’s block on each DualSense trigger that neither the game nor a mod holds, after <code>FillFromModHold</code> and before the impulse and steering effects. The order in the Sony pass is: the game, a game mod, a macro, the impulse and steering effects, then the pad page. When a macro’s hold ends, PadForge’s own value is written once more (<code>ModHoldEnded</code> on <code>_prevMacroRightTrig</code> and <code>_prevMacroLeftTrig</code>), and the same when an impulse or steering effect ends (<code>_prevInjectedRightTrig</code> and <code>_prevInjectedLeftTrig</code>). <code>Try<wbr/>Get<wbr/>Inbound<wbr/>Trigger<wbr/>Effects</code> falls back to the store after the game and the mods, so Xbox pads with Translate Adaptive Trigger Vibrations feel a macro’s vibrating effects.</p>
+<p>Both slot evaluators play the action into <code>InputManager.<wbr/>Macro<wbr/>Trigger<wbr/>Effects[slot]</code> and advance at once, the Rumble action’s shape. An until-release effect is owned by its macro: the frame its trigger goes inactive, <code>Release<wbr/>Held<wbr/>Trigger<wbr/>Effects</code> ends it, whatever the run is doing. The pass also ends the effects of a macro that left the slot or was turned off (<code>ReleaseOwnersNotIn</code>), since neither reaches the release hook again. A timed effect ends at its time when the store is read. The store wakes the effects dispatcher only when a side’s program changes or an effect held until stopped gets a time, so a macro that repeats while held does not flood it.</p>
+<p>The effects dispatcher reads the store once per pass, beside a mod’s hold. <code>FillFromMacroEffects</code> puts a macro’s block on each DualSense trigger that neither the game nor a mod holds, after <code>FillFromModHold</code> and before the impulse and steering effects. On a pad that several running slots have, the macros of all of them count, and the effect that began last shows (<code>SharedHold</code>), unless a game on one of them plays an effect on that trigger. The order in the Sony pass is: the game, a game mod, a macro, the impulse and steering effects, then the pad page. When a macro’s hold ends, PadForge’s own value is written once more (<code>ModHoldEnded</code> on <code>_prevMacroRightTrig</code> and <code>_prevMacroLeftTrig</code>), and the same when an impulse or steering effect ends (<code>_prevInjectedRightTrig</code> and <code>_prevInjectedLeftTrig</code>). <code>Try<wbr/>Get<wbr/>Inbound<wbr/>Trigger<wbr/>Effects</code> falls back to the store after the game and the mods, so Xbox pads with Translate Adaptive Trigger Vibrations feel a macro’s vibrating effects.</p>
 <hr/>
 <h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">¶</a></h2>
 <p><code>AppSettings</code> and <code>ProfileData</code> both carry <code>EnableGameTelemetry</code>, <code>GameTelemetryPort</code> (20777), <code>GameTelemetryFormat</code>, <code>Game<wbr/>Telemetry<wbr/>Custom<wbr/>Format</code>, <code>Game<wbr/>Telemetry<wbr/>Forward<wbr/>Port</code> (0) and <code>GameTelemetryFullSpeed</code> (300), so they follow profiles like the Game Mods settings. <code>GameTelemetryFormats</code> is in <code>AppSettings</code> alone. On load the formats go first, then the game, port, forward port and Full Speed, and the switch last, so the row opens once with the whole configuration. A saved custom game whose format is gone reads as Auto-Detect, and a number out of range keeps the current value.</p>
 <h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">¶</a></h2>
 <ul>
 <li><code>GameTelemetryTests</code>: each decoder against packets built from the references’ layouts, Auto-Detect and its hold, custom binary formats in both byte orders and JSON, the XML round trips, the row’s axes, buttons, silence and truck hold, the port fence, a loopback receive with forwarding, the Assetto Corsa reader on maps of its own, the expression values and specs, a Custom Expression macro firing on telemetry, the wheel lights’ hand-off (<code>YieldPort</code>, <code>ReclaimPort</code>, <code>TryGetEngine</code>, both <code>GameTelemetryRowSource</code>s and their places in the hub’s order, a learned max’s headroom against every wheel’s shift cue), the Game Telemetry page’s Game picker and the custom format window’s checks.</li>
-<li><code>MacroTriggerEffectTests</code> and <code>Macro<wbr/>Trigger<wbr/>Effect<wbr/>Dispatch<wbr/>Tests</code>: each effect against the encoder, the editor’s values, the settings round trip, the store, both evaluators with the release hook and the pass’s sweep, the fill order and the inbound copy.</li>
+<li><code>MacroTriggerEffectTests</code> and <code>Macro<wbr/>Trigger<wbr/>Effect<wbr/>Dispatch<wbr/>Tests</code>: each effect against the encoder, the editor’s values, the settings round trip, the store, both evaluators with the release hook and the pass’s sweep, the fill order and the inbound copy. <code>SharedTriggerPadTests</code> checks a macro’s effect on a pad that two controllers have.</li>
 <li>The test host binds no real telemetry port and opens no <code>acpmf</code> mapping: <code>Game<wbr/>Telemetry<wbr/>Port<wbr/>Off<wbr/>Limits</code> and <code>KunosOffLimits</code> in <code>TestHostFences.cs</code>, both pinned in <code>TestHostFenceTests</code>, and the row in the listener census of <code>TestHostListenerTests</code>.</li>
 </ul>
 
@@ -4923,7 +4923,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -5008,12 +5008,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

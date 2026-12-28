@@ -382,7 +382,7 @@ What you press, touch and type in a browser goes to the Pi first, and the Pi han
 The line below **No Picture** says which of these it is:
 
 - The picture does not get here. A firewall on the PC holds it back, or the PC and you are on different networks. A guest network counts as another one.
-- The PC could not encode the picture. An N edition of Windows needs Microsoft's Media Feature Pack for that.
+- The PC could not send the picture. An N edition of Windows needs Microsoft's Media Feature Pack for that. On any other edition, restart PadForge on the PC and update the driver of its graphics card.
 - The Pi takes only HEVC, and the PC's graphics card cannot encode it. Only the display of a Raspberry Pi 5, 500 or 500+ says this. Watch the PC in a browser.
 - The Pi's own video decoder failed again and again. Restarting the Pi can help.
 
@@ -410,4 +410,4 @@ Tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told th
 - [Remote Link](../guides/remote-link.md): pairing, and what else the Pi and a PC share.
 - [Troubleshooting](../troubleshooting.md): when a controller or a picture does not arrive.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

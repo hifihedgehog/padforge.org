@@ -75,7 +75,7 @@
 - **[Force Feedback](force-feedback.md)**
   Rumble routing and strength, and force feedback for wheels and sticks.
 - **[Adaptive Triggers](adaptive-triggers.md)**
-  The trigger effects of the DualSense and the DualSense Edge.
+  Trigger effects on the DualSense, the DualSense Edge, the Flydigi Apex and the 2026 Steam Controller.
 - **[Impulse Triggers](impulse-triggers.md)**
   The trigger motors of Xbox One, Elite and Series controllers.
 - **[Bass Shakers](bass-shakers.md)**
@@ -228,4 +228,4 @@ Every switch `PadForge.exe` takes, and the pipe a launcher talks to, are on
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

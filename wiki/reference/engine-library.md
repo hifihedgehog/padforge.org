@@ -76,7 +76,7 @@ graph TB
 | `PadForge.Engine.Data` | XML-persisted data models (PadSetting, UserSetting, UserDevice, MappingSet, etc.), and the text forms `GyroActivation` (+ `GyroActivationEntry`) and `LayerFlyout` |
 | `PadForge.Engine.Common` | `InputHookManager` (LL hook host), `InputCapture` (gives the keyboard and the mouse to a PC that is watched), `OwnTouch`, `MouseMotionConsume`, `MergedInput`, `HeldKeys`, `NumberPad`, (v3.6) `ConsumerUsageTable`, `IdleInputDetector`, `LfeOutputState` (#234), `RelativeVelocityWindow`, `ShiftCycleStepper`, (v4.4) `HeadPose` (#355 head-tracking wire decode), `MachineIdentity` (#343 SMBIOS identity), `VendorReportLearner` (+ `VendorButtonDefinition` / `VendorButtonCandidate` / `VendorButtonKind`, #343), `HandheldChords` (`HandheldChordDefinition`, `ChordDecision`, `HandheldChordEngine`, #343), (v4.5) `OpenXrHeadPose` (#403 headset pose into the Head Tracker convention), (v5.0) `MotionRowsModel` + `MotionRowValues` (#475) |
 | `PadForge.Engine.Common.Mapping` | (v3.2) Multi-source mapping helpers: `CombineHelper`, `SourceEvaluator`, `SourceCoercion`, `SourceKindRuntime`, `TargetKind`, `MappingExpression`. (7.0.0) `SourceSwitches` says which settings of a source the row it stands on reads (`ReadsHalf`, `ReadsBidirectional`, `ReadsInvertOutput`, `ReadsAcceleration`, `ReadsCurve`, `ReadsDeadZoneShape`), and a page shows no other. `RowRead` is what the row makes of its sources: `Press`, `Axis` or `Pull` |
-| `PadForge.Engine.Haptics` | (v3.6) HD haptic tone path (#147): `HapticToneEncoder` (per-family wire bytes), `HapticToneReducer` (PCM to tone), `WiiSpeakerAdpcm` (Yamaha 4-bit ADPCM, off the live path). (v4.4) `TritonPcmEncoder` (Steam Controller 2026 PCM stream reports, #381) |
+| `PadForge.Engine.Haptics` | (v3.6) HD haptic tone path (#147): `HapticToneEncoder` (per-family wire bytes), `HapticToneReducer` (PCM to tone), `WiiSpeakerAdpcm` (Yamaha 4-bit ADPCM, off the live path). (v4.4 and v7.1, #381) The sample stream of a Steam Controller 2026: `TritonPcmEncoder` and [the classes beside it](#the-classes-beside-it) |
 | `PadForge.Engine.Touchpad` | (v3.3) Touchpad gesture pipeline: `GestureRecognizer` (Tier 1/2/3 detector), `ShapeRecognizer` (canonical $Q point-cloud matcher), `ShapeTemplate`, `AngularMarginRecognizer`, `InBoxShapeTemplates`, `TouchpadCustomGesture`, `TouchpadGestureContext`, `TouchpadGestureSettings`, `TouchpadSettingsEntry`, `TouchpadGestureAutoArm`, (v4.1) `SwipeHapticsEvaluator` (swipe-haptic distance detents, #219), `ClickHapticsEvaluator` (the click-haptics debounce, #622) |
 | `PadForge.Engine.Mouse` | (v4) Mouse-gesture pipeline (#200): `MouseGestureRecognizer` (per-button flick classifier), `MouseGestureContext`, `MouseGestureSettings`, `MouseGestureSettingsEntry` |
 | `PadForge.Engine.Menus` | (v4.1) Radial / touch menus (#9 B-17): `MenuDefinitionEntry` (+ `MenuItemDefinition` and enums `MenuKind` / `MenuFireType` in the same file), `MenuSelectionMath`, `MenuEvaluator`, `MenuRuntimeState`. (5.3.0) `MenuHotbar` (the Hotbar style) and `KeyboardMenu.cs` (the On-Screen Keyboard's menu types, #566). (6.1.0) `MenuOpener` (+ `MenuOpenerState`, Opens With on a ring or grid, #603) and `MenuClock`. (7.0.0) `MenuLinks` and `MenuPush` (Open Menu, #630) |
@@ -326,6 +326,7 @@ public struct CustomControllerLayout
     public int Sticks;     // Number of thumbsticks (each consumes 2 of Axes)
     public int Triggers;   // Number of triggers (each consumes 1 of Axes)
     public int TriggerClickButtonMask; // bit i = raw button i is a LeftTriggerClick/RightTriggerClick role (e.g. ZL/ZR), derived at slot sync from the HM profile layout
+    public string AxesThatCountDown;   // the preset's axes that count down, as the controller remembers them ("Y Z Rz"), null or empty for none
 
     public bool IsTriggerSlot(int axisIndex);
 }
@@ -869,6 +870,7 @@ The Engine cannot see App-side services, so the App wires these at startup. Each
 | `ExternalPowerInfoProvider` | `Func<uint, (int Percent, bool Charging)?>` | Battery source for a virtual joystick bridged from a native transport (the Bluetooth DualShock 3), keyed by SDL instance ID. |
 | `ExternalDevicePathProvider` | `Func<uint, string>` | The real interface path for such a bridged joystick, whose SDL path is empty. Read only after the identity GUID is fixed, so it never changes identity. |
 | `RumbleFoundAfterOpen` | `event Action<SdlDeviceWrapper>` | Raised on the poll thread when a joystick gains its rumble capability after the open: a joystick without rumble asks SDL's `SDL_PROP_JOYSTICK_CAP_RUMBLE_BOOLEAN` again every 5 s (`RumbleCapabilityRereadMs`), since the fork's Bluetooth Switch 2 recovery and the HID drivers' property updates can set it late. The Devices row and the controller page read it again. |
+| `GiveRumbleTo` / `TakeRumbleFrom` | `bool GiveRumbleTo(Action<ushort, ushort> writer)` / `void TakeRumbleFrom(Action<ushort, ushort> writer)` | (7.1.0, #381) Hands the pad's rumble to somebody who plays it in SDL's place, and gives it back. From then on every level goes to `writer`, the one in force first, under the lock that orders the levels. `GiveRumbleTo` returns true when SDL was playing a rumble, whose stop the pad was sent. The grips of a 2026 Steam Controller take it, since SDL's rumble report would stop the haptics on them. |
 | `HomeLedPercentToByte` | `internal static byte HomeLedPercentToByte(int percent)` | (4.1.0) 0–100 percent to the equal-RGB LED byte: `ceil(percent * 255 / 100)`. Ceiling is deliberate. SDL recovers percent as `(int)((v / 255.0f) * 100.0f)`, and the ceiling makes that round-trip exact for every percent where plain rounding slips low on some values (99 to 98). Unit-tested (`GuideLedTests`). |
 | `HatToCentidegrees` | `static int HatToCentidegrees(byte hat)` | SDL hat bitmask to centidegrees (&minus;1 for centered). |
 | `DpadToCentidegrees` | `static int DpadToCentidegrees(bool up, bool down, bool left, bool right)` | 4 D-pad booleans to centidegrees (supports 8-way diagonals). |
@@ -1456,7 +1458,7 @@ A haptic device gets an effect for each of three things: the main one for the ga
 | `TryRecordMotorSnapshot` | `bool TryRecordMotorSnapshot(ushort leftMotor, ushort rightMotor)` | Two-motor form for direct writers without trigger motors (the Padix PSX converter). Triggers record as zero. |
 | `MarkDirectWriteFailed` | `void MarkDirectWriteFailed()` | Marks the snapshot just recorded as undelivered, so the next call returns `true` at the same values. |
 
-Static helpers for the native wheel writers: `ComputeWheelSteeringLevel` (gain-scaled magnitude projected onto the steering axis, sampled through the periodic waveform, with the wave's offset on top), `ComputeWheelSteeringPeak` (the same projection without the waveform, for firmware periodic effects), `ComputeWheelSteeringOffset` (a wave's offset on the same axis), `ComputeWheelRumbleLevel` (rumble turned into a steering-axis buzz, 120 ms period for the heavy channel and 40 ms for the light one), `IsPeriodicEffect`, `IsGenericWheelSpringCapable` (haptic handle, spring support, and `InputDeviceType.Driving`, shared with the Centering card's gate), `IsGenericWheelVehicleCapable` (haptic handle, constant-force support, and `InputDeviceType.Driving`: a wheel routed through SDL that can run Vehicle mode), and `FoldTriggersForDirectWriter` (max-folds the trigger levels into the body motors for a direct writer without trigger motors, the Padix converter or a Bliss-Box port, when `TriggerRumbleFold` is on). `CenteringLevelStep` (8) is the least change in the centering force's level that is written, a 4000th of the range.
+Static helpers for the native wheel writers: `ComputeWheelSteeringLevel` (gain-scaled magnitude projected onto the steering axis, sampled through the periodic waveform, with the wave's offset on top), `ComputeWheelSteeringPeak` (the same projection without the waveform, for firmware periodic effects), `ComputeWheelSteeringOffset` (a wave's offset on the same axis), `ComputeWheelRumbleLevel` (rumble turned into a steering-axis buzz, 120 ms period for the heavy channel and 40 ms for the light one), `WheelWaveOf` (the wave behind either level, a `WheelWave` whose `LevelNow` gives the level of the moment, kept for 2 ms on a wheel that is sent its levels and for 16 ms where each one is waited for), `IsPeriodicEffect`, `IsGenericWheelSpringCapable` (haptic handle, spring support, and `InputDeviceType.Driving`, shared with the Centering card's gate), `IsGenericWheelVehicleCapable` (haptic handle, constant-force support, and `InputDeviceType.Driving`: a wheel routed through SDL that can run Vehicle mode), and `FoldTriggersForDirectWriter` (max-folds the trigger levels into the body motors for a direct writer without trigger motors, the Padix converter or a Bliss-Box port, when `TriggerRumbleFold` is on). `CenteringLevelStep` (8) is the least change in the centering force's level that is written, a 4000th of the range.
 
 ### Private Methods
 
@@ -1595,7 +1597,7 @@ public record struct ConditionAxisData
 }
 ```
 
-`Vibration.Beside` is made of three small types in the same file. `WheelEffects` names the kind of the effect in `ConditionAxes` and holds a `ConditionSet` and a `ForceEffect`. `ConditionSet` is the steering axis of one spring, one damper and one friction effect, with inertia in the damper's place where no damper plays, since a Logitech and a Thrustmaster wheel take it as one. `ForceEffect` is the strongest constant, ramp or periodic effect: its type, signed magnitude, direction, period and, for a wave, its `WavePlacement`.
+`Vibration.Beside` is made of three small types in the same file. `WheelEffects` names the kind of the effect in `ConditionAxes` and holds a `ConditionSet` and a `ForceEffect`. `ConditionSet` is the steering axis of one spring, one damper and one friction effect, with inertia in the damper's place where no damper plays, since a Logitech and a Thrustmaster wheel take it as one. Two effects of one kind are added up into one (`ConditionAxisData.And`). `ForceEffect` is the game's constant, ramp and periodic effects as one force: its type, signed magnitude, direction, period and, for a wave, its `WavePlacement`.
 
 ---
 
@@ -2125,9 +2127,9 @@ Chord-delivered hidden buttons take the other path, `HandheldChords` (`HandheldC
 
 | Family | Report | Encoder | Notes |
 |--------|--------|---------|-------|
-| Joy-Con / Switch Pro | 0x10 rumble payload | `EncodeJoyConRumble(freqHz, amp)` | Closed-form log2 encoding. `FoldJoyConFrequency` octave-folds out-of-band notes into [41, 626] Hz. Float32 math (MathF) to stay bit-faithful to the on-hardware reference. |
+| Joy-Con / Switch Pro | 0x10 rumble payload | `EncodeJoyConRumble(freqHz, amp)` | Closed-form log2 encoding. `FoldJoyConFrequency` octave-folds out-of-band notes into [41, 626] Hz. The high band starts at 82 Hz, so a tone of 80 Hz or less plays there one octave up, while the low band keeps its pitch. An amplitude of 0 gives the neutral payload (`JoyConNeutral`) at any frequency. Float32 math (MathF) to stay bit-faithful to the on-hardware reference. |
 | Steam Controller 2015 / Deck | 0x8F feature blob | `EncodeSteamClassic(freqHz, durationSeconds, haptic)` | Square-wave, pitch-only. The Deck's built-in controller reuses this exact path (no separate Deck encoder). `StampSteam2015Gain` turns a blob for a 2015 pad into Valve's whole `MsgFireHapticPulse` (#621): length `SteamFullPulseLength` (0x0A), `Steam2015PulseGainDb` (+6 dB) little-endian in bytes 9 and 10, and normal priority (0) in byte 11. A blob that is not 0x8F, or too short, is left alone. No 2015 pad has run the gain with this build, and no source gives the gain Steam itself sends. |
-| Steam Controller 2026 (Triton) | 0x83 LFO-tone output | `EncodeTritonTone(haptic, freqHz, amp)` | 10-byte output report. Byte 2 is a signed int8 `gain_db` (0 dB at amp=1, floored at &minus;40, never positive). Actuator index 0/1/3/4 over BLE. Wired (PID 0x1302) and the puck relay drive the `TritonActuatorsWired` {0, 3} pad+grip pair, because four simultaneous actuators garble on serialized delivery (bench 2026-07-27). Grips driven through the per-note trackpad&rarr;grip frequency map so both sound the same pitch. |
+| Steam Controller 2026 (Triton) that takes no samples | 0x83 LFO-tone output | `EncodeTritonTone(haptic, freqHz, amp)` | 10-byte output report. Byte 2 is a signed int8 `gain_db` (0 dB at amp=1, floored at &minus;40, never positive). Actuator index 0/1/3/4 over BLE. Wired (PID 0x1302) and the puck relay drive the `TritonActuatorsWired` {0, 3} pad+grip pair, because four simultaneous actuators garble on serialized delivery (bench 2026-07-27). Grips driven through the per-note trackpad&rarr;grip frequency map so both sound the same pitch. |
 | SInput (#584) | 0x03 output report, command 0x01, haptics type 1 | `EncodeSInputHaptics(freqHz, leftAmp, rightAmp)` | The full 48-byte report (`SInputCommandLength`): the tone on band 1 of both sides, each side at its own amplitude, band 2 silent, every value a little-endian uint16. Both sides carry the frequency even when one is silent, because HOJA firmware reads its oscillator frequencies from the left side alone. Both amplitudes at zero is the stop. `FoldSInputFrequency` octave-folds into [41, 1252] Hz (`SInputFreqMin` / `SInputFreqMax`), and `SInputAmplitude` scales 0..1 to 0..65535. Ground truth: SINPUT-LIB-HID's packed haptic struct and HOJA-LIB-RP2040's `core_sinput.c`. |
 
 Supporting members: `MidiNoteToFrequency` (melodic cue helper), `JoyConNeutral` (the 4-byte neutral rumble payload), `JoyConFreqMin` / `JoyConFreqMax` / `JoyConAmpMax` (41 Hz, 626 Hz, 0.8), `SteamMagicPeriodRatio` (495483.0), the SC2015 pulse-train lane (`EncodeSteamClassicPulse`, `SteamPulsePadLeft` = 0x01, `SteamPulsePadRight` = 0x00, `SteamPulseOffTimeUs` = 600, `SteamPulseOnTimeUs(amp)`), `TritonActuators` / `TritonActuatorsWired` / `TritonIsGrip` / `TritonGripDriveHz` (Triton actuator addressing and grip drive), `EncodeTritonRumbleClear` (0x80 zero-rumble sent before arming a fresh tone over BLE only, never on the wired pad), the Triton haptic command lane described below, and `AmpToGainDb` (shared amplitude-to-dB map).
@@ -2141,32 +2143,45 @@ The Triton haptic command lane (#622) builds Valve's 4-byte `MsgHapticCommand`, 
 **File:** `PadForge.Engine/Haptics/TritonPcmEncoder.cs`
 **Namespace:** `PadForge.Engine.Haptics`
 
-(4.4.0, #381, asked in discussion #371) Steam Controller 2026 (Triton) PCM haptic stream encoding. The firmware takes continuous PCM through a streaming interface that sits beyond the 0x80&ndash;0x85 tone family Valve's SDL driver exposes: output report 0x86 configures the stream, 0x88 carries stereo sample data, and input report 0x44 reports per-actuator stream state. Pure byte assembly, unit-tested without hardware. Transport, pacing, lifecycle and the choice of pads and transports live in the App-side `HapticToneService` (`ArmTritonPcm`, `StreamTritonPcmTick`). `PadForge.App/Common/Input/TritonPcmSupport.cs` holds its helpers: `TritonPcmLowPassProvider`, the fourth-order Butterworth low-pass applied at the 48 kHz mix rate before the downsample, and `TritonPcmWriteRing`, the overlapped write ring.
+(4.4.0, #381, asked in discussion #371) The bytes of the Steam Controller 2026's (Triton) sample stream. The firmware takes continuous PCM through a streaming interface that sits beyond the 0x80&ndash;0x85 tone family Valve's SDL driver exposes: output report 0x86 configures the stream, 0x88 carries stereo sample data for the two grips, and input report 0x44 reports per-actuator stream state. Pure byte assembly, unit-tested without hardware. What goes into the packets and when they leave is the work of the classes below. The pad itself, its handle and its settings belong to the App-side `HapticToneService.Triton.cs` and `TritonPcmSupport.cs`. The whole path is on [Steam Controller Haptics Internals](steam-controller-haptics-internals.md).
 
 | Constant | Value | Meaning |
 |----------|-------|---------|
 | `ReportConfig` | `0x86` | Output report: stream configure / enable / disable. Output-report namespace only. The same 0x86 as the type byte inside feature report 0x01 is the factory-reset command, and this encoder never builds feature reports. |
 | `ReportStereoData` | `0x88` | Output report: stereo PCM data, de-interleaved. |
-| `TargetInternalBoth` | `2` | 0x86 target: both internal (grip) actuators. The 0x86 target table is not the 0x83 tone side table, so no enum is shared across the two reports. |
-| `TargetTrackpadBoth` | `5` | 0x86 target: both trackpad actuators. |
+| `TargetInternalBoth` | `2` | 0x86 target: both grips, which are all that a report 0x88 reaches. The 0x86 target table is not the 0x83 tone side table, so no enum is shared across the two reports. |
 | `ModeWired8k16` | `0` | 8 kHz stereo signed 16-bit, the wired pad's format. |
 | `ModePuck8kMuLaw` | `8` | 8 kHz stereo G.711 mu-law, the dongle (Puck) format. The dongle's USB interrupt interval halves its bandwidth, so 16-bit is blocked on wireless. |
-| `SampleRate` | `8000` | Stream sample rate for both shipped modes. |
+| `Mode4kMuLaw` | `9` | 4 kHz stereo G.711 mu-law, for a connection that does not carry 258 packets a second: Bluetooth, and a dongle on a poor radio. |
 | `FramesPerPacket16` | `15` | Stereo frames per 0x88 report in 16-bit mode (60 payload bytes, 30 per channel). |
 | `FramesPerPacketMuLaw` | `31` | Stereo frames per 0x88 report in the 8-bit modes (62 payload bytes, 31 per channel). |
 | `PacketLength` | `64` | Fixed 0x88 wire length: `[0]` = 0x88, `[1]` = bytes per channel, left area 2..32, right area 33..63. The right area always starts at 33, even in 16-bit mode where only 30 of its 31 bytes carry samples. |
 
 | Method | Signature | Description |
 |--------|-----------|-------------|
-| `PacketPeriodMicroseconds` | `static int PacketPeriodMicroseconds(bool muLaw)` | Packet period at 8 kHz for the mode's frame count: 1875 for 16-bit, 3875 for mu-law. |
 | `FramesPerPacket` | `static int FramesPerPacket(bool muLaw)` | Frames carried per packet for the mode. |
-| `EncodeStreamCommand` | `static byte[] EncodeStreamCommand(bool enable, byte target, byte mode)` | The 4-byte 0x86 command `[0x86, operation, target, mode]`, operation 1 = disable and 2 = enable. A disable sends mode 0. The arm sequence is disable both targets, wait 10 ms, then enable both with the mode, because reconfiguring a running stream is rejected (0x44 bit 6). The transport pads to the interface's `OutputReportByteLength`. |
+| `EncodeStreamCommand` | `static byte[] EncodeStreamCommand(bool enable, byte target, byte mode)` | The 4-byte 0x86 command `[0x86, operation, target, mode]`, operation 1 = disable and 2 = enable. A disable sends mode 0. A start is a disable, 10 ms of waiting, and an enable with the mode, because reconfiguring a running stream is rejected (0x44 bit 6). The transport pads to the interface's `OutputReportByteLength`. |
 | `EncodeStereoPacket` | `static byte[] EncodeStereoPacket(ReadOnlySpan<short> interleaved, int frameCount, bool muLaw)` | One full 0x88 packet from interleaved s16 frames (L, R, L, R, ...). `frameCount` may be short on a burst's final packet. The tail of each channel area fills with the mode's true silence value, `0x00` for 16-bit and `0xFF` for mu-law. The length byte stays the mode's full per-channel count so every packet represents a whole period, silence included, and the stream never starves. |
 | `EncodeStereoPacketInto` | `static void EncodeStereoPacketInto(Span<byte> b, ReadOnlySpan<short> interleaved, int frameCount, bool muLaw)` | Allocation-free variant for the streaming hot path. The buffer must be at least `PacketLength` bytes. |
 | `MuLawEncode` | `static byte MuLawEncode(short sample)` | G.711 mu-law compression of one s16 sample: bias 0x84, clip 32635, complemented output. Silence encodes to `0xFF`, positive full scale to `0x80`, negative full scale to `0x00`. Input &minus;32768 clamps to &minus;32767 first, since the C references negate an int16 in place and overflow on that one value. |
 | `FloatToS16` | `static short FloatToS16(float v)` | Float sample (nominal [&minus;1, 1]) to s16 with hard clipping. A NaN or infinity escaping a filter becomes silence rather than full-scale noise. |
 
-Mu-law silence is `0xFF`, not zero. TritonLib pads mu-law tails with zero, which decodes to &minus;8031, near full-scale negative, and clicks at every track end.
+Mu-law silence is `0xFF`, not zero. TritonLib pads mu-law tails with zero, which decodes to &minus;8031 on G.711's 14-bit scale, near full-scale negative, and clicks at every track end.
+
+### The classes beside it
+
+(7.1.0, #381) All in `PadForge.Engine/Haptics`, one file each, with no device access. Times are `MediaClock`'s, 100 ns units.
+
+| Class | What it does |
+|-------|--------------|
+| `TritonPcmFormat` | One of the four ways a connection carries samples: `Cable`, `Puck`, `PuckNarrow`, `Bluetooth`. It holds the mode, the rate, the frames in a packet, the packets that leave together (`PacketsPerBeat`) and the packets of a fill (`FillPackets`), and derives `StartPacket`, `SpareTime` and `StallTime` from them. |
+| `TritonHapticStream` | The stream's states and its clock. `Step(now, wanted)` does what is due and returns the time of the next call. It writes through `ITritonStreamPort`, so tests run it against a model of the pad. `Add` lets the caller mix its own sounds into a packet, `Disturb` says that an order stopped the grips, and `Unfit` that the connection does not carry the format. |
+| `HapticPlayoutRing` | A game's samples at 48 kHz between the thread they arrive on (`Write`) and the thread that plays them (`Read`). It keeps what waits as small as the arrivals allow. |
+| `HapticDecimator` | 48 kHz to 8 or 4 kHz with one windowed sinc, the same delay at every frequency. |
+| `HapticLowPass` | A fourth-order low-pass at the user's Haptics Cutoff. |
+| `HapticPeakLimiter` | Turns a mix down that would pass 97 % of full scale, and lets go over 100 ms. |
+| `TritonGripRumble` | A gamepad's two rumble motors as two tones, one per grip. |
+| `TritonTriggerHaptics` | A DualSense's trigger effects as clicks, ticks, knocks and vibration, from the effect blocks (`Set`) and the triggers' positions (`Move`). |
 
 ---
 
@@ -2183,11 +2198,14 @@ public sealed class HapticToneReducer
     public const float SilenceRms = 0.02f;   // below this the window is silence (amp 0)
 
     public HapticToneReducer(int rate);
+    public void Skip();                      // this tick is not pushed
     public (float Hz, float Amp) Push(float[] samples, int count);
 }
 ```
 
 Detects ~40 Hz to ~1300 Hz over an ~83 ms ring. Near-silent or unvoiced windows hold the last detected pitch and report the true loudness (0 for silence) so an unvoiced burst does not jump the coil.
+
+Loudness and pitch are read from the samples pushed since the last `Skip()`, so a new sound does not start with the pitch and the loudness of the one before it. When those are too few to show a period, the whole ring is searched for the pitch, and a run of short pulses keeps its own. `HapticToneService` calls `Skip()` on each tick it does not push: a silent one, and one on which a test tone or a linked PC's tone plays.
 
 ---
 
@@ -2720,6 +2738,7 @@ Links a physical device to a virtual controller slot and mapping. One per device
 | `DateUpdated` | `DateTime` | `[XmlElement]` | `DateTime.Now` | Last modification timestamp |
 | `BlissBoxOwed` | `BlissBoxOwedMapping` | `[XmlElement]` `[DefaultValue(None)]` | `None` | What a Bliss-Box port still owes this slot (#469): `Default` (1), the port's default mapping, owed by an assignment or a live profile change's fill, and `Pressure` (2), the ten button pressure rows of a change to DualShock 3 (SIXAXIS): Full. A Wii Remote assigned with nothing plugged in owes `Default` the same way, for the rows its first extension adds (`BlissBoxRuntime.ExtensionOwed`). Flags, filled where the slot's fields are empty once the port can be placed (`DeviceService.AutoMapIdentifiedPort`). Clear All, a paste, Copy From and Force Raw Joystick Mode drop it |
 | `BlissBoxKeptTargets` | `string[]` | `[XmlArray] [XmlArrayItem("Target")]` | `null` | The slot's targets the user bound while `BlissBoxOwed` was pending, which its completion leaves as the user left them |
+| `BlissBoxMappedFor` | `string` | `[XmlElement]` | `null` | The controller a Bliss-Box port's rows on this slot were last made for (`BlissBoxGamepadMap.Key`). A change of preset with nothing in the port goes by it |
 
 ### Runtime-Only Fields (Not Serialized)
 
@@ -3706,7 +3725,7 @@ Pure selection math for radial / grid menus. Inputs are in the SDL frame both st
 **File:** `PadForge.Engine/Menus/MenuEvaluator.cs`
 **Namespace:** `PadForge.Engine.Menus`
 
-The per-menu commit state machine. `MenuRuntimeState` (same file) is one menu's runtime state, one instance per `(slot, device, menu id)`, owned by the poll thread: `Engaged` / `Clicked` (last-frame edges), `PhysicalEngaged` (stay-open menus only: the surface was physically engaged last frame while the menu was open), `HoveredIndex` (`-1` = none), `AssertedIndex` (item held by the hold-shaped fire types), `PulsedIndex` + `PulseUntilMs` (item fired by the one-shot fire types), `PulseSeq` (counts every commit pulse and never resets, so a reader can tell a pulse armed this frame from one still running), `StepIndex` (button-pair grid stepped selection, &minus;1 = nothing selected yet, persisting across presses), `PrevStepMask` (previous frame's direction bools for the stepping edge detector, bit 0 up, 1 down, 2 left, 3 right, or a hotbar's own bits, below), the hotbar's `HotbarShown`, `HotbarHeld` (&minus;1 = none), `HotbarReleaseAtMs` and `HotbarArmed`, and `Reset()`, which clears all of them.
+The per-menu commit state machine. `MenuRuntimeState` (same file) is one menu's runtime state, one instance per `(slot, device, menu id)`, owned by the poll thread: `Engaged` / `Clicked` (last-frame edges), `PhysicalEngaged` (stay-open menus only: the surface was physically engaged last frame while the menu was open), `HoveredIndex` (`-1` = none), `AssertedIndex` (item held by the hold-shaped fire types), `PulsedIndex` + `PulseUntilMs` (item fired by the one-shot fire types), `PulseSeq` (counts every commit pulse and never resets, so a reader can tell a pulse armed this frame from one still running), `StepIndex` (button-pair grid stepped selection, &minus;1 = nothing selected yet, persisting across presses), `PrevStepMask` (previous frame's direction bools for the stepping edge detector, bit 0 up, 1 down, 2 left, 3 right, or a hotbar's own bits, below), the hotbar's `HotbarShown`, `HotbarHeld` (&minus;1 = none), `HotbarReleaseAtMs`, `HotbarArmed` and `HotbarFireType` (last frame's fire type), and `Reset()`, which clears all of them but `PulseSeq` and `HotbarFireType`.
 
 `Update(state, def, surfaceActive, clicked, dx, dy, nx, ny, nowMs)` advances one surface-mode menu per poll frame. `surfaceActive` = physically engaged AND the hosting layer active, so a layer ending lands as a release edge, which is exactly Steam's mode-shift-end commit. `ComputeSurfaceActive(def, physical, layerOk)` decides whether a menu is open: the layer gate alone for a stay-open menu (`LayerHolds(def)`: `LayerHoldsOpen` on a named layer, #413, and never on a hotbar), the layer gate AND physical engagement otherwise. The (#603) overload `ComputeSurfaceActive(def, physical, layerOk, openerSet, openerOpen)` takes Opens With: with it set, the menu is open while `MenuOpener` holds it open, in the surface's place, so the surface only steers, and the layer gate still applies. A layer that holds the menu open holds it either way. Stay-open menus advance through `UpdateLayerEngaged(state, def, menuActive, physical, clicked, centerAtRest, dx, dy, nx, ny, nowMs)` instead, where Touch Release commits on the physical lift or re-center while the menu stays open, and the layer ending commits only an interaction still in progress. Hover comes from `MenuSelectionMath`: radial menus use the center-relative deflection `(dx, dy)`, grids the absolute normalized position `(nx, ny)`. Fire-type semantics are grounded on Valve's shipped configurator strings ("Touch Menu Activation Style" / "Radial Menu Button Type"):
 
@@ -3751,6 +3770,8 @@ The App-side runtime (`InputManager.MenuRuntime.cs`) ticks these contexts from S
 
 Fire counts only while the bar is shown. Each fire type then runs as Steam's does, with two differences. Steam never lets go of a cell with nothing in it that `ClickRelease` or `TouchRelease` pressed, and no other cell fires from then on. It also drops the selection the moment Fire hides a bar with Re-Center on, so `ClickRelease` fires the middle cell there. Here every pressed cell is let go, and `ClickRelease` fires the selected one.
 
+`Step` reads the fire type once per poll. A change of it while the bar is up fires nothing by itself: what armed a cell under the old type is dropped (`HotbarFireType` against `HotbarArmed`), and a cell that is pressed lets go by the new type's rule.
+
 | `FireType` | Behavior |
 |---|---|
 | `Click` | Fire presses a bound selected cell into `HotbarHeld`, released once Fire lets go and `HoldMs` has passed. |
@@ -3762,7 +3783,7 @@ After the fire step, a held Fire with `HotbarDismissOnFire` hides the bar, and a
 
 `DefaultControl` gives `Gamepad DPadDown`, `DPadLeft`, `DPadRight` and `DPadUp` for Show, Previous, Next and Fire on a D-pad host, and `Gamepad ButtonA`, `ButtonX`, `ButtonB` and `ButtonY` on a face-button host. On a stick or touchpad host it returns a `BoundedReads.Wedge` read of the host's ring descriptor (`SourceCoercion.LeftStickRingDescriptor`, `RightStickRingDescriptor`, or `Touchpad N Finger 0 Ring` with ` Left` or ` Right` for a `HostHalf`): a 90-degree span centered east for Next, north for Fire, west for Previous and south for Show, a margin of 90 / 50 degrees, engaging at `EngageDeadzonePercent` (clamped 1 to 95) plus 1.25 and holding down to it less 1.25, gated on the pad's click for a touchpad. A `Custom` host has no directions and returns `""`.
 
-`MenuHotbarTests` hold the toggle, stepping, wrap, the Previous-wins rule, each fire type, the re-center rules, the layer reset, the default controls, the settings round trip and the copy. `MenuHotbarEditorTests` hold the Menus tab rows.
+`MenuHotbarTests` hold the toggle, stepping, wrap, the Previous-wins rule, each fire type, a change of the fire type, the re-center rules, the layer reset, the default controls, the settings round trip and the copy. `MenuHotbarEditorTests` hold the Menus tab rows.
 
 ---
 
@@ -3873,4 +3894,4 @@ The App keeps one `MenuOpenerState` per (slot, menu) (`InputManager.StepSharedOp
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

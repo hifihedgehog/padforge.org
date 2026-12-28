@@ -1,8 +1,8 @@
 PadForge 7 and PadForge Embedded
-Fact sheet, December 25, 2026
+Fact sheet, December 28, 2026
 
-Two releases on one day, both free. PadForge 7 is a program for Windows. PadForge Embedded
-is an image for a Raspberry Pi.
+Both are free. PadForge 7 is a program for Windows. PadForge Embedded is an image for a
+Raspberry Pi.
 
 PadForge 7: Use the controller you own as the one your game expects, then play that game
   on your phone, your tablet or another PC.
@@ -21,6 +21,55 @@ PadForge Embedded, download and release notes:
 Questions: https://discord.gg/qawTZHVhNH
 
 
+NEW IN 7.1
+
+PadForge 7.1, released on December 28, 2026, plays a DualSense game's haptics on Valve's
+Steam Controller of 2026. The game sends them the way it sends them to a DualSense, and
+PadForge passes them to the two grips of the controller, left and right. When the game
+stiffens a trigger, the grip on that side answers with clicks, ticks and vibration. Rumble
+plays along. It works by cable, through the wireless dongle and over Bluetooth, and there
+is nothing to turn on. The virtual wheels, flight sticks and pedals that PadForge shows a
+game now rest and move as the real ones do. PadForge Embedded 7.1 came out on the same day
+and brings the same haptics to a Raspberry Pi.
+
+
+THE HAPTICS OF 7.1, STEP BY STEP
+
+1. Connect a 2026 Steam Controller by its cable, its wireless dongle or Bluetooth.
+2. Assign it to a PlayStation virtual controller. A new one has the preset DualSense
+  (PS5): Full, which has the haptics. DualSense Edge (PS5): Full has them too.
+3. Start a game that plays haptics on a DualSense connected to a PC.
+
+Haptics: The vibration as the game made it, the left channel in the left grip and the
+  right channel in the right one.
+Rumble: Two steady tones, the heavy motor on the left and the light one on the right. The
+  harder the game drives a motor, the stronger and higher its tone.
+Adaptive triggers: The grip on the trigger's side plays a click where a resistance sets
+  in, ticks while the player pulls against it, a hard knock where it gives way, and a
+  vibration where the trigger would vibrate.
+Settings: A gain and a cutoff for the haptics, Steady Rumble, and Trigger Effect Strength,
+  which starts at 50%.
+Limits: Over Bluetooth the controller takes half as many samples a second, so haptics
+  above about 1,800 Hz do not get through. The controller has no motors in its triggers,
+  so the effects are felt in the grips.
+Guide: https://padforge.org/docs/features/controller-audio/#steam-controller-2026-grips
+
+
+ALSO NEW IN PADFORGE 7.1.0
+
+Wheels, flight sticks and pedals: On 22 presets of virtual controllers, pedals, throttles
+  and toe brakes count the way they do on the real device. A game no longer takes a pedal
+  at rest for a pressed one. Thirteen wheels and one flight stick describe themselves to
+  Windows exactly as the real one does.
+Gamepad on a virtual wheel: The right trigger accelerates and the left one brakes. It was
+  the other way around.
+Two controllers of one model: A profile switch leaves each one where the profile puts it.
+Busy PC: The standard PlayStation controller answers as fast on a busy PC as on an idle
+  one. With every core busy, a press took about 5 milliseconds to reach a game. Now it
+  takes less than a tenth of a millisecond.
+Languages: 605 names in 39 languages that stood in English are translated now.
+
+
 PADFORGE 7, THE NEWS
 
 PadForge 7, released on December 25, 2026, adds Remote Play to the free Windows program
@@ -34,9 +83,12 @@ a window and plays it with its own controllers, mouse and keyboard.
 
 PADFORGE 7, THE FACTS
 
-Version: 7.0.0. December 25, 2026.
+Version: 7.1.0. December 28, 2026. PadForge 7 came out on December 25, 2026.
+New in 7.1: A DualSense game's haptics and trigger effects on the 2026 Steam Controller.
+  In its two grips, by cable, dongle or Bluetooth. Virtual wheels, flight sticks and
+  pedals rest and move as the real ones do.
 Price: Free. No paid version, no ads, no account, no telemetry.
-Runs on: Windows 10 and 11 on x64, Windows 11 on ARM64. A zip of 281 MB with one program
+Runs on: Windows 10 and 11 on x64, Windows 11 on ARM64. A zip of 282 MB with one program
   file, which asks for administrator rights when it starts.
 Remote Play: The PC's screen and sound in a browser. A pad on the screen, a connected
   controller, touch, mouse and keyboard work on the PC. It is off until somebody turns it
@@ -52,9 +104,9 @@ Watching at once: Up to four devices.
 Two PCs: The other PC in a window. PadForge 7 on both, paired once, with a direct
   connection between them.
 Away from home: Through ZeroTier on the PC and the device.
-Also new: Menus that open other menus. A game's color can stay on a device for up to 60
-  minutes. Bass shakers answer to weak rumble. A mapped mouse's movement stays away from
-  other programs.
+New in 7.0: Remote Play, and menus that open other menus. A game's color can stay on a
+  device for up to 60 minutes. Bass shakers answer to weak rumble. A mapped mouse's
+  movement stays away from other programs.
 Devices: 2,736 known by name. PadForge lights 1,586 of them by itself, from 175 brands.
 What games see: Up to 16 virtual controllers at once. As one of 143 controllers, 51
   keyboards or 52 mice, or a layout of your own.
@@ -65,7 +117,7 @@ Languages: 112. 46 of them complete. Arabic, Persian, Urdu and Central Kurdish r
 License: CC BY-NC-SA 4.0. The source code is on GitHub.
 Analog keyboards: More than 370 models from 101 brands, Wooting, Razer, Keychron and NuPhy
   among them.
-Controller profiles: HIDMaestro 2.4.3 has 344. PadForge offers 246 of them, the 143
+Controller profiles: HIDMaestro 2.4.4 has 344. PadForge offers 246 of them, the 143
   controllers, 51 keyboards and 52 mice above.
 Setup: Unpack the zip and run PadForge.exe. There is no installer. The first virtual
   controller installs HIDMaestro's driver, without a restart.
@@ -136,23 +188,28 @@ Qualcomm, HDR displays, and Safari and Firefox on a Mac are still to be tried. S
 every browser took H.264, and none has shown HEVC. A Raspberry Pi 400 with PadForge
 Embedded took both. The window for another PC has not run with a second real PC. None of
 the controllers and lit devices that are new in 7.0.0 has been tried on hardware, and
-neither have the menus that open other menus and the new shaker sliders.
+neither have the menus that open other menus and the new shaker sliders. The haptics of
+7.1.0 have not run on a 2026 Steam Controller yet.
 
 
 PADFORGE EMBEDDED, THE NEWS
 
-PadForge Embedded, released on the same day, puts PadForge on a Raspberry Pi. Controllers
-connect to the Pi by cable or over Bluetooth, and one USB-C cable goes to the PC. Windows
-11 finds what the player picked: an Xbox, PlayStation or Nintendo controller, a wheel, a
-flight stick, a keyboard and mouse or a MIDI device. Nothing is installed on the PC. The
-setup is a web page that the Pi serves to a phone or any browser at home. With PadForge 7
-on the PC, the Pi can also bring that PC's games to a TV. PadForge Embedded is a free
-image for a memory card, made for the Raspberry Pi 4 Model B, 400, 5, 500 and 500+.
+PadForge Embedded, released on December 25, 2026, puts PadForge on a Raspberry Pi.
+Controllers connect to the Pi by cable or over Bluetooth, and one USB-C cable goes to the
+PC. Windows 11 finds what the player picked: an Xbox, PlayStation or Nintendo controller,
+a wheel, a flight stick, a keyboard and mouse or a MIDI device. Nothing is installed on
+the PC. The setup is a web page that the Pi serves to a phone or any browser at home. With
+PadForge 7 on the PC, the Pi can also bring that PC's games to a TV. PadForge Embedded is
+a free image for a memory card, made for the Raspberry Pi 4 Model B, 400, 5, 500 and 500+.
 
 
 PADFORGE EMBEDDED, THE FACTS
 
-Version: 7.0.0, the first release. December 25, 2026, built from the code of PadForge 7.
+Version: 7.1.0. December 28, 2026, built from the code of PadForge 7.1. The first release
+  came out on December 25, 2026.
+New in 7.1: A DualSense game's haptics and trigger effects on the 2026 Steam Controller.
+  Virtual wheels, flight sticks and pedals rest and move as the real ones do. The Pi's
+  page has room for long words on phones and in narrow windows.
 Price: Free. No subscription, no account, no telemetry.
 Made for: Raspberry Pi 4 Model B, 400, 5, 500 and 500+, with 2 GB of memory or more. One
   image for all of them, about 0.6 GB. Raspberry Pi Imager 2.0.11 or newer writes it to
@@ -164,7 +221,8 @@ Goes in: Gamepads, wheels, flight sticks, arcade sticks, light guns, keyboards, 
   MIDI keyboards. By cable or over Bluetooth.
 Comes out: An Xbox 360 or Xbox Series controller, a DualSense, a Switch Pro Controller, a
   wheel, a flight stick or a layout of your own, a keyboard and mouse, a MIDI device.
-  Rumble, adaptive triggers, lights and force feedback come back where the type has them.
+  Rumble, haptics, adaptive triggers, lights and force feedback come back where the type
+  has them.
 At once: Up to seven devices, or up to three DualSense with their speakers. A keyboard and
   its mouse take two places. An Xbox controller has the cable to itself.
 Reads devices: 1,000 times a second on a Raspberry Pi 400. How often the PC hears from a
@@ -213,13 +271,17 @@ PADFORGE EMBEDDED, WHAT NOBODY HAS TRIED YET
 PadForge Embedded was built on two Raspberry Pi 400 boards with a Windows 11 laptop at the
 other end of the cable, an Xbox Series X controller and a DualSense. More than 360 of
 PadForge's features have run there, most of them with a program in place of the real
-device. Over the cable, no key press, no pointer move and no sound of a DualSense has gone
-to a Windows PC yet. Those have run with a Pi's Linux in the PC's place. Windows has had
-two controllers at once from the Pi so far. Nobody has started the card on a 4 Model B, 5,
-500 or 500+ yet. Remote Play on the Pi's own display was tried between a Windows 11 PC and
-a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. A real TV has
-not been tried yet. PadForge Embedded is made for PCs. The Xbox consoles and the
-PlayStation 4 and 5 accept only licensed controllers.
+device. Over the cable, no key press, no pointer move and nothing from a DualSense's
+microphone has gone to a Windows PC yet. Those have run with a Pi's Linux in the PC's
+place. Windows has had two controllers at once from the Pi so far. The haptics of 7.1.0
+have not run on a 2026 Steam Controller at a Pi yet, and no game has sent them to one. A
+Windows 11 PC has played them over the cable to a Raspberry Pi 400, with a program in the
+game's place and another in the controller's. No real wheel has been tried on a Pi either.
+Nobody has started the card on a 4 Model B, 5, 500 or 500+ yet. Remote Play on the Pi's
+own display was tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was
+told that a 1080p display is there. A real TV has not been tried yet. PadForge Embedded is
+made for PCs. The Xbox consoles and the PlayStation 4 and 5 accept only licensed
+controllers.
 
 
 ABOUT PADFORGE
@@ -274,6 +336,13 @@ race on the screens is PadForge's own film.
 padforge-7/padforge-7-four-screens.jpg: One game on four screens. A rendering of the same
   race on a TV, a laptop, a tablet and a phone. Up to four devices can watch one PC at a
   time. 1920 x 1080 JPEG. Credit: PadForge.
+padforge-7/padforge-7-steam-controller-haptics.jpg: Haptics on a Steam Controller. New in
+  7.1.0: a DualSense game's haptics play in the two grips of a 2026 Steam Controller.
+  Their switch, their strength and their cutoff stand on its page. 2560 x 1528 JPEG.
+  Credit: PadForge. Theme picture: SEGA, CC BY 3.0.
+padforge-7/padforge-7-steam-controller-triggers.jpg: Trigger effects in the grips. New in
+  7.1.0: when a game stiffens a trigger, the grip on that side answers. One slider sets
+  how strongly. 2560 x 1528 JPEG. Credit: PadForge. Theme picture: SEGA, CC BY 3.0.
 padforge-7/padforge-7-remote-play-phone.jpg: Remote Play on a phone. Remote Play in a
   phone's browser, with the standard pad over the picture. 2402 x 1082 JPEG. Credit:
   PadForge.

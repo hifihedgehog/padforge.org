@@ -343,8 +343,9 @@ The bridge's lines go to the journal among the program's own: `sudo journalctl -
 | `interface 1 setting 1, address/bInterval: 0x01/4(sound)` | The computer opened the speaker. |
 | `the devices cannot share the port: ...` | The bridge's own check refused a joined device. |
 | `box-gadget: the bridge ended while its port was plugged in. Starting it again.` | It ended by itself. |
+| `box-gadget: the bridge ended while its port was plugged in, five times in a row. Starting it again in a minute.` | It keeps ending. From here on, a line that the bridge says at every start stands in the log once. |
 
-A game can send rumble 1,000 times a second. Each OUT endpoint, and endpoint 0 for class and vendor requests, may therefore write 200 lines and earns one more each second. A line such as `out 0x03: 512 reports without a line` counts the rest.
+A game can send rumble 1,000 times a second. Each OUT endpoint, and endpoint 0 for class and vendor requests, may therefore write 200 lines and earns one more every 10 minutes. A line such as `out 0x03: 512 reports without a line` counts the rest.
 
 `--trace FILE` adds a line a second for each IN endpoint, with the number of reports, the gaps between them and how long the program took to answer. The file gets the time and the first 16 bytes of each report. The service does not use it. To turn it on, add `--trace` and a path to the program's own command line in the service, and take it out again, because a trace grows without a limit.
 
@@ -366,4 +367,4 @@ A Raspberry Pi 400 has presented controllers through the bridge to one computer 
 - [Services and Rights](services-and-rights.md): the user `_padforge`, its groups and its limits.
 - [Logs and Diagnostics](logs-and-diagnostics.md): the other lines of the log.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

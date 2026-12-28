@@ -12,13 +12,14 @@ A game that sends trigger effects of its own needs nothing here. See [Games with
 
 ## When the card shows
 
-The card shows for a device whose triggers can play effects, on every type of virtual controller.
+The card shows for a device that can play trigger effects, on every type of virtual controller.
 
-| Device | What its triggers can do |
+| Device | How it plays them |
 | --- | --- |
-| DualSense, DualSense Edge | Push back and vibrate |
-| [Flydigi Apex](flydigi-apex.md#trigger-effects) 4 and 5 | Push back and vibrate. PadForge picks the closest of three effects: an even resistance, a vibration, and a resistance that gives way. |
-| Flydigi Apex 6 Pro | Vibrate. Every effect plays as a vibration. |
+| DualSense, DualSense Edge | Its triggers push back and vibrate. |
+| [Flydigi Apex](flydigi-apex.md#trigger-effects) 4 and 5 | Its triggers push back and vibrate. PadForge picks the closest of three effects: an even resistance, a vibration, and a resistance that gives way. |
+| Flydigi Apex 6 Pro | Its triggers vibrate. Every effect plays as a vibration. |
+| Steam Controller of 2026 | Its triggers have no motors. The [grip on the same side](#steam-controller-of-2026) plays each effect. |
 
 The motors in the triggers of an Xbox controller have a card of their own, [Impulse Triggers](impulse-triggers.md).
 
@@ -62,6 +63,19 @@ The small button beside a setting puts its default back. The one in a trigger's 
 
 The effects end when you take the DualSense off its virtual controller, when you delete that controller and when PadForge stops.
 
+## Steam Controller of 2026
+
+The triggers of this controller cannot push back, so its grips play what a finger would feel. The left grip belongs to the left trigger and the right grip to the right one.
+
+- Where a resistance sets in, the grip clicks.
+- While you pull against a resistance, it ticks lightly. A trigger that you hold still is silent.
+- Where a resistance gives way, as in **Weapon**, it knocks hard.
+- A vibration plays at its own frequency. A slow one comes as single blows.
+
+**Trigger Effect Strength**, the first row of the card, sets how strongly the grips play all of this, a game's effects too. It goes from 0 to 100% and starts at 50%. At 0% they play none. **Reset All** sets it back as well.
+
+Trigger rumble does not come to these grips as an effect. [**Fold Trigger Rumble into Main Motors**](force-feedback.md#rumble-settings) brings it to the motors.
+
 ## GameCube preset
 
 **GameCube** at the end of a trigger's row fills in the click of a GameCube trigger: a range from 56 to 63% and a strength of 100%. It leaves the effect as it is, so pick **Weapon** as well. While the trigger is **Off**, its settings are hidden and you see no change. You can still change the values afterward.
@@ -98,7 +112,7 @@ That first press can arrive up to 50 milliseconds late, once for each trigger af
 
 ## What has been tried
 
-On a Raspberry Pi 400, the settings of this card with the effects **Weapon**, **Vibration** and **Slope Feedback** have reached a stand-in for a DualSense, a program that takes what the real controller is documented to take. A trigger effect from a laptop with Windows 11 has reached a real DualSense on the Pi's USB port, with a test program in the game's place. What a game reads back, fightsticks without analog triggers and the Flydigi Apex have run with stand-ins alone. What the effects feel like on a real DualSense has not been checked yet.
+On a Raspberry Pi 400, the settings of this card with the effects **Weapon**, **Vibration** and **Slope Feedback** have reached a stand-in for a DualSense, a program that takes what the real controller is documented to take. A trigger effect from a laptop with Windows 11 has reached a real DualSense on the Pi's USB port, with a test program in the game's place. What a game reads back, fightsticks without analog triggers, the Flydigi Apex and the Steam Controller of 2026 have run with stand-ins alone. What the effects feel like on a real DualSense has not been checked yet.
 
 ## Related pages
 
@@ -108,4 +122,4 @@ On a Raspberry Pi 400, the settings of this card with the effects **Weapon**, **
 - [Flydigi Apex](flydigi-apex.md): how an Apex plays these effects.
 - [Macros](../guides/macros.md#adaptive-trigger-effect): trigger effects at the press of a button.
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

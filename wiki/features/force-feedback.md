@@ -6,7 +6,7 @@
 
 The **Force Feedback** card sits in the **Rumble & Haptics** section of a controller's page. Its settings belong to the device picked in the **Driven by** row of the controller's header, so its chip reads **This device**. Every physical pad mapped to the controller keeps its own Overall Gain, motor, Swap, Audio Rumble, Steering Angle Rumble and Constant Force values. Pick a different device in the Driven by row and the card follows it.
 
-The card shows **Overall Gain**, the live **Motor Activity** bars and **Test Rumble**. Its **More** row holds each motor's gain and test, Fold Trigger Rumble into Main Motors, Swap Left and Right Motors, Steering Angle Rumble and Constant Force. Under it, **Audio Rumble** and **Trigger Routing** fold open as cards of their own.
+The card shows **Overall Gain**, the live **Motor Activity** bars and **Test Rumble**. Its **More** row holds each motor's gain and test, Fold Trigger Rumble into Main Motors, Swap Left and Right Motors, Steady Rumble on a Steam Controller 2026, Steering Angle Rumble and Constant Force. Under it, **Audio Rumble** and **Trigger Routing** fold open as cards of their own.
 
 See [Impulse Triggers](impulse-triggers.md) for trigger-motor effects.
 
@@ -60,7 +60,7 @@ When one physical controller is assigned to several virtual slots, PadForge take
 
 A game that supports the DualSense's haptics over USB plays them through the controller's audio and sends no rumble. On a **DualSense (PS5): Full** or **DualSense Edge (PS5): Full** virtual controller, PadForge turns the loudness of the left haptic channel into left motor rumble and the right channel into right motor rumble. Every controller on the slot gets it the way it gets game rumble: through its own Overall Gain, motor strengths and swap, and combined with any game rumble by taking the stronger of the two. Overall Gain at 0% turns it off for that controller. On a real DualSense that a game also writes through the virtual one, PadForge's rumble rides the game's own frames, so the game's writes do not cut it off. When a game hands its rumble back to the haptics, a DualSense that cannot play them gets the converted rumble at once.
 
-Two kinds of controller get none of it, because they play the haptics themselves: a DualSense or DualSense Edge on the slot, and a Steam or Switch controller with **Play DualSense Haptics on This Controller** on. A DualSense that PadForge cannot send the haptics to, because its audio is unavailable, gets the rumble instead.
+Two kinds of controller get none of it, because they play the haptics themselves: a DualSense or DualSense Edge on the slot, and a Steam or Switch controller with [Play DualSense Haptics on This Controller](controller-audio.md#play-dualsense-haptics-on-this-controller) on. A Steam Controller 2026 has it on from the start. A DualSense that PadForge cannot send the haptics to, because its audio is unavailable, gets the rumble instead.
 
 ---
 
@@ -75,6 +75,9 @@ Overall Gain is on the card. The rest are under **More**.
 | Right Motor | 0–100% | 100% | High-frequency motor strength. Its **Test** button runs this motor alone. |
 | Swap Left and Right Motors | On/Off | Off | Flips which physical motor receives the left vs. right signal. Use when rumble feels backwards. Not shown for a haptic mouse or keyboard, or for the Razer Sensa row, which play the stronger motor whichever side it is on. |
 | Fold Trigger Rumble into Main Motors | On/Off | Off | Sends each trigger channel to the body motor on the same side. Shows only on a pad that rumbles but has no trigger motors, where impulse trigger data would otherwise go unfelt. |
+| Steady Rumble | On/Off | On | Shows only for a Steam Controller 2026. Its grips play the rumble as steady tones, together with a game's haptics and trigger effects: the left motor's at 40 to 52 Hz on the left grip, the right motor's at 56 to 74 Hz on the right, higher the stronger the rumble is. With it off, the pad's own rumble plays, and it silences the haptics on a grip whose motor stands still. |
+
+![The Force Feedback card of a Steam Controller 2026, with Steady Rumble under More](../images/pad-rumble-steam-grips.png)
 
 ---
 
@@ -151,7 +154,7 @@ For haptic devices, PadForge preserves force direction instead of collapsing it 
 - **Joysticks** with two or more haptic axes receive true 2D directional forces. A leftward force pushes harder on the left side.
 - **Racing wheels** with one axis receive forces projected onto the steering axis. A rightward force pushes the wheel clockwise.
 
-Directional forces apply to constant, ramp, and all periodic effects (sine, square, triangle, sawtooth up and down). If a device lacks the requested effect, PadForge falls back to scalar rumble. A device whose rumble is a constant force gets a wave as a constant force that swings to both sides, and a spring, damper, friction or inertia it lacks not at all.
+Directional forces apply to constant, ramp, and all periodic effects (sine, square, triangle, sawtooth up and down). If a device lacks the requested effect, PadForge falls back to scalar rumble. A device whose rumble is a constant force gets a wave as a constant force that swings to both sides. A spring, damper, friction or inertia that it lacks does not play.
 
 ---
 
@@ -168,7 +171,7 @@ Position- or velocity-dependent forces used in racing and flight sims. Unlike ru
 
 Overall Gain scales condition effect strength. Wheels and force feedback sticks feel these best. Standard gamepads receive them as scalar rumble.
 
-A wheel, a force feedback stick or a Novint Falcon plays a game's force and the strongest of these effects together. One whose driver holds a single effect plays the force, and the other effect while no force plays. A Logitech or Thrustmaster wheel takes a spring, a damper and a friction at once (see [Wheel](wheel.md)).
+A wheel, a force feedback stick or a Novint Falcon plays a game's force and the strongest of these effects together. One whose driver holds a single effect plays the force, and the other effect while no force plays. A Logitech or Thrustmaster wheel takes a spring, a damper and a friction at once (see [Wheel](wheel.md)). When a game runs two effects of one of these kinds, such a wheel gets both as one, with their strengths and limits added up.
 
 ---
 
@@ -180,7 +183,7 @@ When a slot uses **Extended** output, force feedback flows through the DirectInp
 - PadForge turns those effects into rumble or haptic output on your physical controller.
 - Overall Gain applies to every effect. Left Motor, Right Motor, and Swap Left and Right Motors apply when an effect reaches the pad as rumble. Directional and condition forces on a wheel or force feedback stick use Overall Gain alone.
 
-The Extended virtual controller advertises DirectInput force feedback by default. Turn **Force Feedback** off on the **Extended Controller** card in the Mappings section (with **Customize** on) and DirectInput games see a plain joystick with no force feedback instead.
+A new Extended virtual controller is on the Custom preset, which has DirectInput force feedback. Most other presets have none. **Force Feedback** on the **Extended Controller** card in the Mappings section shows which it is, with **Customize** on. Turn it on to add force feedback, or off to take it away. Either way the controller then sends a plain report in place of its preset's own, as it does when you change a count. The Valve presets and the SInput preset always keep their own.
 
 > **Recognized wheels get native force feedback.** When the assigned wheel is a supported Logitech, Fanatec, or Thrustmaster model, PadForge sends these effects to the wheel using its own force feedback instead of a generic haptic. The **Wheel** card adds rotation range and RPM shift LEDs, and the **Centering** card adds Spring and Vehicle centering. See [Wheel](wheel.md) and [Wheel Centering](wheel-centering.md).
 
@@ -339,7 +342,7 @@ See [Impulse Triggers](impulse-triggers.md) for game-driven impulse passthrough,
 
 Every slider has its own reset button. Reset All restores everything on its card.
 
-- **Force Feedback Reset All**: Gain 100%, both motors 100%, Swap Left and Right Motors off, Fold Trigger Rumble into Main Motors off, Steering Angle Rumble back to its defaults, Constant Force off at X = 0 and Y = 0, and the Audio Rumble card below it back to its defaults. It leaves Trigger Routing alone.
+- **Force Feedback Reset All**: Gain 100%, both motors 100%, Swap Left and Right Motors off, Fold Trigger Rumble into Main Motors off, Steady Rumble on, Steering Angle Rumble back to its defaults, Constant Force off at X = 0 and Y = 0, and the Audio Rumble card below it back to its defaults. It leaves Trigger Routing alone.
 - **Audio Rumble Reset All**: Disabled, sensitivity 4.0, cutoff 80 Hz, both motors 100%.
 - **Trigger Routing Reset All**: every trigger back to Source None (off), Mode Duplicate, Scale 100%, activator cleared, Activator Mode Hold.
 
@@ -352,7 +355,7 @@ Every slider has its own reset button. Reset All restores everything on its card
 
 The **Bass Shakers** card, at the end of the Rumble & Haptics section, routes the game rumble and force feedback this virtual controller receives to an audio output as low-frequency tones for bass shakers and subwoofers. Game feedback and Test Rumble play through the audio output. Macro rumble stays on the controller. On a **DualSense (PS5): Full** or **DualSense Edge (PS5): Full** virtual controller, the haptics a game plays through the controller's audio drive **Low Motor** and **High Motor** too.
 
-Unlike the Force Feedback card, Bass Shakers settings belong to the **whole controller**, not to a device, and its chip says so. The card shows on Xbox, PlayStation, and Nintendo slots, plus Extended slots that advertise force feedback (the **Force Feedback** toggle with **Customize** on, or a catalog profile that ships with it) and the Steam Deck Controller (Composite), SInput Gamepad and Joypad-OS Steam Input Gamepad profiles, whose rumble commands PadForge decodes directly. Other Extended slots, Keyboard + Mouse, MIDI, and VR hide it.
+Unlike the Force Feedback card, Bass Shakers settings belong to the **whole controller**, not to a device, and its chip says so. The card shows on Xbox, PlayStation, and Nintendo slots, plus Extended slots that advertise force feedback (the **Force Feedback** toggle with **Customize** on, or a catalog profile that ships with it) and the Steam Deck Controller (Composite), SInput Gamepad, Joypad-OS Steam Input Gamepad, Joy-Con, charging grip and N64 Controller profiles, whose rumble commands PadForge decodes directly. Other Extended slots, Keyboard + Mouse, MIDI, and VR hide it.
 
 ### Turning it on
 
@@ -438,4 +441,4 @@ The default frequencies are starting points, not measured shaker frequencies. Sh
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

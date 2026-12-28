@@ -27,6 +27,7 @@ PadForge runs as administrator, and Windows lets a screen reader read an adminis
 - The controller type buttons, in the bar a controller's type chip opens on Home and in the sidebar, speak as radio buttons, checked on the controller's current type: "Nintendo, radio button, checked". The filter chips on the Devices page and the tag chips in the Workshop speak the same way, checked on the current filter.
 - The engine's flame and each controller's state pill speak as toggle buttons, pressed while on, then their state: "Enabled, toggle button, pressed, Awaiting devices".
 - The arrows of a scroll bar or a number box, and the buttons at the top right of the window, speak their names: "Scroll Up", "Increase", "Minimize".
+- Each controller's card on Home speaks its place among the cards, with the Add Controller tile counted while it shows.
 - Each row of the mapping list speaks its output and its source, and an open row's live value speaks as **Value**.
 - A sensitivity curve speaks the point its keys move: "Point 2 of 4, input 50%, output 38%".
 - Page titles and section titles are headings.
@@ -45,6 +46,8 @@ PadForge runs as administrator, and Windows lets a screen reader read an adminis
 | Alt+Left | On an extra's page, go back to the Extras catalog. The keyboard's Back key does the same |
 | Ctrl+Alt+Shift+Z | In a window that shows another PC through [Remote Play](../features/remote-play.md#another-pc), take your keyboard and mouse back from that PC |
 | Alt+Up, Alt+Down | In the macro editor, move the selected step of the action sequence up or down one place |
+
+A ring marks the control that has the focus.
 
 ![Search open on the word trigger: results under Settings, Pages, Actions and Documentation, each with its place on a second line, and the keys in its foot](../images/search.png)
 
@@ -91,4 +94,4 @@ While a Touch Controller is being arranged, keys move, resize, select and remove
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

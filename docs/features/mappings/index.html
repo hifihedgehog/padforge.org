@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -5559,7 +5559,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>A line under each source holds what that source can be tuned by, and only what applies: the mode’s own settings, the <a href="#axis-to-button-deadzone">Axis-to-Button Deadzone</a>, <strong>Flip Output</strong>, <strong>Acceleration</strong> and <strong>Sensitivity</strong>, then the <a href="#source-shaping">source shaping</a> rows. Under the sources sit <strong>Add Source</strong> and, on a stick axis with one direction mapped, <strong>+ Opposite Direction</strong>. The row’s output comes last: <strong>Combine</strong> once there is something to combine (see <a href="#combine-modes">Combine modes</a>), <strong>Do Not Inherit</strong> on an inheriting shift layer, and the live <strong>Value</strong>.</p>
+<p>A line under each source holds what that source can be tuned by, and only what applies: the mode’s own settings, the <a href="#axis-to-button-deadzone">Axis-to-Button Deadzone</a>, <strong>Flip Output</strong>, <strong>Acceleration</strong> and <strong>Sensitivity</strong>, then the <a href="#source-shaping">source shaping</a> rows. Under the sources sit <strong>Add Source</strong> and, on a row with two directions and only one of them mapped, <strong>+ Opposite Direction</strong> (see <a href="#direction-badges">Direction badges</a>). The row’s output comes last: <strong>Combine</strong> once there is something to combine (see <a href="#combine-modes">Combine modes</a>), <strong>Do Not Inherit</strong> on an inheriting shift layer, and the live <strong>Value</strong>.</p>
 <p>The row’s <strong>Clear</strong> empties its first source: the input, <strong>Invert</strong>, <strong>Half</strong>, <strong>Bidirectional</strong>, <strong>Moves Relatively</strong> and <strong>Flip Output</strong>, the deadzone back to 50%, the device, and <strong>Mode</strong> back to Direct with its keys emptied. Added sources, the combine mode, the custom formula, and the source’s dials and shaping stay until you remove them or run <strong>Clear All</strong>.</p>
 <div class="admonition tip"><p class="admonition-title">Tip</p>
 <p>The Value bar reflects deadzone, center offset, max range, and combine math in real time. What you see is what the game gets, apart from the SOCD rule and Keep Controller Awake, which act in the last step before the output is sent.</p>
@@ -5635,6 +5635,7 @@
 <hr/>
 <h2 id="auto-mapping">Auto-mapping<a class="headerlink" href="#auto-mapping" title="Permanent link">¶</a></h2>
 <p>When you assign a recognized gamepad (Xbox, DualSense, DualShock 4, Switch Pro, etc.) to a slot, PadForge fills in default rows matching the standard layout. All sticks, triggers, buttons, and D-pad directions pre-assigned.</p>
+<p>On an Extended slot with a wheel or pedal preset, the right trigger drives the accelerator and the left trigger the brake. On rudder pedals with a brake under each foot, each trigger drives the brake on its side. A clutch gets no input. PadForge 7.0.0 and older gave the accelerator the left trigger, and a slot mapped then keeps its rows. To map it anew, take the gamepad off the slot and assign it again.</p>
 <p>Auto-mapping only binds inputs the device actually exposes. A pad with no analog sticks, like a Wii Remote, gets no stick rows at all, so its virtual sticks rest at center instead of pinning to a corner.</p>
 <p>Assigning a second physical device to the same slot extends existing rows with new sources rather than overwriting them. The combine mode picks per output type:</p>
 <ul>
@@ -5698,13 +5699,13 @@
 </tbody>
 </table></div>
 <h3 id="direction-badges">Direction badges<a class="headerlink" href="#direction-badges" title="Permanent link">¶</a></h3>
-<p>When a source that is a button, a D-pad direction, or a touchpad click feeds a stick axis of an Xbox or PlayStation controller, its line shows a direction badge beside the device name. It marks which way that press drives the stick:</p>
+<p>A stick’s axis, <strong>Mouse X</strong>, <strong>Mouse Y</strong>, <strong>Scroll</strong>, <strong>Scroll Horizontal</strong>, a MIDI CC and the <strong>Motion Pitch</strong>, <strong>Motion Yaw</strong> and <strong>Motion Roll</strong> rows have two directions. When a source that pushes one way feeds such a row, its line shows a direction badge beside the device name. Such a source is a button, a key, a D-pad direction, a touchpad click or swipe, a menu cell, a MIDI note or any other input that is on or off, a key of an analog keyboard, and a reading that only goes up from rest: a game’s rumble, <strong>IR Brightness</strong>, the weight on a Balance Board, the Ring-Con’s squeeze or pull, and a stick’s ring. The badge marks which way that press drives the row:</p>
 <ul>
-<li><strong>→ +</strong> the press pushes the stick toward the positive side.</li>
-<li><strong>← −</strong> the press pushes the stick toward the negative side.</li>
+<li><strong>→ +</strong> the press pushes the row toward its positive side.</li>
+<li><strong>← −</strong> the press pushes the row toward its negative side.</li>
 </ul>
-<p>Toggling <strong>Invert</strong> on the source flips the badge, so it always matches what the press does at runtime. Axis and slider sources carry their own sign and get no badge. Trigger rows get no badge either.</p>
-<p>On a stick axis of an Xbox or PlayStation controller where only the positive direction is mapped from a button-class source, a <strong>+ Opposite Direction</strong> button appears beside <strong>Add Source</strong>. One click adds a mirrored second source with <strong>Invert</strong> on, covering the negative direction. The button disappears once the row has a second source. A button, a D-pad direction or a touchpad click you record on a line that already holds one keeps that line’s direction.</p>
+<p>Toggling <strong>Invert</strong> on the source flips the badge, so it always matches what the press does at runtime. An axis, a slider and a finger’s place on a touchpad carry their own sign and get no badge. Trigger rows get no badge either.</p>
+<p>On a row with two directions, a source that pushes one way covers one of them, and a <strong>+ Opposite Direction</strong> button appears beside <strong>Add Source</strong>. One click adds a mirrored second source with <strong>Invert</strong> on, covering the negative direction. On <strong>Scroll</strong>, where such a source starts with <strong>Invert</strong> on and scrolls up, the added source has it off and scrolls down. The button disappears once the row has a second source or you change <strong>Invert</strong>. When you record such a source on a line that already holds one, the line keeps its direction.</p>
 <hr/>
 <h2 id="combine-modes">Combine modes<a class="headerlink" href="#combine-modes" title="Permanent link">¶</a></h2>
 <p>The <strong>Combine</strong> picker appears with the open row’s output once a row has two or more sources, or when the first source’s <strong>Mode</strong> is Incremental, Invert On Hold, or Ramp. A single Direct, Toggle or Rapid Trigger source has nothing to combine.</p>
@@ -5963,7 +5964,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>The positive side of a stick’s Y axis points down, and so does that of <strong>Mouse Y</strong>, <strong>Scroll</strong> and <strong>Motion Pitch</strong>. A source that you set to Incremental or Ramp on such a row starts with <strong>Invert</strong> checked, so its Up key goes up. The box stays on the source’s line. A row from before PadForge 7.0.0 keeps its setting: check <strong>Invert</strong> there if its Up key goes down.</p>
+<p>The positive side of a stick’s Y axis points down, and so does that of <strong>Mouse Y</strong>, <strong>Scroll</strong>, <strong>Motion Pitch</strong> and the touchpad’s Y rows. A source that you set to Incremental or Ramp on such a row starts with <strong>Invert</strong> checked, so its Up key goes up. The box stays on the source’s line. A row from before PadForge 7.0.0 keeps its setting, and so does a touchpad’s Y row from 7.0.0: check <strong>Invert</strong> there if its Up key goes down.</p>
 <p>Direct, Toggle and Rapid Trigger sources read the descriptor you assigned. Incremental sources ignore the descriptor and read the Up / Down buttons you configure. Invert On Hold sources ignore the descriptor and read only the modifier. Ramp sources ignore the descriptor too: they read the Up and Down keys you record to drive the envelope. An Up or Down key can be any on/off input: a button, a hat direction, a stick ring, a touchpad finger ring, a touchpad gesture, a mouse gesture, a menu cell, a MIDI note, CC or encoder detent, or <strong>IR Offscreen</strong> (<strong>Gun Offscreen</strong> on a GunCon 2). Each key reads the controller you picked or recorded it from, the one named under it, so Up can be a button on one controller and Down a button on another, and either key keeps working while the other’s controller is off. A key from the <strong>(Any Device)</strong> group reads every controller on the slot that has it. A key saved by an earlier version stored no controller, and it takes the one its picker shows. While the list has no entries for the controller its source was saved on, the picker shows no selection and the key keeps reading that controller. A gesture holds the key for as long as it stays fired. A tap or swipe stays fired for the touchpad’s <strong>Cooldown</strong> (100 ms unless you change it), so each one moves the value one step. A long press or a radial zone stays fired while your finger stays and for the Cooldown after you lift, and a touch spot only while your finger stays. A MIDI CC counts as held from 64, where a sustain pedal turns on, and an encoder detent holds the key for 24 ms, so each detent moves the value one step. A stick ring (<strong>Left Stick Ring</strong>, <strong>Right Stick Ring</strong>) holds the key while the stick is pushed at least halfway out, and a touchpad finger ring (<strong>Touchpad 1 Finger 1 Ring</strong>) while the finger rests at least halfway from the pad’s center to its edge. Pick a ring from the list, because Record sees the movement behind one as an axis, and an axis is no key. The Up and Down pickers list only inputs that read as a key, so a stick axis, a trigger, a slider, a motion axis or pitch bend is not in them. One saved as a key by an earlier version reads nothing, and its picker shows no selection until you pick a key. The per-row <strong>Record</strong> button records the input itself for Direct, Toggle and Rapid Trigger, and a kind’s own inputs in sequence for the others (Up, then Down, or the modifier alone).</p>
 <h3 id="rapid-trigger">Rapid Trigger<a class="headerlink" href="#rapid-trigger" title="Permanent link">¶</a></h3>
 <p>Rapid Trigger, the analog keyboard feature, presses and releases on movement instead of at one fixed point. Past the row’s <strong>Axis-to-Button Deadzone</strong>, the actuation point, the output presses. From there, lifting the input by more than the <strong>Distance</strong> releases it, and pushing it back down by more than the <strong>Distance</strong> presses it again, with no need to come back past the deadzone first. Lifting it back past the deadzone releases it and starts over.</p>
@@ -6041,7 +6042,7 @@
 <tbody>
 <tr>
 <td><strong>Only While</strong></td>
-<td>The source counts only while this input also reads as pressed on the same controller. An axis counts past half its travel. An import’s zone test reads as the stick or trigger range it checks. The <strong>Change Input</strong> picker swaps in another input to wait on.</td>
+<td>The source counts only while this input also reads as pressed on the same controller. A stick you pick counts past half of its way right or down, a pedal past half of its way from the end it rests at, and any other axis past half of its travel. An import’s zone test reads as the stick or trigger range it checks. The <strong>Change Input</strong> picker swaps in another input to wait on.</td>
 <td>Shown on a source that has one</td>
 </tr>
 <tr>
@@ -6101,7 +6102,7 @@
 <li>Each source has its own slider (1–100%) on the line under it, with an editable text field and a reset button.</li>
 <li>The default is <strong>50%</strong>. The source must pass the halfway point to fire.</li>
 <li>A mouse wheel that you record by turning it toward you starts at <strong>25%</strong>, because one notch does not reach the halfway point.</li>
-<li>The slider applies only when the source is a continuous input, such as an axis, slider, gyro, pointer, or pressure read, a stick or touchpad ring, Motion Shake or Motion Lean, MIDI pitch bend, or inbound rumble, and the target is a discrete output. Otherwise the source’s line hides it. Axis-to-axis mappings (sticks, triggers, mouse movement, MIDI CCs) are not affected. Use the <a href="../stick-deadzones/">Stick Deadzones</a> and <a href="../trigger-deadzones/">Trigger Deadzones</a> cards in the <strong>Sticks &amp; Triggers</strong> section for those, or a source’s own <a href="#source-shaping">shaping rows</a>.</li>
+<li>The slider applies only when the source is a continuous input, such as an axis, slider, gyro, pointer, or pressure read, a stick or touchpad ring, Motion Shake or Motion Lean, MIDI pitch bend, or inbound rumble, and the target is a discrete output. Otherwise the source’s line hides it. On the touchpad’s X and Y rows, which read an input as a finger’s place, it shows in <strong>Toggle</strong> alone. Axis-to-axis mappings (sticks, triggers, mouse movement, MIDI CCs) are not affected. Use the <a href="../stick-deadzones/">Stick Deadzones</a> and <a href="../trigger-deadzones/">Trigger Deadzones</a> cards in the <strong>Sticks &amp; Triggers</strong> section for those, or a source’s own <a href="#source-shaping">shaping rows</a>.</li>
 <li><strong>ZL</strong> and <strong>ZR</strong> of a Nintendo controller fire at the first touch of a trigger while their slider stands at 50%, and so do the trigger buttons of an Extended controller. For half a pull, set 49% or 51%.</li>
 <li>A trigger row in <a href="#rapid-trigger">Rapid Trigger</a> mode shows the slider too, since that mode turns the trigger into a press. There it is the actuation point.</li>
 <li>A higher value (80%) means a firmer push before the button fires. A lower value (20%) makes it more sensitive.</li>
@@ -6378,7 +6379,7 @@
 <p><strong>Analog keyboard keys.</strong> An analog keyboard’s row lists every key it can report, named for its US legend. A key reads 0 at rest and full at the bottom of its travel, so it drives a trigger or a stick axis by depth, and a button at the row’s <strong>Axis-to-Button Deadzone</strong>. See <a href="../analog-keyboards/">Analog Keyboards</a>.</p>
 </li>
 <li>
-<p><strong>Voice phrases.</strong> A microphone row shows <strong>Any Phrase</strong> plus one entry per registered phrase, which pulses when you say it. See <a href="../voice-macros/">Voice Macros</a>.</p>
+<p><strong>Voice phrases.</strong> A microphone row shows <strong>Any Phrase</strong> plus one entry per registered phrase, which pulses when you say it. A phrase with a word the speech model does not know, such as a digit, is never heard, and the Voice Macros window says so under it. See <a href="../voice-macros/">Voice Macros</a>.</p>
 </li>
 <li><strong>Twitch chat words.</strong> The Twitch Chat row shows <strong>Any Command</strong> plus one entry per chat word, which pulses when a viewer’s command runs. See <a href="../twitch-chat/">Twitch Chat</a>.</li>
 <li><strong>Hidden handheld buttons.</strong> The Hidden Buttons row shows each button you learned, by the name you gave it. See <a href="../handheld-buttons/">Handheld PC Buttons</a>.</li>
@@ -6462,7 +6463,7 @@
 <p>These three rows give the virtual controller motion from any input: a stick, a trigger, a button, a key. Push the stick and the game sees the controller turn or lean. The rows sit under Motion Gyro and Motion Accelerometer on every slot that carries motion to the game: PlayStation, Nintendo, and Extended on a Valve profile or the SInput Gamepad.</p>
 
 <figure class="pf-figure pf-figure--window" style="--ratio: 1.6754; --most: 1206px; --shot: 2560"><a aria-label="Open the picture: The Motion Roll row open in the mapping grid of a PlayStation slot" class="pf-zoom" href="../../images/mapping-motion-rows.png"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../../images/mapping-motion-rows-800.avif 800w, ../../images/mapping-motion-rows-1600.avif 1600w" type="image/avif"/><img alt="" decoding="async" height="1528" loading="lazy" src="../../images/mapping-motion-rows.png" width="2560"/></picture></a><figcaption>The Motion Roll row open in the mapping grid of a PlayStation slot</figcaption></figure>
-<p>A row reads its sources the way a stick axis row does. A stick axis drives it both ways. A button drives one direction, and <strong>+ Opposite Direction</strong> adds the other. A trigger, a slider, or an analog key reads one way: released is no motion, a full pull is full deflection, and <strong>Invert</strong> turns it the other way. A stick row reads a trigger across its whole travel, so a released trigger sits at full deflection there, and on a Motion row that would turn the controller with nothing touched.</p>
+<p>A row reads its sources the way a stick axis row does. A stick axis drives it both ways. A button or an analog key drives one direction, and <strong>+ Opposite Direction</strong> adds the other. A trigger, a slider, or an analog key reads one way: released is no motion, a full pull is full deflection, and <strong>Invert</strong> turns it the other way. A stick row reads a trigger across its whole travel, so a released trigger sits at full deflection there, and on a Motion row that would turn the controller with nothing touched.</p>
 <p><strong>Motion Mode</strong> sets what deflection does:</p>
 <ul>
 <li><strong>Speed</strong>, the default. Deflection sets how fast the controller turns, and letting go stops it where it is. <strong>Top Speed</strong> is the turn at full deflection, 360°/s unless you change it, up to 1600°/s. <strong>Start Speed</strong> is the turn just past the deadzone, 0 unless you change it.</li>
@@ -6495,6 +6496,7 @@
 </tr>
 </tbody>
 </table></div>
+<p><strong>Gyro Pitch</strong> on Motion Pitch, <strong>Gyro Yaw</strong> on Motion Yaw and <strong>Gyro Roll</strong> on Motion Roll move the virtual controller the way the real one goes, in both modes.</p>
 <p>With a controller’s own motion on the slot, the rows add to it. A turn adds its rate to the real gyro, so gyro aim keeps working while a stick turns. The accelerometer keeps reading the real controller, leaned by an Angle row and nothing else. With no real accelerometer on the slot, the virtual controller reports gravity turned by the whole simulated pose, so a game that reads gravity sees the tilt and a game that reads rates sees the turn.</p>
 <p>Once one of the three rows has a stick, trigger, button, or key on it, the virtual controller sends motion all the time, as a real one does. At rest it reads as a controller lying level and still.</p>
 <p>The <a href="../../guides/macros/#gyro-recenter">Gyro Recenter</a> macro action levels a Speed turn. A held lean stays, because the stick still holds it. A profile switch, Paste, Copy From, or a deleted slot starts the pose over. When the controller driving a turn disconnects, the turn stops, and with no controller left on the slot the motion stream pauses with the pose kept for its return.</p>
@@ -6661,7 +6663,7 @@
 <li><strong>Translates.</strong> Rows already bound move to the index that means the same control on the new wire, on every shift layer, and the slot’s SOCD pairs and each row’s own deadzone move with them. Where two controls of the old wire are one control of the new one, as the Deck’s R3 and Right Pad Click are the 2015 Steam Controller’s Right Pad Click, the first of the two rows that has a binding keeps it. Without it, Steam sat on raw button 10, which is the left grip on the 2015 Steam Controller, and a left pad click sat on raw button 16, past the end of that 14-button wire.</li>
 <li><strong>Fills what the new wire adds.</strong> Translation moves what exists. It cannot bind a control the outgoing wire never had, so auto-mapping fills those rows in. The 2026 pad’s D-pad is four discrete buttons at indices 18-21 and the Deck’s wire stops at 17.</li>
 </ul>
-<p>Both steps run only on a live profile change you make. Loading a profile, applying one, or importing one leaves the rows alone. A row you cleared yourself stays empty when you pick another preset too: the fill leaves out every control that the old preset maps by default and that your rows no longer hold. A numbered wire has no roles to match, so switching between a lettered profile and a numbered one maps a device again when all its rows are still the ones auto-mapping made. One row that you bound, tuned or put on a shift layer keeps all of that device’s rows at their numbers.</p>
+<p>Both steps run only on a live profile change you make. Loading a profile, applying one, or importing one leaves the rows alone. A row you cleared yourself stays empty when you pick another preset too: the fill leaves out every control that the old preset maps by default and that your rows no longer hold. A numbered wire has no roles to match, so switching from or to a profile with such a wire maps a device again when all its rows are still the ones auto-mapping made. A profile without a row for the device, such as one without any control, gives it the rows of the <strong>Custom</strong> profile. They show nowhere there, and the next profile you pick maps the device from them. A row that you cleared, a touch or a pressure row among them, also stays empty after a profile without that control, even if you close PadForge or load another profile in between. One row that you bound, tuned, put on a shift layer or set to combine its inputs another way keeps all of that device’s rows at their numbers.</p>
 <h3 id="clone-device-11">Clone Device 1:1<a class="headerlink" href="#clone-device-11" title="Permanent link">¶</a></h3>
 <p><strong>Clone Device 1:1</strong> maps a physical device straight through in one click. Every axis, button, and hat on the selected device binds to the same-numbered virtual output, and the layout resizes to match the device.</p>
 
@@ -6677,6 +6679,8 @@
 <ul>
 <li><strong>An axis moves the wrong direction.</strong> Turn on <strong>Invert</strong> on that source. If <strong>Half</strong> is on and Invert is picking the side, use <strong>Flip Output</strong>.</li>
 <li><strong>The gyro turns a Nintendo, Extended or VR stick the wrong way after an update.</strong> Before PadForge 7.0.0 these sticks turned the opposite way from an Xbox or PlayStation one, and now they all turn the same way. If you turned on <strong>Invert</strong> for that, turn it off.</li>
+<li><strong>The pedals of a virtual wheel, the throttle of a virtual flight stick or the sticks of a virtual Switch 2 Pro move backward in a game.</strong> The controller was added before PadForge 7.1.0 and keeps the direction it had then. Turn on <strong>Invert</strong> on that row. A controller you add now moves the way the real one does.</li>
+<li><strong>A game no longer finds the pedals of a virtual wheel after the update to PadForge 7.1.0.</strong> Nine wheels now send their pedals on the axes of the real wheel: the Logitech G920, G923 (Xbox) and G PRO (Xbox), and the Thrustmaster T300RS (PS3 Normal Mode), T500 RS, TS-PC Racer, TS-XW, TX and T80. On the G PRO only the clutch moved, and on the T80 the steering moved too. Assign what moved again in the game. A Logitech Formula Vibration that you added earlier has a pedal row that moves nothing now. Delete that controller and add it again.</li>
 <li><strong>A stick mapped to a trigger rests half pressed.</strong> Turn on <strong>Half</strong> so one side of the stick drives the pull and center reads as released.</li>
 <li><strong>Recording keeps catching the wrong input.</strong> Use the <a href="#2-source-dropdown">source dropdown</a> to pick the exact input by hand.</li>
 <li><strong>Buttons or axes are missing or numbered wrong.</strong> Try Force Raw Joystick Mode on the <a href="../devices/">Devices</a> page to bypass gamepad remapping.</li>
@@ -6722,7 +6726,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -6807,12 +6811,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

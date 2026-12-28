@@ -257,7 +257,7 @@ The compass corrects left and right in your mappings while **Held As** is **Poin
 
 Two steps of a [macro](macros.md) work on the gyro:
 
-- [**Set Gyro Engaged**](macros.md#set-gyro-engaged) turns it on or off with **Toggle**, **On** or **Off**. It works beside the **Aim Engage Button**, and the gyro is on when either of the two says so. With a button, **Off** ends only what a macro has turned on. Without one the gyro is on until the step first runs, and from then on the step decides.
+- [**Set Gyro Engaged**](macros.md#set-gyro-engaged) turns it on or off with **Toggle**, **On** or **Off**. It works beside the **Aim Engage Button**, and the gyro is on when either of the two says so. With a button, **Off** ends only what a macro has turned on. Without one the gyro is on until the step first runs, and from then on the step decides. Once no macro with this step is turned on, the button alone decides again, and without a button the gyro is on.
 - [**Gyro Recenter**](macros.md#gyro-recenter) takes the way you hold the controller now as the new center of **Gyro Tilt**, **Gyro Lean** and **Motion Lean**. It also levels what the rows [Motion Pitch, Yaw and Roll](../features/mappings.md#motion-pitch-yaw-and-roll) have turned.
 
 A change of the profile turns off what a toggle or a macro has turned on. Without an **Aim Engage Button** it turns the gyro on again.
@@ -369,4 +369,4 @@ On a Raspberry Pi 400, the settings of this card, the gyro sources and the two m
 - [Motion Server](../features/motion-server.md): send the motion to an emulator over the network
 - [Wii Controllers](../devices/wii-controllers.md): holds, the Nunchuk and the Joy-Cons
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

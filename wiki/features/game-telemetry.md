@@ -180,7 +180,7 @@ Two macro actions in the **Rumble** group play adaptive trigger effects on the D
 - The chosen effect's settings, each with its range: zones from 0 at rest to 9 at full pull, strengths, frequencies in Hz.
 - **Holds**: **While the Macro’s Trigger Is Held**, **For a Set Time** (with a **Time** from 1 to 60,000 milliseconds), or **Until Stopped**.
 
-**Stop Adaptive Trigger Effect** ends what a macro holds on the chosen trigger, for an effect that holds until stopped.
+**Stop Adaptive Trigger Effect** ends what a macro holds on the chosen trigger, for an effect that holds until stopped. Such an effect also ends when the macro that set it is gone.
 
 An end zone has to be past its start zone, and Galloping's second foot past its first. Values that break that rule play nothing, and the action says so.
 
@@ -207,4 +207,4 @@ See the technical page, [Game Telemetry Internals](../reference/game-telemetry-i
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

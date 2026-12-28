@@ -127,7 +127,7 @@ Hold Back and press a second button. The profile sends the key that RetroArch ha
 | Y | F1 | Opens the menu |
 | Start | Escape | Quits after a second press |
 
-Back itself never reaches the emulator. For a game that needs Select, give that row another button in **Mappings**. The left stick also works as the D-pad, for old consoles that had no stick.
+A short tap of Back is the console's Select button: let go of it within a quarter of a second. Held longer, Back only opens the hotkeys. A profile that you saved from this starter before 7.1.0 sends no Select. Save the starter again to get it. The left stick also works as the D-pad, for old consoles that had no stick.
 
 ![The page of the Emulation profile's Xbox controller. A line at its head says that this controller cannot share the USB cable with the others, and that it can once it is set to PlayStation, DualShock 4 v2 (CUH-ZCT2). The Preset list stands above it.](../images/starter-profiles-cable-note.webp)
 
@@ -188,4 +188,4 @@ Saving starters and loading profiles has run on a Raspberry Pi 400. Nobody has p
 
 ---
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.0.*

@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -5281,7 +5281,7 @@
 <h2 id="from-ds4windows">From DS4Windows<a class="headerlink" href="#from-ds4windows" title="Permanent link">¶</a></h2>
 <h3 id="know-your-build">Know your build<a class="headerlink" href="#know-your-build" title="Permanent link">¶</a></h3>
 <p>DS4Windows comes in several forks. Note where yours came from and its exact version, and whether it runs on ViGEm or on the newer VIIPER backend. Back up its profiles, settings and Auto Profiles as its documentation describes. Write down the output type, touchpad mode, gyro mode, special actions, deadzones, trigger curves, HidHide permissions, and any DSU server and port an emulator reads motion from.</p>
-<p>For the trial, close the game and exit DS4Windows, plus any separate VIIPER tray program your fork runs. Keep the drivers installed. PadForge’s HIDMaestro carries its own usbip-win2 host controller and moves only one it installed itself, so another program’s driver keeps its version.</p>
+<p>For the trial, close the game and exit DS4Windows, plus any separate VIIPER tray program your fork runs. Keep the drivers installed. PadForge’s HIDMaestro uses version 0.9.8.1 of usbip-win2, the driver that VIIPER uses too, and updates an older one to it when nothing has used the driver since Windows started and no program has it open. VIIPER works with 0.9.8.1 from its own version 0.8.0 on, so update an older VIIPER before you go back to it.</p>
 <h3 id="import-it">Import it<a class="headerlink" href="#import-it" title="Permanent link">¶</a></h3>
 <p>On the Profiles page, click <strong>Get Profiles</strong>, open <strong>Import a File</strong>, click <strong>Import…</strong>, and pick the profile’s <code>.xml</code> in DS4Windows’ <code>Profiles</code> folder. The dialog lists that folder among its places. Keep <code>Actions.xml</code> and <code>Auto Profiles.xml</code> one folder above it, where DS4Windows writes them: the import reads its special actions from the first and the profile’s games from the second. Read every <strong>Clean</strong>, <strong>Partial</strong> and <strong>Skipped</strong> line before you click <strong>Import</strong>. The new profile reads your controller once you assign it to the profile’s slots under <strong>Used By</strong> on the Devices page. More: <a href="../profile-import/">Import from reWASD, DS4Windows and DSX</a>.</p>
 <h3 id="fill-the-gaps-by-hand">Fill the gaps by hand<a class="headerlink" href="#fill-the-gaps-by-hand" title="Permanent link">¶</a></h3>
@@ -5509,7 +5509,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -5594,12 +5594,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

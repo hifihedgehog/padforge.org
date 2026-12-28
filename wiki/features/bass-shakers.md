@@ -11,7 +11,7 @@ The **Bass Shakers** card is the last card in the **Rumble & Haptics** section
 of a controller's page. Its settings belong to the whole controller, not to a
 device, so its chip reads **Whole controller**. It works with Xbox, DualShock 3, DualShock 4, DualSense,
 and Nintendo Switch Pro virtual controllers, plus Extended virtual controllers
-with force feedback, such as racing wheels. It also works with the Steam Deck Controller (Composite), the SInput Gamepad and the Joypad-OS Steam Input Gamepad. Game feedback and Test Rumble play through the audio output. Macro rumble stays on the controller.
+with force feedback, from the preset or from the **Force Feedback** switch under **Customize**. It also works with the Steam Deck Controller (Composite), the SInput Gamepad, the Joypad-OS Steam Input Gamepad, the Joy-Con presets, their charging grips and the N64 Controller presets. Game feedback and Test Rumble play through the audio output. Macro rumble stays on the controller.
 
 A game that supports the DualSense's haptics over USB plays them through the
 controller's audio rather than as rumble. On a **DualSense (PS5): Full** or
@@ -97,4 +97,4 @@ toggle as you set it, since the enable row has its own reset.
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

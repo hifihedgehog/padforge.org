@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4616,6 +4616,7 @@
 <li>The <a href="../wheel/">steering lock’s</a> pulse and resistance, on a trigger the Adaptive Triggers card leaves off.</li>
 <li>The <strong>Adaptive Triggers</strong> card’s own effect.</li>
 </ol>
+<p>A pad on several virtual controllers takes the first three from each of them that is on: the game effect set last, else the mod’s hold set last, else the macro’s effect that began last.</p>
 <p>A game that clears its effect gets 100 ms before PadForge’s own layers show through. Games set and clear effects many times a second, and releasing the trigger on each clear makes it flutter.</p>
 <p><strong>Apex 4 and Apex 5.</strong> The triggers resist. Each DualSense effect becomes one of the pad’s five modes: off, constant resistance, a vibration, a band that gives way, or a hard stop, using the table Flydigi Space Station uses for its own DualSense mode. The pad holds one effect per trigger, so on an Apex 5 three kinds of effect are played from the PC as the trigger moves: a bow that breaks at the end of its draw, effects whose ten zones differ in strength, and the Galloping and Machine rhythms. An Apex 4 plays the plain table.</p>
 <p>The Apex 4 acknowledges no trigger command, so PadForge sends each change again after 100 and 500 ms. Each change stalls the Apex 4’s sticks for about 50 ms, so changes are rationed: a change of mode goes out at once with no two closer than 100 ms, and a change of strength waits 150 ms after the last change when it moved by more than a quarter, 500 ms otherwise.</p>
@@ -4843,7 +4844,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -4928,12 +4929,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

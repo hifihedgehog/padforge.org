@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -7623,6 +7623,13 @@
 <td>(#469) The slot’s targets the user bound, recorded or cleared while <code>BlissBoxOwed</code> was pending, which its completion leaves as the user left them.</td>
 </tr>
 <tr>
+<td><code>Bliss<wbr/>Box<wbr/>Mapped<wbr/>For</code></td>
+<td><code>string</code></td>
+<td><code class="pf-long">&lt;Bliss<wbr/>Box<wbr/>Mapped<wbr/>For&gt;</code></td>
+<td><code>null</code></td>
+<td>(7.1.0) The controller a Bliss-Box port’s rows on this slot were last made for (<code class="pf-long">Bliss<wbr/>Box<wbr/>Gamepad<wbr/>Map.Key</code>), such as <code>121 4 8</code>: its type code, its major firmware version and its first pressure axis. A change of preset with nothing in the port goes by it (<code class="pf-long">BlissBoxRuntime.<wbr/>MapFor</code>). Null for any other device and for a port no controller was in yet, which writes nothing. <code>ProfileEntry</code> carries the same field.</td>
+</tr>
+<tr>
 <td><code class="pf-long">Dual<wbr/>Shock3<wbr/>Pressure<wbr/>Owed</code></td>
 <td><code>bool</code></td>
 <td><code class="pf-long">&lt;Dual<wbr/>Shock3<wbr/>Pressure<wbr/>Owed&gt;</code></td>
@@ -8847,7 +8854,7 @@
 <p>The click-haptics pair <code>EnableClickHaptics</code> (default <code>false</code>) / <code>ClickHapticsIntensity</code> (default <code>0.5</code>) follows it (#622): a click when the pad goes down and another when it comes up. A profile saved before the pair has neither attribute and loads both at their defaults.</p>
 <p>v4.3 extends the mouse-feel block with four momentum knobs (#291): <code>MouseMomentumMaxSpeed</code> (default <code>0</code>, unset), <code>MouseMomentumMinLift</code> (default <code>0.286</code>, the lift speed below which no glide starts), <code>MouseMomentumFlingGain</code> (default <code>1.0</code>), and <code>MouseMomentumStacking</code> (default <code>false</code>, whether a second fling adds to a live glide). All four ride the <code>TPS:</code> checksum block.</p>
 <p>v4.2 replaces the v4.1 pointer stretch pair with the absolute-pointer region (#9): <code>PointerRegionSizeX</code> / <code>PointerRegionSizeY</code> (default <code>1.0</code>, the screen rectangle this pad maps onto as a fraction of screen width and height) and <code>PointerRegionCenterX</code> / <code>PointerRegionCenterY</code> (default <code>0.5</code>, with Y measured from the TOP edge because the translator flips Steam’s bottom-origin <code>position_y</code>). Size supersedes stretch: the two are algebraically identical at the default center, and stretch’s floor of <code>1.0</code> could not express a region smaller than the screen, which is what most Steam <code>mouse_region</code> configs author. <code>PointerRegionAuthored</code> marks the pad’s region as user-owned so a reset stays honest against an imported mapping source, and <code>RegionSchema</code> is the one-time repair counter. <code>PointerStretchX</code> / <code>PointerStretchY</code> remain as deserialize-only aliases onto the size pair (both <code>ShouldSerialize</code> hooks return false), so an old file converges to the region names after one save.</p>
-<p><strong>Lookup at runtime:</strong> the engine reads through <code>InputManager.<wbr/>Touchpad<wbr/>Gesture<wbr/>Settings<wbr/>Provider</code>, an instance <code>Func&lt;int, Guid, int, Touchpad<wbr/>Gesture<wbr/>Settings&gt;</code> (slot, device <code>InstanceGuid</code>, touchpad index) the App layer binds at engine start. The Func reads a 250 ms snapshot that walks <code>UserSettings</code> for the (slot, device) <code>PadSetting</code> and resolves its <code>TouchpadSettings</code> through <code>Touchpad<wbr/>Gesture<wbr/>Settings.<wbr/>ResolveForPad</code>: the exact <code>(deviceGuid, touchpadIndex)</code> entry, else the device’s lowest-indexed entry, which is how a file written before the per-pad split keeps applying its single entry to every pad. A missing PadSetting returns <code>Touchpad<wbr/>Gesture<wbr/>Settings.<wbr/>Default()</code> (every feature off). On a Workshop-authoritative slot, the gesture families the imported mappings reference arm themselves.</p>
+<p><strong>Lookup at runtime:</strong> the engine reads through <code>InputManager.<wbr/>Touchpad<wbr/>Gesture<wbr/>Settings<wbr/>Provider</code>, an instance <code>Func&lt;int, Guid, int, Touchpad<wbr/>Gesture<wbr/>Settings&gt;</code> (slot, device <code>InstanceGuid</code>, touchpad index) the App layer binds at engine start. The Func reads a 250 ms snapshot that walks <code>UserSettings</code> for the (slot, device) <code>PadSetting</code> and resolves its <code>TouchpadSettings</code> through <code>Touchpad<wbr/>Gesture<wbr/>Settings.<wbr/>ResolveForPad</code>: the exact <code>(deviceGuid, touchpadIndex)</code> entry, else the device’s lowest-indexed entry, which is how a file written before the per-pad split keeps applying its single entry to every pad. A missing PadSetting returns <code>Touchpad<wbr/>Gesture<wbr/>Settings.<wbr/>Default()</code> (every feature off). On a Workshop-authoritative slot, the gesture families the imported mappings reference arm themselves. The source lists of a controller’s page read the same settings without the snapshot (<code>InputService.<wbr/>Resolve<wbr/>Touchpad<wbr/>Gesture<wbr/>Settings<wbr/>For<wbr/>Slot</code>), with the engine stopped too. A list built right after a switch on a Touchpad card shows its new state.</p>
 <p><strong>Excluded from <code>CopyablePropertyNames</code>:</strong> <code>TouchpadSettings</code> is deep-copied separately in <code>CopyFrom()</code> (a fresh array of <code>TouchpadSettingsEntry</code> clones) so reflection’s reference copy doesn’t share entries between profiles. JSON key for clipboard round-trip: <code>__TouchpadSettings</code>.</p>
 <h3 id="mousegesturesettings-v4-200">MouseGestureSettings (v4, #200)<a class="headerlink" href="#mousegesturesettings-v4-200" title="Permanent link">¶</a></h3>
 <p>Per-device mouse-gesture settings, the twin of <code>TouchpadSettings</code> minus the pad index. Persisted as a typed sub-tree on <code>PadSetting</code>. Null or empty means every mouse uses <code>MouseGestureSettings.<wbr/>Default()</code> at runtime.</p>
@@ -9255,6 +9262,12 @@
 <td>Motion Gyro and Motion Accelerometer: the ids of the devices that auto-mapping found on the row or put there, with <code>;</code> between them. One of them that the row no longer holds was taken off by the user, and stays off until it is assigned to the slot again. A file from before 7.0.0 has no list, and its rows are filled once more.</td>
 </tr>
 <tr>
+<td><code>CameFrom</code></td>
+<td><code>[XmlAttribute]</code></td>
+<td><code>string</code> (null)</td>
+<td>(7.1.0) A row on a place that two controls share, as the 2015 Steam Controller’s right click is the right stick’s click and the right pad’s: the control it was before a change of preset made the two one, and the inputs it had there, such as <code>Right<wbr/>Thumb<wbr/>Button=Button 9;Button 12</code>. The change that parts the two again reads it.</td>
+</tr>
+<tr>
 <td><code>Sources</code></td>
 <td><code>[XmlElement(<wbr/>"Source")]</code></td>
 <td><code>List<wbr/>&lt;MappingSource&gt;</code></td>
@@ -9262,8 +9275,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>Every row writes the <code>Trim*</code> and <code>Motion*</code> attributes, whatever its target, and the engine reads them only on the targets that use them. <code>MotionFilled</code> alone is written only where it has a list. A file saved before #475 has no <code>Motion*</code> attributes, and its rows read the defaults.</p>
-<p><code>MappingRow.<wbr/>CopySettingsTo(<wbr/>MappingRow target)</code> copies every setting but the row’s identity: the combine mode and formula, <code>NoInherit</code>, the <code>Trim*</code> fields and the <code>Motion*</code> fields. The target, the layer, the sources and <code>SuppressBipolarPair</code> stay with the caller, because each lane sets them its own way. Every lane that copies a row to a row goes through it: <code>InputService.<wbr/>CloneMappingSetDeep</code>, <code>ExtractAllRowsForSlot</code> / <code>Apply<wbr/>Slot<wbr/>Mapping<wbr/>Set<wbr/>From<wbr/>Rows</code> (Copy and Paste), <code>ReplaceSlotMappingSet</code> (Copy From), <code>Extract<wbr/>Device<wbr/>Scoped<wbr/>Rows<wbr/>For<wbr/>Slot</code> / <code>Apply<wbr/>Multi<wbr/>Source<wbr/>Rows<wbr/>To<wbr/>Current<wbr/>Device</code> (a device’s copy and paste), <code>PadPage.CloneLayerRow</code>, and the engine’s <code>LayerExitCommitStandIn</code> (the row a layer-exit menu commit is evaluated on). The grid’s load and save and <strong>Clear All</strong> move the settings between rows and <code>MappingItem</code> instead. <code>MotionRowsCarryTests</code> holds every lane to every persisted attribute by reflection.</p>
+<p>Every row writes the <code>Trim*</code> and <code>Motion*</code> attributes, whatever its target, and the engine reads them only on the targets that use them. <code>MotionFilled</code> and <code>CameFrom</code> are written only where they hold something. A file saved before #475 has no <code>Motion*</code> attributes, and its rows read the defaults.</p>
+<p><code>MappingRow.<wbr/>CopySettingsTo(<wbr/>MappingRow target)</code> copies every setting but the row’s identity: the combine mode and formula, <code>NoInherit</code>, the <code>Trim*</code> fields, the <code>Motion*</code> fields and <code>CameFrom</code>. The target, the layer, the sources and <code>SuppressBipolarPair</code> stay with the caller, because each lane sets them its own way. Every lane that copies a row to a row goes through it: <code>InputService.<wbr/>CloneMappingSetDeep</code>, <code>ExtractAllRowsForSlot</code> / <code>Apply<wbr/>Slot<wbr/>Mapping<wbr/>Set<wbr/>From<wbr/>Rows</code> (Copy and Paste), <code>ReplaceSlotMappingSet</code> (Copy From), <code>Extract<wbr/>Device<wbr/>Scoped<wbr/>Rows<wbr/>For<wbr/>Slot</code> / <code>Apply<wbr/>Multi<wbr/>Source<wbr/>Rows<wbr/>To<wbr/>Current<wbr/>Device</code> (a device’s copy and paste), <code>PadPage.CloneLayerRow</code>, and the engine’s <code>LayerExitCommitStandIn</code> (the row a layer-exit menu commit is evaluated on). The grid’s load and save and <strong>Clear All</strong> move the settings between rows and <code>MappingItem</code> instead. <code>MotionRowsCarryTests</code> holds every lane to every persisted attribute by reflection.</p>
 <h3 id="mappingsource">MappingSource<a class="headerlink" href="#mappingsource" title="Permanent link">¶</a></h3>
 <div class="pf-facts"><dl><div><dt>File</dt><dd><code>PadForge.<wbr/>Engine/<wbr/>Data/<wbr/>MappingSource.cs</code></dd></div></dl></div>
 <p>Every field is an <code>[XmlAttribute]</code> (no child elements). Kind-specific fields are read only when the matching <code>Kind</code> is set, but persist across kind changes so flipping back-and-forth keeps the user’s settings. Every <code>double</code> field refuses a value that is not finite (NaN or infinity) and keeps the one it had, on load and from the grid alike, so a hand-edited or damaged file cannot carry one into the engine. The view models’ number setters refuse NaN the same way (<code>FiniteObservableObject</code>).</p>
@@ -9775,6 +9788,12 @@
 <td>A third input that must also be held, on every kind, read against the activator’s own device. It lets a layer or mode shift share a chord built on a gated wedge. Empty = no third leg.</td>
 </tr>
 <tr>
+<td><code>Gate3Descriptor</code></td>
+<td><code>string</code></td>
+<td><code>""</code></td>
+<td>(7.1.0) A fourth input that must also be held, on every kind, read as <code>Gate2Descriptor</code> is. An imported profile can open a layer with four inputs held at once, and one direction of a touchpad’s diagonal is two of the four. Empty = no fourth leg.</td>
+</tr>
+<tr>
 <td><code>HostLayerMask</code></td>
 <td><code>string</code></td>
 <td><code>""</code></td>
@@ -10238,7 +10257,7 @@
 <td><code>bool</code></td>
 <td><code>[XmlElement]</code></td>
 <td><code>false</code></td>
-<td>(6.1.0, #600) Write Typed Letters and Numbers as One Key: a problem recording writes a keyboard’s letter and number keys that no mapping and no macro reads as one key (<code class="pf-long">ProblemRecorder.<wbr/>MaskTypedKeys</code>). Written only while on.</td>
+<td>(6.1.0, #600) Write Typed Letters and Numbers as One Key: a problem recording writes a keyboard’s letter and number keys that no mapping, macro or other setting reads as one key (<code class="pf-long">ProblemRecorder.<wbr/>MaskTypedKeys</code>). Written only while on.</td>
 </tr>
 <tr>
 <td><code class="pf-long">Problem<wbr/>Recording<wbr/>Leave<wbr/>Out</code></td>
@@ -10973,7 +10992,7 @@
 <td><code class="pf-long">Extended<wbr/>Slot<wbr/>Config<wbr/>Data[]</code></td>
 <td><code class="pf-long">[Xml<wbr/>Array][Xml<wbr/>Array<wbr/>Item(<wbr/>"Config")]</code></td>
 <td><code>null</code></td>
-<td>Per-slot Extended config (Customize toggle, axis/trigger/POV/button counts, HIDMaestro OEM/product overrides)</td>
+<td>Per-slot Extended config (Customize toggle, axis/trigger/POV/button counts, HIDMaestro OEM/product overrides, axes that count down, whether the preset’s report is kept). A Nintendo slot has an entry only while its preset has axes that count down and it names them</td>
 </tr>
 <tr>
 <td><code>Device<wbr/>Slot<wbr/>Configs</code></td>
@@ -11212,8 +11231,14 @@
 <span class="w">    </span><span class="c1">// Default true so v3.0.0/v3.0.1/v3.0.2 PadForge.xml files (which never</span>
 <span class="w">    </span><span class="c1">// wrote this attribute) deserialize with FFB enabled.</span>
 <span class="w">    </span><span class="na">[XmlAttribute]</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">ForceFeedbackEnabled</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// Not written while empty. Files through 7.0.0 never have it.</span>
+<span class="w">    </span><span class="na">[XmlAttribute, DefaultValue("")]</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">AxesThatCountDown</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span><span class="p">.</span><span class="n">Empty</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// Not written while false. Files through 7.0.0 never have it.</span>
+<span class="w">    </span><span class="na">[XmlAttribute, DefaultValue(false)]</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">KeepsPresetReport</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
+<p><code>AxesThatCountDown</code> holds the <a href="../../features/virtual-controllers/#axes-that-count-down">axes that counted down</a> on the preset when it was picked, by HIDMaestro’s names (<code>"Y Z Rz"</code>). A file through 7.0.0 has no such attribute, and its controllers keep the direction their axes had. <code>PadViewModel.<wbr/>ExtendedConfigToStore</code> makes the entry and <code>Take<wbr/>Stored<wbr/>Extended<wbr/>Config</code> takes it, for the settings file and for a profile. An Extended slot stores every field. A Nintendo slot has its preset’s counts, so it is stored only when it names an axis, and it reads nothing but the names. 7.0.0 ignores a Nintendo slot’s entry.</p>
+<p><code>KeepsPresetReport</code> is true on a controller whose preset was picked since 7.1.0. With Customize on, it sends the preset’s own report until a count or the force feedback switch differs from the preset’s. A file through 7.0.0 has no such attribute. A controller it holds with Customize on goes on sending a report made from its counts, as it did. One with Customize off sent its preset’s report and is read as keeping it. The force feedback switch stood on there for every preset, so with Customize off a stored <code>true</code> is read as what the preset has, and a stored <code>false</code> stays.</p>
 <p>The v2 <code>Preset</code> attribute (an <code>ExtendedPreset</code> enum: <code>Xbox360</code> / <code>DualShock4</code> / <code>Custom</code>) was dropped in commit <code>d57a725</code>. Older v2 <code>PadForge.xml</code> files still containing the attribute deserialize cleanly (the unknown attribute is ignored) and the slot picks up v3 defaults from the field initializers above.</p>
 <h3 id="midislotconfigdata">MidiSlotConfigData<a class="headerlink" href="#midislotconfigdata" title="Permanent link">¶</a></h3>
 <div class="pf-facts"><dl><div><dt>File</dt><dd><code>PadForge.<wbr/>App/<wbr/>ViewModels/<wbr/>MidiSlotConfig.cs</code></dd></div></dl></div>
@@ -11871,6 +11896,7 @@
 <span class="w">    </span><span class="c1">// (Any/Positive/Negative), parallel to TriggerAxisTargets. Null = Any</span>
 <span class="w">    </span><span class="c1">// for every axis (the pre-#154 shape).</span>
 <span class="w">    </span><span class="na">[XmlElement]</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">TriggerAxisDirections</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="na">[XmlElement]</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kt">bool?</span><span class="w"> </span><span class="n">StickYCountsDown</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// a copy alone</span>
 <span class="w">    </span><span class="na">[XmlElement]</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">TriggerAxisThreshold</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span>
 <span class="w">    </span><span class="na">[XmlArray("TriggerPovs")]</span><span class="p">[</span><span class="n">XmlArrayItem</span><span class="p">(</span><span class="s">"Pov"</span><span class="p">)]</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">TriggerPovs</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
@@ -11961,6 +11987,11 @@
 <td>(v3.6, #120/#154) Comma-separated per-axis direction filters (<code>Any</code> / <code>Positive</code> / <code>Negative</code>), parallel to <code>Trigger<wbr/>Axis<wbr/>Targets</code>. Null = <code>Any</code> for every axis (the pre-#154 shape). Round-trips through both macro converters.</td>
 </tr>
 <tr>
+<td><code>StickYCountsDown</code></td>
+<td><code>bool?</code></td>
+<td>(7.1.0) What <code>Trigger<wbr/>Axis<wbr/>Directions</code> counts a stick’s Y from: <code>true</code> for a Y that goes down, <code>false</code> for one that goes up. Only a copy carries it, so that a macro pasted onto a controller of the other kind fires on the same push. It is never in the settings file, where the directions count from the Y of the controller the macro is on</td>
+</tr>
+<tr>
 <td><code>Trigger<wbr/>Axis<wbr/>Threshold</code></td>
 <td><code>int</code></td>
 <td>Axis threshold (1–100%, default 50). Normalized value must exceed to match.</td>
@@ -12028,7 +12059,7 @@
 <tr>
 <td><code>TriggerInputs</code></td>
 <td><code>string</code></td>
-<td>(v3.2) Pipe-separated <code>Trigger<wbr/>Input<wbr/>Entry.Spec</code> entries for the multi-device trigger combo. When non-empty, authoritative over the legacy fields above. A D-pad direction of the slot’s own virtual controller, on one that sends its D-pad as a hat, is <code class="pf-long">in:<wbr/>ffffffff-ffff-ffff-ffff-ffffffffffff:<wbr/>pov:<wbr/>{hat}:<wbr/>{centidegrees}</code>.</td>
+<td>(v3.2) Pipe-separated <code>Trigger<wbr/>Input<wbr/>Entry.Spec</code> entries for the multi-device trigger combo. When non-empty, authoritative over the legacy fields above. A D-pad direction of the slot’s own virtual controller, on one that sends its D-pad as a hat, is <code class="pf-long">in:<wbr/>ffffffff-ffff-ffff-ffff-ffffffffffff:<wbr/>pov:<wbr/>{hat}:<wbr/>{centidegrees}</code>. An axis past the sixth and a slider have no name in the gamepad layout and are saved as <code>axn:{number}</code> in place of <code>ax:{name}</code>, which 7.0.0 and older drop.</td>
 </tr>
 <tr>
 <td><code>Trigger<wbr/>Expression</code></td>
@@ -12067,6 +12098,7 @@
 <span class="w">    </span><span class="na">[XmlElement]</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">MouseSensitivity</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10f</span><span class="p">;</span>
 <span class="w">    </span><span class="na">[XmlElement]</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">MacroMouseButton</span><span class="w"> </span><span class="n">MouseButton</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="na">[XmlElement]</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">InvertAxis</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="na">[XmlElement]</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kt">bool?</span><span class="w"> </span><span class="n">StickYCountsDown</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 
 <span class="w">    </span><span class="c1">// MouseWheelTap / MouseNudge / CycleTapList / latch detail</span>
 <span class="w">    </span><span class="na">[XmlElement]</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">WheelHorizontal</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
@@ -12312,6 +12344,12 @@
 <td><code>bool</code></td>
 <td><code>false</code></td>
 <td>Invert axis value</td>
+</tr>
+<tr>
+<td><code>StickYCountsDown</code></td>
+<td><code>bool?</code></td>
+<td><code>null</code></td>
+<td>(7.1.0) What a step with a stick’s Y of the virtual controller counts from: <code>true</code> for a Y that goes down, <code>false</code> for one that goes up. It gives the meaning of <code>InvertAxis</code> on a Mouse Move, Mouse Scroll, System Volume or App Volume step, and of <code>AxisValue</code> on a step that pushes the stick (<code>AxisSet</code>, <code>AxisHold</code>, <code>AxisAdd</code>, <code>AxisSetLatched</code>, <code>ToggleVcAxis</code>, <code>Repeat<wbr/>Vc<wbr/>Axis<wbr/>While<wbr/>Held</code>). Left out on every other step. A step without it is from 7.0.0 or before and counts from its controller’s own Y, which goes down on Extended and Nintendo. In memory every step counts from up, so the load turns a step that counts from down around. The file and the profiles hold <code>true</code> for a step on an Extended or Nintendo controller, with the inversion or the value that 7.0.0 reads the same way, and <code>false</code> for any other. A copied step holds <code>false</code>, and so does one that an import or a program makes (<code class="pf-long">SettingsService.<wbr/>OfThisVersion</code>)</td>
 </tr>
 <tr>
 <td><code>WheelHorizontal</code></td>
@@ -13050,7 +13088,7 @@
 <tr>
 <td><code>ExtendedConfigs</code></td>
 <td><code>Extended<wbr/>Slot<wbr/>Config<wbr/>Data[]</code></td>
-<td>Extended slot configs for this profile</td>
+<td>Extended slot configs for this profile, and the axes that count down of its Nintendo slots</td>
 </tr>
 <tr>
 <td><code>MidiConfigs</code></td>
@@ -13257,6 +13295,11 @@
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">BlissBoxOwedMapping</span><span class="w"> </span><span class="n">BlissBoxOwed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="na">[XmlArray]</span><span class="p">[</span><span class="n">XmlArrayItem</span><span class="p">(</span><span class="s">"Target"</span><span class="p">)]</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">BlissBoxKeptTargets</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// The controller a Bliss-Box port's rows were last made for.</span>
+<span class="w">    </span><span class="na">[XmlElement]</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">BlissBoxMappedFor</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// The inputs the automatic rows were made over, and what the user cleared of them.</span>
+<span class="w">    </span><span class="na">[XmlElement]</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">AutoMappedInputs</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="na">[XmlElement]</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">UnmappedInputs</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="c1">// 6.1.0: this assignment's plain DualShock 3 pressure fill is owed</span>
 <span class="w">    </span><span class="c1">// (UserSetting.DualShock3PressureOwed). False writes nothing.</span>
 <span class="w">    </span><span class="na">[XmlElement]</span><span class="p">[</span><span class="n">DefaultValue</span><span class="p">(</span><span class="k">false</span><span class="p">)]</span>
@@ -13696,9 +13739,11 @@
 <div class="language-csharp highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">PadSetting</span><span class="w"> </span><span class="nf">CreateDefaultPadSetting</span><span class="p">(</span><span class="n">UserDevice</span><span class="w"> </span><span class="n">ud</span><span class="p">,</span>
 <span class="w">    </span><span class="n">VirtualControllerType</span><span class="w"> </span><span class="n">outputType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VirtualControllerType</span><span class="p">.</span><span class="n">Xbox</span><span class="p">,</span>
 <span class="w">    </span><span class="kt">string</span><span class="w"> </span><span class="n">profileId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">,</span>
-<span class="w">    </span><span class="n">ExtendedSlotConfig</span><span class="w"> </span><span class="n">extended</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
+<span class="w">    </span><span class="n">ExtendedSlotConfig</span><span class="w"> </span><span class="n">extended</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">pedalsByPlace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">)</span>
 </code></pre></div>
 <p>Creates a default PadSetting with auto-mapped inputs. Auto-maps only while <code>ForceRawJoystickMode</code> is off, and only for a device that is either <code>InputDeviceType.Gamepad</code> (SDL’s layout) or has a <code>GamepadPlacement</code>: where it puts its inputs in that layout. The placement is a Bliss-Box port’s controller read raw (<code>BlissBoxRuntime.<wbr/>GamepadMapFor</code>), the Twitch Chat row’s usual words (#555), or (6.1.0, #600) the user’s own controller database row for a device SDL does not read, such as a plugin’s (<code>ControllerDatabaseMine.<wbr/>PlacementFor</code>). A Bliss-Box port read raw with no placement, and every other device, gets an empty PadSetting. <code>profileId</code> names the HIDMaestro profile the SLOT will use: Nintendo automaps are wire-relative and the two Switch families share almost no indices, so it decides which wire the defaults bind. Null falls back to the original Pro Controller’s. <code>extended</code> is the slot’s Extended layout, so an Extended slot on a raw (non-gamepad) layout gets a raw-surface auto-map instead of standard gamepad fields its surface never reads.</p>
+<p>On a preset whose HIDMaestro layout names its pedals (<code>HMaestroProfileCatalog.<wbr/>PedalsOf</code>), a pedal’s role picks its trigger (7.1.0): the right one for the accelerator or throttle, the left one for the brake, and none for a clutch. Rudder pedals have two brakes, the right one listed first, and each gets the trigger of its side. A trigger row with any other axis keeps the trigger of its place. <code>pedalsByPlace</code> gives every row the trigger of its place, as the auto-map did through 7.0.0. <code>DeviceService.MadeOn</code> compares a slot’s rows with both, so a preset change also recognizes the rows that an older version mapped.</p>
 <p>Only inputs the device actually exposes get bound. Binding an output to a source the device lacks is not harmless, because a missing axis reads 0 and the stick mapper turns 0 into a hard upper-left deflection instead of a resting center. Each axis, button, and hat is gated against <code>DeviceObjects</code>. When <code>DeviceObjects</code> is unavailable (a capability-less ghost record), the full standard layout is used so a real gamepad assigned offline still maps.</p>
 <p><strong>MIDI auto-mapping:</strong> When <code>outputType == Midi</code>, maps 6 CCs (<code>MidiCC0</code>–<code>MidiCC5</code> from <code>Axis 0</code>–<code>Axis 5</code>) and 11 notes (<code>MidiNote0</code>–<code>MidiNote10</code> from <code>Button 0</code>–<code>Button 10</code>).</p>
 <p><strong>VR auto-mapping (#49):</strong> When <code>outputType == Vr</code>, one gamepad drives both hands. Sticks and triggers land on the same-side hand (<code>VrLStickX/Y</code> from Axis 0/1, <code>VrRStickX/Y</code> from Axis 3/4, <code>VrLTrigger</code> from Axis 2, <code>VrRTrigger</code> from Axis 5). Trigger CLICK rides the same physical axis as the pull through the standard axis-as-button coercion, so <code>VrLTriggerClick</code> / <code>VrRTriggerClick</code> bind to Axis 2 / Axis 5 as well. The right hand carries the A/B pair from Button 0/1 and the left hand gets its pair from X/Y (Button 2/3), the touch-controller convention. The bumpers press grip click and drive the grip value (<code>VrLGripClick</code> + <code>VrLGrip</code> from Button 4, right from Button 5). Back and Start press <code>VrLSystem</code> / <code>VrRSystem</code>, and the stick clicks land on <code>VrLStickClick</code> / <code>VrRStickClick</code>.</p>
@@ -13953,8 +13998,8 @@
 <li>Clear all pad macros, reconstruct from serialized data. Runs after LoadProfiles: it drops every macro on an uncreated slot, so it must see the active profile’s topology, or a named profile’s macros on a slot only that profile owns are lost (discussion #467)</li>
 </ul>
 </li>
-<li><strong>Step 9: <code>Mask<wbr/>Mapping<wbr/>Sets<wbr/>For<wbr/>Uncreated<wbr/>Slots()</code></strong>, then <code>Ensure<wbr/>Motion<wbr/>Rows<wbr/>For<wbr/>All<wbr/>Slots()</code><ul>
-<li>Authored sets at uncreated slot indices are replaced with empty ones, judged against the topology LoadProfiles left. Then motion rows are backfilled for motion-capable slots, and <code>Rebuild<wbr/>Grids<wbr/>Where<wbr/>Motion<wbr/>Changed</code> rebuilds the grid of each slot that gained a source</li>
+<li><strong>Step 9: <code>Mask<wbr/>Mapping<wbr/>Sets<wbr/>For<wbr/>Uncreated<wbr/>Slots()</code></strong>, then each pad’s <code>RebuildLayerTabs</code>, its mapping list when that was shown before, and its cards that hold parts of the set (<code>ReloadMenus</code>, <code>ReloadRumbleAudio</code>, <code>ReloadSocd</code>, <code>ReloadKeepAwake</code>), then <code>Ensure<wbr/>Motion<wbr/>Rows<wbr/>For<wbr/>All<wbr/>Slots()</code><ul>
+<li>Authored sets at uncreated slot indices are replaced with empty ones, judged against the topology LoadProfiles left. The layer tabs follow the sets that are left, and a mapping list open on a layer the file does not have goes back to Base. Then motion rows are backfilled for motion-capable slots, and <code>Rebuild<wbr/>Grids<wbr/>Where<wbr/>Motion<wbr/>Changed</code> rebuilds the grid of each slot that gained a source</li>
 </ul>
 </li>
 <li><strong>Step 9b: <code>Fill<wbr/>Dual<wbr/>Shock3<wbr/>Pressure(data)</code></strong> (6.1.0)<ul>
@@ -14094,7 +14139,7 @@
 </tr>
 <tr>
 <td><code>ExtendedConfigs</code></td>
-<td>Nothing is applied, so every slot keeps its <code>Extended<wbr/>Slot<wbr/>Config</code> defaults (<code>Thumbstick<wbr/>Count=2</code>, <code>TriggerCount=2</code>, <code>PovCount=1</code>, <code>ButtonCount=11</code>) and <code>Customize=false</code>. The v2 <code>Preset</code> enum that previously seeded these defaults was dropped in commit <code>d57a725</code>. The same numeric defaults now come from the field initializers.</td>
+<td>Nothing is applied, so every slot keeps its <code>Extended<wbr/>Slot<wbr/>Config</code> defaults (<code>Thumbstick<wbr/>Count=2</code>, <code>TriggerCount=2</code>, <code>PovCount=1</code>, <code>ButtonCount=11</code>) and <code>Customize=false</code>. The v2 <code>Preset</code> enum that previously seeded these defaults was dropped in commit <code>d57a725</code>. The same numeric defaults now come from the field initializers. A Nintendo slot without an entry names no axis that counts down.</td>
 </tr>
 <tr>
 <td><code>MidiConfigs</code></td>
@@ -14198,7 +14243,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
 
                 
               </article>
@@ -14283,12 +14328,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>

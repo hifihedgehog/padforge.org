@@ -459,7 +459,7 @@ Runs every ~2s (`EnumerationIntervalMs = 2000`) on the background polling thread
     - Same unit re-identifying inside the disconnect debounce: its own row
     - Exact match by InstanceGuid: return existing
     - Offline row keyed by PathInstanceGuid: re-key it to the serial GUID (#562)
-    - Fallback match by ProductGuid (offline device): migrate GUID
+    - Fallback match by ProductGuid (offline device), for a device with no assignment of its own: migrate GUID
     - No match: create a new UserDevice
     - If the row's InstanceGuid differs (a same-serial twin): `wrapper.OverrideInstanceGuid(ud.InstanceGuid)`
 9. **`ud.LoadFromSdlDevice(wrapper)`**: populates the UserDevice's runtime state
@@ -517,7 +517,7 @@ HIDMaestro virtual controllers are filtered upstream by PadForge's SDL3 fork: th
 
 1. **Exact match** by `InstanceGuid`. Returns existing device with preserved settings. When a live, present device already holds that row (two units reporting one serial), the newcomer takes an offline row of the same product and keeps that row's GUID, or gets a session GUID when no such row exists
 2. **Path-keyed entry** (#562). A device that reports a serial but whose `PathInstanceGuid` names an offline row takes that row: the row's `InstanceGuid` becomes the serial GUID, `MigrateUserSettingGuid` and `PendingDeviceGuidMigrations` carry the settings and references over. A Wii Remote on a Mayflash DolphinBar had no serial until fork commit `258b8575ec` gave it one from its calibration, so its saved entry is keyed by the bar slot's path. Without this tier the next tier would hand the remote the first offline entry of its model, another slot's or another remote's. A device whose path-keyed row is still online, while that row's SDL instance has left the present set, is the same device connected again under a new SDL ID, as a first-generation Flydigi pad is once a late ID reply gives it a serial (`SDL#63`). It takes that row back as it is, and the row takes the serial key at a later arrival, once it is offline
-3. **Fallback match** by `ProductGuid` against offline devices. Handles Bluetooth reconnections with changed device paths/`InstanceGuid`. Migrates the old GUID, updates `UserSetting` via `MigrateUserSettingGuid()`, and queues the device-pinned references (mapping rows, activators, menus, per-pad slot configs) in `PendingDeviceGuidMigrations` for the UI thread to re-key
+3. **Fallback match** by `ProductGuid` against offline devices, for a device that has no assignment of its own. Handles Bluetooth reconnections with changed device paths/`InstanceGuid`. Migrates the old GUID, updates `UserSetting` via `MigrateUserSettingGuid()`, and queues the device-pinned references (mapping rows, activators, menus, per-pad slot configs) in `PendingDeviceGuidMigrations` for the UI thread to re-key
 4. **Create new**. Adds a fresh `UserDevice`
 
 All lookups use manual `for` loops (not LINQ) to avoid closure allocations in the hot path.
@@ -1575,4 +1575,4 @@ Whichever architecture you build, check the libusb name inside the DLL before bu
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=05485677a5">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -5091,7 +5091,7 @@
 <h2 id="the-device-panel">The device panel<a class="headerlink" href="#the-device-panel" title="Permanent link">¶</a></h2>
 <h3 id="head">Head<a class="headerlink" href="#head" title="Permanent link">¶</a></h3>
 <p>The panel begins with a picture of the device, gray while it is not connected, and its name and type. For some devices a line says more, for example which controller is in a port of a <a href="../bliss-box/">Bliss-Box</a> or whether <a href="../twitch-chat/">Twitch Chat</a> is being read.</p>
-<p><strong>Test Rumble</strong> makes the controller rumble, so that you can tell which of two you have in your hand. A device without rumble has no such button.</p>
+<p><strong>Test Rumble</strong> makes the controller rumble, so that you can tell which of two you have in your hand. A device without rumble has no such button. Some wheels, and Fanatec’s pedals, have it only while a virtual controller uses them.</p>
 <h3 id="used-by">Used By<a class="headerlink" href="#used-by" title="Permanent link">¶</a></h3>
 <p>Each virtual controller has a chip here with its type and number, such as <code>PlayStation #1</code>. Click a chip to put the device on that virtual controller, and click a lit chip to take the device off. PadForge then asks first, and <strong>Unassign</strong> goes on. A lit chip means that the device is on. More than one can be lit. See <a href="#assigning-devices-to-controllers">Assigning devices to controllers</a>.</p>
 <h3 id="test-inputs">Test Inputs<a class="headerlink" href="#test-inputs" title="Permanent link">¶</a></h3>
@@ -5654,6 +5654,8 @@
 <h3 id="what-changes">What changes<a class="headerlink" href="#what-changes" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Test Inputs</strong> follows at once. The numbers of buttons and axes start at 0 and can differ from the ones in <a href="#buttons">Buttons</a>.</li>
+<li>The lists of inputs, the macros, the profile shortcuts and a linked PC call the inputs by these numbers, such as <strong>Button 4</strong> and <strong>Axis 2</strong>.</li>
+<li>What you picked under <strong>(Any Device)</strong> reads nothing from this controller any more. Pick those inputs again under the controller’s own name.</li>
 <li>The mappings that you have now were made for the old numbers. Record them again with <a href="../mappings/#3-map-all">Map All</a>.</li>
 <li>A new assignment gets no mappings by itself.</li>
 </ul>
@@ -5771,7 +5773,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.0.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
 
                 
               </article>
@@ -5854,12 +5856,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=3746247ce3&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=98fc41a2bc&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a card or a controller", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=f2bd682ac3" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=37f138dd28" defer></script>
       
     
   </body>
