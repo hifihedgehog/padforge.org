@@ -256,6 +256,8 @@ The preset of a product brings the layout that its maker built: its axes and but
 
 Change a count or the switch **Force Feedback**, and PadForge builds the controller from the numbers on the card. Your computer still reads the name and the USB numbers of the product, but the axes and buttons have PadForge's plain order now, and a game that knows the product can misread them. Put the numbers back or click **Reset All**, and the product's own layout is back.
 
+The Steam Controller presets, **Steam Deck Controller (Composite)** and **SInput Gamepad** always send their own report. The counts, **Force Feedback** and **Clone Device 1:1** are grayed out on them.
+
 On many real steering wheels a pedal that nobody presses is at its highest value, and so is the throttle of some flight sticks. The virtual one counts the same way. In the plain layout a released pedal is at its lowest value.
 
 A controller that you made with version 7.0.0 keeps what it had:
@@ -275,7 +277,7 @@ Two presets have it: **Custom**, which a new Extended controller has, and SideWi
 
 **Controller Presets…** on the card opens a window for the presets that you add.
 
-- **Import from a Connected Device** lists the devices at the Pi that describe their own layout, as most controllers, keyboards and mice do. Pick one and click **Import**. The window closes, and the controller has the new preset. You can then unplug the device.
+- **Import from a Connected Device** lists the devices at the Pi that describe their own layout, as most controllers, keyboards and mice do. Pick one and click **Import**. The window closes, and the controller has the new preset. You can then unplug the device. The preset of a wheel or joystick with force feedback holds as many effects at once as the device does.
 - **Import from File…** reads a preset that somebody exported, a file that ends in .json. The controller has it when you close the window.
 - **Imported** lists what you added. **Export…** saves a preset as a file. **Delete** removes it, and every controller that used it goes back to **Custom**.
 
@@ -570,4 +572,4 @@ If a computer does not react to a controller, try DualSense (PS5) or DualShock 4
 - [Force Feedback](force-feedback.md): the strength of the rumble that comes back.
 - [Troubleshooting](../troubleshooting.md): when your computer or a game does not see the controller.
 
-*Last updated for PadForge Embedded 7.1.0.*
+*Last updated for PadForge Embedded 7.1.1.*

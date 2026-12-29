@@ -239,7 +239,9 @@ A game asks a DualSense or a DualShock 4 for more than its buttons. HIDMaestro a
 
 ### Force feedback
 
-A preset has force feedback when its report descriptor holds HID's block for it. **Custom** and **SideWinder Force Feedback 2 Joystick** have one, and the switch **Force Feedback** under [Extended](#extended) adds it to others. HIDMaestro's device gives out the places for the effects, 16 at once, and PadForge plays them.
+A preset has force feedback when its report descriptor holds HID's block for it. **Custom** and **SideWinder Force Feedback 2 Joystick** have one, and the switch **Force Feedback** under [Extended](#extended) adds it to others. HIDMaestro's device gives each effect that a game makes a number, and PadForge plays the effect. There is room for 40 at once, and for 15 on the SideWinder, as on the real one. A game that asks for more is told that the device is full.
+
+Every report below that belongs to one effect begins with its number.
 
 | Report | Name | What PadForge does |
 |---|---|---|
@@ -250,11 +252,11 @@ A preset has force feedback when its report descriptor holds HID's block for it.
 | `0x15` | Set Constant Force | Takes the strength and its sign |
 | `0x16` | Set Ramp Force | Takes the two ends, and goes from one to the other over the effect's duration |
 | `0x1A` | Effect Operation | Starts an effect, starts it alone, or stops it |
-| `0x1B` | Block Free | Forgets the effect |
+| `0x1B` | Block Free | Forgets the effect, whose number is free again |
 | `0x1C` | Device Control | Mutes, stops, resets, pauses |
 | `0x1D` | Device Gain | Scales everything |
 
-A wheel or a stick gets the strongest running force, with its strength and direction, and a running spring, damper or friction beside it. A controller with two motors gets all running effects added up, each shared between left and right by its direction. An effect with a duration ends by PadForge's clock, with no further message.
+A wheel or a stick gets the strongest running force, with its strength and direction, and a running spring, damper or friction beside it. A controller with two motors gets all running effects added up, each shared between left and right by its direction. An effect with a duration ends by PadForge's clock. Each time an effect starts, is stopped or runs out, the controller sends the report PID State with its number, so the game knows whether it still plays.
 
 ## The sound card of a DualSense
 
@@ -333,4 +335,4 @@ When a virtual controller of the type Xbox, PlayStation, Nintendo or Extended go
 - [Sound Internals](sound-internals.md): the sound of a virtual DualSense.
 - [Input Path](input-path.md): how a device at the Pi reaches PadForge's loop.
 
-*Last updated for PadForge Embedded 7.1.0.*
+*Last updated for PadForge Embedded 7.1.1.*

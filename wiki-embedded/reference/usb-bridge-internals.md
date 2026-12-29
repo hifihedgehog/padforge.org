@@ -158,12 +158,7 @@ A computer sets a device up through endpoint 0. Not every request gets as far as
 
 The device has 5 seconds for an answer. For a request that reads, your computer gets the data or a stall. One without data is confirmed or refused as the device answers. For one that brings data, Raw Gadget confirms them to the computer as soon as the bridge fetches them. If the device then refuses them, only the log says so.
 
-The bridge changes two things on the way:
-
-- `bMaxPacketSize0` becomes 64, the packet size of endpoint 0 on this controller. A wired Xbox 360 controller says 8.
-- A controller with force feedback gets two more reports in its descriptor, Block Load (`0x12`) and Pool (`0x13`). HIDMaestro's device answers both and does not declare them. Linux's force feedback driver accepts no device without them. The bridge also raises the descriptor's length wherever the device names it. `PADFORGE_PID_REPORTS=0` in the bridge's environment turns this off.
-
-The same driver sends its force feedback reports to an OUT endpoint, and HIDMaestro's effect store listens on endpoint 0 only. For such an interface the bridge turns each report into a Set Report request. The computer's next control request waits until those are done, so that the order stays.
+The bridge changes one thing on the way. `bMaxPacketSize0` becomes 64, the packet size of endpoint 0 on this controller. A wired Xbox 360 controller says 8.
 
 ## Reports to the computer
 
@@ -363,4 +358,4 @@ A game can send rumble 1,000 times a second. Each OUT endpoint, and endpoint 0 f
 - [Services and Rights](services-and-rights.md): the user `_padforge`, its groups and its limits.
 - [Logs and Diagnostics](logs-and-diagnostics.md): the other lines of the log.
 
-*Last updated for PadForge Embedded 7.1.0.*
+*Last updated for PadForge Embedded 7.1.1.*

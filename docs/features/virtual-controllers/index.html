@@ -1636,10 +1636,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#publishinitialstate" class="md-nav__link">
+  <a href="#effect-numbers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        PublishInitialState()
+        Effect numbers
       
     </span>
   </a>
@@ -5550,10 +5550,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#publishinitialstate" class="md-nav__link">
+  <a href="#effect-numbers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        PublishInitialState()
+        Effect numbers
       
     </span>
   </a>
@@ -6828,7 +6828,7 @@
 <li><code>_controller = _ctx.<wbr/>Create<wbr/>Controller(_profile, _identityKey)</code>. The driver-side device appears here. From here on a throw disposes the controller, its decoder and its lane, and retires the persona (<code>ReleaseFailedConnect</code>), because <code>Dispose</code> calls <code>Disconnect</code>, which returns at once for a controller that never connected.</li>
 <li>Sets the submit target (<code>FinishConnect</code>): the controller, or a <code>HMaestroSubmitLane</code> in front of it when <code>HMaestroSubmitLane.<wbr/>SubmitCanWait(_profile)</code> is true or HIDMaestro delivers every report of the controller (<code>HMController.<wbr/>DeliversEveryReport</code>), and an <code>HMaestroRefusalLatch</code> in front of either.</li>
 <li>Resets <code>_hasSubmitted = false</code>. A fresh <code>HMController</code> means a fresh shared section, so the first frame must always submit instead of waiting out a keepalive window against the previous controller’s state.</li>
-<li>If <code>Descriptor<wbr/>Has<wbr/>Pid<wbr/>Ffb<wbr/>Block(<wbr/>descriptorHex)</code> returns true (any profile with a PID FFB descriptor block, including the synthetic Custom profile and catalog profiles built with <code>HMProfileBuilder</code> FFB pages): allocates <code>_ffbDecoder = new HMaestro<wbr/>Ffb<wbr/>Decoder(_controller, descriptorHex)</code> and calls <code>_ffbDecoder.<wbr/>PublishInitialState()</code>. The PID Pool + initial PID State must be published before any host <code>GetFeature</code> can race in. DirectInput’s <code>CDIEffect::CreateEffect</code> issues <code>GetFeature(PidPool)</code> up-front to discover capabilities, so lazy init on first <code>OutputReceived</code> is too late.</li>
+<li>If <code>Descriptor<wbr/>Has<wbr/>Pid<wbr/>Ffb<wbr/>Block(<wbr/>descriptorHex)</code> returns true (any profile with a PID FFB descriptor block, including the synthetic Custom profile and catalog profiles built with <code>HMProfileBuilder</code> FFB pages): allocates <code>_ffbDecoder = new HMaestro<wbr/>Ffb<wbr/>Decoder(_controller, descriptorHex)</code>. HIDMaestro publishes the PID Pool and the first PID State itself while it creates the controller (since 2.4.5), so both are there when DirectInput asks for them.</li>
 <li>Sets <code>IsConnected = true</code>.</li>
 </ol>
 <p><code>InputManager</code> calls <code>Connect()</code> from the <code>Task.Run</code> worker in Step 5 Pass 2 (see <a href="../../reference/hidmaestro-deep-dive/#invariant-1-hm-lifecycle-does-not-block-the-polling-thread">HIDMaestro Deep Dive#Invariant 1 HM lifecycle does NOT block the polling thread</a>).</p>
@@ -6860,13 +6860,13 @@
 <h3 id="submitgamepadstategamepad-gp">SubmitGamepadState(<wbr/>Gamepad gp)<a class="headerlink" href="#submitgamepadstategamepad-gp" title="Permanent link">¶</a></h3>
 <p><code>HMaestro<wbr/>Virtual<wbr/>Controller.cs</code>. Hot path for Xbox slots (PlayStation rides the extended overload below or <code>SubmitRawReport</code>, and Nintendo / Extended ride <code>SubmitRawHidState</code>). Calls <code>TickFfb()</code>, runs the idle dedup, overwrites the six canonical slots in <code>_axesScratch</code>, builds an <code>HMGamepadState { Axes = _axesScratch, Buttons = MapButtons(gp), Hat = MapHat(gp.Buttons) }</code>, and calls <code>_target.<wbr/>SubmitState(<wbr/>state)</code>. It never <code>Clear()</code>s <code>_axesScratch</code>, so the constructor’s rest-value seeds for extra axes survive frame to frame.</p>
 <p><strong>Idle dedup with a 16 ms keepalive</strong> (<code>SubmitKeepaliveMs = 16</code>, <code>SkipsUnchangedFrame</code>). An unchanged state means an identical frame: the driver reads a seqlocked latch and the consumer drives the cadence, so skipping an identical write changes nothing for state-latching consumers. Changes still submit the same tick they happen, so latency is untouched. Only redundant identical frames inside the window drop, which cuts idle submits about 94% at 1000 Hz. Raw Input consumers see idle reports at about 62 Hz instead of the poll rate.</p>
-<p>The 16 ms interval was set in July 2026 against HIDMaestro builds before v1.3.19, whose XUSB companion zeroed the XInput state after 500 reads of an unchanged <code>SeqNo</code> and whose driver recycled its handles after 500 ms without a frame. v1.3.19 ended both, and the bundled 2.4.4 keeps that:</p>
-<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="3" style='--c2:"Location";--c3:"At HIDMaestro 2.4.4"'>
+<p>The 16 ms interval was set in July 2026 against HIDMaestro builds before v1.3.19, whose XUSB companion zeroed the XInput state after 500 reads of an unchanged <code>SeqNo</code> and whose driver recycled its handles after 500 ms without a frame. v1.3.19 ended both, and the bundled 2.4.5 keeps that:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="3" style='--c2:"Location";--c3:"At HIDMaestro 2.4.5"'>
 <thead>
 <tr>
 <th>Watchdog</th>
 <th>Location</th>
-<th>At HIDMaestro 2.4.4</th>
+<th>At HIDMaestro 2.4.5</th>
 </tr>
 </thead>
 <tbody>
@@ -6952,7 +6952,7 @@
 <p>The mask and the hat above are what HIDMaestro reads for most profiles, the first Pro Controller included: the <code>switch-pro</code> profile’s state block takes <code>HMGamepadState.Buttons</code> as bit N for button N. The two Switch 2 Pro profiles read names. The plain profile’s report 0x09 lists its button bits by <code>HMButton</code> name, and <code>VendorBlobCodec</code> sets a bit while the flag of that name is set. The composite’s state block reads the same names. Both take ZL and ZR from the trigger axes and the D-pad from <code>Hat</code>.</p>
 <p><code>Switch2ProStateMap</code> (<code>PadForge.<wbr/>App/<wbr/>Common/<wbr/>Input/<wbr/>Switch2ProStateMap.cs</code>) translates. The controller builds one in its constructor for any profile in the Switch 2 Pro wire family (<code>NintendoPreviewMap.<wbr/>FamilyOf</code>), and <code>BuildRawHidState</code> runs the frame’s rows through it. Fifteen rows become named <code>HMButton</code> flags, the four D-pad rows become the hat through <code>MapHat</code>, and the ZL and ZR rows write 1 or 0 to the profile’s left and right trigger axes on every frame. Each row is resolved through <code>NintendoPreviewMap.<wbr/>IndexOf</code>, so the wire order stays in one table.</p>
 <p>Before PadForge commit <code>f1e3b6c7</code> the slot sent the raw mask, and no row pressed its own control: B pressed A, R pressed L, the D-pad rows pressed the stick clicks and Home, and the last five rows pressed nothing. Under HIDMaestro 1.10.1 a resting slot also held ZR, because the SDK read the right stick’s Y for the trigger axis the slot never wrote. <code>Switch2<wbr/>Pro<wbr/>Composite<wbr/>Tests.<wbr/>Every<wbr/>Row<wbr/>Reaches<wbr/>Its<wbr/>Own<wbr/>Wire<wbr/>Bit</code> runs HIDMaestro’s two encoders on the slot’s state and requires each of the 21 rows to set its own wire bit.</p>
-<p>The composite builds its reports on the device side from a state block, so it takes no finished frame: a raw submit on it is its state block, and <code>HMController.<wbr/>SubmitRawReport</code> throws <code>ArgumentException</code> for any other length. <code>HMaestro<wbr/>Virtual<wbr/>Controller.<wbr/>DeviceBuildsReports</code> reads HIDMaestro’s own <code>HMProfile.<wbr/>BuildsItsOwnReports</code> (2.0.0), which is true for 16 offered profiles under the bundled 2.4.4. No packer table lists them, and Step 5 skips the packed-report branch for all of them (<code>InputManager.<wbr/>Step5.<wbr/>VirtualDevices.cs</code>).</p>
+<p>The composite builds its reports on the device side from a state block, so it takes no finished frame: a raw submit on it is its state block, and <code>HMController.<wbr/>SubmitRawReport</code> throws <code>ArgumentException</code> for any other length. <code>HMaestro<wbr/>Virtual<wbr/>Controller.<wbr/>DeviceBuildsReports</code> reads HIDMaestro’s own <code>HMProfile.<wbr/>BuildsItsOwnReports</code> (2.0.0), which is true for 16 offered profiles under the bundled 2.4.5. No packer table lists them, and Step 5 skips the packed-report branch for all of them (<code>InputManager.<wbr/>Step5.<wbr/>VirtualDevices.cs</code>).</p>
 <p><strong>IMU channel (HM v1.3.18):</strong> when <code>motion.HasMotion</code>, the state’s <code>AccelGX/GY/GZ</code> and <code>GyroDpsX/Y/Z</code> fields are filled verbatim from the <code>MotionSnapshot</code> (already g and deg/s in the SDL sensor frame). The per-profile packer owns the wire frame and scale, so the vector round-trips bit-consistent to SDL on the client. This is the Nintendo category’s gyro passthrough.</p>
 <h3 id="submitrawreportreadonlyspanbyte-report"><code>SubmitRawReport(<wbr/>ReadOnlySpan<wbr/>&lt;byte&gt; report)</code><a class="headerlink" href="#submitrawreportreadonlyspanbyte-report" title="Permanent link">¶</a></h3>
 <p><code>HMaestro<wbr/>Virtual<wbr/>Controller.cs</code>. Submits a pre-packed frame (after a <code>TickFfb()</code>). Step 5 calls it for PlayStation slots whose profile has a <code>SonyReportPackers</code> packer (the USB Report 0x01 layouts, carrying the touchpad, gyro, accel and battery fields <code>HMGamepadState</code> doesn’t model), for every Extended slot on a Valve profile that has a packer, and for every Extended slot on the SInput persona (<code>SInputReportPacker</code>, see <a href="#sinput-persona-issue-584">SInput persona</a>). Above 1000 passes a second, Step 5 first packs the frame with its counter and clock at zero and sends only when <code>RawReportDue</code> says it is due (<code>EveryPassFrameGate</code>). On USB Sony slots this is the only submit per poll now that Step 5 skips the redundant extended leg when a raw packer exists.</p>
@@ -7056,13 +7056,6 @@
 <td>HID PID FFB output report. Routes to <code class="pf-long">_ffbDecoder.<wbr/>OnHidOutput(<wbr/>reportId, data)</code>, then <code>_ffbDecoder.<wbr/>Apply</code> on the controller’s motors. Catalog profiles built with <code>AddPidFfbBlock</code> keep their original VID/PID here.</td>
 <td>written by decoder</td>
 </tr>
-<tr>
-<td><code>_ffbDecoder != null</code></td>
-<td><code>HidFeature</code></td>
-<td>any</td>
-<td>HID PID FFB feature report (Create New Effect). Routes to <code class="pf-long">_ffbDecoder.<wbr/>OnHidFeature(<wbr/>reportId, data)</code>.</td>
-<td>none directly</td>
-</tr>
 </tbody>
 </table></div>
 <p>Each of the first four branches also packs the decoded pair into the <a href="#inbound-game-feedback-pack-issue-236">inbound game-feedback pack</a>. The SInput personas’ haptics never reach this handler: HIDMaestro decodes them onto <code>OutputDecoded</code> as <code>leftMotor</code> and <code>rightMotor</code>, one byte each, which the motor gate above writes <code>* 257</code> to the slot’s motors and into the pack.</p>
@@ -7087,7 +7080,7 @@
 </ul>
 <h3 id="report-id-dispatch">Report-ID dispatch<a class="headerlink" href="#report-id-dispatch" title="Permanent link">¶</a></h3>
 <p>Report IDs are defined in <code>HMaestroFfbDescriptor.<wbr/>OutputReportId</code> and dispatched by <code>OnHidOutput</code> (<code>HMaestroFfbDecoder.cs</code>):</p>
-<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="3" style='--c2:"Constant";--c3:"Decoder"'>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="" style='--c2:"Constant";--c3:"Decoder"'>
 <thead>
 <tr>
 <th>Report ID</th>
@@ -7099,7 +7092,7 @@
 <tr>
 <td><code>0x11</code></td>
 <td><code>SetEffect</code></td>
-<td><code>DecodeSetEffect</code> (also handled by <code>OnHidFeature</code> for Create New Effect)</td>
+<td><code>DecodeSetEffect</code></td>
 </tr>
 <tr>
 <td><code>0x12</code></td>
@@ -7149,23 +7142,24 @@
 </tbody>
 </table></div>
 <p>The descriptor bytes that carry these IDs to the host are produced by HIDMaestro v1.1.41+’s <code>HidDescriptorBuilder.<wbr/>AddPidFfbBlock()</code>. PadForge only needs the IDs. It does not emit the descriptor itself.</p>
-<h3 id="publishinitialstate">PublishInitialState()<a class="headerlink" href="#publishinitialstate" title="Permanent link">¶</a></h3>
-<p><code>HMaestroFfbDecoder.cs</code>. Called from <code>HMaestro<wbr/>Virtual<wbr/>Controller.<wbr/>Connect()</code> immediately after <code>CreateController</code>. Publishes the PID Pool and the initial PID State via <code>_controller.<wbr/>PublishPidPool(...)</code> and <code>_controller.<wbr/>PublishPidState(0, _stateFlags)</code>. Without these the SDK returns <code>STATUS_NO_SUCH_DEVICE</code> for the Pool Report and DirectInput cleanly concludes “no FFB”. This is the gate that turns the Custom-VID device into a real DirectInput PID FFB device on the wire.</p>
-<p>Block Load is driver-owned: HM v1.1.37+ allocates the <code>EffectBlockIndex</code> and writes BL fields synchronously inside the <code>SetFeature(0x11)</code> IOCTL handler, so PadForge does not pre-publish a Block Load.</p>
+<h3 id="effect-numbers">Effect numbers<a class="headerlink" href="#effect-numbers" title="Permanent link">¶</a></h3>
+<p>Every report about an effect starts with the effect’s number, the Effect Block Index of HID PID. HIDMaestro’s driver gives the numbers out. When a game makes an effect, Windows sends Create New Effect (feature report <code>0x11</code>) and reads the number, 1 to 40, from Block Load (<code>0x12</code>). With 40 effects in use, or 15 on the SideWinder Force Feedback 2 preset, the game’s <code>CreateEffect</code> returns <code>DIERR_DEVICEFULL</code>. A number comes free at Block Free (<code>0x1B</code>), and all of them do at Device Reset (<code>0x1C</code>, operation 4). The decoder gets both reports and drops the effects they end, so the first report with a number that <code>_effects</code> does not hold begins a new effect.</p>
+<p>HIDMaestro also publishes the PID Pool (<code>0x13</code>) and the first PID State (<code>0x14</code>) when it creates the controller. From then on the decoder publishes the state (<code>HMController.<wbr/>PublishPidState</code>): the effect that last started, stopped or ran out, whether that one plays, a pause, and whether the forces are switched on. When that effect is freed, the state names none (0). The controller sends each state to Windows as an input report, <code>0x14</code>, or <code>2</code> on the SideWinder Force Feedback 2 preset. A game learns from it that an effect is over (<code>GetEffectStatus</code> in DirectInput), and it takes an effect for playing until a state that names it says so. When several end at once, by their time, by Stop All or by Start Solo, the decoder publishes one state for each. Through HIDMaestro 2.4.4 no state reached a game.</p>
+<p>Through HIDMaestro 2.4.4 the descriptor declared neither Block Load nor the pool. Windows then wrote the number 0 into every report about an effect’s strength, and only Set Effect and Effect Operation said which effect they meant. A game that changed a running effect was not heard (PadForge 7.1.0 and earlier).</p>
 <h3 id="effect-tracking">Effect tracking<a class="headerlink" href="#effect-tracking" title="Permanent link">¶</a></h3>
-<div class="language-csharp highlight"><pre><span></span><code><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">byte</span><span class="p">,</span><span class="w"> </span><span class="n">EffectState</span><span class="o">&gt;</span><span class="w"> </span><span class="n">_effects</span><span class="p">;</span><span class="w">   </span><span class="c1">// keyed by EffectBlockIndex</span>
-<span class="k">private</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="n">_deviceGain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">255</span><span class="p">;</span><span class="w">                            </span><span class="c1">// 0..255 from DeviceGain report</span>
-<span class="k">private</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="n">_lastEbi</span><span class="p">;</span><span class="w">                                     </span><span class="c1">// last allocated EBI</span>
+<div class="language-csharp highlight"><pre><span></span><code><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">byte</span><span class="p">,</span><span class="w"> </span><span class="n">EffectState</span><span class="o">&gt;</span><span class="w"> </span><span class="n">_effects</span><span class="p">;</span><span class="w">   </span><span class="c1">// by the effect's number</span>
+<span class="k">private</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="n">_deviceGain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">255</span><span class="p">;</span><span class="w">                            </span><span class="c1">// 0..255 from the Device Gain report</span>
+<span class="k">private</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="n">_lastEbi</span><span class="p">;</span><span class="w">                                     </span><span class="c1">// the effect PID State names, 0 for none</span>
 <span class="k">private</span><span class="w"> </span><span class="n">PidStateFlags</span><span class="w"> </span><span class="n">_stateFlags</span><span class="p">;</span><span class="w">                         </span><span class="c1">// ActuatorsEnabled | ActuatorPower</span>
-<span class="k">private</span><span class="w"> </span><span class="n">EffectState</span><span class="w"> </span><span class="n">_pending</span><span class="p">;</span><span class="w">                              </span><span class="c1">// EBI=0 parameter buffer</span>
 </code></pre></div>
 <p><code>pid.dll</code>’s flow on <code>CreateEffect</code> is:</p>
 <ol>
-<li>Set Periodic / Set Constant / Set Ramp / Set Condition / Set Envelope with <code>EBI=0</code>.</li>
-<li><code>SetFeature(0x11)</code> Create New Effect. Driver allocates <code>EBI=N</code>.</li>
-<li>Set Effect (0x11) with <code>EBI=N</code> to bind type, duration, direction.</li>
+<li><code>SetFeature(0x11)</code>, Create New Effect. The driver answers with the number N in Block Load.</li>
+<li>Set Constant, Set Periodic, Set Ramp or Set Condition, and Set Envelope, each with N: the strength, a wave’s offset, phase and period, the two ends of a ramp, a spring’s axes, the attack and the fade.</li>
+<li>Set Effect (output report <code>0x11</code>) with N: type, duration, gain, direction and start delay.</li>
 </ol>
-<p>Step 1 carries the magnitude, a wave’s offset, phase and period, the two ends of a ramp and the envelope. <code>_pending</code> captures them, then <code>OnHidFeature</code> (step 2) drains them into the freshly created effect at <code>EBI=N</code>. <code>DecodeSetEffect</code> also drains <code>_pending</code> when it sees a non-zero EBI, because some host stacks pick the EBI internally and never round-trip through <code>SetFeature</code>.</p>
+<p><code>Start</code> then sends Effect Operation (<code>0x1A</code>) with N.</p>
+<p>A game that changes an effect while it plays sends only the reports that changed, without a new start. Each one marks the state as changed, so the next <code>Apply</code> plays it.</p>
 <h3 id="applyvibration-vib-and-applyifduevibration-vib">Apply(Vibration vib) and ApplyIfDue(Vibration vib)<a class="headerlink" href="#applyvibration-vib-and-applyifduevibration-vib" title="Permanent link">¶</a></h3>
 <p><code>Apply</code> at <code>HMaestroFfbDecoder.cs</code>. <code>ApplyIfDue</code>. <code>ApplyIfDue</code> is the poll-tick entry used by <code>TickFfb</code>: it runs the full <code>Apply</code> only when effect state changed (<code>_applyDirty</code>) or when a finite effect’s expiry, the end of a start delay or the next step of a moving strength is due (<code>_nextDueTick</code>). Skipping is byte-identical: <code>vib</code> retains the last computed values and <code>LastComputedMotors</code> is unchanged. Before this gate, the identical projection was recomputed under the lock at poll rate.</p>
 <p><code>Apply</code> aggregates running effects into the supplied <code>Vibration</code>:</p>
@@ -8054,7 +8048,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.1</p>
 
                 
               </article>

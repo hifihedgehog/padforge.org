@@ -130,7 +130,7 @@ Declared in `PadForge.App.csproj`:
 </EmbeddedResource>
 ```
 
-`HIDMaestro.Core.dll` is a `<Reference>`, not a `<ProjectReference>`. Using a project reference would build from source and pull in unstable in-progress work from the HIDMaestro repo. Updates happen by copying the Release build of `HIDMaestro.Core.dll` from the HIDMaestro repo into `Resources\HIDMaestro\` after a tag is cut there. The program carries HIDMaestro 2.4.4, 7.0.0 shipped 2.4.3, 6.1.0 through 6.1.4 shipped 2.4.2, 6.0.0 and 6.0.1 shipped 2.3.0, 5.2.0 through 5.3.1 shipped 2.1.0, and 5.1.0 shipped 2.0.3. 1.12.0, 2.0.0, 2.1.0, 2.4.0, 2.4.3 and 2.4.4 each changed the driver, and 2.4.1 and 2.4.2 carry the 2.4.0 driver code under their own versions, so after each of these updates the first slot that needs the driver reinstalls it once. 2.3.0 carries the 2.1.0 driver unchanged, so nothing reinstalls on x64. The 1.6 line introduced the native OpenVR driver behind the VR slot type.
+`HIDMaestro.Core.dll` is a `<Reference>`, not a `<ProjectReference>`. Using a project reference would build from source and pull in unstable in-progress work from the HIDMaestro repo. Updates happen by copying the Release build of `HIDMaestro.Core.dll` from the HIDMaestro repo into `Resources\HIDMaestro\` after a tag is cut there. The program carries HIDMaestro 2.4.5, 7.1.0 shipped 2.4.4, 7.0.0 shipped 2.4.3, 6.1.0 through 6.1.4 shipped 2.4.2, 6.0.0 and 6.0.1 shipped 2.3.0, 5.2.0 through 5.3.1 shipped 2.1.0, and 5.1.0 shipped 2.0.3. 1.12.0, 2.0.0, 2.1.0, 2.4.0, 2.4.3, 2.4.4 and 2.4.5 each changed the driver, and 2.4.1 and 2.4.2 carry the 2.4.0 driver code under their own versions, so after each of these updates the first slot that needs the driver reinstalls it once. 2.3.0 carries the 2.1.0 driver unchanged, so nothing reinstalls on x64. The 1.6 line introduced the native OpenVR driver behind the VR slot type.
 
 ---
 
@@ -1214,4 +1214,4 @@ There is no explicit rollback machinery in `DriverInstaller`. On partial failure
 
 ---
 
-*Last updated for PadForge 7.1.0.*
+*Last updated for PadForge 7.1.1.*

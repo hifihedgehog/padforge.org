@@ -818,6 +818,8 @@ Between a preset with numbers and one with names, PadForge maps each device agai
 
 This replaces the rows of that device and keeps the sources of others. If the device has more inputs than an Extended controller can carry, PadForge maps as many as fit and says how many it left out.
 
+The button is grayed out on the presets that always send their own report: the Steam Controller presets, **Steam Deck Controller (Composite)** and **SInput Gamepad**.
+
 ## Keys, touch and dragging in the browser
 
 The table works like the one in a program, with these differences:
@@ -858,4 +860,4 @@ A typed number counts when you leave its box. A slider acts while you move it.
 - [Macros](../guides/macros.md): sequences, turbo, long and double presses.
 - [Stick Deadzones](stick-deadzones.md) and [Trigger Deadzones](trigger-deadzones.md): bend the response after mapping.
 
-*Last updated for PadForge Embedded 7.1.0.*
+*Last updated for PadForge Embedded 7.1.1.*

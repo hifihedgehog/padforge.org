@@ -5686,7 +5686,7 @@ Per-slot Extended-controller configuration. Drives stick/trigger/POV/button coun
 | `TakePlainReport(HMProfile preset)` | Readies the settings for a device cloned one to one, whose report is always made from the counts. |
 | `ResetToDefaults()` | Resets every field to its fresh-install default in place. Never replaces the instance (MainWindow's autosave hook binds to this object's `PropertyChanged`). Triggers drop to `0` first so the stick default isn't clamped away by the shared-axis budget. |
 
-The v2 `ExtendedPreset` enum (`Xbox360` / `DualShock4` / `Custom`) and the `ApplyPresetDefaults()` method that paired with it were dropped in v3 (commit `824b4224`). v3 picks layouts from HIDMaestro.Core's embedded catalog instead. HIDMaestro 2.4.4 ships 344 profiles in 60 vendor folders, and PadForge's pickers offer 246 of the 247 that can be deployed (`HMaestroProfileCatalog` keeps only `IsDeployable` profiles and withholds the GameCube adapter's Full persona). `Customize` is the single boolean that gates user overrides on top of the catalog profile.
+The v2 `ExtendedPreset` enum (`Xbox360` / `DualShock4` / `Custom`) and the `ApplyPresetDefaults()` method that paired with it were dropped in v3 (commit `824b4224`). v3 picks layouts from HIDMaestro.Core's embedded catalog instead. HIDMaestro 2.4.5 ships 344 profiles in 60 vendor folders, and PadForge's pickers offer 246 of the 247 that can be deployed (`HMaestroProfileCatalog` keeps only `IsDeployable` profiles and withholds the GameCube adapter's Full persona). `Customize` is the single boolean that gates user overrides on top of the catalog profile.
 
 ### ExtendedSlotConfigData
 
@@ -6291,4 +6291,4 @@ One PadForge PC discovered on the LAN (#138), shown in the "Nearby PCs" list. Im
 
 ---
 
-*Last updated for PadForge 7.1.0.*
+*Last updated for PadForge 7.1.1.*

@@ -34288,7 +34288,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>The v2 <code>ExtendedPreset</code> enum (<code>Xbox360</code> / <code>DualShock4</code> / <code>Custom</code>) and the <code>ApplyPresetDefaults()</code> method that paired with it were dropped in v3 (commit <code>824b4224</code>). v3 picks layouts from HIDMaestro.Core’s embedded catalog instead. HIDMaestro 2.4.4 ships 344 profiles in 60 vendor folders, and PadForge’s pickers offer 246 of the 247 that can be deployed (<code>HMaestroProfileCatalog</code> keeps only <code>IsDeployable</code> profiles and withholds the GameCube adapter’s Full persona). <code>Customize</code> is the single boolean that gates user overrides on top of the catalog profile.</p>
+<p>The v2 <code>ExtendedPreset</code> enum (<code>Xbox360</code> / <code>DualShock4</code> / <code>Custom</code>) and the <code>ApplyPresetDefaults()</code> method that paired with it were dropped in v3 (commit <code>824b4224</code>). v3 picks layouts from HIDMaestro.Core’s embedded catalog instead. HIDMaestro 2.4.5 ships 344 profiles in 60 vendor folders, and PadForge’s pickers offer 246 of the 247 that can be deployed (<code>HMaestroProfileCatalog</code> keeps only <code>IsDeployable</code> profiles and withholds the GameCube adapter’s Full persona). <code>Customize</code> is the single boolean that gates user overrides on top of the catalog profile.</p>
 <h3 id="extendedslotconfigdata">ExtendedSlotConfigData<a class="headerlink" href="#extendedslotconfigdata" title="Permanent link">¶</a></h3>
 <p>Serializable DTO for persisting in PadForge.xml. All properties have <code>[XmlAttribute]</code>. <code>AxesThatCountDown</code> is written only when it names an axis, and <code>KeepsPresetReport</code> only when it is <code>true</code>.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="" style='--c2:"Type";--c3:"Default"'>
@@ -36113,7 +36113,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge 7.1.0</p>
+  <p class="pf-updated">Last updated for PadForge 7.1.1</p>
 
                 
               </article>

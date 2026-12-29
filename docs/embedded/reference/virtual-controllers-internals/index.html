@@ -4727,7 +4727,8 @@
 <p>The controller’s own report <code>0x01</code> tells the game what its triggers do. Byte 48 holds the number of the effect that runs on each trigger: 1 for resistance, 2 for a weapon, 3 for vibration. The upper halves of bytes 42 and 43 say how far the pull has come in it, 42 for the right trigger and 43 for the left one. PadForge leaves these bytes at zero unless a real DualSense drives the controller, and HIDMaestro then fills them in (<code>TriggerEffects.cs</code>). In the presets for Bluetooth they stay zero.</p>
 <p>A game asks a DualSense or a DualShock 4 for more than its buttons. HIDMaestro answers from a model file. For a DualSense these are the calibration of the motion sensors (<code>0x05</code>), a Bluetooth address that ends in the port number (<code>0x09</code>) and the firmware’s version (<code>0x20</code>). A DualShock 4 has the same three under <code>0x02</code>, <code>0x12</code> and <code>0xA3</code>.</p>
 <h3 id="force-feedback">Force feedback<a class="headerlink" href="#force-feedback" title="Permanent link">¶</a></h3>
-<p>A preset has force feedback when its report descriptor holds HID’s block for it. <strong>Custom</strong> and <strong>SideWinder Force Feedback 2 Joystick</strong> have one, and the switch <strong>Force Feedback</strong> under <a href="#extended">Extended</a> adds it to others. HIDMaestro’s device gives out the places for the effects, 16 at once, and PadForge plays them.</p>
+<p>A preset has force feedback when its report descriptor holds HID’s block for it. <strong>Custom</strong> and <strong>SideWinder Force Feedback 2 Joystick</strong> have one, and the switch <strong>Force Feedback</strong> under <a href="#extended">Extended</a> adds it to others. HIDMaestro’s device gives each effect that a game makes a number, and PadForge plays the effect. There is room for 40 at once, and for 15 on the SideWinder, as on the real one. A game that asks for more is told that the device is full.</p>
+<p>Every report below that belongs to one effect begins with its number.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="3" style='--c2:"Name";--c3:"What PadForge does"'>
 <thead>
 <tr>
@@ -4775,7 +4776,7 @@
 <tr>
 <td><code>0x1B</code></td>
 <td>Block Free</td>
-<td>Forgets the effect</td>
+<td>Forgets the effect, whose number is free again</td>
 </tr>
 <tr>
 <td><code>0x1C</code></td>
@@ -4789,7 +4790,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>A wheel or a stick gets the strongest running force, with its strength and direction, and a running spring, damper or friction beside it. A controller with two motors gets all running effects added up, each shared between left and right by its direction. An effect with a duration ends by PadForge’s clock, with no further message.</p>
+<p>A wheel or a stick gets the strongest running force, with its strength and direction, and a running spring, damper or friction beside it. A controller with two motors gets all running effects added up, each shared between left and right by its direction. An effect with a duration ends by PadForge’s clock. Each time an effect starts, is stopped or runs out, the controller sends the report PID State with its number, so the game knows whether it still plays.</p>
 <h2 id="the-sound-card-of-a-dualsense">The sound card of a DualSense<a class="headerlink" href="#the-sound-card-of-a-dualsense" title="Permanent link">¶</a></h2>
 <p><strong>DualSense (PS5): Full</strong> has a configuration of 227 bytes with four interfaces:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--short pf-table--rows" data-long="" style='--c2:"Content";--c3:"Endpoint";--c4:"Data"'>
@@ -4944,7 +4945,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.1</p>
 
                 
               </article>

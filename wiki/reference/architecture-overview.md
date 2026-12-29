@@ -429,7 +429,7 @@ PadForge.App/
     Corsair/x64/iCUESDK.x64_2019.dll  # Corsair's iCUE SDK 4.0.84 redist library, loaded while iCUE runs (#557)
     MysticLight/x64/MysticLight_SDK_x64.dll  # MSI's Mystic Light SDK 1.0.0.8, loaded while Mystic Light runs (#557)
     WinMD/Windows.Devices.Midi2.winmd # Metadata of the in-box Windows MIDI Services API, projected at build time
-    HIDMaestro/HIDMaestro.Core.dll    # HIDMaestro SDK v2.4.4, x64 and ARM64 payloads of its driver and of usbip-win2's host controller in one assembly (HMContext, HMProfile, HMController, SubmitState, SubmitRawReport)
+    HIDMaestro/HIDMaestro.Core.dll    # HIDMaestro SDK v2.4.5, x64 and ARM64 payloads of its driver and of usbip-win2's host controller in one assembly (HMContext, HMProfile, HMController, SubmitState, SubmitRawReport)
     HidHide_1.5.230_x64.exe           # Embedded HidHide installer (x64 build only)
     HidHideArm64/                     # HidHide_ARM64.zip (the Microsoft-signed ARM64 driver) + nefconc.exe, embedded in both builds for ARM64 machines
 
@@ -1394,7 +1394,7 @@ Lighting takes a parallel path (#494). A DualShock 4 or DualSense virtual contro
 | **System.Security.Cryptography.ProtectedData** | 10.0.13 | Engine | DPAPI wrap of the Remote Link private identity key at rest (#138) |
 | **SteamKit2** | 3.5.0 | SteamWorkshop | Anonymous Steam CM session for Workshop search (#9). LGPL-2.1: its license.txt grants 2.1 or any later version, and its package metadata says LGPL-2.1-only. protobuf-net and ZstdSharp.Port arrive transitively |
 
-`HIDMaestro.Core.dll` is referenced as a project-local `<Reference>` (`Resources/HIDMaestro/HIDMaestro.Core.dll`), not a NuGet package. The DLL is copied from a tagged HIDMaestro release build to keep PadForge pinned to a known-good HIDMaestro snapshot. The shipped build reports file version `2.4.4.0`. See [HIDMaestro Deep Dive](hidmaestro-deep-dive.md).
+`HIDMaestro.Core.dll` is referenced as a project-local `<Reference>` (`Resources/HIDMaestro/HIDMaestro.Core.dll`), not a NuGet package. The DLL is copied from a tagged HIDMaestro release build to keep PadForge pinned to a known-good HIDMaestro snapshot. The shipped build reports file version `2.4.5.0`. See [HIDMaestro Deep Dive](hidmaestro-deep-dive.md).
 
 Native libraries folded into `PadForge.exe` and extracted at first launch to the single-file extraction directory (`%TEMP%\.net\PadForge\<hash>\`). Each architecture folder below has an `arm64` twin the ARM64 build takes, except `Interhaptics`, `Corsair` and `MysticLight`, which ship x64 only:
 
@@ -1628,4 +1628,4 @@ Pad indices are data identity. A pad's mappings, profile, devices, and settings 
 
 ---
 
-*Last updated for PadForge 7.1.0.*
+*Last updated for PadForge 7.1.1.*

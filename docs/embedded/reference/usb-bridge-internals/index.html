@@ -4440,12 +4440,7 @@
 </tbody>
 </table></div>
 <p>The device has 5 seconds for an answer. For a request that reads, your computer gets the data or a stall. One without data is confirmed or refused as the device answers. For one that brings data, Raw Gadget confirms them to the computer as soon as the bridge fetches them. If the device then refuses them, only the log says so.</p>
-<p>The bridge changes two things on the way:</p>
-<ul>
-<li><code>bMaxPacketSize0</code> becomes 64, the packet size of endpoint 0 on this controller. A wired Xbox 360 controller says 8.</li>
-<li>A controller with force feedback gets two more reports in its descriptor, Block Load (<code>0x12</code>) and Pool (<code>0x13</code>). HIDMaestro’s device answers both and does not declare them. Linux’s force feedback driver accepts no device without them. The bridge also raises the descriptor’s length wherever the device names it. <code>PADFORGE_PID_REPORTS=0</code> in the bridge’s environment turns this off.</li>
-</ul>
-<p>The same driver sends its force feedback reports to an OUT endpoint, and HIDMaestro’s effect store listens on endpoint 0 only. For such an interface the bridge turns each report into a Set Report request. The computer’s next control request waits until those are done, so that the order stays.</p>
+<p>The bridge changes one thing on the way. <code>bMaxPacketSize0</code> becomes 64, the packet size of endpoint 0 on this controller. A wired Xbox 360 controller says 8.</p>
 <h2 id="reports-to-the-computer">Reports to the computer<a class="headerlink" href="#reports-to-the-computer" title="Permanent link">¶</a></h2>
 <p>One thread serves each IN endpoint. It asks the device for a report, gets it, and writes it to Raw Gadget. The write returns when the computer has taken the report. Then the thread waits until 1 ms before the computer’s next poll and asks again. So the report carries what the controller did a moment before the poll, and not what it did right after the last one.</p>
 <p>A device with nothing new leaves the read open. The computer’s polls find nothing until there is something.</p>
@@ -4905,7 +4900,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.1</p>
 
                 
               </article>
