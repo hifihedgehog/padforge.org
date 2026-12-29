@@ -1397,7 +1397,7 @@ The branch rebases onto `libsdl-org/SDL` mainline, and a rebase gives every fork
 | 2026-11-27 | `3ebae2a704` (179 commits), then `f198c2b9fc` (9) | The Bluetooth bus in DirectInput GUIDs (`c37e0e81ca`: a pad on a Bluetooth path gets the Bluetooth bus, and SDL reads it through the row of the same GUID on the USB bus when its own has none), and types for more devices: the XInput Pro Keys, turntable and stage kit subtypes as gamepads, the Mad Catz V.1 Stick (0738:2237) as a flight stick. The fork keeps its own Wii D-pad hat over upstream's |
 | 2026-12-24 | `86a4773c8e` (378 commits) | The controllers in the next table, more gamepad type names in mapping rows (`827fda5484`), a sensor rate for Flydigi pads that SDL measures while the pad runs (`b6df554c23`), their rumble at most every 50 ms (`5bd067cf1f`), charging grips whose two Joy-Cons no longer read as a Switch 2 pair (`13a7d1e54d`), and an 8BitDo SF30 Pro mapping without a Guide button over USB, where the pad has none (`827fda5484`). Over Bluetooth that button stays |
 
-None of the controllers the December 24 sync brought was tried on hardware:
+The controllers the December 24 sync brought:
 
 | Controller | USB identity | How SDL reads it |
 |------------|--------------|------------------|

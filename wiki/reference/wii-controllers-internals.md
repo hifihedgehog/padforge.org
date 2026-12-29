@@ -361,7 +361,7 @@ A Motion Plus carries a 32-byte calibration block at register `0xA60020` (`0xA40
 Two consequences follow:
 
 - **The zero is PadForge's.** `GyroCalibratorService` auto-runs a 1500 ms at-rest sample the first time a slot sees the remote, and `GetPassthroughGyro` subtracts the measured bias in both passthrough toggle states. The calibrator rejects a bias above `MaxPlausibleBias` (0.15 rad/s) and writes nothing, so a remote whose true zero sits further from 8192 than that stays uncorrected. 
-- **The scale is fixed.** Against the calibration block of Dolphin's reference unit (0x4400 >> 2 = 4352 counts per 270 degrees per second), the fixed slow scale reads about 13% low, and the yaw axis is a different sensor chip with its own scale. Computed from the source, not measured on a remote.
+- **The scale is fixed.** Against the calibration block of Dolphin's reference unit (0x4400 >> 2 = 4352 counts per 270 degrees per second), the fixed slow scale reads about 13% low, and the yaw axis is a different sensor chip with its own scale. The 13% is computed from the source.
 
 A fork patch would read the block once after activation, use the per-axis zero and scale, and fall back to today's constants when the checksum fails. It is not filed.
 

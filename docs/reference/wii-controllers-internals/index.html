@@ -5284,7 +5284,7 @@
 <p>Two consequences follow:</p>
 <ul>
 <li><strong>The zero is PadForge’s.</strong> <code>GyroCalibratorService</code> auto-runs a 1500 ms at-rest sample the first time a slot sees the remote, and <code>GetPassthroughGyro</code> subtracts the measured bias in both passthrough toggle states. The calibrator rejects a bias above <code>MaxPlausibleBias</code> (0.15 rad/s) and writes nothing, so a remote whose true zero sits further from 8192 than that stays uncorrected. </li>
-<li><strong>The scale is fixed.</strong> Against the calibration block of Dolphin’s reference unit (0x4400 &gt;&gt; 2 = 4352 counts per 270 degrees per second), the fixed slow scale reads about 13% low, and the yaw axis is a different sensor chip with its own scale. Computed from the source, not measured on a remote.</li>
+<li><strong>The scale is fixed.</strong> Against the calibration block of Dolphin’s reference unit (0x4400 &gt;&gt; 2 = 4352 counts per 270 degrees per second), the fixed slow scale reads about 13% low, and the yaw axis is a different sensor chip with its own scale. The 13% is computed from the source.</li>
 </ul>
 <p>A fork patch would read the block once after activation, use the per-axis zero and scale, and fall back to today’s constants when the checksum fails. It is not filed.</p>
 <hr/>

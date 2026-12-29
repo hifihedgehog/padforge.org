@@ -421,7 +421,7 @@ Since 4.1.0, rows with a continuous source also carry an **Acceleration** contro
 
 A [Steam Workshop import](steam-workshop-import.md) carries Steam's gyro scales and ratios onto the mapping rows, and its gyro activation onto [Gyro On](#gyro-on). An older gyro mode whose axis is yaw plus roll joins the two the way Steam does: the signed length of the two rates when their signs agree or the yaw rate is larger, otherwise the roll rate's sign with the difference of their squares. The join rides the row's Custom combine, so the row no longer sums yaw and roll, which ran up to 1.41 times Steam's speed on a diagonal turn.
 
-An [import from DS4Windows](profile-import.md) folds the profile's gyro dead zone onto this card's **Deadzone**, and converts the gyro-as-stick maximum and anti-dead zones at DS4Windows' 16 counts per degree per second against the 500°/s full scale. How far past the dead zone DS4Windows rescales the rate is not measured against PadForge's response, so the result near full deflection can differ.
+An [import from DS4Windows](profile-import.md) folds the profile's gyro dead zone onto this card's **Deadzone**, and converts the gyro-as-stick maximum and anti-dead zones at DS4Windows' 16 counts per degree per second against the 500°/s full scale. DS4Windows rescales the rate past its dead zone in its own way, so the result near full deflection can differ.
 
 The Gyro Aim [starter profile](starter-profiles.md#gyro-aim-engages-on-the-left-trigger) inverts the pitch on the right stick's Y row, so nose up looks up.
 

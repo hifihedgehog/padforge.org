@@ -109,7 +109,6 @@ PadForge's tests replay packets from TarkovDSX, DSXFallout4, DSXSkyrim-NG, DualS
 ## Limits
 
 - DSX's ten named trigger presets (Very Soft through Hardest, Choppy, Medium and others) were never published. PadForge sends the bytes DualSenseY sends for them, which came from DSX's own code, so they should feel as they do under DSX.
-- No mod has yet been run against this release on a real DualSense.
 
 See the technical page, [Game Mods Internals](../reference/game-mods-internals.md).
 

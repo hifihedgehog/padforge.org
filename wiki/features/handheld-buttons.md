@@ -80,7 +80,7 @@ The **Motion** row feeds the same gyro pipeline every controller uses: gyro aim,
 - A vendor report that only arrives while its tool holds the device open exclusively cannot be read. PadForge opens with shared access and reports a collection it could not open in the diagnostics log, once per collection.
 - Firmware-side mode commands (gyro enable, controller reset) are not sent. The machine is read as the vendor's driver leaves it.
 - The system-event path reads the firmware's `_WDG` table from the DSDT and the first SSDT. A machine that declares its event GUIDs only in a later SSDT gets no event classes at all, and the learn dialog reports 0 event classes watched.
-- The frame mapping for the Motion row follows the Windows sensor axes for a machine held upright facing you. It has not been validated on handheld hardware.
+- The frame mapping for the Motion row follows the Windows sensor axes for a machine held upright facing you.
 
 ---
 

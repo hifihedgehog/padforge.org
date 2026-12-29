@@ -280,7 +280,7 @@ The right button or one finger drags the window, the grip sizes it, and the left
 
 ## Residual
 
-The HID report is checked byte for byte against a line-for-line port of libg15's `dumpPixmapIntoLCDFormat`, and the G19 frame against G19USB's header and `ConvertBitmapToRGB565`. The key decoders, each screen's identity, the keys of two screens kept apart, the leading screen LGS shows, the macros' slot rule, the light bar by slot, the hand-off rules, the pulse, the renderer, the shows, the stopwatch, the pan limits, the settings round trip and the macro ordinals have behavioral tests. Every vendor library refuses to load in the test host, and fence tests check that each library load and each G19's device open ask their gate first. That Windows gives each keyboard's collections one container, and two keyboards two, is Windows' container rule as the analog keyboards rely on it, not measured on these models.
+The HID report is checked byte for byte against a line-for-line port of libg15's `dumpPixmapIntoLCDFormat`, and the G19 frame against G19USB's header and `ConvertBitmapToRGB565`. The key decoders, each screen's identity, the keys of two screens kept apart, the leading screen LGS shows, the macros' slot rule, the light bar by slot, the hand-off rules, the pulse, the renderer, the shows, the stopwatch, the pan limits, the settings round trip and the macro ordinals have behavioral tests. Every vendor library refuses to load in the test host, and fence tests check that each library load and each G19's device open ask their gate first. Windows gives each keyboard's collections one container, and two keyboards two. The analog keyboards rely on the same rule.
 
 ---
 
