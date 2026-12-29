@@ -4872,7 +4872,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>A game’s force plays together with its spring, damper and friction. A Logitech or Thrustmaster wheel takes one effect of each of the three kinds, with two of one kind added up into one, and an inertia effect in the damper’s place while no damper plays. A Fanatec base takes the strongest of these effects beside the force, and so does a wheel on the generic path. A wheel there whose driver holds a single effect plays the force, and the other effect while no force plays. No wheel has run a force and one of them side by side yet.</p>
+<p>A game’s force plays together with its spring, damper and friction. A Logitech or Thrustmaster wheel takes one effect of each of the three kinds, with two of one kind added up into one, and an inertia effect in the damper’s place while no damper plays. A Fanatec base takes the strongest of these effects beside the force, and so does a wheel on the generic path. A wheel there whose driver holds a single effect plays the force, and the other effect while no force plays.</p>
 <p>Thrustmaster wheels have an onboard periodic generator. Logitech and Fanatec do not, so PadForge plays the wave itself and sends the wheel a new level of its constant force every 2 ms, as the Linux drivers new-lg4ff and hid-fanatecff do.</p>
 <p>Overall force strength is set by the gain controls on the <a href="../force-feedback/">Force Feedback</a> card. The Wheel card does not duplicate them.</p>
 <hr/>
@@ -4880,7 +4880,7 @@
 <p>Other models from these brands, and wheels from other brands, still get force feedback through the generic <a href="../force-feedback/">Force Feedback</a> path. They do not get the native rotation range, RPM LEDs, or firmware auto centering.</p>
 <h3 id="logitech">Logitech<a class="headerlink" href="#logitech" title="Permanent link">¶</a></h3>
 <p>G29 (PS3/PC and PS4 variants), G923 (PlayStation/PC variant), G27, G25, Driving Force GT, Driving Force Pro, Driving Force, MOMO Racing, MOMO Force, WingMan Formula Force GP.</p>
-<p>A G29, G27, G25, Driving Force GT or Driving Force Pro that arrives in its Driving Force compatibility mode, and a G923 that arrives in its PlayStation mode, is told to switch to its native mode as it connects, the way the Linux driver new-lg4ff does. The wheel drops off and comes back as its own model, with its full range. Until then, and on a Driving Force itself, PadForge drives it as a Driving Force: 270° and no range command. A wheel in any other mode of its own stays where it was put. No wheel has run this switch yet.</p>
+<p>A G29, G27, G25, Driving Force GT or Driving Force Pro that arrives in its Driving Force compatibility mode, and a G923 that arrives in its PlayStation mode, is told to switch to its native mode as it connects, the way the Linux driver new-lg4ff does. The wheel drops off and comes back as its own model, with its full range. Until then, and on a Driving Force itself, PadForge drives it as a Driving Force: 270° and no range command. A wheel in any other mode of its own stays where it was put.</p>
 <p>The <strong>G920</strong> and the <strong>Xbox G923</strong> use a different protocol and run through the generic path, as does the <strong>RS50</strong>.</p>
 <h3 id="fanatec">Fanatec<a class="headerlink" href="#fanatec" title="Permanent link">¶</a></h3>
 <p>Wheel bases: CSL Elite (and PS4 variant), CSL DD, DD Pro, ClubSport DD, ClubSport V2 and V2.5, Podium DD1 and DD2, CSR Elite, Porsche 911 GT3 RS. ClubSport V3, CSL Elite, CSL Loadcell, and CSL LC V2 pedals get pedal rumble.</p>

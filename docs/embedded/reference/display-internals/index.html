@@ -3717,17 +3717,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4506,17 +4495,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4560,7 +4538,7 @@
                 
                   
 <h1 id="display-internals">Display Internals<a class="headerlink" href="#display-internals" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How PadForge Embedded finds a display at the Pi’s HDMI port, takes it, picks a mode, draws its own pages and overlays on it, and shows a PC’s picture below them.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files-and-threads">Files and threads</a></li><li><a href="#finding-a-display">Finding a display</a></li><li><a href="#the-mode">The mode</a></li><li><a href="#the-canvas">The canvas</a></li><li><a href="#the-planes">The planes</a></li><li><a href="#one-change-for-each-refresh">One change for each refresh</a></li><li><a href="#how-a-page-is-painted">How a page is painted</a></li><li><a href="#the-pages-and-their-flow">The pages and their flow</a></li><li><a href="#what-works-the-pages">What works the pages</a></li><li><a href="#the-on-screen-keyboard">The on-screen keyboard</a></li><li><a href="#the-layers">The layers</a></li><li><a href="#the-magnifier">The magnifier</a></li><li><a href="#touch-panels-and-the-place-of-a-finger">Touch panels and the place of a finger</a></li><li><a href="#languages-and-fonts">Languages and fonts</a></li><li><a href="#the-dark-display">The dark display</a></li><li><a href="#when-the-display-is-unplugged">When the display is unplugged</a></li><li><a href="#the-settings-file">The settings file</a></li><li><a href="#log-lines">Log lines</a></li><li><a href="#the-tests">The tests</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How PadForge Embedded finds a display at the Pi’s HDMI port, takes it, picks a mode, draws its own pages and overlays on it, and shows a PC’s picture below them.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files-and-threads">Files and threads</a></li><li><a href="#finding-a-display">Finding a display</a></li><li><a href="#the-mode">The mode</a></li><li><a href="#the-canvas">The canvas</a></li><li><a href="#the-planes">The planes</a></li><li><a href="#one-change-for-each-refresh">One change for each refresh</a></li><li><a href="#how-a-page-is-painted">How a page is painted</a></li><li><a href="#the-pages-and-their-flow">The pages and their flow</a></li><li><a href="#what-works-the-pages">What works the pages</a></li><li><a href="#the-on-screen-keyboard">The on-screen keyboard</a></li><li><a href="#the-layers">The layers</a></li><li><a href="#the-magnifier">The magnifier</a></li><li><a href="#touch-panels-and-the-place-of-a-finger">Touch panels and the place of a finger</a></li><li><a href="#languages-and-fonts">Languages and fonts</a></li><li><a href="#the-dark-display">The dark display</a></li><li><a href="#when-the-display-is-unplugged">When the display is unplugged</a></li><li><a href="#the-settings-file">The settings file</a></li><li><a href="#log-lines">Log lines</a></li><li><a href="#the-tests">The tests</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>For the user-facing side see <a href="../../features/the-display/">The Display</a>. How a PC’s picture reaches the Pi is on <a href="../remote-play-receiver/">Remote Play Receiver</a>, and how it is decoded is on <a href="../video-decoder-internals/">Video Decoder Internals</a>.</p>
 <p>Two parts do the work. <code>libboxscreen.so</code> is a small C library that talks to the kernel: to the display driver through DRM and KMS, and to the decoders. The installer compiles it on the Pi. The rest is C# inside the program that also runs PadForge. No desktop and no window system lies between the program and the display.</p>
 <hr/>
@@ -5369,8 +5347,6 @@
 </table></div>
 <p>Stop the service before <code>play</code>, because <a href="../video-decoder-internals/#trying-the-decoders-by-themselves">two decoders at once can stop the Pi</a>. The word <code>memory</code> picks the writeback connector of the display hardware, which writes into memory what a display would show. <code>tools/<wbr/>libboxscreen/<wbr/>test/<wbr/>edid.py</code> gives an HDMI socket a made-up description through the kernel’s debug interface. <code>tools/<wbr/>libboxscreen/<wbr/>test/<wbr/>try-display.c</code> tries the library alone.</p>
 <hr/>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>Tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. A real TV has not been tried yet. The overlays, all three modes of the magnifier, a made-up touch panel, another resolution and the other socket ran on that Pi with a program in the PC’s place. Nobody has tried a real touch panel, a desktop that holds the display or a Raspberry Pi 5, and joining Wi-Fi at the display has run only on a computer with a made-up setup helper.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../features/the-display/">The Display</a>: what a user sees and sets</li>

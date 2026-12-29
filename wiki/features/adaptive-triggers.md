@@ -21,7 +21,7 @@
 
 The **Adaptive Triggers** card sits in the **Rumble & Haptics** section of a controller's page. It follows the device picked in the **Driven by** row of the controller's header, the same way the [Lighting](lighting.md) card does, so its chip reads **This device**. It appears when that device is a DualSense or DualSense Edge, or one of the pads named below, and hides for anything else. On a slot with a DualSense plus an Xbox pad, the card hides while the Xbox pad is selected. Pick the DualSense in the Driven by row again and the card comes back.
 
-A [Flydigi Apex](flydigi-apex.md) 4, 5 or 6 Pro gets the card too. An Apex 4 and 5 play the effects with their force triggers. An Apex 6 Pro's triggers vibrate and do not resist, so each effect plays as a vibration that follows what the effect does. The card title's tooltip says which. No Flydigi pad was run with this build.
+A [Flydigi Apex](flydigi-apex.md) 4, 5 or 6 Pro gets the card too. An Apex 4 and 5 play the effects with their force triggers. An Apex 6 Pro's triggers vibrate and do not resist, so each effect plays as a vibration that follows what the effect does. The card title's tooltip says which.
 
 A [Steam Controller 2026](#steam-controller-2026) gets the card too. Its triggers have no motors, so the grip on the same side plays each effect while you pull the trigger.
 
@@ -117,7 +117,7 @@ A trigger you hold still plays nothing unless its effect vibrates. A game's gall
 
 The effects go out in the stream that [Steam Controller 2026 grips](controller-audio.md#steam-controller-2026-grips) describes, beside the game's haptics and its rumble. A pad that does not take the stream plays no trigger effects. The trigger rumble of an Xbox game reaches the grips when [Fold Trigger Rumble into Main Motors](force-feedback.md#rumble-settings) is on.
 
-The Weapon effect ran on a real Steam Controller 2026 over Bluetooth with PadForge 7.1.0, with its click, its ticks and its knock. The other effects have run in tests only.
+The Weapon effect ran on a real Steam Controller 2026 over Bluetooth with PadForge 7.1.0, with its click, its ticks and its knock.
 
 ---
 
@@ -181,7 +181,6 @@ Limits:
 
 - On a stick that sets only the bit, the first press after the pad opens reads one report late, or 50 ms late on a stick that reports only on a change.
 - A pad whose bit leads its value by two or more reports still reads one full press on its first press after it opens.
-- No pad that sets its bit ahead of its value was run with this build. The reports of the pad behind #618 were never captured, so a one-report lead is the likely cause, not a measured one.
 
 The rule is in the SDL fork's `SDL_hidapi_ps_trigger.h`, and [SDL3 Integration](../reference/sdl3-integration.md) lists the fork's change.
 

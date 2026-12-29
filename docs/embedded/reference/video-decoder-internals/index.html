@@ -3565,17 +3565,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4040,17 +4029,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4094,7 +4072,7 @@
                 
                   
 <h1 id="video-decoder-internals">Video Decoder Internals<a class="headerlink" href="#video-decoder-internals" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How PadForge Embedded decodes H.264 and HEVC in the Raspberry Pi’s hardware, keeps track of the pictures, and hands them to the display without a copy.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#the-librarys-calls">The library’s calls</a></li><li><a href="#h264">H.264</a></li><li><a href="#hevc">HEVC</a></li><li><a href="#from-the-decoder-to-the-display">From the decoder to the display</a></li><li><a href="#a-change-of-the-pictures-size">A change of the picture’s size</a></li><li><a href="#what-the-hevc-driver-leaves-to-the-program">What the HEVC driver leaves to the program</a></li><li><a href="#errors-and-the-way-back-to-h264">Errors, and the way back to H.264</a></li><li><a href="#measured-numbers">Measured numbers</a></li><li><a href="#trying-the-decoders-by-themselves">Trying the decoders by themselves</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How PadForge Embedded decodes H.264 and HEVC in the Raspberry Pi’s hardware, keeps track of the pictures, and hands them to the display without a copy.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#the-librarys-calls">The library’s calls</a></li><li><a href="#h264">H.264</a></li><li><a href="#hevc">HEVC</a></li><li><a href="#from-the-decoder-to-the-display">From the decoder to the display</a></li><li><a href="#a-change-of-the-pictures-size">A change of the picture’s size</a></li><li><a href="#what-the-hevc-driver-leaves-to-the-program">What the HEVC driver leaves to the program</a></li><li><a href="#errors-and-the-way-back-to-h264">Errors, and the way back to H.264</a></li><li><a href="#measured-numbers">Measured numbers</a></li><li><a href="#trying-the-decoders-by-themselves">Trying the decoders by themselves</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>A PC encodes its screen and streams it. The Pi decodes the stream and shows it on the display at its HDMI port. Linux has one driver for H.264 and one for HEVC. <code>tools/libboxscreen</code> talks to both directly, with no media library in between.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2 3" style='--c2:"H.264";--c3:"HEVC"'>
 <thead>
@@ -4715,8 +4693,6 @@ gcc<span class="w"> </span>-g<span class="w"> </span>-O1<span class="w"> </span>
 </tbody>
 </table></div>
 <p>A saved stream has start codes (Annex B). A name that ends in <code>.hevc</code> marks HEVC, and every other file is read as H.264. On a Pi, stop the service first with <code>sudo systemctl stop padforge-embedded</code>, since it has the display and may have a decoder open. A mistake in <code>hevc.c</code> can stop the kernel, so set a Pi for such tests to restart by itself with <code>sudo sysctl -w kernel.panic_on_oops=1 kernel.panic=10</code>.</p>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>Tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. HEVC and H.264 each came at about 60 pictures a second, and none was lost in the minutes that were measured. The numbers and comparisons above are from saved video. A real TV has not been tried yet, nor has a Raspberry Pi 4 Model B, 5, 500 or 500+.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../remote-play-receiver/">Remote Play Receiver</a>: how a stream is put together, and what else the Pi sends and hears</li>

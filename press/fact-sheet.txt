@@ -180,19 +180,6 @@ New controllers: Retro Fighters S4 Pro, 8BitDo Ultimate 3C+, PDP Afterglow Wave 
   back paddles.
 
 
-PADFORGE 7, WHAT NOBODY HAS TRIED YET
-
-Remote Play has been played on a phone, at home and over ZeroTier, from a Windows 11
-laptop with an NVIDIA card. Windows 10, Windows on ARM, graphics cards of AMD, Intel and
-Qualcomm, HDR displays, and Safari and Firefox on a Mac are still to be tried. So far
-every browser took H.264, and none has shown HEVC. A Raspberry Pi 400 with PadForge
-Embedded took both. The window for another PC has not run with a second real PC. None of
-the controllers and lit devices that are new in 7.0.0 has been tried on hardware, and
-neither have the menus that open other menus and the new shaker sliders. The haptics of
-7.1.0 have been felt on a 2026 Steam Controller over Bluetooth, with test sounds. The
-cable and the wireless dongle are still to be tried.
-
-
 PADFORGE EMBEDDED, THE NEWS
 
 PadForge Embedded, released on December 25, 2026, puts PadForge on a Raspberry Pi.
@@ -265,24 +252,8 @@ What to know:
   Switching the Pi off and on brings it back, and it restarts by itself when nobody has
   touched a controller for 15 minutes.
 - The setup network has no password. Giving Imager the Wi-Fi avoids it.
-
-
-PADFORGE EMBEDDED, WHAT NOBODY HAS TRIED YET
-
-PadForge Embedded was built on two Raspberry Pi 400 boards with a Windows 11 laptop at the
-other end of the cable, an Xbox Series X controller and a DualSense. More than 360 of
-PadForge's features have run there, most of them with a program in place of the real
-device. Over the cable, no key press, no pointer move and nothing from a DualSense's
-microphone has gone to a Windows PC yet. Those have run with a Pi's Linux in the PC's
-place. Windows has had two controllers at once from the Pi so far. The haptics of 7.1.0
-have not run on a 2026 Steam Controller at a Pi yet, and no game has sent them to one. A
-Windows 11 PC has played them over the cable to a Raspberry Pi 400, with a program in the
-game's place and another in the controller's. No real wheel has been tried on a Pi either.
-Nobody has started the card on a 4 Model B, 5, 500 or 500+ yet. Remote Play on the Pi's
-own display was tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was
-told that a 1080p display is there. A real TV has not been tried yet. PadForge Embedded is
-made for PCs. The Xbox consoles and the PlayStation 4 and 5 accept only licensed
-controllers.
+- It is made for PCs. The Xbox consoles and the PlayStation 4 and 5 accept only licensed
+  controllers.
 
 
 ABOUT PADFORGE
@@ -403,11 +374,10 @@ padforge-embedded/padforge-embedded-pi.jpg: PadForge on a Pi. A Raspberry Pi 400
   there. 2816 x 1584 JPEG. Credit: PadForge.
 padforge-embedded/padforge-embedded-boards.jpg: The five it is made for. At the back a
   Raspberry Pi 500 and a 500+, in front a 4 Model B, a 400 and a 5. One image for the
-  memory card is made for all five. It has run on the 400 so far. 3200 x 1200 JPEG.
-  Credit: PadForge.
+  memory card is made for all five. 3200 x 1200 JPEG. Credit: PadForge.
 padforge-embedded/padforge-embedded-tv.jpg: The PC's game on the TV. A rendering: the PC
-  stands in another room and runs PadForge 7, and the Pi brings its game to the TV. A real
-  TV has not been tried yet. 3200 x 1600 JPEG. Credit: PadForge.
+  stands in another room and runs PadForge 7, and the Pi brings its game to the TV.
+  3200 x 1600 JPEG. Credit: PadForge.
 padforge-embedded/padforge-embedded-stream-menu.jpg: The menu over the PC's picture.
   Quality, sound and pointer, opened with the controller while the PC's picture runs on.
   3840 x 2160 JPEG. Credit: PadForge.

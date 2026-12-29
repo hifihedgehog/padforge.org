@@ -108,10 +108,6 @@ Two limits:
 - The cues belong to the modes of a stick, to **Motion Lean** on a stick, the mouse or the scroll wheel, and to [mouse steering](../features/mouse-steering.md) on every row. **Gyro Tilt** plays none.
 - A trigger that has an effect of its own on the [Adaptive Triggers](../features/adaptive-triggers.md) card, or one from a game, keeps that effect.
 
-## What has been tried
-
-Every setting on this page has run on a Raspberry Pi with a stand-in, a program that sends what a controller is documented to send. Steering on a Keyboard + Mouse controller has not run on a Pi yet, and neither have the cues there and on Nintendo and Extended controllers. No real controller has steered with any of it, and no real DualSense has played the cues.
-
 ## Related pages
 
 - [Stick Deadzones](../features/stick-deadzones.md): the other settings of a stick's card.

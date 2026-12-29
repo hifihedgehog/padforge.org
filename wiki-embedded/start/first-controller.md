@@ -92,10 +92,6 @@ You can close the browser now. The Pi goes on without it, and it brings the cont
 
 ---
 
-## What has been tried
-
-A Raspberry Pi 400 has given a laptop with Windows 11 a virtual controller of every type but VR. Test programs read them there. No game has been among those programs yet.
-
 ---
 
 ## Related pages

@@ -277,10 +277,6 @@ Each stays for the **Duration** that is set under **Extras**, **Overlays**: 1 to
 
 ---
 
-## What has been tried
-
-Making, loading, saving and importing profiles has run on a Raspberry Pi 400. Shortcuts, a profile's own polling rate and the macro step have run there with a stand-in, a program that sends what a real controller sends. The line on the display was drawn over a test picture, and nobody has seen it on a real display yet.
-
 ## Related pages
 
 - [Controller Slots](../features/controller-slots.md): the virtual controllers that a profile holds.

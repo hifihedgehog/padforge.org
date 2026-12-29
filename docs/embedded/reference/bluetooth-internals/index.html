@@ -3344,17 +3344,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4074,17 +4063,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4128,7 +4106,7 @@
                 
                   
 <h1 id="bluetooth-internals">Bluetooth Internals<a class="headerlink" href="#bluetooth-internals" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How a wireless controller gets into PadForge on the Pi: what is changed in BlueZ, what each family of the pairing window does, the reader for Bluetooth LE, and the rule for controllers that nobody paired.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#two-ways-in">Two ways in</a></li><li><a href="#what-is-changed-in-bluez">What is changed in BlueZ</a></li><li><a href="#bluez-and-padforge">BlueZ and PadForge</a></li><li><a href="#the-families-of-the-window">The families of the window</a></li><li><a href="#the-reader-for-bluetooth-le">The reader for Bluetooth LE</a></li><li><a href="#controllers-that-connect-by-themselves">Controllers that connect by themselves</a></li><li><a href="#coming-back-and-ending-a-link">Coming back, and ending a link</a></li><li><a href="#in-the-log">In the log</a></li><li><a href="#trying-it-without-a-radio">Trying it without a radio</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How a wireless controller gets into PadForge on the Pi: what is changed in BlueZ, what each family of the pairing window does, the reader for Bluetooth LE, and the rule for controllers that nobody paired.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#two-ways-in">Two ways in</a></li><li><a href="#what-is-changed-in-bluez">What is changed in BlueZ</a></li><li><a href="#bluez-and-padforge">BlueZ and PadForge</a></li><li><a href="#the-families-of-the-window">The families of the window</a></li><li><a href="#the-reader-for-bluetooth-le">The reader for Bluetooth LE</a></li><li><a href="#controllers-that-connect-by-themselves">Controllers that connect by themselves</a></li><li><a href="#coming-back-and-ending-a-link">Coming back, and ending a link</a></li><li><a href="#in-the-log">In the log</a></li><li><a href="#trying-it-without-a-radio">Trying it without a radio</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>Paths are written as on <a href="../input-path/">Input Path</a>: <code>PadForge.App/</code> is in PadForge’s repository, <code>src/</code> is in the fork of SDL, and everything else is in this one.</p>
 <h2 id="two-ways-in">Two ways in<a class="headerlink" href="#two-ways-in" title="Permanent link">¶</a></h2>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="2 3" style='--c2:"HID over Bluetooth";--c3:"A service of the maker’s own"'>
@@ -4508,8 +4486,6 @@
 <li><code>CoreCheck --link</code> creates controllers through <code>/dev/uhid</code> and lets them sit idle, charge and play sound. It also runs the macro step and reads the <strong>Firmware</strong> line of a Low Energy controller. After each case it prints what BlueZ was asked. It needs to run as <code>root</code>.</li>
 </ul>
 <p><a href="../build-and-publish/#the-programs-own-checks">Build and Publish</a> shows how to start the first one.</p>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>A real DualSense was paired in the window on a real Pi and drove a virtual controller over Bluetooth. A stand-in for a Wii Remote, a program that sends what the real one is documented to send, was paired by SYNC, but its connection fell silent within five seconds. Every kind of controller that the reader takes was run as a stand-in, and no real controller has held a link with the Pi over Bluetooth LE. No DualShock 3, Navigation controller or Move has connected over Bluetooth.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../guides/bluetooth/">Pair over Bluetooth</a>: the same window from the side of the person who uses it.</li>

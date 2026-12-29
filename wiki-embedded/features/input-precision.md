@@ -177,10 +177,6 @@ Rumble comes back the other way. PadForge looks for it every 8 ms and passes it 
 
 A PC's picture has a longer way, and [Remote Play](remote-play.md#delay) describes it.
 
-## What has been tried
-
-On a Raspberry Pi 400, PadForge picked **Responsive** and held 1,000 passes a second with its Test Controller, or 993 to 999 while the Pi also decoded a video as it does for Remote Play. Set to 8,000 with four controllers, it reached about 5,000. A Windows 11 computer got about 250 reports a second from DualSense (PS5): Full. The other rates and times on this page come from the program's code, and nobody has measured the whole way from a button to the game.
-
 ## Related pages
 
 - [Settings](settings.md#polling-rate): the levels of the polling rate, and the rest of the Input Engine card.

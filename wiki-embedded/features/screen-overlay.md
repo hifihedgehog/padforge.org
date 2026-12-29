@@ -111,10 +111,6 @@ When the engine stops, the overlays close. The stopwatch keeps its time then, an
 
 ---
 
-## What has been tried
-
-A Raspberry Pi 400 has drawn one overlay with a clock over the picture of a test program that stood in for a PC, and a macro turned it on and off. Its HDMI port was told that a display is there. Everything else that an overlay can show has been drawn on a computer only. Nobody has seen an overlay on a real display yet.
-
 ## Related pages
 
 - [Overlays](overlays.md#where-they-show): all the things that PadForge draws on the Pi's display, compared.

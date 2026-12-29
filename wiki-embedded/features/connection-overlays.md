@@ -93,10 +93,6 @@ The [Screen Overlay](screen-overlay.md) and the [keyboard screens](keyboard-scre
 
 ---
 
-## What has been tried
-
-A Raspberry Pi 400 whose HDMI port was told that a display is there has drawn the lines for a controller and a keyboard that dropped out and came back, over the picture of a program that stood in for a PC. Nobody has seen them on a real display. The line for an unmapped device and the count of three drops have not come up on a Pi. A device's connection as a value has fired macros there with made-up devices.
-
 ## Related pages
 
 - [Overlays](overlays.md): the other lines and the open menu.

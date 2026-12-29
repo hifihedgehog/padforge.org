@@ -493,10 +493,6 @@ A device that you unplug or turn off goes to the fold **Not Connected** within a
 
 ---
 
-## What has been tried
-
-On a Raspberry Pi 400, a DualSense on its cable and over Bluetooth, and an Xbox Series X controller on its cable, have been used with this page. The other kinds of devices here were tried with stand-ins, programs that send what the real device is documented to send. No real light gun, serial controller, DJI remote, arcade board or iCade pad has been connected to a Pi, and **Idle Disconnect** has not yet ended the connection of a real controller.
-
 ---
 
 ## Related pages

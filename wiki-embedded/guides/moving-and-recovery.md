@@ -175,10 +175,6 @@ If you only lent the Pi to somebody, press **New Code** in **Settings** when it 
 
 ---
 
-## What has been tried
-
-Two Raspberry Pi 400s have been taken to another network with a phone, and the settings of one have moved to a newly written card by copying its files. Nobody has pressed the six buttons on a real Pi yet, or read the code from a real display.
-
 ## Related pages
 
 - [Network](../features/network.md): the Pi's address, and which networks it can join.

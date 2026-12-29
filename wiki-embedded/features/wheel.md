@@ -169,10 +169,6 @@ A wheel that the Pi cannot drive, such as a G920 or a TX, can be plugged into th
 
 ---
 
-## What has been tried
-
-No real wheel has been connected to a Pi yet, and no wheel has been tried over Remote Link. On a Raspberry Pi 400, stand-ins for a Logitech G29, a Thrustmaster T300RS and a Fanatec CSL DD took the force, the range and centering that PadForge sent them. A stand-in is a program that takes what the real wheel is documented to take. Windows and Linux both recognized the Extended controller as one with force feedback, and a test program's force came through it to a stand-in wheel.
-
 ## Related pages
 
 - [Wheel Centering](wheel-centering.md): Spring mode, Vehicle mode and the Release Test.

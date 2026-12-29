@@ -289,10 +289,6 @@ An update writes the units again, so a change in one of these files is lost. `su
 
 ---
 
-## What has been tried
-
-These units run on Raspberry Pi 400s and have run on no other board. On one of them a keyboard made by software pressed Ctrl+Alt+Delete twelve times within a second, and the Pi ran on. A copy of the redirect on another port got 300 connections at once from one address, answered 34, and stayed open while systemd closed the others. Nobody has pressed the power button of a Raspberry Pi 5 with these settings.
-
 ---
 
 ## Related pages

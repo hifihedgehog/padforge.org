@@ -2193,17 +2193,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3874,17 +3863,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3928,7 +3906,7 @@
                 
                   
 <h1 id="motion-server">Motion Server<a class="headerlink" href="#motion-server" title="Permanent link">¶</a></h1>
-<p class="pf-lede">Sends the gyro and accelerometer of your controllers over the network to an emulator that reads a Cemuhook motion source, also called DSU. Dolphin and Cemu are two of them.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#turn-it-on">Turn it on</a></li><li><a href="#the-address-for-the-emulator">The address for the emulator</a></li><li><a href="#set-up-the-emulator">Set up the emulator</a></li><li><a href="#which-controllers-it-sends">Which controllers it sends</a></li><li><a href="#what-it-sends-and-what-it-leaves-out">What it sends and what it leaves out</a></li><li><a href="#the-port">The port</a></li><li><a href="#if-the-emulator-gets-nothing">If the emulator gets nothing</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">Sends the gyro and accelerometer of your controllers over the network to an emulator that reads a Cemuhook motion source, also called DSU. Dolphin and Cemu are two of them.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#turn-it-on">Turn it on</a></li><li><a href="#the-address-for-the-emulator">The address for the emulator</a></li><li><a href="#set-up-the-emulator">Set up the emulator</a></li><li><a href="#which-controllers-it-sends">Which controllers it sends</a></li><li><a href="#what-it-sends-and-what-it-leaves-out">What it sends and what it leaves out</a></li><li><a href="#the-port">The port</a></li><li><a href="#if-the-emulator-gets-nothing">If the emulator gets nothing</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <figure class="pf-figure pf-figure--window" style="--ratio: 1.6000; --most: 1152px; --shot: 2880"><a aria-label="Open the picture: The Motion Server page under Extras. Its switch is on, the card reads Listening on port 26760 and names the address for the emulator, and More is open with the port" class="pf-zoom" href="../../images/motion-server-page.webp"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../../images/motion-server-page-800.avif 800w, ../../images/motion-server-page-1600.avif 1600w" type="image/avif"/><img alt="" decoding="async" height="1800" src="../../images/motion-server-page.webp" width="2880"/></picture></a><figcaption>The Motion Server page under Extras. Its switch is on, the card reads Listening on port 26760 and names the address for the emulator, and More is open with the port</figcaption></figure>
 <p>An Xbox virtual controller carries no motion, so a game behind it gets none. An emulator can read the motion from the Pi instead: buttons and sticks come over the USB cable as before, and the gyro comes over the network.</p>
 <p>You do not need this when your computer has a PlayStation or Nintendo virtual controller and the emulator reads that controller’s own motion. <a href="../../guides/gyro/">Gyro</a> covers that way.</p>
@@ -4063,8 +4041,6 @@
 <li>Turn the controller and watch the <strong>Gyro</strong> card on <strong>Motion &amp; Touch</strong>. If nothing moves there, the Pi gets no motion from it.</li>
 <li>Some routers keep Wi-Fi devices apart from each other, above all on a guest network. Put both on the main network.</li>
 </ul>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>A test program on another computer has read a Pi’s Motion Server over the network with the requests that Dolphin sends, all four places and without a damaged packet. The motion in it came from stand-ins for controllers. No emulator has been tried yet.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../guides/gyro/">Gyro</a>: calibration, sensitivity, and motion that goes over the USB cable</li>

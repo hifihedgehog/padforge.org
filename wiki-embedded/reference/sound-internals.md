@@ -292,10 +292,6 @@ Lines that come all the time stay [out of the journal](logs-and-diagnostics.md#w
 | `PERSONA haptics slot=0 ONSET ...` | A game has begun to play haptics |
 | `BTAUDIO guid=...` | The sound that goes to a DualSense over Bluetooth. One line every second |
 
-## What has been tried
-
-Remote Play's sound from a Windows 11 PC was recorded on a Raspberry Pi 400 whose HDMI port was told that a display is there. It came in stereo without a gap. Most other paths have run on that Pi against stand-ins alone: a Linux system in the computer's place, programs that answer as the controllers do, and the kernel's loopback card. A Windows 11 PC has played haptics to that Pi over the cable, and no other sound from one has been checked. Nobody has heard a Pi on a real controller, display or amplifier, and nobody has spoken into a real microphone. The stream to a Steam Controller 2026 works on a real one over Bluetooth with PadForge 7.1.0 for Windows. With PadForge Embedded it has run against a program that answers as the controller does: on a cable at the Pi, on a cable and on the dongle at a PC with Linux. Over Bluetooth it has not been tried there yet. The sound of a DualShock 4 on USB has not been tried in any form, and neither has sound between two machines over Remote Link.
-
 ## Related pages
 
 - [USB Bridge Internals](usb-bridge-internals.md): how sound packets come off the cable

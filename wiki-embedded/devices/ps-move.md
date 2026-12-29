@@ -48,10 +48,6 @@ A Navigation controller that is paired with the PC gets to the Pi the same way, 
 
 ---
 
-## What has been tried
-
-No Move wand and no Navigation controller has been on a Pi yet, and the Navigation controller has not been tried with a stand-in either. A stand-in is a program that sends what the real controller is documented to send.
-
 ---
 
 ## Related pages

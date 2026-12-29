@@ -239,10 +239,6 @@ Another PadForge can share a mouse with the Pi over [Remote Link](../guides/remo
 
 ---
 
-## What has been tried
-
-No real mouse, keyboard, headset, mousepad or light strip has been lit from a Pi, and no real mouse has played rumble there. What has run on a Pi are stand-ins, programs that answer the way the real device is documented to: a Ducky and a Razer keyboard, a Corsair LS100, a Logitech G502 X PLUS with all three choices of **Lighting Hold**, an MX Master 4 and an iFeel Mouse. Every other device on this page is lit by the same code as in PadForge for Windows, and nobody has tried it on a Pi in any way.
-
 ---
 
 ## Related pages

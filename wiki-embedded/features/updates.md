@@ -157,10 +157,6 @@ sudo cat /var/lib/padforge-embedded-update/last-install.log
 
 ---
 
-## What has been tried
-
-Two updates have gone through on a Raspberry Pi 400, both from an address made for the test and none from GitHub yet. With the download over Wi-Fi, one took a little more than two minutes. A damaged file was refused. An installation that was cut off and begun again by itself has worked on a PC with Debian. Nobody has pulled the plug of a Pi during an update, gone back to an older version, or brought a new Linux kernel to the card.
-
 ---
 
 ## Related pages

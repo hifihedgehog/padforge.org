@@ -277,12 +277,6 @@ A [shared profile](../guides/profiles.md) carries the packages its macros use. I
 
 ---
 
-## What has been tried
-
-The computer's sound, the mirror, macro sounds, haptics, the jack and the three sound lines have run on a Raspberry Pi 400 with stand-ins, programs that send and take what the real controllers are documented to. A Linux system stood in for the computer. A Windows 11 PC has played haptics to the Pi over the cable, and no other sound from one has been checked. Nobody has heard a Pi on a real controller, a display or a real sound card. The sound of a DualShock 4 on USB has not been tried at all.
-
-The haptics work on a real Steam Controller 2026 over Bluetooth with PadForge 7.1.0 for Windows, each channel in its own grip. At a Raspberry Pi they have run with a stand-in for the controller on its cable, and not over Bluetooth yet.
-
 ---
 
 ## Related pages

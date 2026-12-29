@@ -95,10 +95,6 @@ PadForge says why:
 
 ---
 
-## What has been tried
-
-The Test Controller and Replay ran on a Raspberry Pi 400. The recording that Replay played there held the Test Controller. Nobody has played back a recording of a real controller on a Pi yet.
-
 ---
 
 ## Related pages

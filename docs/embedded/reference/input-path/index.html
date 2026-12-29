@@ -3351,17 +3351,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4164,17 +4153,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4218,7 +4196,7 @@
                 
                   
 <h1 id="input-path">Input Path<a class="headerlink" href="#input-path" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How a device at the Pi becomes a row on the Devices page and values in PadForge’s loop: which kernel drivers stay away, what SDL reads and through which node, how a new device is noticed, how often all of them are read, and what happens when one drops out.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-stations">The stations</a></li><li><a href="#kernel-drivers-that-stay-away">Kernel drivers that stay away</a></li><li><a href="#who-may-open-which-node">Who may open which node</a></li><li><a href="#sdl-on-the-pi">SDL on the Pi</a></li><li><a href="#how-sdl-knows-the-buttons">How SDL knows the buttons</a></li><li><a href="#keyboards-mice-and-touchpads">Keyboards, mice and touchpads</a></li><li><a href="#how-a-new-device-is-noticed">How a new device is noticed</a></li><li><a href="#which-row-a-device-gets">Which row a device gets</a></li><li><a href="#the-loop">The loop</a></li><li><a href="#when-a-device-drops-out">When a device drops out</a></li><li><a href="#what-the-pi-leaves-alone">What the Pi leaves alone</a></li><li><a href="#in-the-log">In the log</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How a device at the Pi becomes a row on the Devices page and values in PadForge’s loop: which kernel drivers stay away, what SDL reads and through which node, how a new device is noticed, how often all of them are read, and what happens when one drops out.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-stations">The stations</a></li><li><a href="#kernel-drivers-that-stay-away">Kernel drivers that stay away</a></li><li><a href="#who-may-open-which-node">Who may open which node</a></li><li><a href="#sdl-on-the-pi">SDL on the Pi</a></li><li><a href="#how-sdl-knows-the-buttons">How SDL knows the buttons</a></li><li><a href="#keyboards-mice-and-touchpads">Keyboards, mice and touchpads</a></li><li><a href="#how-a-new-device-is-noticed">How a new device is noticed</a></li><li><a href="#which-row-a-device-gets">Which row a device gets</a></li><li><a href="#the-loop">The loop</a></li><li><a href="#when-a-device-drops-out">When a device drops out</a></li><li><a href="#what-the-pi-leaves-alone">What the Pi leaves alone</a></li><li><a href="#in-the-log">In the log</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>The input loop, the search for devices and the rows on <strong>Devices</strong> are PadForge’s own code, the same as on Windows. What lies below them is the Pi’s. Linux has to hand a controller over without writing to it. SDL is a Linux build of PadForge’s fork with a layer in front of it. PadForge’s calls to Windows are answered by a library that asks the Linux kernel instead.</p>
 <p>A path begins at the root of the repository. One that begins with <code>PadForge.App/</code> or <code>PadForge.Engine/</code> is in PadForge’s repository. One that begins with <code>src/</code> is in PadForge’s fork of SDL, at commit <code>7bd9f13988</code>.</p>
 <h2 id="the-stations">The stations<a class="headerlink" href="#the-stations" title="Permanent link">¶</a></h2>
@@ -4717,8 +4695,6 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>A real DualSense has driven a virtual controller on a real Pi, on its cable and over Bluetooth. A real Xbox Series X controller was read there through the kernel’s <code>xpad</code>, and rumble from the computer reached it. SDL’s own driver for that controller, and most other devices named here, were tried with stand-ins, programs that send what the real device is documented to send. The pick of the polling rate has run on a Pi as well. Nobody has tried the GameCube adapter, the Switch 2 controllers on a cable, the Xbox 360 Big Button receiver or the train controllers in any form.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../device-readers/">Device Readers</a>: the readers in front of SDL and beside it, device by device.</li>

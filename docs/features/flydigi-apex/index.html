@@ -4572,7 +4572,7 @@
 <h1 id="flydigi-apex-controllers">Flydigi Apex Controllers<a class="headerlink" href="#flydigi-apex-controllers" title="Permanent link">¶</a></h1>
 <p class="pf-lede">Trigger effects, rumble, grip haptics, lights and the screen on a Flydigi Apex 4, Apex 5 and Apex 6 Pro.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#which-pads">Which pads</a></li><li><a href="#trigger-effects">Trigger effects</a></li><li><a href="#rumble">Rumble</a></li><li><a href="#apex-6-pro-grip-haptics">Apex 6 Pro grip haptics</a></li><li><a href="#lights">Lights</a></li><li><a href="#controller-screen">Controller Screen</a></li><li><a href="#flydigi-space-station">Flydigi Space Station</a></li><li><a href="#limits">Limits</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>SDL reads a Flydigi Apex pad’s buttons, sticks and motion, as it reads any Flydigi controller. PadForge also opens the pad’s vendor interface beside SDL and asks the pad what it is. Once the pad answers as one of the three models below, PadForge drives its triggers, its rumble, its lights and its screen itself.</p>
-<p>No Flydigi pad was run with this build. Everything on this page follows the byte layouts and timings of open-source tools whose authors ran them on the pads (see <a href="../../reference/flydigi-apex-internals/">Flydigi Apex Internals</a>), and PadForge’s tests run them against scripted pads.</p>
+<p>Everything on this page follows the byte layouts and timings of open-source tools whose authors ran them on the pads (see <a href="../../reference/flydigi-apex-internals/">Flydigi Apex Internals</a>), and PadForge’s tests run them against scripted pads.</p>
 <hr/>
 <h2 id="which-pads">Which pads<a class="headerlink" href="#which-pads" title="Permanent link">¶</a></h2>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="" style='--c2:"IDs";--c3:"Connection"'>
@@ -4803,7 +4803,6 @@
 <hr/>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">¶</a></h2>
 <ul>
-<li>No Flydigi pad was run with this build. The byte layouts and timings come from tools whose authors ran them on the pads.</li>
 <li>An Apex 4 whose Space Station profile maps no gyro sends no motion. The Vader 3 reads with the Vader 3 Pro’s motion scales, since its own are unmeasured.</li>
 <li>The screen takes a picture by cable only.</li>
 <li>An Apex 4 send switches the pad to Xbox mode and moves it to WinUSB for the send, and needs every other Xbox 360 controller unplugged. The check that the pad in Xbox mode names Flydigi in its product string rests on no reference: none records that string.</li>

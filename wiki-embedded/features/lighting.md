@@ -324,10 +324,6 @@ The names belong to the model. Every keyboard of that model on the Pi takes them
 
 ---
 
-## What has been tried
-
-A real DualSense plugged into a Pi has received what a program on a computer wrote to the virtual DualSense, but nobody has looked at its lights. Everything else on this page has run on a Pi with stand-ins only, programs that send and take what the real device is documented to: a DualSense, a cabled Xbox controller, a Flydigi Apex, a keyboard with a light under each key and a Corsair LS100. The audio modes have not run over a real cable to a computer, and nobody has tried the Home button light of a Steam or Switch controller, or picked and named key lights from a keyboard at the Pi. No real mouse, keyboard or light strip has been lit from a Pi yet.
-
 ---
 
 ## Related pages

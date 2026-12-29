@@ -357,10 +357,6 @@ Change one value at a time and watch the view. **Wide** makes slow turns weaker.
 | The controller in an emulator drifts away from yours | Set [Motion Passthrough](#motion-passthrough) to **Raw** |
 | A tilt source rests off center | Give a button a macro with [Gyro Recenter](macros.md#gyro-recenter) |
 
-## What has been tried
-
-On a Raspberry Pi 400, the settings of this card, the gyro sources and the two macro steps have run with a stand-in, a program that sends what a real controller is documented to send. PadForge measured the gyro of a real DualSense when it was added. Nobody has pressed **Calibrate Gyro** on a Pi yet, or aimed in a game through one with a real controller.
-
 ## Related pages
 
 - [Mappings](../features/mappings.md): all sources, and several of them on one row

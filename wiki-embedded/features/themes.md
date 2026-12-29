@@ -205,10 +205,6 @@ PadForge works out all its other colors from your four. If one of them would be 
 
 ---
 
-## What has been tried
-
-The gallery, the builder and a game's look have run on a Raspberry Pi 400. Nobody has added a theme from a PC there yet, and nobody has seen a theme on a real display.
-
 ## Related pages
 
 - [Settings](settings.md): the other cards and rows of the page.

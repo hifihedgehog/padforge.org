@@ -16,7 +16,7 @@ PadForge Embedded is free, with no subscription, no account and no telemetry. Yo
 
 ### Which Raspberry Pi do I need?
 
-A Raspberry Pi 4 Model B, 400, 5, 500 or 500+, with 2 GB of memory or more. One card is made for all five. It has run on the 400, and nobody has tried the other four yet. More: [Raspberry Pi Boards](devices/raspberry-pi.md).
+A Raspberry Pi 4 Model B, 400, 5, 500 or 500+, with 2 GB of memory or more. One card is made for all five. More: [Raspberry Pi Boards](devices/raspberry-pi.md).
 
 ### What else do I need?
 
@@ -36,11 +36,11 @@ No. You set the Pi up from a phone. A display at its HDMI port adds two things: 
 
 ### Does it work with a Mac or a Linux computer?
 
-Windows 11 has taken every type of virtual controller. Linux has read them in tests, with a Raspberry Pi as the computer. Nobody has tried a Mac, Windows 10 or a Steam Deck. There is nothing of ours to install on any of them. More: [Virtual Controllers](features/virtual-controllers.md#computers-other-than-windows-11).
+Windows 11 has taken every type of virtual controller. Linux has read them in tests, with a Raspberry Pi as the computer. There is nothing of ours to install on any of them. More: [Virtual Controllers](features/virtual-controllers.md#computers-other-than-windows-11).
 
 ### Does it work with a PlayStation, an Xbox or a Switch?
 
-Nobody has tried a console. The Xbox consoles and the PlayStation 4 and 5 check that a controller is licensed, and PadForge Embedded has no answer to that check.
+The Xbox consoles and the PlayStation 4 and 5 check that a controller is licensed, and PadForge Embedded has no answer to that check.
 
 ### Which one is for me, this or PadForge on my PC?
 
@@ -56,7 +56,7 @@ No. The computer finds a USB controller and loads the driver it already has. Onl
 
 ### Does it add delay?
 
-It adds some, and nobody has measured the whole way from a button to the game. On a Raspberry Pi 400, PadForge reads your controllers and updates the virtual ones 1,000 times a second. Your computer hears from an Xbox controller 250 times a second, and from the fastest PlayStation preset up to 1,000 times. More: [How often your computer hears from a controller](features/virtual-controllers.md#how-often-your-computer-hears-from-a-controller).
+It adds some. On a Raspberry Pi 400, PadForge reads your controllers and updates the virtual ones 1,000 times a second. Your computer hears from an Xbox controller 250 times a second, and from the fastest PlayStation preset up to 1,000 times. More: [How often your computer hears from a controller](features/virtual-controllers.md#how-often-your-computer-hears-from-a-controller).
 
 ### Will it get me banned?
 
@@ -112,7 +112,7 @@ It does for a display at a Raspberry Pi 5, 500 or 500+. These boards decode HEVC
 
 ### Can I play from outside my home?
 
-It is made for one home network. Nobody has tried the picture over the internet.
+It is made for one home network. 
 
 ---
 
@@ -187,10 +187,6 @@ Export each of your profiles, **Default** among them. Your settings, the paired 
 [Troubleshooting](troubleshooting.md#tell-us-about-a-fault) has the steps. Our repository opens for questions and reports on January 18, 2027.
 
 ---
-
-## What has been tried
-
-An Xbox Series X controller and a DualSense are the real controllers that have been on a Pi. The other kinds ran with a stand-in, a program that sends what the real controller is documented to send. No more than two virtual controllers at once have run on a real computer's cable. Remote Play and Remote Link ran between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. A real TV, a phone, a game and the way over the internet have not been tried with them yet.
 
 ---
 

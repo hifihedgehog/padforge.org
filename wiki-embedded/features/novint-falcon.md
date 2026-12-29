@@ -130,9 +130,7 @@ Over [Remote Link](../guides/remote-link.md), a Falcon at the Pi can drive a vir
 
 ---
 
-## What has been tried
-
-Nobody has used a real Falcon with a Pi yet, and Force Dimension's own library has not run on one. On a Raspberry Pi 400 a program that answers like that library stood in for both. Its handle, its buttons and **Calibrate Reach** worked, and it took forces of up to 7.8 N. For your first try with a real one, set **Force Limit** to 1 or 2 N.
+For your first try with a Falcon, set **Force Limit** to 1 or 2 N.
 
 ## Related pages
 

@@ -4682,7 +4682,7 @@
 <p>Buttons are written every poll, pressed or not, so a released key produces its falling edge.</p>
 <hr/>
 <h2 id="residual">Residual<a class="headerlink" href="#residual" title="Permanent link">¶</a></h2>
-<p>No Logitech hardware or software is on the bench, so the library loading and calling back is unverified. The wire format is grounded in the SDK header, and the library search and teardown in Mumble’s implementation.</p>
+<p>The wire format is grounded in the SDK header, and the library search and teardown in Mumble’s implementation.</p>
 <p>Test coverage is uneven. The decode, the button map and the pulse have real behavioral tests. The resync has only a wiring assertion that reads <code>LogitechGKeysDevice.cs</code> and checks the call is present, because the path needs a live source in the <code>Running</code> state and the test seam cannot supply one.</p>
 <hr/>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>

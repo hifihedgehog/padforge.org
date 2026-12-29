@@ -398,10 +398,6 @@ The line below **No Picture** says which of these it is:
 - The Pi can watch a PC. A PC cannot watch the Pi.
 - If you installed PadForge Embedded on a system with a desktop, the desktop keeps the display, and PadForge shows nothing on it until [you change that](the-display.md#leave-the-display-to-something-else).
 
-## What has been tried
-
-Tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. The picture came as HEVC and as H.264 at about 60 pictures a second with stereo sound, and a browser on a computer showed it in H.264 at the same time. The controller was a program that sends what an Xbox Series X controller sends, and the mouse and the keys came from that browser. A real TV, a touch screen, a phone, a real controller, a game, a Raspberry Pi 5 and a picture over the internet have not been tried yet.
-
 ## Related pages
 
 - [Play your PC on a TV](../guides/play-on-a-tv.md): the first time, step by step.

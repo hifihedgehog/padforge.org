@@ -170,10 +170,6 @@ The Pi cannot wake a PC that sleeps. While somebody watches, PadForge keeps the 
 
 [What the messages mean](../features/remote-play.md#what-the-messages-mean) has every message that the TV can show.
 
-## What has been tried
-
-Tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. The two were linked, and the picture came at about 60 pictures a second with its sound. A program that sends what an Xbox Series X controller sends was the controller. Nobody has followed these steps with a real TV, a real controller and a game yet.
-
 ## Related pages
 
 - [Remote Play](../features/remote-play.md): every setting, touch and mouse, HEVC and the network.

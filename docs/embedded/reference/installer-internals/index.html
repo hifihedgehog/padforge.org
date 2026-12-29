@@ -3781,17 +3781,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4072,17 +4061,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4126,7 +4104,7 @@
                 
                   
 <h1 id="installer-internals">Installer Internals<a class="headerlink" href="#installer-internals" title="Permanent link">¶</a></h1>
-<p class="pf-lede">What <code>install.sh</code> does step by step, in the card’s image, on a system of your own and at each update, and which files it puts where.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-package">The package</a></li><li><a href="#options-and-refusals">Options and refusals</a></li><li><a href="#the-steps">The steps</a></li><li><a href="#files-in-the-system">Files in the system</a></li><li><a href="#what-an-update-keeps">What an update keeps</a></li><li><a href="#when-you-change-the-installer">When you change the installer</a></li><li><a href="#taking-it-off">Taking it off</a></li><li><a href="#the-tests">The tests</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">What <code>install.sh</code> does step by step, in the card’s image, on a system of your own and at each update, and which files it puts where.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-package">The package</a></li><li><a href="#options-and-refusals">Options and refusals</a></li><li><a href="#the-steps">The steps</a></li><li><a href="#files-in-the-system">Files in the system</a></li><li><a href="#what-an-update-keeps">What an update keeps</a></li><li><a href="#when-you-change-the-installer">When you change the installer</a></li><li><a href="#taking-it-off">Taking it off</a></li><li><a href="#the-tests">The tests</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>One shell script puts PadForge Embedded on a system. It runs on three occasions:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="3" style='--c2:"Who starts it";--c3:"What is special"'>
 <thead>
@@ -4563,8 +4541,6 @@ install.sh: installed into this root. PadForge Embedded starts at its first boot
 <p>The image build is a run of the installer too, and GitHub builds an image for each push to <code>v7-dev</code>. The build <a href="../card-image-internals/#what-stops-a-build">stops</a> when the script fails or leaves out the setup helper. It does not stop when a kernel gets no Raw Gadget for want of its headers. The two lines in <a href="#4-raw-gadget">step 4</a> are then in the build’s log.</p>
 <p>Two more are in <code>tools/box-install</code>. <code>test_update_helper.py</code> cuts the part for the Wi-Fi, Bluetooth and SSH packages out of the script and runs it with a stand-in for <code>apt</code>. <code>keyboard-keys-test.py</code> runs on a Pi. It adds a keyboard that exists only in software and checks that Ctrl+Alt+Delete and the other special keys do nothing there.</p>
 <hr/>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>This script has put one build after another onto Raspberry Pi 400s, each over the one before. In a bare Debian 13 with Raspberry Pi’s two 64-bit kernels, DKMS built the module for both. A run that was cut off in the middle has been tried in Debian on a PC, not on a Pi. Nobody has installed PadForge Embedded on a Raspberry Pi OS that somebody had been using, or on another board, and no kernel update has yet come to a Pi that has it.</p>
 <hr/>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>

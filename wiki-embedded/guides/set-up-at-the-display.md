@@ -176,10 +176,6 @@ While a browser has the page open, the display does not have the controllers. Ho
 | **No unpaired devices nearby.** | Check that **Enable Remote Link Server** is on in PadForge on the PC, and that both are in the same network. A guest network counts as another one. |
 | **No Connection** | PadForge does not answer on the PC, or a firewall there holds the Pi back. Allow PadForge in the firewall, or press **Pair** beside the Pi on the PC's **Remote Link** page. |
 
-## What has been tried
-
-Nobody has followed these steps from a new card to a game on a real display yet. The link and the picture were tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. Joining a Wi-Fi from the display has run against a made-up network, and the Pi's own Wi-Fi chip has only listed the networks around it.
-
 ## Related pages
 
 - [The Display](../features/the-display.md): every page and row of the display.

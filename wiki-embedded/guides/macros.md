@@ -814,10 +814,6 @@ The buttons are called Btn 1, Btn 2 and so on. On the presets for the Steam Deck
 - On an Extended controller whose buttons have numbers, and on the presets for the Switch Pro Controller, the Steam Deck and the Steam Controller of 2015, macros cannot press the D-pad. As a trigger it works there too.
 - **Record** takes six axes of a device for a trigger, those of a gamepad's sticks and triggers. Pick any other axis or slider with **Add from List**.
 
-## What has been tried
-
-The triggers, modes and steps on this page have run on a Raspberry Pi 400, with programs in place of the controllers, keyboards and mice. Keys, text, clicks and pointer moves have gone over USB to the Pi's own Linux alone, which stood in for a computer, and text came out right with the US, United Kingdom, French, German, Spanish and Russian layouts. The steps for the display have run with no display connected, so nobody has seen what they show. **Disconnect Controller** has not ended the link of a real controller yet.
-
 ## Related pages
 
 - [Menus](menus.md): rings and grids on the display whose cells fire macros.

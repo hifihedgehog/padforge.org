@@ -64,10 +64,6 @@ Older pucks with a serial plug, such as the Magellan and the first Spaceballs, n
 
 ---
 
-## What has been tried
-
-No real SpaceMouse has been on a Pi yet. Stand-ins, which are programs that send what the real pucks are documented to send, gave their rows on the page and read right.
-
 ---
 
 ## Related pages

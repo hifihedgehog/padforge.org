@@ -1720,17 +1720,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3976,17 +3965,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4030,7 +4008,7 @@
                 
                   
 <h1 id="controller-database">Controller Database<a class="headerlink" href="#controller-database" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How PadForge knows which button is A on your controller, and what to do when it does not know or gets it wrong.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-sdl-mapping-card">The SDL Mapping card</a></li><li><a href="#copy-a-mapping">Copy a mapping</a></li><li><a href="#paste-a-mapping">Paste a mapping</a></li><li><a href="#find-a-mapping-and-guess-a-layout">Find a Mapping and Guess a Layout</a></li><li><a href="#the-controller-database-row">The Controller Database row</a></li><li><a href="#send-a-layout-to-others">Send a layout to others</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How PadForge knows which button is A on your controller, and what to do when it does not know or gets it wrong.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-sdl-mapping-card">The SDL Mapping card</a></li><li><a href="#copy-a-mapping">Copy a mapping</a></li><li><a href="#paste-a-mapping">Paste a mapping</a></li><li><a href="#find-a-mapping-and-guess-a-layout">Find a Mapping and Guess a Layout</a></li><li><a href="#the-controller-database-row">The Controller Database row</a></li><li><a href="#send-a-layout-to-others">Send a layout to others</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <figure class="pf-figure" style="--ratio: 1.2312; --most: 394px"><a aria-label="Open the picture: The SDL Mapping card of a controller on the Devices page. Read as says A gamepad with the controller’s name, From says The community copy built in with a date, and under the ID are the buttons Copy SDL Mapping, Paste SDL Mapping and Find a Mapping" class="pf-zoom" href="../../images/controller-database-card.webp"><img alt="" decoding="async" height="640" src="../../images/controller-database-card.webp" width="788"/></a><figcaption>The SDL Mapping card of a controller on the Devices page. Read as says A gamepad with the controller’s name, From says The community copy built in with a date, and under the ID are the buttons Copy SDL Mapping, Paste SDL Mapping and Find a Mapping</figcaption></figure>
 <p>PadForge reads controllers through SDL, a library that many games use for the same job. SDL knows a model by its mapping, one row of text that says which button is A, which axis is the left stick and so on. The Pi comes with SDL’s own rows and with rows of SDL_GameControllerDB, a public list on GitHub. You can download the newest list, take a row from somewhere else, or let PadForge guess one.</p>
 <p>Most controllers need nothing from this page. Come here for one of these:</p>
@@ -4295,8 +4273,6 @@
 <p><strong>Submit Device Mapping</strong> tells PadForge’s own project about a controller it does not know. It is in the fold <strong>Details</strong> of a controller that PadForge does not take for a gamepad.</p>
 <p>It opens a form on GitHub in your browser. The controller’s name, its IDs and the numbers of axes, buttons and hats are filled in. Write down which number belongs to which button, and mention that the controller is on the Pi. Nothing is sent until you press the button on GitHub’s own page, and you need a GitHub account for that.</p>
 <hr/>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>An update of the public list has run on a real Pi. The card, its windows, your own rows and the form were tried with stand-ins, programs that send what a real controller is documented to send. No real controller has got its layout this way on a Pi yet.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../devices/">Devices</a>: the rest of a controller’s panel, with <strong>Test Inputs</strong> and <strong>Force Raw Joystick Mode</strong>.</li>

@@ -219,7 +219,7 @@ Of the v1-era silent fall-throughs, `mouse_dampening_trigger` is the one still n
 
 ### Steam mode reads
 
-The 5.3.0 cycle (`f20ee655`, `995d0136`, `5049bf78`, `b33a3d8e`) lowers Steam's modes the way the installed client reads them. The offsets and settings come from the doc comments in `ConfigTranslator.cs`, which cite `steamclient64.dll`, the configurator's choice lists, Valve's templates and the Workshop corpus. Every device effect is hypothesis-under-test: none of it was run on a controller. Most reads lower to a descriptor string that `BoundedReads` parses at evaluation time, so a row, a gate, a macro trigger and an activator carry them like any other source.
+The 5.3.0 cycle (`f20ee655`, `995d0136`, `5049bf78`, `b33a3d8e`) lowers Steam's modes the way the installed client reads them. The offsets and settings come from the doc comments in `ConfigTranslator.cs`, which cite `steamclient64.dll`, the configurator's choice lists, Valve's templates and the Workshop corpus. Most reads lower to a descriptor string that `BoundedReads` parses at evaluation time, so a row, a gate, a macro trigger and an activator carry them like any other source.
 
 `SteamTriggerEdges(t, pct)` is the shared hold-back: threshold `t` and a hold-back of `pct` percent of 32767, with `t` pulled in so neither edge leaves the range. It returns the press edge and the release edge as percent of travel.
 

@@ -6305,7 +6305,7 @@
 <p><strong>A Switch 2 Pro Controller or a Joy-Con 2 on Bluetooth stops for a moment, or leaves the Devices page.</strong></p>
 <ol>
 <li>A pad whose link drops keeps its place, with its sticks and buttons at rest. Windows connects the link again by itself. Within 12 seconds input resumes, or the pad leaves the list. A pad PadForge turns off itself (Idle Disconnect or a power-off) leaves at once, unless it keeps reporting for more than 2 seconds after the shutdown.</li>
-<li>A Joy-Con 2 clone such as the Mobapad M12-S drops its link about every 30 seconds. Since 6.0.0 PadForge should show that as a short gap, where earlier builds lost the pad for good. Nobody has confirmed it on a clone.</li>
+<li>A Joy-Con 2 clone such as the Mobapad M12-S drops its link about every 30 seconds. Since 6.0.0 PadForge should show that as a short gap, where earlier builds lost the pad for good. </li>
 <li>To see what happened, turn on <strong>Keep a Diagnostics Log</strong> in <a href="../features/settings/">Settings</a>, or click <strong>Save a Snapshot…</strong> right after the drop. The lines come from SDL’s input category and read <code>SDL [7/3]</code> before the text:<ul>
 <li><code>BLE GATT session: MaintainConnection hr=0x...</code> when the pad connects. A value other than <code>0x00000000</code> is an error code from Windows, and the link is then not held.</li>
 <li><code>BLE Switch2 Windows pairing: paired</code> or <code>not paired</code>.</li>

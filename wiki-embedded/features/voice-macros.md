@@ -87,10 +87,6 @@ Pick the microphone or the controller on the Devices page. Under **Test Inputs**
 
 ---
 
-## What has been tried
-
-A Raspberry Pi 400 has heard recorded sentences through stand-ins for a USB microphone, a DualSense over Bluetooth and a DualShock 4's headset. The phrases pressed their buttons and started macros, with **Push to Talk** as well. Nobody has spoken into a real microphone on a Pi yet.
-
 ---
 
 ## Related pages

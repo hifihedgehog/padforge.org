@@ -3396,17 +3396,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4140,17 +4129,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4194,7 +4172,7 @@
                 
                   
 <h1 id="virtual-controllers-internals">Virtual Controllers Internals<a class="headerlink" href="#virtual-controllers-internals" title="Permanent link">¶</a></h1>
-<p class="pf-lede">What your computer gets for each type of virtual controller: the USB device and its descriptors, its reports and how often they go out, how rumble, trigger effects, lights and forces come back, and when a virtual controller comes and goes.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#presets">Presets</a></li><li><a href="#from-a-preset-to-a-usb-device">From a preset to a USB device</a></li><li><a href="#serial-numbers">Serial numbers</a></li><li><a href="#how-a-report-gets-to-your-computer">How a report gets to your computer</a></li><li><a href="#what-comes-back">What comes back</a></li><li><a href="#the-sound-card-of-a-dualsense">The sound card of a DualSense</a></li><li><a href="#extended">Extended</a></li><li><a href="#keyboard-mouse-and-midi">Keyboard + Mouse and MIDI</a></li><li><a href="#when-a-virtual-controller-comes-and-goes">When a virtual controller comes and goes</a></li><li><a href="#in-the-log">In the log</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">What your computer gets for each type of virtual controller: the USB device and its descriptors, its reports and how often they go out, how rumble, trigger effects, lights and forces come back, and when a virtual controller comes and goes.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#presets">Presets</a></li><li><a href="#from-a-preset-to-a-usb-device">From a preset to a USB device</a></li><li><a href="#serial-numbers">Serial numbers</a></li><li><a href="#how-a-report-gets-to-your-computer">How a report gets to your computer</a></li><li><a href="#what-comes-back">What comes back</a></li><li><a href="#the-sound-card-of-a-dualsense">The sound card of a DualSense</a></li><li><a href="#extended">Extended</a></li><li><a href="#keyboard-mouse-and-midi">Keyboard + Mouse and MIDI</a></li><li><a href="#when-a-virtual-controller-comes-and-goes">When a virtual controller comes and goes</a></li><li><a href="#in-the-log">In the log</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>Three parts make a virtual controller. PadForge decides what its buttons and sticks do. HIDMaestro, the library that PadForge uses for this on a PC too, makes a USB device of it, with descriptors, reports and answers. The bridge carries that device to the Pi’s USB-C port. This page follows the first two parts, and <a href="../usb-bridge-internals/">USB Bridge Internals</a> follows the third.</p>
 <div class="pf-flow">
 <ol class="pf-flow__steps">
@@ -4939,8 +4917,6 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>A Raspberry Pi 400 has presented the defaults of Xbox, PlayStation, Nintendo and Extended and the wired Xbox 360 controller to a computer with Windows 11, which read the presses and sent rumble or forces back. That computer also read the notes of the MIDI device, and a trigger effect that a test program there sent to the virtual DualSense reached a real one unchanged. The keys and movements of Keyboard + Mouse, the sound of a DualSense, and the presets for the DualShock 3 and 4, the Switch 2 Pro Controller, SInput and Valve’s controllers have been read only by the Pi’s own Linux in the computer’s place. Most other presets have not been tried, and neither has a game console.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../usb-bridge-internals/">USB Bridge Internals</a>: how the device gets to the cable.</li>

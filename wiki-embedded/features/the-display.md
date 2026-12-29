@@ -264,10 +264,6 @@ While it is off, a desktop or another program can use the display. A PC's pictur
 
 On the card from PadForge Embedded it is on. If you [installed PadForge Embedded on Raspberry Pi OS or Debian](../start/installation.md#raspberry-pi-os-or-debian) with a desktop, it is off, and the desktop stays. To have PadForge's pages there, turn the switch on and end the desktop. On Raspberry Pi OS, `sudo systemctl stop display-manager` ends it until the next restart. As long as the desktop runs, it keeps the display, and the card says so. PadForge tries again every five seconds.
 
-## What has been tried
-
-Tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. A real TV has not been tried yet. The first page has also run with the data that 42 TVs and monitors send about themselves. The touch screen, the keyboard and the mouse were made up by Linux, joining a Wi-Fi from the display ran against a made-up network, and nobody has used these pages beside a running desktop.
-
 ## Related pages
 
 - [Remote Play](remote-play.md): your PC's games on this display or in a browser.

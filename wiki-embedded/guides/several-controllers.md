@@ -141,10 +141,6 @@ With too little power the Pi gets slower, loses a controller or starts again. [U
 
 ---
 
-## What has been tried
-
-A Raspberry Pi 400 has given a laptop with Windows 11 three sets, each on one cable: two PlayStation controllers with sound, two Nintendo controllers, and an Extended controller with a keyboard and a mouse. A program stood in for the real controllers, presses of both pairs came through, and rumble reached the right one of the two. Larger sets, the yellow line and the joining by itself have run only in tests without a real computer on the cable, and nobody has played a game with two players yet. Two Xbox Series controllers on one cable stopped Windows 11 with a blue screen, so PadForge never puts a second one there.
-
 ---
 
 ## Related pages

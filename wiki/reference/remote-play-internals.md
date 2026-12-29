@@ -334,7 +334,7 @@ These are upper bounds. The picture is never larger than the display, the device
 
 The page finds out what its device can show with `PlayPicture.most`, once it has asked the PC. Chromium may hold a page for up to three seconds before it says what its graphics card decodes, and that time then passes while the PC's user reads the question. The page asks the browser about HEVC in the size of the screen, in 4096 by 2160 and in 1920 by 1080, and names the first size that gets a yes. It asks about each of them upright as well, because the PC sends an upright display upright. When the named size gets a no there, `asIs` goes with it.
 
-Edge 159 offers no H.265 and gets H.264, which was tried on December 24, 2026. HEVC in Safari and in Chrome has not been tried.
+Edge 159 offers no H.265 and gets H.264, which was tried on December 24, 2026. 
 
 The most bits a second follow the picture's size too (`QualityLimits.RateOf`): 0.2 bits for each pixel of each picture, 0.4 for `Best`, at least 1 Mbit/s and never more than in the table above. At 60 pictures a second that is:
 

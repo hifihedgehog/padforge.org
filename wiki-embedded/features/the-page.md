@@ -124,10 +124,6 @@ After an update the page also loads itself again, because it belongs to the olde
 
 ---
 
-## What has been tried
-
-The page has run on a Pi in Microsoft Edge on a computer, at full width and at the width of a small phone. Its tests have also passed in Firefox and in WebKitGTK, a Linux browser with the engine that Safari uses, against copies of the program on a computer. An earlier version of the page has opened on a phone. Nobody has tried Safari itself or a screen reader, and no native speaker has read the Pi's own texts in the languages other than English.
-
 ## Related pages
 
 - [Network](network.md): the page's address, and what is open on your network.

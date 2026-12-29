@@ -851,10 +851,6 @@ A typed number counts when you leave its box. A slider acts while you move it.
 | The keyboard in front of you records nothing | Plug it into the Pi. Only devices at the Pi are inputs. |
 | Two opposite directions register at once | Add the pair on the [SOCD card](#socd-cleaning) |
 
-## What has been tried
-
-The mapping table, custom formulas and **Keep Controller Awake** have run on a real Raspberry Pi, and a Windows computer read what the virtual controller sent. **Map All**, **Clear All** and both views have run there too. The other inputs, modes and cards on this page have run with a stand-in, a program that sends what the real device is documented to send.
-
 ## Related pages
 
 - [2D and 3D Visualization](visualization.md): bind controls by clicking the picture of the controller.

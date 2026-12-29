@@ -154,10 +154,6 @@ On Windows, PadForge hears everything the PC plays. The Pi hears only what the c
 
 ---
 
-## What has been tried
-
-Nobody has moved a profile or a theme between a PC and a Pi yet. A profile has been saved from a Pi's page and imported there again. Remote Link and Remote Play have run between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. More than 360 of PadForge's features have run on a Pi, most of them with a stand-in, a program that sends what the real device is documented to send.
-
 ---
 
 ## Related pages

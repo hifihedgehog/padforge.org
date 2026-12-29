@@ -257,10 +257,6 @@ The preview gives each reason in full. The table has those that leave something 
 
 ---
 
-## What has been tried
-
-A reWASD file and a DS4Windows file have been read on a Raspberry Pi 400. No DSX file has been read on a Pi yet, and nobody has played a game with an imported profile there.
-
 ---
 
 ## Related pages

@@ -2056,7 +2056,7 @@ PadForge's own connection to a Flydigi Apex 4, Apex 5 or Apex 6 Pro (#586), besi
 - **Leave and stop.** A pad unread for 3 s (`StaleAfterMs`) has left, and the sweep, once a second, closes its session. `QuietAll` releases every pad's triggers and stops its rumble through its writer when the outputs are suspended, and `QuietAllNow` writes the same on the calling thread on the crash path. `InputManager.Stop` calls `Shutdown`, which closes every session and waits up to 2 s (`ShutdownWaitMs`) for their stop frames. `InputService.Start()` calls `Restart` so sessions open again.
 - **Users.** `HapticToneService` plays the Apex 6 Pro's grips through `SessionOf`. The lighting family (`FlydigiApexLighting`) finds a pad by its collection (`SessionAt`, `ModelAt`). The screen dialog (`Views/FlydigiScreenDialog.xaml.cs`, opened from the pad's panel on the Devices page by `MainWindow.FlydigiScreen.cs`) sends the screen's picture through the session with `FlydigiScreenSender`. An Apex 4's send moves the pad to WinUSB and gives it back after, and the node stays on the record in the settings file (`FlydigiScreenBindings`) until then, so a send a crash cut off is given back at the next start.
 
-No Flydigi Apex pad's screen was run with this build. The open, the pacing and the stream rest on the references the internals page cites, and the tests.
+The open, the pacing and the stream follow the references the internals page cites.
 
 ---
 

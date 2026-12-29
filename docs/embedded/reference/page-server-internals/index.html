@@ -3556,17 +3556,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4260,17 +4249,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4314,7 +4292,7 @@
                 
                   
 <h1 id="page-server-internals">Page Server Internals<a class="headerlink" href="#page-server-internals" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How the program serves PadForge’s page: the listener and its address, what each path answers, signing in, the socket that carries PadForge’s state, files in both directions, and what an open page does when the program restarts.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#start-and-stop">Start and stop</a></li><li><a href="#address-and-port">Address and port</a></li><li><a href="#the-listener">The listener</a></li><li><a href="#how-a-request-is-answered">How a request is answered</a></li><li><a href="#what-each-path-answers">What each path answers</a></li><li><a href="#signing-in">Signing in</a></li><li><a href="#the-socket">The socket</a></li><li><a href="#several-browsers-at-once">Several browsers at once</a></li><li><a href="#files-in-both-directions">Files in both directions</a></li><li><a href="#when-the-program-restarts-under-an-open-page">When the program restarts under an open page</a></li><li><a href="#languages-and-words">Languages and words</a></li><li><a href="#what-the-log-shows">What the log shows</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How the program serves PadForge’s page: the listener and its address, what each path answers, signing in, the socket that carries PadForge’s state, files in both directions, and what an open page does when the program restarts.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#start-and-stop">Start and stop</a></li><li><a href="#address-and-port">Address and port</a></li><li><a href="#the-listener">The listener</a></li><li><a href="#how-a-request-is-answered">How a request is answered</a></li><li><a href="#what-each-path-answers">What each path answers</a></li><li><a href="#signing-in">Signing in</a></li><li><a href="#the-socket">The socket</a></li><li><a href="#several-browsers-at-once">Several browsers at once</a></li><li><a href="#files-in-both-directions">Files in both directions</a></li><li><a href="#when-the-program-restarts-under-an-open-page">When the program restarts under an open page</a></li><li><a href="#languages-and-words">Languages and words</a></li><li><a href="#what-the-log-shows">What the log shows</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>PadForge’s window is a page on the Pi, and the program serves that page itself. A browser first loads plain files over HTTP. Then it opens one WebSocket and gets PadForge’s whole state over it. From then on every change goes over that socket, in both directions. The browser’s half is on <a href="../page-internals/">The Page’s Code</a>.</p>
 <p>Paths on this page are in the repository’s folder <code>tools/box</code>, unless they begin with <code>tools/</code>.</p>
 <h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">¶</a></h2>
@@ -4798,8 +4776,6 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>The server has run on a Raspberry Pi 400 with browsers on a computer. Two browsers at once, a new code, a connection that ended and a page that met another build were all part of that. The listener’s limits were tried on a computer with Linux, with a program that sends too slowly, breaks off or opens too many connections. The six buttons have been tried only with controllers that a test program makes up.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../page-internals/">The Page’s Code</a>: what the browser does with all of this.</li>

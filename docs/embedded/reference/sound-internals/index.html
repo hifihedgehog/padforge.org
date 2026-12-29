@@ -3667,17 +3667,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4206,17 +4195,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4260,7 +4238,7 @@
                 
                   
 <h1 id="sound-internals">Sound Internals<a class="headerlink" href="#sound-internals" title="Permanent link">¶</a></h1>
-<p class="pf-lede">Every way that sound takes through the Pi: from the computer to a controller and back, from macros and rumble to a sound card, from a PC on the network to a display or a browser, and from a microphone to a voice macro.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#the-paths">The paths</a></li><li><a href="#how-the-pi-finds-sound-cards">How the Pi finds sound cards</a></li><li><a href="#playing">Playing</a></li><li><a href="#recording">Recording</a></li><li><a href="#the-computers-sound">The computer’s sound</a></li><li><a href="#haptics">Haptics</a></li><li><a href="#the-microphone">The microphone</a></li><li><a href="#what-hears-the-computer">What hears the computer</a></li><li><a href="#macro-sounds-and-packages">Macro sounds and packages</a></li><li><a href="#bass-shakers">Bass shakers</a></li><li><a href="#remote-link">Remote Link</a></li><li><a href="#remote-play">Remote Play</a></li><li><a href="#voice-macros">Voice macros</a></li><li><a href="#checks">Checks</a></li><li><a href="#in-the-log">In the log</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">Every way that sound takes through the Pi: from the computer to a controller and back, from macros and rumble to a sound card, from a PC on the network to a display or a browser, and from a microphone to a voice macro.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#the-paths">The paths</a></li><li><a href="#how-the-pi-finds-sound-cards">How the Pi finds sound cards</a></li><li><a href="#playing">Playing</a></li><li><a href="#recording">Recording</a></li><li><a href="#the-computers-sound">The computer’s sound</a></li><li><a href="#haptics">Haptics</a></li><li><a href="#the-microphone">The microphone</a></li><li><a href="#what-hears-the-computer">What hears the computer</a></li><li><a href="#macro-sounds-and-packages">Macro sounds and packages</a></li><li><a href="#bass-shakers">Bass shakers</a></li><li><a href="#remote-link">Remote Link</a></li><li><a href="#remote-play">Remote Play</a></li><li><a href="#voice-macros">Voice macros</a></li><li><a href="#checks">Checks</a></li><li><a href="#in-the-log">In the log</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>PadForge’s sound code is written for Windows, on top of NAudio, a library that plays and records there. The Pi runs the same code. It answers NAudio’s names with <a href="../windows-layer/#stand-ins-for-code-that-talks-to-windows">classes of its own</a>, which play and record through ALSA, the sound system of the Linux kernel. libsndfile and <code>libboxsound</code> read sound files, and <code>libvosk</code> recognizes speech.</p>
 <p>Paths on this page that begin with <code>tools/</code> are in PadForge Embedded’s repository. The others are in PadForge’s, in the folder <code>PadForge.<wbr/>App/<wbr/>Common/<wbr/>Input</code> unless they name another one.</p>
 <h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">¶</a></h2>
@@ -4747,8 +4725,6 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>Remote Play’s sound from a Windows 11 PC was recorded on a Raspberry Pi 400 whose HDMI port was told that a display is there. It came in stereo without a gap. Most other paths have run on that Pi against stand-ins alone: a Linux system in the computer’s place, programs that answer as the controllers do, and the kernel’s loopback card. A Windows 11 PC has played haptics to that Pi over the cable, and no other sound from one has been checked. Nobody has heard a Pi on a real controller, display or amplifier, and nobody has spoken into a real microphone. The stream to a Steam Controller 2026 works on a real one over Bluetooth with PadForge 7.1.0 for Windows. With PadForge Embedded it has run against a program that answers as the controller does: on a cable at the Pi, on a cable and on the dongle at a PC with Linux. Over Bluetooth it has not been tried there yet. The sound of a DualShock 4 on USB has not been tried in any form, and neither has sound between two machines over Remote Link.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../usb-bridge-internals/">USB Bridge Internals</a>: how sound packets come off the cable</li>

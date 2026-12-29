@@ -321,10 +321,6 @@ gcc -g -O1 -Wall -Wextra -fsanitize=address,undefined -o try-hevc test/try-hevc.
 
 A saved stream has start codes (Annex B). A name that ends in `.hevc` marks HEVC, and every other file is read as H.264. On a Pi, stop the service first with `sudo systemctl stop padforge-embedded`, since it has the display and may have a decoder open. A mistake in `hevc.c` can stop the kernel, so set a Pi for such tests to restart by itself with `sudo sysctl -w kernel.panic_on_oops=1 kernel.panic=10`.
 
-## What has been tried
-
-Tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. HEVC and H.264 each came at about 60 pictures a second, and none was lost in the minutes that were measured. The numbers and comparisons above are from saved video. A real TV has not been tried yet, nor has a Raspberry Pi 4 Model B, 5, 500 or 500+.
-
 ## Related pages
 
 - [Remote Play Receiver](remote-play-receiver.md): how a stream is put together, and what else the Pi sends and hears

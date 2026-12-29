@@ -297,10 +297,6 @@ The pages that need no sign-in cannot ask for `/words.js`. The server writes the
 | `a page fell behind the model's messages. Its socket is closed` | The queue was full. |
 | `request PATH failed: ...` | A handler ended in an error. The path is cut at 200 characters. |
 
-## What has been tried
-
-The server has run on a Raspberry Pi 400 with browsers on a computer. Two browsers at once, a new code, a connection that ended and a page that met another build were all part of that. The listener's limits were tried on a computer with Linux, with a program that sends too slowly, breaks off or opens too many connections. The six buttons have been tried only with controllers that a test program makes up.
-
 ## Related pages
 
 - [The Page's Code](page-internals.md): what the browser does with all of this.

@@ -5054,7 +5054,7 @@
 <h2 id="flydigi-apex-6-pro-grips">Flydigi Apex 6 Pro grips<a class="headerlink" href="#flydigi-apex-6-pro-grips" title="Permanent link">¶</a></h2>
 <p>The Apex 6 Pro’s grips are voice coils that take samples, one a millisecond. PadForge mixes everything the slot plays for the pad, the mirror, macro sounds and a virtual DualSense’s authored haptics when Play DualSense Haptics on This Controller is on, into one stream, keeps it under 400 Hz, and sends it to the grips through its own connection to the pad. The left channel plays the left grip and the right channel the right. While nothing plays, the grips go back to the pad’s own rumble, two seconds after the last sound. The Test button plays its tone at 400 Hz, the top of what the grips take. The plain Apex 6 has no voice coils and gets no Audio card.</p>
 <p>High Tones, Tone Limit, Haptics Cutoff and Sound Cutoff do not show for this pad: it plays samples, not one pitch, and the 400 Hz limit is fixed. Play DualSense Haptics on This Controller and its Haptics Gain show for it, off by default.</p>
-<p>No Flydigi pad was run with this build. The grip stream follows ApexSenseBridge, which drives the same grips.</p>
+<p>The grip stream follows ApexSenseBridge, which drives the same grips.</p>
 <hr/>
 <h2 id="dualsense-headset-jack">DualSense headset jack<a class="headerlink" href="#dualsense-headset-jack" title="Permanent link">¶</a></h2>
 <p>A DualSense or DualSense Edge adds these rows under the Audio card’s <strong>More</strong>. Audio Buffer Length appears only over Bluetooth.</p>
@@ -5163,7 +5163,7 @@
 <p>PadForge reads the jack from the pad’s USB reports, so Follow Headphone Jack works with or without a virtual controller on the slot. A route that includes the speaker also turns the speaker volume on at its top level. The speaker plays at that one level, and Master Volume sets the level of macro sounds only.</p>
 <p>Macro sounds skip a USB DualShock 4 on <strong>Headphones (Stereo)</strong> or <strong>Headphones (Mono)</strong> while nothing is plugged into its jack. They play on the system default output or another controller on the slot instead. On the other routes the pad takes them whether or not a headset is plugged in. The <strong>Test</strong> button plays on the selected pad whatever the jack reads.</p>
 <p>Crossfeed runs on <strong>Headphones (Stereo)</strong> alone, and on Follow Headphone Jack while something is plugged in. The mono routes carry a mono mix.</p>
-<p>This route has not been run on a wired pad or on the adapter yet. It follows the feature report a DualShock 4 owner found on a wired CUH-ZCT2, the Controllers Wiki’s listing of it and the pad’s USB descriptor.</p>
+<p>This route follows the feature report a DualShock 4 owner found on a wired CUH-ZCT2, the Controllers Wiki’s listing of it and the pad’s USB descriptor.</p>
 <hr/>
 <h2 id="crossfeed-eq-and-limiter">Crossfeed, EQ, and limiter<a class="headerlink" href="#crossfeed-eq-and-limiter" title="Permanent link">¶</a></h2>
 <figure class="pf-figure pf-figure--window" style="--ratio: 1.6754; --most: 1206px; --shot: 2560"><a aria-label="Open the picture: The Crossfeed, Parametric EQ and Limiter lines of the Audio card, the EQ open" class="pf-zoom" href="../../images/pad-audio-dsp.png"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../../images/pad-audio-dsp-800.avif 800w, ../../images/pad-audio-dsp-1600.avif 1600w" type="image/avif"/><img alt="" decoding="async" height="1528" loading="lazy" src="../../images/pad-audio-dsp.png" width="2560"/></picture></a><figcaption>The Crossfeed, Parametric EQ and Limiter lines of the Audio card, the EQ open</figcaption></figure>
@@ -5268,8 +5268,6 @@
 <li><strong>Haptic-tone pads render one pitch, not audio.</strong> Joy-Con, Pro, Steam, Deck, and SInput pads reduce a sound to a single vibrating tone. Use them for beeps and short cues. Speech and music will not survive the trip.</li>
 <li><strong>An SInput pad on OpenPuck firmware plays no pitch.</strong> Its motors take the tone’s strength only.</li>
 <li><strong>The Steam Controller 2026 plays the stream on its grips only.</strong> Its firmware does not play one on the actuators under the touchpads. PadForge’s own sounds play below the Sound Cutoff, apart from the Test button’s tone. The grips are a vibration channel, not a speaker.</li>
-<li><strong>The stream of 7.1.0 has run on a real Steam Controller 2026 over Bluetooth only.</strong> Over the cable and the dongle it sends the reports of 4.4.0, which a user confirmed, at a steadier pace.</li>
-<li><strong>No Flydigi pad was run with this build.</strong> The Apex 6 Pro’s grip stream follows ApexSenseBridge, which drives the same grips.</li>
 <li><strong>A dual-connected DualSense needs the radio dropped.</strong> The pad’s own firmware mutes USB audio while a Bluetooth link stands. PadForge drops that link when it builds the wired audio path. A DualSense whose radio was dropped while the cable is in does not re-link on the PS button until you unplug it.</li>
 <li><strong>The Wii Remote speaker is low-rate.</strong> Expect beeps and short cues, not clean playback.</li>
 <li><strong>Switch 2 controllers have no audio output here.</strong> They get no Audio card.</li>

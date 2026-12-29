@@ -4735,7 +4735,7 @@
 </table></div>
 <p>Pen barrel buttons, eraser contact, inverted-pen state, and in-range state have named mapping sources when present in the descriptor. These states do nothing until mapped. Pressure and a direction source can be mapped at the same time, such as pressure to Right Trigger and swipe movement to Left Stick.</p>
 <p>Tablet input can also be shared through Remote Link. Set native hiding on the PC where the tablet is connected. The receiving PC gets contact, position, pressure, and button data.</p>
-<p>Support covers the standard Windows HID pen/digitizer interface. PadForge does not install a replacement tablet driver or a proprietary tablet protocol. The Windows input and hiding path was exercised with a native pen fixture and an independent input control. Compatibility with the Xiaomi Black Shark Gamepad 2.0 remains unverified because its descriptor has not been supplied.</p>
+<p>Support covers the standard Windows HID pen/digitizer interface. PadForge does not install a replacement tablet driver or a proprietary tablet protocol.</p>
 <hr/>
 <h2 id="precision-touchpads-read-by-padforge-alone">Precision touchpads read by PadForge alone<a class="headerlink" href="#precision-touchpads-read-by-padforge-alone" title="Permanent link">¶</a></h2>
 <p>A laptop or external Windows Precision Touchpad moves the cursor in Windows whether or not PadForge reads it. <strong>Use Only in PadForge</strong> stops that. Select the touchpad on the <a href="../devices/">Devices</a> page, or its mouse, and click <strong>Use Only in PadForge</strong> in its <strong>Settings</strong> card. <strong>Hide from Games (HidHide)</strong> is not shown for these rows.</p>
@@ -4775,7 +4775,7 @@
 </tbody>
 </table></div>
 <p>Each follows your Windows touchpad setting: taps, two-finger tap, the right-click zone, tap-and-drag, scrolling and its direction. Windows sends no wheel for touchpad scrolling, so the 10 mm notch is PadForge’s choice.</p>
-<p>Measured on one Goodix I2C touchpad: the switch took it in about a second, the Keep prompt gave it back at 15 seconds, and Windows listed it again two seconds later. Other touchpads have not been run.</p>
+<p>Measured on one Goodix I2C touchpad: the switch took it in about a second, the Keep prompt gave it back at 15 seconds, and Windows listed it again two seconds later.</p>
 <hr/>
 <h2 id="what-lives-on-this-card">What lives on this card<a class="headerlink" href="#what-lives-on-this-card" title="Permanent link">¶</a></h2>
 <p>The card’s face holds <strong>Mouse Output</strong>: Mouse Sensitivity X, Mouse Sensitivity Y and Jitter Reduction, with the rest of the mouse rows under <strong>More</strong>, and a live surface that draws the fingers on the pad. Under it, eight lines fold open, top to bottom:</p>
@@ -5025,7 +5025,7 @@
 <p>Travel counts the way the Steam Controller 2026’s own firmware counts it. A move counts once the finger is 1,500 of the pad’s 65,536 units (about 2%) from the last counted point, so a thumb resting on the pad, or pressing it down, never ticks. A tick comes for every 5,000 units counted. Ticks keep coming while the pad is held down. A press and a release each start the count over once the click has held its new state, 8 ms for a press and 16 ms for a release, so the click itself never ticks and a flicker of the click changes nothing. Ticks wait 180 ms after a release while the thumb comes off.</p>
 <p>On the Steam Controller 2026 a tick is the pad’s own tick effect on the pad that was touched, at +2 dB at 100%, -4 dB at the default 50% and -23 dB at the bottom of the slider. It plays under the touchpad, whatever the <a href="../controller-audio/#steam-controller-2026-grips">grips</a> play meanwhile. On the 2015 Steam Controller every tick carries the pad’s full gain, +6 dB, the top of the range the pad takes, as its rumble does.</p>
 <p>The line appears only when the selected device has a haptic lane PadForge can pulse: Steam Controller (2015 and 2026), Steam Deck, an SInput pad with a touchpad, DualSense, DualSense Edge, and DualShock 4. Laptop trackpads, the on-screen overlay, and web touchpads have nothing to pulse, so the line stays hidden for them.</p>
-<p>The Steam Deck’s left/right tick codes are inferred from the 2015 Steam Controller library and have not been hardware-benched, so the worst case on a Deck is a swapped side. No SInput pad was run with this build.</p>
+<p>The Steam Deck’s left/right tick codes are inferred from the 2015 Steam Controller library and have not been hardware-benched, so the worst case on a Deck is a swapped side.</p>
 <hr/>
 <h2 id="click-haptics">Click Haptics<a class="headerlink" href="#click-haptics" title="Permanent link">¶</a></h2>
 <p>Plays a click on the controller’s haptics when this touchpad is pressed in and again when it is let go, like a button. The Steam Deck’s and the Steam Controller 2026’s pads give no click of their own while PadForge reads them, because SDL turns the pads’ own click feel off when it takes them over, so this gives a press its feel back.</p>

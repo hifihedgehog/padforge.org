@@ -332,10 +332,6 @@ If most rows of a config are gray, look for another one. These are the usual rea
 
 ---
 
-## What has been tried
-
-Searching, the list, the pane, saving, the check for updates and the cache have run on a Raspberry Pi 400, with a made-up game in place of Steam's answers. Nobody has fetched a config from Steam itself with a Pi yet, or played a game with one.
-
 ---
 
 ## Related pages

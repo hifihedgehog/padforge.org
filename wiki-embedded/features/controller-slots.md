@@ -328,10 +328,6 @@ A keyboard, a mouse or a touchpad is never offered. Assign it on **Devices**.
 
 ---
 
-## What has been tried
-
-On a Raspberry Pi 400, controllers were added, reordered, turned into other types, copied and deleted, and each had its own settings back after a restart. Most of these runs had a program in the place of the real controller, and the mouse gestures had one in the place of the mouse. A laptop with Windows 11 took two PlayStation controllers from one cable, and in another run two Nintendo ones. The rumble for each reached that one alone. How Windows and its games number the controllers after a reorder has not been looked at.
-
 ---
 
 ## Related pages

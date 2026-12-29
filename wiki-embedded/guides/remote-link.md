@@ -236,10 +236,6 @@ After three questions without a yes, PadForge refuses new ones by itself for 30 
 - Both sides run PadForge. A PC with an older one can share controllers, and only Remote Play needs PadForge 7. A phone connects with the [Web Controller](web-controller.md) instead.
 - Each side shares at most 250 devices, and only those that PadForge reads. A USB drive is not one of them.
 
-## What has been tried
-
-A Raspberry Pi 400 and a Windows 11 PC found each other on a home network, showed the same six digits and shared devices in both directions. A program that sends what an Xbox Series X controller sends moved a virtual controller on the PC from the Pi, and the rumble came back. The link came back without a new question after a restart of PadForge on either side and after breaks in the network of 5 and of 30 seconds. Tag taps, **Gamepad Only** and the way over the internet have run only between two copies of PadForge on one Pi, with stand-ins for the readers and the servers, and nobody has linked two homes yet.
-
 ## Related pages
 
 - [Remote Play](../features/remote-play.md): the picture and the sound of the PC, in a browser or on a display at the Pi.

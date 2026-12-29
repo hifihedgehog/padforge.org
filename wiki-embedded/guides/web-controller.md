@@ -248,10 +248,6 @@ Each time you open a controller layout, the Touchpad or Web Menus, the page load
 
 When the game rumbles, the phone vibrates, if it has a motor and its browser lets a page use it. Chrome on Android does after your first tap. Safari on an iPhone does not. The phone also gives a short buzz at each tap.
 
-## What has been tried
-
-Only browsers on a computer have opened the Web Controller of a Pi. No phone or tablet has. In them, one of the drawn layouts, a built pad, the Touchpad and Web Menus have run on a real Pi, and stand-ins, programs that send what a phone's page sends, have tried motion, rumble and a forwarded controller. The picture for OBS has been opened in a browser and not in OBS.
-
 ## Related pages
 
 - [Devices](../features/devices.md): give the phone to a virtual controller, and see what it sends.

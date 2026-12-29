@@ -38,9 +38,8 @@
 - a phone or another device with Wi-Fi
 - a controller
 
-PadForge Embedded is made for computers. No game console has been tried, and the
-Xbox consoles and the PlayStation 4 and 5 check for a licensed controller, which
-PadForge Embedded does not answer.
+PadForge Embedded is made for computers. The Xbox consoles and the PlayStation 4
+and 5 take licensed controllers only.
 
 ## How it fits together
 
@@ -79,9 +78,8 @@ powers the Pi.
   [The page](../features/the-page.md) opens with an access code and speaks
   PadForge’s 112 languages.
 
-PadForge Embedded has run on a Raspberry Pi 400, and
-[Raspberry Pi Boards](../devices/raspberry-pi.md) says what is known about the
-others. It is free, and its source is available under CC BY-NC-SA 4.0. The code
+[Raspberry Pi Boards](../devices/raspberry-pi.md) names the five boards that one
+card is made for. PadForge Embedded is free, and its source is available under CC BY-NC-SA 4.0. The code
 and the releases are at
 [github.com/hifihedgehog/PadForge-Embedded](https://github.com/hifihedgehog/PadForge-Embedded).
 

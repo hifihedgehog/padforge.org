@@ -270,10 +270,6 @@ The helper is `tools/box-install/setup_helper.py`, installed as `/usr/lib/padfor
 
 ---
 
-## What has been tried
-
-Two Raspberry Pi 400s have joined a network from a phone over their setup network, once with a freshly written card. Between two Pis, a wrong password brought the setup network back after about 20 seconds, a known network was found again by itself, and a name and a password with accented letters arrived whole. A Wi-Fi chip stopped answering twice. The second time the Pi restarted for it as described, and its page was back after 18 minutes. The packet filter has run on a test machine with virtual cables and not on a Pi, and nobody has tried WPA3, a hidden network, a network cable, or a join from the display with a real radio.
-
 ---
 
 ## Related pages

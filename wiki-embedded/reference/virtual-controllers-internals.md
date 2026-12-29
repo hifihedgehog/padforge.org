@@ -325,10 +325,6 @@ When a virtual controller of the type Xbox, PlayStation, Nintendo or Extended go
 | `VCGATE needCreate=1 ...` | Every 5 seconds while a slot waits, with the state of each waiting slot |
 | `FFBANY idx=0 src=HidOutput rid=0x02 len=47 ...` | A report of another kind than the one before came from your computer, with its first 12 bytes |
 
-## What has been tried
-
-A Raspberry Pi 400 has presented the defaults of Xbox, PlayStation, Nintendo and Extended and the wired Xbox 360 controller to a computer with Windows 11, which read the presses and sent rumble or forces back. That computer also read the notes of the MIDI device, and a trigger effect that a test program there sent to the virtual DualSense reached a real one unchanged. The keys and movements of Keyboard + Mouse, the sound of a DualSense, and the presets for the DualShock 3 and 4, the Switch 2 Pro Controller, SInput and Valve's controllers have been read only by the Pi's own Linux in the computer's place. Most other presets have not been tried, and neither has a game console.
-
 ## Related pages
 
 - [USB Bridge Internals](usb-bridge-internals.md): how the device gets to the cable.

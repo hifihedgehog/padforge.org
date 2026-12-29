@@ -33,7 +33,7 @@ Open the list and pick a language. Each one stands there under its own name, wit
 
 The first browser that opens the page after the setup decides which language PadForge starts in. The round arrow goes back to that one.
 
-PadForge comes in 112 languages. In 46 of them every text of PadForge is translated, and the others show English in the gaps. No native speaker has checked the translations. Arabic, Central Kurdish, Persian and Urdu run from right to left.
+PadForge comes in 112 languages. In 46 of them every text of PadForge is translated, and the others show English in the gaps. Arabic, Central Kurdish, Persian and Urdu run from right to left.
 
 ??? info "All 112 languages"
 
@@ -275,10 +275,6 @@ It contains every key that is pressed on every device meanwhile, keyboards and m
 The program's log is on the Pi, and you read it over SSH. [Logs and Diagnostics](../reference/logs-and-diagnostics.md) has the commands.
 
 ---
-
-## What has been tried
-
-Each row of this page has been used on a Raspberry Pi 400. The battery notice, the inactivity timeout, the assignment prompts and the Flydigi switch were tried with stand-ins, which are programs that send what a real controller is documented to send. How far the other devices under **Hardware Support** have been tried stands on their own pages.
 
 ## Related pages
 

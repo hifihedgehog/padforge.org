@@ -84,10 +84,6 @@ A virtual controller with one of the two DualShock 3 presets has ten [pressure r
 
 ---
 
-## What has been tried
-
-No real DualShock 3 has been on a Pi yet. A stand-in, which is a program that sends what the real controller is documented to send, was read on the cable.
-
 ---
 
 ## Related pages

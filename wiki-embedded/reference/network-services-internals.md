@@ -316,10 +316,6 @@ sudo journalctl -u padforge-embedded | grep DIAG
 
 Some of these lines hold the Pi's public address. Read a log before you give it to somebody.
 
-## What has been tried
-
-A Raspberry Pi 400 has found a Windows 11 PC and a second Pi on a network, paired with each and shared devices in both directions. The link came back without a new question after a restart of either side, and with the PC after breaks of 5 and of 30 seconds in the network. The plain address with its code, the Motion Server and the download of the controller database have been tried over a network too. The Web Controller, telemetry, OpenTrack, Twitch, Steam and the way across the internet have only met stand-ins, programs that send what the real thing is documented to send.
-
 ## Related pages
 
 - [Network](../features/network.md): the address, the Wi-Fi and the ports in short.

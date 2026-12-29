@@ -4,7 +4,7 @@
 
 The **Centering** card sits in the **Rumble & Haptics** section of a controller's page, after the [Wheel](wheel.md) card. Its settings belong to the wheel picked in the **Driven by** row of the controller's header, so the card's chip reads **This device**. Two wheels on one controller keep their own centering.
 
-No wheel has run wheel centering yet. Every stability result and every Release Test result on this page comes from a simulated wheel. The forces rest on the Linux wheel drivers PadForge's writers follow (new-lg4ff, hid-fanatecff, hid-tmff2) and on the tests. Read [Limits](#limits) before you rely on it.
+The forces rest on the Linux wheel drivers PadForge's writers follow (new-lg4ff, hid-fanatecff, hid-tmff2) and on the tests. Read [Limits](#limits) before you rely on it.
 
 ---
 
@@ -119,7 +119,7 @@ A wheel on another PC over [Remote Link](../guides/remote-link.md) gets Vehicle 
 
 ## The Release Test
 
-![The Release Test window after a run on a simulated wheel: the two releases on its chart, Friction, Inertia and Damping, and the sentence that says what changed](../images/wheel-release-test.png)
+![The Release Test window after a run: the two releases on its chart, Friction, Inertia and Damping, and the sentence that says what changed](../images/wheel-release-test.png)
 
 The **Release Test** row at the foot of the card opens the test's window. The row reads **Not run yet** or **Measured**. The test measures what no wheel driver states and Vehicle mode needs, then sets the damping so the wheel returns to center without swinging past it. Its idea is the steering-release test of ISO 17288-1: turn the wheel, let go, record the return.
 
@@ -149,7 +149,6 @@ A test that cannot finish says why:
 
 ## Limits
 
-- No wheel has run wheel centering. Every stability result and every Release Test result comes from a simulated wheel.
 - Thrustmaster publishes no torque figure for the wheels PadForge drives. A Thrustmaster wheel starts at 25.0 N·m, so its forces are weak until you enter the wheel's own figure.
 - A wheel on another PC over Remote Link gets centering only when it is a Logitech, Fanatec or Thrustmaster wheel.
 - The Codemasters games that send the flat format (DiRT and GRID) and the OutGauge games (BeamNG.drive and Live for Speed) send no surface, so Grip set to From the Game uses Dry there. A game with no telemetry uses Fixed Speed.

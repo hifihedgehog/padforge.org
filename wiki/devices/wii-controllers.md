@@ -73,7 +73,7 @@ The bar gives no serial number for a remote. PadForge reads the remote's factory
 - An empty bar slot gets no device row. A slot that fails every write is not a remote, however much input it sends. A remote that syncs into it later appears once it answers a status request.
 - A remote saved under the bar slot it sat in before 5.3.0 takes that entry over the first time it connects with a serial. Its slot assignments carry over. An entry that is online is never taken.
 
-Nobody has run a DolphinBar with this code yet. The driver change was written against mode 4.
+The driver change was written against mode 4.
 
 ---
 

@@ -333,10 +333,6 @@ The first partition has no journal. After the first start little is written ther
 
 ---
 
-## What has been tried
-
-Two Raspberry Pi 400s have started from cards with an image built this way. On cards of 1 TB the second partition filled the card at the first start while the rest went on, and one freshly written card was set up from a phone as far as the open page. Twelve resets that threw away what was not yet written left the settings and the saved network whole. Nobody has started the card in a Raspberry Pi 4, 5, 500 or 500+, given it settings in Raspberry Pi Imager itself, or pulled the plug while its first partition was being written.
-
 ---
 
 ## Related pages

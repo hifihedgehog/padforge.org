@@ -109,10 +109,6 @@ A [macro](../guides/macros.md) has four actions for the screens, in the group **
 
 In the first two, **Screen** picks the kind: **Monochrome Screen**, **Color Screen** or **Screen Overlay**. The last one draws on a [Screen Overlay](screen-overlay.md#macros), whichever virtual controller runs the macro.
 
-## What has been tried
-
-On a Raspberry Pi 400, PadForge has drawn on stand-ins for a G15 v2 and a G19, programs that take pictures and send keys the way the real keyboards are documented to. The pictures arrived whole, the keys pressed their buttons, and the macro actions ran. No real keyboard with a screen has been plugged in yet.
-
 ## Related pages
 
 - [Screen Overlay](screen-overlay.md): the same modes on a display at the Pi.

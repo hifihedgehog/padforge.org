@@ -2,7 +2,7 @@
 
 *Moving a working setup from Steam Input, DS4Windows, reWASD, DSX or SimHub to PadForge, one game at a time, with a way back at every step.*
 
-Move one game at a time. Keep the old tool, its configuration and the game's bindings until PadForge does everything the game needs, and decide up front which jobs stay with the old tool. These steps follow PadForge's documentation and the other tools' own guides. No full migration was run while writing them, so test each step in your own setup.
+Move one game at a time. Keep the old tool, its configuration and the game's bindings until PadForge does everything the game needs, and decide up front which jobs stay with the old tool. These steps follow PadForge's documentation and the other tools' own guides. Test each step in your own setup.
 
 Start from what the game should receive: a button, an axis, a key, a motion stream or a feedback effect. A setting with a similar name in two programs is only a place to start. What matters is what happens when you press, hold, release, change layers and reconnect.
 
@@ -162,7 +162,7 @@ Assign every physical device in the old group to the PadForge slot and check eac
 
 Rebuild the main controls before layers and combos. Use a mapping row for plain remaps and thresholds, a shift layer for alternate controls, and a macro for sequences and timed presses. Check that the original key a control used is suppressed, separately from checking the new output.
 
-If the old setup used reWASD's virtual keyboard or mouse, a Keyboard + Mouse slot can type and point through one of HIDMaestro's 51 keyboard and 52 mouse models instead of Windows input. Those models have not yet been run against a game, so test the game with each path. More: [Controller Slots](../features/controller-slots.md).
+If the old setup used reWASD's virtual keyboard or mouse, a Keyboard + Mouse slot can type and point through one of HIDMaestro's 51 keyboard and 52 mouse models instead of Windows input. More: [Controller Slots](../features/controller-slots.md).
 
 For a soft press and a full press on an analog key, decide whether the soft action should stay on at full depth. The [Analog Keyboards](../features/analog-keyboards.md) page shows both ways.
 

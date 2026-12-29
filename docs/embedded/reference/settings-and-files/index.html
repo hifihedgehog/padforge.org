@@ -3355,17 +3355,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4384,17 +4373,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4438,7 +4416,7 @@
                 
                   
 <h1 id="settings-and-files">Settings and Files<a class="headerlink" href="#settings-and-files" title="Permanent link">¶</a></h1>
-<p class="pf-lede">Every file the Pi keeps, who writes it and when, what happens when one is damaged, and how your settings move to another Pi or come from a PC.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-files-at-a-glance">The files at a glance</a></li><li><a href="#padforgexml">PadForge.xml</a></li><li><a href="#the-pis-own-files">The Pi’s own files</a></li><li><a href="#files-you-bring">Files you bring</a></li><li><a href="#the-web-controllers-certificate">The Web Controller’s certificate</a></li><li><a href="#caches-and-temporary-files">Caches and temporary files</a></li><li><a href="#when-the-power-goes">When the power goes</a></li><li><a href="#move-your-settings">Move your settings</a></li><li><a href="#where-the-code-is">Where the code is</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">Every file the Pi keeps, who writes it and when, what happens when one is damaged, and how your settings move to another Pi or come from a PC.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-files-at-a-glance">The files at a glance</a></li><li><a href="#padforgexml">PadForge.xml</a></li><li><a href="#the-pis-own-files">The Pi’s own files</a></li><li><a href="#files-you-bring">Files you bring</a></li><li><a href="#the-web-controllers-certificate">The Web Controller’s certificate</a></li><li><a href="#caches-and-temporary-files">Caches and temporary files</a></li><li><a href="#when-the-power-goes">When the power goes</a></li><li><a href="#move-your-settings">Move your settings</a></li><li><a href="#where-the-code-is">Where the code is</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>PadForge keeps its settings beside its program, on the Pi as on a PC. On the Pi that folder is <code>/var/<wbr/>lib/<wbr/>padforge-embedded</code>. It belongs to the system user <code>_padforge</code>, and only that user and root can open it. Over SSH you see it with this command:</p>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>ls<span class="w"> </span>-lA<span class="w"> </span>/var/lib/padforge-embedded
 </code></pre></div>
@@ -4889,8 +4867,6 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w
 </tbody>
 </table></div>
 <p>The first one is in PadForge’s repository, the others in the one of PadForge Embedded.</p>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>A Raspberry Pi 400 was reset twelve times in a way that loses all unwritten data, while the card itself kept its power. <code>PadForge.xml</code> was whole each time. In the four resets right after a save, the old file was back. A change to <code>box.json</code> was there after all four resets that tested it. The settings of a Pi have been moved to a newly written card, and profiles have been exported and imported. Nobody has moved settings to a second Pi or a whole settings file from a PC yet.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../updates-internals/">Updates and Recovery Internals</a>: what an update does in the program’s folder.</li>

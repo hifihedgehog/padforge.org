@@ -250,10 +250,6 @@ A board for development can be an exception to the first line. With the kernel's
 | `DIAG MAPPINGS embedded` | How many mapping rows went to SDL at the start |
 | `DIAG STALL` | SDL or a sweep took 25 ms or longer, or a whole pass took 50 ms |
 
-## What has been tried
-
-A real DualSense has driven a virtual controller on a real Pi, on its cable and over Bluetooth. A real Xbox Series X controller was read there through the kernel's `xpad`, and rumble from the computer reached it. SDL's own driver for that controller, and most other devices named here, were tried with stand-ins, programs that send what the real device is documented to send. The pick of the polling rate has run on a Pi as well. Nobody has tried the GameCube adapter, the Switch 2 controllers on a cable, the Xbox 360 Big Button receiver or the train controllers in any form.
-
 ## Related pages
 
 - [Device Readers](device-readers.md): the readers in front of SDL and beside it, device by device.

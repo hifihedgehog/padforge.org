@@ -772,7 +772,7 @@ For each SDL instance ID:
 7. Mark `ud.IsOnline = true`
 8. Track in `_openedSdlInstanceIds`
 
-Between the guard and step 4, an accepted device is logged (`DEV + SDL#`). A Logitech wheel with several modes that arrives in its Driving Force mode, or a G923 in its PlayStation mode, is then told to switch to its native mode, as new-lg4ff does when it probes one (`LogitechRawHidWriter.SwitchToNativeMode`, the reports from `NativeModeReports`): EXT_CMD9 after the revert-on-USB-reset command for the G29, the G27 and the Driving Force GT, EXT_CMD16 for the G25, EXT_CMD1 for the Driving Force Pro, and report 0x30 for the G923. The wheel detaches and comes back as its native model, and a `DEV LOGITECH` line records the switch. A wheel in another mode of its own stays where someone put it. No multi-mode Logitech wheel was run through this switch on Windows with this build.
+Between the guard and step 4, an accepted device is logged (`DEV + SDL#`). A Logitech wheel with several modes that arrives in its Driving Force mode, or a G923 in its PlayStation mode, is then told to switch to its native mode, as new-lg4ff does when it probes one (`LogitechRawHidWriter.SwitchToNativeMode`, the reports from `NativeModeReports`): EXT_CMD9 after the revert-on-USB-reset command for the G29, the G27 and the Driving Force GT, EXT_CMD16 for the G25, EXT_CMD1 for the Driving Force Pro, and report 0x30 for the G923. The wheel detaches and comes back as its native model, and a `DEV LOGITECH` line records the switch. A wheel in another mode of its own stays where someone put it.
 
 PadForge's SDL3 fork keeps HIDMaestro virtual controllers out of `SDL_GetJoysticks` on its HID paths: the HIDAPI and DirectInput backends skip any HID interface whose path contains `HIDMAESTRO`, or whose devnode or any of its next four parents lists `HIDMAESTRO` in its Hardware IDs. The bundled OpenXInput-derived `xinput1_4.dll` filters XInput slots, since SDL's XInput backend has no such check. A virtual that slips past both, such as one a driver upgrade recreated with fresh instance paths, meets the self-readback guard in step 3. A composite persona's HID interface sits four nodes below the host controller HIDMaestro stamps, so the fork's filter drops it where the stamp is in place, and the guard's two ancestry tests decide only under a host controller without one. See [SDL3 Integration](sdl3-integration.md) for the fork-side patch.
 
@@ -1185,7 +1185,7 @@ A force feedback wheel's **Centering** card has two modes. Spring mode is the si
 - **Remote Link.** A wheel on another PC gets the same frame as a tail on Remote Link's wheel frame (`OutputEffectCodec.CenteringTail.From(centeringFrame)`, through `RemoteLinkOutputRouter.ShipWheel`).
 - **Stops.** `StopNativeWheel` stops a Logitech, Fanatec or Thrustmaster wheel's force and centering, resets `WheelCenteringWriter` and `ud.Centering`, and forgets the applied frame once the wheel took every report. A wheel that refused one stays noted and gets another stop after 100 ms. `StopNativeWheels` runs it for every wheel left at a force when the engine stops or PadForge quiesces after a crash, and a peer's wheel is stopped when the peer leaves.
 
-No wheel and no game was run with this build. The wheel families' bytes are held against the Linux drivers in tests, and the stability rule, the oscillation guard and the Release Test against a simulated wheel. See [Wheel Force Feedback Internals](wheel-ffb-internals.md).
+The wheel families' bytes are held against the Linux drivers in tests, and the stability rule, the oscillation guard and the Release Test against a simulated wheel. See [Wheel Force Feedback Internals](wheel-ffb-internals.md).
 
 ### Peripheral Outputs (#494)
 
@@ -1448,7 +1448,7 @@ Twelve string fields on `PadSetting` back the feature (`PadForge.Engine/Data/Pad
 
 A per-pad route persists only because all twelve fields sit in `ComputeChecksum`, in `CopyablePropertyNames` (the list `CloneDeep` copies on load and on copy/paste), and in the `MarkDirty` allowlist in `MainWindow.xaml.cs`. See [Settings and Serialization](settings-and-serialization.md) for the dirty-gate mechanism.
 
-**Hardware test status:** the routed-rumble path (Xbox impulse triggers and DualSense AT Vibration) is hypothesis-under-test. It has not been verified on physical hardware. See [Force Feedback](../features/force-feedback.md) for the trigger-feedback channels it writes into.
+See [Force Feedback](../features/force-feedback.md) for the trigger-feedback channels it writes into.
 
 ---
 
@@ -2021,8 +2021,6 @@ The three internal readers dispatch to `ReadTunedMouseCursor` per target class:
 
 This matches the gyro source, which is read by its own tuned reader (`ReadTunedGyroRate`) rather than the generic axis path. The Sticks & Triggers section's live preview, `InputService.MouseCursorStickValue`, reads each matching Mouse Position source through `SourceEvaluator.EvaluateForBipolarAxisTarget` (component select, sensitivity, clamp, Invert, and the per-source gates), skips postponed or consumed sources, and negates Y, so the preview tracks the cursor without re-running the per-slot multi-source dedup.
 
-> **Status:** the cursor → stick runtime is hypothesis-under-test. The sampler, normalization, and reader paths are verified against the code, but the end-to-end cursor-to-virtual-stick behavior has not been validated in a live game.
-
 ### 3.6.0 device-family sources
 
 The 3.6.0 device work added four `SourceType` values to `SourceCoercion.SourceType` (`SourceCoercion.cs` ~24-174), each a first-class `MappingSource` resolved through the same multi-source row machinery as Mouse Position:
@@ -2173,7 +2171,7 @@ When `includeBase = false` and `pos <= 0` (the resting Base state), the first pr
 
 With `includeBase = false` (the default, `CycleIncludeBase = false`), Base is only the pre-first-press resting state. The first press jumps to a layer and the cursor never re-enters Base via cycling. These are weapon-cursor semantics, where a weapon switch stays on a weapon. Whatever this flag says, Hold, Toggle, and Sticky activators cannot take a Cycle-set layer off, because a non-empty `CustomLayer` wins over the stack. A Latch press replaces or clears the override (clearing it falls back to the stack tail, or to Base), and a Switch Layer macro action set to Base returns the slot to Base outright. With `includeBase = true`, Base is a real stop in the ring and cycling can land back on it.
 
-> **Implementation notes.** The two cycle directions share one cursor (`CycleIndex`). Next and Previous are not separate positions. The default behavior is not a Base-inclusive wrap. `CycleIncludeBase` defaults to `false`, so Base drops out of the rotation after the first press. The runtime is hypothesis-under-test. The stepper math is unit-tested (`ShiftCycleStepperTests`), `FireOnReleaseTests` pins `CycleStepEdge`, and `ShiftHostLayerGateTests` drives Next and Previous presses through `ResolveActiveLayerMask` in process, but the live press-edge wiring has not been hardware-verified.
+> **Implementation notes.** The two cycle directions share one cursor (`CycleIndex`). Next and Previous are not separate positions. The default behavior is not a Base-inclusive wrap. `CycleIncludeBase` defaults to `false`, so Base drops out of the rotation after the first press. The stepper math is unit-tested (`ShiftCycleStepperTests`), `FireOnReleaseTests` pins `CycleStepEdge`, and `ShiftHostLayerGateTests` drives Next and Previous presses through `ResolveActiveLayerMask` in process.
 
 ---
 

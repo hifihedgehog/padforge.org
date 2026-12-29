@@ -145,10 +145,6 @@ PadForge does that by itself. It waits until the Pi has run for half an hour and
 
 ---
 
-## What has been tried
-
-Two Raspberry Pi 400s have joined a network that a phone picked on the setup network, and after a wrong password the setup network came back in about 20 seconds. A Wi-Fi chip stopped answering twice. The second time the Pi restarted itself, and the page was back after 18 minutes. Nobody has tried a network cable with a router, a network that hides its name, one with WPA3, or the Wi-Fi page on a real display.
-
 ## Related pages
 
 - [Another network, a lost code](../guides/moving-and-recovery.md): moving the Pi, and every way back to the page.

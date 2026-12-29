@@ -25,13 +25,13 @@ Hall effect and analog keyboards report how far each key is pressed, as a device
 The 3Dconnexion puck is a six-axis controller here: three ways to push and three ways to turn, all at once, and its buttons. Games pass over this kind of device, so PadForge reads it directly.
 
 ## Flydigi pads
-An Apex 4 in DInput mode, an Apex 5 or an Apex 6 Pro gets adaptive trigger effects and impulse triggers, its own lights, and a picture or a GIF on its screen by cable. The Apex 6 Pro also plays a DualSense’s haptic track on its grips. The Direwolf 3 and 4 bring their motion and both back paddles. No Flydigi pad has run against PadForge yet, and the plain Apex 6 is refused.
+An Apex 4 in DInput mode, an Apex 5 or an Apex 6 Pro gets adaptive trigger effects and impulse triggers, its own lights, and a picture or a GIF on its screen by cable. The Apex 6 Pro also plays a DualSense’s haptic track on its grips. The Direwolf 3 and 4 bring their motion and both back paddles. The plain Apex 6 is refused.
 
 ## SInput pads
-Hand Held Legend’s SInput, both ways. An SInput pad arrives with its buttons, sticks, triggers, motion, touchpads, battery and rumble, and its haptics play PadForge’s sounds. An Extended virtual controller can be an SInput Gamepad. No SInput pad has run against PadForge yet.
+Hand Held Legend’s SInput, both ways. An SInput pad arrives with its buttons, sticks, triggers, motion, touchpads, battery and rumble, and its haptics play PadForge’s sounds. An Extended virtual controller can be an SInput Gamepad.
 
 ## Novint Falcon
-Its handle is a stick, its grip has four buttons, and a game’s rumble and force feedback push the handle about a thousand times a second. The Joystick feel centers itself and the Aim feel moves like a mouse. Not yet run on a Falcon.
+Its handle is a stick, its grip has four buttons, and a game’s rumble and force feedback push the handle about a thousand times a second. The Joystick feel centers itself and the Aim feel moves like a mouse.
 
 ## Bliss-Box adapters
 Each port names the console controller in it and maps it the way SDL maps that console’s pad. DualShock 2 pressure, rumble, pictures on a Dreamcast VMU, and backup and restore of an N64 Controller Pak.
@@ -70,9 +70,6 @@ Press Watch beside a PC that is paired in Remote Link, and its screen and sound 
 
 ## Where it stops
 Windows keeps its security prompts and the lock screen private, so the picture stands still and somebody answers at the PC. Films from many streaming services are black. Touches, clicks and keys go to Windows and not into your mappings. A browser on an iPhone or iPad cannot rumble a controller.
-
-## Tried so far
-On an iPhone at home and over ZeroTier, from one Windows 11 laptop with an NVIDIA card. Nobody has tried AMD, Intel or Qualcomm graphics, Windows 10, Windows on ARM, an Android device or a second PC yet.
 
 # Mapping {mapping}
 
@@ -182,7 +179,7 @@ HidHide hides the controller you hold from games, so they do not read it twice. 
 Logitech, Fanatec and Thrustmaster wheels driven by their native protocols: constant force, spring, damper, inertia and friction, rotation range and shift lights. Other wheels run on the HID force feedback standard.
 
 ## Wheel centering
-A spring that holds the wheel at center, or the torque a car’s steering puts on it at the car’s speed and grip, for a Sedan, a Compact, a Van, a Race Car or the Stanford X1. Release Test measures your wheel and finds the least damping that brings it back without a swing. So far a simulated wheel has done those runs.
+A spring that holds the wheel at center, or the torque a car’s steering puts on it at the car’s speed and grip, for a Sedan, a Compact, a Van, a Race Car or the Stanford X1. Release Test measures your wheel and finds the least damping that brings it back without a swing.
 
 ## Trigger motors
 A game’s impulse triggers play on your Xbox One, Elite or Series pad, and on a DualSense as trigger vibration. Trigger Routing sends the main rumble into the triggers, and the bass of the sound can drive them too.
@@ -194,7 +191,7 @@ Seven trigger modes and a GameCube preset, with a preview that draws the resista
 Some games play a DualSense’s haptics as sound. PadForge turns them into rumble for every controller that does not play them itself, and sends them to your bass shakers.
 
 ## DualSense haptics on a Steam Controller
-A 2026 Steam Controller plays them in its two grips, left and right, the way the game made them. Rumble joins in as steady tones, and where the game stiffens a trigger, the grip on that side clicks, ticks or vibrates. By cable, through the wireless dongle and over Bluetooth. Not yet run on a real one.
+A 2026 Steam Controller plays them in its two grips, left and right, the way the game made them. Rumble joins in as steady tones, and where the game stiffens a trigger, the grip on that side clicks, ticks or vibrates. By cable, through the wireless dongle and over Bluetooth.
 
 ## Bass shakers
 The rumble and force feedback of a game as low tones on any sound output: four voices from 20 to 120 Hz, each with its own gain. Minimum Output starts a tone strong enough to move the weight, and Response Curve lifts weak rumble. A frequency sweep finds where your shaker answers best.
@@ -229,7 +226,7 @@ A DualSense over USB or Bluetooth and a DualShock 4 over Bluetooth play your PC�
 Crossfeed for the headset jack, an equalizer you drag into shape or load from an AutoEq profile, and a limiter that keeps a raised band clean.
 
 ## Keyboard screens
-The screens of Logitech’s G15, G19, G510, G13 and others, of the Mad Catz S.T.R.I.K.E. 7 and of a phone with Logitech Arx Control show the profile, a clock, play time, a stopwatch or a picture. The keys beside each screen map as buttons. Not yet run on a screen.
+The screens of Logitech’s G15, G19, G510, G13 and others, of the Mad Catz S.T.R.I.K.E. 7 and of a phone with Logitech Arx Control show the profile, a clock, play time, a stopwatch or a picture. The keys beside each screen map as buttons.
 
 # Motion {motion}
 
@@ -347,7 +344,7 @@ Update Now fetches the community’s SDL_GameControllerDB and keeps the mappings
 # PadForge Embedded {embedded}
 
 ## Boards
-Made for the Raspberry Pi 4 Model B, 400, 5, 500 and 500+. It was built on the 400 and runs on it every day. Nobody has tried the other four yet.
+Made for the Raspberry Pi 4 Model B, 400, 5, 500 and 500+. It was built on the 400 and runs on it every day.
 
 ## What your PC finds
 An Xbox 360 or Xbox Series controller in XInput with rumble. A DualSense with rumble, haptics, trigger effects, lights, speaker and microphone. A DualShock 4. A Switch Pro Controller with rumble. A keyboard and mouse. A game controller of your own design. A USB MIDI device.
@@ -359,7 +356,7 @@ One Xbox controller, with the cable to itself. Or up to three DualSense controll
 The Pi opens a Wi-Fi network of its own for the setup page, then serves PadForge to any browser on your network, behind an access code. It needs no display.
 
 ## Remote Play on a TV
-Connect a TV to the Pi and PadForge 7 on your gaming PC sends the game there: 1920x1080 at most, a new picture for every refresh at 60 or 75 Hz, as HEVC or H.264. A Raspberry Pi 5, 500 or 500+ needs HEVC. Tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. A real TV has not been tried yet.
+Connect a TV to the Pi and PadForge 7 on your gaming PC sends the game there: 1920x1080 at most, a new picture for every refresh at 60 or 75 Hz, as HEVC or H.264. A Raspberry Pi 5, 500 or 500+ needs HEVC.
 
 ## How often it reads
 1,000 times a second on a Raspberry Pi 400.

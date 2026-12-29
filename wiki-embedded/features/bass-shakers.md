@@ -95,10 +95,6 @@ The sweep uses the **Low Motor** voice. It plays at that voice's gain, only on t
 
 The switch, **Output Device**, **Channel Mode**, **Master Gain**, **Minimum Output** and **Response Curve** each have a reset button. The one on a voice's row checks the voice again and puts back 100% gain and the default frequency. **Reset All** at the top of the card resets everything but the switch.
 
-## What has been tried
-
-On a Raspberry Pi 400, **Test** and **Frequency Sweep** have played to a stand-in for a sound card. No amplifier and no shaker has been connected yet, and no game's rumble has been played this way.
-
 ## Related pages
 
 - [Force Feedback](force-feedback.md): the rumble on the controller itself, and rumble made from sound.

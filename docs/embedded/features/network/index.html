@@ -1654,17 +1654,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3996,17 +3985,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4050,7 +4028,7 @@
                 
                   
 <h1 id="network">Network<a class="headerlink" href="#network" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How to reach PadForge’s page, how to put the Pi on another Wi-Fi, and what the Pi answers to on your network.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-pages-address">The page’s address</a></li><li><a href="#changing-the-wi-fi">Changing the Wi-Fi</a></li><li><a href="#a-network-cable">A network cable</a></li><li><a href="#without-a-network">Without a network</a></li><li><a href="#what-is-open-on-your-network">What is open on your network</a></li><li><a href="#https-for-the-web-controller">HTTPS for the Web Controller</a></li><li><a href="#what-the-pi-asks-for-on-the-internet">What the Pi asks for on the internet</a></li><li><a href="#when-the-pi-drops-off-the-wi-fi">When the Pi drops off the Wi-Fi</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How to reach PadForge’s page, how to put the Pi on another Wi-Fi, and what the Pi answers to on your network.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-pages-address">The page’s address</a></li><li><a href="#changing-the-wi-fi">Changing the Wi-Fi</a></li><li><a href="#a-network-cable">A network cable</a></li><li><a href="#without-a-network">Without a network</a></li><li><a href="#what-is-open-on-your-network">What is open on your network</a></li><li><a href="#https-for-the-web-controller">HTTPS for the Web Controller</a></li><li><a href="#what-the-pi-asks-for-on-the-internet">What the Pi asks for on the internet</a></li><li><a href="#when-the-pi-drops-off-the-wi-fi">When the Pi drops off the Wi-Fi</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <hr/>
 <h2 id="the-pages-address">The page’s address<a class="headerlink" href="#the-pages-address" title="Permanent link">¶</a></h2>
 <p>Open <code>http://NAME.local</code> in a browser on the same network, with the Pi’s name in place of <code>NAME</code>. The Pi sends the browser on to port 8088, where the page is. The address then reads <code>http://NAME.local:8088</code>.</p>
@@ -4245,8 +4223,6 @@
 <p>The Wi-Fi chip of a Raspberry Pi can stop answering. Controllers and the USB cable go on, but no browser reaches the page. Only a restart of the Pi brings the chip back.</p>
 <p>PadForge does that by itself. It waits until the Pi has run for half an hour and nobody has used it for 15 minutes. If the chip stops again soon after, the half hour doubles each time. It does not restart a Pi that is on a network cable. If you do not want to wait, unplug the Pi and plug it in again.</p>
 <hr/>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>Two Raspberry Pi 400s have joined a network that a phone picked on the setup network, and after a wrong password the setup network came back in about 20 seconds. A Wi-Fi chip stopped answering twice. The second time the Pi restarted itself, and the page was back after 18 minutes. Nobody has tried a network cable with a router, a network that hides its name, one with WPA3, or the Wi-Fi page on a real display.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../guides/moving-and-recovery/">Another network, a lost code</a>: moving the Pi, and every way back to the page.</li>

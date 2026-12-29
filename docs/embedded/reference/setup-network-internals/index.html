@@ -3715,17 +3715,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4140,17 +4129,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4194,7 +4172,7 @@
                 
                   
 <h1 id="setup-network-internals">Setup Network Internals<a class="headerlink" href="#setup-network-internals" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How a Pi without a network opens a Wi-Fi network of its own, joins the one you pick, and gives you the address and the code of its page.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-parts">The parts</a></li><li><a href="#when-the-setup-network-opens">When the setup network opens</a></li><li><a href="#the-setup-network">The setup network</a></li><li><a href="#how-the-page-opens-on-a-phone">How the page opens on a phone</a></li><li><a href="#what-a-guest-reaches">What a guest reaches</a></li><li><a href="#the-list-of-networks">The list of networks</a></li><li><a href="#a-join-step-by-step">A join, step by step</a></li><li><a href="#how-you-get-the-address-and-the-code">How you get the address and the code</a></li><li><a href="#looking-for-a-network-it-knows">Looking for a network it knows</a></li><li><a href="#changing-the-network-later">Changing the network later</a></li><li><a href="#the-country-of-the-radio">The country of the radio</a></li><li><a href="#a-wi-fi-chip-that-stops-answering">A Wi-Fi chip that stops answering</a></li><li><a href="#for-developers">For developers</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How a Pi without a network opens a Wi-Fi network of its own, joins the one you pick, and gives you the address and the code of its page.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-parts">The parts</a></li><li><a href="#when-the-setup-network-opens">When the setup network opens</a></li><li><a href="#the-setup-network">The setup network</a></li><li><a href="#how-the-page-opens-on-a-phone">How the page opens on a phone</a></li><li><a href="#what-a-guest-reaches">What a guest reaches</a></li><li><a href="#the-list-of-networks">The list of networks</a></li><li><a href="#a-join-step-by-step">A join, step by step</a></li><li><a href="#how-you-get-the-address-and-the-code">How you get the address and the code</a></li><li><a href="#looking-for-a-network-it-knows">Looking for a network it knows</a></li><li><a href="#changing-the-network-later">Changing the network later</a></li><li><a href="#the-country-of-the-radio">The country of the radio</a></li><li><a href="#a-wi-fi-chip-that-stops-answering">A Wi-Fi chip that stops answering</a></li><li><a href="#for-developers">For developers</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>A Pi that finds no network opens one of its own. A phone that joins it gets a page with the networks nearby, and the Pi goes to the one picked there. This page follows that path through the code, with its times, files and requests. <a href="../../start/first-start/">First Start</a> has the steps for somebody who wants to get going.</p>
 <hr/>
 <h2 id="the-parts">The parts<a class="headerlink" href="#the-parts" title="Permanent link">¶</a></h2>
@@ -4585,8 +4563,6 @@
 <p>The helper is <code>tools/<wbr/>box-install/<wbr/>setup_<wbr/>helper.py</code>, installed as <code>/usr/<wbr/>lib/<wbr/>padforge-embedded/<wbr/>setup-helper</code>. <code>--retry</code> and <code>--lost</code> change the three and the two minutes, in seconds. <code>--open-now</code> opens the setup network at once, even while the Pi is on a Wi-Fi network. With a network cable it closes again at the next look. <code>--socket</code>, <code>--settings</code> and <code>--state-dir</code> move its files.</p>
 <p><code>sudo journalctl -u padforge-embedded-setup</code> shows each change of state, each join and each restart it asked for. <code>test_setup_helper.py</code> beside it tests the helper with a stand-in for NetworkManager. <code>setup-network-test.py</code> runs the real helper with the real <code>nft</code> and <code>dnsmasq</code> in network namespaces, and knocks on the open and closed ports.</p>
 <hr/>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>Two Raspberry Pi 400s have joined a network from a phone over their setup network, once with a freshly written card. Between two Pis, a wrong password brought the setup network back after about 20 seconds, a known network was found again by itself, and a name and a password with accented letters arrived whole. A Wi-Fi chip stopped answering twice. The second time the Pi restarted for it as described, and its page was back after 18 minutes. The packet filter has run on a test machine with virtual cables and not on a Pi, and nobody has tried WPA3, a hidden network, a network cable, or a join from the display with a real radio.</p>
 <hr/>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>

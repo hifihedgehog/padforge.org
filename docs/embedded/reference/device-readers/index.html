@@ -3319,17 +3319,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4062,17 +4051,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4116,7 +4094,7 @@
                 
                   
 <h1 id="device-readers">Device Readers<a class="headerlink" href="#device-readers" title="Permanent link">¶</a></h1>
-<p class="pf-lede">What reads the devices that SDL’s Linux build does not: arcade boards, old serial controllers, DJI remotes, light guns, head trackers, MIDI, NFC and more. For each one: how the Pi reaches it, what PadForge gets, and what goes back.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#three-ways-to-hand-a-device-over">Three ways to hand a device over</a></li><li><a href="#how-a-reader-in-front-of-sdl-works">How a reader in front of SDL works</a></li><li><a href="#usb-devices-one-by-one">USB devices, one by one</a></li><li><a href="#icade-controllers">iCade controllers</a></li><li><a href="#serial-controllers">Serial controllers</a></li><li><a href="#dji-remotes">DJI remotes</a></li><li><a href="#xbox-controllers-and-bluetooth-le">Xbox controllers and Bluetooth LE</a></li><li><a href="#what-the-layer-answers-in-sdls-place">What the layer answers in SDL’s place</a></li><li><a href="#readers-in-padforges-own-code">Readers in PadForge’s own code</a></li><li><a href="#what-nothing-on-the-pi-reads">What nothing on the Pi reads</a></li><li><a href="#adding-a-reader">Adding a reader</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">What reads the devices that SDL’s Linux build does not: arcade boards, old serial controllers, DJI remotes, light guns, head trackers, MIDI, NFC and more. For each one: how the Pi reaches it, what PadForge gets, and what goes back.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#three-ways-to-hand-a-device-over">Three ways to hand a device over</a></li><li><a href="#how-a-reader-in-front-of-sdl-works">How a reader in front of SDL works</a></li><li><a href="#usb-devices-one-by-one">USB devices, one by one</a></li><li><a href="#icade-controllers">iCade controllers</a></li><li><a href="#serial-controllers">Serial controllers</a></li><li><a href="#dji-remotes">DJI remotes</a></li><li><a href="#xbox-controllers-and-bluetooth-le">Xbox controllers and Bluetooth LE</a></li><li><a href="#what-the-layer-answers-in-sdls-place">What the layer answers in SDL’s place</a></li><li><a href="#readers-in-padforges-own-code">Readers in PadForge’s own code</a></li><li><a href="#what-nothing-on-the-pi-reads">What nothing on the Pi reads</a></li><li><a href="#adding-a-reader">Adding a reader</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>PadForge’s fork of SDL has drivers for many devices that SDL itself does not know. Some of them exist for Windows alone, because they open their device with calls to Windows, or because the rule that lets them have a USB device is a rule for Windows. The other half of each driver, the part that knows the device’s language, makes no system call at all.</p>
 <p>So the Pi compiles the fork’s protocol sources unchanged and puts a small file of its own around each one. That file opens the device the Linux way. The result ends up in SDL again, and PadForge reads it as it does on Windows.</p>
 <p>Paths are written as on <a href="../input-path/">Input Path</a>: <code>PadForge.App/</code> and <code>PadForge.Engine/</code> are in PadForge’s repository, <code>src/</code> is in the fork of SDL, and everything else is in this one.</p>
@@ -4518,8 +4496,6 @@
 <li>Name your file and the protocol sources in <code>tools/<wbr/>box-install/<wbr/>payload.sh</code>. The installer compiles them on the Pi with <code>gcc</code>.</li>
 <li>Write a test beside it. <code>vendorusb-test.c</code>, <code>konami-test.c</code> and <code>dji-test.c</code> show how. The programs in <code>tools/linux-probe</code> play the device through the kernel’s <code>raw_gadget</code>, so that the reader has a real USB device to open.</li>
 </ol>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>Every reader on this page has run on a Pi with stand-ins alone, programs that send what the real device is documented to send. The hand-over of Microsoft’s wired Xbox controllers from the kernel to SDL has too. For NFC the stand-in was a virtual reader, and for the Falcon it took the place of Force Dimension’s library. Nobody has tried a Navigation controller.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../input-path/">Input Path</a>: the way of every device, from the kernel to the loop.</li>

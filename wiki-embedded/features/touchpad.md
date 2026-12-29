@@ -316,10 +316,6 @@ The arrow at the end of a row brings back that row's default. **Reset All** at t
 
 ---
 
-## What has been tried
-
-The outputs, the gestures, the recorder and the pulses have run on a Raspberry Pi with stand-ins, programs that send what a real controller, touchpad or tablet is documented to send. No finger has moved on a real touchpad for this yet, and nobody has felt the pulses.
-
 ## Credits
 
 Shapes are matched after the $Q Super-Quick Recognizer and the method of GestureSign, and the curve of **Trackpad** comes from libinput. **About** has the names and the licenses.

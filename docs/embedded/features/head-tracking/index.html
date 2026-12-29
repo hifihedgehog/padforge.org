@@ -2155,17 +2155,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3874,17 +3863,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3928,7 +3906,7 @@
                 
                   
 <h1 id="head-tracking">Head Tracking<a class="headerlink" href="#head-tracking" title="Permanent link">¶</a></h1>
-<p class="pf-lede">Turn your head to look around in a game. OpenTrack sends the movement over your network, and the Pi turns it into six axes that you map like a stick.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#turning-it-on">Turning it on</a></li><li><a href="#setting-up-opentrack">Setting up OpenTrack</a></li><li><a href="#the-device-row">The device row</a></li><li><a href="#mapping-it">Mapping it</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">Turn your head to look around in a game. OpenTrack sends the movement over your network, and the Pi turns it into six axes that you map like a stick.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#turning-it-on">Turning it on</a></li><li><a href="#setting-up-opentrack">Setting up OpenTrack</a></li><li><a href="#the-device-row">The device row</a></li><li><a href="#mapping-it">Mapping it</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <figure class="pf-figure pf-figure--window" style="--ratio: 1.6000; --most: 1152px; --shot: 2880"><a aria-label="Open the picture: The Head Tracking page under Extras: its switch is on, the card says that poses arrive over UDP, and the cards Sources and Range stand below" class="pf-zoom" href="../../images/head-tracking-page.webp"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../../images/head-tracking-page-800.avif 800w, ../../images/head-tracking-page-1600.avif 1600w" type="image/avif"/><img alt="" decoding="async" height="1800" src="../../images/head-tracking-page.webp" width="2880"/></picture></a><figcaption>The Head Tracking page under Extras: its switch is on, the card says that poses arrive over UDP, and the cards Sources and Range stand below</figcaption></figure>
 <p><a href="https://github.com/opentrack/opentrack">OpenTrack</a> is a free program for a PC. It reads your head from a webcam, an infrared clip, a phone or an eye tracker. The PC can be the computer at the end of the USB cable or any other one on your network. The movement always comes over the network, because the USB cable carries controllers alone.</p>
 <p>Some phone trackers send OpenTrack’s format themselves. They can send to the Pi without OpenTrack.</p>
@@ -4075,8 +4053,7 @@
 <p>If an axis runs the wrong way, turn on <strong>Invert</strong> for it. The axes work on every row that takes one: a stick, a trigger, or the mouse of a Keyboard + Mouse controller. <a href="../stick-deadzones/">Stick Deadzones</a> shapes them like a real stick.</p>
 <p>An input set to <strong>(Any Device)</strong> never reads the head tracker. Pick its axis by name.</p>
 <hr/>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>A test program has sent OpenTrack’s format to a Pi, and the six axes followed it. OpenTrack itself and a real head tracker have not been tried, so check each axis under <strong>Test Inputs</strong> on the <strong>Devices</strong> page and use <strong>Invert</strong> where one runs the wrong way.</p>
+<p>Check each axis under <strong>Test Inputs</strong> on the <strong>Devices</strong> page, and use <strong>Invert</strong> where one runs the wrong way.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../devices/">Devices</a>: assigning the row and watching its axes</li>

@@ -3598,17 +3598,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4306,17 +4295,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4360,7 +4338,7 @@
                 
                   
 <h1 id="the-pages-code">The Page’s Code<a class="headerlink" href="#the-pages-code" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How the scripts in <code>tools/box/web</code> make PadForge’s window out of a web page: the model they read, the controls they share, the pictures they draw and the tests that press them.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-folder">The folder</a></li><li><a href="#the-model">The model</a></li><li><a href="#the-shell">The shell</a></li><li><a href="#from-padforges-window-to-the-page">From PadForge’s window to the page</a></li><li><a href="#shared-controls">Shared controls</a></li><li><a href="#colors">Colors</a></li><li><a href="#pictures-of-controllers">Pictures of controllers</a></li><li><a href="#packing-the-3d-models">Packing the 3D models</a></li><li><a href="#words">Words</a></li><li><a href="#text-direction">Text direction</a></li><li><a href="#mouse-finger-and-keyboard">Mouse, finger and keyboard</a></li><li><a href="#the-tests">The tests</a></li><li><a href="#adding-a-card">Adding a card</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How the scripts in <code>tools/box/web</code> make PadForge’s window out of a web page: the model they read, the controls they share, the pictures they draw and the tests that press them.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-folder">The folder</a></li><li><a href="#the-model">The model</a></li><li><a href="#the-shell">The shell</a></li><li><a href="#from-padforges-window-to-the-page">From PadForge’s window to the page</a></li><li><a href="#shared-controls">Shared controls</a></li><li><a href="#colors">Colors</a></li><li><a href="#pictures-of-controllers">Pictures of controllers</a></li><li><a href="#packing-the-3d-models">Packing the 3D models</a></li><li><a href="#words">Words</a></li><li><a href="#text-direction">Text direction</a></li><li><a href="#mouse-finger-and-keyboard">Mouse, finger and keyboard</a></li><li><a href="#the-tests">The tests</a></li><li><a href="#adding-a-card">Adding a card</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>The page is about 71,000 lines of plain JavaScript in 60 files, with 45 style sheets beside them. It uses no framework and no bundler. The browser gets each file as it stands in the folder, so the code in the browser’s developer tools is the code you edit.</p>
 <p>The page decides very little. PadForge’s own view models run on the Pi and reach the page as a graph of JSON objects, which <a href="../page-server-internals/">Page Server Internals</a> describes. The page draws those objects, asks for writes to them and runs their commands, all under the names they have in PadForge’s source. Whoever knows <code>PadViewModel</code> knows what a controller’s page binds.</p>
 <h2 id="the-folder">The folder<a class="headerlink" href="#the-folder" title="Permanent link">¶</a></h2>
@@ -4755,8 +4733,6 @@
 <li>Run <code>page-words.py</code>.</li>
 </ol>
 <p>The server reads the page’s files from the disk for each request. On an installed Pi they are in <code>/usr/<wbr/>share/<wbr/>padforge-embedded/web</code>, so a changed file shows after the page is loaded again. The next update replaces the folder.</p>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>In Microsoft Edge the click scripts have run against a Raspberry Pi 400. In Firefox and in WebKitGTK, which shares its engine with Safari, about 130 of them have run against the program on a computer with Linux. Fingers were simulated in Edge, and in Firefox for drags alone. Nobody has opened the page in Safari itself, nor in its present form on a phone or a tablet, and no screen reader has read it.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../page-server-internals/">Page Server Internals</a>: the server, the socket and its messages</li>

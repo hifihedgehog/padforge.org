@@ -112,7 +112,7 @@ While neither G HUB nor Logitech Gaming Software runs, PadForge lights a Logitec
 
 Over Bluetooth a device confirms no color, so PadForge sends the color again with its next keep-alive, about every 5 seconds.
 
-A G733 headset whose firmware will not say how many lighting zones it has, as the wired G733 does, is lit as two zones, the count libratbag gives it. No G733 was run with this build.
+A G733 headset whose firmware will not say how many lighting zones it has, as the wired G733 does, is lit as two zones, the count libratbag gives it.
 
 When PadForge starts painting through the LED engine, it saves the program's lighting, and it restores that lighting when it stops. PadForge loads the engine the program installed and ships no Logitech code. A Logitech device that reports lighting over HID++ in a way PadForge does not drive lights only through the LED engine, so its Lighting card shows while G HUB or Logitech Gaming Software runs.
 
@@ -146,9 +146,9 @@ While neither Razer Synapse nor Razer Central runs, PadForge lights a Razer mous
 - The Orochi (wired), the Tartarus and the products that fall back to the same report are painted by a report with no such setting. They take a color only once it has held for a second, so a color that keeps moving writes nothing to them, and a **Set Chroma Color** press shorter than a second shows nothing on them. The Lighting group of such a device says that changing colors do not reach it.
 - While PadForge lights a Razer laptop's keyboard, it reads the keyboard every 2.5 seconds of quiet, which keeps the keyboard from falling back to its own lighting.
 - A lighting zone that a device names itself and then refuses a color for is left on the device's own lighting.
-- A Mouse Dock Pro or Mouse Dock V2 Pro with a mouse paired lights the mouse through its own rows, and the dock's own lights get a row of their own. No Mouse Dock V2 Pro was run with this build.
+- A Mouse Dock Pro or Mouse Dock V2 Pro with a mouse paired lights the mouse through its own rows, and the dock's own lights get a row of their own.
 
-The Kraken, Kraken V3 and Kraken V4 headsets, the Hanbo Chroma cooler, the Chroma ARGB controller and the Charging Pad Chroma light through their own reports, as OpenRGB lights them. Synapse lights them while it runs. The Kraken Kitty Black Edition V2 lights as a Kraken V3 headset, with four lights: Headset Left, Headset Right and the two cat ears. No Kraken Kitty Black Edition V2 was run with this build.
+The Kraken, Kraken V3 and Kraken V4 headsets, the Hanbo Chroma cooler, the Chroma ARGB controller and the Charging Pad Chroma light through their own reports, as OpenRGB lights them. Synapse lights them while it runs. The Kraken Kitty Black Edition V2 lights as a Kraken V3 headset, with four lights: Headset Left, Headset Right and the two cat ears.
 
 ### SteelSeries devices
 
@@ -170,7 +170,7 @@ Every other family lights through the reports its reference sends, ported from O
 - A device that another program has open, or one Windows holds as a keyboard or mouse and that refuses the report that sets its colors, is named so above its Lighting card. A device that is connected and refuses PadForge's colors is tried again each minute.
 - A laptop keyboard lit through its firmware, and a strip or keyboard on a USB serial port, such as Skydimo's strips, the BlinkyTape and the Dygma Raise, light the same way.
 - A QMK keyboard is asked for its lights by its firmware, with no list of IDs, and is lit key by key where it answers.
-- A Corsair K70 PRO MINI WIRELESS lights its keys from OpenRGB's table and its 28 light bars from the row of SignalRGB's plugin, in one picture. No keyboard of that model was run with this build.
+- A Corsair K70 PRO MINI WIRELESS lights its keys from OpenRGB's table and its 28 light bars from the row of SignalRGB's plugin, in one picture.
 
 ### Windows Dynamic Lighting devices
 

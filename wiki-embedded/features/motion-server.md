@@ -87,10 +87,6 @@ Which sensors feed a place depends on the type:
 - Turn the controller and watch the **Gyro** card on **Motion & Touch**. If nothing moves there, the Pi gets no motion from it.
 - Some routers keep Wi-Fi devices apart from each other, above all on a guest network. Put both on the main network.
 
-## What has been tried
-
-A test program on another computer has read a Pi's Motion Server over the network with the requests that Dolphin sends, all four places and without a damaged packet. The motion in it came from stand-ins for controllers. No emulator has been tried yet.
-
 ## Related pages
 
 - [Gyro](../guides/gyro.md): calibration, sensitivity, and motion that goes over the USB cable

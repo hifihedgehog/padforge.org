@@ -8,8 +8,6 @@ The Pi knows more than 2,000 devices by name. About half of them are [keyboards,
 
 The tables here go by kind. A controller that is in none of them still gets a row on **Devices** if Linux reads it as a controller. Its buttons and axes then have numbers in place of names, and you can [give it a layout](../features/controller-database.md#find-a-mapping-and-guess-a-layout).
 
-Few of these devices have been on a real Pi so far. [What has been tried](#what-has-been-tried) names them.
-
 ---
 
 ## How a device connects
@@ -71,7 +69,7 @@ The keys of a Chatpad have a row of their own on **Devices**. It works through M
 | Switch 2 Pro Controller, GameCube controller for the Switch 2 | Cable, or [Bluetooth without pairing](../guides/bluetooth.md#controllers-that-connect-without-pairing) | Buttons, motion and rumble |
 | Joy-Con 2 | Bluetooth without pairing | Buttons, motion, rumble and the [optical mouse](wii-controllers.md#joy-con-2-optical-mouse). Each half has a row of its own. |
 | Switch controllers of other makers | Cable, their receiver, or Bluetooth if they have it | Buttons. Over Bluetooth motion and rumble too, if the controller has them. |
-| Wii Remote with its extensions, Wii U Pro Controller, Balance Board | Mayflash DolphinBar, or Bluetooth with a [problem that is still open](wii-controllers.md#what-has-been-tried) | See [Wii Controllers](wii-controllers.md) |
+| Wii Remote with its extensions, Wii U Pro Controller, Balance Board | Mayflash DolphinBar, or Bluetooth | See [Wii Controllers](wii-controllers.md) |
 | Poké Ball Plus | Bluetooth without pairing. Press its top button to wake it. | Buttons, no motion |
 
 A GameCube controller needs [an adapter](#gamecube-adapters).
@@ -312,27 +310,6 @@ PadForge lights more than a thousand keyboards, mice, headsets, mousepads, monit
 | Zeemote JS1, Chainpus BGP100, the Phonejoy controllers of 2011 | There is no way. They use an old kind of Bluetooth connection that the Pi has no reader for. |
 
 ---
-
-## What has been tried
-
-Two real controllers have been on a Raspberry Pi 400: a DualSense, on its cable and over Bluetooth, and an Xbox Series X controller on a cable.
-
-The devices in this table have been tried with a stand-in, a program that sends what the real device is documented to send.
-
-| Kind | Tried with a stand-in |
-|---|---|
-| Xbox | Series and Elite controllers on a cable, a Series controller over Bluetooth, the Xbox 360 controller with a Chatpad, the Xbox 360 receiver, a controller of the first Xbox |
-| PlayStation | DualShock 4, DualShock 3 on its cable |
-| Nintendo | Switch Pro Controller, Joy-Con, Switch 2 Pro Controller, Joy-Con 2, GameCube controller for the Switch 2, Poké Ball Plus, Wii Remote with some of its extensions, Balance Board, DolphinBar |
-| Other gamepads | Steam Controllers of 2015 and 2026, Flydigi's Apex 4, Apex 5 and Apex 6 Pro, a controller with SInput firmware |
-| Wheels | Logitech G29, Thrustmaster T300RS, Fanatec CSL DD |
-| Light guns and arcade | GunCon 2, Top Shot Elite, iCade, Namco USIO, Konami P3IO and P4IO |
-| Flight and desk | Steel Battalion, SpaceMouse, TrackIR 2 and 3, CH Multi-Function Panel, Ergodex DX1, PhoenixRC adapter, Game Voice, Tacx T1904 and T1932, the DJI RC on its cable, the DJI RC and RC 2 over the network, and on a serial port a Gravis Stinger and an I-Force wheel and stick |
-| Music | Guitar Hero Live receiver and iOS guitar, Rock Band 3 Pro guitar, Creative Prodikeys, MIDI keyboards |
-| Keyboards and mice | A Wooting, a Ducky and a Razer keyboard, a Logitech G15 and G19 with their screens, media keys, a touchpad, a drawing tablet, a Logitech MX Master 4 and G502 X PLUS, an iFeel Mouse, a Corsair light strip |
-| Others | Bliss-Box, Buffalo's PlayStation converter, Intel's base station, uDraw GameTablet, Tony Hawk board, Rift DK1, P5 Glove, Daydream, Gear VR, Oculus Go, Zwift Play and Click, Myo, Novint Falcon, NFC readers, microphones, a sound adapter for bass shakers, OpenTrack, Sony headphones |
-
-Nobody has tried the other devices on this page on a Pi, neither a real one nor a stand-in. That goes for the GameCube adapters and for every controller by 8BitDo, GameSir, Google, Amazon, NVIDIA and SteelSeries.
 
 ---
 

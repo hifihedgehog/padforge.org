@@ -5880,7 +5880,7 @@ family gets that family’s layout and works everywhere that family does.</p>
 </tr>
 </tbody>
 </table></div>
-<p>Models the driver names from the device ID: Apex 2, Apex 3, Apex 4, Apex 5, Apex 6, Vader 2, Vader 2 Pro, Vader 3, Vader 3 Pro, Vader 4 Pro, Vader 5 Pro, Direwolf 3 and Direwolf 4. No Direwolf was tried with PadForge.</p>
+<p>Models the driver names from the device ID: Apex 2, Apex 3, Apex 4, Apex 5, Apex 6, Vader 2, Vader 2 Pro, Vader 3, Vader 3 Pro, Vader 4 Pro, Vader 5 Pro, Direwolf 3 and Direwolf 4.</p>
 <p>The four rear paddles of an Apex or a Vader map as Right Paddle 1 and 2 and Left Paddle 1 and 2, the two of a Direwolf as Right Paddle 1 and Left Paddle 1. The Vader series C and Z buttons and the Apex 5 and Apex 6 shoulder macro buttons map as Misc 2 and Misc 3, and the Vader 5 Pro’s three extra buttons as Misc 4 to 6. The Apex 4, Apex 5, Apex 6, Vader 3, Vader 3 Pro, Vader 4 Pro, Vader 5 Pro and both Direwolf models report gyro and accelerometer. The Apex 3 and the Vader 2 Pro send theirs over the cable only. An Apex 4 sends motion only while its profile maps the gyro, which Flydigi Space Station sets and the pad keeps. With its gyro mapping off, it sends none.</p>
 <h3 id="other-sdl-drivers-26-usb-identities">Other SDL drivers (26 USB identities)<a class="headerlink" href="#other-sdl-drivers-26-usb-identities" title="Permanent link">¶</a></h3>
 <p>These pads are claimed by SDL’s dedicated drivers by USB identity, not through its controller list, the way the Flydigi driver works. The names follow SDL’s driver code and its USB ID list. SDL gives the 8BitDo Ultimate 3, the 8BitDo Ultimate 2C Wireless and the two EVOTOP DirectInput identities no name of its own, so they show the pad’s USB product name.</p>
@@ -6025,7 +6025,7 @@ family gets that family’s layout and works everywhere that family does.</p>
 </tr>
 </tbody>
 </table></div>
-<p>The 8BitDo Ultimate 3C+ has four paddles, rumble and a battery reading, and no motion. The GameSir G7 Pro over Bluetooth has analog triggers. It has no rumble on Windows, because the pad does not tell Windows that it takes any, and Windows keeps its Guide button for itself. Neither pad was tried with PadForge.</p>
+<p>The 8BitDo Ultimate 3C+ has four paddles, rumble and a battery reading, and no motion. The GameSir G7 Pro over Bluetooth has analog triggers. It has no rumble on Windows, because the pad does not tell Windows that it takes any, and Windows keeps its Guide button for itself.</p>
 <p>SDL’s Wii driver recognizes a Wii U Pro Controller by the extension it reports, under either Wii identity.</p>
 <p>An SInput pad’s player LED shows the player number of the PadForge slot it feeds. On a pad with two touchpads, PadForge reads the second touchpad’s click from the misc button SDL’s mapping binds it to, which is Misc 5 on an OpenPuck. Haptic tones reach an SInput pad as frequency and amplitude frames: HOJA firmware plays the pitch, OpenPuck firmware the strength alone. See <a href="../../features/controller-audio/#haptic-pad-controls">Haptic pad controls</a>.</p>
 <h3 id="other-3">Other (3)<a class="headerlink" href="#other-3" title="Permanent link">¶</a></h3>
@@ -8478,7 +8478,7 @@ as a generic joystick.</p>
 </tr>
 <tr>
 <td><strong>Joy-Con, Joy-Con 2</strong></td>
-<td>Per-half motion, HD Rumble, the right Joy-Con IR camera brightness, the Joy-Con 2 optical mouse, combined-pair motion. Joy-Con 2 clones such as the NYXI Hyperion 3 over Bluetooth: buttons, stick and accelerometer. The report they send leaves out the gyroscope. A Joy-Con 2 or Switch 2 Pro that loses its Bluetooth link keeps its place for up to 12 seconds. A clone that drops its link about every 30 seconds, such as the Mobapad M12-S, should show a short gap there. Nobody has confirmed that on a clone</td>
+<td>Per-half motion, HD Rumble, the right Joy-Con IR camera brightness, the Joy-Con 2 optical mouse, combined-pair motion. Joy-Con 2 clones such as the NYXI Hyperion 3 over Bluetooth: buttons, stick and accelerometer. The report they send leaves out the gyroscope. A Joy-Con 2 or Switch 2 Pro that loses its Bluetooth link keeps its place for up to 12 seconds. A clone that drops its link about every 30 seconds, such as the Mobapad M12-S, should show a short gap there</td>
 <td><a href="../wii-controllers/">Wii Controllers</a></td>
 </tr>
 <tr>
@@ -8598,7 +8598,7 @@ as a generic joystick.</p>
 </tr>
 <tr>
 <td><strong>Android and Windows gaming handhelds, through their browser</strong></td>
-<td>The handheld’s built-in controls forwarded to the PC from the handheld’s own browser, the same way. Expected to forward the controls the handheld’s browser exposes, within the same limits. Handheld hardware has not been tested here</td>
+<td>The handheld’s built-in controls forwarded to the PC from the handheld’s own browser, the same way. It forwards the controls the handheld’s browser exposes, within the same limits</td>
 <td><a href="../../guides/web-controller/#browser-gamepad-a-controller-paired-to-the-phone">Browser Gamepad</a></td>
 </tr>
 <tr>

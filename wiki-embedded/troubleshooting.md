@@ -149,7 +149,7 @@ You have two minutes. The page has to stay open that long, so keep your phone's 
 
 | What you see | What to do |
 |---|---|
-| No button turns orange | Take a controller that worked with PadForge before. One whose buttons have numbers in place of names does not count. Nobody has pressed the six buttons on a real Pi yet, so go on with the next way if no controller helps. |
+| No button turns orange | Take a controller that worked with PadForge before. One whose buttons have numbers in place of names does not count. |
 | *Find the access code in Settings in a browser that is already signed in, or on a display connected to the device PadForge runs on.* | A display at the Pi is on. Pick **Show the Access Code** there, or unplug the display. |
 | *The engine is stopped, so no controller works. Open PadForge in a browser and start it there.* | **Show the Access Code** starts a stopped engine. If this line comes all the same, load the page again and press the button once more. If that does not help, switch the Pi off and on. |
 | *PadForge is busy. Try again in a moment.* | Too many browsers ask at once. Close the page in the others, wait ten seconds and press the button again. |
@@ -358,7 +358,7 @@ sudo journalctl -k | grep -i undervoltage
 
 [Raspberry Pi Boards](devices/raspberry-pi.md#one-cable-for-power-and-controllers) says what each port gives and what each board takes.
 
-Do not connect a second power supply to the Pi while the cable goes to a computer. Nobody has tried that, and its current could run back into the computer's port.
+Do not connect a second power supply to the Pi while the cable goes to a computer. Its current could run back into the computer's port.
 
 ### The Pi starts again by itself
 

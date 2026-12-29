@@ -249,10 +249,6 @@ The card **Touchpad** shows the fingers on the device's own touchpad, each with 
 
 ---
 
-## What has been tried
-
-Both views, the schematic, the keyboard and mouse picture and the MIDI picture have run in a browser that was connected to a real Raspberry Pi. The chips lit with a program that plays a controller.
-
 ## Related pages
 
 - [Button and Axis Mappings](mappings.md): what stands in the row under the picture.

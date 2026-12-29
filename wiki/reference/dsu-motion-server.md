@@ -43,7 +43,7 @@ Passing a controller's own motion through needs a gyro and accelerometer in that
 | SInput pads whose features reply reports a gyroscope and accelerometer | |
 | Flydigi Apex 4, 5 and 6, Vader 3, 3 Pro, 4 Pro and 5 Pro, with **Flydigi Enhanced Protocol** on in Settings | |
 
-An Apex 4 sends motion only while its Flydigi Space Station profile maps the gyro. Without that it sends zero on both sensors. No Flydigi pad has run this build.
+An Apex 4 sends motion only while its Flydigi Space Station profile maps the gyro. Without that it sends zero on both sensors.
 
 The [Devices](../features/devices.md) page shows live gyro and accelerometer values for any controller that has them.
 

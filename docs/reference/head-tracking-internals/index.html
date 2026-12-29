@@ -5055,7 +5055,7 @@ f &lt;  0: round(32768 + f × 32768)
 <p>The tests in <code>HeadTrackerTests.cs</code> pin the UDP layout and order, the NaN and infinity drop, the short and long datagram rules, the FreeTrack offsets and sign inversions, <code>ToAxis</code> at rest, the ends, the clamp, and a bad range, the stick-orientation vertical axes, a UDP pose landing on the axes with its peer named, the one-second silence recenter, the FreeTrack baseline-then-DataID rule, an online row at rest before any pose, six named axes at indices 0 to 5, and the type ordinal pinned past <code>SystemMotion</code>.</p>
 <hr/>
 <h2 id="evidence-status">Evidence status<a class="headerlink" href="#evidence-status" title="Permanent link">¶</a></h2>
-<p>Confirmed by reading and by the replay tests: the datagram layout, the heap offsets, the sign inversions of OpenTrack’s FreeTrack writer, and the scaling. Not yet run against a live OpenTrack. Roll, X and Z pass through with the sign the tracker sends, and Y is flipped into stick orientation on the assumption that the tracker’s positive Y is up. Whether those signs match a user’s expectation on real hardware is unconfirmed. Sharing of the <code>FT_SharedMem</code> mapping between an elevated PadForge and a medium-integrity OpenTrack is reasoned from the reference client, not tested.</p>
+<p>Confirmed by reading and by the replay tests: the datagram layout, the heap offsets, the sign inversions of OpenTrack’s FreeTrack writer, and the scaling. Roll, X and Z pass through with the sign the tracker sends, and Y is flipped into stick orientation on the assumption that the tracker’s positive Y is up.</p>
 <hr/>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">¶</a></h2>
 <ul>

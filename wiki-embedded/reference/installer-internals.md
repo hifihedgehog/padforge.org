@@ -285,10 +285,6 @@ Two more are in `tools/box-install`. `test_update_helper.py` cuts the part for t
 
 ---
 
-## What has been tried
-
-This script has put one build after another onto Raspberry Pi 400s, each over the one before. In a bare Debian 13 with Raspberry Pi's two 64-bit kernels, DKMS built the module for both. A run that was cut off in the middle has been tried in Debian on a PC, not on a Pi. Nobody has installed PadForge Embedded on a Raspberry Pi OS that somebody had been using, or on another board, and no kernel update has yet come to a Pi that has it.
-
 ---
 
 ## Related pages

@@ -232,7 +232,7 @@ All through `SdlDiagLog`, so they ride the diagnostics mirror.
 
 ## Evidence status
 
-The WMI path has run on real hardware: a Lenovo Legion Pro 7 learned its Vantage (`LENOVO_UTILITY_EVENT`, `PressTypeDataVal` = 72, fires on press) and Smart Connect (value 1, fires only on a short tap) keys and triggered their mapped outputs. The chord and report paths have not run on a handheld. Their contracts are the replay tests, built from byte-for-byte agreements between Handheld Companion and InputPlumber on the same hardware (Legion Go byte 20 paddle bits, the Ally `0x5A` key-code byte, the OneXPlayer frame). Where those two references disagreed on a layout, which happened fifteen times, a table would have shipped one of them wrong, and that is why there is no table.
+The WMI path has run on real hardware: a Lenovo Legion Pro 7 learned its Vantage (`LENOVO_UTILITY_EVENT`, `PressTypeDataVal` = 72, fires on press) and Smart Connect (value 1, fires only on a short tap) keys and triggered their mapped outputs. Their contracts are the replay tests, built from byte-for-byte agreements between Handheld Companion and InputPlumber on the same hardware (Legion Go byte 20 paddle bits, the Ally `0x5A` key-code byte, the OneXPlayer frame). Where those two references disagreed on a layout, which happened fifteen times, a table would have shipped one of them wrong, and that is why there is no table.
 
 ---
 

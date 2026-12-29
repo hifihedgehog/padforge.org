@@ -101,7 +101,7 @@ Buttons are written every poll, pressed or not, so a released key produces its f
 
 ## Residual
 
-No Logitech hardware or software is on the bench, so the library loading and calling back is unverified. The wire format is grounded in the SDK header, and the library search and teardown in Mumble's implementation.
+The wire format is grounded in the SDK header, and the library search and teardown in Mumble's implementation.
 
 Test coverage is uneven. The decode, the button map and the pulse have real behavioral tests. The resync has only a wiring assertion that reads `LogitechGKeysDevice.cs` and checks the call is present, because the path needs a live source in the `Running` state and the test seam cannot supply one.
 

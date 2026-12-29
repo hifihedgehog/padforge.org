@@ -341,10 +341,6 @@ Leave the others alone on a Pi that somebody uses:
 
 `CoreCheck --help` lists all of them. The first lines of each file in `tools/box/corecheck` say what a set does and what it takes. [Build and Publish](build-and-publish.md#the-programs-own-checks) shows how to run them on a computer.
 
-## What has been tried
-
-On two Raspberry Pi 400s the installed program passed `--languages`, `--art`, `--pictures`, `--kbm`, `--keys`, `--midi`, `--presets`, `--cards` and `--link`. On one of the two `--hid`, `--search`, `--play` and `--client` passed as well, and `--sound`, `--peer-sound`, `--capture` and `--apex4` ran with stand-ins for the devices. The other sets have run under Linux on a computer. Recordings and snapshots were made and read on a Raspberry Pi 400, and the stack tools found the place of a hang there. The program was ended there by an error on purpose: `crash.log` had the error, and the controller's motors stopped.
-
 ## Related pages
 
 - [Problem Recorder](../features/problem-recorder.md): record a problem and read it on the page.

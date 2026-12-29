@@ -337,10 +337,6 @@ The build on GitHub runs none of these.
 
 The server reads the page's files from the disk for each request. On an installed Pi they are in `/usr/share/padforge-embedded/web`, so a changed file shows after the page is loaded again. The next update replaces the folder.
 
-## What has been tried
-
-In Microsoft Edge the click scripts have run against a Raspberry Pi 400. In Firefox and in WebKitGTK, which shares its engine with Safari, about 130 of them have run against the program on a computer with Linux. Fingers were simulated in Edge, and in Firefox for drags alone. Nobody has opened the page in Safari itself, nor in its present form on a phone or a tablet, and no screen reader has read it.
-
 ## Related pages
 
 - [Page Server Internals](page-server-internals.md): the server, the socket and its messages

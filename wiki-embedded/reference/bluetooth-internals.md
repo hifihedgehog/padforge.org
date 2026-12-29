@@ -233,10 +233,6 @@ Two of the program's own checks play BlueZ on a private D-Bus, so no radio and n
 
 [Build and Publish](build-and-publish.md#the-programs-own-checks) shows how to start the first one.
 
-## What has been tried
-
-A real DualSense was paired in the window on a real Pi and drove a virtual controller over Bluetooth. A stand-in for a Wii Remote, a program that sends what the real one is documented to send, was paired by SYNC, but its connection fell silent within five seconds. Every kind of controller that the reader takes was run as a stand-in, and no real controller has held a link with the Pi over Bluetooth LE. No DualShock 3, Navigation controller or Move has connected over Bluetooth.
-
 ## Related pages
 
 - [Pair over Bluetooth](../guides/bluetooth.md): the same window from the side of the person who uses it.

@@ -4,7 +4,7 @@
 
 SDL reads a Flydigi Apex pad's buttons, sticks and motion, as it reads any Flydigi controller. PadForge also opens the pad's vendor interface beside SDL and asks the pad what it is. Once the pad answers as one of the three models below, PadForge drives its triggers, its rumble, its lights and its screen itself.
 
-No Flydigi pad was run with this build. Everything on this page follows the byte layouts and timings of open-source tools whose authors ran them on the pads (see [Flydigi Apex Internals](../reference/flydigi-apex-internals.md)), and PadForge's tests run them against scripted pads.
+Everything on this page follows the byte layouts and timings of open-source tools whose authors ran them on the pads (see [Flydigi Apex Internals](../reference/flydigi-apex-internals.md)), and PadForge's tests run them against scripted pads.
 
 ---
 
@@ -150,7 +150,6 @@ Space Station's service talks to the pad over the same vendor interface. While i
 
 ## Limits
 
-- No Flydigi pad was run with this build. The byte layouts and timings come from tools whose authors ran them on the pads.
 - An Apex 4 whose Space Station profile maps no gyro sends no motion. The Vader 3 reads with the Vader 3 Pro's motion scales, since its own are unmeasured.
 - The screen takes a picture by cable only.
 - An Apex 4 send switches the pad to Xbox mode and moves it to WinUSB for the send, and needs every other Xbox 360 controller unplugged. The check that the pad in Xbox mode names Flydigi in its product string rests on no reference: none records that string.

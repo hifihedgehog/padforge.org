@@ -167,10 +167,6 @@ The macro step **Toggle Touchpad Overlay**, in the group **Layers & Overlays**, 
 
 ---
 
-## What has been tried
-
-A Raspberry Pi 400 whose HDMI port was told that a display is there has drawn the ring menu, the shift layer's flyout, the lines for profiles, controllers and devices, the battery notice and the Touchpad Overlay, over the picture of a program that stood in for a PC. Its touch screen was one that Linux makes up. Nobody has seen any of it on a real display or touch screen yet. The grid and the bar of a menu have been drawn on a computer only.
-
 ## Related pages
 
 - [Connection Overlays](connection-overlays.md): the lines for devices that come and go.

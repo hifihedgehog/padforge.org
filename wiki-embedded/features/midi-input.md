@@ -67,10 +67,6 @@ PadForge knows the instrument again after a restart and in another USB port, and
 
 ---
 
-## What has been tried
-
-A Raspberry Pi 400 has read a stand-in for a USB MIDI keyboard, a program that answers like the real hardware. Keys, a knob, the pitch wheel, a pedal and an endless knob drove a virtual Xbox controller. Macros started from a key, a knob and an endless knob. Nobody has tried a real MIDI instrument on a Pi yet, neither on a cable nor over Bluetooth.
-
 ---
 
 ## Related pages

@@ -84,7 +84,7 @@ The game decides which effects to send. What reaches the wheel depends on what t
 | Periodic (sine, square, triangle, sawtooth) | host-sampled into constant force | host-sampled into constant force | firmware-rendered |
 | Auto centering (Spring mode) | firmware spring | software spring | firmware spring |
 
-A game's force plays together with its spring, damper and friction. A Logitech or Thrustmaster wheel takes one effect of each of the three kinds, with two of one kind added up into one, and an inertia effect in the damper's place while no damper plays. A Fanatec base takes the strongest of these effects beside the force, and so does a wheel on the generic path. A wheel there whose driver holds a single effect plays the force, and the other effect while no force plays. No wheel has run a force and one of them side by side yet.
+A game's force plays together with its spring, damper and friction. A Logitech or Thrustmaster wheel takes one effect of each of the three kinds, with two of one kind added up into one, and an inertia effect in the damper's place while no damper plays. A Fanatec base takes the strongest of these effects beside the force, and so does a wheel on the generic path. A wheel there whose driver holds a single effect plays the force, and the other effect while no force plays.
 
 Thrustmaster wheels have an onboard periodic generator. Logitech and Fanatec do not, so PadForge plays the wave itself and sends the wheel a new level of its constant force every 2 ms, as the Linux drivers new-lg4ff and hid-fanatecff do.
 
@@ -100,7 +100,7 @@ Other models from these brands, and wheels from other brands, still get force fe
 
 G29 (PS3/PC and PS4 variants), G923 (PlayStation/PC variant), G27, G25, Driving Force GT, Driving Force Pro, Driving Force, MOMO Racing, MOMO Force, WingMan Formula Force GP.
 
-A G29, G27, G25, Driving Force GT or Driving Force Pro that arrives in its Driving Force compatibility mode, and a G923 that arrives in its PlayStation mode, is told to switch to its native mode as it connects, the way the Linux driver new-lg4ff does. The wheel drops off and comes back as its own model, with its full range. Until then, and on a Driving Force itself, PadForge drives it as a Driving Force: 270° and no range command. A wheel in any other mode of its own stays where it was put. No wheel has run this switch yet.
+A G29, G27, G25, Driving Force GT or Driving Force Pro that arrives in its Driving Force compatibility mode, and a G923 that arrives in its PlayStation mode, is told to switch to its native mode as it connects, the way the Linux driver new-lg4ff does. The wheel drops off and comes back as its own model, with its full range. Until then, and on a Driving Force itself, PadForge drives it as a Driving Force: 270° and no range command. A wheel in any other mode of its own stays where it was put.
 
 The **G920** and the **Xbox G923** use a different protocol and run through the generic path, as does the **RS50**.
 

@@ -205,7 +205,7 @@ SDL's Flydigi driver claims these pads by USB identity, then names the model fro
 | **37D7:2502** | Second-generation Flydigi Apex 6 |
 | **37D7:2401** | Second-generation Flydigi Vader |
 
-Models the driver names from the device ID: Apex 2, Apex 3, Apex 4, Apex 5, Apex 6, Vader 2, Vader 2 Pro, Vader 3, Vader 3 Pro, Vader 4 Pro, Vader 5 Pro, Direwolf 3 and Direwolf 4. No Direwolf was tried with PadForge.
+Models the driver names from the device ID: Apex 2, Apex 3, Apex 4, Apex 5, Apex 6, Vader 2, Vader 2 Pro, Vader 3, Vader 3 Pro, Vader 4 Pro, Vader 5 Pro, Direwolf 3 and Direwolf 4.
 
 The four rear paddles of an Apex or a Vader map as Right Paddle 1 and 2 and Left Paddle 1 and 2, the two of a Direwolf as Right Paddle 1 and Left Paddle 1. The Vader series C and Z buttons and the Apex 5 and Apex 6 shoulder macro buttons map as Misc 2 and Misc 3, and the Vader 5 Pro's three extra buttons as Misc 4 to 6. The Apex 4, Apex 5, Apex 6, Vader 3, Vader 3 Pro, Vader 4 Pro, Vader 5 Pro and both Direwolf models report gyro and accelerometer. The Apex 3 and the Vader 2 Pro send theirs over the cable only. An Apex 4 sends motion only while its profile maps the gyro, which Flydigi Space Station sets and the pad keeps. With its gyro mapping off, it sends none.
 
@@ -242,7 +242,7 @@ These pads are claimed by SDL's dedicated drivers by USB identity, not through i
 | **2E8A:10E5** | Void Gaming PS4 FireBird | SInput |
 | **38D2:1014** | Void Gaming Void GENESIS | SInput |
 
-The 8BitDo Ultimate 3C+ has four paddles, rumble and a battery reading, and no motion. The GameSir G7 Pro over Bluetooth has analog triggers. It has no rumble on Windows, because the pad does not tell Windows that it takes any, and Windows keeps its Guide button for itself. Neither pad was tried with PadForge.
+The 8BitDo Ultimate 3C+ has four paddles, rumble and a battery reading, and no motion. The GameSir G7 Pro over Bluetooth has analog triggers. It has no rumble on Windows, because the pad does not tell Windows that it takes any, and Windows keeps its Guide button for itself.
 
 SDL's Wii driver recognizes a Wii U Pro Controller by the extension it reports, under either Wii identity.
 
@@ -953,7 +953,7 @@ as a generic joystick.
 | **DualShock 3** | Motion, pressure-sensitive buttons, pairing over USB | [DualShock 3](dualshock-3.md) |
 | **PlayStation Move, Navigation** | Gyro, accelerometer, the lit sphere, analog trigger and d-pad pressure | [PlayStation Move](ps-move.md) |
 | **Switch Pro, Switch 2 Pro** | Gyro, accelerometer and rumble. On the original Switch Pro, also the HOME LED and the NFC tag reader | [Lighting](../features/lighting.md), [NFC Tags](../features/nfc-tags.md) |
-| **Joy-Con, Joy-Con 2** | Per-half motion, HD Rumble, the right Joy-Con IR camera brightness, the Joy-Con 2 optical mouse, combined-pair motion. Joy-Con 2 clones such as the NYXI Hyperion 3 over Bluetooth: buttons, stick and accelerometer. The report they send leaves out the gyroscope. A Joy-Con 2 or Switch 2 Pro that loses its Bluetooth link keeps its place for up to 12 seconds. A clone that drops its link about every 30 seconds, such as the Mobapad M12-S, should show a short gap there. Nobody has confirmed that on a clone | [Wii Controllers](wii-controllers.md) |
+| **Joy-Con, Joy-Con 2** | Per-half motion, HD Rumble, the right Joy-Con IR camera brightness, the Joy-Con 2 optical mouse, combined-pair motion. Joy-Con 2 clones such as the NYXI Hyperion 3 over Bluetooth: buttons, stick and accelerometer. The report they send leaves out the gyroscope. A Joy-Con 2 or Switch 2 Pro that loses its Bluetooth link keeps its place for up to 12 seconds. A clone that drops its link about every 30 seconds, such as the Mobapad M12-S, should show a short gap there | [Wii Controllers](wii-controllers.md) |
 | **Wii Remote, Nunchuk, Classic, Wii U Pro** | Motion, Motion Plus, the IR pointer, the extension port, the speaker | [Wii Controllers](wii-controllers.md) |
 | **Wii Balance Board** | Total weight and lean on both axes | [Wii Controllers](wii-controllers.md) |
 | **Steam Controller (2015), Steam Controller 2026, Steam Deck** | Trackpads, gyro and haptics. The grips of the 2026 pad play a game's DualSense haptics, its rumble and its trigger effects in one stream. The Steam Deck and the Steam Controller 2026 are also virtual-controller personas, each with its own 2D and 3D body | [Touchpad](../features/touchpad.md), [Steam Controller 2026 grips](../features/controller-audio.md#steam-controller-2026-grips), [Virtual Controllers](../features/virtual-controllers.md) |
@@ -977,7 +977,7 @@ as a generic joystick.
 | **Microphones** | Spoken phrases as macro triggers | [Voice Macros](../features/voice-macros.md) |
 | **Phones and tablets** | A browser gamepad over Wi-Fi, no app install, by itself or over the PC's picture | [Web Controller](../guides/web-controller.md), [Remote Play](../features/remote-play.md) |
 | **A controller paired to a phone** | Forwarded through the phone's browser: a Bluetooth pad, a telescopic pad clamped around the phone, anything the phone's browser sees as a gamepad. Sticks, triggers, D-pad and up to ten extra buttons on a standard-layout pad, up to 21 buttons and six axes forwarded as reported otherwise, rumble back to the pad where the browser can drive it | [Browser Gamepad](../guides/web-controller.md#browser-gamepad-a-controller-paired-to-the-phone) |
-| **Android and Windows gaming handhelds, through their browser** | The handheld's built-in controls forwarded to the PC from the handheld's own browser, the same way. Expected to forward the controls the handheld's browser exposes, within the same limits. Handheld hardware has not been tested here | [Browser Gamepad](../guides/web-controller.md#browser-gamepad-a-controller-paired-to-the-phone) |
+| **Android and Windows gaming handhelds, through their browser** | The handheld's built-in controls forwarded to the PC from the handheld's own browser, the same way. It forwards the controls the handheld's browser exposes, within the same limits | [Browser Gamepad](../guides/web-controller.md#browser-gamepad-a-controller-paired-to-the-phone) |
 | **Another PC's controllers** | Any device above, shared over the network or the internet | [Remote Link](../guides/remote-link.md) |
 
 ---

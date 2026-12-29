@@ -185,10 +185,6 @@ The Falcon needs `libdhd.so`, a library that Force Dimension gives out and that 
 5. Name your file and the protocol sources in `tools/box-install/payload.sh`. The installer compiles them on the Pi with `gcc`.
 6. Write a test beside it. `vendorusb-test.c`, `konami-test.c` and `dji-test.c` show how. The programs in `tools/linux-probe` play the device through the kernel's `raw_gadget`, so that the reader has a real USB device to open.
 
-## What has been tried
-
-Every reader on this page has run on a Pi with stand-ins alone, programs that send what the real device is documented to send. The hand-over of Microsoft's wired Xbox controllers from the kernel to SDL has too. For NFC the stand-in was a virtual reader, and for the Falcon it took the place of Force Dimension's library. Nobody has tried a Navigation controller.
-
 ## Related pages
 
 - [Input Path](input-path.md): the way of every device, from the kernel to the loop.

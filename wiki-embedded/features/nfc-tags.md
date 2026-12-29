@@ -75,10 +75,6 @@ Taps come across [Remote Link](../guides/remote-link.md#nfc-tag-taps).
 
 ---
 
-## What has been tried
-
-A Raspberry Pi 400 has read tags from stand-ins for a card reader, a Pro Controller and a right Joy-Con, programs that answer like the real hardware. Tags on the card reader pressed a button and started macros. Nobody has tried a real reader, Switch controller or tag on a Pi yet.
-
 ---
 
 ## Related pages

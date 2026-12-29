@@ -204,7 +204,7 @@ The Apex 4 takes 35 frames, about 4.5 s each.
 
 ## Flydigi Space Station
 
-Space Station's service talks to the pad over the same vendor collection and holds the pad's replies while it runs, so PadForge's identity request can go unanswered, which is one reason `FlydigiApexService` asks again every 30 s. Whether PadForge's second handle gets its own copy of each reply on Windows, as hidapi readers do on Linux, was not measured. `FlydigiServiceWatch` names the running Flydigi processes (`SpaceStationService`, `GameControllerService`, `Flydigi Space Station`) for the Devices page's warning, the lighting family stands back for the program, and the dialog's port line names it.
+Space Station's service talks to the pad over the same vendor collection and holds the pad's replies while it runs, so PadForge's identity request can go unanswered, which is one reason `FlydigiApexService` asks again every 30 s. `FlydigiServiceWatch` names the running Flydigi processes (`SpaceStationService`, `GameControllerService`, `Flydigi Space Station`) for the Devices page's warning, the lighting family stands back for the program, and the dialog's port line names it.
 
 ---
 

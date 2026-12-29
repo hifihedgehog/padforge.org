@@ -169,10 +169,6 @@ The Pi cannot wake a PC that sleeps. While somebody watches, PadForge keeps the 
 
 [What the messages mean](../features/remote-play.md#what-the-messages-mean) has every message of the picture's page.
 
-## What has been tried
-
-Tried between a Windows 11 PC, a Raspberry Pi 400 and a browser on a computer. The picture came at about 60 pictures a second, and the browser's mouse and keys worked on the PC. The way a phone uses the page has run in a computer's browser alone, with a stand-in for the PC. Nobody has used it on a real phone or tablet yet.
-
 ## Related pages
 
 - [Remote Play](../features/remote-play.md): every setting of the menu, touch and mouse in full, and the network.

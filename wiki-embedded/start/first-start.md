@@ -124,10 +124,6 @@ When your computer shuts down, some USB-C ports cut the power, and the Pi goes o
 
 ---
 
-## What has been tried
-
-Two Raspberry Pi 400 were put on a home network from a phone, one of them on the first start of a new card. Nobody has tried a network cable with a router, a network that hides its name, a network that takes WPA3 alone, or the setup at a real display. The page on the setup network alone has not been tried either.
-
 ---
 
 ## Related pages

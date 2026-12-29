@@ -243,8 +243,6 @@ The row goes to the first created virtual controller in display order, the slot 
 | `PeripheralSwitchMigrationTests` | The switch's migration: the ruling slot, each profile's own value, the live settings, the default topology, a row this PC cannot open, imported profiles |
 | `PeripheralWiringTests.Step2HandsAHapticRowItsLevel_TheSoleWriterWay`, `EverySilenceEdgeSilencesThePeripheralsToo`, `ThePanicPathWaitsForTheSensaZero` | Step 2's branch, the silence edges, and the crash path's wait for the worker after GameSense's, by source |
 
-Live rendering on Sensa hardware was not verified by the maintainer.
-
 ---
 
 *Last updated for PadForge 7.0.0.*

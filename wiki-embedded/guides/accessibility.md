@@ -75,10 +75,6 @@ While **Select by Pressing Keys** is on, the picture takes every key, Tab too. C
 
 [Touch Controller](../features/touch-controller.md#arrange) lists the keys that pick, move, size and remove its controls.
 
-## What has been tried
-
-Nobody has used a screen reader on the page yet. The names above are the ones that its controls carry, and your screen reader may word them its own way. Scripts have pressed many of the keys in Microsoft Edge, against a Raspberry Pi 400.
-
 ## Related pages
 
 - [The page](../features/the-page.md): its parts, and signing in.

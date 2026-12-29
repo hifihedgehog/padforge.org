@@ -2685,17 +2685,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3986,17 +3975,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4040,7 +4018,7 @@
                 
                   
 <h1 id="analog-keyboards">Analog Keyboards<a class="headerlink" href="#analog-keyboards" title="Permanent link">¶</a></h1>
-<p class="pf-lede">Use how far a key is pressed, on an analog or Hall effect keyboard, for any button, trigger or stick axis.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#turning-it-on">Turning it on</a></li><li><a href="#the-device-row">The device row</a></li><li><a href="#mapping-keys">Mapping keys</a></li><li><a href="#macros">Macros</a></li><li><a href="#supported-keyboards">Supported keyboards</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">Use how far a key is pressed, on an analog or Hall effect keyboard, for any button, trigger or stick axis.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#turning-it-on">Turning it on</a></li><li><a href="#the-device-row">The device row</a></li><li><a href="#mapping-keys">Mapping keys</a></li><li><a href="#macros">Macros</a></li><li><a href="#supported-keyboards">Supported keyboards</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>An analog keyboard measures how far each key travels, where an ordinary keyboard knows only whether a key is down. Plug one into a USB port of the Pi, and PadForge reads that depth straight from the keyboard. The keyboard gets a row of its own on the <a href="../devices/">Devices</a> page, beside its ordinary keyboard row. Each key in it can drive a button, a trigger or a stick axis of any <a href="../controller-slots/">virtual controller</a>.</p>
 <p>Neither row types on your computer by itself. To type with the same keyboard, map the keys of its ordinary row to a <a href="../virtual-controllers/">Keyboard + Mouse controller</a>.</p>
 <figure class="pf-figure pf-figure--window" style="--ratio: 1.6000; --most: 1152px; --shot: 2880"><a aria-label="Open the picture: The Devices page with an analog keyboard picked. Under Test Inputs, the Key Depth panel shows the key A at half its travel and the key D near the bottom, each with a bar and a percentage" class="pf-zoom" href="../../images/analog-keyboards-key-depth.webp"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../../images/analog-keyboards-key-depth-800.avif 800w, ../../images/analog-keyboards-key-depth-1600.avif 1600w" type="image/avif"/><img alt="" decoding="async" height="1800" src="../../images/analog-keyboards-key-depth.webp" width="2880"/></picture></a><figcaption>The Devices page with an analog keyboard picked. Under Test Inputs, the Key Depth panel shows the key A at half its travel and the key D near the bottom, each with a bar and a percentage</figcaption></figure>
@@ -4636,8 +4614,6 @@
 <li>The ASUS ROG Azoth 96 HE reports one key at a time too: the first key pressed past 0.10 mm, until it comes back up.</li>
 <li>Keys are named for their US legend, whatever <a href="../settings/#keyboard-layout">keyboard layout</a> is set. A key that was remapped in the keyboard’s own software keeps its factory name on some keyboards and takes its new one on others.</li>
 </ul>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>On a Raspberry Pi 400, PadForge has read a stand-in for a Wooting keyboard: a program that reports keys in the form Wooting’s own software reads. The stand-in held one key at half depth while another went down and up, and both showed on the Devices page. No real analog keyboard has been plugged in yet, of any brand. The readers for the others follow the open-source programs that already read these keyboards.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../mappings/">Button and Axis Mappings</a>: deadzones, <strong>Invert</strong> and the <strong>Combine</strong> modes.</li>

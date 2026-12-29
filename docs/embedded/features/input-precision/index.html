@@ -1915,17 +1915,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4040,17 +4029,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4094,7 +4072,7 @@
                 
                   
 <h1 id="input-precision">Input Precision<a class="headerlink" href="#input-precision" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How often PadForge reads your controllers, how fine a value is when it reaches your computer, and where time goes between a button and the game.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#polling-rate">Polling rate</a></li><li><a href="#stick-resolution">Stick resolution</a></li><li><a href="#output-precision-by-slot-type">Output precision by slot type</a></li><li><a href="#deadzone-precision">Deadzone precision</a></li><li><a href="#pov-hats">POV hats</a></li><li><a href="#output-throughput">Output throughput</a></li><li><a href="#what-adds-delay">What adds delay</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How often PadForge reads your controllers, how fine a value is when it reaches your computer, and where time goes between a button and the game.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#polling-rate">Polling rate</a></li><li><a href="#stick-resolution">Stick resolution</a></li><li><a href="#output-precision-by-slot-type">Output precision by slot type</a></li><li><a href="#deadzone-precision">Deadzone precision</a></li><li><a href="#pov-hats">POV hats</a></li><li><a href="#output-throughput">Output throughput</a></li><li><a href="#what-adds-delay">What adds delay</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <figure class="pf-figure" style="--ratio: 1.9536; --most: 758px"><a aria-label="Open the picture: The card Input Engine with the list under Polling Rate open. It shows the levels from Light to Faster, each with its rate and the time between two passes. Responsive has the tag Picked." class="pf-zoom" href="../../images/input-precision-levels.webp"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../../images/input-precision-levels-800.avif 800w, ../../images/input-precision-levels-1516.avif 1516w" type="image/avif"/><img alt="" decoding="async" height="776" src="../../images/input-precision-levels.webp" width="1516"/></picture></a><figcaption>The card Input Engine with the list under Polling Rate open. It shows the levels from Light to Faster, each with its rate and the time between two passes. Responsive has the tag Picked.</figcaption></figure>
 <p>By itself, PadForge reads your controllers up to 1,000 times a second. It keeps every step that a stick or a trigger sends. How many of them your computer gets, and how soon, depends on the preset of the virtual controller.</p>
 <p>The polling rate is in <strong>Settings</strong> under <strong>Input</strong>. To watch a single value on its way, open the controller’s page and go to <strong>Sticks &amp; Triggers</strong>. <strong>Raw</strong> is what came in, and <strong>Output</strong> is what goes out.</p>
@@ -4398,8 +4376,6 @@
 </ul>
 <p>Rumble comes back the other way. PadForge looks for it every 8 ms and passes it on with its next pass.</p>
 <p>A PC’s picture has a longer way, and <a href="../remote-play/#delay">Remote Play</a> describes it.</p>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>On a Raspberry Pi 400, PadForge picked <strong>Responsive</strong> and held 1,000 passes a second with its Test Controller, or 993 to 999 while the Pi also decoded a video as it does for Remote Play. Set to 8,000 with four controllers, it reached about 5,000. A Windows 11 computer got about 250 reports a second from DualSense (PS5): Full. The other rates and times on this page come from the program’s code, and nobody has measured the whole way from a button to the game.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../settings/#polling-rate">Settings</a>: the levels of the polling rate, and the rest of the Input Engine card.</li>

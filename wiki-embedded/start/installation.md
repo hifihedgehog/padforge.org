@@ -119,10 +119,6 @@ There is no uninstaller. Copy your card first if you may want the old system bac
 
 ---
 
-## What has been tried
-
-PadForge Embedded has run on the Raspberry Pi 400, and nobody has tried it on the other four boards. A card with this image was started on a 400 and set up from a phone, with none of Imager's settings filled in. A card whose settings come from Imager has not run yet. The same installer builds the card's image, and it has never run on a Raspberry Pi OS that somebody had been using.
-
 ---
 
 ## Related pages

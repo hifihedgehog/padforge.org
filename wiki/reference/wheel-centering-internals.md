@@ -4,7 +4,7 @@
 
 This is the developer-side companion to [Wheel Centering](../features/wheel-centering.md). The vendor writers it rides on are on [Wheel Force Feedback Internals](wheel-ffb-internals.md).
 
-No wheel has run this code. Every stability figure and every Release Test result below comes from `WheelPlant`, a simulated wheel, and from the engine tests (`WheelCenteringTests`, `ReleaseTestTests`, `SteeringModelTests`). The wire side rests on new-lg4ff, hid-fanatecff and hid-tmff2, read as documentation.
+Every stability figure and every Release Test result below comes from `WheelPlant`, a simulated wheel, and from the engine tests (`WheelCenteringTests`, `ReleaseTestTests`, `SteeringModelTests`). The wire side rests on new-lg4ff, hid-fanatecff and hid-tmff2, read as documentation.
 
 ---
 

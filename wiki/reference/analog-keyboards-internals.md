@@ -236,8 +236,6 @@ The HallJoy tables come from HallJoy's commit 378f9fe. The JSON is embedded as `
 
 Each group has its own file in `PadForge.Tests`: `AnalogKeyboardRongYuanTests`, `AnalogKeyboardAulaEventsTests`, `AnalogKeyboardAddressedTests`, `AnalogKeyboardJingTaiTests`, `AnalogKeyboardMadlionsTests`, `AnalogKeyboardNeoApexMixTests`, `AnalogKeyboardSparkSayoTests`, `AnalogKeyboardOtherTests`, `AnalogKeyboardNuPhyTests`, `AnalogKeyboardSoupFamilyTests` and `AnalogKeyboardProtocolTests`. They drive each session through `AnalogKeyboardTestTransport`, a scripted keyboard that logs every write and answers from byte fixtures: request frames byte for byte, handshakes and their refusals, parsing and normalization with the references' own test vectors, and the writes each `Stop` sends. `AnalogKeySourceTests` covers the device row, the picker and the key names. `AnalogKeyboardSoupFamilyTests` also pins the registry order.
 
-No test runs against a keyboard. Hardware status for each family is whatever its reference records, and PadForge's own reading of every family is unverified on hardware.
-
 ---
 
 *Last updated for PadForge 7.0.0.*

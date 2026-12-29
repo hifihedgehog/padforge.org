@@ -222,10 +222,6 @@ Keyboards that send the 0xA0 depth event without being asked, the MCHOSE Jet 75 
 - The ASUS ROG Azoth 96 HE reports one key at a time too: the first key pressed past 0.10 mm, until it comes back up.
 - Keys are named for their US legend, whatever [keyboard layout](settings.md#keyboard-layout) is set. A key that was remapped in the keyboard's own software keeps its factory name on some keyboards and takes its new one on others.
 
-## What has been tried
-
-On a Raspberry Pi 400, PadForge has read a stand-in for a Wooting keyboard: a program that reports keys in the form Wooting's own software reads. The stand-in held one key at half depth while another went down and up, and both showed on the Devices page. No real analog keyboard has been plugged in yet, of any brand. The readers for the others follow the open-source programs that already read these keyboards.
-
 ## Related pages
 
 - [Button and Axis Mappings](mappings.md): deadzones, **Invert** and the **Combine** modes.

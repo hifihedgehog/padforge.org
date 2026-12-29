@@ -3818,17 +3818,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4184,17 +4173,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4238,7 +4216,7 @@
                 
                   
 <h1 id="card-image-internals">Card Image Internals<a class="headerlink" href="#card-image-internals" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How the image on the card is built, what lies on its two partitions, and what a Pi does with them between power and the page.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-files">The files</a></li><li><a href="#how-an-image-comes-about">How an image comes about</a></li><li><a href="#the-two-partitions">The two partitions</a></li><li><a href="#what-raspberry-pi-imager-reads">What Raspberry Pi Imager reads</a></li><li><a href="#the-source-of-the-packages">The source of the packages</a></li><li><a href="#the-first-start">The first start</a></li><li><a href="#from-power-to-the-page">From power to the page</a></li><li><a href="#what-a-power-cut-can-do">What a power cut can do</a></li><li><a href="#the-tests">The tests</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How the image on the card is built, what lies on its two partitions, and what a Pi does with them between power and the page.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-files">The files</a></li><li><a href="#how-an-image-comes-about">How an image comes about</a></li><li><a href="#the-two-partitions">The two partitions</a></li><li><a href="#what-raspberry-pi-imager-reads">What Raspberry Pi Imager reads</a></li><li><a href="#the-source-of-the-packages">The source of the packages</a></li><li><a href="#the-first-start">The first start</a></li><li><a href="#from-power-to-the-page">From power to the page</a></li><li><a href="#what-a-power-cut-can-do">What a power cut can do</a></li><li><a href="#the-tests">The tests</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>One image serves all five boards. It is Debian 13 for 64-bit ARM without a desktop, put together by <code>rpi-image-gen</code>, Raspberry Pi’s own image builder. PadForge Embedded gets into it through <code>install.sh</code>, the same installer that you can run on a system of your own. What that script does is on <a href="../installer-internals/">Installer Internals</a>, and the commands for a build are on <a href="../build-and-publish/">Build and Publish</a>.</p>
 <hr/>
 <h2 id="the-files">The files<a class="headerlink" href="#the-files" title="Permanent link">¶</a></h2>
@@ -4747,8 +4725,6 @@
 </tbody>
 </table></div>
 <hr/>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>Two Raspberry Pi 400s have started from cards with an image built this way. On cards of 1 TB the second partition filled the card at the first start while the rest went on, and one freshly written card was set up from a phone as far as the open page. Twelve resets that threw away what was not yet written left the settings and the saved network whole. Nobody has started the card in a Raspberry Pi 4, 5, 500 or 500+, given it settings in Raspberry Pi Imager itself, or pulled the plug while its first partition was being written.</p>
 <hr/>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>

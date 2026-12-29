@@ -132,10 +132,6 @@ You can steer with the same stick, because a push of less than 25% changes nothi
 
 The settings of the trigger's card then apply to the result.
 
-## What has been tried
-
-All of this has run on a Raspberry Pi with a stand-in, a program that sends what a controller is documented to send. None of it has been tried with the triggers of a real controller yet.
-
 ## Related pages
 
 - [Stick Deadzones](stick-deadzones.md): the same settings for sticks.

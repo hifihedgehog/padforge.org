@@ -3202,17 +3202,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4040,17 +4029,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4094,7 +4072,7 @@
                 
                   
 <h1 id="logs-and-diagnostics">Logs and Diagnostics<a class="headerlink" href="#logs-and-diagnostics" title="Permanent link">¶</a></h1>
-<p class="pf-lede">Where the Pi writes down what it does, what the lines mean, what a problem recording holds, and which tests you can run on a Pi.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-journal">The journal</a></li><li><a href="#the-first-words-of-a-line">The first words of a line</a></li><li><a href="#what-stays-out-of-the-log">What stays out of the log</a></li><li><a href="#padforges-own-lines">PadForge’s own lines</a></li><li><a href="#how-padforge-measures-itself">How PadForge measures itself</a></li><li><a href="#a-problem-recording">A problem recording</a></li><li><a href="#a-snapshot">A snapshot</a></li><li><a href="#when-an-error-ends-the-program">When an error ends the program</a></li><li><a href="#where-every-thread-stands">Where every thread stands</a></li><li><a href="#tests-on-a-pi">Tests on a Pi</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">Where the Pi writes down what it does, what the lines mean, what a problem recording holds, and which tests you can run on a Pi.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-journal">The journal</a></li><li><a href="#the-first-words-of-a-line">The first words of a line</a></li><li><a href="#what-stays-out-of-the-log">What stays out of the log</a></li><li><a href="#padforges-own-lines">PadForge’s own lines</a></li><li><a href="#how-padforge-measures-itself">How PadForge measures itself</a></li><li><a href="#a-problem-recording">A problem recording</a></li><li><a href="#a-snapshot">A snapshot</a></li><li><a href="#when-an-error-ends-the-program">When an error ends the program</a></li><li><a href="#where-every-thread-stands">Where every thread stands</a></li><li><a href="#tests-on-a-pi">Tests on a Pi</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>The programs of PadForge Embedded write to the journal, the log that systemd keeps for the whole system. PadForge also holds its last 4,000 diagnostic lines in memory. A snapshot, a problem recording and the report of a crash take them from there.</p>
 <h2 id="the-journal">The journal<a class="headerlink" href="#the-journal" title="Permanent link">¶</a></h2>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
@@ -4738,8 +4716,6 @@ sudo<span class="w"> </span>python3<span class="w"> </span>stackcollect.py<span 
 <li><code>--sound</code>, <code>--peer-sound</code>, <code>--cards</code>, <code>--capture</code>, <code>--outputs</code>, <code>--host-sound</code>, <code>--show</code>, <code>--hid</code>, <code>--screen</code>, <code>--serial</code>, <code>--apex4</code>, <code>--presets</code> and <code>--link</code> need a real sound card, display or device, or a stand-in for one. Some of them play a sound or write to the device. Stop PadForge before <code>--show</code>, because <a href="../video-decoder-internals/#trying-the-decoders-by-themselves">two decoders at once can stop the Pi</a>.</li>
 </ul>
 <p><code>CoreCheck --help</code> lists all of them. The first lines of each file in <code>tools/box/corecheck</code> say what a set does and what it takes. <a href="../build-and-publish/#the-programs-own-checks">Build and Publish</a> shows how to run them on a computer.</p>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>On two Raspberry Pi 400s the installed program passed <code>--languages</code>, <code>--art</code>, <code>--pictures</code>, <code>--kbm</code>, <code>--keys</code>, <code>--midi</code>, <code>--presets</code>, <code>--cards</code> and <code>--link</code>. On one of the two <code>--hid</code>, <code>--search</code>, <code>--play</code> and <code>--client</code> passed as well, and <code>--sound</code>, <code>--peer-sound</code>, <code>--capture</code> and <code>--apex4</code> ran with stand-ins for the devices. The other sets have run under Linux on a computer. Recordings and snapshots were made and read on a Raspberry Pi 400, and the stack tools found the place of a hang there. The program was ended there by an error on purpose: <code>crash.log</code> had the error, and the controller’s motors stopped.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../features/problem-recorder/">Problem Recorder</a>: record a problem and read it on the page.</li>

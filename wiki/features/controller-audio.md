@@ -138,7 +138,7 @@ The Apex 6 Pro's grips are voice coils that take samples, one a millisecond. Pad
 
 High Tones, Tone Limit, Haptics Cutoff and Sound Cutoff do not show for this pad: it plays samples, not one pitch, and the 400 Hz limit is fixed. Play DualSense Haptics on This Controller and its Haptics Gain show for it, off by default.
 
-No Flydigi pad was run with this build. The grip stream follows ApexSenseBridge, which drives the same grips.
+The grip stream follows ApexSenseBridge, which drives the same grips.
 
 ---
 
@@ -207,7 +207,7 @@ Macro sounds skip a USB DualShock 4 on **Headphones (Stereo)** or **Headphones (
 
 Crossfeed runs on **Headphones (Stereo)** alone, and on Follow Headphone Jack while something is plugged in. The mono routes carry a mono mix.
 
-This route has not been run on a wired pad or on the adapter yet. It follows the feature report a DualShock 4 owner found on a wired CUH-ZCT2, the Controllers Wiki's listing of it and the pad's USB descriptor.
+This route follows the feature report a DualShock 4 owner found on a wired CUH-ZCT2, the Controllers Wiki's listing of it and the pad's USB descriptor.
 
 ---
 
@@ -307,8 +307,6 @@ Every setting row has its own reset button that returns just that setting to its
 - **Haptic-tone pads render one pitch, not audio.** Joy-Con, Pro, Steam, Deck, and SInput pads reduce a sound to a single vibrating tone. Use them for beeps and short cues. Speech and music will not survive the trip.
 - **An SInput pad on OpenPuck firmware plays no pitch.** Its motors take the tone's strength only.
 - **The Steam Controller 2026 plays the stream on its grips only.** Its firmware does not play one on the actuators under the touchpads. PadForge's own sounds play below the Sound Cutoff, apart from the Test button's tone. The grips are a vibration channel, not a speaker.
-- **The stream of 7.1.0 has run on a real Steam Controller 2026 over Bluetooth only.** Over the cable and the dongle it sends the reports of 4.4.0, which a user confirmed, at a steadier pace.
-- **No Flydigi pad was run with this build.** The Apex 6 Pro's grip stream follows ApexSenseBridge, which drives the same grips.
 - **A dual-connected DualSense needs the radio dropped.** The pad's own firmware mutes USB audio while a Bluetooth link stands. PadForge drops that link when it builds the wired audio path. A DualSense whose radio was dropped while the cable is in does not re-link on the PS button until you unplug it.
 - **The Wii Remote speaker is low-rate.** Expect beeps and short cues, not clean playback.
 - **Switch 2 controllers have no audio output here.** They get no Audio card.

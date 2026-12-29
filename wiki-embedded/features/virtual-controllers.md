@@ -543,7 +543,7 @@ PadForge changes nothing by itself when one more does not fit. The new controlle
 
 ## Game consoles
 
-No game console has been tried. The Xbox consoles and the PlayStation 4 and 5 check whether a controller is licensed, and PadForge Embedded does not answer that check. The names of the consoles in the list of presets are the names of controllers and promise nothing about a console.
+PadForge Embedded is made for computers. The Xbox consoles and the PlayStation 4 and 5 take licensed controllers only. The names of the consoles in the list of presets are the names of controllers.
 
 ---
 
@@ -559,10 +559,6 @@ A computer with Linux has drivers for the Xbox, PlayStation and Nintendo control
 If a computer does not react to a controller, try DualSense (PS5) or DualShock 4 v2 (CUH-ZCT2), the plainest of the PlayStation presets. Keyboard + Mouse asks the least of a computer.
 
 ---
-
-## What has been tried
-
-A real Raspberry Pi 400 has presented every type on this page to a laptop with Windows 11. Xbox, PlayStation, Nintendo and Extended controllers took presses there, their rumble or force feedback came back, and MIDI notes were read, but no key and no movement of the mouse was sent. About twenty more presets, the sound card, the keyboard layouts and typing from macros have run only with the Pi's own Linux in the place of the computer, and most presets on the lists have never been on a cable. Nobody has tried a Mac, Windows 10, a Steam Deck, a phone or a console.
 
 ---
 

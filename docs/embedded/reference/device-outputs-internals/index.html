@@ -3422,17 +3422,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4116,17 +4105,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4170,7 +4148,7 @@
                 
                   
 <h1 id="outputs-to-devices">Outputs to Devices<a class="headerlink" href="#outputs-to-devices" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How rumble, trigger effects, lights, wheel forces and pictures get from PadForge to the devices plugged into the Pi: the path each one takes on Linux, who may write, and what happens when a device leaves.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#from-a-level-to-a-device">From a level to a device</a></li><li><a href="#which-way-each-output-goes">Which way each output goes</a></li><li><a href="#xbox-controllers">Xbox controllers</a></li><li><a href="#dualsense-and-dualshock-4">DualSense and DualShock 4</a></li><li><a href="#dualshock-3">DualShock 3</a></li><li><a href="#flydigi-apex">Flydigi Apex</a></li><li><a href="#steam-controller-of-2026">Steam Controller of 2026</a></li><li><a href="#wheels-and-pedals">Wheels and pedals</a></li><li><a href="#keyboards-mice-and-light-strips">Keyboards, mice and light strips</a></li><li><a href="#screens">Screens</a></li><li><a href="#who-may-write">Who may write</a></li><li><a href="#when-a-device-leaves">When a device leaves</a></li><li><a href="#when-the-computer-leaves">When the computer leaves</a></li><li><a href="#what-has-no-path-on-the-pi">What has no path on the Pi</a></li><li><a href="#in-the-log">In the log</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How rumble, trigger effects, lights, wheel forces and pictures get from PadForge to the devices plugged into the Pi: the path each one takes on Linux, who may write, and what happens when a device leaves.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#from-a-level-to-a-device">From a level to a device</a></li><li><a href="#which-way-each-output-goes">Which way each output goes</a></li><li><a href="#xbox-controllers">Xbox controllers</a></li><li><a href="#dualsense-and-dualshock-4">DualSense and DualShock 4</a></li><li><a href="#dualshock-3">DualShock 3</a></li><li><a href="#flydigi-apex">Flydigi Apex</a></li><li><a href="#steam-controller-of-2026">Steam Controller of 2026</a></li><li><a href="#wheels-and-pedals">Wheels and pedals</a></li><li><a href="#keyboards-mice-and-light-strips">Keyboards, mice and light strips</a></li><li><a href="#screens">Screens</a></li><li><a href="#who-may-write">Who may write</a></li><li><a href="#when-a-device-leaves">When a device leaves</a></li><li><a href="#when-the-computer-leaves">When the computer leaves</a></li><li><a href="#what-has-no-path-on-the-pi">What has no path on the Pi</a></li><li><a href="#in-the-log">In the log</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>PadForge’s own code decides what a device gets and when, and it builds most of the reports itself. That code is the same as on Windows. The last step differs. Where PadForge calls a Windows driver, the Pi writes to one of these:</p>
 <ul>
 <li>A hidraw node, the kernel’s raw access to one HID device. What is written there goes to the device as one report.</li>
@@ -4660,8 +4638,6 @@
 </tbody>
 </table></div>
 <p>Error 13 at <code>open</code> is missing rights, 19 is a device that has gone, and 110 is a report that took more than a second.</p>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>On a Raspberry Pi 400 a wired DualSense took a computer’s rumble, a trigger effect and the motor tests, and a wired Xbox Series controller took a computer’s rumble while xpad still drove it. No other real device has been written to. Programs that answer in a device’s place have taken the outputs to Microsoft’s wired Xbox controllers with their trigger motors, a G29, a T300RS, a CSL DD, Fanatec’s pedals, an MX Master 4, an iFeel mouse, a Logitech G502, a Ducky keyboard, a Corsair light strip, the screens of a G15 v2 and a G19, a Novint Falcon, a Bliss-Box adapter and the Flydigi Apex 4, 5 and 6 Pro. No other lit device has been tried in any form.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../virtual-controllers-internals/">Virtual Controllers Internals</a>: how the computer’s rumble and forces arrive</li>

@@ -410,10 +410,6 @@ The program's file is `CoreCheck`, and `--serve` is what the service starts. Oth
 
 Stop the service before the last two. They need the display and the decoders for themselves.
 
-## What has been tried
-
-Tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a display is there. The picture came with HEVC and with H.264 at about 60 pictures a second, none was lost in the minutes that were measured, and the sound had no gap. At the same time a browser on a computer showed the PC in H.264, and its mouse and keys worked the PC, as did a program in place of a controller. Nobody has tried a real TV, a touch screen, a phone, a real controller during Remote Play, the way over the internet, more than one Pi or a Raspberry Pi 5.
-
 ## Related pages
 
 - [Remote Play](../features/remote-play.md): the picks, the menu and the messages from the user's side

@@ -200,10 +200,6 @@ Each is a macro with **Fire** at **Custom Expression** and one variable.
 
 ---
 
-## What has been tried
-
-Test programs have sent the Pi the packets of a game. The row, a custom format and the forward port worked. No game has sent to a Pi yet, so watch the status line and **Test Inputs** before you rely on a mapping.
-
 ## Related pages
 
 - [Force feedback wheels](wheel.md): the shift lights, and which games reach them

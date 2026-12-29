@@ -10,7 +10,7 @@
 | Raspberry Pi 500 | 3 | 8 GB | At the back |
 | Raspberry Pi 500+ | 3 | 16 GB | At the back |
 
-One card is made for all five. [What has been tried](#what-has-been-tried) says which of them it has run on.
+One card is made for all five.
 
 The 4 Model B has the same chip as the 400. The 5, 500 and 500+ share a newer one, and [a few things differ on them](#raspberry-pi-5-500-and-500).
 
@@ -102,10 +102,6 @@ The Pi needs no display. If you connect one, it shows [PadForge's own pages](../
 On [a system of your own](../start/installation.md#raspberry-pi-os-or-debian) the newer bootloader comes with the package `rpi-eeprom`. If your computer sees no controller there, run `sudo apt update` and `sudo apt install rpi-eeprom` on the Pi. Then restart it twice. The first restart puts the bootloader in place, and the second one uses it.
 
 ---
-
-## What has been tried
-
-Two Raspberry Pi 400 have run on the USB-C ports of a laptop. One of them never fell below the Pi's voltage limit. The other did, at starts and when it was busy, and kept running. Nobody has tried the other four boards, a board with 1 GB of memory, a computer's USB-A port or a second power supply beside the cable.
 
 ---
 

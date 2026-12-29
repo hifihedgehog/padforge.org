@@ -3629,17 +3629,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4206,17 +4195,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4260,7 +4238,7 @@
                 
                   
 <h1 id="remote-play-receiver">Remote Play Receiver<a class="headerlink" href="#remote-play-receiver" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How the Pi asks a PC for its screen, receives the picture and the sound and shows them, and sends controllers, keyboard, mouse and touch back.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#finding-and-linking-a-pc">Finding and linking a PC</a></li><li><a href="#the-messages">The messages</a></li><li><a href="#where-a-request-stands">Where a request stands</a></li><li><a href="#codecs-and-payload-types">Codecs and payload types</a></li><li><a href="#the-datagrams-of-a-stream">The datagrams of a stream</a></li><li><a href="#from-packets-to-a-picture">From packets to a picture</a></li><li><a href="#lost-packets">Lost packets</a></li><li><a href="#jitter-and-the-displays-refresh">Jitter and the display’s refresh</a></li><li><a href="#quality-and-rate">Quality and rate</a></li><li><a href="#the-sound">The sound</a></li><li><a href="#a-browser-on-the-pis-page">A browser on the Pi’s page</a></li><li><a href="#touch-mouse-and-keyboard">Touch, mouse and keyboard</a></li><li><a href="#controllers">Controllers</a></li><li><a href="#what-ends-the-picture">What ends the picture</a></li><li><a href="#watching-it-work">Watching it work</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How the Pi asks a PC for its screen, receives the picture and the sound and shows them, and sends controllers, keyboard, mouse and touch back.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#finding-and-linking-a-pc">Finding and linking a PC</a></li><li><a href="#the-messages">The messages</a></li><li><a href="#where-a-request-stands">Where a request stands</a></li><li><a href="#codecs-and-payload-types">Codecs and payload types</a></li><li><a href="#the-datagrams-of-a-stream">The datagrams of a stream</a></li><li><a href="#from-packets-to-a-picture">From packets to a picture</a></li><li><a href="#lost-packets">Lost packets</a></li><li><a href="#jitter-and-the-displays-refresh">Jitter and the display’s refresh</a></li><li><a href="#quality-and-rate">Quality and rate</a></li><li><a href="#the-sound">The sound</a></li><li><a href="#a-browser-on-the-pis-page">A browser on the Pi’s page</a></li><li><a href="#touch-mouse-and-keyboard">Touch, mouse and keyboard</a></li><li><a href="#controllers">Controllers</a></li><li><a href="#what-ends-the-picture">What ends the picture</a></li><li><a href="#watching-it-work">Watching it work</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>A PC encodes its screen and streams it. The Pi decodes the stream and shows it on the display at its HDMI port. When a browser on the Pi’s page watches, the browser decodes, and the picture and the sound go from the PC to the browser without passing the Pi.</p>
 <p>What a user sees and sets is on <a href="../../features/remote-play/">Remote Play</a>.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2 3" style='--c2:"At the display";--c3:"In a browser"'>
@@ -4986,8 +4964,6 @@
 </tbody>
 </table></div>
 <p>Stop the service before the last two. They need the display and the decoders for themselves.</p>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>Tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a display is there. The picture came with HEVC and with H.264 at about 60 pictures a second, none was lost in the minutes that were measured, and the sound had no gap. At the same time a browser on a computer showed the PC in H.264, and its mouse and keys worked the PC, as did a program in place of a controller. Nobody has tried a real TV, a touch screen, a phone, a real controller during Remote Play, the way over the internet, more than one Pi or a Raspberry Pi 5.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../features/remote-play/">Remote Play</a>: the picks, the menu and the messages from the user’s side</li>

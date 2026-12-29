@@ -181,10 +181,6 @@ It opens a form on GitHub in your browser. The controller's name, its IDs and th
 
 ---
 
-## What has been tried
-
-An update of the public list has run on a real Pi. The card, its windows, your own rows and the form were tried with stand-ins, programs that send what a real controller is documented to send. No real controller has got its layout this way on a Pi yet.
-
 ## Related pages
 
 - [Devices](devices.md): the rest of a controller's panel, with **Test Inputs** and **Force Raw Joystick Mode**.

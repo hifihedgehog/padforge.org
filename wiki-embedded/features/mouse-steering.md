@@ -108,10 +108,6 @@ A trackball or a spinner that reports itself as a mouse has all the sources abov
 
 On the [Devices](devices.md) page, type the DPI of your mouse into **Mouse DPI** on its **Settings** card. **Travel to Full Lock** of Mouse Travel then shows the distance too: 2,000 counts at 1,600 DPI read *counts, 3.2 cm*.
 
-## What has been tried
-
-All of this has run on a Raspberry Pi with a stand-in, a program that sends what a mouse or a spinner is documented to send. No real mouse has steered a game with it yet, and no game has sent its speed.
-
 ## Related pages
 
 - [Button and Axis Mappings](mappings.md): rows, sources and how several of them combine.

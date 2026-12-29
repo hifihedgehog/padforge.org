@@ -59,10 +59,6 @@ On a PlayStation or Nintendo virtual controller, PadForge adds the headphones to
 
 ---
 
-## What has been tried
-
-No real headphones have been used with a Pi yet. A program that sends what such a head tracker is documented to send was recognized, and its values arrived.
-
 ---
 
 ## Related pages

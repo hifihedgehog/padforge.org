@@ -183,10 +183,6 @@ Four of these pictures can be open at once. With the chat off, the picture shows
 
 While nobody plays, the panel says *Type a command like !a in chat to play.* It names each command and its viewer as it plays, and lists the next five. PadForge never posts in the chat, so this panel is the only place where a viewer reads an answer to `!claim` or `!skip`. An answer stays for 15 seconds. Keep the picture on the broadcast, or read the answers aloud. The panel is in English in every language.
 
-## What has been tried
-
-On a real Pi, a stand-in for Twitch has sent the commands and taken turns. No live channel has been read. The row and the window for its words have been used on a real Pi. The picture has been open in a browser and not in OBS.
-
 ## Related pages
 
 - [Devices](devices.md): give the Twitch Chat row to a virtual controller, and watch its buttons.

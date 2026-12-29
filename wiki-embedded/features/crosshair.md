@@ -137,10 +137,6 @@ reWASD keeps its crosshairs in its own settings and not in a config. The [import
 
 ---
 
-## What has been tried
-
-A Raspberry Pi 400 has drawn one crosshair for ten minutes over the picture of a test program that stood in for a PC, and a macro turned it on and off. Its HDMI port was told that a display is there. Several crosshairs at once and those with a picture have been drawn on a computer only. Nobody has seen a crosshair on a real display yet.
-
 ## Related pages
 
 - [Magnifier](magnifier.md): a scope that can follow the crosshair.

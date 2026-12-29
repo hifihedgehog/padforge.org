@@ -170,10 +170,6 @@ A [profile](../guides/profiles.md) keeps whether the Touch Controller is on and 
 
 ---
 
-## What has been tried
-
-A Raspberry Pi 400 has drawn a pad over the picture of a test program that stood in for a PC, with two fingers on its stick and its D-pad. Its HDMI port was told that a display is there, and its touch screen was one that Linux made up. The three macro steps ran there too. Nobody has played on a real touch screen yet.
-
 ## Related pages
 
 - [Overlays](overlays.md#touchpad-overlay): the Touchpad Overlay, a touchpad alone, and all that PadForge draws on the Pi's display.

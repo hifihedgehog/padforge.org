@@ -165,10 +165,6 @@ The macro action **Show Dreamcast Screen** plays up to eight pictures on the VMU
 - When you pull a GameCube, Dreamcast or Saturn 3D controller out of its port, its triggers can read as half pressed for up to half a second.
 - A picture that you send to the adapter from a computer, after PadForge has made its copy, is replaced without another copy.
 
-## What has been tried
-
-No real Bliss-Box adapter has been plugged into a Raspberry Pi yet. A Raspberry Pi 400 has worked with a stand-in, a program that answers the way the adapter is documented to answer. The N64 backup and restore, the player number, the Dreamcast screen and its macro, and **Read Arrows One by One** have run that way. The rumble and the pressure of a DualShock 2 have not run at all.
-
 ## Related pages
 
 - [Devices](devices.md): the port's row and its cards

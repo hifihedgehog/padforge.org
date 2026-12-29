@@ -355,10 +355,6 @@ A game can send rumble 1,000 times a second. Each OUT endpoint, and endpoint 0 f
 
 `persona.py` compiles one of HIDMaestro's profiles into a file, and `persona.c` presents that file through Raw Gadget. This shows what a computer makes of a profile when no PadForge is involved. On the computer's side, `list-nodes.ps1` lists what Windows made of the device, `sdl-watch.py` prints what SDL reads and sends rumble, `hid-watch.py` counts raw reports, `haptic-watch.py` plays forces and `midi-watch.py` prints MIDI messages.
 
-## What has been tried
-
-A Raspberry Pi 400 has presented controllers through the bridge to one computer with Windows 11: one Xbox, one PlayStation, one Nintendo and one Extended controller, two **Nintendo Switch Pro Controller** as one device, two **DualSense (PS5): Full** as one device, an Extended controller beside a keyboard and a mouse, and the MIDI device. The sound endpoints, several Xbox 360 controllers and PadForge's own keyboard and mouse have run only with the Pi's own Linux as the computer. A sleeping computer and the return of a controller that did not fit have run only with a stand-in for the port. More than two game controllers on a real cable have not been tried.
-
 ## Related pages
 
 - [Virtual Controllers Internals](virtual-controllers-internals.md): where the descriptors and reports come from.

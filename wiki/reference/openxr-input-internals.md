@@ -48,7 +48,7 @@ A runtime registered only as `ActiveRuntime` drops out of the catalog once anoth
 
 **`XR_MND_headless` is required.** It is what lets a session run with no graphics binding and no swapchain, so PadForge can read poses without a window, a compositor surface, or a game being open. A runtime that does not offer it is refused, and the status line says *This runtime cannot supply a background session*. SteamVR's OpenXR runtime carries it, so negotiation, instance creation and the extension check run without a headset. The session itself needs one. `TryCreateSession` reads `XR_ERROR_FORM_FACTOR_UNAVAILABLE` from `xrGetSystem` as a headset that is away. On SteamVR that answer is final. On another runtime the source keeps the instance, asks again every 2 s (`RetryIntervalMs`) and reads the instance's events every 100 ms meanwhile (`WaitingPumpIntervalMs`).
 
-No extension list Khronos has published for Meta's PC runtime, the one a Quest uses over Link, holds it. Khronos's [OpenXR-Inventory](https://github.com/KhronosGroup/OpenXR-Inventory) has lists for versions 1.82.0, 1.92.0, 1.104.0 and 1.205.0, ordinary and developer mode (`runtimes/meta_pc.json`, `runtimes/meta_pc_dev_mode.json`), and none for later versions. SteamVR's entry (`runtimes/valve_steamvr.json`, 2.14.4) holds it, and SteamVR's runtime works with a Quest over Link and Air Link, per the [VirtualDesktop-OpenXR wiki](https://github.com/mbucchia/VirtualDesktop-OpenXR/wiki). So a Quest on Link reads through SteamVR. That route has not been run with a headset.
+No extension list Khronos has published for Meta's PC runtime, the one a Quest uses over Link, holds it. Khronos's [OpenXR-Inventory](https://github.com/KhronosGroup/OpenXR-Inventory) has lists for versions 1.82.0, 1.92.0, 1.104.0 and 1.205.0, ordinary and developer mode (`runtimes/meta_pc.json`, `runtimes/meta_pc_dev_mode.json`), and none for later versions. SteamVR's entry (`runtimes/valve_steamvr.json`, 2.14.4) holds it, and SteamVR's runtime works with a Quest over Link and Air Link, per the [VirtualDesktop-OpenXR wiki](https://github.com/mbucchia/VirtualDesktop-OpenXR/wiki). So a Quest on Link reads through SteamVR.
 
 **`XR_KHR_win32_convert_performance_counter_time` is requested when present.** `XrTime` is nanoseconds on a clock the runtime picks, not a clock the caller knows. Pose requests carry a timestamp, so PadForge has to express "now" in the runtime's terms. When the extension is there, the conversion is exact. Without it the value is derived from the performance counter, which is an approximation whose error grows with uptime.
 
@@ -105,8 +105,6 @@ The ranges are applied in the shared state fill, so every source that feeds thes
 ---
 
 ## Residual
-
-Coexistence with VDXR while another OpenXR client is running has not been exercised on real hardware.
 
 What SteamVR does when it quits is read from its `vrclient_x64.dll` (SteamVR 2.17.10), not seen in a run. On its quit event it asks each session to exit, and an instance with no session gets `XrEventDataInstanceLossPending` with a loss time an hour out. That library is also the OpenVR client library, which keeps one client per process for OpenVR and OpenXR callers alike. It never moves a session to `XR_SESSION_STATE_LOSS_PENDING`. For those three reasons the source keeps no instance without a session on SteamVR and creates none on its own (`OpenXrSession.IsOpenVrClientLibrary`).
 

@@ -284,10 +284,6 @@ An exported profile, `.pfprofile`, is a zip file with `profile.xml` and the soun
 
 The first one is in PadForge's repository, the others in the one of PadForge Embedded.
 
-## What has been tried
-
-A Raspberry Pi 400 was reset twelve times in a way that loses all unwritten data, while the card itself kept its power. `PadForge.xml` was whole each time. In the four resets right after a save, the old file was back. A change to `box.json` was there after all four resets that tested it. The settings of a Pi have been moved to a newly written card, and profiles have been exported and imported. Nobody has moved settings to a second Pi or a whole settings file from a PC yet.
-
 ## Related pages
 
 - [Updates and Recovery Internals](updates-internals.md): what an update does in the program's folder.

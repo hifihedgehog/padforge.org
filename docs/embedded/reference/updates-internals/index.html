@@ -3804,17 +3804,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4082,17 +4071,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4136,7 +4114,7 @@
                 
                   
 <h1 id="updates-and-recovery-internals">Updates and Recovery Internals<a class="headerlink" href="#updates-and-recovery-internals" title="Permanent link">¶</a></h1>
-<p class="pf-lede">How the Pi finds a newer build, checks the download, has it installed as root, and what is on the card when something ends in the middle.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#the-update-address">The update address</a></li><li><a href="#what-a-build-is-called">What a build is called</a></li><li><a href="#what-counts-as-newer">What counts as newer</a></li><li><a href="#when-it-asks">When it asks</a></li><li><a href="#the-download">The download</a></li><li><a href="#the-update-helper">The update helper</a></li><li><a href="#the-installation">The installation</a></li><li><a href="#after-the-restart">After the restart</a></li><li><a href="#an-update-that-waits-for-the-next-start">An update that waits for the next start</a></li><li><a href="#when-something-ends-in-the-middle">When something ends in the middle</a></li><li><a href="#what-the-page-says">What the page says</a></li><li><a href="#what-an-update-keeps">What an update keeps</a></li><li><a href="#going-back">Going back</a></li><li><a href="#an-update-address-of-your-own">An update address of your own</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">How the Pi finds a newer build, checks the download, has it installed as root, and what is on the card when something ends in the middle.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#files">Files</a></li><li><a href="#the-update-address">The update address</a></li><li><a href="#what-a-build-is-called">What a build is called</a></li><li><a href="#what-counts-as-newer">What counts as newer</a></li><li><a href="#when-it-asks">When it asks</a></li><li><a href="#the-download">The download</a></li><li><a href="#the-update-helper">The update helper</a></li><li><a href="#the-installation">The installation</a></li><li><a href="#after-the-restart">After the restart</a></li><li><a href="#an-update-that-waits-for-the-next-start">An update that waits for the next start</a></li><li><a href="#when-something-ends-in-the-middle">When something ends in the middle</a></li><li><a href="#what-the-page-says">What the page says</a></li><li><a href="#what-an-update-keeps">What an update keeps</a></li><li><a href="#going-back">Going back</a></li><li><a href="#an-update-address-of-your-own">An update address of your own</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>The Pi runs PadForge’s own update code: the timer, the <strong>Updates</strong> card, the rules for what is newer, and the messages. <code>BoxUpdate.cs</code> takes the place of the parts that swap a program on Windows. PadForge runs as the system user <code>_padforge</code>, which cannot install anything. So a second program that runs as root, the update helper, checks the download once more and starts the installer.</p>
 <p>What a user sees and presses is on <a href="../../features/updates/">Updates</a>.</p>
 <h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">¶</a></h2>
@@ -4559,8 +4537,6 @@ cat<span class="w"> </span>/var/lib/padforge-embedded-update/attempt.json
 <li>Turn on <strong>Include Pre-Releases</strong>. The package needs a higher number than the build that runs.</li>
 </ol>
 <p>Put the old address back afterward. How a version is published is on <a href="../build-and-publish/">Build and Publish</a>.</p>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>Two whole updates ran on a Raspberry Pi 400 from a test address. One was served on the Pi itself, and the page was back 60 seconds after the press. The other came over Wi-Fi and took 138 seconds. A file with a wrong hash was refused, and nothing was installed. The repeat of an installation that was cut off in step 5 has worked in Debian on a PC, and nobody has pulled the plug of a Pi there yet. No update has come from GitHub so far.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../features/updates/">Updates</a>: the card and its switches.</li>

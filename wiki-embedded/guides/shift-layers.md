@@ -206,10 +206,6 @@ Which layer is on is never saved. After a restart and after a profile switch, ev
 
 ---
 
-## What has been tried
-
-Every mode and every kind of activator has run on a Raspberry Pi 400 with a stand-in, a program that sends what a real controller sends. Copying, pasting, renaming, icons and colors have run there as well. The running program has drawn the panel over a PC's picture, but no real display was connected when it did.
-
 ---
 
 ## Related pages

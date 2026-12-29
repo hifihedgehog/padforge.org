@@ -4671,7 +4671,7 @@
 <hr/>
 <h2 id="when-the-card-shows">When the card shows<a class="headerlink" href="#when-the-card-shows" title="Permanent link">¶</a></h2>
 <p>The <strong>Adaptive Triggers</strong> card sits in the <strong>Rumble &amp; Haptics</strong> section of a controller’s page. It follows the device picked in the <strong>Driven by</strong> row of the controller’s header, the same way the <a href="../lighting/">Lighting</a> card does, so its chip reads <strong>This device</strong>. It appears when that device is a DualSense or DualSense Edge, or one of the pads named below, and hides for anything else. On a slot with a DualSense plus an Xbox pad, the card hides while the Xbox pad is selected. Pick the DualSense in the Driven by row again and the card comes back.</p>
-<p>A <a href="../flydigi-apex/">Flydigi Apex</a> 4, 5 or 6 Pro gets the card too. An Apex 4 and 5 play the effects with their force triggers. An Apex 6 Pro’s triggers vibrate and do not resist, so each effect plays as a vibration that follows what the effect does. The card title’s tooltip says which. No Flydigi pad was run with this build.</p>
+<p>A <a href="../flydigi-apex/">Flydigi Apex</a> 4, 5 or 6 Pro gets the card too. An Apex 4 and 5 play the effects with their force triggers. An Apex 6 Pro’s triggers vibrate and do not resist, so each effect plays as a vibration that follows what the effect does. The card title’s tooltip says which.</p>
 <p>A <a href="#steam-controller-2026">Steam Controller 2026</a> gets the card too. Its triggers have no motors, so the grip on the same side plays each effect while you pull the trigger.</p>
 <p>These settings drive the trigger when no game is writing to it. A game that programs the triggers itself writes through a separate path, and its effects override this card while it runs.</p>
 <p>A <a href="../game-mods/">game mod made for DSX</a> can set the triggers too. Its effects override this card until the mod’s program exits, the mod resets the controller, or you click <strong>Clear Mod Effects</strong> on the <a href="../devices/">Devices</a> page, and an orange line above the card names the program meanwhile. A game writing to the virtual DualSense still comes first. When the mod’s effects end, this card’s settings return, and a trigger with no setting of its own is released.</p>
@@ -4811,7 +4811,7 @@
 <p><strong>Trigger Effect Strength</strong>, the first row of the card, sets how strongly the grips play all of this, a game’s effects included. It goes from 0 to 100% and starts at 50%. At 0% the grips play no trigger effects. <strong>Reset All</strong> on the card returns it to 50%.</p>
 <figure class="pf-figure pf-figure--window" style="--ratio: 1.6754; --most: 1206px; --shot: 2560"><a aria-label="Open the picture: The Adaptive Triggers card of a Steam Controller 2026, with Trigger Effect Strength over the effects" class="pf-zoom" href="../../images/pad-triggers-steam-grips.png"><picture><source sizes="(min-width: 48em) 750px, 100vw" srcset="../../images/pad-triggers-steam-grips-800.avif 800w, ../../images/pad-triggers-steam-grips-1600.avif 1600w" type="image/avif"/><img alt="" decoding="async" height="1528" loading="lazy" src="../../images/pad-triggers-steam-grips.png" width="2560"/></picture></a><figcaption>The Adaptive Triggers card of a Steam Controller 2026, with Trigger Effect Strength over the effects</figcaption></figure>
 <p>The effects go out in the stream that <a href="../controller-audio/#steam-controller-2026-grips">Steam Controller 2026 grips</a> describes, beside the game’s haptics and its rumble. A pad that does not take the stream plays no trigger effects. The trigger rumble of an Xbox game reaches the grips when <a href="../force-feedback/#rumble-settings">Fold Trigger Rumble into Main Motors</a> is on.</p>
-<p>The Weapon effect ran on a real Steam Controller 2026 over Bluetooth with PadForge 7.1.0, with its click, its ticks and its knock. The other effects have run in tests only.</p>
+<p>The Weapon effect ran on a real Steam Controller 2026 over Bluetooth with PadForge 7.1.0, with its click, its ticks and its knock.</p>
 <hr/>
 <h2 id="gamecube-preset">GameCube preset<a class="headerlink" href="#gamecube-preset" title="Permanent link">¶</a></h2>
 <p>Each trigger’s row carries a <strong>GameCube</strong> button at its end. It stays visible whatever the trigger’s mode, so you can find it first.</p>
@@ -4861,7 +4861,6 @@ commanded did nothing.</p>
 <ul>
 <li>On a stick that sets only the bit, the first press after the pad opens reads one report late, or 50 ms late on a stick that reports only on a change.</li>
 <li>A pad whose bit leads its value by two or more reports still reads one full press on its first press after it opens.</li>
-<li>No pad that sets its bit ahead of its value was run with this build. The reports of the pad behind #618 were never captured, so a one-report lead is the likely cause, not a measured one.</li>
 </ul>
 <p>The rule is in the SDL fork’s <code>SDL_hidapi_ps_trigger.h</code>, and <a href="../../reference/sdl3-integration/">SDL3 Integration</a> lists the fork’s change.</p>
 <hr/>

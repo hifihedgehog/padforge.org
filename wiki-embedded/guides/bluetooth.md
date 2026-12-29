@@ -73,7 +73,7 @@ Either one can also use its wireless adapter. Plug the adapter into one of the P
 
 ### Wii
 
-A Wii Remote pairs in its own way. Read [what has been tried](#what-has-been-tried) before you count on it.
+A Wii Remote pairs in its own way. A [Mayflash DolphinBar](../devices/wii-controllers.md#mayflash-dolphinbar) holds its connection best.
 
 1. Set **Controller Family** to **Nintendo Wii**. The title changes to **Pair a Wii Remote**.
 2. Press **Pair**.
@@ -170,10 +170,6 @@ This ends the pairing and leaves the controller's settings alone. They belong to
 More is in [Troubleshooting](../troubleshooting.md).
 
 ---
-
-## What has been tried
-
-A real DualSense has been paired from this window with a real Pi, and it drove a virtual controller. Xbox, Steam and Switch controllers and those that connect without pairing were tried with stand-ins, programs that send what the real controller is documented to send. A stand-in for a Wii Remote paired, and its connection fell silent within five seconds, so no Wii controller has worked over Bluetooth yet.
 
 ---
 

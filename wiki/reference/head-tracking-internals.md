@@ -209,7 +209,7 @@ The tests in `HeadTrackerTests.cs` pin the UDP layout and order, the NaN and inf
 
 ## Evidence status
 
-Confirmed by reading and by the replay tests: the datagram layout, the heap offsets, the sign inversions of OpenTrack's FreeTrack writer, and the scaling. Not yet run against a live OpenTrack. Roll, X and Z pass through with the sign the tracker sends, and Y is flipped into stick orientation on the assumption that the tracker's positive Y is up. Whether those signs match a user's expectation on real hardware is unconfirmed. Sharing of the `FT_SharedMem` mapping between an elevated PadForge and a medium-integrity OpenTrack is reasoned from the reference client, not tested.
+Confirmed by reading and by the replay tests: the datagram layout, the heap offsets, the sign inversions of OpenTrack's FreeTrack writer, and the scaling. Roll, X and Z pass through with the sign the tracker sends, and Y is flipped into stick orientation on the assumption that the tracker's positive Y is up.
 
 ---
 

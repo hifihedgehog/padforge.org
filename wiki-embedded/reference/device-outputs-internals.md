@@ -247,10 +247,6 @@ PadForge's diagnostic lines go to the system journal with `DIAG` in front. `sudo
 
 Error 13 at `open` is missing rights, 19 is a device that has gone, and 110 is a report that took more than a second.
 
-## What has been tried
-
-On a Raspberry Pi 400 a wired DualSense took a computer's rumble, a trigger effect and the motor tests, and a wired Xbox Series controller took a computer's rumble while xpad still drove it. No other real device has been written to. Programs that answer in a device's place have taken the outputs to Microsoft's wired Xbox controllers with their trigger motors, a G29, a T300RS, a CSL DD, Fanatec's pedals, an MX Master 4, an iFeel mouse, a Logitech G502, a Ducky keyboard, a Corsair light strip, the screens of a G15 v2 and a G19, a Novint Falcon, a Bliss-Box adapter and the Flydigi Apex 4, 5 and 6 Pro. No other lit device has been tried in any form.
-
 ## Related pages
 
 - [Virtual Controllers Internals](virtual-controllers-internals.md): how the computer's rumble and forces arrive

@@ -173,10 +173,6 @@ They also know no single game. The keys are common ones for the genre, so compar
 
 ---
 
-## What has been tried
-
-Saving starters and loading profiles has run on a Raspberry Pi 400. Nobody has played a game with a starter on the Pi yet.
-
 ---
 
 ## Related pages

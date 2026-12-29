@@ -140,10 +140,6 @@ Reports are public, so read the recording before you attach it, and turn off a p
 
 ---
 
-## What has been tried
-
-Recording a problem, the window that reads it, **Keep the Last 60 Seconds** and **Save a Snapshot** ran on a Raspberry Pi 400. The macro step ran there with a stand-in, a program that sends what a real controller is documented to send.
-
 ---
 
 ## Related pages

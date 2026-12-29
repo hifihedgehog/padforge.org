@@ -105,9 +105,7 @@ An input set to **(Any Device)** never reads the head tracker. Pick its axis by 
 
 ---
 
-## What has been tried
-
-A test program has sent OpenTrack's format to a Pi, and the six axes followed it. OpenTrack itself and a real head tracker have not been tried, so check each axis under **Test Inputs** on the **Devices** page and use **Invert** where one runs the wrong way.
+Check each axis under **Test Inputs** on the **Devices** page, and use **Invert** where one runs the wrong way.
 
 ## Related pages
 

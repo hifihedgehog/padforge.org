@@ -270,10 +270,6 @@ Every setting of a menu has a reset button at the end of its row. **Reset Menu G
 
 ---
 
-## What has been tried
-
-Every style, every way to open a menu, and cells with keys, buttons, macros and other menus have run on a Raspberry Pi 400 with a stand-in, a program that sends what a real controller sends. Icons and icon packages have run there as well. The ring, the grid and the bar have not been seen on a real display yet.
-
 ---
 
 ## Related pages

@@ -113,10 +113,6 @@ Every setting has a reset button beside it. **Reset All** at the top of the card
 | The triggers do not follow the sound. | Watch **Level** while music plays. If it stays empty, pick the PlayStation controller as the computer's sound output. If it hardly moves, raise **Sensitivity**. |
 | The triggers buzz all through the music. | Lower **Sensitivity** or **Bass Cutoff (Hz)**. |
 
-## What has been tried
-
-On a Raspberry Pi 400, trigger rumble has reached stand-ins for Microsoft's wired Xbox Series and Elite controllers, and rumble from sound has reached one for an Xbox Series controller on Bluetooth. A stand-in is a program that sends and takes what the real controller does. The Pi's own Linux took the computer's place. Nobody has felt the triggers of a real controller yet, **Translate Adaptive Trigger Vibrations** has not been tried, and no Flydigi controller has been connected.
-
 ## Related pages
 
 - [Force Feedback](force-feedback.md): the two main motors, and forces for wheels and flight sticks.

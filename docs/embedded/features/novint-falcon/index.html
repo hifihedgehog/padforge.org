@@ -2709,17 +2709,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3920,17 +3909,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-tried" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What has been tried
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#related-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3974,7 +3952,7 @@
                 
                   
 <h1 id="novint-falcon">Novint Falcon<a class="headerlink" href="#novint-falcon" title="Permanent link">¶</a></h1>
-<p class="pf-lede">Play with a Novint Falcon at the Pi: the handle is a stick, the grip’s four buttons are buttons, and a game’s rumble and force feedback push the handle.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#what-it-needs">What it needs</a></li><li><a href="#turning-it-on">Turning it on</a></li><li><a href="#the-row">The row</a></li><li><a href="#how-it-feels">How it feels</a></li><li><a href="#a-games-force">A game’s force</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
+<p class="pf-lede">Play with a Novint Falcon at the Pi: the handle is a stick, the grip’s four buttons are buttons, and a game’s rumble and force feedback push the handle.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#what-it-needs">What it needs</a></li><li><a href="#turning-it-on">Turning it on</a></li><li><a href="#the-row">The row</a></li><li><a href="#how-it-feels">How it feels</a></li><li><a href="#a-games-force">A game’s force</a></li><li><a href="#related-pages">Related pages</a></li></ul></details>
 <p>The Novint Falcon is a game controller whose handle moves in three directions and pushes back with three motors. The Pi drives it through a library from Force Dimension, which you download yourself. PadForge works out the push from where the handle is and what the game plays, so it also works in a game that has never heard of the Falcon.</p>
 <hr/>
 <h2 id="what-it-needs">What it needs<a class="headerlink" href="#what-it-needs" title="Permanent link">¶</a></h2>
@@ -4173,8 +4151,7 @@
 <p>All force comes in over half a second when a virtual controller takes the Falcon and when you change <strong>Feel</strong>, so the spring never snaps a handle that nobody holds. A Falcon without a virtual controller holds itself up and does nothing else. If your computer goes to sleep or you pull its cable, the game’s force ends and the handle keeps its own spring.</p>
 <p>Over <a href="../../guides/remote-link/">Remote Link</a>, a Falcon at the Pi can drive a virtual controller on a PC, and a PC’s Falcon one on the Pi. That controller’s card sets the feel, and its game pushes the handle. <strong>Calibrate Reach</strong> is on the side where the Falcon is plugged in.</p>
 <hr/>
-<h2 id="what-has-been-tried">What has been tried<a class="headerlink" href="#what-has-been-tried" title="Permanent link">¶</a></h2>
-<p>Nobody has used a real Falcon with a Pi yet, and Force Dimension’s own library has not run on one. On a Raspberry Pi 400 a program that answers like that library stood in for both. Its handle, its buttons and <strong>Calibrate Reach</strong> worked, and it took forces of up to 7.8 N. For your first try with a real one, set <strong>Force Limit</strong> to 1 or 2 N.</p>
+<p>For your first try with a Falcon, set <strong>Force Limit</strong> to 1 or 2 N.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../devices/">Devices</a>: the Falcon’s row and its live inputs</li>

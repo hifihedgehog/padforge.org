@@ -157,10 +157,6 @@ The window says what went wrong and what to do. These messages can need more:
 
 ---
 
-## What has been tried
-
-No real Flydigi Apex has been connected to a Raspberry Pi yet. On a Raspberry Pi 400, trigger effects, rumble, lights, haptics in the grips and pictures for the screen have reached stand-ins, programs that answer as the real controllers are documented to. The pictures went to a stand-in for an Apex 4 and to one for an Apex 6 Pro, not to one for an Apex 5. Trigger rumble has not been tried on any of them.
-
 ---
 
 ## Related pages

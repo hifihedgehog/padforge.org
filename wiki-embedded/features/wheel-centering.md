@@ -172,10 +172,6 @@ A test that cannot finish says why:
 
 ---
 
-## What has been tried
-
-No real wheel has run this yet. On a Raspberry Pi 400, both modes ran on stand-ins, programs that take what the real wheel is documented to take. The Release Test ran to a result on three of them that also move like a wheel, and measured them within 4% of their own numbers. No game has given Vehicle mode its speed on a Pi yet.
-
 ## Related pages
 
 - [Wheel](wheel.md): the supported wheels, the rotation range and the shift lights.

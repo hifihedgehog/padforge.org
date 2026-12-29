@@ -23,7 +23,7 @@ Six bipolar axes, one per degree of freedom. Push, pull, twist, and tilt read si
 
 The puck is spring-centered, so each axis rests at exactly zero and returns there when released. It behaves like a self-centering analog stick, not like a gyro: map the axes in the **Mappings** section of the controller page ([Mappings](../features/mappings.md)) like any stick or trigger, and shape them with the usual [deadzone and curve](../features/stick-deadzones.md) controls. PadForge passes the puck's raw axis values through with no sign correction, so each direction is whatever the hardware reports. If a motion feels backwards for your game, invert that row's axis.
 
-Buttons map as ordinary buttons. PadForge gives every puck 32, **Button 0** to **Button 31**, however many the model has. A SpaceMouse Enterprise has nine more, **Button 32** to **Button 40**: its keys 11, 12, V1, V2, V3, Enter, Delete, Tab and Space, in that order. They have not been tried on the device itself.
+Buttons map as ordinary buttons. PadForge gives every puck 32, **Button 0** to **Button 31**, however many the model has. A SpaceMouse Enterprise has nine more, **Button 32** to **Button 40**: its keys 11, 12, V1, V2, V3, Enter, Delete, Tab and Space, in that order. 
 
 ---
 

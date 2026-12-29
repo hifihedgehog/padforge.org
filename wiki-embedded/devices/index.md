@@ -14,7 +14,7 @@
 
     **[Raspberry Pi Boards](raspberry-pi.md)**
 
-    The boards one card is made for, and what has been tried on each.
+    The boards one card is made for.
 
 </div>
 

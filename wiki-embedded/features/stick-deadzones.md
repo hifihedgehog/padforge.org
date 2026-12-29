@@ -242,10 +242,6 @@ The deadzone, the curve and **Speed** of the cards above do not touch Flick Stic
 
 These types name their cards **Stick 1**, **Stick 2** and so on, and there are as many as the virtual controller has sticks. On an Extended controller you can change the number: open **Mappings**, turn on **Customize** on the **Extended Controller** card and set **Sticks**. Every stick takes two of eight axes and every trigger one. For four sticks, set **Triggers** to 0 first.
 
-## What has been tried
-
-The deadzone has run on a real Raspberry Pi with a real controller, and a computer read the result over the cable. The other settings on this page have run with a stand-in, a program that sends what a controller is documented to send.
-
 ## Related pages
 
 - [Trigger Deadzones](trigger-deadzones.md): the same settings for triggers.

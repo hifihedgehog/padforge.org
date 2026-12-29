@@ -485,10 +485,6 @@ Stop the service before `play`, because [two decoders at once can stop the Pi](v
 
 ---
 
-## What has been tried
-
-Tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. A real TV has not been tried yet. The overlays, all three modes of the magnifier, a made-up touch panel, another resolution and the other socket ran on that Pi with a program in the PC's place. Nobody has tried a real touch panel, a desktop that holds the display or a Raspberry Pi 5, and joining Wi-Fi at the display has run only on a computer with a made-up setup helper.
-
 ## Related pages
 
 - [The Display](../features/the-display.md): what a user sees and sets

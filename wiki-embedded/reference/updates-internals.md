@@ -271,10 +271,6 @@ python3 -I -B tools/box-install/padforge-feed.py padforge-embedded-c4a1b2d-arm64
 
 Put the old address back afterward. How a version is published is on [Build and Publish](build-and-publish.md).
 
-## What has been tried
-
-Two whole updates ran on a Raspberry Pi 400 from a test address. One was served on the Pi itself, and the page was back 60 seconds after the press. The other came over Wi-Fi and took 138 seconds. A file with a wrong hash was refused, and nothing was installed. The repeat of an installation that was cut off in step 5 has worked in Debian on a PC, and nobody has pulled the plug of a Pi there yet. No update has come from GitHub so far.
-
 ## Related pages
 
 - [Updates](../features/updates.md): the card and its switches.

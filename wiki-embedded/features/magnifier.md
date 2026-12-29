@@ -104,10 +104,6 @@ A [profile](../guides/profiles.md) keeps the magnifier's switch and every value 
 
 ---
 
-## What has been tried
-
-A Raspberry Pi 400 has drawn the round lens for ten minutes over the picture of a test program that stood in for a PC, and after it the square lens, **Full Screen** and **Spotlight**. Its HDMI port was told that a display is there. A lens that follows a crosshair has run on a computer only. Nobody has seen the magnifier on a real display yet.
-
 ## Related pages
 
 - [Crosshair](crosshair.md): the mark in the middle of the lens.

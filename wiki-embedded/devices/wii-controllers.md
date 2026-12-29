@@ -4,7 +4,7 @@
 
 ![The Devices page with a Wii Remote and its Nunchuk picked in the list. The card Test Inputs shows the Nunchuk's stick moved, and the card Settings has the row Gun Calibration](../images/wii-controllers-devices.webp)
 
-A Wii controller reaches the Pi over the Pi's own Bluetooth, or through a [Mayflash DolphinBar](#mayflash-dolphinbar) in one of its USB-A ports. Read [what has been tried](#what-has-been-tried) before you choose.
+A Wii controller reaches the Pi over the Pi's own Bluetooth, or through a [Mayflash DolphinBar](#mayflash-dolphinbar) in one of its USB-A ports. Use the DolphinBar where you can. Over the Pi's own Bluetooth a Wii Remote can lose its connection after a few seconds.
 
 Once it is connected, it is a controller like any other. Assign it on [Devices](../features/devices.md) and change what its buttons do in [Mappings](../features/mappings.md).
 
@@ -264,10 +264,6 @@ Each Joy-Con 2 has the sensor of an optical mouse on its inner edge. Stand it on
 Map them to a stick to look around, to **Mouse X** and **Mouse Y** of a Keyboard + Mouse controller, to its wheel, or to a button. **Sensitivity** in the source's row goes from 0.1 to 5.0, and the default is 1.0.
 
 ---
-
-## What has been tried
-
-No real Wii or Switch controller has been connected to a Pi yet. A stand-in for a Wii Remote, a program that sends what the real one is documented to send, paired over Bluetooth, but its connection fell silent within five seconds, and the cause is not known. Stand-ins that were connected without the radio worked, two of them in the way a DolphinBar shows its remotes: the remote, the Nunchuk, the Classic Controller, the guitar, the Balance Board, the pointer, the calibration, the gyro, rumble, the lights and the speaker. The other extensions, and on the Joy-Con the infrared camera, the Ring-Con, the left half's motion and the optical mouse, have not been tried at all.
 
 ---
 

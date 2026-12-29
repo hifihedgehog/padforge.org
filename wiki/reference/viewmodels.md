@@ -2992,7 +2992,7 @@ The mapping list draws one column per assigned device, with the devices that are
 
 **File:** `PadViewModel.Centering.cs`
 
-The Centering card in the Wheel group (`WheelTabIndex` 11, Rumble & Haptics): wheel centering as a plain spring (Mode `Spring`, with the Auto Centering Strength slider, `Pad_Wheel_Autocenter`) or as a car's steering torque from a tire model (Vehicle). The card's rows are Mode, Vehicle, Speed (From the Game or Fixed Speed), Steering Weight, On-Center Feel, Power Assist, Damping, Friction, Grip, Wheel Torque, Wheel Range and the Release Test. Every value is per (slot, device) and saved with the device's settings (`LoadCentering`, `SaveCentering`). The Friction row hides on a wheel that runs no friction effect (`CenteringFrictionShown`), since the wheel is then sent none. No wheel was run with this build: the card's behavior rests on the wheel references and the tests.
+The Centering card in the Wheel group (`WheelTabIndex` 11, Rumble & Haptics): wheel centering as a plain spring (Mode `Spring`, with the Auto Centering Strength slider, `Pad_Wheel_Autocenter`) or as a car's steering torque from a tire model (Vehicle). The card's rows are Mode, Vehicle, Speed (From the Game or Fixed Speed), Steering Weight, On-Center Feel, Power Assist, Damping, Friction, Grip, Wheel Torque, Wheel Range and the Release Test. Every value is per (slot, device) and saved with the device's settings (`LoadCentering`, `SaveCentering`). The Friction row hides on a wheel that runs no friction effect (`CenteringFrictionShown`), since the wheel is then sent none.
 
 | Member | Type | Default | Description |
 |--------|------|---------|-------------|
