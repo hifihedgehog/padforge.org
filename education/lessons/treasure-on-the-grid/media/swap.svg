@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 404" width="404" height="404" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>The map with two points. A solid way goes 3 steps right and 5 steps up to (3, 5). A dashed way goes 5 steps right and 3 steps up to (5, 3).</title>
+<defs><clipPath id="p"><rect x="42" y="48" width="318" height="318"/></clipPath></defs>
+<line x1="46" y1="52" x2="46" y2="362" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="77" y1="52" x2="77" y2="362" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="108" y1="52" x2="108" y2="362" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="139" y1="52" x2="139" y2="362" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="170" y1="52" x2="170" y2="362" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="201" y1="52" x2="201" y2="362" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="232" y1="52" x2="232" y2="362" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="263" y1="52" x2="263" y2="362" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="294" y1="52" x2="294" y2="362" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="325" y1="52" x2="325" y2="362" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="356" y1="52" x2="356" y2="362" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="46" y1="362" x2="356" y2="362" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="46" y1="331" x2="356" y2="331" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="46" y1="300" x2="356" y2="300" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="46" y1="269" x2="356" y2="269" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="46" y1="238" x2="356" y2="238" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="46" y1="207" x2="356" y2="207" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="46" y1="176" x2="356" y2="176" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="46" y1="145" x2="356" y2="145" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="46" y1="114" x2="356" y2="114" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="46" y1="83" x2="356" y2="83" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="46" y1="52" x2="356" y2="52" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="36" y1="362" x2="366" y2="362" stroke="#5b687c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="46" y1="42" x2="46" y2="372" stroke="#5b687c" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M376 362L365 357L365 367Z" fill="#5b687c" stroke="none"/>
+<path d="M46 32L41 43L51 43Z" fill="#5b687c" stroke="none"/>
+<path d="M46 366L201 366L201 269" fill="none" stroke="#7cc7ea" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="11 7"/>
+<path d="M46 359L139 359L139 207" fill="none" stroke="#ff6b2c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="201" cy="269" r="10" fill="#0a0e15"/>
+<circle cx="201" cy="269" r="8" fill="#0a0e15" stroke="#7cc7ea" stroke-width="2.5"/>
+<circle cx="139" cy="207" r="10" fill="#0a0e15"/>
+<circle cx="139" cy="207" r="8" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<text x="390" y="369.1" text-anchor="middle" font-size="20" font-style="italic" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">x</text>
+<text x="390" y="369.1" text-anchor="middle" font-size="20" font-style="italic" xml:space="preserve" fill="#eef2f7">x</text>
+<text x="46" y="27.1" text-anchor="middle" font-size="20" font-style="italic" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">y</text>
+<text x="46" y="27.1" text-anchor="middle" font-size="20" font-style="italic" xml:space="preserve" fill="#eef2f7">y</text>
+<text x="33" y="386.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="33" y="386.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="77" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="77" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">1</text>
+<text x="33" y="338.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="33" y="338.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">1</text>
+<text x="108" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">2</text>
+<text x="108" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">2</text>
+<text x="33" y="307.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">2</text>
+<text x="33" y="307.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">2</text>
+<text x="139" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">3</text>
+<text x="139" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">3</text>
+<text x="33" y="276.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">3</text>
+<text x="33" y="276.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">3</text>
+<text x="170" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">4</text>
+<text x="170" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">4</text>
+<text x="33" y="245.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">4</text>
+<text x="33" y="245.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">4</text>
+<text x="201" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">5</text>
+<text x="201" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">5</text>
+<text x="33" y="214.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">5</text>
+<text x="33" y="214.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">5</text>
+<text x="232" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">6</text>
+<text x="232" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">6</text>
+<text x="33" y="183.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">6</text>
+<text x="33" y="183.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">6</text>
+<text x="263" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">7</text>
+<text x="263" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">7</text>
+<text x="33" y="152.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">7</text>
+<text x="33" y="152.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">7</text>
+<text x="294" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">8</text>
+<text x="294" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">8</text>
+<text x="33" y="121.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">8</text>
+<text x="33" y="121.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">8</text>
+<text x="325" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">9</text>
+<text x="325" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">9</text>
+<text x="33" y="90.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">9</text>
+<text x="33" y="90.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">9</text>
+<text x="356" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">10</text>
+<text x="356" y="396.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">10</text>
+<text x="33" y="59.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">10</text>
+<text x="33" y="59.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">10</text>
+<text x="154" y="203.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">(3, 5)</text>
+<text x="154" y="203.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">(3, 5)</text>
+<text x="216" y="265.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">(5, 3)</text>
+<text x="216" y="265.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">(5, 3)</text>
+</svg>

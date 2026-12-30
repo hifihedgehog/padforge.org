@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raspberry Pi lessons: build a game controller | PadForge Education</title>
+<meta name="description" content="Free Raspberry Pi lessons for grades 6 to 12 and college. Students build a game controller from foil, two wires and eleven lines of Python. Plans, slides, quizzes, prices and a list for the IT team.">
+<link rel="canonical" href="https://padforge.org/embedded/education/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/embedded/education/">
+<meta property="og:title" content="Make the button yourself.">
+<meta property="og:description" content="Free Raspberry Pi lessons for grades 6 to 12 and college. Students build a game controller from foil, two wires and eleven lines of Python. Plans, slides, quizzes, prices and a list for the IT team.">
+<meta property="og:image" content="https://padforge.org/education/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A game controller with a clear shell. Its sticks, motors and circuit board show.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/edu.css?v=b0cae92a">
+<script type="module" src="/education/edu.js?v=b0cae92a"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "Make the button yourself.",
+ "description": "Free Raspberry Pi lessons for grades 6 to 12 and college. Students build a game controller from foil, two wires and eleven lines of Python. Plans, slides, quizzes, prices and a list for the IT team.",
+ "url": "https://padforge.org/embedded/education/",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="edu ">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh sh-clear" data-clear>
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/embedded/education/" aria-current="page">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/embedded/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<section class="be-hero" aria-labelledby="be-h">
+  <div class="wrap be-say">
+    <h1 class="t-hero" id="be-h"><span>Make the</span> <span>button yourself.</span></h1>
+    <p class="t-lede">Two pieces of foil, two wires and eleven lines of Python. <span class="nb">A PC</span> takes them for a game controller.</p>
+    <p class="actions"><a class="btn btn-ember" href="#lessons">See the lessons</a><a class="btn btn-steel" href="/education/labs/contact/">Try it in the browser</a></p>
+  </div>
+  <div class="be-art" id="beArt">
+    <picture class="be-scene be-off"><source media="(max-width: 760px)" type="image/avif" srcset="/education/img/build/chain-tall-off-800.avif 800w, /education/img/build/chain-tall-off-1500.avif 1500w" sizes="100vw"><source media="(max-width: 760px)" srcset="/education/img/build/chain-tall-off.jpg"><source type="image/avif" srcset="/education/img/build/chain-off-1200.avif 1200w, /education/img/build/chain-off-1800.avif 1800w, /education/img/build/chain-off-2400.avif 2400w" sizes="100vw"><img src="/education/img/build/chain-off.jpg" width="2400" height="1296" alt="A game controller cut out of cardboard with pads of foil for buttons. Its wires lead to a Raspberry Pi, and a cable leads from there to a laptop that shows a controller." fetchpriority="high"></picture>
+
+    <picture class="be-scene be-on"><source media="(max-width: 760px)" type="image/avif" srcset="/education/img/build/chain-tall-on-800.avif 800w, /education/img/build/chain-tall-on-1500.avif 1500w" sizes="100vw"><source media="(max-width: 760px)" srcset="/education/img/build/chain-tall-on.jpg"><source type="image/avif" srcset="/education/img/build/chain-on-1200.avif 1200w, /education/img/build/chain-on-1800.avif 1800w, /education/img/build/chain-on-2400.avif 2400w" sizes="100vw"><img src="/education/img/build/chain-on.jpg" width="2400" height="1296" alt="" fetchpriority="high"></picture>
+
+    <button class="be-press" id="bePress" type="button" aria-pressed="false" hidden><span class="vh">Press the foil button A</span><i aria-hidden="true">Press</i></button>
+  </div>
+  <ol class="wrap be-chain" id="beChain">
+    <li><h2>The foil</h2><p class="be-0">leaves a gap.</p><p class="be-1">closes the gap.</p></li>
+    <li><h2>Pin 11</h2><p class="be-0">reads 1.</p><p class="be-1">reads 0.</p></li>
+    <li><h2>The program</h2><p class="be-0">says <code>pad.release("A")</code></p><p class="be-1">says <code>pad.press("A")</code></p></li>
+    <li><h2>The PC</h2><p class="be-0">sees a controller.</p><p class="be-1">sees its A go down.</p></li>
+  </ol>
+  <p class="vh" role="status" id="beSay"></p>
+</section>
+
+<section class="wrap be-lessons" id="lessons" aria-labelledby="bl-h">
+  <div class="st-top">
+    <h2 class="t-1" id="bl-h"><span>What a team</span> <span>has at the end.</span></h2>
+    <div class="lo-side"><p class="t-lede">Eight lessons and a project. One Raspberry Pi serves a team of three or four. Each lesson brings a plan, a sheet, slides, a quiz, answer keys and a guide for a family. The project brings a packet with a scoring guide and a scored example in place of the sheet and the quiz.</p></div>
+  </div>
+  <ol class="be-path">
+    <li class="be-group"><h3>Grades 6 to 8</h3>
+      <ol>
+        <li class="be-stop">
+          <span class="be-dot" aria-hidden="true"></span>
+          <a class="be-pic" href="/education/lessons/the-card-decides/" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="/education/img/build/the-card-decides-640.avif 640w, /education/img/build/the-card-decides-1280.avif 1280w" sizes="(max-width: 700px) 88vw, (max-width: 1100px) 42vw, 480px"><img src="/education/img/build/the-card-decides.jpg" width="960" height="540" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+</a>
+          <div class="be-text">
+            <h4><a href="/education/lessons/the-card-decides/">The Card Decides</a></h4>
+            <p class="be-q">What makes this computer a controller adapter?</p>
+            <p class="be-has"><b>The team has</b> an adapter for a controller, with one rule that they changed after a prediction.</p>
+            <p class="be-facts">50 minutes, grades 6 to 8. Needs a game controller with a cable.</p>
+          </div>
+        </li>
+        <li class="be-stop">
+          <span class="be-dot" aria-hidden="true"></span>
+          <a class="be-pic" href="/education/lessons/foil-button/" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="/education/img/build/foil-button-640.avif 640w, /education/img/build/foil-button-1280.avif 1280w" sizes="(max-width: 700px) 88vw, (max-width: 1100px) 42vw, 480px"><img src="/education/img/build/foil-button.jpg" width="960" height="540" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+</a>
+          <div class="be-text">
+            <h4><a href="/education/lessons/foil-button/">A Button Made of Foil</a></h4>
+            <p class="be-q">How does a game know that you pressed a button?</p>
+            <p class="be-has"><b>The team has</b> a foil button that presses A, and a chain of six links to find a fault with.</p>
+            <p class="be-facts">2 periods, grades 6 to 8. Needs cardboard, foil, tape and two wires.</p>
+          </div>
+        </li>
+      </ol>
+    </li>
+    <li class="be-group"><h3>High school</h3>
+      <ol>
+        <li class="be-stop">
+          <span class="be-dot" aria-hidden="true"></span>
+          <a class="be-pic" href="/education/lessons/one-press-many-clicks/" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="/education/img/build/one-press-many-clicks-640.avif 640w, /education/img/build/one-press-many-clicks-1280.avif 1280w" sizes="(max-width: 700px) 88vw, (max-width: 1100px) 42vw, 480px"><img src="/education/img/build/one-press-many-clicks.jpg" width="960" height="540" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+</a>
+          <div class="be-text">
+            <h4><a href="/education/lessons/one-press-many-clicks/">One Press, Many Clicks</a></h4>
+            <p class="be-q">How many times did you press?</p>
+            <p class="be-has"><b>The team has</b> a histogram of their own switch’s bounces, and a waiting time they can defend.</p>
+            <p class="be-facts">2 periods, grades 9 to 12. Needs any switch, or the foil button, and two wires.</p>
+          </div>
+        </li>
+        <li class="be-stop">
+          <span class="be-dot" aria-hidden="true"></span>
+          <a class="be-pic" href="/education/lessons/from-volts-to-numbers/" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="/education/img/build/from-volts-to-numbers-640.avif 640w, /education/img/build/from-volts-to-numbers-1280.avif 1280w" sizes="(max-width: 700px) 88vw, (max-width: 1100px) 42vw, 480px"><img src="/education/img/build/from-volts-to-numbers.jpg" width="960" height="540" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+</a>
+          <div class="be-text">
+            <h4><a href="/education/lessons/from-volts-to-numbers/">From Volts to Numbers</a></h4>
+            <p class="be-q">How does a stick’s position get into a computer?</p>
+            <p class="be-has"><b>The team has</b> a thumbstick on a breadboard that is a controller’s left stick.</p>
+            <p class="be-facts">2 periods, grades 9 to 12. Needs a breadboard, the chip MCP3008, a thumbstick and 20 wires.</p>
+          </div>
+        </li>
+        <li class="be-stop">
+          <span class="be-dot" aria-hidden="true"></span>
+          <a class="be-pic" href="/education/lessons/name-address-port/" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="/education/img/build/name-address-port-640.avif 640w, /education/img/build/name-address-port-1280.avif 1280w" sizes="(max-width: 700px) 88vw, (max-width: 1100px) 42vw, 480px"><img src="/education/img/build/name-address-port.jpg" width="960" height="540" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+</a>
+          <div class="be-text">
+            <h4><a href="/education/lessons/name-address-port/">Name, Address, Port</a></h4>
+            <p class="be-q">What has to work before a page opens?</p>
+            <p class="be-has"><b>The team has</b> a chart that leads somebody else to the step that broke.</p>
+            <p class="be-facts">50 minutes, grades 9 to 12. One Raspberry Pi serves the whole class.</p>
+          </div>
+        </li>
+        <li class="be-stop">
+          <span class="be-dot" aria-hidden="true"></span>
+          <a class="be-pic" href="/education/lessons/six-digits/" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="/education/img/build/six-digits-640.avif 640w, /education/img/build/six-digits-1280.avif 1280w" sizes="(max-width: 700px) 88vw, (max-width: 1100px) 42vw, 480px"><img src="/education/img/build/six-digits.jpg" width="960" height="540" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+</a>
+          <div class="be-text">
+            <h4><a href="/education/lessons/six-digits/">Six Digits</a></h4>
+            <p class="be-q">How do two strangers agree on a secret while everybody listens?</p>
+            <p class="be-has"><b>The team has</b> a secret agreed on in public, and an argument that shows somebody in the middle.</p>
+            <p class="be-facts">50 minutes, grades 10 to 12 and college. Needs nothing but paper. A Raspberry Pi and a Windows PC with PadForge show it for real.</p>
+          </div>
+        </li>
+        <li class="be-stop">
+          <span class="be-dot" aria-hidden="true"></span>
+          <a class="be-pic" href="/education/lessons/who-are-you/" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="/education/img/build/who-are-you-640.avif 640w, /education/img/build/who-are-you-1280.avif 1280w" sizes="(max-width: 700px) 88vw, (max-width: 1100px) 42vw, 480px"><img src="/education/img/build/who-are-you.jpg" width="960" height="540" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+</a>
+          <div class="be-text">
+            <h4><a href="/education/lessons/who-are-you/">Who Are You?</a></h4>
+            <p class="be-q">How does a PC know what you plugged in?</p>
+            <p class="be-has"><b>The team has</b> the first 18 bytes of a controller, read field by field.</p>
+            <p class="be-facts">2 periods, grades 10 to 12 and college. Needs a game controller with a cable, and a second USB device such as a mouse.</p>
+          </div>
+        </li>
+      </ol>
+    </li>
+    <li class="be-group"><h3>College</h3>
+      <ol>
+        <li class="be-stop">
+          <span class="be-dot" aria-hidden="true"></span>
+          <a class="be-pic" href="/education/lessons/every-byte-yours/" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="/education/img/build/every-byte-yours-640.avif 640w, /education/img/build/every-byte-yours-1280.avif 1280w" sizes="(max-width: 700px) 88vw, (max-width: 1100px) 42vw, 480px"><img src="/education/img/build/every-byte-yours.jpg" width="960" height="540" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+</a>
+          <div class="be-text">
+            <h4><a href="/education/lessons/every-byte-yours/">Every Byte Yours</a></h4>
+            <p class="be-q">How does a PC know what three bytes mean?</p>
+            <p class="be-has"><b>The team has</b> a USB controller of their own, with three to seven buttons and a stick, described by 45 bytes that they wrote.</p>
+            <p class="be-facts">2 periods, college. Needs nothing more.</p>
+          </div>
+        </li>
+      </ol>
+    </li>
+    <li class="be-group"><h3>A project</h3>
+      <ol>
+        <li class="be-stop">
+          <span class="be-dot" aria-hidden="true"></span>
+          <a class="be-pic" href="/education/lessons/the-controller-they-asked-for/" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="/education/img/build/the-controller-they-asked-for-640.avif 640w, /education/img/build/the-controller-they-asked-for-1280.avif 1280w" sizes="(max-width: 700px) 88vw, (max-width: 1100px) 42vw, 480px"><img src="/education/img/build/the-controller-they-asked-for.jpg" width="960" height="540" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+</a>
+          <div class="be-text">
+            <h4><a href="/education/lessons/the-controller-they-asked-for/">The Controller They Asked For</a></h4>
+            <p class="be-q">How hard should a button be to press?</p>
+            <p class="be-has"><b>The team has</b> two large switches for one player, built three times, and a choice backed by measurements.</p>
+            <p class="be-facts">8 days, grades 6 to 12. Needs cardboard, foil, tape, foam, rubber bands, six wires, a tennis ball for the class, and a kitchen scale or a roll of nickels.</p>
+          </div>
+        </li>
+      </ol>
+    </li>
+  </ol>
+  <p class="be-fits plain">Each lesson names the standards that it fits and says how. Among them are <a href="/education/standards/#computer-science"><b>27</b> in computer science</a>, <a href="/education/standards/#science"><b>16</b> in the Next Generation Science Standards*</a>, <a href="/education/standards/#math"><b>6</b> in Common Core math</a>, <a href="/education/standards/#exam-courses"><b>9</b> topics of AP® courses</a> and <a href="/education/standards/#texas"><b>44</b> from five states</a>.</p>
+</section>
+
+<section class="be-boards" aria-labelledby="bb-h">
+  <div class="wrap be-boards-say">
+    <h2 class="t-1" id="bb-h">Which of these do you have?</h2>
+    <p class="t-lede">Any one of the five will do, with 2 GB of memory or more. The card isn’t made for a Raspberry Pi 3 or a Zero board.</p>
+  </div>
+  <picture><source type="image/avif" srcset="/assets/embedded/boards-900.avif 900w, /assets/embedded/boards-1500.avif 1500w, /assets/embedded/boards-2400.avif 2400w" sizes="100vw"><img src="/assets/embedded/boards.jpg" width="1500" height="562" alt="A Raspberry Pi 4 Model B and a Raspberry Pi 5 as bare boards, and the Raspberry Pi 400, 500 and 500+ inside their keyboards" loading="lazy" decoding="async"></picture>
+  <ul class="wrap be-names"><li>4 Model B</li><li>400</li><li>5</li><li>500</li><li>500+</li></ul>
+  <p class="wrap be-keep plain">A school that owns Raspberry Pis keeps its own cards. Take them out, put this one in, and swap back after class.</p>
+</section>
+
+<section class="wrap be-buy" aria-labelledby="by-h">
+  <div>
+    <h2 class="t-1" id="by-h">What it costs.</h2>
+    <p class="t-lede">Say how many teams you have. The list does the math.</p>
+    <form class="su-form" id="beForm" hidden>
+      <p><label for="beN">Teams</label><input id="beN" name="n" type="number" min="1" max="99" value="6" inputmode="numeric"></p>
+      <fieldset class="mk-set"><legend>Raspberry Pis</legend><span class="picks"><label><input type="radio" name="own" value="1" checked><span>We have them</span></label><label><input type="radio" name="own" value="0"><span>We need them</span></label></span></fieldset>
+      <fieldset class="mk-set"><legend>With the thumbstick lesson</legend><span class="picks"><label><input type="checkbox" name="stick" value="1"><span>From Volts to Numbers</span></label></span></fieldset>
+      <p class="actions"><button class="btn btn-ember" type="button" id="beCopy">Copy the list</button></p>
+      <p class="vh" role="status" id="beDone"></p>
+    </form>
+    <h3>What you have already</h3>
+    <p class="be-have">A Windows 11 PC with a USB-C port for each team, which powers the board through the cable. Kitchen foil, cardboard, tape and scissors. A game controller with its cable for two of the lessons.</p>
+  </div>
+  <div class="hb-list be-list plain" id="beList">
+    <h3>For six teams that have Raspberry Pis</h3>
+    <dl>
+<div><dt>6 × <a href="https://www.pishop.us/product/microsd-card-32-gb-class-10-blank/">microSD cards, 32 GB</a></dt><dd>$83.70</dd></div>
+<div><dt>6 × <a href="https://www.adafruit.com/product/4199">USB-C cables that carry data</a></dt><dd>$59.70</dd></div>
+<div><dt>2 × <a href="https://www.adafruit.com/product/1954">packs of jumper wires, female to male</a></dt><dd>$3.90</dd></div>
+<div><dt>1 × <a href="https://www.adafruit.com/product/5212">card reader with USB-C</a></dt><dd>$6.95</dd></div>
+<div class="hb-sum"><dt>Together</dt><dd>$154.25</dd></div>
+    </dl>
+    <p class="hb-fine">Prices of December 29 and 30, 2026, before tax and shipping. A pack holds 20 wires. One card reader serves the class.</p>
+  </div>
+  <script type="application/json" id="bePrices">[["Raspberry Pi 400", "Raspberry Pi 400", 76.0, "https://www.pishop.us/product/raspberry-pi-400/", "pi"], ["microSD card, 32 GB", "microSD cards, 32 GB", 13.95, "https://www.pishop.us/product/microsd-card-32-gb-class-10-blank/", "each"], ["USB-C cable that carries data", "USB-C cables that carry data", 9.95, "https://www.adafruit.com/product/4199", "each"], ["pack of jumper wires, female to male", "packs of jumper wires, female to male", 1.95, "https://www.adafruit.com/product/1954", "wires"], ["card reader with USB-C", "card readers with USB-C", 6.95, "https://www.adafruit.com/product/5212", "one"], ["breadboard", "breadboards", 5.0, "https://www.adafruit.com/product/4539", "stick"], ["converter chip MCP3008", "converter chips MCP3008", 4.5, "https://www.adafruit.com/product/856", "stick"], ["thumbstick", "thumbsticks", 8.95, "https://www.parallax.com/products/2-axis-joystick", "stick"], ["pack of jumper wires, male to male", "packs of jumper wires, male to male", 1.95, "https://www.adafruit.com/product/1956", "board"]]</script>
+</section>
+
+<section class="be-card" aria-labelledby="bc-h">
+  <div class="wrap be-card-in">
+    <div class="be-steps">
+      <h2 class="t-1" id="bc-h">Write the card once.</h2>
+      <ol>
+        <li><h3>Write it</h3><p>Raspberry Pi Imager puts PadForge Embedded on the card. Give the Raspberry Pi a name and a user name, give it your Wi-Fi, and turn on SSH. Plan 5 to 15 minutes for each card. <a href="/docs/embedded/start/installation/">Every step</a></p></li>
+        <li><h3>Plug it in</h3><p>Connect it to the PC and give it two minutes. Its page opens under the name that you chose. The first browser that opens it sees a code of eight digits. Write it down, because every other browser asks for it. Later starts take about half a minute.</p></li>
+        <li><h3>Fetch the class files</h3><p>They are 22 small programs and texts that need nothing but the Python on the card. Setup writes one file, so that the students’ programs may read the pins and make a controller.</p></li>
+      </ol>
+      <p class="be-note plain">“The Card Decides” needs no class files and no terminal, so it is a good lesson to begin with.</p>
+    </div>
+    <div class="be-term" id="beTerm">
+      <form class="be-term-names" id="beNames" hidden><p><label for="beHost">Its name</label><input id="beHost" value="foil1" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="40"></p><p><label for="beUser">Your user name</label><input id="beUser" value="pi" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="32"></p></form>
+      <h3>In the PC’s terminal</h3>
+      <pre tabindex="0" aria-label="In the PC’s terminal"><code id="beCode1">ssh pi@foil1.local</code></pre>
+      <h3>Then, on the Raspberry Pi</h3>
+      <pre tabindex="0" aria-label="Then, on the Raspberry Pi"><code id="beCode2">wget https://padforge.org/embedded/education/class.tar.gz
+tar xzf class.tar.gz
+cd class
+sudo sh setup.sh
+python3 check.py</code></pre>
+      <p class="be-copies" hidden><button class="btn btn-steel" type="button" data-copy="beCode1">Copy the first line</button><button class="btn btn-steel" type="button" data-copy="beCode2">Copy the other five</button></p>
+      <p class="be-undo">No internet there? <a href="/embedded/education/class.tar.gz">Load the file</a> on the PC, open the terminal in its folder, and send it over. Then leave out the line with wget. <code id="beCode3">scp class.tar.gz pi@foil1.local:</code></p>
+      <p class="be-undo">To take the setup back: <code>sudo sh setup.sh remove</code></p>
+      <p class="vh" role="status" id="beCopied"></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap be-pins" aria-labelledby="bp-h">
+  <div class="st-top">
+    <h2 class="t-1" id="bp-h">Two pins make a button.</h2>
+    <div class="lo-side"><p class="t-lede">With the cable pulled out, you put the wires on, and students hold only the free ends. In “From Volts to Numbers” the teams do the wiring, and you compare it with the picture before the cable goes in.</p></div>
+  </div>
+  <svg class="be-40" viewBox="0 0 1124 334" role="img" aria-label="The pins of a Raspberry Pi in two rows. A wire leads from pin 9, ground, to one half of a round piece of foil, and one from pin 11, GPIO 17, to the other half. Pins 1, 2, 4 and 17 carry power and are crossed out." font-family="Segoe UI Variable Text, Segoe UI, sans-serif" text-anchor="middle"><rect x="1" y="56" width="1122" height="124" rx="14" fill="#101722" stroke="#2a3546" stroke-width="1.5"/><rect x="8" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><path d="M16 132l28 28m0 -28l-28 28" stroke="#66758c" stroke-width="3" stroke-linecap="round"/><text x="30" y="152.5" fill="#eef2f7" font-size="18" font-weight="700" stroke="#18202e" stroke-width="5" paint-order="stroke">1</text><rect x="8" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><path d="M16 76l28 28m0 -28l-28 28" stroke="#66758c" stroke-width="3" stroke-linecap="round"/><text x="30" y="96.5" fill="#eef2f7" font-size="18" font-weight="700" stroke="#18202e" stroke-width="5" paint-order="stroke">2</text><rect x="64" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="86" y="152.5" fill="#8693a6" font-size="18" font-weight="400">3</text><rect x="64" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><path d="M72 76l28 28m0 -28l-28 28" stroke="#66758c" stroke-width="3" stroke-linecap="round"/><text x="86" y="96.5" fill="#eef2f7" font-size="18" font-weight="700" stroke="#18202e" stroke-width="5" paint-order="stroke">4</text><rect x="120" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="142" y="152.5" fill="#8693a6" font-size="18" font-weight="400">5</text><rect x="120" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="142" y="96.5" fill="#8693a6" font-size="18" font-weight="400">6</text><rect x="176" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="198" y="152.5" fill="#8693a6" font-size="18" font-weight="400">7</text><rect x="176" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="198" y="96.5" fill="#8693a6" font-size="18" font-weight="400">8</text><rect x="232" y="124" width="44" height="44" rx="9" fill="#7cc7ea"/><text x="254" y="152.5" fill="#0a0e15" font-size="18" font-weight="700">9</text><rect x="232" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="254" y="96.5" fill="#8693a6" font-size="18" font-weight="400">10</text><rect x="288" y="124" width="44" height="44" rx="9" fill="#ff6b2c"/><text x="310" y="152.5" fill="#0a0e15" font-size="18" font-weight="700">11</text><rect x="288" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="310" y="96.5" fill="#8693a6" font-size="18" font-weight="400">12</text><rect x="344" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="366" y="152.5" fill="#8693a6" font-size="18" font-weight="400">13</text><rect x="344" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="366" y="96.5" fill="#8693a6" font-size="18" font-weight="400">14</text><rect x="400" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="422" y="152.5" fill="#8693a6" font-size="18" font-weight="400">15</text><rect x="400" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="422" y="96.5" fill="#8693a6" font-size="18" font-weight="400">16</text><rect x="456" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><path d="M464 132l28 28m0 -28l-28 28" stroke="#66758c" stroke-width="3" stroke-linecap="round"/><text x="478" y="152.5" fill="#eef2f7" font-size="18" font-weight="700" stroke="#18202e" stroke-width="5" paint-order="stroke">17</text><rect x="456" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="478" y="96.5" fill="#8693a6" font-size="18" font-weight="400">18</text><rect x="512" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="534" y="152.5" fill="#8693a6" font-size="18" font-weight="400">19</text><rect x="512" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="534" y="96.5" fill="#8693a6" font-size="18" font-weight="400">20</text><rect x="568" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="590" y="152.5" fill="#8693a6" font-size="18" font-weight="400">21</text><rect x="568" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="590" y="96.5" fill="#8693a6" font-size="18" font-weight="400">22</text><rect x="624" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="646" y="152.5" fill="#8693a6" font-size="18" font-weight="400">23</text><rect x="624" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="646" y="96.5" fill="#8693a6" font-size="18" font-weight="400">24</text><rect x="680" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="702" y="152.5" fill="#8693a6" font-size="18" font-weight="400">25</text><rect x="680" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="702" y="96.5" fill="#8693a6" font-size="18" font-weight="400">26</text><rect x="736" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="758" y="152.5" fill="#8693a6" font-size="18" font-weight="400">27</text><rect x="736" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="758" y="96.5" fill="#8693a6" font-size="18" font-weight="400">28</text><rect x="792" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="814" y="152.5" fill="#8693a6" font-size="18" font-weight="400">29</text><rect x="792" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="814" y="96.5" fill="#8693a6" font-size="18" font-weight="400">30</text><rect x="848" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="870" y="152.5" fill="#8693a6" font-size="18" font-weight="400">31</text><rect x="848" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="870" y="96.5" fill="#8693a6" font-size="18" font-weight="400">32</text><rect x="904" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="926" y="152.5" fill="#8693a6" font-size="18" font-weight="400">33</text><rect x="904" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="926" y="96.5" fill="#8693a6" font-size="18" font-weight="400">34</text><rect x="960" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="982" y="152.5" fill="#8693a6" font-size="18" font-weight="400">35</text><rect x="960" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="982" y="96.5" fill="#8693a6" font-size="18" font-weight="400">36</text><rect x="1016" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="1038" y="152.5" fill="#8693a6" font-size="18" font-weight="400">37</text><rect x="1016" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="1038" y="96.5" fill="#8693a6" font-size="18" font-weight="400">38</text><rect x="1072" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="1094" y="152.5" fill="#8693a6" font-size="18" font-weight="400">39</text><rect x="1072" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="1094" y="96.5" fill="#8693a6" font-size="18" font-weight="400">40</text><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M254 168V216C254 244 232.0 242 232.0 262" stroke="#7cc7ea"/><path d="M310 168V216C310 244 332.0 242 332.0 262" stroke="#ff6b2c"/></g><path d="M275.0 242a44 44 0 0 0 0 88z" fill="#c9d1dc"/><path d="M289.0 242a44 44 0 0 1 0 88z" fill="#aab5c4"/><g class="say" font-size="22" fill="#eef2f7"><text x="208.0" y="284" text-anchor="end" font-weight="600">Ground</text><text x="208.0" y="312" text-anchor="end" fill="#a9b4c4" font-size="19">pin 9</text><text x="356.0" y="284" text-anchor="start" font-weight="600">GPIO 17</text><text x="356.0" y="312" text-anchor="start" fill="#a9b4c4" font-size="19">pin 11</text></g><text class="say" x="8" y="42" fill="#a9b4c4" font-size="18" text-anchor="start">Pins 2 and 4 carry 5 volts</text><text class="say" x="456" y="214" fill="#a9b4c4" font-size="18" text-anchor="start">Pins 1 and 17 carry 3.3 volts</text></svg><svg class="be-18" viewBox="0 0 508 334" role="img" aria-label="The pins of a Raspberry Pi in two rows. A wire leads from pin 9, ground, to one half of a round piece of foil, and one from pin 11, GPIO 17, to the other half. Pins 1, 2, 4 and 17 carry power and are crossed out." font-family="Segoe UI Variable Text, Segoe UI, sans-serif" text-anchor="middle"><rect x="1" y="56" width="506" height="124" rx="14" fill="#101722" stroke="#2a3546" stroke-width="1.5"/><rect x="8" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><path d="M16 132l28 28m0 -28l-28 28" stroke="#66758c" stroke-width="3" stroke-linecap="round"/><text x="30" y="152.5" fill="#eef2f7" font-size="18" font-weight="700" stroke="#18202e" stroke-width="5" paint-order="stroke">1</text><rect x="8" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><path d="M16 76l28 28m0 -28l-28 28" stroke="#66758c" stroke-width="3" stroke-linecap="round"/><text x="30" y="96.5" fill="#eef2f7" font-size="18" font-weight="700" stroke="#18202e" stroke-width="5" paint-order="stroke">2</text><rect x="64" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="86" y="152.5" fill="#8693a6" font-size="18" font-weight="400">3</text><rect x="64" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><path d="M72 76l28 28m0 -28l-28 28" stroke="#66758c" stroke-width="3" stroke-linecap="round"/><text x="86" y="96.5" fill="#eef2f7" font-size="18" font-weight="700" stroke="#18202e" stroke-width="5" paint-order="stroke">4</text><rect x="120" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="142" y="152.5" fill="#8693a6" font-size="18" font-weight="400">5</text><rect x="120" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="142" y="96.5" fill="#8693a6" font-size="18" font-weight="400">6</text><rect x="176" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="198" y="152.5" fill="#8693a6" font-size="18" font-weight="400">7</text><rect x="176" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="198" y="96.5" fill="#8693a6" font-size="18" font-weight="400">8</text><rect x="232" y="124" width="44" height="44" rx="9" fill="#7cc7ea"/><text x="254" y="152.5" fill="#0a0e15" font-size="18" font-weight="700">9</text><rect x="232" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="254" y="96.5" fill="#8693a6" font-size="18" font-weight="400">10</text><rect x="288" y="124" width="44" height="44" rx="9" fill="#ff6b2c"/><text x="310" y="152.5" fill="#0a0e15" font-size="18" font-weight="700">11</text><rect x="288" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="310" y="96.5" fill="#8693a6" font-size="18" font-weight="400">12</text><rect x="344" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="366" y="152.5" fill="#8693a6" font-size="18" font-weight="400">13</text><rect x="344" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="366" y="96.5" fill="#8693a6" font-size="18" font-weight="400">14</text><rect x="400" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="422" y="152.5" fill="#8693a6" font-size="18" font-weight="400">15</text><rect x="400" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="422" y="96.5" fill="#8693a6" font-size="18" font-weight="400">16</text><rect x="456" y="124" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><path d="M464 132l28 28m0 -28l-28 28" stroke="#66758c" stroke-width="3" stroke-linecap="round"/><text x="478" y="152.5" fill="#eef2f7" font-size="18" font-weight="700" stroke="#18202e" stroke-width="5" paint-order="stroke">17</text><rect x="456" y="68" width="44" height="44" rx="9" fill="#18202e" stroke="#33415a" stroke-width="1.5"/><text x="478" y="96.5" fill="#8693a6" font-size="18" font-weight="400">18</text><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M254 168V216C254 244 232.0 242 232.0 262" stroke="#7cc7ea"/><path d="M310 168V216C310 244 332.0 242 332.0 262" stroke="#ff6b2c"/></g><path d="M275.0 242a44 44 0 0 0 0 88z" fill="#c9d1dc"/><path d="M289.0 242a44 44 0 0 1 0 88z" fill="#aab5c4"/><g class="say" font-size="22" fill="#eef2f7"><text x="208.0" y="284" text-anchor="end" font-weight="600">Ground</text><text x="208.0" y="312" text-anchor="end" fill="#a9b4c4" font-size="19">pin 9</text><text x="356.0" y="284" text-anchor="start" font-weight="600">GPIO 17</text><text x="356.0" y="312" text-anchor="start" fill="#a9b4c4" font-size="19">pin 11</text></g><text class="say" x="8" y="42" fill="#a9b4c4" font-size="18" text-anchor="start">Pins 2 and 4 carry 5 volts</text></svg>
+  <p class="be-turn plain">This is a 4 Model B or a 5 with its USB ports to the right. On a 400, 500 or 500+ the row is at the back, and pin 1 is at the top right. Turn the picture upside down there. <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio">Pins 1 and 40 are labeled</a>.</p>
+  <div class="be-safe plain">
+    <p>The lessons use the pins that carry 3.3 volts. That low voltage can’t hurt a student. A wire on the wrong pin can break the Raspberry Pi.</p>
+    <p>Pins 1, 2, 4 and 17 carry power, and no wire goes there. Only “<a href="/education/lessons/from-volts-to-numbers/">From Volts to Numbers</a>” uses one of them, pin 17.</p>
+    <p>Students never do this with the wires of anything that plugs into a wall.</p>
+  </div>
+</section>
+
+<section class="be-labs" aria-labelledby="bw-h">
+  <div class="wrap">
+    <div class="st-top">
+      <h2 class="t-1" id="bw-h"><span>No Raspberry Pi?</span> <span>Start in the browser.</span></h2>
+      <div class="lo-side"><p class="t-lede">Each plan says how to teach the lesson with its lab alone. The class can start there today and add the boards later.</p></div>
+    </div>
+    <ul class="be-mosaic">
+      <li><a href="/education/labs/contact/"><picture><source type="image/avif" srcset="/education/img/labs/contact-560.avif 560w, /education/img/labs/contact-1106.avif 1106w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 900px"><img src="/education/img/labs/contact.jpg" width="1106" height="992" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+<span><strong>A Button Made of Foil</strong> Lay things across a gap, run the eleven lines, find the broken link.</span></a></li>
+      <li><a href="/education/labs/bounce/"><picture><source type="image/avif" srcset="/education/img/labs/bounce-560.avif 560w, /education/img/labs/bounce-1106.avif 1106w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 440px"><img src="/education/img/labs/bounce.jpg" width="1106" height="992" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+<span><strong>One Press, Many Clicks</strong> Press made-up switches, see each bounce, choose a wait.</span></a></li>
+      <li><a href="/education/labs/volts/"><picture><source type="image/avif" srcset="/education/img/labs/volts-560.avif 560w, /education/img/labs/volts-1106.avif 1106w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 440px"><img src="/education/img/labs/volts.jpg" width="1106" height="992" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+<span><strong>From Volts to Numbers</strong> Move the stick, answer the chip’s ten questions, set the line.</span></a></li>
+      <li><a href="/education/labs/path/"><picture><source type="image/avif" srcset="/education/img/labs/path-560.avif 560w, /education/img/labs/path-1106.avif 1106w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 440px"><img src="/education/img/labs/path.jpg" width="1106" height="992" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+<span><strong>Name, Address, Port</strong> Follow an address to its page, find the break, guess the code.</span></a></li>
+      <li><a href="/education/labs/six/"><picture><source type="image/avif" srcset="/education/img/labs/six-560.avif 560w, /education/img/labs/six-1106.avif 1106w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 440px"><img src="/education/img/labs/six.jpg" width="1106" height="992" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+<span><strong>Six Digits</strong> Agree on a secret in public, listen in, sit in between, see what six digits stop.</span></a></li>
+      <li><a href="/education/labs/hello/"><picture><source type="image/avif" srcset="/education/img/labs/hello-560.avif 560w, /education/img/labs/hello-1106.avif 1106w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 440px"><img src="/education/img/labs/hello.jpg" width="1106" height="992" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+<span><strong>Who Are You?</strong> Read the 18 bytes of eight controllers, then write your own.</span></a></li>
+      <li><a href="/education/labs/contract/"><picture><source type="image/avif" srcset="/education/img/labs/contract-560.avif 560w, /education/img/labs/contract-1106.avif 1106w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 440px"><img src="/education/img/labs/contract.jpg" width="1106" height="992" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+<span><strong>Every Byte Yours</strong> Read three bytes, write their contract, break it.</span></a></li>
+    </ul>
+    <p class="be-note plain">“<a href="/education/lessons/the-card-decides/">The Card Decides</a>” has no lab. A class without a Raspberry Pi plays the computer itself, with rule cards.</p>
+  </div>
+</section>
+
+<section class="su-it" id="it" aria-labelledby="it-h">
+  <div class="wrap">
+    <div class="st-top">
+      <h2 class="t-1" id="it-h">For your IT team.</h2>
+      <div class="lo-side"><p class="t-lede">Nothing gets installed on the students’ PCs. The answers hold for PadForge Embedded 7.1.1.</p><p class="su-print" hidden><button class="btn btn-steel" type="button" id="itPrint">Print this list</button></p></div>
+    </div>
+    <div class="su-lists be-it plain">
+      <div class="su-list">
+        <h3>On the PCs</h3>
+        <dl><div><dt>What gets installed?</dt><dd>Nothing on the students’ PCs. They find a USB device and use a driver that they already have. One computer needs Raspberry Pi Imager once, to write the cards.</dd></div><div><dt>Who needs an administrator’s rights?</dt><dd>The person who writes the memory cards with Raspberry Pi Imager. Students plug in a cable, open a page and use a terminal.</dd></div><div><dt>What does device control see?</dt><dd>An Xbox controller with the numbers 045E:0B12. In “Who Are You?” students change what the device says, so other numbers appear on purpose. In “Every Byte Yours” the students’ own devices use 1209:0001 to 1209:0010, which pid.codes sets aside for tests.</dd></div><div><dt>Can it type on our PCs?</dt><dd>Only if somebody sets it up to. The teacher shows that once, in “Who Are You?”, and the lab can take its place.</dd></div><div><dt>Is it a USB drive?</dt><dd>No. The PC sees no storage.</dd></div></dl>
+      </div>
+      <div class="su-list">
+        <h3>On the card</h3>
+        <dl><div><dt>What is on it?</dt><dd>Debian 13 and PadForge Embedded. GitHub shows the SHA-256 of every release file, and Raspberry Pi Imager checks the image before the card is used.</dd></div><div><dt>Who can log in?</dt><dd>Nobody, unless you turn on SSH while you write the card. That account may do everything on that board and nothing anywhere else.</dd></div><div><dt>Does it collect anything?</dt><dd>No account, no usage data, no crash reports. What it remembers stays on its card.</dd></div><div><dt>How do we remove it?</dt><dd>Pull the cable and take the card out. The school’s own cards stay as they were.</dd></div></dl>
+      </div>
+      <div class="su-list">
+        <h3>On the network</h3>
+        <dl><div><dt>Does it need our network?</dt><dd>No. A small router without internet is enough.</dd></div><div><dt>Can it join our Wi-Fi?</dt><dd>A network with one password, yes. A network that asks for a user name as well (802.1X), no. A network cable works.</dd></div><div><dt>Does it open a Wi-Fi network?</dt><dd>Yes, while it has no other one. Its name is PadForge-Setup- with four digits, and it has no password. It leads to the board’s own pages and no further, and it closes once the board is in a network. A file on the card can give it a password.</dd></div></dl>
+      </div>
+      <div class="su-list">
+        <h3>What it says and hears</h3>
+        <dl><div><dt>What answers on the network?</dt><dd>TCP 8088, PadForge’s page, behind an access code of eight digits. TCP 80, which sends a browser there. UDP 5353, the board’s name. TCP 22 if you turned on SSH. Remote Link, the Web Controller and the other extras are off until somebody turns them on.</dd></div><div><dt>Is the page encrypted?</dt><dd>No, it uses HTTP. Keep it on a network for the class.</dd></div><div><dt>What does it send?</dt><dd>It asks GitHub for the newest version, 20 seconds after the start and every 12 hours, with the word PadForge and its version number. One switch turns that off. It asks Debian’s servers for the time.</dd></div></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap be-more" aria-labelledby="bm-h">
+  <h2 class="t-1" id="bm-h">What else is here.</h2>
+  <ul>
+    <li><a href="/education/#lessons">Every lesson</a><span>Math, science, computing and history, for ages 5 to college</span></li>
+    <li><a href="/education/exams/">Quizzes and exams</a><span>On paper, on the screen, or with a word of your own</span></li>
+    <li><a href="/education/homeschool/#build">At home</a><span>What one family needs, for $108.80</span></li>
+    <li><a href="/embedded/">PadForge Embedded</a><span>What the card does in a living room</span></li>
+  </ul>
+  <p class="fine">Raspberry Pi is a trademark of Raspberry Pi Ltd.</p>
+</section>
+
+</main>
+
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/embedded/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p>
+      <p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p>
+      <p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p>
+      <p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p>
+      <p>ISTE Standards © 2024 4.02, ISTE (International Society for Technology in Education), iste.org. All rights reserved.</p>
+      <p>International Technology and Engineering Educators Association. (2020). Standards for technological and engineering literacy: The role of technology and engineering in STEM education. www.iteea.org/STEL.aspx</p>
+      <p>ABET did not review these lessons.</p>
+      <p>Xbox and Windows are trademarks of Microsoft.</p>
+      <p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p>
+      <p>Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p>
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

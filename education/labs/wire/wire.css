@@ -1,0 +1,213 @@
+/* The wire lab: a report as boxes, the picked byte as eight bits, and what is built from them. Sizes are shares of the board: --u is
+   a hundredth of its width, set by lab.js. With the units of a container the browser works
+   out every size again in each picture. */
+
+.wire-tabs .choice-row span { padding-inline: 5px; }
+.wire-side .choice-row span { padding: 5px 9px; font-size: 13.5px; }
+.wire-side:empty { display: none; }
+.wire-side .row { flex-wrap: nowrap; }
+.wire-talks .word { flex-wrap: nowrap; }
+.wire-talks .word > span { min-width: 0; font-size: 16.5px; line-height: 1.25; }
+.wire-talks .wire-side { flex: none; }
+.wire-board { --u: 8px; flex: 1; min-height: 0; contain: size layout; display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 12px; font-variant-numeric: tabular-nums; }
+.wire-board > .chart { min-height: 90px; }
+
+/* ---- the report ---- */
+
+.wire-grid { flex: none; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px 6px; }
+.wire-box { display: block; min-height: 0; min-width: 0; padding: 0; border-radius: 10px; background: none; color: var(--text-2); line-height: 1; text-align: center; }
+button.wire-box:hover { background: none; }
+button.wire-box:hover b { filter: brightness(1.25); }
+.wire-n { display: block; font-size: clamp(13px, calc(1.75 * var(--u)), 18px); font-weight: 500; line-height: 1.35; }
+.wire-box b { contain: strict; display: grid; place-items: center; height: max(42px, calc(7 * var(--u))); border-radius: 10px; background: var(--raised); color: var(--text-1); font: 700 clamp(22px, calc(3.9 * var(--u)), 46px)/1.02 var(--mono); white-space: pre-line; transition: background-color .9s, color .5s; }
+.wire-box.runs b { background: none; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--text-3); }
+.wire-box.lit b { background: var(--ember); color: var(--ember-ink); transition: none; }
+.wire-box.shakes b { box-shadow: inset 0 0 0 2px var(--ember); }
+.wire-box.at b { outline: 2.5px solid var(--cold); outline-offset: 1.5px; }
+.wire-box:focus-visible { outline-offset: 4px; }
+.wire-box i { display: block; min-height: 1.35em; overflow: hidden; font-size: 12.5px; font-style: normal; font-weight: 600; line-height: 1.35; white-space: nowrap; text-overflow: ellipsis; color: var(--cold-text); }
+.wire-box.known b { border-bottom: 4px solid var(--cold); }
+.wire-grid.bin .wire-box b { font-size: clamp(16px, calc(2.5 * var(--u)), 29px); }
+.wire-grid.many { grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2px 4px; }
+.wire-grid.many .wire-n { font-size: 11px; line-height: 1.2; }
+.wire-grid.many .wire-box b { height: max(25px, calc(4.1 * var(--u))); border-radius: 7px; font-size: clamp(14px, calc(2.35 * var(--u)), 25px); }
+.wire-grid.many.short .wire-box b { height: max(22px, calc(3.3 * var(--u))); font-size: clamp(13px, calc(2.1 * var(--u)), 22px); }
+.wire-grid.many .wire-box i { min-height: 1.15em; font-size: 10.5px; line-height: 1.15; }
+.wire-grid.short:not(.many) .wire-box b { height: max(36px, calc(5.4 * var(--u))); font-size: clamp(20px, calc(3.3 * var(--u)), 40px); }
+
+/* ---- the picked byte ---- */
+
+.wire-pick { flex: none; display: grid; grid-template-columns: 4.2em minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 9px 0 7px; border-block: 1px solid var(--line-soft); }
+.wire-which { font-size: 15px; line-height: 1.2; color: var(--text-2); }
+.wire-which strong { display: block; font-family: var(--font-display); font-size: clamp(24px, calc(4.2 * var(--u)), 46px); font-weight: 600; line-height: 1.1; color: var(--cold-text); }
+.wire-bits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 6px repeat(4, minmax(0, 1fr)); gap: 0 5px; }
+.wire-bits > :nth-child(5) { grid-column: 6; }
+.wire-bit { display: block; min-height: 0; min-width: 0; padding: 0; border-radius: 9px; background: none; color: var(--text-2); font-size: 13px; line-height: 1.4; text-align: center; }
+button.wire-bit:hover { background: none; }
+.wire-bit span { display: block; }
+.wire-bit b { contain: strict; display: grid; place-items: center; height: max(38px, calc(5.6 * var(--u))); border-radius: 9px; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--text-3); font: 700 clamp(20px, calc(3.4 * var(--u)), 38px)/1 var(--mono); }
+.wire-bit.one b { background: var(--segment); box-shadow: inset 0 0 0 1.5px var(--text-3); color: var(--text-1); }
+.wire-bit.new b { box-shadow: inset 0 0 0 2.5px var(--ember); color: var(--ember-text); }
+.wire-bit.was b { box-shadow: inset 0 0 0 2.5px var(--ember); }
+.wire-bit.new.one b { background: var(--ember); box-shadow: none; color: var(--ember-ink); }
+button.wire-bit:hover b { box-shadow: inset 0 0 0 2.5px var(--cold); }
+.wire-bit.mine b { outline: 2px solid var(--cold); outline-offset: .5px; }
+.wire-bits.picks { touch-action: none; user-select: none; cursor: pointer; }
+.wire-bit.mine { color: var(--cold-text); font-weight: 600; }
+.wire-is { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0 7px; min-width: 6.4em; }
+.wire-is b { font: 700 clamp(22px, calc(3.7 * var(--u)), 42px)/1.12 var(--mono); color: var(--text-1); text-align: right; }
+.wire-is span { font-size: 13px; color: var(--text-2); }
+.wire-wait { margin: auto; max-width: 25em; text-align: center; color: var(--text-2); }
+
+/* ---- the student's table ---- */
+
+.wire-table.readings { padding: 4px 0 0; background: none; box-shadow: none; border-radius: 0; }
+.wire-table .readings-head { margin-bottom: 0; }
+.wire-table :is(th, td) { padding: 4px 8px 4px 0; text-align: left; vertical-align: top; font-size: 14px; line-height: 1.35; }
+.wire-table thead th { background: var(--field); font-size: 13px; }
+.wire-form { display: grid; gap: 6px; }
+.wire-form > label, .wire-form > div { display: grid; grid-template-columns: 6.8em minmax(0, 1fr); align-items: center; gap: 6px; font-size: 14px; line-height: 1.2; }
+.wire-form :is(select, input) { width: 100%; min-width: 0; min-height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--field); color: var(--text-1); font-size: 14.5px; font-weight: 600; }
+.wire-form :is(select, input):hover { border-color: var(--text-3); }
+.wire-form option { background: var(--card); color: var(--text-1); }
+.wire-form .wire-place { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.wire-form .wire-place b { color: var(--cold-text); }
+.wire-form .wire-range { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 7px; }
+.wire-form > button { justify-self: stretch; min-height: 36px; }
+.wire-small .pad { width: 78%; margin-inline: auto; margin-block: -4%; }
+
+/* ---- two bytes, one number ---- */
+
+.wire-two { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 8px; }
+.wire-sum { display: flex; align-items: center; justify-content: center; gap: calc(2.2 * var(--u)); }
+.wire-pair { display: flex; gap: calc(1.4 * var(--u)); }
+.wire-pair > * { display: grid; justify-items: center; gap: 4px; font-size: clamp(13px, calc(2 * var(--u)), 18px); color: var(--text-2); }
+.wire-pair :is(b, input) { display: grid; place-items: center; width: clamp(74px, calc(14 * var(--u)), 150px); height: clamp(62px, calc(11.5 * var(--u)), 124px); padding: 0; border: 0; border-radius: 16px; background: var(--raised); color: var(--text-1); font: 700 clamp(38px, calc(7.4 * var(--u)), 82px)/1 var(--mono); text-align: center; }
+.wire-pair input { box-shadow: inset 0 0 0 2px var(--line); background: var(--ground); text-transform: uppercase; }
+.wire-pair input[aria-invalid] { box-shadow: inset 0 0 0 2.5px var(--ember); }
+.wire-pair .hot b { background: var(--ember); color: var(--ember-ink); }
+.wire-sum > em { font-style: normal; font-size: clamp(26px, calc(5 * var(--u)), 54px); color: var(--text-3); }
+.wire-num { min-width: 3.6em; font-family: var(--font-display); font-size: clamp(42px, calc(9.4 * var(--u)), 104px); font-weight: 600; line-height: 1; letter-spacing: -.02em; color: var(--text-1); text-align: center; }
+.wire-near { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.wire-near > div { padding: 6px 2px; border-radius: 11px; box-shadow: inset 0 0 0 1.5px var(--line); text-align: center; font-size: clamp(13px, calc(2.2 * var(--u)), 21px); line-height: 1.35; color: var(--text-2); }
+.wire-near b { display: block; font: 700 clamp(14px, calc(2.7 * var(--u)), 27px)/1.3 var(--mono); white-space: nowrap; color: var(--text-1); }
+.wire-near .now { background: var(--ember); box-shadow: none; }
+.wire-near .now, .wire-near .now b { color: var(--ember-ink); }
+.wire-how { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 16px; padding: 10px 14px; border-radius: 14px; background: var(--card); font-size: clamp(15px, calc(2.3 * var(--u)), 23px); line-height: 1.45; }
+.wire-how dt { color: var(--text-2); }
+.wire-how dd { margin: 0; color: var(--text-1); font-weight: 600; }
+.wire-how .m { font-family: var(--mono); }
+.wire-how .top { padding: 0 3px; border-radius: 4px; background: var(--ember); color: var(--ember-ink); }
+.wire-answer { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.wire-answer input { width: 7.2em; min-height: 46px; font-size: 21px; }
+.wire-answer button { min-height: 46px; }
+
+/* ---- the guards ---- */
+
+.wire-rows { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; gap: 8px; }
+.wire-line { display: grid; grid-template-columns: 4.7em minmax(0, 1fr); align-items: center; gap: 12px; }
+.wire-line > span { font-size: clamp(15px, calc(2.4 * var(--u)), 22px); font-weight: 600; color: var(--text-1); }
+.wire-msg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.wire-msg.eight { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 7px; }
+.wire-msg > * { min-height: 0; padding: 0; border-radius: 12px; background: none; }
+.wire-msg :is(b, .wire-v) { display: grid; place-items: center; width: 100%; height: clamp(44px, calc(8.2 * var(--u)), 88px); padding: 0; min-height: 0; border-radius: 12px; background: var(--raised); color: var(--text-1); font: 700 clamp(25px, calc(4.7 * var(--u)), 54px)/1 var(--mono); }
+.wire-msg.eight :is(b, .wire-v) { font-size: clamp(20px, calc(3.6 * var(--u)), 40px); }
+.wire-msg button.wire-v:hover { background: var(--lift); }
+.wire-msg .bad { background: var(--ember); color: var(--ember-ink); }
+.wire-msg button.wire-v.bad:hover { background: var(--ember-lift); }
+.wire-msg .gone { background: none; box-shadow: inset 0 0 0 2px var(--line); color: var(--text-3); text-decoration: line-through; }
+.wire-msg .wire-v[aria-pressed="true"] { background: var(--raised); color: var(--text-1); outline: 3px solid var(--cold); outline-offset: 2px; }
+.wire-eight { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
+.wire-eight button { min-height: 0; height: clamp(28px, calc(4.8 * var(--u)), 50px); padding: 0; border-radius: 7px; background: none; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--text-2); font: 700 clamp(15px, calc(2.5 * var(--u)), 27px)/1 var(--mono); }
+.wire-eight button:hover { box-shadow: inset 0 0 0 2.5px var(--cold); background: none; }
+.wire-eight button.bad { box-shadow: none; background: var(--ember); color: var(--ember-ink); }
+.wire-guards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.wire-guard { display: grid; align-content: start; gap: 3px; padding: 10px 13px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); font-size: 14px; line-height: 1.35; color: var(--text-2); }
+.wire-guard h3 { font-size: clamp(15px, calc(2.3 * var(--u)), 21px); }
+.wire-guard .m { font: 600 clamp(13px, calc(2 * var(--u)), 19px)/1.4 var(--mono); color: var(--text-1); white-space: nowrap; }
+.wire-guard strong { margin-top: 3px; font-size: clamp(16px, calc(2.4 * var(--u)), 23px); color: var(--text-1); }
+.wire-guard.sees { box-shadow: inset 0 0 0 2.5px var(--good); }
+.wire-guard.sees strong { color: var(--good); }
+.wire-guard.blind { box-shadow: inset 0 0 0 2.5px var(--ember); }
+.wire-guard.blind strong { color: var(--ember-text); }
+
+/* ---- the table as a page, and the test for its readers ---- */
+
+.wire-page { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; padding-right: 6px; }
+.wire-page h2 { font-size: 20px; margin-bottom: 2px; }
+.wire-page .wire-wait { margin: 40px auto; }
+.wire-page h2:not(:first-child) { margin-top: 16px; }
+.wire-page table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; line-height: 1.35; }
+.wire-page :is(th, td) { padding: 4px 10px 4px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.wire-page th { font-size: 13px; color: var(--text-2); }
+.wire-page td { color: var(--text-1); }
+.wire-page td.yes { color: var(--good); font-weight: 600; }
+.wire-page td.no { color: var(--ember-text); font-weight: 600; }
+.wire-page .m { font-family: var(--mono); font-size: 13px; }
+.wire-says { min-height: 2.7em; font-size: 16px; line-height: 1.35; color: var(--text-1); font-weight: 600; }
+.wire-says small { display: block; font-size: 13px; font-weight: 400; color: var(--text-2); }
+.wire-only-print { display: none; }
+
+.word-form { display: flex; align-items: center; gap: 8px; }
+.word-form label { font-size: 15px; white-space: nowrap; }
+.word-form input { flex: 1; width: 4em; min-width: 0; min-height: 36px; text-align: left; }
+.word-form button { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.panel > * + * { margin-top: 7px; }
+.panel .toggle { font-size: 14.5px; }
+.panel .wide { width: 100%; min-height: 38px; font-size: 14.5px; }
+
+@media screen and (max-width: 779px) {
+    .wire-board { flex: none; contain: inline-size layout; padding: 10px 12px 14px; }
+    .wire-grid { gap: 3px; }
+    .wire-grid .wire-box b, .wire-grid.short:not(.many) .wire-box b { height: 40px; border-radius: 8px; font-size: 17px; }
+    .wire-grid.bin { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .wire-grid.bin .wire-box b { height: 46px; font-size: 17px; }
+    .wire-box i { font-size: 10px; }
+    .wire-grid.many { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .wire-grid.many .wire-box b { height: 32px; font-size: 16px; }
+    .wire-pick { grid-template-columns: 1fr auto; }
+    .wire-bits { grid-column: 1 / -1; grid-row: 2; }
+    .wire-which strong { display: inline; margin-left: 6px; }
+    .wire-is { grid-template-columns: repeat(4, auto); }
+    .wire-board > .chart { flex: none; height: 150px; }
+    .wire-pick { padding: 6px 0 4px; }
+    .wire-talks .word { flex-wrap: wrap; }
+    .wire-near { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .wire-near > :first-child, .wire-near > :last-child { display: none; }
+    .wire-two { gap: 16px; padding-block: 8px; }
+    .wire-pair :is(b, input) { width: 78px; height: 66px; font-size: 40px; }
+    .wire-num { min-width: 0; font-size: 44px; }
+    .wire-how { grid-template-columns: minmax(0, 1fr); font-size: 15px; }
+    .wire-line { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .wire-msg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wire-msg.eight { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .wire-eight button { height: 34px; }
+    .wire-guards { grid-template-columns: minmax(0, 1fr); }
+    .wire-rows { gap: 14px; }
+    .wire-table .readings-scroll, .wire-page { max-height: none; }
+    .wire-table table, .wire-page table { display: block; }
+    :is(.wire-table, .wire-page) thead { display: none; }
+    :is(.wire-table, .wire-page) :is(tbody, tr) { display: block; }
+    :is(.wire-table, .wire-page) tr { padding: 7px 0; border-bottom: 1px solid var(--line); }
+    :is(.wire-table, .wire-page) td { display: inline; padding: 0; border: 0; }
+    :is(.wire-table, .wire-page) td + td:not(:empty)::before { content: " \00b7  "; color: var(--text-3); }
+    .wire-small .pad { width: 100%; }
+}
+@media (forced-colors: active) { .wire-box.lit b, .wire-bit.new b, .wire-near .now, .wire-msg .bad { forced-color-adjust: none; } }
+@media print {
+    :root { color-scheme: light !important; }
+    html, body { background: #fff !important; }
+    .bar, .notes, .about, .foot, .word, .wire-side { display: none !important; }
+    .bench { padding: 0; }
+    .stage { height: auto; overflow: visible; box-shadow: none; border-radius: 0; margin: 0; }
+    .wire-board { contain: none; display: block; padding: 0; }
+    .wire-page { overflow: visible; }
+    .wire-page table { font-size: 9.5pt; }
+    .wire-page :is(th, td) { padding: 1.1mm 3mm 1.1mm 0; }
+    .wire-page td:not(:nth-child(4)) { white-space: nowrap; }
+    .wire-page td:last-child { white-space: normal; }
+    .wire-page .m { font-size: 8.5pt; }
+    .wire-page tr { break-inside: avoid; }
+    .wire-page h2:not(:first-child) { break-before: page; }
+    .wire-only-print { display: block; margin: 3mm 0; }
+}

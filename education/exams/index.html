@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz and exam maker with answer keys | PadForge Education</title>
+<meta name="description" content="Make a quiz or an exam with your own numbers and a key that fits: math, physics, computer science and more, for grade 3 to college. Printed forms A and B are ready too. Free, with no account.">
+<link rel="canonical" href="https://padforge.org/education/exams/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/exams/">
+<meta property="og:title" content="Make your own exam.">
+<meta property="og:description" content="Make a quiz or an exam with your own numbers and a key that fits: math, physics, computer science and more, for grade 3 to college. Printed forms A and B are ready too. Free, with no account.">
+<meta property="og:image" content="https://padforge.org/education/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A game controller with a clear shell. Its sticks, motors and circuit board show.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/edu.css?v=b0cae92a">
+<script type="module" src="/education/edu.js?v=b0cae92a"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "Make your own exam.",
+ "description": "Make a quiz or an exam with your own numbers and a key that fits: math, physics, computer science and more, for grade 3 to college. Printed forms A and B are ready too. Free, with no account.",
+ "url": "https://padforge.org/education/exams/",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="edu ">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap mk" id="make" aria-labelledby="mk-h">
+  <div class="mk-side">
+    <h1 class="t-hero" id="mk-h"><span>Make your</span> <span>own exam.</span></h1>
+    <p class="t-lede">Pick a quiz or an exam and type a word. The paper gets numbers of its own, and the key fits them. The same word makes the same paper again.</p>
+    <form class="mk-form" id="makeForm" hidden>
+      <div class="mk-row"><label for="mkWhat">Quiz or exam</label>
+        <span class="ef-select"><select id="mkWhat" name="what">
+          <optgroup label="Unit exams"><option value="exam U2">Signals and Grids</option><option value="exam U3" selected>The Stick Is a Plane</option><option value="exam U4">Switches, Light and Senses</option><option value="exam U5">The Shape of a Feel</option><option value="exam U6">Gravity, Turning and Time</option><option value="exam U7">Bits on the Wire</option><option value="exam U8">Measure a Person, Clean a Signal</option><option value="exam U10">Signals and Addresses</option><option value="exam CU1">First Programs</option><option value="exam CU2">Motion in Code</option><option value="exam CU3">Data and Devices</option><option value="exam CU4">Close to the Machine</option></optgroup>
+          <optgroup label="Quizzes, grades 3 to 5"><option value="quiz E02">Two-Button Messages</option><option value="quiz E03">Treasure on the Grid</option></optgroup>
+          <optgroup label="Quizzes, grades 6 to 8"><option value="quiz B01">The Card Decides</option><option value="quiz B02">A Button Made of Foil</option><option value="quiz C01">Open the Lock</option><option value="quiz E04">How Far Is Full Tilt?</option><option value="quiz E05">The Stick That Won’t Sit Still</option><option value="quiz E06">How Fast Are You?</option><option value="quiz E07">Eight Switches, One Number</option><option value="quiz E08">Mixing Light</option><option value="quiz H03">The Cross</option><option value="quiz C02">Keep the Beat</option><option value="quiz C05">344 Controllers, One Question</option><option value="quiz C10">One Switch, Every Button</option><option value="quiz H12">Eight Buttons, One Wire</option></optgroup>
+          <optgroup label="Quizzes, grades 9 to 12"><option value="quiz B04">One Press, Many Clicks</option><option value="quiz B05">From Volts to Numbers</option><option value="quiz B06">Name, Address, Port</option><option value="quiz C03">Draw With a Stick</option><option value="quiz E10">Bend the Curve</option><option value="quiz E11">Which Way Is Up?</option><option value="quiz E13">Caught in Between</option><option value="quiz B07">Six Digits</option><option value="quiz B08">Who Are You?</option><option value="quiz C04">Swing</option><option value="quiz C06">Write Your Own Label</option><option value="quiz C07">The Game Talks Back</option><option value="quiz C08">Too Little, Too Much</option><option value="quiz C09">How Long Is a Millisecond?</option><option value="quiz E12">Adding Up a Turn</option><option value="quiz E14">Reading the Wire</option><option value="quiz E15">Thumbs and Targets</option><option value="quiz H14">Same Button, Different Number</option></optgroup>
+          <optgroup label="Quizzes, college"><option value="quiz B11">Every Byte Yours</option><option value="quiz C11">Three Bytes</option><option value="quiz C12">The Torn Circle</option><option value="quiz E16">Smooth but Slow</option></optgroup>
+        </select></span></div>
+      <div class="mk-row"><label for="mkWord">Your word</label>
+        <span class="mk-word"><input id="mkWord" name="word" type="text" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="button" class="btn btn-steel" id="mkNew">Another word</button></span></div>
+      <div class="mk-row mk-two">
+        <fieldset class="mk-set"><legend>Form</legend><span class="picks"><label><input type="radio" name="form" value="A" checked><span>A</span></label><label><input type="radio" name="form" value="B"><span>B</span></label><label><input type="radio" name="form" value="C"><span>C</span></label><label><input type="radio" name="form" value="D"><span>D</span></label><label><input type="radio" name="form" value="E"><span>E</span></label><label><input type="radio" name="form" value="F"><span>F</span></label></span></fieldset>
+        <fieldset class="mk-set"><legend>Show</legend><span class="picks"><label><input type="radio" name="view" value="form" checked><span>Paper</span></label><label><input type="radio" name="view" value="key"><span>Key</span></label></span></fieldset>
+      </div>
+      <p class="mk-facts" id="mkFacts" role="status"></p>
+      <p class="actions"><button type="button" class="btn btn-ember" id="mkPrint">Print the paper</button><button type="button" class="btn btn-steel" id="mkKey">Print the key</button><button type="button" class="btn btn-steel" id="mkLink">Copy the link</button></p>
+    </form>
+    <p class="fine">Everything happens in your browser. Your word is sent to nobody.</p>
+    <noscript><p class="fine">The maker needs a script. The printed forms below don’t.</p></noscript>
+  </div>
+  <div class="ew-paper mk-paper" id="makePaper" tabindex="0" role="region" aria-label="The paper"><img src="/education/img/quiz.png" width="1200" height="875" alt="The first questions of a quiz about distances on the coordinate plane."></div>
+</section>
+
+<section class="xf" id="files" aria-labelledby="xf-h">
+  <div class="wrap">
+    <div class="xf-top">
+      <h2 class="t-1" id="xf-h">Printed and ready.</h2>
+      <p class="t-lede">Forms A and B of every exam, with a key for both. Anybody can open these keys, so use them for homework or practice. For a test that counts, make one with a word of your own.</p>
+    </div>
+    <table class="xf-exams">
+      <thead><tr><th scope="col">Exam</th><th scope="col">For</th><th scope="col">Length</th><th scope="col">Paper</th><th scope="col">Key</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#exam=U2">Signals and Grids</a></th><td>Grades 3 to 5 math and science</td><td>40 points, 30 minutes</td>
+          <td class="xf-get"><a href="/education/exams/files/U2-signals-and-grids-exam.pdf">PDF<span class="vh"> of the exam Signals and Grids</span></a><a href="/education/exams/files/U2-signals-and-grids-exam.docx">Word<span class="vh"> of the exam Signals and Grids</span></a></td>
+          <td class="xf-get"><a href="/education/exams/files/U2-signals-and-grids-exam-key.pdf">PDF<span class="vh"> of the key to Signals and Grids</span></a><a href="/education/exams/files/U2-signals-and-grids-exam-key.docx">Word<span class="vh"> of the key to Signals and Grids</span></a></td></tr>
+        <tr><th scope="row"><a href="#exam=U3">The Stick Is a Plane</a></th><td>Grades 6 to 8 math</td><td>45 points, 45 minutes</td>
+          <td class="xf-get"><a href="/education/exams/files/U3-the-stick-is-a-plane-exam.pdf">PDF<span class="vh"> of the exam The Stick Is a Plane</span></a><a href="/education/exams/files/U3-the-stick-is-a-plane-exam.docx">Word<span class="vh"> of the exam The Stick Is a Plane</span></a></td>
+          <td class="xf-get"><a href="/education/exams/files/U3-the-stick-is-a-plane-exam-key.pdf">PDF<span class="vh"> of the key to The Stick Is a Plane</span></a><a href="/education/exams/files/U3-the-stick-is-a-plane-exam-key.docx">Word<span class="vh"> of the key to The Stick Is a Plane</span></a></td></tr>
+        <tr><th scope="row"><a href="#exam=U4">Switches, Light and Senses</a></th><td>Grades 6 to 8 science and computer science</td><td>45 points, 45 minutes</td>
+          <td class="xf-get"><a href="/education/exams/files/U4-switches-light-and-senses-exam.pdf">PDF<span class="vh"> of the exam Switches, Light and Senses</span></a><a href="/education/exams/files/U4-switches-light-and-senses-exam.docx">Word<span class="vh"> of the exam Switches, Light and Senses</span></a></td>
+          <td class="xf-get"><a href="/education/exams/files/U4-switches-light-and-senses-exam-key.pdf">PDF<span class="vh"> of the key to Switches, Light and Senses</span></a><a href="/education/exams/files/U4-switches-light-and-senses-exam-key.docx">Word<span class="vh"> of the key to Switches, Light and Senses</span></a></td></tr>
+        <tr><th scope="row"><a href="#exam=U5">The Shape of a Feel</a></th><td>Algebra 2 and precalculus</td><td>44 points, 50 minutes</td>
+          <td class="xf-get"><a href="/education/exams/files/U5-the-shape-of-a-feel-exam.pdf">PDF<span class="vh"> of the exam The Shape of a Feel</span></a><a href="/education/exams/files/U5-the-shape-of-a-feel-exam.docx">Word<span class="vh"> of the exam The Shape of a Feel</span></a></td>
+          <td class="xf-get"><a href="/education/exams/files/U5-the-shape-of-a-feel-exam-key.pdf">PDF<span class="vh"> of the key to The Shape of a Feel</span></a><a href="/education/exams/files/U5-the-shape-of-a-feel-exam-key.docx">Word<span class="vh"> of the key to The Shape of a Feel</span></a></td></tr>
+        <tr><th scope="row"><a href="#exam=U6">Gravity, Turning and Time</a></th><td>Physics</td><td>50 points, 50 minutes</td>
+          <td class="xf-get"><a href="/education/exams/files/U6-gravity-turning-and-time-exam.pdf">PDF<span class="vh"> of the exam Gravity, Turning and Time</span></a><a href="/education/exams/files/U6-gravity-turning-and-time-exam.docx">Word<span class="vh"> of the exam Gravity, Turning and Time</span></a></td>
+          <td class="xf-get"><a href="/education/exams/files/U6-gravity-turning-and-time-exam-key.pdf">PDF<span class="vh"> of the key to Gravity, Turning and Time</span></a><a href="/education/exams/files/U6-gravity-turning-and-time-exam-key.docx">Word<span class="vh"> of the key to Gravity, Turning and Time</span></a></td></tr>
+        <tr><th scope="row"><a href="#exam=U7">Bits on the Wire</a></th><td>High school computer science</td><td>50 points, 50 minutes</td>
+          <td class="xf-get"><a href="/education/exams/files/U7-bits-on-the-wire-exam.pdf">PDF<span class="vh"> of the exam Bits on the Wire</span></a><a href="/education/exams/files/U7-bits-on-the-wire-exam.docx">Word<span class="vh"> of the exam Bits on the Wire</span></a></td>
+          <td class="xf-get"><a href="/education/exams/files/U7-bits-on-the-wire-exam-key.pdf">PDF<span class="vh"> of the key to Bits on the Wire</span></a><a href="/education/exams/files/U7-bits-on-the-wire-exam-key.docx">Word<span class="vh"> of the key to Bits on the Wire</span></a></td></tr>
+        <tr><th scope="row"><a href="#exam=U8">Measure a Person, Clean a Signal</a></th><td>First college courses and AP® Statistics</td><td>58 points, 75 minutes</td>
+          <td class="xf-get"><a href="/education/exams/files/U8-measure-a-person-clean-a-signal-exam.pdf">PDF<span class="vh"> of the exam Measure a Person, Clean a Signal</span></a><a href="/education/exams/files/U8-measure-a-person-clean-a-signal-exam.docx">Word<span class="vh"> of the exam Measure a Person, Clean a Signal</span></a></td>
+          <td class="xf-get"><a href="/education/exams/files/U8-measure-a-person-clean-a-signal-exam-key.pdf">PDF<span class="vh"> of the key to Measure a Person, Clean a Signal</span></a><a href="/education/exams/files/U8-measure-a-person-clean-a-signal-exam-key.docx">Word<span class="vh"> of the key to Measure a Person, Clean a Signal</span></a></td></tr>
+        <tr><th scope="row"><a href="#exam=U10">Signals and Addresses</a></th><td>High school computer science and engineering</td><td>44 points, 50 minutes</td>
+          <td class="xf-get"><a href="/education/exams/files/U10-signals-and-addresses-exam.pdf">PDF<span class="vh"> of the exam Signals and Addresses</span></a><a href="/education/exams/files/U10-signals-and-addresses-exam.docx">Word<span class="vh"> of the exam Signals and Addresses</span></a></td>
+          <td class="xf-get"><a href="/education/exams/files/U10-signals-and-addresses-exam-key.pdf">PDF<span class="vh"> of the key to Signals and Addresses</span></a><a href="/education/exams/files/U10-signals-and-addresses-exam-key.docx">Word<span class="vh"> of the key to Signals and Addresses</span></a></td></tr>
+        <tr><th scope="row"><a href="#exam=CU1">First Programs</a></th><td>Grades 8 to 12 computer science</td><td>45 points, 45 minutes</td>
+          <td class="xf-get"><a href="/education/exams/files/CU1-first-programs-exam.pdf">PDF<span class="vh"> of the exam First Programs</span></a><a href="/education/exams/files/CU1-first-programs-exam.docx">Word<span class="vh"> of the exam First Programs</span></a></td>
+          <td class="xf-get"><a href="/education/exams/files/CU1-first-programs-exam-key.pdf">PDF<span class="vh"> of the key to First Programs</span></a><a href="/education/exams/files/CU1-first-programs-exam-key.docx">Word<span class="vh"> of the key to First Programs</span></a></td></tr>
+        <tr><th scope="row"><a href="#exam=CU2">Motion in Code</a></th><td>Algebra 2, precalculus and physics</td><td>50 points, 50 minutes</td>
+          <td class="xf-get"><a href="/education/exams/files/CU2-motion-in-code-exam.pdf">PDF<span class="vh"> of the exam Motion in Code</span></a><a href="/education/exams/files/CU2-motion-in-code-exam.docx">Word<span class="vh"> of the exam Motion in Code</span></a></td>
+          <td class="xf-get"><a href="/education/exams/files/CU2-motion-in-code-exam-key.pdf">PDF<span class="vh"> of the key to Motion in Code</span></a><a href="/education/exams/files/CU2-motion-in-code-exam-key.docx">Word<span class="vh"> of the key to Motion in Code</span></a></td></tr>
+        <tr><th scope="row"><a href="#exam=CU3">Data and Devices</a></th><td>High school computer science</td><td>50 points, 50 minutes</td>
+          <td class="xf-get"><a href="/education/exams/files/CU3-data-and-devices-exam.pdf">PDF<span class="vh"> of the exam Data and Devices</span></a><a href="/education/exams/files/CU3-data-and-devices-exam.docx">Word<span class="vh"> of the exam Data and Devices</span></a></td>
+          <td class="xf-get"><a href="/education/exams/files/CU3-data-and-devices-exam-key.pdf">PDF<span class="vh"> of the key to Data and Devices</span></a><a href="/education/exams/files/CU3-data-and-devices-exam-key.docx">Word<span class="vh"> of the key to Data and Devices</span></a></td></tr>
+        <tr><th scope="row"><a href="#exam=CU4">Close to the Machine</a></th><td>First college course in computer systems</td><td>60 points, 75 minutes</td>
+          <td class="xf-get"><a href="/education/exams/files/CU4-close-to-the-machine-exam.pdf">PDF<span class="vh"> of the exam Close to the Machine</span></a><a href="/education/exams/files/CU4-close-to-the-machine-exam.docx">Word<span class="vh"> of the exam Close to the Machine</span></a></td>
+          <td class="xf-get"><a href="/education/exams/files/CU4-close-to-the-machine-exam-key.pdf">PDF<span class="vh"> of the key to Close to the Machine</span></a><a href="/education/exams/files/CU4-close-to-the-machine-exam-key.docx">Word<span class="vh"> of the key to Close to the Machine</span></a></td></tr>
+      </tbody>
+    </table>
+    <h3 class="xf-h">Ten-minute quizzes</h3>
+    <div class="xf-quizzes">
+      <section aria-labelledby="xq-1"><h4 id="xq-1">Grades 3 to 5</h4>
+        <ul><li><a href="/education/lessons/two-button-messages/">Two-Button Messages</a><span class="xf-get"><a href="/education/lessons/two-button-messages/E02-two-button-messages-quiz.pdf">Quiz<span class="vh"> on Two-Button Messages</span></a><a href="/education/lessons/two-button-messages/E02-two-button-messages-answer-keys.pdf">Key<span class="vh"> to Two-Button Messages</span></a></span></li><li><a href="/education/lessons/treasure-on-the-grid/">Treasure on the Grid</a><span class="xf-get"><a href="/education/lessons/treasure-on-the-grid/E03-treasure-on-the-grid-quiz.pdf">Quiz<span class="vh"> on Treasure on the Grid</span></a><a href="/education/lessons/treasure-on-the-grid/E03-treasure-on-the-grid-answer-keys.pdf">Key<span class="vh"> to Treasure on the Grid</span></a></span></li></ul></section>
+      <section aria-labelledby="xq-2"><h4 id="xq-2">Grades 6 to 8</h4>
+        <ul><li><a href="/education/lessons/the-card-decides/">The Card Decides</a><span class="xf-get"><a href="/education/lessons/the-card-decides/B01-the-card-decides-quiz.pdf">Quiz<span class="vh"> on The Card Decides</span></a><a href="/education/lessons/the-card-decides/B01-the-card-decides-answer-keys.pdf">Key<span class="vh"> to The Card Decides</span></a></span></li><li><a href="/education/lessons/foil-button/">A Button Made of Foil</a><span class="xf-get"><a href="/education/lessons/foil-button/B02-a-button-made-of-foil-quiz.pdf">Quiz<span class="vh"> on A Button Made of Foil</span></a><a href="/education/lessons/foil-button/B02-a-button-made-of-foil-answer-keys.pdf">Key<span class="vh"> to A Button Made of Foil</span></a></span></li><li><a href="https://hidmaestro.org/education/lessons/open-the-lock/">Open the Lock</a><span class="xf-get"><a href="https://hidmaestro.org/education/lessons/open-the-lock/C01-open-the-lock-quiz.pdf">Quiz<span class="vh"> on Open the Lock</span></a><a href="https://hidmaestro.org/education/lessons/open-the-lock/C01-open-the-lock-answer-keys.pdf">Key<span class="vh"> to Open the Lock</span></a></span></li><li><a href="/education/lessons/full-tilt/">How Far Is Full Tilt?</a><span class="xf-get"><a href="/education/lessons/full-tilt/E04-how-far-is-full-tilt-quiz.pdf">Quiz<span class="vh"> on How Far Is Full Tilt?</span></a><a href="/education/lessons/full-tilt/E04-how-far-is-full-tilt-answer-keys.pdf">Key<span class="vh"> to How Far Is Full Tilt?</span></a></span></li><li><a href="/education/lessons/wont-sit-still/">The Stick That Won’t Sit Still</a><span class="xf-get"><a href="/education/lessons/wont-sit-still/E05-the-stick-that-wont-sit-still-quiz.pdf">Quiz<span class="vh"> on The Stick That Won’t Sit Still</span></a><a href="/education/lessons/wont-sit-still/E05-the-stick-that-wont-sit-still-answer-keys.pdf">Key<span class="vh"> to The Stick That Won’t Sit Still</span></a></span></li><li><a href="/education/lessons/how-fast-are-you/">How Fast Are You?</a><span class="xf-get"><a href="/education/lessons/how-fast-are-you/E06-how-fast-are-you-quiz.pdf">Quiz<span class="vh"> on How Fast Are You?</span></a><a href="/education/lessons/how-fast-are-you/E06-how-fast-are-you-answer-keys.pdf">Key<span class="vh"> to How Fast Are You?</span></a></span></li><li><a href="/education/lessons/eight-switches/">Eight Switches, One Number</a><span class="xf-get"><a href="/education/lessons/eight-switches/E07-eight-switches-one-number-quiz.pdf">Quiz<span class="vh"> on Eight Switches, One Number</span></a><a href="/education/lessons/eight-switches/E07-eight-switches-one-number-answer-keys.pdf">Key<span class="vh"> to Eight Switches, One Number</span></a></span></li><li><a href="/education/lessons/mixing-light/">Mixing Light</a><span class="xf-get"><a href="/education/lessons/mixing-light/E08-mixing-light-quiz.pdf">Quiz<span class="vh"> on Mixing Light</span></a><a href="/education/lessons/mixing-light/E08-mixing-light-answer-keys.pdf">Key<span class="vh"> to Mixing Light</span></a></span></li><li><a href="/education/lessons/the-cross/">The Cross</a><span class="xf-get"><a href="/education/lessons/the-cross/H03-the-cross-quiz.pdf">Quiz<span class="vh"> on The Cross</span></a><a href="/education/lessons/the-cross/H03-the-cross-answer-keys.pdf">Key<span class="vh"> to The Cross</span></a></span></li><li><a href="https://hidmaestro.org/education/lessons/keep-the-beat/">Keep the Beat</a><span class="xf-get"><a href="https://hidmaestro.org/education/lessons/keep-the-beat/C02-keep-the-beat-quiz.pdf">Quiz<span class="vh"> on Keep the Beat</span></a><a href="https://hidmaestro.org/education/lessons/keep-the-beat/C02-keep-the-beat-answer-keys.pdf">Key<span class="vh"> to Keep the Beat</span></a></span></li><li><a href="https://hidmaestro.org/education/lessons/344-controllers/">344 Controllers, One Question</a><span class="xf-get"><a href="https://hidmaestro.org/education/lessons/344-controllers/C05-344-controllers-one-question-quiz.pdf">Quiz<span class="vh"> on 344 Controllers, One Question</span></a><a href="https://hidmaestro.org/education/lessons/344-controllers/C05-344-controllers-one-question-answer-keys.pdf">Key<span class="vh"> to 344 Controllers, One Question</span></a></span></li><li><a href="https://hidmaestro.org/education/lessons/one-switch/">One Switch, Every Button</a><span class="xf-get"><a href="https://hidmaestro.org/education/lessons/one-switch/C10-one-switch-every-button-quiz.pdf">Quiz<span class="vh"> on One Switch, Every Button</span></a><a href="https://hidmaestro.org/education/lessons/one-switch/C10-one-switch-every-button-answer-keys.pdf">Key<span class="vh"> to One Switch, Every Button</span></a></span></li><li><a href="/education/lessons/eight-buttons-one-wire/">Eight Buttons, One Wire</a><span class="xf-get"><a href="/education/lessons/eight-buttons-one-wire/H12-eight-buttons-one-wire-quiz.pdf">Quiz<span class="vh"> on Eight Buttons, One Wire</span></a><a href="/education/lessons/eight-buttons-one-wire/H12-eight-buttons-one-wire-answer-keys.pdf">Key<span class="vh"> to Eight Buttons, One Wire</span></a></span></li></ul></section>
+      <section aria-labelledby="xq-3"><h4 id="xq-3">Grades 9 to 12</h4>
+        <ul><li><a href="/education/lessons/one-press-many-clicks/">One Press, Many Clicks</a><span class="xf-get"><a href="/education/lessons/one-press-many-clicks/B04-one-press-many-clicks-quiz.pdf">Quiz<span class="vh"> on One Press, Many Clicks</span></a><a href="/education/lessons/one-press-many-clicks/B04-one-press-many-clicks-answer-keys.pdf">Key<span class="vh"> to One Press, Many Clicks</span></a></span></li><li><a href="/education/lessons/from-volts-to-numbers/">From Volts to Numbers</a><span class="xf-get"><a href="/education/lessons/from-volts-to-numbers/B05-from-volts-to-numbers-quiz.pdf">Quiz<span class="vh"> on From Volts to Numbers</span></a><a href="/education/lessons/from-volts-to-numbers/B05-from-volts-to-numbers-answer-keys.pdf">Key<span class="vh"> to From Volts to Numbers</span></a></span></li><li><a href="/education/lessons/name-address-port/">Name, Address, Port</a><span class="xf-get"><a href="/education/lessons/name-address-port/B06-name-address-port-quiz.pdf">Quiz<span class="vh"> on Name, Address, Port</span></a><a href="/education/lessons/name-address-port/B06-name-address-port-answer-keys.pdf">Key<span class="vh"> to Name, Address, Port</span></a></span></li><li><a href="https://hidmaestro.org/education/lessons/draw-with-a-stick/">Draw With a Stick</a><span class="xf-get"><a href="https://hidmaestro.org/education/lessons/draw-with-a-stick/C03-draw-with-a-stick-quiz.pdf">Quiz<span class="vh"> on Draw With a Stick</span></a><a href="https://hidmaestro.org/education/lessons/draw-with-a-stick/C03-draw-with-a-stick-answer-keys.pdf">Key<span class="vh"> to Draw With a Stick</span></a></span></li><li><a href="/education/lessons/bend-the-curve/">Bend the Curve</a><span class="xf-get"><a href="/education/lessons/bend-the-curve/E10-bend-the-curve-quiz.pdf">Quiz<span class="vh"> on Bend the Curve</span></a><a href="/education/lessons/bend-the-curve/E10-bend-the-curve-answer-keys.pdf">Key<span class="vh"> to Bend the Curve</span></a></span></li><li><a href="/education/lessons/which-way-is-up/">Which Way Is Up?</a><span class="xf-get"><a href="/education/lessons/which-way-is-up/E11-which-way-is-up-quiz.pdf">Quiz<span class="vh"> on Which Way Is Up?</span></a><a href="/education/lessons/which-way-is-up/E11-which-way-is-up-answer-keys.pdf">Key<span class="vh"> to Which Way Is Up?</span></a></span></li><li><a href="/education/lessons/caught-in-between/">Caught in Between</a><span class="xf-get"><a href="/education/lessons/caught-in-between/E13-caught-in-between-quiz.pdf">Quiz<span class="vh"> on Caught in Between</span></a><a href="/education/lessons/caught-in-between/E13-caught-in-between-answer-keys.pdf">Key<span class="vh"> to Caught in Between</span></a></span></li><li><a href="/education/lessons/six-digits/">Six Digits</a><span class="xf-get"><a href="/education/lessons/six-digits/B07-six-digits-quiz.pdf">Quiz<span class="vh"> on Six Digits</span></a><a href="/education/lessons/six-digits/B07-six-digits-answer-keys.pdf">Key<span class="vh"> to Six Digits</span></a></span></li><li><a href="/education/lessons/who-are-you/">Who Are You?</a><span class="xf-get"><a href="/education/lessons/who-are-you/B08-who-are-you-quiz.pdf">Quiz<span class="vh"> on Who Are You?</span></a><a href="/education/lessons/who-are-you/B08-who-are-you-answer-keys.pdf">Key<span class="vh"> to Who Are You?</span></a></span></li><li><a href="https://hidmaestro.org/education/lessons/swing/">Swing</a><span class="xf-get"><a href="https://hidmaestro.org/education/lessons/swing/C04-swing-quiz.pdf">Quiz<span class="vh"> on Swing</span></a><a href="https://hidmaestro.org/education/lessons/swing/C04-swing-answer-keys.pdf">Key<span class="vh"> to Swing</span></a></span></li><li><a href="https://hidmaestro.org/education/lessons/your-own-label/">Write Your Own Label</a><span class="xf-get"><a href="https://hidmaestro.org/education/lessons/your-own-label/C06-write-your-own-label-quiz.pdf">Quiz<span class="vh"> on Write Your Own Label</span></a><a href="https://hidmaestro.org/education/lessons/your-own-label/C06-write-your-own-label-answer-keys.pdf">Key<span class="vh"> to Write Your Own Label</span></a></span></li><li><a href="https://hidmaestro.org/education/lessons/the-game-talks-back/">The Game Talks Back</a><span class="xf-get"><a href="https://hidmaestro.org/education/lessons/the-game-talks-back/C07-the-game-talks-back-quiz.pdf">Quiz<span class="vh"> on The Game Talks Back</span></a><a href="https://hidmaestro.org/education/lessons/the-game-talks-back/C07-the-game-talks-back-answer-keys.pdf">Key<span class="vh"> to The Game Talks Back</span></a></span></li><li><a href="https://hidmaestro.org/education/lessons/too-little-too-much/">Too Little, Too Much</a><span class="xf-get"><a href="https://hidmaestro.org/education/lessons/too-little-too-much/C08-too-little-too-much-quiz.pdf">Quiz<span class="vh"> on Too Little, Too Much</span></a><a href="https://hidmaestro.org/education/lessons/too-little-too-much/C08-too-little-too-much-answer-keys.pdf">Key<span class="vh"> to Too Little, Too Much</span></a></span></li><li><a href="https://hidmaestro.org/education/lessons/how-long-is-a-millisecond/">How Long Is a Millisecond?</a><span class="xf-get"><a href="https://hidmaestro.org/education/lessons/how-long-is-a-millisecond/C09-how-long-is-a-millisecond-quiz.pdf">Quiz<span class="vh"> on How Long Is a Millisecond?</span></a><a href="https://hidmaestro.org/education/lessons/how-long-is-a-millisecond/C09-how-long-is-a-millisecond-answer-keys.pdf">Key<span class="vh"> to How Long Is a Millisecond?</span></a></span></li><li><a href="/education/lessons/adding-up-a-turn/">Adding Up a Turn</a><span class="xf-get"><a href="/education/lessons/adding-up-a-turn/E12-adding-up-a-turn-quiz.pdf">Quiz<span class="vh"> on Adding Up a Turn</span></a><a href="/education/lessons/adding-up-a-turn/E12-adding-up-a-turn-answer-keys.pdf">Key<span class="vh"> to Adding Up a Turn</span></a></span></li><li><a href="/education/lessons/reading-the-wire/">Reading the Wire</a><span class="xf-get"><a href="/education/lessons/reading-the-wire/E14-reading-the-wire-quiz.pdf">Quiz<span class="vh"> on Reading the Wire</span></a><a href="/education/lessons/reading-the-wire/E14-reading-the-wire-answer-keys.pdf">Key<span class="vh"> to Reading the Wire</span></a></span></li><li><a href="/education/lessons/thumbs-and-targets/">Thumbs and Targets</a><span class="xf-get"><a href="/education/lessons/thumbs-and-targets/E15-thumbs-and-targets-quiz.pdf">Quiz<span class="vh"> on Thumbs and Targets</span></a><a href="/education/lessons/thumbs-and-targets/E15-thumbs-and-targets-answer-keys.pdf">Key<span class="vh"> to Thumbs and Targets</span></a></span></li><li><a href="/education/lessons/same-button/">Same Button, Different Number</a><span class="xf-get"><a href="/education/lessons/same-button/H14-same-button-different-number-quiz.pdf">Quiz<span class="vh"> on Same Button, Different Number</span></a><a href="/education/lessons/same-button/H14-same-button-different-number-answer-keys.pdf">Key<span class="vh"> to Same Button, Different Number</span></a></span></li></ul></section>
+      <section aria-labelledby="xq-4"><h4 id="xq-4">College</h4>
+        <ul><li><a href="/education/lessons/every-byte-yours/">Every Byte Yours</a><span class="xf-get"><a href="/education/lessons/every-byte-yours/B11-every-byte-yours-quiz.pdf">Quiz<span class="vh"> on Every Byte Yours</span></a><a href="/education/lessons/every-byte-yours/B11-every-byte-yours-answer-keys.pdf">Key<span class="vh"> to Every Byte Yours</span></a></span></li><li><a href="https://hidmaestro.org/education/lessons/three-bytes/">Three Bytes</a><span class="xf-get"><a href="https://hidmaestro.org/education/lessons/three-bytes/C11-three-bytes-quiz.pdf">Quiz<span class="vh"> on Three Bytes</span></a><a href="https://hidmaestro.org/education/lessons/three-bytes/C11-three-bytes-answer-keys.pdf">Key<span class="vh"> to Three Bytes</span></a></span></li><li><a href="https://hidmaestro.org/education/lessons/the-torn-circle/">The Torn Circle</a><span class="xf-get"><a href="https://hidmaestro.org/education/lessons/the-torn-circle/C12-the-torn-circle-quiz.pdf">Quiz<span class="vh"> on The Torn Circle</span></a><a href="https://hidmaestro.org/education/lessons/the-torn-circle/C12-the-torn-circle-answer-keys.pdf">Key<span class="vh"> to The Torn Circle</span></a></span></li><li><a href="/education/lessons/smooth-but-slow/">Smooth but Slow</a><span class="xf-get"><a href="/education/lessons/smooth-but-slow/E16-smooth-but-slow-quiz.pdf">Quiz<span class="vh"> on Smooth but Slow</span></a><a href="/education/lessons/smooth-but-slow/E16-smooth-but-slow-answer-keys.pdf">Key<span class="vh"> to Smooth but Slow</span></a></span></li></ul></section>
+    </div>
+  </div>
+</section>
+
+<section class="wrap xp" id="practice" aria-labelledby="xp-h" hidden>
+  <div class="xp-side">
+    <h2 class="t-1" id="xp-h">Practice first.</h2>
+    <p class="t-lede">The same kinds of questions, one at a time. Each one says what went wrong, shows the steps, and comes back with new numbers.</p>
+    <p class="ef-select xp-pick"><label class="vh" for="xpWhat">Lesson</label><select id="xpWhat"><optgroup label="Grades 3 to 5"><option value="E02">Two-Button Messages</option><option value="E03">Treasure on the Grid</option></optgroup><optgroup label="Grades 6 to 8"><option value="B01">The Card Decides</option><option value="B02">A Button Made of Foil</option><option value="C01">Open the Lock</option><option value="E04" selected>How Far Is Full Tilt?</option><option value="E05">The Stick That Won’t Sit Still</option><option value="E06">How Fast Are You?</option><option value="E07">Eight Switches, One Number</option><option value="E08">Mixing Light</option><option value="H03">The Cross</option><option value="C02">Keep the Beat</option><option value="C05">344 Controllers, One Question</option><option value="C10">One Switch, Every Button</option><option value="H12">Eight Buttons, One Wire</option></optgroup><optgroup label="Grades 9 to 12"><option value="B04">One Press, Many Clicks</option><option value="B05">From Volts to Numbers</option><option value="B06">Name, Address, Port</option><option value="C03">Draw With a Stick</option><option value="E10">Bend the Curve</option><option value="E11">Which Way Is Up?</option><option value="E13">Caught in Between</option><option value="B07">Six Digits</option><option value="B08">Who Are You?</option><option value="C04">Swing</option><option value="C06">Write Your Own Label</option><option value="C07">The Game Talks Back</option><option value="C08">Too Little, Too Much</option><option value="C09">How Long Is a Millisecond?</option><option value="E12">Adding Up a Turn</option><option value="E14">Reading the Wire</option><option value="E15">Thumbs and Targets</option><option value="H14">Same Button, Different Number</option></optgroup><optgroup label="College"><option value="B11">Every Byte Yours</option><option value="C11">Three Bytes</option><option value="C12">The Torn Circle</option><option value="E16">Smooth but Slow</option></optgroup></select></p>
+  </div>
+  <div class="xp-card" id="practicePlace"></div>
+</section>
+
+<section class="wrap faq eq eq-end" aria-labelledby="eq-h">
+  <h2 class="t-1" id="eq-h">Before the test.</h2>
+  <div>
+    <details class="fold"><summary>What is in an exam?</summary><div><p>Questions to choose from, numbers to work out, tables to fill in, drawings, and a few answers in whole sentences. An exam has 40 to 60 points from every lesson of its unit, and takes 30 to 75 minutes. A quiz has 10 points and takes 10 minutes.</p></div></details>
+    <details class="fold"><summary>What does the key tell me?</summary><div><p>The answer to each question, the steps, how the points are earned, and what the usual wrong answers tell you about a student. A table at its end says which goal and which standard each question checks.</p></div></details>
+    <details class="fold"><summary>How do I make a paper for students who were absent?</summary><div><p>Keep your word and take the next letter. Form B has other questions and other numbers than form A, with the same points and the same time.</p></div></details>
+    <details class="fold"><summary>Can a student find my exam?</summary><div><p>Only with your word. It stays in your browser and in the link that you copy, so give that link to colleagues and to nobody else.</p></div></details>
+    <details class="fold"><summary>Can I change a question?</summary><div><p>Yes. The printed forms are here as Word files. A paper that you made with a word can be saved as a PDF from the print window.</p></div></details>
+    <details class="fold"><summary>May students use a calculator?</summary><div><p>Yes, the one that the lessons used. The list of materials in each lesson plan says which kind.</p></div></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p>
+      <p>Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p>
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

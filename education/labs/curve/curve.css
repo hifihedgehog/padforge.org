@@ -1,0 +1,65 @@
+/* The curve lab: the game stands beside its curve. */
+
+.duo { display: flex; gap: 2px; flex: 1; min-height: 0; padding: 0 4px 4px 8px; }
+.duo .flight { position: relative; flex: 1 1 36%; min-width: 0; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.duo .flight canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.duo .flight:focus-visible { outline-offset: -4px; border-radius: 20px; }
+/* The light needs room to both sides, so the graph gets two thirds and not more. */
+.stage .duo .plane { flex: 0 1 auto; height: 100%; aspect-ratio: 1; max-width: 65%; }
+.stage .duo.alone .plane, .stage .duo.alone .chart { flex: 1; width: 100%; max-width: none; aspect-ratio: auto; }
+.duo.big .flight { flex: 0 1 auto; height: 100%; aspect-ratio: 1; max-width: 74%; }
+.duo .side { flex: 1 1 130px; min-width: 0; display: flex; flex-direction: column; }
+.stage .duo .side .plane { flex: none; width: 100%; max-width: none; height: auto; aspect-ratio: 1; }
+.stage .duo .side .chart { flex: 1; height: auto; min-height: 0; }
+
+/* A rule with two parts, as a textbook writes it. */
+.word.math { font-weight: 500; padding-block: 6px; }
+.rule { display: inline-flex; align-items: center; gap: 6px; font-size: 17px; font-variant-numeric: tabular-nums; }
+.rule .brace { font-size: 44px; font-weight: 300; line-height: .8; margin: -6px 0 0; }
+.rule .parts { display: grid; grid-template-columns: auto auto; gap: 1px 18px; line-height: 1.35; }
+.rule .parts span:nth-child(even) { color: var(--text-2); }
+.rule .f { margin-right: .14em; }
+.rule sup { font-size: .72em; line-height: 0; vertical-align: .55em; }
+.word .aside { font-size: 15px; font-weight: 500; color: var(--text-2); }
+
+/* The controller is smaller here, so that the settings fit under it. */
+.hand .pad { width: 76%; margin-inline: auto; margin-block: -4.5%; }
+.panel.tidy { display: grid; gap: 7px; }
+.panel.tidy .slider { --name: 7em; }
+.panel.tidy .choice-row span { padding: 6px 8px; font-size: 13.5px; }
+.panel.tidy .chips span { padding: 0 8px; }
+.pair.fill input { width: 4.4em; }
+.pair .plain span { font-style: normal; font-weight: 400; font-size: 14.5px; color: var(--text-sub); }
+.pair input.wordy { width: 7em; text-align: left; }
+.pair input.wide { flex: 1; width: auto; min-width: 0; text-align: left; font-family: var(--mono); font-weight: 500; font-size: 14px; }
+.pair .grow { flex: 1; }
+.pick { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); align-items: center; gap: 8px; font-size: 14.5px; }
+.pick select { min-height: 34px; min-width: 0; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--field); color: var(--text-1); font-size: 14.5px; font-weight: 600; }
+.pick select option { background: var(--card); }
+.code { letter-spacing: .06em; }
+.dense table { font-size: 14px; }
+.dense :is(th, td) { padding-inline: 4px; }
+.dense td:last-child:has(button) { width: 26px; }
+
+@media (max-width: 779px) {
+    .duo { flex: none; height: 78vw; max-height: 420px; padding: 0 2px 4px 6px; }
+    .stage .duo .plane { flex: 0 1 auto; }
+    .hand .pad { width: 84%; }
+    .duo.alone { height: 88vw; }
+    .duo.big { display: grid; grid-template-columns: 1fr 1fr; height: auto; max-height: none; }
+    .duo.big .flight { grid-column: 1 / -1; height: auto; width: 100%; max-width: none; }
+    .duo.big .side { display: contents; }
+    .stage .duo .side .chart { height: auto; }
+    .rule { font-size: 15.5px; }
+}
+/* A tablet held upright: the field above, the graph below. */
+@media (min-width: 780px) and (max-aspect-ratio: 1/1) {
+    .duo:not(.alone, .big) { flex-direction: column; align-items: center; }
+    .duo:not(.alone, .big) .flight { flex: 1 1 200px; width: 100%; min-height: 0; }
+    .stage .duo:not(.alone, .big) .plane { flex: 0 1 auto; width: 100%; max-width: none; height: auto; max-height: 60%; }
+    .duo.big { display: grid; grid-template: minmax(0, 2fr) minmax(0, 1fr) / 1fr 1fr; }
+    .duo.big .flight { grid-column: 1 / -1; width: 100%; max-width: none; aspect-ratio: auto; }
+    .duo.big .side { display: contents; }
+    .stage .duo.big .side :is(.plane, .chart) { width: 100%; height: 100%; aspect-ratio: auto; }
+}
+@media (min-width: 1700px) { .hand .pad { width: 100%; margin-block: -6%; } .panel.tidy { gap: 12px; } .rule { font-size: 20px; } }

@@ -1,0 +1,54 @@
+/* What the buzz lab has beside lab.css: large buttons with pictures, for small hands and for eyes that don't read yet. */
+
+.stage .word { min-height: 90px; padding: 12px 14px 12px 22px; font-size: 25px; flex-wrap: nowrap; }          /* always two lines tall, so the bowl stays where it is */
+.buzz-bowl { position: relative; flex: 1; min-height: 0; min-width: 0; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.buzz-bowl canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.buzz-bowl:focus-visible { outline-offset: -4px; border-radius: 20px; }
+
+.hand { margin: -5px; padding: 5px; }                                       /* room for the rings around the buttons */
+.hand .choice-row span { display: grid; place-items: center; min-height: 58px; padding: 4px 6px; font-size: 18px; }
+.buzz-big { display: grid; gap: 10px; }
+.buzz-big.buzz-two { grid-template-columns: 1fr 1fr; }
+.buzz-big.buzz-three { grid-template-columns: repeat(3, 1fr); }
+.hand > .buzz-big { flex: 1 1 auto; grid-auto-rows: 1fr; max-height: 116px; }
+.hand > .buzz-big.buzz-two { max-height: 330px; }
+.hand > .buzz-big.buzz-one { max-height: 172px; }
+.buzz-big button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 98px; padding: 10px 6px; border-radius: 20px; font-size: 20px; line-height: 1.15; }
+.buzz-big.buzz-three button { min-height: 86px; font-size: 18px; }
+.buzz-big button.buzz-wide { flex-direction: row; gap: 14px; min-height: 66px; }
+.buzz-big button.buzz-tall { min-height: 88px; font-size: 22px; background: var(--ember); color: var(--ember-ink); }
+.buzz-big button.buzz-was { box-shadow: 0 0 0 4px var(--good); }
+.buzz-icon { display: block; width: 64px; height: 40px; flex: none; }
+.buzz-big .buzz-icon { width: min(82px, 78%); height: auto; aspect-ratio: 1.6; }
+.buzz-big.buzz-three .buzz-icon { width: min(68px, 80%); }
+.buzz-big .buzz-wide .buzz-icon { width: 58px; }
+.buzz-hint::after { content: ""; position: absolute; inset: -1px; border-radius: 21px; box-shadow: 0 0 0 4px var(--ember); pointer-events: none; animation: buzz-hint 1.7s var(--ease) infinite; }
+.buzz-big button.buzz-tall.buzz-hint::after { box-shadow: 0 0 0 4px var(--text-1); }
+@keyframes buzz-hint { from { transform: scale(1.12); opacity: 0; } 40% { opacity: 1; } to { transform: scale(1); opacity: .35; } }
+
+.word .small, .buzz-steps-head .small { display: inline-flex; align-items: center; gap: 4px; flex: none; min-height: 46px; padding: 0 16px 0 10px; font-size: 16px; }
+.word .small .buzz-icon { width: 38px; height: 24px; }
+.buzz-steps-head { display: flex; align-items: center; justify-content: space-between; min-height: 34px; }
+.buzz-steps-head .small { min-height: 38px; padding: 0 14px; font-size: 14.5px; }
+.tasks li { font-size: 18px; gap: 12px; }
+.tasks ol { gap: 11px; margin-top: 10px; }
+
+.buzz-way { display: grid; grid-template-columns: 58px 1fr; gap: 12px; align-items: start; color: var(--text-1); }
+.buzz-way .buzz-icon { width: 58px; height: 36px; margin-top: 2px; color: var(--ember-text); }
+.buzz-way p { font-size: 17px; font-weight: 600; }
+.buzz-way .quiet { font-size: 14px; font-weight: 400; margin-top: 3px; }
+.buzz-way button { margin-top: 9px; }
+
+.buzz-dots { display: flex; justify-content: space-between; list-style: none; padding: 12px 16px; }
+.buzz-dots li { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--line); color: var(--good-ink); }
+.buzz-dots .buzz-icon { width: 36px; height: 24px; }
+.buzz-dots .buzz-ok { background: var(--good); box-shadow: none; }
+.buzz-dots .buzz-no { box-shadow: inset 0 0 0 3px var(--text-2); color: var(--text-1); }
+
+@media (max-width: 779px) {
+    .stage .word { font-size: 20px; min-height: 74px; padding: 10px 10px 10px 16px; }
+    .word .small { gap: 0; width: 56px; padding: 0 9px; font-size: 0; }          /* the picture alone, so the line has room */
+    .stage .buzz-bowl { flex: none; aspect-ratio: 1.16; }
+}
+@media (min-width: 1700px) { .stage .word { font-size: 32px; min-height: 110px; } .hand > .buzz-big { max-height: 140px; } .hand > .buzz-big.buzz-two { max-height: 460px; } .hand > .buzz-big.buzz-one { max-height: 230px; } .buzz-big button { min-height: 124px; font-size: 24px; } .buzz-big .buzz-icon { width: min(108px, 78%); } .buzz-big.buzz-three button { min-height: 108px; font-size: 21px; } .buzz-big button.buzz-wide { min-height: 80px; } .tasks li { font-size: 20px; } .hand .choice-row span { min-height: 66px; font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .buzz-hint::after { animation: none; opacity: 1; } }

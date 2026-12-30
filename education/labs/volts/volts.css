@@ -1,0 +1,103 @@
+/* The volts lab: the stick on its track, the ten questions, the program with its lines, and the player. */
+
+:root { --cap: #2b384c; --cap-lit: #46566f; --case: #3a485e; --leg: #8693a6; }
+:root[data-look="light"] { --cap: #8794a9; --cap-lit: #c3ccd9; --case: #aeb8c8; --leg: #6c7a8f; }
+
+.word { min-height: 70px; flex-wrap: nowrap; }
+.body { flex: 1; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.hand .chips { margin-top: 9px; }
+.hand .slider + .row { margin-top: 3px; }
+
+/* ---- the stick ---- */
+
+.scene { flex: 1; min-height: 0; padding: 8px 4px 10px; }
+.scene svg { display: block; width: 100%; height: 100%; }
+.scene text { font-family: var(--font); font-weight: 600; fill: var(--text-2); }
+.scene .strong { font-weight: 700; fill: var(--text-1); }
+.scene .cold { fill: var(--cold-text); }
+.scene .digit { font-family: var(--font-display); font-weight: 700; fill: var(--cold-text); font-variant-numeric: tabular-nums; }
+.scene .tag { font-family: var(--font-display); font-weight: 700; fill: var(--ember-text); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--field); stroke-width: 7; stroke-linejoin: round; }
+.scene .wire { fill: none; stroke: var(--leg); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.scene .wire.hot { stroke: var(--ember); }
+.scene .post { fill: var(--leg); }
+.scene .track, .scene .part, .scene .never { fill: none; }
+.scene .track { stroke: var(--case); }
+.scene .part { stroke: var(--cold); }
+.scene .never { stroke: var(--field); stroke-opacity: .62; stroke-dasharray: 4 6; }
+.scene .chip { fill: var(--ground); stroke: var(--text-3); stroke-width: 2; }
+:root[data-look="light"] .scene .chip { fill: #ffffff; }
+.arm { cursor: grab; touch-action: none; }
+.arm:active { cursor: grabbing; }
+.arm .grab { fill: none; stroke: transparent; stroke-linecap: round; }
+.arm .rod { fill: none; stroke: var(--leg); stroke-linecap: round; }
+.arm .cap { fill: var(--cap); stroke: var(--text-3); stroke-width: 1.5; }
+.arm:hover .cap { stroke: var(--text-1); }
+.arm .shine { fill: var(--cap-lit); }
+.arm .contact { fill: var(--ember); stroke: var(--field); stroke-width: 4; }
+.arm .foot { fill: var(--leg); }
+
+.play { flex: none; display: flex; gap: 14px; height: 138px; padding: 10px 16px 0 10px; border-bottom: 1px solid var(--line-soft); }
+.play .hold { flex: none; width: 142px; }
+.thumb { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.thumb:active { cursor: grabbing; }
+.thumb .base { fill: var(--case); }
+.lane { position: relative; flex: 1; min-width: 0; }
+.lane canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage .chart { margin: 9px 14px 6px 12px; }
+
+/* ---- the hand ---- */
+
+.teams, .quiz { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding-block: 10px; }
+.teams label { font-size: 14px; font-weight: 600; color: var(--text-2); }
+.teams .field { flex: 1; min-width: 0; width: auto; text-align: left; }
+.teams button, .quiz button { min-height: 34px; padding: 0 13px; font-size: 14px; }
+.teams p, .quiz p { flex-basis: 100%; font-size: 13.5px; line-height: 1.35; }
+.quiz label { flex-basis: 100%; font-size: 14.5px; line-height: 1.35; color: var(--text-1); }
+.quiz .field { width: 5.4em; }
+.answers .row:first-child button { flex: 1; min-height: 40px; font-size: 17px; }
+.answers .row + .row { margin-top: 8px; }
+.answers .quiz { margin-top: 8px; padding: 7px 0 0; border-top: 1px solid var(--line-soft); }
+.stats.four { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+.program h2 { margin-bottom: 8px; }
+.code { padding: 10px 11px; border-radius: 12px; background: #05080c; color: #c6d0de; font: 12.5px/2.1 var(--mono); white-space: pre; overflow-x: auto; }
+.code b { font-weight: 400; color: #ffffff; }
+.code input { width: 5ch; height: 24px; padding: 0 3px; border: 1px solid #5d6b81; border-radius: 6px; background: #18212e; color: #ffffff; font: 700 12.5px var(--mono); text-align: center; }
+.code input:hover { border-color: #c6d0de; }
+.code input[aria-invalid] { border-color: var(--ember); box-shadow: 0 0 0 1px var(--ember); }
+.program p { margin-top: 7px; font-size: 13.5px; line-height: 1.35; } .program p:empty { display: none; }
+.facts p { margin-top: 7px; font-size: 14.5px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.facts p.quiet { font-size: 13.5px; }
+
+/* ---- the ten questions ---- */
+
+.asks { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 4px 16px 10px; }
+.asks ol { position: relative; flex: 1; display: grid; grid-template-rows: repeat(10, minmax(0, 1fr)); min-height: 0; list-style: none; }
+.ask { --one: 142px; --three: 58px; --four: 54px; display: grid; grid-template-columns: var(--one) minmax(0, 1fr) var(--three) var(--four); align-items: center; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-1); }
+.ask.head { flex: none; min-height: 30px; font-size: 13px; color: var(--text-2); }
+.ask.head span:nth-child(n + 3) { text-align: right; }
+.ask .a { grid-column: 3; text-align: right; font: 700 20px var(--font-display); padding-right: 14px; }
+.ask .w { grid-column: 4; text-align: right; font-weight: 500; color: var(--text-3); }
+.ask.one .a, .ask.one .w { color: var(--cold-text); }
+.ask.one .w { font-weight: 700; }
+.ask.zero .q, .ask.zero .a, .ask.one .q { color: var(--text-2); }
+.ask.now .q { color: var(--ember-text); }
+.ask.later .q { color: var(--text-3); }
+.funnel { position: absolute; top: 0; bottom: 0; left: 142px; right: 112px; }
+.funnel canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+@media (max-width: 779px) {
+    .word { min-height: 74px; font-size: 16.5px; }
+    .scene { flex: none; aspect-ratio: 372 / 320; padding: 6px 0 8px; }
+    .play { height: 122px; gap: 8px; padding-right: 10px; } .play .hold { width: 116px; }
+    .asks { flex: none; padding-inline: 10px; }
+    .asks ol { flex: none; height: 400px; }
+    .ask { --one: 122px; --three: 46px; --four: 46px; font-size: 14px; } .ask .a { padding-right: 12px; }
+    .ask.head { font-size: 12px; }
+    .funnel { left: 122px; right: 92px; }
+}
+@media (min-width: 1700px) {
+    .ask { --one: 210px; --three: 90px; --four: 84px; font-size: 23px; } .ask .a { font-size: 30px; } .ask.head { min-height: 42px; font-size: 18px; } .funnel { left: 210px; right: 174px; }
+    .play { height: 210px; } .play .hold { width: 220px; }
+}
+
+.about ul + p { margin-top: 14px; }

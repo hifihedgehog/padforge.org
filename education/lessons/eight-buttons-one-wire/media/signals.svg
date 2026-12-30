@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 296" width="600" height="296" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Three wires over time while A and Down are pressed. The latch has one pulse at the start. Then the clock has eight pulses. At each pulse the data wire brings one bit: A 1, B 0, Select 0, Start 0, Up 0, Down 1, Left 0, Right 0.</title>
+<line x1="132" y1="74" x2="132" y2="276" stroke="#263142" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="190" y1="74" x2="190" y2="276" stroke="#263142" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="248" y1="74" x2="248" y2="276" stroke="#263142" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="306" y1="74" x2="306" y2="276" stroke="#263142" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="364" y1="74" x2="364" y2="276" stroke="#263142" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="422" y1="74" x2="422" y2="276" stroke="#263142" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="480" y1="74" x2="480" y2="276" stroke="#263142" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="538" y1="74" x2="538" y2="276" stroke="#263142" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="596" y1="74" x2="596" y2="276" stroke="#263142" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M66 46L80 46L80 12L110 12L110 46L596 46" fill="none" stroke="#7cc7ea" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M66 118L149 118L149 84L173 84L173 118L207 118L207 84L231 84L231 118L265 118L265 84L289 84L289 118L323 118L323 84L347 84L347 118L381 118L381 84L405 84L405 118L439 118L439 84L463 84L463 118L497 118L497 84L521 84L521 118L555 118L555 84L579 84L579 118L596 118" fill="none" stroke="#7cc7ea" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M132 156L190 156L190 190L248 190L248 190L306 190L306 190L364 190L364 190L422 190L422 156L480 156L480 190L538 190L538 190L596 190" fill="none" stroke="#ff6b2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="2" y="41.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">latch</text>
+<text x="2" y="113.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">clock</text>
+<text x="2" y="185.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">data</text>
+<text x="128" y="33.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">all eight buttons are copied at this moment</text>
+<text x="161" y="229.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="161" y="263.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">A</text>
+<text x="219" y="229.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="219" y="263.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">B</text>
+<text x="277" y="229.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="277" y="263.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">Select</text>
+<text x="335" y="229.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="335" y="263.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">Start</text>
+<text x="393" y="229.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="393" y="263.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">Up</text>
+<text x="451" y="229.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="451" y="263.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Down</text>
+<text x="509" y="229.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="509" y="263.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">Left</text>
+<text x="567" y="229.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="567" y="263.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">Right</text>
+</svg>

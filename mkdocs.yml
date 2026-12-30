@@ -61,6 +61,8 @@ nav:
           - Play your PC on your phone: guides/remote-play.md
           - Phone as a controller: guides/web-controller.md
           - Remote Link: guides/remote-link.md
+      - At school:
+          - PadForge in a classroom: guides/classroom.md
   - Features:
       - features/index.md
       - Remote Play: features/remote-play.md

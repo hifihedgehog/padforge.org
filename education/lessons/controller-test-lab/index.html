@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Controller Test Lab | PadForge Education</title>
+<meta name="description" content="Three controllers, three tests, and two buyers who want different things. Measure, and write the one page that both can use. A free project for grades 6-8: plan, slides, student packet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/controller-test-lab/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/controller-test-lab/">
+<meta property="og:title" content="The Controller Test Lab">
+<meta property="og:description" content="Three controllers, three tests, and two buyers who want different things. Measure, and write the one page that both can use. A free project for grades 6-8: plan, slides, student packet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/controller-test-lab/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four different game controllers stand in a row, each with a numbered paper tag on a string.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "The Controller Test Lab",
+ "description": "Three controllers, three tests, and two buyers who want different things. Measure, and write the one page that both can use.",
+ "url": "https://padforge.org/education/lessons/controller-test-lab/",
+ "image": "https://padforge.org/education/lessons/controller-test-lab/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Project",
+ "educationalLevel": "Grades 6-8",
+ "about": [
+  "Math",
+  "Engineering"
+ ],
+ "timeRequired": "PT225M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="Four different game controllers stand in a row, each with a numbered paper tag on a string." fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">The Controller Test Lab</h1>
+    <div class="ls-go">
+      <p class="t-lede">Three controllers, three tests, and two buyers who want different things. Measure, and write the one page that both can use.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/drift/#from=A">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="P3-the-controller-test-lab.zip" data-files="P3-the-controller-test-lab-slides.pptx P3-the-controller-test-lab-slides.pdf P3-the-controller-test-lab-project-plan.docx P3-the-controller-test-lab-project-plan.pdf P3-the-controller-test-lab-project-packet.docx P3-the-controller-test-lab-project-packet.pdf P3-the-controller-test-lab-answer-keys.docx P3-the-controller-test-lab-answer-keys.pdf P3-the-controller-test-lab-home-guide.docx P3-the-controller-test-lab-home-guide.pdf">Get everything<span class="ls-size">1.6 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>6-8</dd></div>
+    <div><dt>Subject</dt><dd>Math, Engineering</dd></div>
+    <div><dt>Time</dt><dd>5 periods of 45 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer or tablet with a browser for each team of four</li><li>Three game controllers for a team, or practice controllers from the labs</li><li>The project packet, one for each team, and its last page for each student</li><li>A poster that stays on the wall until <span class="nb">Day 5</span></li></ul></dd></div>
+    <div class="ls-need"><dt>One team needs</dt><dd><ul><li>One computer or tablet with a browser</li><li>Three controllers with the tags 1, 2 and 3, or practice controllers B, C <span class="nb">and D</span></li><li>One project packet, a pencil, and a pen of another color for repairs</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Each team tests three controllers. Where does the stick stop when nobody touches it, how far does it go, and how fast is a hand with it? The team writes its rule for “better” before it measures, finds out how much one hand varies by itself, and puts three claims with graphs on one page for two buyers who want different things. These links open the labs for <a href="https://padforge.org/education/labs/drift/#from=A">rest</a>, <a href="https://padforge.org/education/labs/stick/#show=tnp&amp;from=A">the rim</a> and <a href="https://padforge.org/education/labs/reaction/#groups=First,Second,Third,First+again&amp;group=Warm-up">hands</a>.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="P3-the-controller-test-lab-slides.pptx" download aria-label="Slides, PowerPoint, 0.3 MB">PowerPoint<span>0.3 MB</span></a><a href="P3-the-controller-test-lab-slides.pdf" download aria-label="Slides, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Project plan</strong><span>Day by day</span></p>
+      <p class="ls-gets"><a href="P3-the-controller-test-lab-project-plan.docx" download aria-label="Project plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="P3-the-controller-test-lab-project-plan.pdf" download aria-label="Project plan, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>One for each team</span></p>
+      <p class="ls-gets"><a href="P3-the-controller-test-lab-project-packet.docx" download aria-label="Project packet, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="P3-the-controller-test-lab-project-packet.pdf" download aria-label="Project packet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="P3-the-controller-test-lab-answer-keys.docx" download aria-label="Answer keys, Word, 68 KB">Word<span>68 KB</span></a><a href="P3-the-controller-test-lab-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="P3-the-controller-test-lab-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="P3-the-controller-test-lab-home-guide.pdf" download aria-label="Home guide, PDF, 81 KB">PDF<span>81 KB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="P3-the-controller-test-lab-project-packet.docx" download aria-label="Project packet, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="P3-the-controller-test-lab-project-packet.pdf" download aria-label="Project packet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="P3-the-controller-test-lab-answer-keys.docx" download aria-label="Answer keys, Word, 68 KB">Word<span>68 KB</span></a><a href="P3-the-controller-test-lab-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="P3-the-controller-test-lab-home.zip" data-files="P3-the-controller-test-lab-project-packet.docx P3-the-controller-test-lab-project-packet.pdf P3-the-controller-test-lab-answer-keys.docx P3-the-controller-test-lab-answer-keys.pdf P3-the-controller-test-lab-home-guide.docx P3-the-controller-test-lab-home-guide.pdf" aria-label="Everything for home, ZIP, 0.6 MB">ZIP<span>0.6 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: The Controller Test Lab"><img src="media/slide-01.webp" width="560" height="315" alt="The Controller Test Lab Four different game controllers stand in a row, each with a numbered paper tag on a string. Three controllers, three tests, and two buyers who want different things. Measure, and write the one page that both can use." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: Does a better controller make you faster?"><img src="media/slide-02.webp" width="560" height="315" alt="Does a better controller make you faster? A light comes on. You press a button." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: Which review can you check?"><img src="media/slide-03.webp" width="560" height="315" alt="Which review can you check? Review 1. Feels great in my hand. Super precise. Ten out of ten, buy it! Review 2. The stick stops close to the middle. At most 0.018 away. Measured three times." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: Who is glad about 1.23?"><img src="media/slide-04.webp" width="560" height="315" alt="Who is glad about 1.23? The plane of a stick with a dashed circle of radius 1. The rim of this controller touches the circle on the right, at the top, on the left and at the bottom, and bulges out on the diagonals. An arrow to the right reaches 1.00, an arrow on the diagonal 1.23. Beside it stand two buyers. Buyer 2 wants the same speed in every direction. Buyer 3 wants to get far into the corners of the page. A push to the right goes 1.00 far. A push on the diagonal goes 1.23 far." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: A fair test"><img src="media/slide-05.webp" width="560" height="315" alt="A fair test Only the controller changes. What stays the same? Name two things. One measurement can be luck. Do it again. The rule is written before the test." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: Check the test, then test"><img src="media/slide-06.webp" width="560" height="315" alt="Check the test, then test Test practice controller A. Do you get its numbers? Pair one tests at rest. Pair two writes and draws. Trade places for the rim. Press Clear before the next controller. QR code that opens padforge.org/education/labs/drift/#from=A. padforge.org/education. /labs/drift/#from=A." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: Why test the first one again?"><img src="media/slide-07.webp" width="560" height="315" alt="Why test the first one again? Same hand, same controller, ten more tries. Nothing has changed. Is the median the same? That gap is what one hand does by itself. Two controllers have to beat it." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: Three parts of a claim"><img src="media/slide-08.webp" width="560" height="315" alt="Three parts of a claim A claim in three parts. The number: practice controller A stops at most 0.018 from the middle. The graph: three dots at 0.015, 0.017 and 0.018 on a number line from 0 to 0.10. How sure: we are sure, because three rounds gave nearly the same. Every claim on your page needs all three." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: You are the buyer now"><img src="media/slide-09.webp" width="560" height="315" alt="You are the buyer now Swap packets. Read the page for two minutes and ask nothing. Write which controller you would take, and which number . told you. Write what you looked for and didn’t find. Repeat one number at rest or at the rim." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: The same hand, twice"><img src="media/slide-10.webp" width="560" height="315" alt="The same hand, twice A dot plot of 20 gaps between two rounds of ten tries by one simulated hand, on a line from 0 to 45 milliseconds. The gaps go from 1.5 to 39.5. A dashed line marks 7 milliseconds. 15 of the 20 dots lie to its right. A program pressed for one hand, 20 times two rounds. Nothing changed in between." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: A test without a hand"><img src="media/slide-11.webp" width="560" height="315" alt="A test without a hand A small machine holds a rod over a button of a game controller. A switch sits at the tip of the rod. The controller is joined to a computer by cable or by radio. Below runs a clock: it starts when the switch touches the button and stops when the computer sees the press. This happens hundreds of times. A machine presses hundreds of times. The clock runs from its touch until the computer sees it." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: What the machine found"><img src="media/slide-12.webp" width="560" height="315" alt="What the machine found Two box plots over a number line from 0 to 75 milliseconds. Cable, 237 controllers: from 0.2 to 32.8, box from 2.5 to 7.3, median 4.7. Bluetooth, 150 controllers: from 3.0 to 71.5, box from 11.9 to 23.0, median 16.6. The boxes don’t overlap. Each box holds the middle half of the controllers. Data: Gamepadla, December 30, 2026." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Before you go"><img src="media/slide-13.webp" width="560" height="315" alt="Before you go Somebody says: “This is the best controller there is.” What do you ask?" loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: Credits"><img src="media/slide-14.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/education. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: A browser gives each direction of a stick as a number from −1 to 1: W3C, Gamepad. The limit of buyer 2 is the dead zone that Microsoft gives for the left stick, 7,849 of 32,767, or 0.24: Getting started with XInput. New controllers read 6 to 9 percent off a perfect circle on average: Battle Beaver Customs, Circularity. A button pressed by a machine, with 237 controllers by cable and 150 by Bluetooth, and two testers 0.91 ms apart on average: Gamepadla, by John Punch, read on December 30, 2026. The plans of the machine are online. The five buyers, the practice controllers and the tries of task 5 are made up. The simulated hand is a bell curve with a longer slow side, the same one as in the lesson on reaction times." loading="lazy"></a></li>
+  </ol>
+</section>
+
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Project plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-better-for-whom">Day 1: Better for whom?<span>45 min</span></a></li>
+      <li><a href="#p-day-2-rest-and-rim">Day 2: Rest and rim<span>45 min</span></a></li>
+      <li><a href="#p-day-3-hands">Day 3: Hands<span>45 min</span></a></li>
+      <li><a href="#p-day-4-one-page">Day 4: One page<span>45 min</span></a></li>
+      <li><a href="#p-day-5-show-it-and-look-back">Day 5: Show it and look back<span>45 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-without-a-controller">Without a controller</a></li>
+      <li class="sub"><a href="#p-with-padforge-on-a-windows-pc">With PadForge on a Windows PC</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Turn what a buyer says into a rule for “better”, and plan a fair test before you measure.</li><li>Measure three controllers and describe each set of data by its middle and its spread.</li><li>Compare two sets of data and decide whether the test shows a difference.</li><li>Write one page on which every claim has a number, a graph and a reason for how sure you are.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>With real controllers: push the stick of one around its rim, let go, and collect 200 readings in the drift lab on a student device. If all are exactly 0, as on Macs and iPads, it hides small values. Take practice controllers then.</li><li>Share the project’s page. The links to the labs are at its top: <a href="https://padforge.org/education/labs/drift/#from=A">rest</a>, <a href="https://padforge.org/education/labs/stick/#show=tnp&amp;from=A">rim</a>, <a href="https://padforge.org/education/labs/reaction/#groups=First,Second,Third,First+again&amp;group=Warm-up">hands</a>.</li><li>Print the packets, and the last page once for each student.</li><li>Tie a tag with a number to each real controller. It keeps brand and owner out of the talk.</li><li>Make teams of four, and decide which two read each other’s pages on <span class="nb">Day 4.</span></li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>claim</dt><dd>A sentence that somebody else can check.</dd></div><div><dt>farthest reading</dt><dd>The one of 200 readings at rest that lies farthest from the middle, <span class="nb">(0, 0).</span></dd></div><div><dt>rim</dt><dd>As far as a stick goes. We measure how far that is in eight directions.</dd></div><div><dt>spread</dt><dd>How far apart the readings or the tries lie.</dd></div><div><dt>gap</dt><dd>How far apart two medians are.</dd></div><div><dt>overlap</dt><dd>Two groups overlap when some dots of one lie among the dots of the other.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>Ask a class which game controller is the best one, and it will argue until the bell. Ask how far from the middle a stick stops, and the class can measure. In this project a team tests three controllers and writes one page that a buyer could use.</p><p>The labs have practice controllers, so nobody needs a real one. These three are the ones to test:</p><div class="scroll wide" tabindex="0" role="region" aria-label="Table"><table style="--n:4"><thead><tr><th scope="col">Test</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><td>Rest: farthest reading in three rounds</td><td>0.018</td><td>0.076</td><td>0.199</td></tr><tr><td>Rim: how much farther the diagonals go</td><td>23%</td><td>12%</td><td>about 6%</td></tr><tr><td>Hands: median of ten made-up tries</td><td><span class="nb">247 ms</span></td><td><span class="nb">254 ms</span></td><td><span class="nb">249 ms</span></td></tr></tbody></table></div><p>No controller wins everywhere. D is worn out. Its stick stops beside the middle and trembles. Yet there is a buyer for whom D is the best of the three: the game ignores the first quarter of a push, and the buyer wants the same speed in every direction. For somebody who turns the camera very slowly, D is the worst.</p><p>The last line has the surprise. B looks <span class="nb">7 ms</span> faster than C. But the same made-up hand was <span class="nb">15 ms</span> apart when it used B twice. Real hands do the same. A difference counts only when it is larger than what changes while nothing has changed. That holds for all three tests, and it is why teams do every test more than once.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">You teach</th><th scope="col">Use</th></tr></thead><tbody><tr><td><span class="nb">Grade 6</span></td><td>All ten tasks. In <span class="nb">task 7,</span> students see from the graph whether the gap is shorter than half a box.</td></tr><tr><td><span class="nb">Grade 7</span></td><td>All ten tasks. The gap, counted in boxes, is the heart of the project.</td></tr><tr><td><span class="nb">Grade 8</span></td><td>All ten tasks. At the rim, students work out one distance on the diagonal from x and y, and the lab checks it.</td></tr></tbody></table></div>
+    </section>
+    <section id="p-day-1-better-for-whom" aria-labelledby="p-day-1-better-for-whom-h">
+      <h3 id="p-day-1-better-for-whom-h">Day 1: Better for whom? <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has two buyers, a rule for each of them and a plan for three fair tests, and you sign <span class="nb">tasks 1</span> <span class="nb">and 2.</span></p><h3><span>Guess</span> <span class="min">5 minutes</span></h3><p>Show <span class="nb">slide 2.</span></p><div class="say loud"><b>Ask</b><p>A light comes on, and you press a button. Does a better controller make you faster? Raise your hand for yes. Now for no.</p></div><div class="say"><b>Expect</b><p>Many say yes. Write both counts on the poster. It hangs there until <span class="nb">Day 5.</span></p></div><h3><span>Two reviews</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 3.</span></p><div class="say loud"><b>Ask</b><p>Which of these two reviews can you check?</p></div><div class="say"><b>Expect</b><p>The second one. It has a number, and it says how often somebody measured. Nobody can check “super precise”.</p></div><div class="say loud"><b>Say</b><p>A claim is a sentence that somebody else can check. Your page will have three of them.</p></div><h3><span>Two buyers</span> <span class="min">9 minutes</span></h3><p>Give out the packets. Read the card of buyer 1 together. Each team picks two of buyers 2 to 5. Then show <span class="nb">slide 4.</span></p><div class="say loud"><b>Ask</b><p>On this controller, a diagonal push goes 1.23 far, and a push to the right 1.00. Who is glad about that?</p></div><div class="say"><b>Expect</b><p>Buyer 3 gets closer to the corners. Buyer 2 would run faster on the diagonal and doesn’t want that. The same number is good for one and bad for the other.</p></div><div class="say"><b>Look for</b><p>“1.23 what?” A full push to the right is 1, and every other distance is compared with it.</p></div><h3><span>The rule comes first</span> <span class="min">11 minutes</span></h3><p>Teams write a rule for each of their buyers. The line for buyer 1 is filled in as an example.</p><div class="say loud"><b>Say</b><p>Write the rule before you measure. Afterward it is too easy to bend it until your favorite wins.</p></div><div class="say"><b>Look for</b><p>“Better means more precise.” Ask which number would show that, and whether it should be large or small.</p></div><div class="say"><b>Look for</b><p>Cards with a limit. Buyers 2 and 4 name one, 0.24 and 0.10. A controller that rests farther out than that would move by itself.</p></div><p>Sign <span class="nb">task 1.</span></p><h3><span>A fair test</span> <span class="min">12 minutes</span></h3><p>Show <span class="nb">slide 5.</span> Teams do <span class="nb">task 2.</span></p><div class="say loud"><b>Ask</b><p>Why is one measurement not enough?</p></div><div class="say"><b>Expect</b><p>One try can be luck. Whoever measures once can’t know how much the number changes by itself.</p></div><div class="say"><b>Look for</b><p>Plans that say “the same everything”. Ask for two things by name: the same stick, the same finger, the same computer.</p></div><p>Sign <span class="nb">task 2.</span></p>
+    </section>
+    <section id="p-day-2-rest-and-rim" aria-labelledby="p-day-2-rest-and-rim-h">
+      <h3 id="p-day-2-rest-and-rim-h">Day 2: Rest and rim <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has two full tables and two graphs, and you sign <span class="nb">tasks 3</span> <span class="nb">and 4.</span></p><h3><span>Check the test</span> <span class="min">8 minutes</span></h3><p>Show <span class="nb">slide 6.</span> Teams open the drift lab and test practice controller A, whose numbers stand in the packet. A team that gets other numbers finds its slip now and not on <span class="nb">Day 4.</span></p><div class="say loud"><b>Say</b><p>Check the test before you trust it.</p></div><div class="say"><b>Look for</b><p>No push between two rounds, or another controller in the menu. Clear starts over.</p></div><div class="say loud"><b>Ask</b><p>What do the offset and the spread tell you?</p></div><div class="say"><b>Expect</b><p>The offset is how far beside the middle the stick stops. The spread is how much it trembles there.</p></div><h3><span>Two pairs, two tests</span> <span class="min">22 minutes</span></h3><p>Pair one tests all three controllers at rest and calls out the numbers. Pair two writes them into <span class="nb">task 3</span> and puts the dots into graph 1 of the page, which is <span class="nb">task 8.</span> After <span class="nb">11 minutes</span> the pairs trade places for the rim, <span class="nb">task 4</span> and graph 2. A team with two devices does both tests at the same time.</p><p>With real controllers, connect one at a time, so that the menu shows only one real name. A cable is quicker than pairing. At the rim, students hold the stick and press the lowest of the four buttons to save the point. New controllers read 6 to <span class="nb">9 percent</span> off a perfect circle on average, so expect small differences.</p><div class="say"><b>Look for</b><p>A distance of 1.41 at the rim. Somebody dragged the orange point and not the stick.</p></div><div class="say"><b>Look for</b><p>Less than <span class="nb">20 percent</span> for B. Somebody left out Let go, and the push missed the diagonal.</p></div><div class="say"><b>Look for</b><p>A real stick that reads exactly 0 in all 200 readings. The team pushes it once around its rim and collects again. If it stays at 0, this computer hides small values. The team takes another device or the practice controllers.</p></div><div class="say"><b>Look for</b><p>Teams that write down only their best round. All rounds count.</p></div><h3><span>Two graphs</span> <span class="min">9 minutes</span></h3><p>Each pair checks the other pair’s dots against the table.</p><div class="say loud"><b>Ask</b><p>Which controller has the three dots at rest that lie farthest apart?</p></div><div class="say"><b>Expect</b><p>D, from 0.136 to 0.199. After each push its stick stops somewhere else. Whoever measured once would have missed that.</p></div><h3><span>What we know already</span> <span class="min">4 minutes</span></h3><p>Buyers 2, 3 and 4 need only these two tests. Each team has at least one of them and writes a first answer in pencil. Sign <span class="nb">tasks 3</span> <span class="nb">and 4.</span></p>
+    </section>
+    <section id="p-day-3-hands" aria-labelledby="p-day-3-hands-h">
+      <h3 id="p-day-3-hands-h">Day 3: Hands <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has five numbers for four sets of tries, the third graph and a decision in words, and you sign <span class="nb">tasks 5</span> <span class="nb">to 7.</span></p><h3><span>The first one again</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 7.</span></p><div class="say loud"><b>Ask</b><p>The tester makes ten tries with each of three controllers. Then ten more with the first one. Why?</p></div><div class="say"><b>Expect</b><p>It shows how much the numbers change while nothing has changed. If the tester gets better with practice, or tired, it shows that too.</p></div><h3><span>Tries</span> <span class="min">15 minutes</span></h3><p>Teams with real controllers do <span class="nb">task 5</span> first. That is 40 tries by one tester, about <span class="nb">8 minutes</span> with the changes, and this tester is hand 1 of <span class="nb">task 6.</span> Teams with practice controllers start with <span class="nb">task 6,</span> because the packet has the tries for <span class="nb">task 5.</span> A hand takes about <span class="nb">2 minutes</span> in <span class="nb">task 6.</span> Two to four hands are enough.</p><p>The tester is a volunteer. Nobody is graded for being fast, and the packet says “our tester” and no name.</p><div class="say"><b>Look for</b><p>A tester who changes the finger, or leans back for the last set. Only the controller may change.</p></div><h3><span>Four boxes</span> <span class="min">12 minutes</span></h3><p>Teams with real controllers read the five numbers in Compare. The others find them in the made-up tries, which stand in order. Each student takes one row. Then the four boxes go into <span class="nb">graph 3.</span></p><div class="say"><b>Look for</b><p>Students who see only the gap between two medians. Let them lay a pencil along the gap, and then along the longer box.</p></div><h3><span>Do they differ?</span> <span class="min">10 minutes</span></h3><p>Teams do <span class="nb">task 7.</span></p><div class="say loud"><b>Ask</b><p>Somebody says: “C is <span class="nb">7 milliseconds</span> slower than B, so don’t buy C.” What do you answer?</p></div><div class="say"><b>Expect</b><p>The same hand was <span class="nb">15 milliseconds</span> apart with one and the same controller.</p></div><div class="say loud"><b>Say</b><p>“The test shows no difference” doesn’t mean that they are equal. A small difference can hide in ten tries.</p></div><p>A controller may stand out by more than a box. Then believe it, and test it once more with another hand. A button that has to go farther takes time, and a wireless link can too. Sign <span class="nb">tasks 5</span> <span class="nb">to 7.</span></p>
+    </section>
+    <section id="p-day-4-one-page" aria-labelledby="p-day-4-one-page-h">
+      <h3 id="p-day-4-one-page-h">Day 4: One page <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a page with two answers and three claims, and another team has tried it. You sign <span class="nb">task 8.</span></p><h3><span>Three parts of a claim</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 8</span> and read the three parts aloud.</p><div class="say loud"><b>Ask</b><p>Cover the last part. What does the buyer no longer know?</p></div><div class="say"><b>Expect</b><p>Whether the number would come out the same tomorrow.</p></div><h3><span>Write the page</span> <span class="min">18 minutes</span></h3><p>The graphs are there. Each student drafts one part on scrap paper, an answer for a buyer or a claim for a graph. The team reads all parts aloud before they go onto the page.</p><div class="say loud"><b>Say</b><p>Start with “We are sure, because in all three rounds”, or with “We can’t tell them apart, because”.</p></div><div class="say"><b>Look for</b><p>“We are <span class="nb">100 percent</span> sure.” Ask how many controllers of each kind they tested, and how many hands.</p></div><h3><span>A reader tries it</span> <span class="min">15 minutes</span></h3><p>Show <span class="nb">slide 9.</span> Two teams swap packets, and their real controllers too. The readers are the buyers now. They read for two minutes, ask nothing, and write into the first table of <span class="nb">task 9.</span> Then they repeat one number of the test at rest or at the rim, with the same controller.</p><div class="say loud"><b>Ask</b><p>The new number lies outside your three rounds. Was somebody wrong?</p></div><div class="say"><b>Expect</b><p>No. Three rounds have not shown everything. The page gets the new number too.</p></div><h3><span>Give it back</span> <span class="min">4 minutes</span></h3><p>Each reader says one thing that was easy to find and one that was missing. The teams plan their repairs.</p>
+    </section>
+    <section id="p-day-5-show-it-and-look-back" aria-labelledby="p-day-5-show-it-and-look-back-h">
+      <h3 id="p-day-5-show-it-and-look-back-h">Day 5: Show it and look back <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a repaired page on the wall, and each student has written <span class="nb">task 10</span> alone.</p><h3><span>Repair</span> <span class="min">8 minutes</span></h3><p>Teams repair the page with a pen of another color and fill in the last table of <span class="nb">task 9.</span> The same readers look once more: do they find now what was missing? Sign <span class="nb">task 9.</span></p><h3><span>Pages on the wall</span> <span class="min">12 minutes</span></h3><p>Hang up the packets, open at the page. Each student picks one buyer and reads what the pages tell this buyer.</p><div class="say loud"><b>Ask</b><p>Do two pages give the same buyer different answers? Where does that come from?</p></div><div class="say"><b>Expect</b><p>Other controllers, another rule, or another way to measure. No page wins. Each one is measured by its buyer.</p></div><h3><span>Back to the guess</span> <span class="min">6 minutes</span></h3><p>Teams take their packets back. Draw a line from 0 to <span class="nb">60 milliseconds</span> on the poster, under the counts of <span class="nb">Day 1.</span> Each hand of <span class="nb">task 6</span> gets a dot at its gap. Mark <span class="nb">7 milliseconds,</span> the gap between B and C. A class with real controllers adds a second line, where each team puts the gap between First and Second.</p><div class="say loud"><b>Ask</b><p>How many hands have a gap of 7 or more, although nothing had changed?</p></div><div class="say"><b>Expect</b><p>Most of them. Show <span class="nb">slide 10:</span> in 20 simulated pairs it <span class="nb">was 15.</span></p></div><figure><div class="scroll broad"><img src="media/gaps.svg" width="600" height="214" alt="A dot plot of 20 gaps between two rounds of ten tries by one simulated hand, on a line from 0 to 45 milliseconds. The gaps go from 1.5 to 39.5. A dashed line marks 7 milliseconds. 15 of the 20 dots lie to its right." loading="lazy"></div><figcaption><span class="nb">Slide 10.</span> One simulated hand, 20 pairs of rounds. In the long run the two medians are <span class="nb">16 ms</span> apart on average, and in 73 of 100 pairs <span class="nb">7 ms</span> or more.</figcaption></figure><h3><span>A test without a hand</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 11.</span> John Punch tests controllers for a website, Gamepadla. A small machine presses the button there, hundreds of times for one test.</p><div class="say loud"><b>Ask</b><p>A machine presses. What is no longer in the number?</p></div><div class="say"><b>Expect</b><p>The eye, the thinking and the finger. What is left belongs to the controller and to its cable or radio.</p></div><p>Show <span class="nb">slide 12,</span> and let the class read the two box plots.</p><div class="say loud"><b>Ask</b><p>Where does the middle half of the controllers lie, by cable and by Bluetooth?</p></div><div class="say"><b>Expect</b><p>By cable from 2.5 to <span class="nb">7.3 milliseconds,</span> by Bluetooth from 11.9 to 23. The boxes don’t overlap.</p></div><div class="say loud"><b>Ask</b><p>Two people tested the same controllers there, and on average their numbers were <span class="nb">0.9 milliseconds</span> apart. Controller X has 3.1 and Y has 3.6. Which one is faster?</p></div><div class="say"><b>Expect</b><p>Nobody can tell. Two tests of one controller differ by more than that. It is the rule of <span class="nb">Day 3</span> once more.</p></div><div class="say loud"><b>Ask</b><p>So does a better controller make you faster?</p></div><div class="say"><b>Expect</b><p>Our tests don’t show it. A machine finds a difference of a few milliseconds. One hand changes by 16 from round to round, and ten tries can’t see it. Look at the counts of <span class="nb">Day 1</span> again.</p></div><figure><div class="scroll broad"><img src="media/kinds.svg" width="600" height="241" alt="Two box plots over a number line from 0 to 75 milliseconds. Cable, 237 controllers: from 0.2 to 32.8, box from 2.5 to 7.3, median 4.7. Bluetooth, 150 controllers: from 3.0 to 71.5, box from 11.9 to 23.0, median 16.6. The boxes don&#x27;t overlap." loading="lazy"></div><figcaption><span class="nb">Slide 12.</span> Each box holds the middle half of the controllers. Read at Gamepadla on December 30, 2026.</figcaption></figure><h3><span>Your own answer</span> <span class="min">11 minutes</span></h3><p>Show <span class="nb">slide 13.</span> Each student does <span class="nb">task 10</span> alone, on a copy of the last page. Collect everything and score it with the rubric, which the teams have had since <span class="nb">Day 1.</span></p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>With four days, leave out <span class="nb">Day 5.</span> The question of <span class="nb">Day 1</span> comes back in place of “Give it back”, <span class="nb">task 10</span> is homework, and the rubric counts no repairs. With three days, do <span class="nb">Days 1,</span> 2 and 4 with buyers 2, 3 and 4. The page then has two claims, <span class="nb">tasks 5</span> to 7 fall away, and <span class="nb">lines 2</span> and 3 of the rubric count two tests and two claims.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“This controller is the best.” For whom? Send them back to the card.</li><li>“247 is less than 254, so B is faster.” Ask how far apart the same hand was with one controller.</li><li>“Our test failed, it shows no difference.” It has shown that one hand changes more than these controllers differ. Buyer 5 can take the one that costs less.</li><li>“Controller 2 is bad, so its brand is bad.” A tag stands for one controller. Another one from the same box may rest somewhere else.</li><li>They read 0.018 as more than 0.1, because 18 is more than 1. Write both with three digits: 0.018 and 0.100.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English get the six words on the wall, each beside the graph that it belongs to. They say a claim to a partner before they write it. Sentence starters: “Buyer ___ needs a stick that ___.” “The dots don’t overlap, so ___.” “The gap is shorter than half a box, so ___.”</p><p>Students with an IEP or a 504 plan can have the cards read aloud, test two controllers in place of three, say the claims while a partner writes, and hand in <span class="nb">tasks 1,</span> 3, 4 and 8 in place of all ten. In the labs, Copy takes the numbers into a spreadsheet, so nobody has to write them by hand.</p><p>Nobody has to press fast. One hand of the team is enough for <span class="nb">task 6,</span> and any key, button, click or tap counts. The labs work with the keyboard alone: on the drawn stick, the arrow keys push and Home lets go. The Light button at the top gives dark type on a light ground.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>How many tries does it take until the two medians of one hand lie half as far apart? Guess, then try it with the space bar. Four times as many: with ten tries they are <span class="nb">16 ms</span> apart on average, with forty tries <span class="nb">8 ms.</span></p><p>A second one: would ten tries find a controller that is truly <span class="nb">10 ms</span> slower? Hardly ever. In 100 simulated tests the gap was longer than a box about <span class="nb">2 times,</span> and about <span class="nb">30 times</span> the slower controller even had the smaller median.</p>
+    </section>
+    <section id="p-without-a-controller" aria-labelledby="p-without-a-controller-h">
+      <h3 id="p-without-a-controller-h">Without a controller</h3>
+      <p>Teams take practice controllers B, C and D from the menu of the drift lab and the stick lab. Nobody can hold those, so <span class="nb">task 5</span> has made-up tries for them. How much a real hand varies, teams find out with the space bar in <span class="nb">task 6.</span></p>
+    </section>
+    <section id="p-with-padforge-on-a-windows-pc" aria-labelledby="p-with-padforge-on-a-windows-pc-h">
+      <h3 id="p-with-padforge-on-a-windows-pc-h">With PadForge on a Windows PC</h3>
+      <p>PadForge can repair a stick, and these tests show what the repair has done. Under Sticks &amp; Triggers, Calibrate Center measures where the stick rests and subtracts it from then on. Calibrate Boundary measures the rim and maps it onto a circle.</p><p>The browser then sees two controllers, the real one and PadForge’s virtual one. A team can test both on the same day, at rest and at the rim, and put them on its page as two controllers. The <a href="https://padforge.org/education/setup/">setup page</a> says what gets installed and who has to approve it.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 11-14, 225 minutes, about 90 of them on a screen. Counts as Math.</p>
+    <p class="ls-gets"><a href="P3-the-controller-test-lab-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="P3-the-controller-test-lab-home-guide.pdf" download aria-label="Home guide, PDF, 81 KB">PDF<span>81 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child tests three game controllers and writes one page that tells two buyers which one to take. The controllers are practice controllers on the screen, so you need none of your own. It takes five days of <span class="nb">45 minutes.</span> Do <span class="nb">Days 1</span> to 3 in one week and <span class="nb">Days 4</span> and 5 in the next.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer, tablet or phone with a browser. Three real controllers work too.</li><li>The project packet, printed once, and the answer key for you, with the numbers of every test. The codes in <span class="nb">task 2</span> open the three labs. Where the packet speaks of a team, your child is the team. You are the readers.</li><li>A pencil, and a pen of another color for repairs.</li></ul>
+    </section>
+    <section id="h-day-1-two-buyers" aria-labelledby="h-day-1-two-buyers-h">
+      <h3 id="h-day-1-two-buyers-h">Day 1: Two buyers <span class="min">45 minutes</span></h3>
+      <div class="say loud"><b>Ask</b><p>A light comes on, and you press a button. Does a better controller make you faster?</p></div><div class="say"><b>Expect</b><p>Write the answer down. On <span class="nb">Day 5</span> it comes back.</p></div><p>Read the five cards in the packet together. Buyer 1 is the example. Your child picks two others and does <span class="nb">tasks 1</span> and 2. The rule for “better” has to stand on paper before the first test, because later it is easy to bend. If your child writes “more precise”, ask which number would show that.</p>
+    </section>
+    <section id="h-day-2-rest-and-rim" aria-labelledby="h-day-2-rest-and-rim-h">
+      <h3 id="h-day-2-rest-and-rim-h">Day 2: Rest and rim <span class="min">45 minutes</span></h3>
+      <p>Your child opens the drift lab and starts with practice controller A. Its numbers are in the packet, so you both see whether the test is done right. Then come B, C and D. In the stick lab, your child drags the stick of the drawn controller, not the orange point, and presses Let go after each Save. Then the dots go into graphs 1 and 2 of the page, which is <span class="nb">task 8.</span></p><p>If both buyers are from 2, 3 and 4, you can leave out <span class="nb">Day 3.</span> They need only these two tests. A page with two answers and two claims is a finished piece of work.</p>
+    </section>
+    <section id="h-day-3-two-hands" aria-labelledby="h-day-3-two-hands-h">
+      <h3 id="h-day-3-two-hands-h">Day 3: Two hands <span class="min">45 minutes</span></h3>
+      <p>Nobody can hold a practice controller, so the packet has made-up tries for B, C and D <span class="nb">(task 5).</span> For <span class="nb">task 6</span> your child makes ten tries with the space bar or a tap, and then ten more. You do the same, and that makes two hands. Then comes <span class="nb">task 7.</span></p><div class="say loud"><b>Ask</b><p>Nothing changed between the two rounds. Why are the medians not the same?</p></div><div class="say"><b>Expect</b><p>A hand varies by itself. A gap of <span class="nb">15 ms</span> is nothing special. So the <span class="nb">7 ms</span> between B and C show no difference.</p></div>
+    </section>
+    <section id="h-day-4-the-page-and-its-reader" aria-labelledby="h-day-4-the-page-and-its-reader-h">
+      <h3 id="h-day-4-the-page-and-its-reader-h">Day 4: The page and its reader <span class="min">45 minutes</span></h3>
+      <p>Your child writes the page. Then you are the buyer. Read it for two minutes and ask nothing. In <span class="nb">task 9,</span> write down which controller you would take, which number told you, and what you looked for and didn’t find. Then repeat one number in the lab. You test the page and not your child, so say plainly what is missing.</p>
+    </section>
+    <section id="h-day-5-repair-and-answer" aria-labelledby="h-day-5-repair-and-answer-h">
+      <h3 id="h-day-5-repair-and-answer-h">Day 5: Repair and answer <span class="min">45 minutes</span></h3>
+      <p>Your child repairs the page, and you read it once more. Go back to the guess from <span class="nb">Day 1.</span> The tests show no difference between B, C and D for a hand. Between real controllers, a machine that presses the button does find differences. On the website Gamepadla, half of 237 controllers needed less than <span class="nb">5 ms</span> by cable, and half of 150 less than 17 by Bluetooth. Then your child writes <span class="nb">task 10</span> and shows the page to somebody who hasn’t seen it. Score the packet together with the rubric. The answer key has a finished example with 36 of <span class="nb">40 points</span> and the reasons.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 9 or 10: <span class="nb">Day 2</span> with controllers B and D and buyer 1. One graph and one sentence with a number.</li><li>Age 15 and up: Your child makes ten pairs of rounds with the space bar during the week and draws the ten gaps as a dot plot. How many are <span class="nb">7 ms</span> or more?</li><li>Two children: Each writes a page for other buyers, and they read for each other.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Your child wrote a rule and a test plan before measuring, collected and graphed three sets of data, compared two of them by median, spread and overlap, and reported on one page how sure the results are. Keep the packet and the page.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>Standards for Technological and Engineering Literacy</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw10"><span>Virginia</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]),.ls-tables:has(#fw10:checked) [data-fw]:not([data-fw="10"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, English language arts</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/ELA_Standards1.pdf#page=64"><span class="nb">WHST.6-8.1</span></a></td><td role="cell">Write an argument in a school subject, with claims, data and a conclusion</td><td role="cell">Part</td><td role="cell">Each student says which controller a buyer should take, with two numbers (task 10). An opposing claim and a formal style are not asked for.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="1">
+      <h3 id="g2">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=6">MP3</a></td><td role="cell">Build an argument from evidence, and weigh other people’s arguments</td><td role="cell">Full</td><td role="cell">Teams back three claims with a number, a graph and how sure they are, and repeat a number from another team’s page (tasks 8 and 9).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=45">6.SP.A.3</a></td><td role="cell">Tell a number that sums up the middle of a data set from a number that sums up how much the values vary</td><td role="cell">Full</td><td role="cell">Teams take the median for the middle of ten tries and the box for their spread, and compare two controllers with both (tasks 5 and 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=45">6.SP.B.4</a></td><td role="cell">Draw number data in several ways: as dots over a number line, as a histogram and as a box plot</td><td role="cell">Part</td><td role="cell">Teams put the rounds at rest and the pushes at the rim on number lines as dots, and draw four box plots of ten tries (task 8). They draw no histogram.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=48">7.RP.A.3</a></td><td role="cell">Solve ratio and percent problems in several steps, such as a percent increase</td><td role="cell">Part</td><td role="cell">Teams work out how many percent farther the diagonals go than the straight pushes (task 4). Other percent problems are not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=50">7.SP.B.3</a></td><td role="cell">Judge how much two sets of data overlap, and state the gap between their centers in units of their spread</td><td role="cell">Full</td><td role="cell">Teams count the gap between two medians in boxes, say how much the tries overlap, and decide whether the controllers differ (task 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=56">8.G.B.8</a></td><td role="cell">Find how far apart two points on a coordinate grid are with the Pythagorean Theorem</td><td role="cell">Part</td><td role="cell">In grade 8, students work out from x and y how far one diagonal push goes, and check it with the lab (task 4). One of the two points is always (0, 0).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g3">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/ms-ets1-1-engineering-design"><span class="nb">MS-ETS1-1</span></a></td><td role="cell">State the goals and limits of a design problem exactly enough to succeed, with the science and the effects on people and nature in mind</td><td role="cell">Part</td><td role="cell">Teams turn what two buyers say into a number, a direction and a limit before they measure (task 1). The science behind it and effects on nature are not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/ms-ets1-2-engineering-design"><span class="nb">MS-ETS1-2</span></a></td><td role="cell">Judge rival designs with an orderly method against the goals and limits</td><td role="cell">Full</td><td role="cell">Teams judge three controllers with the same three tests, by the rules that they wrote for two buyers, limits included (tasks 1 to 8).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=9">SEP Analyzing and Interpreting Data <span class="nb">(6-8)</span></a></td><td role="cell">Describe data with statistics such as the mean, the median and the variability</td><td role="cell">Full</td><td role="cell">Teams use means, percents, medians and boxes, and compare the gap between two controllers with that of one hand (tasks 3 to 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=13">SEP Engaging in Argument from Evidence <span class="nb">(6-8)</span></a></td><td role="cell">Argue from test data whether a device does what it has to do</td><td role="cell">Full</td><td role="cell">Teams name the controller that meets a buyer’s rule, with a number and a graph (task 8). Each student does so alone in task 10.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=15">SEP Obtaining, Evaluating, and Communicating Information <span class="nb">(6-8)</span></a></td><td role="cell">Tell others about a tool or a process in writing or in a talk</td><td role="cell">Full</td><td role="cell">Teams report on one page with two answers, three claims and three graphs, let readers try it, and repair what the readers didn’t find (tasks 8 and 9).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=7">SEP Planning and Carrying Out Investigations <span class="nb">(6-8)</span></a></td><td role="cell">Run an investigation, or improve its plan, so that the data can answer the question</td><td role="cell">Full</td><td role="cell">Teams write what they measure, what stays the same and how often, then run three tests with repeats, the last one with the same controller twice (tasks 2 to 6).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=15"><span class="nb">2-DA-08</span></a></td><td role="cell">Gather data with a digital tool and change it into a cleaner, more useful form</td><td role="cell">Full</td><td role="cell">Teams collect readings, distances and times with three labs and turn them into means, percents and medians (tasks 3 to 7).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.5.b</a></td><td role="cell">Gather data, study it with digital tools and show it in ways that help decide</td><td role="cell">Full</td><td role="cell">Teams collect data with three labs, show them as dots and box plots, and decide with them which controller each buyer gets (tasks 3 to 8).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.6.d</a></td><td role="cell">Fit the message and its form to the people who will get it</td><td role="cell">Full</td><td role="cell">Teams write one page for two buyers who read nothing else, see what readers don’t find on it, and repair it (tasks 8 and 9).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.7.c</a></td><td role="cell">Do a fair share in a team where people have different roles</td><td role="cell">Full</td><td role="cell">One pair measures while the other writes and draws, and then they trade places. Each student drafts one part of the page.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">Standards for Technological and Engineering Literacy</h3>
+      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7U</span></a></td><td role="cell">Judge the strong and weak points of different designs</td><td role="cell">Full</td><td role="cell">Teams find in three tests what each controller does well and badly, and say for which buyer it counts (tasks 3 to 8).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-8L</span></a></td><td role="cell">Judge how accurate a measurement is</td><td role="cell">Full</td><td role="cell">Teams repeat every test and say for each of three claims how sure they are and why (tasks 3 to 8).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-8M</span></a></td><td role="cell">Measure how an everyday product performs</td><td role="cell">Full</td><td role="cell">Teams measure how three controllers rest, how far their sticks go, and how fast a hand presses (tasks 3 to 6).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">California: Next Generation Science Standards</h3>
+<p class="fine">2013, in force in 2026-27</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/pl/documents/preferredintegratedgr8.pdf"><span class="nb">MS-ETS1-2</span></a></td><td role="cell">Judge competing designs with a fair, organized method</td><td role="cell">Full</td><td role="cell">Teams judge three controllers with the same three tests, by the rules that they wrote for two buyers, limits included (tasks 1 to 8).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">Florida: B.E.S.T. Mathematics</h3>
+<p class="fine">Florida’s B.E.S.T. Standards for Mathematics, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/15453">MA.6.DP.1.5</a></td><td role="cell">Make box plots and histograms for real data</td><td role="cell">Part</td><td role="cell">Teams draw four box plots of ten tries each (task 8). They draw no histogram.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/15481">MA.7.DP.1.2</a></td><td role="cell">Compare two sets of data with measures of center and variability</td><td role="cell">Full</td><td role="cell">Teams compare two controllers by their medians and their boxes, state the gap in boxes, and say whether the test shows a difference (task 7).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g9">Florida: NGSSS Science</h3>
+<p class="fine">Next Generation Sunshine State Standards for Science (2008, 2016 rule text), taught in 2026-27. The B.E.S.T. science standards approved in December 2026 enter classrooms from 2028-29, with full use in 2029-30.</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/1748">SC.6.N.1.1</a></td><td role="cell">Plan and carry out an investigation, organize and interpret data, and defend a conclusion</td><td role="cell">Part</td><td role="cell">Teams plan three tests, keep the data in tables and graphs, and defend an answer (tasks 2 to 10). They look up no reference material.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/1781">SC.7.N.1.1</a></td><td role="cell">Plan and carry out an investigation, organize and interpret data, and defend a conclusion</td><td role="cell">Part</td><td role="cell">Teams plan three tests, keep the data in tables and graphs, and defend an answer (tasks 2 to 10). They look up no reference material.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/1816">SC.8.N.1.1</a></td><td role="cell">Plan and carry out an investigation, organize and interpret data, and defend a conclusion</td><td role="cell">Part</td><td role="cell">Teams plan three tests, keep the data in tables and graphs, and defend an answer (tasks 2 to 10). They look up no reference material.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g10">New York: Next Generation Mathematics</h3>
+<p class="fine">2017, updated June 2019, in force in 2026-27</p>      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/nys-next-generation-mathematics-p-12-standards.pdf"><span class="nb">NY-6.SP.3</span></a></td><td role="cell">Know what a measure of center tells and what a measure of variation tells</td><td role="cell">Full</td><td role="cell">Teams take the median for the middle of ten tries and the box for their spread, and compare two controllers with both (tasks 5 and 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/nys-next-generation-mathematics-p-12-standards.pdf"><span class="nb">NY-7.SP.1</span></a></td><td role="cell">Make and read box plots, find the interquartile range and check for outliers</td><td role="cell">Part</td><td role="cell">Teams find the five numbers and the length of the box for four sets of tries and draw the box plots (tasks 5 and 8). They check no outliers.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/nys-next-generation-mathematics-p-12-standards.pdf"><span class="nb">NY-7.SP.4</span></a></td><td role="cell">Use center and variability to compare two groups of data</td><td role="cell">Part</td><td role="cell">Teams say with the medians and boxes of ten tries what the test shows about two controllers (task 7). The tries are not random samples.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g11">New York: P-12 Science</h3>
+<p class="fine">2016, in force in 2026-27</p>      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/p-12-science-learning-standards.pdf"><span class="nb">MS-ETS1-2</span></a></td><td role="cell">Judge competing designs with a fair, organized method</td><td role="cell">Full</td><td role="cell">Teams judge three controllers with the same three tests, by the rules that they wrote for two buyers, limits included (tasks 1 to 8).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g12">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g12">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111b.pdf#page=4">§111.26(b)(12)(C)</a></td><td role="cell">Sum up number data with measures of center and spread, and use them to describe the data</td><td role="cell">Part</td><td role="cell">Teams find medians and box lengths and describe with them how wide the tries spread (tasks 5 and 7). Range and shape are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112b.pdf#page=3">§112.26(b)(1)(B)</a></td><td role="cell">Plan and carry out investigations, and design solutions with engineering practices</td><td role="cell">Part</td><td role="cell">Teams plan three fair tests of three controllers and run them with repeats (tasks 2 to 6). The part met is the investigation. They design no solution.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111b.pdf#page=8">§111.27(b)(12)(A)</a></td><td role="cell">Compare two groups of number data with dot plots or box plots by shape, center and spread</td><td role="cell">Part</td><td role="cell">Teams compare the box plots of two controllers by median, length of the box and overlap (tasks 7 and 8). Shape is not compared.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112b.pdf#page=7">§112.27(b)(1)(B)</a></td><td role="cell">Plan and carry out investigations, and design solutions with engineering practices</td><td role="cell">Part</td><td role="cell">Teams plan three fair tests of three controllers and run them with repeats (tasks 2 to 6). The part met is the investigation. They design no solution.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112b.pdf#page=12">§112.28(b)(1)(B)</a></td><td role="cell">Plan and carry out investigations, and design solutions with engineering practices</td><td role="cell">Part</td><td role="cell">Teams plan three fair tests of three controllers and run them with repeats (tasks 2 to 6). The part met is the investigation. They design no solution.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g13">Virginia: Standards of Learning, Mathematics</h3>
+<p class="fine">2023, fully in force since 2024-25</p>      <table role="table" aria-labelledby="g13">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/standards-of-learning/2023-mathematics-sol">8.PS.2</a></td><td role="cell">Work through the data cycle with boxplots</td><td role="cell">Part</td><td role="cell">Teams ask which controller suits a buyer, draw box plots of ten tries each, compare two of them and report what they show (tasks 1 and 5 to 8). Sampling bias is not covered.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g14">Virginia: Standards of Learning, Science</h3>
+<p class="fine">2018, still in force. The 2025 addition covers eleven other high school courses</p>      <table role="table" aria-labelledby="g14">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/science/standards-of-learning">6.1</a></td><td role="cell">Ask, test, measure, explain and design the way scientists and engineers do</td><td role="cell">Part</td><td role="cell">Teams plan fair tests and graph the data (tasks 2 to 8). They write no hypothesis.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>A browser gives each direction of a stick as a number from −1 to 1: <a href="https://w3c.github.io/gamepad/">W3C, Gamepad</a>.</li><li>The limit of buyer 2 is the dead zone that Microsoft gives for the left stick, 7,849 of 32,767, or 0.24: <a href="https://learn.microsoft.com/en-us/windows/win32/xinput/getting-started-with-xinput">Getting started with XInput</a>.</li><li>New controllers read 6 to <span class="nb">9 percent</span> off a perfect circle on average: <a href="https://battlebeavercustoms.com/pages/circularity">Battle Beaver Customs, Circularity</a>.</li><li>A button pressed by a machine, with 237 controllers by cable and 150 by Bluetooth, and two testers <span class="nb">0.91 ms</span> apart on average: <a href="https://gamepadla.com/">Gamepadla, by John Punch</a>, read on December 30, 2026. The plans of the machine are <a href="https://github.com/cakama3a/Prometheus82">online</a>.</li><li>The five buyers, the practice controllers and the tries of <span class="nb">task 5</span> are made up. The simulated hand is a bell curve with a longer slow side, the same one as in the lesson on reaction times.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>ISTE Standards © 2024 4.02, ISTE (International Society for Technology in Education), iste.org. All rights reserved.</p><p>International Technology and Engineering Educators Association. (2020). Standards for technological and engineering literacy: The role of technology and engineering in STEM education. www.iteea.org/STEL.aspx</p><p>Windows is a trademark of Microsoft.</p><p>iPad and iPhone are trademarks of Apple Inc.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Press, Many Clicks | PadForge Education</title>
+<meta name="description" content="A button bounces for a few thousandths of a second, and a program has to know how long to wait. A free lesson for grades 9-12: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/one-press-many-clicks/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/one-press-many-clicks/">
+<meta property="og:title" content="One Press, Many Clicks">
+<meta property="og:description" content="A button bounces for a few thousandths of a second, and a program has to know how long to wait. A free lesson for grades 9-12: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/one-press-many-clicks/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One steel ball, shown many times over a copper plate. It falls, bounces in smaller and smaller arcs and comes to rest, and there it glows">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "One Press, Many Clicks",
+ "description": "A button bounces for a few thousandths of a second, and a program has to know how long to wait.",
+ "url": "https://padforge.org/education/lessons/one-press-many-clicks/",
+ "image": "https://padforge.org/education/lessons/one-press-many-clicks/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 9-12",
+ "about": [
+  "Computer science",
+  "Engineering",
+  "Mathematics"
+ ],
+ "timeRequired": "PT90M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/embedded/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/embedded/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/embedded/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="One steel ball, shown many times over a copper plate. It falls, bounces in smaller and smaller arcs and comes to rest, and there it glows" fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/embedded/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">One Press, Many Clicks</h1>
+    <div class="ls-go">
+      <p class="t-lede">A button bounces for a few thousandths of a second, and a program has to know how long to wait.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/bounce/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="B04-one-press-many-clicks.zip" data-files="B04-one-press-many-clicks-slides.pptx B04-one-press-many-clicks-slides.pdf B04-one-press-many-clicks-lesson-plan.docx B04-one-press-many-clicks-lesson-plan.pdf B04-one-press-many-clicks-student-sheet.docx B04-one-press-many-clicks-student-sheet.pdf B04-one-press-many-clicks-quiz.docx B04-one-press-many-clicks-quiz.pdf B04-one-press-many-clicks-answer-keys.docx B04-one-press-many-clicks-answer-keys.pdf B04-one-press-many-clicks-home-guide.docx B04-one-press-many-clicks-home-guide.pdf">Get everything<span class="ls-size">1.9 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>9-12</dd></div>
+    <div><dt>Subject</dt><dd>Computer science, Engineering, Mathematics</dd></div>
+    <div><dt>Time</dt><dd>2 periods of 45 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One Raspberry Pi with PadForge Embedded for each team of three or four (4 Model B, 400, 5, 500 or 500+)</li><li>One computer with a terminal for each Raspberry Pi, connected to its USB-C port</li><li>The student sheet, one for each student</li></ul></dd></div>
+    <div class="ls-need"><dt>One team needs</dt><dd><ul><li>A switch. A push button on a breadboard, an arcade button, a new light switch from the hardware store or the foil button of “A Button Made of Foil” will do. Different switches in the room are a good thing.</li><li>Two jumper wires that fit the switch, about <span class="nb">20 centimeters</span> long</li><li>A ruler and a pencil</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Teams press a button ten times, and a program counts far more than ten. They find out why with time stamps, draw a histogram of twenty presses, and see that a contact bounces before it rests. On the second day they press again and find that the longest bounce so far is no limit. Then they choose how long a program should wait, defend the choice with two measured numbers, and let another team test it.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="B04-one-press-many-clicks-slides.pptx" download aria-label="Slides, PowerPoint, 0.3 MB">PowerPoint<span>0.3 MB</span></a><a href="B04-one-press-many-clicks-slides.pdf" download aria-label="Slides, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="B04-one-press-many-clicks-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.2 MB">Word<span>0.2 MB</span></a><a href="B04-one-press-many-clicks-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="B04-one-press-many-clicks-student-sheet.docx" download aria-label="Student sheet, Word, 58 KB">Word<span>58 KB</span></a><a href="B04-one-press-many-clicks-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="B04-one-press-many-clicks-quiz.docx" download aria-label="Quiz, Word, 46 KB">Word<span>46 KB</span></a><a href="B04-one-press-many-clicks-quiz.pdf" download aria-label="Quiz, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="B04-one-press-many-clicks-answer-keys.docx" download aria-label="Answer keys, Word, 54 KB">Word<span>54 KB</span></a><a href="B04-one-press-many-clicks-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="B04-one-press-many-clicks-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B04-one-press-many-clicks-home-guide.pdf" download aria-label="Home guide, PDF, 92 KB">PDF<span>92 KB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="B04-one-press-many-clicks-student-sheet.docx" download aria-label="Student sheet, Word, 58 KB">Word<span>58 KB</span></a><a href="B04-one-press-many-clicks-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="B04-one-press-many-clicks-answer-keys.docx" download aria-label="Answer keys, Word, 54 KB">Word<span>54 KB</span></a><a href="B04-one-press-many-clicks-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="B04-one-press-many-clicks-quiz.docx" download aria-label="Quiz, Word, 46 KB">Word<span>46 KB</span></a><a href="B04-one-press-many-clicks-quiz.pdf" download aria-label="Quiz, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="B04-one-press-many-clicks-home.zip" data-files="B04-one-press-many-clicks-student-sheet.docx B04-one-press-many-clicks-student-sheet.pdf B04-one-press-many-clicks-quiz.docx B04-one-press-many-clicks-quiz.pdf B04-one-press-many-clicks-answer-keys.docx B04-one-press-many-clicks-answer-keys.pdf B04-one-press-many-clicks-home-guide.docx B04-one-press-many-clicks-home-guide.pdf" aria-label="Everything for home, ZIP, 0.7 MB">ZIP<span>0.7 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: One Press, Many Clicks"><img src="media/slide-01.webp" width="560" height="315" alt="One Press, Many Clicks One steel ball, shown many times over a copper plate. It falls, bounces in smaller and smaller arcs and comes to rest, and there it glows. A button bounces for a few thousandths of a second, and a program has to know how long to wait." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: How many times did you press?"><img src="media/slide-02.webp" width="560" height="315" alt="How many times did you press? Count along, and then look at the screen." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: This is the part that counts"><img src="media/slide-03.webp" width="560" height="315" alt="This is the part that counts for when, pressed in switch.changes():.     if pressed:.         count = count + 1.         print(&#34;presses:&#34;, count)." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: Time your presses"><img src="media/slide-04.webp" width="560" height="315" alt="Time your presses Type cd class and then python3 bounce.py. Press twenty times and read each line aloud. Write the changes and the time onto your sheet. Swap after ten presses. Copy the line that starts with “For the lab:”." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: One press, four touches"><img src="media/slide-05.webp" width="560" height="315" alt="One press, four touches What the pin reads during one press. It is 1 at first. Then it falls to 0 four times and jumps back to 1 three times in between, and stays at 0. From the first touch to the last change it takes 1.63 milliseconds. At 0 the metal touches. At 1 it is in the air." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: Long over before the next picture"><img src="media/slide-06.webp" width="560" height="315" alt="Long over before the next picture A time line of 40 milliseconds with three rows. In the first, the bounce of one press is a narrow block, 1.6 milliseconds wide. In the second, the program button.py looks at the pin every 10 milliseconds and finds 1, 0, 0, 0. In the third, a game draws a picture every 16.7 milliseconds. 1.6 milliseconds fit ten times into 16.7." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: Words for today"><img src="media/slide-07.webp" width="560" height="315" alt="Words for today bounce. What a contact does as it closes: it touches, springs back and touches again before it rests. time stamp. The moment at which something happened, written down by a clock. histogram. A picture of many measurements. Each bar counts how many fall into its range. millisecond. One thousandth of a second." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: In one press the pin changes 7 times. How often does it go to 0?"><img src="media/slide-08.webp" width="560" height="315" alt="In one press the pin changes 7 times. How often does it go to 0? 3. 4. 7. 14." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: In one press the pin changes 7 times. How often does it go to 0?"><img src="media/slide-09.webp" width="560" height="315" alt="In one press the pin changes 7 times. How often does it go to 0? 3. 4  ✓. 7. 14. Down, up, down, up, down, up, down." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: Draw your twenty presses"><img src="media/slide-10.webp" width="560" height="315" alt="Draw your twenty presses Find your longest bounce. Pick one width for all bars, so that it still fits. Fill one square for each press. Mark the middle: half are shorter, half are longer. Look at the longest one. Is it alone?" loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: Twenty presses of one switch"><img src="media/slide-11.webp" width="560" height="315" alt="Twenty presses of one switch A histogram of twenty presses with bars half a millisecond wide. Three presses bounced for half a millisecond to one, seven for one to one and a half, seven for one and a half to two, and one each for two to two and a half, three to three and a half, and three and a half to four. Most are close together. Two are far out." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: Read this press"><img src="media/slide-12.webp" width="560" height="315" alt="Read this press What the pin reads during another press. It is 1 at first. It falls to 0 at 0 milliseconds, goes back to 1 at 0.5, falls at 1, rises at 1.5, falls at 2.5, rises at 3, falls at 3.5 and stays at 0. Task 3: what does count.py add?" loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Day 2: will twenty more presses hold a longer one?"><img src="media/slide-13.webp" width="560" height="315" alt="Day 2: will twenty more presses hold a longer one? Hands up for yes. Hands up for no." loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: Measure three things"><img src="media/slide-14.webp" width="560" height="315" alt="Measure three things Run python3 bounce.py for twenty more presses. Put your mark on the board: longer or not. Run python3 tap.py for your ten quickest taps. Run python3 steady.py 0.1, then 1, 10 and 100. Press twenty times with each, ten of them quickly." loading="lazy"></a></li>
+    <li><a href="slides/15.webp" data-slide aria-label="Open slide 15: Why did about half of the teams find a longer one?"><img src="media/slide-15.webp" width="560" height="315" alt="Why did about half of the teams find a longer one? Different switches, different fingers, and still about half." loading="lazy"></a></li>
+    <li><a href="slides/16.webp" data-slide aria-label="Open slide 16: The longest of forty can be anywhere"><img src="media/slide-16.webp" width="560" height="315" alt="The longest of forty can be anywhere Forty small boxes in two rows of twenty. The first row is presses 1 to 20, the second row presses 21 to 40. One box in the second row is orange. It is the longest bounce of all forty, and it could be any of the boxes. Each box is one press. Any of them could be the orange one." loading="lazy"></a></li>
+    <li><a href="slides/17.webp" data-slide aria-label="Open slide 17: The longest so far is no limit"><img src="media/slide-17.webp" width="560" height="315" alt="The longest so far is no limit The next press can bounce longer. The wait needs room to spare. Engineers call that a margin." loading="lazy"></a></li>
+    <li><a href="slides/18.webp" data-slide aria-label="Open slide 18: Two words for the rest of the hour"><img src="media/slide-18.webp" width="560" height="315" alt="Two words for the rest of the hour debounce. To make one press count once, however often the contact bounces. latency. The time from a press to the moment the program answers." loading="lazy"></a></li>
+    <li><a href="slides/19.webp" data-slide aria-label="Open slide 19: Two ways to hide a bounce"><img src="media/slide-19.webp" width="560" height="315" alt="Two ways to hide a bounce One press on three lines. The pin falls to 0 four times within 1.63 milliseconds. The first program waits until the pin has been quiet for 3 milliseconds and counts then, 4.63 milliseconds after the first touch. The second program counts at the first touch and looks away for 3 milliseconds. Both wait 3 milliseconds. One counts at the end, one at the start." loading="lazy"></a></li>
+    <li><a href="slides/20.webp" data-slide aria-label="Open slide 20: What each way costs"><img src="media/slide-20.webp" width="560" height="315" alt="What each way costs Wait, then count. Every press comes late. A spark nearby is ignored. Good for a gate. Count, then look away. Every press counts . at once. A spark nearby counts too. Good for a game." loading="lazy"></a></li>
+    <li><a href="slides/21.webp" data-slide aria-label="Open slide 21: Where the wait has to fit"><img src="media/slide-21.webp" width="560" height="315" alt="Where the wait has to fit A time line from 0 on. At the left stands the longest bounce. Far to the right stands the shortest press or pause. The space between them is marked: the wait goes here. Longer than the bounce, shorter than your quickest finger." loading="lazy"></a></li>
+    <li><a href="slides/22.webp" data-slide aria-label="Open slide 22: Longest bounce 4 ms, shortest press 60 ms. Which wait?"><img src="media/slide-22.webp" width="560" height="315" alt="Longest bounce 4 ms, shortest press 60 ms. Which wait? 3 ms. 12 ms. 70 ms. 200 ms." loading="lazy"></a></li>
+    <li><a href="slides/23.webp" data-slide aria-label="Open slide 23: Longest bounce 4 ms, shortest press 60 ms. Which wait?"><img src="media/slide-23.webp" width="560" height="315" alt="Longest bounce 4 ms, shortest press 60 ms. Which wait? 3 ms. 12 ms  ✓. 70 ms. 200 ms. 12 leaves room above the 4 and stays far below the 60." loading="lazy"></a></li>
+    <li><a href="slides/24.webp" data-slide aria-label="Open slide 24: Choose, defend, test"><img src="media/slide-24.webp" width="560" height="315" alt="Choose, defend, test Pick steady.py or away.py, and a wait. Write down the two numbers that back it up. Swap seats with another team. Press twenty times, some of them quickly. Does the program say twenty? QR code that opens padforge.org/education/labs/bounce. padforge.org/education. /labs/bounce." loading="lazy"></a></li>
+    <li><a href="slides/25.webp" data-slide aria-label="Open slide 25: What builders use"><img src="media/slide-25.webp" width="560" height="315" alt="What builders use QMK, inside many keyboards, waits . 5 milliseconds. GP2040-CE, for arcade controllers, looks away for 5. Both let the builder choose another number." loading="lazy"></a></li>
+    <li><a href="slides/26.webp" data-slide aria-label="Open slide 26: Before you go"><img src="media/slide-26.webp" width="560" height="315" alt="Before you go A controller’s buttons bounce for 12 milliseconds. It looks away for 5. What goes wrong?" loading="lazy"></a></li>
+    <li><a href="slides/27.webp" data-slide aria-label="Open slide 27: Credits"><img src="media/slide-27.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/embedded/education. Raspberry Pi is a trademark of Raspberry Pi Ltd. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: How long real switches bounce: Jack Ganssle, A Guide to Debouncing. 18 kinds of switches, 300 presses each. Sixteen of them bounced for 1.6 milliseconds on average and 6.2 at most. Another one went on for up to 157. Who writes down the time of a change: the GPIO events of Linux, Linux kernel documentation. Keyboards: Contact bounce, QMK. It waits 5 milliseconds unless the builder changes that, and it knows both ways. Arcade controllers: the source of GP2040-CE. It counts first and looks away for 5 milliseconds. The current through the switch: Raspberry Pi 4 datasheet, DC characteristics." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="B04" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-count-a-press">Day 1: Count a press<span>45 min</span></a></li>
+      <li><a href="#p-day-2-choose-a-wait">Day 2: Choose a wait<span>45 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-with-one-raspberry-pi">With one Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-without-a-raspberry-pi">Without a Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-getting-the-raspberry-pi-ready">Getting the Raspberry Pi ready</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Measure something that is too fast for the eye with time stamps.</li><li>Draw a histogram of measured times and say what its middle and its longest value tell you.</li><li>Choose how long a program waits, and defend the choice with two limits that you measured.</li><li>Compare two ways to hide a bounce by what each one costs.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Get each Raspberry Pi ready. The steps are under “Getting the Raspberry Pi ready” in the plan.</li><li>Switch the Raspberry Pi off. Push one wire onto pin 9 and one onto pin 11, and tape both down. The picture is at the end of the plan. Students hold only the free ends.</li><li>Try the opening with your own switch. If the count stays at ten, take the switch away and tap the two bare wires together.</li><li>Print the sheet.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>bounce</dt><dd>What a contact does as it closes: it touches, springs back and touches again before it rests.</dd></div><div><dt>time stamp</dt><dd>The moment at which something happened, written down by a clock.</dd></div><div><dt>histogram</dt><dd>A picture of many measurements. Each bar counts how many fall into its range.</dd></div><div><dt>millisecond</dt><dd>One thousandth of a second.</dd></div><div><dt>debounce</dt><dd>To make one press count once, however often the contact bounces.</dd></div><div><dt>latency</dt><dd>The time from a press to the moment the program answers.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A push button closes when one piece of metal lands on another. Metal is springy. It lands, jumps up, lands again and comes to rest, like a ball that you drop. All of that takes a few thousandths of a second.</p><p>Your eye sees one press. A program that counts every touch counts two, or four, or seven.</p><figure><div class="scroll broad"><img src="media/press.svg" width="600" height="223" alt="What the pin reads during one press. It is 1 at first. Then it falls to 0 four times and jumps back to 1 three times in between, and stays at 0. From the first touch to the last change it takes 1.63 milliseconds." loading="lazy"></div><figcaption>One press, four touches, <span class="nb">1.63 milliseconds.</span></figcaption></figure><p>Every keyboard and every game controller has to deal with this. The cure is to wait a little. A program that waits too short a time counts one press twice. A program that waits too long loses a quick press, or it answers late.</p><p>On <span class="nb">day 1</span> students measure the bounce of their own switch. On <span class="nb">day 2</span> they choose the wait. They will find that the longest bounce they have seen is no limit, because the next press can be longer. That is what engineers mean when they speak of a margin.</p><p>The voltage is 3.3 volts, and the current is about 70 millionths of an ampere. Nobody can feel that. What can be harmed is the Raspberry Pi: a wire from a power pin to another pin can break it. That is why you put the two wires on, and why students leave them there.</p>
+    </section>
+    <section id="p-day-1-count-a-press" aria-labelledby="p-day-1-count-a-press-h">
+      <h3 id="p-day-1-count-a-press-h">Day 1: Count a press <span class="min">45 minutes</span></h3>
+      <h3><span>Engage</span> <span class="min">6 minutes</span></h3><p>Start the program <code>count.py</code> on the big screen. Press your switch ten times, slowly, and let the class count aloud.</p><div class="say loud"><b>Say</b><p>Count along. One. Two. Three.</p></div><p>The class says ten. The screen says something else. For switch B in the lab it <span class="nb">says 53.</span></p><div class="say loud"><b>Ask</b><p>Who is wrong here: the program, the wire, the switch or my finger?</p></div><div class="say"><b>Expect</b><p>Votes for all four. Count the hands and write the numbers on the board. You will need them again at the end of the hour.</p></div><p>Now show the lines that count.</p><pre class="code num" tabindex="0" role="region" aria-label="Code, marked: line 3"><code><span>for when, pressed in switch.changes():
+</span><span>    if pressed:
+</span><mark>        count = count + 1
+</mark><span>        print("presses:", count)
+</span></code></pre><p>Read them aloud with the class. The program adds 1 each time the pin goes to 0. It does what it says.</p><h3><span>Explore</span> <span class="min">17 minutes</span></h3><p>Each team measures its own switch. One student presses, one reads aloud, and one writes. They swap after ten presses.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>cd class</b>
+</span><span><span class="you">$ </span><b>python3 bounce.py</b>
+</span><span>
+</span><span>Press and let go, 20 times.
+</span><span>press  1     7 changes     1.63 milliseconds
+</span><span>press  2     5 changes     1.18 milliseconds
+</span><span>press  3     3 changes     0.64 milliseconds
+</span></code></pre><ol><li>Teams press twenty times and fill in the two tables of <span class="nb">task 1.</span> “Changes” is how often the pin went up or down. The time runs from the first change to the last.</li><li>They answer the three questions under the tables.</li><li>The last line of the program starts with “For the lab:”. One student copies it into a file or takes a photo of it. The lab can draw it.</li></ol><div class="say loud"><b>Ask</b><p>How does the program know the time so exactly?</p></div><div class="say"><b>Expect</b><p>Linux writes down the moment of each change, and the program reads it afterward. That is a time stamp. The program itself may be busy at that moment.</p></div><div class="say"><b>Look for</b><p>A press with 1 change and <span class="nb">0.00 milliseconds.</span> That contact closed cleanly. It is a measurement like the others, and it stays in the table.</p></div><div class="say"><b>Look for</b><p>Teams that want to throw out a very long bounce. Nobody throws out a measurement because it looks odd. Ask what it would mean for a program.</p></div><h3><span>Explain</span> <span class="min">8 minutes</span></h3><p>Ask two teams for the number of changes in a press. Then show one press as a line, the picture from the start of this plan. The pin reads 0 while the metal touches, and 1 while it is in the air.</p><div class="say loud"><b>Ask</b><p>Where is the ball in this picture?</p></div><div class="say"><b>Expect</b><p>It lands four times. While it is in the air, the line is <span class="nb">at 1.</span></p></div><p>Now compare the time with something students know. Many games draw 60 pictures a second. That is one every <span class="nb">16.7 milliseconds.</span> This bounce fits ten times between two of them.</p><figure><div class="scroll broad"><img src="media/looks.svg" width="600" height="209" alt="A time line of 40 milliseconds with three rows. In the first, the bounce of one press is a narrow block, 1.6 milliseconds wide. In the second, the program button.py looks at the pin every 10 milliseconds and finds 1, 0, 0, 0. In the third, a game draws a picture every 16.7 milliseconds." loading="lazy"></div><figcaption>The class program button.py looks at the pin every <span class="nb">10 milliseconds.</span></figcaption></figure><div class="say loud"><b>Ask</b><p>Another program looks at the pin only every <span class="nb">10 milliseconds.</span> What does it count for this press?</p></div><div class="say"><b>Expect</b><p>One. At most one of its looks falls into the bounce. After that every look finds <span class="nb">a 0.</span></p></div><p>The program from the opening misses nothing. Linux tells it about every single change, and a contact bounces once more when you let go. <code>bounce.py</code> leaves that second bounce out.</p><h3><span>Elaborate</span> <span class="min">8 minutes</span></h3><p>Students draw the histogram of <span class="nb">task 2</span> by hand. They pick one width for all bars, so that their longest bounce still fits on the line. Then they mark the middle: half of the presses are shorter, and half are longer.</p><div class="say"><b>Look for</b><p>Bars of different widths. Each square stands for one press only while all bars are equally wide.</p></div><div class="say loud"><b>Ask</b><p>Is your longest bounce close to the others or far away from them?</p></div><div class="say"><b>Expect</b><p>In most teams one or two stand apart on the right. Keep that in mind for tomorrow.</p></div><h3><span>Evaluate</span> <span class="min">4 minutes</span></h3><p>Students do <span class="nb">task 3</span> alone. Then go back to the vote on the board. Who was wrong? Nobody was. The switch closed four times, or five, and the program counted each one.</p>
+    </section>
+    <section id="p-day-2-choose-a-wait" aria-labelledby="p-day-2-choose-a-wait-h">
+      <h3 id="p-day-2-choose-a-wait-h">Day 2: Choose a wait <span class="min">45 minutes</span></h3>
+      <h3><span>Engage</span> <span class="min">5 minutes</span></h3><div class="say loud"><b>Say</b><p>Look at your longest bounce from yesterday. You will press twenty more times now. Will one of them be longer?</p></div><p>Hands up for yes, then for no. Write both numbers on the board. Ask one student from each side for a reason.</p><h3><span>Explore</span> <span class="min">14 minutes</span></h3><p>Each team measures three things.</p><ol><li><code>python3 bounce.py</code> once more, twenty presses. <span class="nb">Task 4</span> asks for the longest one. Each team puts a mark on the board, under “longer” or “not longer”.</li><li><code>python3 tap.py</code> for ten taps as quick as they can. It prints the shortest press and the shortest pause between two presses.</li><li><code>python3 steady.py 0.1</code>, then with 1, 10 and 100. It waits until the pin has been quiet for that many milliseconds, and counts then. Students press twenty times with each, ten of them quickly.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>python3 steady.py 10</b>
+</span><span>
+</span><span>changes to 0:    4     presses:    1
+</span><span>changes to 0:    6     presses:    1
+</span><span>changes to 0:    9     presses:    2
+</span></code></pre><p>They end a program with Ctrl+C and write the counts into <span class="nb">task 5.</span></p><div class="say"><b>Look for</b><p>Teams that press slowly with the wait of 100. All presses count then, and they miss what a long wait does. Ask for quick ones.</p></div><h3><span>Explain</span> <span class="min">9 minutes</span></h3><p>Count the marks on the board. About half of the teams found a longer one. It can be a few more or a few less.</p><div class="say loud"><b>Ask</b><p>Why about half? You have different switches and different fingers.</p></div><div class="say"><b>Expect</b><p>Give this time. Forty presses have one longest bounce. It can be any of the forty.</p></div><figure><div class="scroll broad"><img src="media/forty.svg" width="600" height="151" alt="Forty small boxes in two rows of twenty. The first row is presses 1 to 20, the second row presses 21 to 40. One box in the second row is orange. It is the longest bounce of all forty, and it could be any of the boxes." loading="lazy"></div><figcaption>Each box is one press. Any of the forty could be the orange one.</figcaption></figure><p>That is why “the longest so far” is no limit. The wait needs room to spare.</p><p>Then compare two ways to hide a bounce. The class files have both.</p><figure><div class="scroll broad"><img src="media/ways.svg" width="600" height="260" alt="One press on three lines. The pin falls to 0 four times within 1.63 milliseconds. The first program waits until the pin has been quiet for 3 milliseconds and counts then, 4.63 milliseconds after the first touch. The second program counts at the first touch and looks away for 3 milliseconds." loading="lazy"></div><figcaption>Both programs wait <span class="nb">3 milliseconds.</span> One counts at the end, the other at the start.</figcaption></figure><ul><li><code>steady.py</code> waits first and counts then. Every press comes late, by the bounce and the wait. In the picture that is <span class="nb">4.63 milliseconds.</span> A short disturbance on the wire, such as a spark nearby, is ignored.</li><li><code>away.py</code> counts at the first touch and then looks away. No press comes late. It has to look away for the whole bounce, and it takes a disturbance for a press.</li></ul><div class="say loud"><b>Ask</b><p>Which one belongs in a game controller? Which one in the button that opens a gate?</p></div><div class="say"><b>Expect</b><p>A player wants the quick one. At the gate nobody notices <span class="nb">50 milliseconds,</span> and a gate that opens by itself is bad.</p></div><p>Then show the limits on both sides.</p><figure><div class="scroll broad"><img src="media/fits.svg" width="600" height="158" alt="A time line from 0 on. At the left stands the longest bounce. Far to the right stands the shortest press or pause. The space between them is marked: the wait goes here." loading="lazy"></div><figcaption>The wait goes between the longest bounce and your quickest finger.</figcaption></figure><h3><span>Elaborate</span> <span class="min">9 minutes</span></h3><p>Each team picks one of the two programs and a wait, and writes the reason into <span class="nb">task 5.</span> Two measured numbers have to be in it. Then another team sits down, starts the program with that wait and presses twenty times, some of them quickly. Does the program say twenty?</p><div class="say"><b>Look for</b><p>A wait that is just above the longest bounce. Ask what the board says about the next twenty presses.</p></div><div class="say"><b>Look for</b><p>Teams that take <span class="nb">100 milliseconds</span> “to be safe”. Ask for their shortest press.</p></div><h3><span>Evaluate</span> <span class="min">6 minutes</span></h3><p>Students do <span class="nb">task 6</span> alone. Ask two of them to read their answers aloud, and let the class say which of the two costs each one names.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>On <span class="nb">day 1,</span> ten presses are enough, and the lab draws the histogram: paste the line that starts with “For the lab:”. On <span class="nb">day 2,</span> leave out <code>tap.py</code> and give the class a number of your own. Try two waits, 1 and 100. Keep the vote and the marks on the board. Without them “room to spare” is only a phrase.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“The program has a mistake.” It counts every touch, and there were that many. Let them read the four lines again.</li><li>“The button is broken.” New ones bounce too.</li><li>“The longest of twenty is the longest there is.” The board shows how often that goes wrong.</li><li>“A longer wait is always safer.” It loses quick presses, and with <code>steady.py</code> everything comes late.</li><li>“A millisecond is nothing.” Three waits of <span class="nb">5 milliseconds</span> are almost one picture of a game.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English get three sentences to finish: “The pin changed ___ times in ___ milliseconds.” “We wait ___ milliseconds, because ___ is longer than ___.” “This way costs ___.” They say each one to a partner before they write.</p><p>A thousandth of a second is hard to picture. The lab shows a press up to a thousand times slower, with a number at each touch. Students with an IEP or a 504 plan can work with ten presses, let a partner press, and use the lab’s histogram in place of a drawing. In the lab everything works with the keyboard.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>You pressed n times and will press m more. The chance that one of the new ones is the longest of all is m out of <span class="nb">n + m.</span> For 20 and 20 that is one half. What is it for one more press after twenty? 1 out of 21. After how many presses is it one in ten for another hundred? After 900.</p><p>Read <code>steady.py</code>. It collects changes until the pin has been quiet for the wait. Why does it look at the pin once more after that? The changes alone don’t say whether the metal rests closed or open. Which line decides that a press counts? <code>if pressed and not was_pressed</code>. Then compare it with <code>away.py</code>.</p><p>Look at the changes in <span class="nb">task 1</span> once more. Nearly all of them are odd numbers. Why? The pin starts at 1 and ends at 0, and every trip up needs a trip down. An even number means that two changes came so close together that Linux noticed only one.</p>
+    </section>
+    <section id="p-with-one-raspberry-pi" aria-labelledby="p-with-one-raspberry-pi-h">
+      <h3 id="p-with-one-raspberry-pi-h">With one Raspberry Pi</h3>
+      <p>Keep it at the front, with its terminal on the big screen. Each team brings its switch, presses five times, and everybody writes. Together that makes one table of twenty presses with four switches in four colors. For the second twenty and for the waits, teams use the lab.</p>
+    </section>
+    <section id="p-without-a-raspberry-pi" aria-labelledby="p-without-a-raspberry-pi-h">
+      <h3 id="p-without-a-raspberry-pi-h">Without a Raspberry Pi</h3>
+      <p>The lab has the whole lesson. Under Press, each team types a word of its own, picks one of four made-up switches and presses it twenty times. The table lists each bounce. Under Your numbers, the same word shows the histogram, twenty more presses, and what a hundred teams found. Choose a wait takes the place of <code>steady.py</code>, <code>away.py</code> and <code>tap.py</code>.</p>
+    </section>
+    <section id="p-getting-the-raspberry-pi-ready" aria-labelledby="p-getting-the-raspberry-pi-ready-h">
+      <h3 id="p-getting-the-raspberry-pi-ready-h">Getting the Raspberry Pi ready</h3>
+      <ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give the Raspberry Pi a name, such as <code>bounce1</code>, a user name, your Wi-Fi, and turn on SSH.</li><li>Connect the USB-C port to the computer with a cable that carries data, and give it two minutes.</li><li>Open a terminal on the computer. Log in, get the class files and set them up with the lines below. The names <code>pi</code> and <code>bounce1</code> stand for the ones you chose. No line that <code>check.py</code> prints may start with “NO”. If one does, it says what to do.</li><li>Switch it off with <code>sudo poweroff</code>, put the two wires on as in the picture below, and switch it on again. Start <code>python3 count.py</code> in the folder <code>class</code> and press the switch.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>ssh pi@bounce1.local</b>
+</span><span><span class="you">$ </span><b>wget https://padforge.org/embedded/education/class.tar.gz</b>
+</span><span><span class="you">$ </span><b>tar xzf class.tar.gz</b>
+</span><span><span class="you">$ </span><b>cd class</b>
+</span><span><span class="you">$ </span><b>sudo sh setup.sh</b>
+</span><span><span class="you">$ </span><b>python3 check.py</b>
+</span></code></pre><p>The computer and the Raspberry Pi have to be in the same network. Many school networks keep devices apart. A small router without internet does the job. The command <code>scp class.tar.gz pi@bounce1.local:</code> then brings the class files over from the computer.</p><p>The picture shows a 4 Model B or a 5 with its USB ports to the right. A 400, 500 or 500+ has its pins at the back, and there you turn the picture upside down. Pin 1 is at the top right then. Pins 1 and 40 are labeled.</p><figure><div class="scroll broad"><img src="media/wiring.svg" width="600" height="220" alt="The 40 pins of a Raspberry Pi in two rows, and under them a push button on a small board with holes. A wire goes from pin 11, which is GPIO 17, to one leg of the button. Another goes from pin 9, which is ground, to the leg that sits diagonally across from it. Pins 1, 2, 4 and 17 are crossed out because they carry power. Pin 1 is at the left. On a 4 Model B and a 5, the USB ports are at the right." loading="lazy"></div><figcaption>Pin 9 is ground and pin 11 is GPIO 17. Pins 1, 2, 4 and 17 carry power, and no wire goes there.</figcaption></figure><p>A light switch has two screws, and one wire goes to each. A switch in a wall stays in the wall.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 14-18, 75 minutes, about 45 of them on a screen. Counts as Engineering or statistics.</p>
+    <p class="ls-gets"><a href="B04-one-press-many-clicks-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B04-one-press-many-clicks-home-guide.pdf" download aria-label="Home guide, PDF, 92 KB">PDF<span>92 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child finds out why one press of a button can count as five, measures it to a hundredth of a millisecond, and chooses how long a program has to wait.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One Raspberry Pi with PadForge Embedded, a USB-C cable that carries data, and any computer with a terminal. Plan an hour for the first setup. The steps are in the lesson plan under “Getting the Raspberry Pi ready”.</li><li>Two jumper wires, and a push button on a breadboard. Two bare wire ends that your child taps together also work.</li><li>No Raspberry Pi? The lab in the browser has the whole lesson.</li><li>The student sheet for your child and the answer key for you.</li></ul><p>You put the two wires on as in the picture in the lesson plan, with the Raspberry Pi switched off: one on pin 9 and one on pin 11. No wire goes to pins 1, 2, 4 and 17, because they carry power. The rest is safe for your child to do alone.</p>
+    </section>
+    <section id="h-press-ten-times" aria-labelledby="h-press-ten-times-h">
+      <h3 id="h-press-ten-times-h">Press ten times <span class="min">10 minutes</span></h3>
+      <ol><li>Start <code>python3 count.py</code> in the folder <code>class</code>.</li><li>Your child presses ten times and counts aloud. The screen will say more.</li></ol><div class="say loud"><b>Ask</b><p>Who is wrong: the program, the switch or your finger?</p></div><div class="say"><b>Expect</b><p>Any guess is fine. Write it down for later.</p></div>
+    </section>
+    <section id="h-time-it" aria-labelledby="h-time-it-h">
+      <h3 id="h-time-it-h">Time it <span class="min">25 minutes</span></h3>
+      <ol><li>Run <code>python3 bounce.py</code>. Your child presses twenty times and fills in <span class="nb">task 1.</span></li><li>Your child draws the histogram of <span class="nb">task 2</span> and does <span class="nb">task 3.</span></li></ol><div class="say loud"><b>Say</b><p>The metal lands, jumps up and lands again, like a ball. Your eye is far too slow for it.</p></div>
+    </section>
+    <section id="h-press-again" aria-labelledby="h-press-again-h">
+      <h3 id="h-press-again-h">Press again <span class="min">15 minutes</span></h3>
+      <ol><li>Before the next twenty presses, both of you guess: will one of them bounce longer than the longest so far?</li><li>Run <code>python3 bounce.py</code> once more and do <span class="nb">task 4.</span></li><li>You are only one team. Open the lab, choose Your numbers and press 100 teams. It shows how often a team finds a longer one. Then your child answers the question of <span class="nb">task 4.</span></li></ol>
+    </section>
+    <section id="h-choose-a-wait" aria-labelledby="h-choose-a-wait-h">
+      <h3 id="h-choose-a-wait-h">Choose a wait <span class="min">20 minutes</span></h3>
+      <ol><li>Your child runs <code>python3 tap.py</code> and <code>python3 steady.py</code> with four waits, and does <span class="nb">task 5.</span></li><li>You are the other team. Press twenty times, some of them as quickly as you can, and see whether the program says twenty.</li></ol>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">5 minutes</span></h3>
+      <p>Your child does <span class="nb">task 6</span> alone. Listen for two things: a wait that is too short counts twice, and a program that waits first is late every time.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 11 to 13: Press ten times, watch the slow motion in the lab, and count the touches of three presses. Stop after <span class="nb">task 1.</span></li><li>Age 16 and up: Do the three parts under “Stretch” in the plan, and read <code>steady.py</code> and <code>away.py</code> side by side.</li><li>Two children: Each measures a different switch. Which one needs the longer wait? Let them test each other’s choice.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Measured contact bounce with time stamps, drew a histogram, and chose a waiting time from measured limits. Keep the student sheet and the last line that <code>bounce.py</code> printed.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>AP® Statistics</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>Texas</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=81"><span class="nb">S-ID.A.1</span></a></td><td role="cell">Show one set of measurements as dots, bars or boxes along a number line</td><td role="cell">Part</td><td role="cell">Students draw a histogram of the longest bounce of each press, and no dot plot or box plot.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=81"><span class="nb">S-ID.A.3</span></a></td><td role="cell">Say what differences between graphs of data mean, with an eye on values far from the rest</td><td role="cell">Part</td><td role="cell">Students read the spread of their bounce times and let the longest one decide the waiting time, for one set of data.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20G%20-%20Crosscutting%20Concepts%20FINAL%20edited%204.10.13.pdf#page=16">CCC Scale, Proportion, and Quantity <span class="nb">(9-12)</span></a></td><td role="cell">Study things by their traces when they are too quick, slow, big or small to watch</td><td role="cell">Full</td><td role="cell">Students study contacts that bounce for a few thousandths of a second, too fast for the eye, through time stamps.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=9">SEP Analyzing and Interpreting Data <span class="nb">(9-12)</span></a></td><td role="cell">Answer a science or engineering question with statistics, such as a fitted function with its slope and intercept</td><td role="cell">Part</td><td role="cell">Students use a histogram and the longest bounce to decide how long a program has to wait, and they fit no function.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=28"><span class="nb">3B-DA-06</span></a></td><td role="cell">Choose how to gather data that can back up a claim</td><td role="cell">Part</td><td role="cell">Students record twenty presses with the kernel’s time stamps and use them to defend a waiting time, with a tool that was chosen for them.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=67"><span class="nb">HS-PRO-TR-20</span></a></td><td role="cell">Improve technology with test results and comments from users</td><td role="cell">Part</td><td role="cell">Students set a waiting time from their measurements and measure again to see whether every press counts once, without comments from users.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=148"><span class="nb">S1-PHY-IO-02</span></a></td><td role="cell">Join sensors, motors and other parts to a small computer so that they work together</td><td role="cell">Part</td><td role="cell">Students connect one switch to the Raspberry Pi and have a program count its presses, without a motor, a light or any other output.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.5.b</a></td><td role="cell">Gather data, study it with digital tools and show it in ways that help decide</td><td role="cell">Full</td><td role="cell">Students record twenty presses, study them as a list and as a histogram, and decide how long the program has to wait.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">AP® Statistics</h3>
+<p class="fine">Effective Fall 2026</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">Statistics 1.5.A</a></td><td role="cell">Graph one quantity</td><td role="cell">Part</td><td role="cell">Students draw a histogram of their bounce times, the only one of the three kinds of graph.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">Statistics 1.6.A</a></td><td role="cell">Describe the shape, center and spread of a graph of one quantity</td><td role="cell">Part</td><td role="cell">Students describe the spread and the longest value of their bounce times, and leave out the names of the shapes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.AP.20</span></a></td><td role="cell">Test a program in rounds and make it faster, more reliable and easier for everybody to use</td><td role="cell">Part</td><td role="cell">Students measure how well a button counts, set a waiting time and measure again, with reliability as the only goal.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">Texas: TEKS</h3>
+<p class="fine">2025 adoption, taught since 2025-26</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=52">§127.403(d)(7)(F)</a></td><td role="cell">Test a program and improve how well it reads a sensor</td><td role="cell">Part</td><td role="cell">Students test a program with their own switch and find the waiting time that makes it count right, without writing code.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/embedded/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>How long real switches bounce: Jack Ganssle, <a href="https://web.archive.org/web/20260816133253/https://www.ganssle.com/debouncing.htm">A Guide to Debouncing</a>. 18 kinds of switches, 300 presses each. Sixteen of them bounced for <span class="nb">1.6 milliseconds</span> on average and 6.2 at most. Another one went on for up to 157.</li><li>Who writes down the time of a change: <a href="https://docs.kernel.org/userspace-api/gpio/gpio-v2-line-event-read.html">the GPIO events of Linux</a>, Linux kernel documentation.</li><li>Keyboards: <a href="https://docs.qmk.fm/feature_debounce_type">Contact bounce</a>, QMK. It waits <span class="nb">5 milliseconds</span> unless the builder changes that, and it knows both ways.</li><li>Arcade controllers: <a href="https://github.com/OpenStickCommunity/GP2040-CE/blob/main/src/gp2040.cpp">the source of GP2040-CE</a>. It counts first and looks away for <span class="nb">5 milliseconds.</span></li><li>The current through the switch: <a href="https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf">Raspberry Pi 4 datasheet</a>, DC characteristics.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>ISTE Standards © 2024 4.02, ISTE (International Society for Technology in Education), iste.org. All rights reserved.</p><p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/embedded/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

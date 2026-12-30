@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 336" width="860" height="336" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>The same 24 bits of the report 02 7F 81, cut twice. The pad means: button 1 is up, button 2 is down, X is 127, Y is minus 127. A contract that names the stick first makes the PC read X as 2, Y as 127, button 1 as down and button 2 as up.</title>
+<rect x="33" y="34" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="65" y="34" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="97" y="34" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="129" y="34" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="161" y="34" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="193" y="34" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="225" y="34" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="257" y="34" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="303" y="34" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="335" y="34" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="367" y="34" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="399" y="34" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="431" y="34" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="463" y="34" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="495" y="34" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="527" y="34" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="573" y="34" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="605" y="34" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="637" y="34" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="669" y="34" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="701" y="34" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="733" y="34" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="765" y="34" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="797" y="34" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<path d="M35.0 85V93H61.0V85" fill="none" stroke="#ff6b2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M67.0 85V93H93.0V85" fill="none" stroke="#ff6b2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M99.0 85V93H285.0V85" fill="none" stroke="#5b687c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M305.0 85V93H555.0V85" fill="none" stroke="#7cc7ea" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M575.0 85V93H825.0V85" fill="none" stroke="#7cc7ea" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="32" y1="162" x2="828" y2="162" stroke="#5b687c" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="33" y="212" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="65" y="212" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="97" y="212" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="129" y="212" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="161" y="212" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="193" y="212" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="225" y="212" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="257" y="212" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="303" y="212" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="335" y="212" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="367" y="212" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="399" y="212" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="431" y="212" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="463" y="212" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="495" y="212" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="527" y="212" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="573" y="212" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="605" y="212" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="637" y="212" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="669" y="212" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="701" y="212" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="733" y="212" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="765" y="212" width="30" height="44" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="797" y="212" width="30" height="44" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<path d="M35.0 263V271H285.0V263" fill="none" stroke="#7cc7ea" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M305.0 263V271H555.0V263" fill="none" stroke="#7cc7ea" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M575.0 263V271H601.0V263" fill="none" stroke="#ff6b2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M607.0 263V271H633.0V263" fill="none" stroke="#ff6b2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M639.0 263V271H825.0V263" fill="none" stroke="#5b687c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="32" y="21.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The pad means: button 2, right and up</text>
+<text x="32" y="21.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The pad means: button 2, right and up</text>
+<text font-family="Consolas, Menlo, monospace" x="48" y="63.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="80" y="63.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="112" y="63.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="144" y="63.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="176" y="63.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="208" y="63.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="240" y="63.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="272" y="63.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="318" y="63.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="350" y="63.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="382" y="63.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="414" y="63.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="446" y="63.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="478" y="63.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="510" y="63.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="542" y="63.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="588" y="63.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="620" y="63.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="652" y="63.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="684" y="63.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="716" y="63.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="748" y="63.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="780" y="63.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="812" y="63.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="48" y="119.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="48" y="119.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">1</text>
+<text x="48" y="147.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="48" y="147.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="80" y="119.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">2</text>
+<text x="80" y="119.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">2</text>
+<text x="80" y="147.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="80" y="147.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="192" y="119.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">empty</text>
+<text x="192" y="119.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">empty</text>
+<text x="430" y="119.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">X</text>
+<text x="430" y="119.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">X</text>
+<text x="430" y="147.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">127</text>
+<text x="430" y="147.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">127</text>
+<text x="700" y="119.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Y</text>
+<text x="700" y="119.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">Y</text>
+<text x="700" y="147.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">−127</text>
+<text x="700" y="147.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">−127</text>
+<text x="32" y="197.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The PC reads, with the stick first: button 1, all the way down</text>
+<text x="32" y="197.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The PC reads, with the stick first: button 1, all the way down</text>
+<text font-family="Consolas, Menlo, monospace" x="48" y="241.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="80" y="241.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="112" y="241.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="144" y="241.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="176" y="241.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="208" y="241.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="240" y="241.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="272" y="241.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="318" y="241.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="350" y="241.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="382" y="241.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="414" y="241.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="446" y="241.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="478" y="241.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="510" y="241.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="542" y="241.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="588" y="241.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="620" y="241.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="652" y="241.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="684" y="241.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="716" y="241.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="748" y="241.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="780" y="241.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="812" y="241.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="160" y="297.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">X</text>
+<text x="160" y="297.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">X</text>
+<text x="160" y="325.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">2</text>
+<text x="160" y="325.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">2</text>
+<text x="430" y="297.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Y</text>
+<text x="430" y="297.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">Y</text>
+<text x="430" y="325.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">127</text>
+<text x="430" y="325.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">127</text>
+<text x="588" y="297.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="588" y="297.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">1</text>
+<text x="588" y="325.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="588" y="325.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="620" y="297.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">2</text>
+<text x="620" y="297.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">2</text>
+<text x="620" y="325.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="620" y="325.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="732" y="297.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">empty</text>
+<text x="732" y="297.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">empty</text>
+</svg>

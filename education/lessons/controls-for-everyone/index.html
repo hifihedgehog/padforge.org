@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Controls for Everyone | PadForge Education</title>
+<meta name="description" content="A controller can fit the player. Build a layout for a stated need, test it, and show with numbers that it fits. A free project for grades 6-12: plan, slides, student packet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/controls-for-everyone/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/controls-for-everyone/">
+<meta property="og:title" content="Controls for Everyone">
+<meta property="og:description" content="A controller can fit the player. Build a layout for a stated need, test it, and show with numbers that it fits. A free project for grades 6-12: plan, slides, student packet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/controls-for-everyone/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A table with many kinds of controls: a game controller, two large buttons, a joystick with a ball on top, a foot pedal and a single switch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Controls for Everyone",
+ "description": "A controller can fit the player. Build a layout for a stated need, test it, and show with numbers that it fits.",
+ "url": "https://padforge.org/education/lessons/controls-for-everyone/",
+ "image": "https://padforge.org/education/lessons/controls-for-everyone/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Project",
+ "educationalLevel": "Grades 6-12",
+ "about": [
+  "Engineering",
+  "Technology",
+  "Computer science"
+ ],
+ "timeRequired": "PT225M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A table with many kinds of controls: a game controller, two large buttons, a joystick with a ball on top, a foot pedal and a single switch." fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">Controls for Everyone</h1>
+    <div class="ls-go">
+      <p class="t-lede">A controller can fit the player. Build a layout for a stated need, test it, and show with numbers that it fits.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/access/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="E09-controls-for-everyone.zip" data-files="E09-controls-for-everyone-slides.pptx E09-controls-for-everyone-slides.pdf E09-controls-for-everyone-project-plan.docx E09-controls-for-everyone-project-plan.pdf E09-controls-for-everyone-project-packet.docx E09-controls-for-everyone-project-packet.pdf E09-controls-for-everyone-answer-keys.docx E09-controls-for-everyone-answer-keys.pdf E09-controls-for-everyone-home-guide.docx E09-controls-for-everyone-home-guide.pdf">Get everything<span class="ls-size">1.3 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>6-12</dd></div>
+    <div><dt>Subject</dt><dd>Engineering, Technology, Computer science</dd></div>
+    <div><dt>Time</dt><dd>5 periods of 45 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer or tablet with a browser for each team of four</li><li>Game controllers, if you have them. The lab has one on the screen and two big switches, and it takes any key.</li><li>The project packet, one for each team, and its last page for each student</li><li>A place where teams keep a link, such as a shared document</li></ul></dd></div>
+    <div class="ls-need"><dt>One team needs</dt><dd><ul><li>One computer or tablet with a browser. A second one saves time on <span class="nb">Day 2.</span></li><li>One game controller, if you have one</li><li>One project packet</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>A card tells each team what one player can do and wants to do. The team gives six actions of a small game a control and help, tests two layouts with a tester from another team, and builds a third one from the best parts. On the last day it shows with numbers and the tester’s words why its layout fits the player.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="E09-controls-for-everyone-slides.pptx" download aria-label="Slides, PowerPoint, 0.2 MB">PowerPoint<span>0.2 MB</span></a><a href="E09-controls-for-everyone-slides.pdf" download aria-label="Slides, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Project plan</strong><span>Day by day</span></p>
+      <p class="ls-gets"><a href="E09-controls-for-everyone-project-plan.docx" download aria-label="Project plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="E09-controls-for-everyone-project-plan.pdf" download aria-label="Project plan, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>One for each team</span></p>
+      <p class="ls-gets"><a href="E09-controls-for-everyone-project-packet.docx" download aria-label="Project packet, Word, 73 KB">Word<span>73 KB</span></a><a href="E09-controls-for-everyone-project-packet.pdf" download aria-label="Project packet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="E09-controls-for-everyone-answer-keys.docx" download aria-label="Answer keys, Word, 42 KB">Word<span>42 KB</span></a><a href="E09-controls-for-everyone-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="E09-controls-for-everyone-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="E09-controls-for-everyone-home-guide.pdf" download aria-label="Home guide, PDF, 81 KB">PDF<span>81 KB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="E09-controls-for-everyone-project-packet.docx" download aria-label="Project packet, Word, 73 KB">Word<span>73 KB</span></a><a href="E09-controls-for-everyone-project-packet.pdf" download aria-label="Project packet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="E09-controls-for-everyone-answer-keys.docx" download aria-label="Answer keys, Word, 42 KB">Word<span>42 KB</span></a><a href="E09-controls-for-everyone-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="E09-controls-for-everyone-home.zip" data-files="E09-controls-for-everyone-project-packet.docx E09-controls-for-everyone-project-packet.pdf E09-controls-for-everyone-answer-keys.docx E09-controls-for-everyone-answer-keys.pdf E09-controls-for-everyone-home-guide.docx E09-controls-for-everyone-home-guide.pdf" aria-label="Everything for home, ZIP, 0.5 MB">ZIP<span>0.5 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: Controls for Everyone"><img src="media/slide-01.webp" width="560" height="315" alt="Controls for Everyone A table with many kinds of controls: a game controller, two large buttons, a joystick with a ball on top, a foot pedal and a single switch. A controller can fit the player. Build a layout for a stated need, test it, and show with numbers that it fits." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: Which layout is better?"><img src="media/slide-02.webp" width="560" height="315" alt="Which layout is better? A: 64 seconds, 1 error. B: 71 seconds, 4 errors." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: Give six actions a control"><img src="media/slide-03.webp" width="560" height="315" alt="Give six actions a control Read the card of player 1 in the lab. Push the stick that should steer. Then give the others a control. Press each control and watch its tile. Choose Test and play the warm-up to the goal. QR code that opens padforge.org/education/labs/access. padforge.org/education. /labs/access." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: One minute, six things to do"><img src="media/slide-04.webp" width="560" height="315" alt="One minute, six things to do The course on a line of 60 seconds, in six parts. Steer from 0 to 16 seconds: push left and right. Jump from 16 to 28: 5 hops. Lantern from 28 to 38: keep it up for 8 seconds. Tap fast from 38 to 42: 12 presses. Both from 42 to 55: the lantern up for 11 seconds and 4 hops. Pause from 55 to 60: pause once. The course is the same for every tester. The light waits at each gap and at the door." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: We start from the player’s words"><img src="media/slide-05.webp" width="560" height="315" alt="We start from the player’s words The card says what the player can do and wants to do. Nobody here acts out a disability. Ten minutes of pretending shows ten minutes. The player has had years." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: Player 1"><img src="media/slide-06.webp" width="560" height="315" alt="Player 1 I press well. Holding a button down is hard. Has one large stick and two switches. Wants to play along, not only watch. What must a layout for this player never ask for?" loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: Constraints and criteria"><img src="media/slide-07.webp" width="560" height="315" alt="Constraints and criteria Constraint: kept or broken. Only one stick and . two switches. Whatever breaks it is out. Criterion: gets points. Short holds, weight 3. Few errors, weight 2. A short time, weight 1." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: A hold, or two presses?"><img src="media/slide-08.webp" width="560" height="315" alt="A hold, or two presses? Two ways to keep a lantern up for the same 8 seconds. Held: the thumb stays down for 8.5 seconds. Stays on until pressed again: the thumb presses twice for 0.1 seconds, once to switch it on and once to switch it off. The lantern is up for the same 8 seconds." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: Four kinds of help"><img src="media/slide-09.webp" width="560" height="315" alt="Four kinds of help Stays on until pressed again: no long hold. Repeats while held: no quick presses. Ignores a second press: a double press counts once. One press does both: no two at once." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: A fair test"><img src="media/slide-10.webp" width="560" height="315" alt="A fair test One tester, one course word, both layouts. One warm-up with each. It doesn’t count. Take turns: A, B, A, B, A, B. Write the numbers of each run and the tester’s own words." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: Who was right about A and B?"><img src="media/slide-11.webp" width="560" height="315" alt="Who was right about A and B? For player 1, Weight, Layout A, Layout B. Longest hold, 3, 13.1 s: 0 points, 1.0 s: 3 points. Errors, 2, 1: 3 points, 4: 1 point. Time, 1, 64.0 s: 3 points, 71.0 s: 2 points. Presses, 1, 50: 2 points, 67: 1 point. Weight × points, , 11 of 21, 14 of 21." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: Before you go"><img src="media/slide-12.webp" width="560" height="315" alt="Before you go Another team says your layout is worse, because it is slower. What do you answer?" loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Credits"><img src="media/slide-13.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/education. Xbox is a trademark of Microsoft. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: The cards follow stories of players that SpecialEffect, a charity in the United Kingdom, has published. The words are ours and quote nobody: players 1 and 2, player 3, player 4, player 5. Acting out a disability, two experiments: Nario-Redmond and others, 2017. A review of 12 studies: Ma and Mak, 2022. Change every button, offer a switch in place of a hold, avoid fast presses and two at once: Xbox Accessibility Guideline 107 and Game Accessibility Guidelines. Another button for a tiring action doesn’t make it less tiring: Accessible Player Experiences. Start from one person’s need, then see who else gains: Microsoft, Inclusive." loading="lazy"></a></li>
+  </ol>
+</section>
+
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Project plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-meet-the-need">Day 1: Meet the need<span>45 min</span></a></li>
+      <li><a href="#p-day-2-build-two-layouts">Day 2: Build two layouts<span>45 min</span></a></li>
+      <li><a href="#p-day-3-test">Day 3: Test<span>45 min</span></a></li>
+      <li><a href="#p-day-4-the-best-of-both">Day 4: The best of both<span>45 min</span></a></li>
+      <li><a href="#p-day-5-present-and-decide">Day 5: Present and decide<span>45 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-without-a-controller">Without a controller</a></li>
+      <li class="sub"><a href="#p-with-padforge-on-a-windows-pc">With PadForge on a Windows PC</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Turn a player’s stated need into constraints and into criteria with weights.</li><li>Build two layouts for one need and test them in a fair way.</li><li>Combine the best parts of two layouts and test the new one against the older one.</li><li>Choose a layout and defend the choice with numbers and a tester’s words.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Open the lab, press Usual layout, choose Test and play the course once. You will have felt all six actions after about two minutes.</li><li>Print the packet, and its last page once for each student. The five cards and the rubric are in it, so teams know before they start how the work is scored.</li><li>Make teams of four and decide which two teams test for each other on <span class="nb">Days 3</span> <span class="nb">and 4.</span></li><li>For <span class="nb">Day 3,</span> open the lab, choose Compare and press Open the example.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>layout</dt><dd>Which control does what, and with which help.</dd></div><div><dt>need</dt><dd>What a player can do and wants to do, in the player’s own terms.</dd></div><div><dt>constraint</dt><dd>A rule that a design keeps or breaks. Whatever breaks it is out.</dd></div><div><dt>criterion</dt><dd>Something a good design does well. It gets points. Two of them are criteria.</dd></div><div><dt>weight</dt><dd>How much a criterion counts.</dd></div><div><dt>tester</dt><dd>Somebody who tries a design and says how it went.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A controller gives each action of a game a button or a stick, and all of that can be changed. A layout says which control does what, and with which help: a lantern that stays on after one press, or one press that does two things.</p><p>A layout is good when it fits a stated need. Which one is better here?</p><div class="scroll"><table style="--n:3"><thead><tr><th scope="col">Mean of three runs</th><th scope="col"><span class="nb">Layout A</span></th><th scope="col"><span class="nb">Layout B</span></th></tr></thead><tbody><tr><td>Time</td><td><span class="nb">64.0 s</span></td><td><span class="nb">71.0 s</span></td></tr><tr><td>Errors</td><td>1</td><td>4</td></tr><tr><td>Longest hold</td><td><span class="nb">13.1 s</span></td><td><span class="nb">1.0 s</span></td></tr></tbody></table></div><p>Layout A is faster and makes fewer errors. Now read the card of <span class="nb">player 1:</span> “I press well. Holding a button down is hard.” Layout A asks this player to hold a button for <span class="nb">13 seconds.</span> For this player, B is the better one. Teams find that out with a card, a test and points that they can explain. Then they build a third layout that is better than both.</p><p>Nobody in this project acts out a disability, because studies of such exercises found that they do not reliably help and can do harm (Nario-Redmond 2017, Ma and Mak 2022). The five cards follow published stories of players instead.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">You teach</th><th scope="col">Use</th></tr></thead><tbody><tr><td><span class="nb">Grades 6</span> <span class="nb">to 8</span></td><td>All ten tasks. Three criteria are enough.</td></tr><tr><td><span class="nb">Grades 9</span> <span class="nb">to 12</span></td><td>Four criteria, each with its scale written before the test. In <span class="nb">task 10,</span> students also say what their layout gives up for what it gains.</td></tr></tbody></table></div>
+    </section>
+    <section id="p-day-1-meet-the-need" aria-labelledby="p-day-1-meet-the-need-h">
+      <h3 id="p-day-1-meet-the-need-h">Day 1: Meet the need <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a card, constraints and weighted criteria, and you sign <span class="nb">tasks 1</span> <span class="nb">and 2.</span></p><h3><span>Guess</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 2.</span> It gives two numbers for each of two layouts and no more.</p><div class="say loud"><b>Ask</b><p>Which layout is better? Raise your hand for A. Now <span class="nb">for B.</span></p></div><div class="say"><b>Expect</b><p>Nearly everybody picks A. Write both counts on the board and leave them there until <span class="nb">Day 3.</span></p></div><div class="say loud"><b>Say</b><p>Hold on to that. On <span class="nb">Day 3</span> we ask again, and you will have one more thing to go on.</p></div><h3><span>The first control</span> <span class="min">10 minutes</span></h3><p>Show <span class="nb">slide 3.</span> Teams open the lab. The first screen shows the card of <span class="nb">player 1</span> and six actions. They push the stick that should steer, then press a control for each other action, and each tile shows what the control does. Then they choose Test and play the warm-up.</p><p>Show <span class="nb">slide 4</span> while they play. The light waits at every gap, so everybody gets to the goal.</p><div class="say"><b>Look for</b><p>Teams that read “Press a control” and wait. Any button, key or switch is an answer.</p></div><div class="say loud"><b>Ask</b><p>Which of the six was the most work for your hand?</p></div><div class="say"><b>Expect</b><p>The lantern, most of the time. It has to stay up for <span class="nb">8 seconds,</span> and later for <span class="nb">11 seconds</span> with hops in between.</p></div><h3><span>Whose words count</span> <span class="min">5 minutes</span></h3><p>Show <span class="nb">slide 5.</span> Read it aloud.</p><div class="say loud"><b>Say</b><p>Ten minutes with one hand tied tells you what the first ten minutes feel like. It tells you nothing about someone who has played that way for years. So we don’t act anything out. We read what the player says, and we take it seriously.</p></div><div class="say loud"><b>Say</b><p>The controller doesn’t fit the player. Change the controller.</p></div><h3><span>Pick a card</span> <span class="min">8 minutes</span></h3><p>Show <span class="nb">slide 6.</span> <span class="nb">Player 1</span> is the example that the whole class shares. Each team picks one of <span class="nb">players 2</span> to 5 and does <span class="nb">task 1.</span> In the lab it chooses the player by number, then layout B, and presses Usual layout. The list “What this layout asks for” marks with “!” what the card speaks against.</p><div class="say loud"><b>Ask</b><p>Which of the five players can use the usual controls as they are?</p></div><div class="say"><b>Expect</b><p>None of them. The answer key says why, card by card.</p></div><div class="say"><b>Look for</b><p>A guess about what the player “has”. The card says nothing about that, and the design doesn’t need it.</p></div><h3><span>Constraints and criteria</span> <span class="min">11 minutes</span></h3><p>Show <span class="nb">slide 7</span> and fill in the first line of each table together, for <span class="nb">player 1.</span> Then teams do <span class="nb">task 2.</span></p><div class="say loud"><b>Say</b><p>A constraint is kept or broken. Broken means out. A criterion gets points, and what counts most for the player weighs most.</p></div><div class="say loud"><b>Ask</b><p>“Easy to use” is not a criterion yet. How would we see it in a number, or hear it from a tester?</p></div><div class="say"><b>Expect</b><p>Few errors, short holds, few presses, one thing at a time.</p></div><h3><span>Before you go</span> <span class="min">3 minutes</span></h3><p>Each team reads its criterion with weight 3 to the team beside it, with the words on the card behind it.</p>
+    </section>
+    <section id="p-day-2-build-two-layouts" aria-labelledby="p-day-2-build-two-layouts-h">
+      <h3 id="p-day-2-build-two-layouts-h">Day 2: Build two layouts <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has two layouts for its player, drawn in <span class="nb">task 3,</span> and a link that keeps them.</p><h3><span>Who can’t hold it?</span> <span class="min">8 minutes</span></h3><p>Show <span class="nb">slide 8.</span> Open the lab in front of the class. Give Lantern a button and hold it: the lantern is up as long as the button is down. Then switch on “Stays on until pressed again”, press once and let go.</p><div class="say loud"><b>Say</b><p>If a button must be held, ask who can’t hold it.</p></div><div class="say loud"><b>Ask</b><p>Could we just move the hold to another button?</p></div><div class="say"><b>Expect</b><p>Many say yes. The hold stays as long as before. Another button is just as tiring.</p></div><p>Show <span class="nb">slide 9</span> with the four kinds of help. Help fits a need, or it doesn’t. “Repeats while held” saves twelve presses and asks for a hold. For <span class="nb">player 1</span> the twelve presses are better.</p><h3><span>Two pairs, two layouts</span> <span class="min">22 minutes</span></h3><p>Teams split into two pairs. Pair one builds layout A in the lab, pair two builds layout B for the same card. The letters above the tiles switch between the two, and Empty clears what is left from <span class="nb">Day 1.</span> With one device, the second pair draws its idea first, and the pairs swap after <span class="nb">10 minutes.</span></p><p>Teams change each layout until the list “What this layout asks for” shows no “!”.</p><div class="say"><b>Look for</b><p>Two layouts that are nearly the same. Ask each pair for one idea that the other pair doesn’t have, such as a control that does two jobs, or a slower stick.</p></div><div class="say"><b>Look for</b><p>A pair that is done early. It plays the warm-up with its own layout.</p></div><h3><span>Draw and explain</span> <span class="min">9 minutes</span></h3><p>Each pair draws its layout in <span class="nb">task 3</span> and explains one choice to the other pair.</p><div class="say loud"><b>Say</b><p>Start with “The player can”, and end with “so we”.</p></div><h3><span>Keep the link</span> <span class="min">4 minutes</span></h3><p>Everything the team has made is in the address of the page. Press Copy link and put it where the whole team finds it tomorrow. Nobody needs an account, and the lab keeps nothing. Pairs with two devices first build layout B again beside layout A, so that one link holds both. Sign <span class="nb">task 3.</span></p>
+    </section>
+    <section id="p-day-3-test" aria-labelledby="p-day-3-test-h">
+      <h3 id="p-day-3-test-h">Day 3: Test <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has six runs, a tester’s words, and points in <span class="nb">tasks 4</span> <span class="nb">to 6.</span></p><h3><span>A fair test</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 10.</span></p><div class="say loud"><b>Ask</b><p>What if the tester plays A three times and then B three times?</p></div><div class="say"><b>Expect</b><p>The tester has practiced by the time B comes. B looks better than it is.</p></div><p>The tester comes from another team, so nobody tests their own design. Every member has a job: start the runs, write the numbers, write the tester’s words, or go to the other team as its tester.</p><h3><span>Six runs and a tester</span> <span class="min">20 minutes</span></h3><p>Teams open their link, choose Test and do <span class="nb">task 4.</span> A run takes 60 to <span class="nb">80 seconds.</span> Two warm-ups and six runs need about <span class="nb">10 minutes,</span> and the lab counts time, errors, presses and the longest hold.</p><p>A tester with a phone or a laptop can open the layout by link: “QR code for testers” is under the list on the Layout page. Then the runs stand on that device, and the tester reads the numbers aloud.</p><div class="say loud"><b>Say</b><p>Testers, the layout is on trial, not you. Say what was easy, what was hard, what you’d change.</p></div><div class="say"><b>Look for</b><p>Teams that write “good” for the tester’s words. Ask for the sentence the tester said.</p></div><h3><span>Back to the guess</span> <span class="min">10 minutes</span></h3><p>Everybody does <span class="nb">task 5</span> with the numbers of layouts A and B from <span class="nb">Day 1.</span> Then show <span class="nb">slide 11</span> and go back to the count on the board.</p><div class="say loud"><b>Ask</b><p>Who would still give <span class="nb">player 1</span> <span class="nb">layout A?</span></p></div><div class="say"><b>Expect</b><p>A has <span class="nb">11 points</span> and B has 14 of 21. A also needs a third button, and <span class="nb">player 1</span> has two switches. It is out before we count.</p></div><div class="say loud"><b>Say</b><p>A is not a bad layout. It fits somebody else.</p></div><h3><span>Your own points</span> <span class="min">7 minutes</span></h3><p>Teams give their two layouts points in <span class="nb">task 6.</span> The scale comes from <span class="nb">task 2.</span> In the lab, Compare multiplies and adds for them, so they can check their sums. Sign <span class="nb">tasks 4</span> <span class="nb">to 6.</span></p>
+    </section>
+    <section id="p-day-4-the-best-of-both" aria-labelledby="p-day-4-the-best-of-both-h">
+      <h3 id="p-day-4-the-best-of-both-h">Day 4: The best of both <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a third layout, a change log and a second test in <span class="nb">tasks 7</span> <span class="nb">to 9.</span></p><h3><span>Part by part</span> <span class="min">8 minutes</span></h3><p>Teams open Compare and go through the six parts: time first, then errors, presses and hold. In <span class="nb">task 7</span> they write which layout was better at each part and what they take from it.</p><div class="say"><b>Look for</b><p>“We take B because it won.” B won as a whole. Part by part it may have lost three times.</p></div><h3><span>Build the third layout</span> <span class="min">12 minutes</span></h3><p>Teams choose layout C on the Layout page, press “Copy of A” or “Copy of B”, and change what the other one did better. Each change gets a line in the log of <span class="nb">task 8:</span> what, why, and what they expect.</p><h3><span>Test again</span> <span class="min">17 minutes</span></h3><p>The older layout plays again too. Teams choose layout D and press the copy of their better one, A or B. The same tester plays one warm-up with C, then D, C, D, C, D, C, and the team does <span class="nb">task 9.</span></p><div class="say loud"><b>Ask</b><p>Why does the older layout have to run again? We have its numbers.</p></div><div class="say"><b>Expect</b><p>The tester is better today than yesterday. In the example of the answer key, layout B goes from 14 to <span class="nb">16 points</span> and nobody touched it.</p></div><h3><span>What came true</span> <span class="min">6 minutes</span></h3><p>Teams write the last column of the change log and give points to C and D. A change that didn’t help is a result too. Sign <span class="nb">tasks 7</span> <span class="nb">to 9.</span></p>
+    </section>
+    <section id="p-day-5-present-and-decide" aria-labelledby="p-day-5-present-and-decide-h">
+      <h3 id="p-day-5-present-and-decide-h">Day 5: Present and decide <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has shown its layout, and each student has written <span class="nb">task 10</span> alone.</p><h3><span>Get ready</span> <span class="min">8 minutes</span></h3><p>Teams plan three minutes: the player’s words, one thing that both tests showed, one change and what it did, and what the layout still does badly.</p><h3><span>Show it</span> <span class="min">25 minutes</span></h3><p>Three minutes for each team and one question from the class. With six teams this takes <span class="nb">24 minutes.</span> The layout is on the screen, and one member of the team shows the part they talk about.</p><div class="say loud"><b>Ask</b><p>Which number changed your mind?</p></div><div class="say"><b>Look for</b><p>Decisions that end in “we like it”. Ask for the criterion.</p></div><h3><span>Write it down</span> <span class="min">10 minutes</span></h3><p>Show <span class="nb">slide 12.</span> Each student answers <span class="nb">task 10</span> alone. Collect the packets. Score with the rubric, which the teams have had since <span class="nb">Day 1.</span></p><p>End with the question that turns one player’s layout into a design for many: who else would want a lantern that stays on? Somebody with a baby on one arm, with a sore thumb, or with a sandwich.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Three days still make a whole project: <span class="nb">Days 1</span> to 3, with <span class="nb">task 10</span> as homework and <span class="nb">32 points,</span> without the line on layout C. With four days, leave out the talks and let two teams show each other their layouts.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“The faster layout is the better one.” Faster for whom? Send them back to the card.</li><li>“More help is always better.” Help asks for something too. Repeating taps need a hold, and a control with three jobs brings more errors.</li><li>“The tester liked B, so the player will.” The tester’s words tell what the layout asks for. The card tells whether the player can give it.</li><li>“Weights are a matter of taste.” They come from the card. A team that can’t point to a line on the card changes the weight.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English get the six words on the wall, each with its example from <span class="nb">player 1:</span> “constraint: one stick and two switches”, “criterion: short holds”, “weight: 3”. They say their criteria to a partner before they write. Sentence starters: “The player can ___, so we ___.” “Layout C is better at ___, because ___.”</p><p>Students with an IEP or a 504 plan can have the card read aloud, speak the change log and have a partner write it, and hand in <span class="nb">tasks 2,</span> 6 and 10 in place of all ten. The lab works with a controller, with keys alone and with a single switch. A student who uses a switch or a controller of their own can plug it in and test with it. Whether they talk about it is their choice, and nobody is asked to speak for other players.</p><p>The lab makes no sound, so nobody has to hear it. The course has to be seen. A student who doesn’t see it well can lead the criteria and the log. A screen reader reads the line above it and all tables.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>Which single kind of help would serve the most players on the five cards? Prove it with the cards. Answer: a lantern that stays on until it is pressed again. <span class="nb">Players 1,</span> 4 and 5 don’t want long holds, and <span class="nb">players 2,</span> 3 and 5 don’t want two things at once. This help takes away both, so all five gain.</p>
+    </section>
+    <section id="p-without-a-controller" aria-labelledby="p-without-a-controller-h">
+      <h3 id="p-without-a-controller-h">Without a controller</h3>
+      <p>The lab has a controller on the screen and two big switches, and it takes any key. A mouse presses one thing at a time, so for two things at once its tester needs a lantern that stays on, a key, or a touch screen.</p>
+    </section>
+    <section id="p-with-padforge-on-a-windows-pc" aria-labelledby="p-with-padforge-on-a-windows-pc-h">
+      <h3 id="p-with-padforge-on-a-windows-pc-h">With PadForge on a Windows PC</h3>
+      <p>PadForge is a free program that gives a real controller a new layout, and every game can have its own. A class that has it can take the finished layout out of the lab and into a game.</p><ul><li>On a mapping row, set Mode to Toggle. One press holds the output, and the next lets it go.</li><li>In a macro, Fire can wait (On Long Press) or repeat (Turbo). One macro can press two buttons.</li><li>On the Profiles page, turn on Switch Profiles by Game. A profile then loads with its game.</li></ul><p>In the lab, “Usual layout” uses the left stick, A, B, X and Menu, so a team can test the layout it built in PadForge on the same course. The setup page says what gets installed and who has to approve it: <a href="https://padforge.org/education/setup/">padforge.org/education/setup</a></p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 11-18, 225 minutes, about 90 of them on a screen. Counts as Engineering or art.</p>
+    <p class="ls-gets"><a href="E09-controls-for-everyone-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="E09-controls-for-everyone-home-guide.pdf" download aria-label="Home guide, PDF, 81 KB">PDF<span>81 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child designs the controls of a small game for one player, tests them with you, and makes them better. It takes five days of <span class="nb">45 minutes:</span> a need, a plan, a test, a change, and a decision with reasons. Do <span class="nb">Days 1</span> to 3 in one week and <span class="nb">Days 4</span> and 5 in the next.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer, tablet or phone with a browser. The lab has a controller on the screen and two big switches, and it takes any key. A game controller makes it more fun.</li><li>The project packet, printed once. Where it speaks of a team or of two pairs, your child is all of them. You are the tester.</li><li>A place to keep a link. The lab keeps nothing, and the whole work is in the address of the page.</li></ul>
+    </section>
+    <section id="h-day-1-meet-the-player" aria-labelledby="h-day-1-meet-the-player-h">
+      <h3 id="h-day-1-meet-the-player-h">Day 1: Meet the player <span class="min">45 minutes</span></h3>
+      <div class="say loud"><b>Ask</b><p>Layout A takes <span class="nb">64 seconds</span> with 1 error. Layout B takes <span class="nb">71 seconds</span> with 4 errors. Which one is better?</p></div><div class="say"><b>Expect</b><p>Your child will probably say A. Write it down. On <span class="nb">Day 3</span> it comes back.</p></div><p>Open the lab. Your child gives the six actions a control, chooses Test and plays the warm-up. Then read the five cards in the packet together. <span class="nb">Player 1</span> is the example. Your child picks one of the others and does <span class="nb">tasks 1</span> <span class="nb">and 2.</span></p><p>Nobody acts out how the player lives. Ten minutes of pretending says nothing about somebody who has played that way for years. The card is enough.</p><p>A constraint is a rule that is kept or broken. A criterion gets points. If your child writes “easy to use”, ask how you would see it in a number.</p>
+    </section>
+    <section id="h-day-2-two-layouts" aria-labelledby="h-day-2-two-layouts-h">
+      <h3 id="h-day-2-two-layouts-h">Day 2: Two layouts <span class="min">45 minutes</span></h3>
+      <p>Your child builds layout A, then layout B with another idea, and draws both in <span class="nb">task 3.</span> The letters A and B above the tiles switch between them. The list “What this layout asks for” marks with “!” what the card speaks against. If your child is stuck, the answer key has one layout that fits each card.</p><div class="say loud"><b>Ask</b><p>If a button must be held, who can’t hold it?</p></div><div class="say"><b>Expect</b><p>The player on some cards. Also somebody with a sore thumb, or with a baby on one arm.</p></div><p>At the end press Copy link and keep the link.</p>
+    </section>
+    <section id="h-day-3-you-are-the-tester" aria-labelledby="h-day-3-you-are-the-tester-h">
+      <h3 id="h-day-3-you-are-the-tester-h">Day 3: You are the tester <span class="min">45 minutes</span></h3>
+      <p>You play and your child writes. You don’t have to be good at games: nothing chases the light, and everybody gets to the goal. Play one warm-up with each layout, then A, B, A, B, A, B. Your child writes the numbers in <span class="nb">task 4</span> and asks you what was easy and what was hard. Say it plainly. The layout is on trial, not you and not your child.</p><p>Then your child does the practice in <span class="nb">task 5.</span> Layout A gets <span class="nb">11 points</span> and layout B gets 14. Go back to the guess from <span class="nb">Day 1:</span> A is faster, and it asks <span class="nb">player 1</span> to hold a button for <span class="nb">13 seconds.</span> In <span class="nb">task 6</span> your child’s own two layouts get their points.</p><p>You can stop here. Two layouts, a test and a score are a finished piece of work. Do <span class="nb">task 10</span> then.</p>
+    </section>
+    <section id="h-day-4-the-best-of-both" aria-labelledby="h-day-4-the-best-of-both-h">
+      <h3 id="h-day-4-the-best-of-both-h">Day 4: The best of both <span class="min">45 minutes</span></h3>
+      <p>Your child looks at Compare, takes the best parts of A and B for layout C, and writes each change into the log <span class="nb">(tasks 7</span> and 8). The better old layout goes into D as a copy. Then you play again, one warm-up and D, C, D, C, D, C <span class="nb">(task 9).</span> The old one plays again because you have had practice since.</p>
+    </section>
+    <section id="h-day-5-decide-and-show" aria-labelledby="h-day-5-decide-and-show-h">
+      <h3 id="h-day-5-decide-and-show-h">Day 5: Decide and show <span class="min">45 minutes</span></h3>
+      <p>Your child writes <span class="nb">task 10</span> and then shows the work in three minutes to somebody who hasn’t seen it, at the table or in a video call. Score the packet together with the rubric. The answer key has a finished example with 36 of <span class="nb">40 points</span> and the reasons.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 9 or 10: <span class="nb">Days 1</span> and 2 with <span class="nb">player 1.</span> One layout, one test, and a drawing of it.</li><li>Age 15 and up: Your child writes a scale for every criterion before the test, and asks a second tester. Do both testers lead to the same decision?</li><li>Two children: Each builds one layout for the same card, and they test for each other.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Your child designed a controller layout for a stated need, set constraints and weighted criteria, ran two tests with three runs for each layout, kept a change log, and defended a decision with data. Keep the packet, the link and a picture of <span class="nb">layout C.</span></p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>Standards for Technological and Engineering Literacy</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>National Core Arts Standards</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>AP® Computer Science Principles</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>ABET CAC student outcomes</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>ABET EAC student outcomes</span></label>
+      <label><input type="radio" name="fw" id="fw10"><span>CS2023 (ACM, IEEE-CS, AAAI)</span></label>
+      <label><input type="radio" name="fw" id="fw11"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw12"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw13"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw14"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw15"><span>Virginia</span></label>
+      <label><input type="radio" name="fw" id="fw16"><span>National Career Clusters Framework</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]),.ls-tables:has(#fw10:checked) [data-fw]:not([data-fw="10"]),.ls-tables:has(#fw11:checked) [data-fw]:not([data-fw="11"]),.ls-tables:has(#fw12:checked) [data-fw]:not([data-fw="12"]),.ls-tables:has(#fw13:checked) [data-fw]:not([data-fw="13"]),.ls-tables:has(#fw14:checked) [data-fw]:not([data-fw="14"]),.ls-tables:has(#fw15:checked) [data-fw]:not([data-fw="15"]),.ls-tables:has(#fw16:checked) [data-fw]:not([data-fw="16"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=6">MP3</a></td><td role="cell">Build an argument from evidence, and weigh other people’s arguments</td><td role="cell">Part</td><td role="cell">Teams defend their layout with time and error numbers when they present it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/ms-ets1-1-engineering-design"><span class="nb">MS-ETS1-1</span></a></td><td role="cell">State the goals and limits of a design problem exactly enough to succeed, with the science and the effects on people and nature in mind</td><td role="cell">Part</td><td role="cell">Teams turn a player’s stated needs into written criteria and constraints that can be measured. Scientific principles and effects on the environment are not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/ms-ets1-2-engineering-design"><span class="nb">MS-ETS1-2</span></a></td><td role="cell">Judge rival designs with an orderly method against the goals and limits</td><td role="cell">Full</td><td role="cell">Teams play two layouts in turns on one course and score both against weighted criteria and their constraints.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/ms-ets1-3-engineering-design"><span class="nb">MS-ETS1-3</span></a></td><td role="cell">Compare the test results of several designs and join the best parts of each in a new one</td><td role="cell">Full</td><td role="cell">Teams compare two layouts part by part, build a third one from what was better in each, and test it.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/ms-ets1-4-engineering-design"><span class="nb">MS-ETS1-4</span></a></td><td role="cell">Build a model that gives test data, and use it to change and retest a design until it works best</td><td role="cell">Part</td><td role="cell">Teams build working layouts, test them in two rounds and change them by the numbers. The course that gives the data is ready-made.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/dci-arrangement/ms-ets1-engineering-design">MS.ETS1.B</a></td><td role="cell">Know that designs are tested, judged by an orderly method, changed after the test, and sometimes combined</td><td role="cell">Full</td><td role="cell">Teams score two layouts by one method, change what the test found wrong and join the best parts of both in a third.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=12">SEP Constructing Explanations and Designing Solutions <span class="nb">(6-8)</span></a></td><td role="cell">Carry a design project through its cycle to a solution that meets set goals and limits</td><td role="cell">Full</td><td role="cell">Teams go through the whole cycle in five class periods: need, criteria, layout, test, improvement and presentation.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/hs-ets1-3-engineering-design"><span class="nb">HS-ETS1-3</span></a></td><td role="cell">Judge a solution to a hard real problem by ranked goals and trade-offs, such as cost, safety, reliability, looks and effects on society</td><td role="cell">Part</td><td role="cell">Teams score layouts with ranked criteria and name what their choice gives up. Cost, safety and effects on society are not weighed.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=12">SEP Constructing Explanations and Designing Solutions <span class="nb">(9-12)</span></a></td><td role="cell">Design, judge or improve a solution to a hard real problem with science, own data, ranked goals and trade-offs</td><td role="cell">Part</td><td role="cell">Teams design, score and refine layouts with their own data, ranked criteria and a named trade-off. Scientific knowledge plays no part.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=17"><span class="nb">2-AP-15</span></a></td><td role="cell">Ask teammates and users what they think and improve the solution with it</td><td role="cell">Part</td><td role="cell">Teams write down what a tester from another team says and change the layout because of it. The player on the card is not asked.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=13"><span class="nb">2-CS-01</span></a></td><td role="cell">Suggest a better design for a device after studying how people use it</td><td role="cell">Full</td><td role="cell">Teams measure how a control layout works for a player with stated needs and redesign it from the times and errors.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=24"><span class="nb">3A-AP-21</span></a></td><td role="cell">Test a digital product and change it so that more people can use it with ease</td><td role="cell">Full</td><td role="cell">Teams test their control layout by time and errors, compare it with the needs of the player and improve it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=66"><span class="nb">MS-PRO-TR-19</span></a></td><td role="cell">Test a piece of technology step by step, improve it and record what changed</td><td role="cell">Full</td><td role="cell">Teams test layouts on a fixed course, improve them part by part and log each change, its reason and its result.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=66"><span class="nb">MS-PRO-TR-20</span></a></td><td role="cell">Use what users say to make technology easier to use and open to more people</td><td role="cell">Part</td><td role="cell">Teams change a layout after the words of a tester from another team. The player on the card is not asked.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=91"><span class="nb">MS-SYS-IM-36</span></a></td><td role="cell">Work as a team to make a computing system suit people with different needs</td><td role="cell">Full</td><td role="cell">Teams design, test and improve a control layout for a player whose needs differ from what a standard controller expects.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=52"><span class="nb">HS-ALG-IM-09</span></a></td><td role="cell">Design technology by starting from the people who will use it</td><td role="cell">Part</td><td role="cell">Teams turn the stated needs of a player into criteria, constraints and a control layout, and the parts left out are accessibility law and wider social effects.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=66"><span class="nb">HS-PRO-TR-19</span></a></td><td role="cell">Check whether technology does what its plan and its design values ask for</td><td role="cell">Part</td><td role="cell">Teams check their layout against their own written criteria with times and error counts, and they do not rate the whole experience of the user.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=67"><span class="nb">HS-PRO-TR-20</span></a></td><td role="cell">Improve technology with test results and comments from users</td><td role="cell">Full</td><td role="cell">Teams change their layout after six timed runs and the tester’s own words, and then test it again.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=143"><span class="nb">S1-GMD-PX-06</span></a></td><td role="cell">Watch people use a game and turn what goes wrong into design changes</td><td role="cell">Full</td><td role="cell">Teams watch a tester play, write down what was hard and turn it into changes.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=146"><span class="nb">S2-GMD-PX-05</span></a></td><td role="cell">Compare two versions of a game with chosen measures and say which works better</td><td role="cell">Full</td><td role="cell">Teams play two layouts in turns on one course, score them with weighted measures and say which works better.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.4.a</a></td><td role="cell">Follow a planned design process to solve a real problem</td><td role="cell">Full</td><td role="cell">Teams go from the needs of a player to criteria, a design, a test and an improved layout for a real problem of access.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.4.b</a></td><td role="cell">Plan a design with digital tools while keeping limits and risks in mind</td><td role="cell">Part</td><td role="cell">Teams plan and build layouts in a digital tool and within constraints. Choosing the tool and weighing risks are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.4.c</a></td><td role="cell">Build a trial version, test it and improve it in rounds</td><td role="cell">Full</td><td role="cell">Teams make a control layout, test it on a fixed course and improve it from the results.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.7.c</a></td><td role="cell">Do a fair share in a team where people have different roles</td><td role="cell">Full</td><td role="cell">Each member has a job in the tests: start the runs, write the numbers, write the tester’s words, or test for another team.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">Standards for Technological and Engineering Literacy</h3>
+      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-1M</span></a></td><td role="cell">Solve problems creatively to improve a device or find a new way</td><td role="cell">Part</td><td role="cell">Teams change the controls of an existing game for a player’s needs. They do the part on improving an existing device.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-2S</span></a></td><td role="cell">Give reasons for a design decision</td><td role="cell">Full</td><td role="cell">Teams present their layout and defend their choices with the time and error numbers from their tests.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-5G</span></a></td><td role="cell">Weigh what is gained against what is lost, from more than one point of view</td><td role="cell">Part</td><td role="cell">Teams weigh speed against long holds with the card, the tester’s words and their own view. Society’s view is left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7Q</span></a></td><td role="cell">Go through the whole design process</td><td role="cell">Full</td><td role="cell">Teams go from needs to criteria, a design, a test, an improvement and a presentation.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7R</span></a></td><td role="cell">Improve a design until it fits its criteria and limits</td><td role="cell">Full</td><td role="cell">Teams compare test results with their criteria and constraints and change the layout to fit them better.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7S</span></a></td><td role="cell">Design around how people move, reach and sense</td><td role="cell">Full</td><td role="cell">Teams list what the player can press, hold and steer with, and fit each layout to it.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7U</span></a></td><td role="cell">Judge the strong and weak points of different designs</td><td role="cell">Full</td><td role="cell">Teams compare two layouts part by part and name the stronger one at each part, with a number.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-8K</span></a></td><td role="cell">Plan a way to collect data about a system</td><td role="cell">Part</td><td role="cell">Teams choose which numbers count for their player and set the scale. The course and the order of the runs are given.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-2X</span></a></td><td role="cell">Show how criteria and limits shaped a finished design</td><td role="cell">Part</td><td role="cell">Teams say which criteria and constraints led to which parts of their layout. They cite one product, their own.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7X</span></a></td><td role="cell">Write down what was traded for what on the way to a design</td><td role="cell">Full</td><td role="cell">A change log holds each change, its reason and its result, and the decision names what the layout gives up.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7Y</span></a></td><td role="cell">Get the best out of a design within its limits</td><td role="cell">Part</td><td role="cell">Teams use test numbers to improve the layout within its constraints. They do one round of improvement.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7Z</span></a></td><td role="cell">Design around the person who will use it</td><td role="cell">Part</td><td role="cell">Teams start from the needs of one player, in the player’s own terms, and judge the layout by them. The needs come from a written description, so teams don’t gather them from the player.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-8Q</span></a></td><td role="cell">Use data to decide about a product or system</td><td role="cell">Part</td><td role="cell">Teams use time and error data from their tests to decide what to change. They use a small set of data and leave out long-term trends.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">National Core Arts Standards, Media Arts</h3>
+      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nationalartsstandards.org/sites/default/files/2021-11/Media%20Arts%20at%20a%20Glance.pdf">MA:Cr2.1.7</a></td><td role="cell">Plan, propose and judge prototypes for a media work, with its intent and means in mind</td><td role="cell">Part</td><td role="cell">Teams plan, propose and test prototypes of the controls for an interactive game. The controls are the one part of the media work that they design.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nationalartsstandards.org/sites/default/files/2021-11/Media%20Arts%20at%20a%20Glance.pdf">MA:Cr2.1.8</a></td><td role="cell">Organize and critique prototypes for a media work, with its intent and setting in mind</td><td role="cell">Part</td><td role="cell">Teams test and critique prototypes of the controls for an interactive game and revise them. The controls are the one part of the media work that they design.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">AP® Computer Science Principles</h3>
+<p class="fine">Effective Fall 2023, in force for 2026-27</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">CRD-1.A</span></a></td><td role="cell">Say how working with others makes a computing product better</td><td role="cell">Part</td><td role="cell">Teams work from a player’s stated needs and say what those needs changed in the layout. They do the part on consulting users, applied to one product.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">CRD-2.F</span></a></td><td role="cell">Plan a program and the way a person works it</td><td role="cell">Part</td><td role="cell">Teams turn a player’s needs into requirements, draw the control layout and test it. They design the interface part and write no program.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g9">ABET CAC student outcomes</h3>
+<p class="fine">2026-2027</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-computing-programs-2026-2027/">CAC Criterion 3 (2)</a></td><td role="cell">Build and judge a computing solution against its requirements</td><td role="cell">Part</td><td role="cell">Teams set up a control layout in software and test it against their criteria. The software is ready-made, so they configure it and write none.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-computing-programs-2026-2027/">CAC Criterion 3 (3)</a></td><td role="cell">Explain work clearly in professional settings</td><td role="cell">Part</td><td role="cell">Teams present a design and its test results to the class.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-computing-programs-2026-2027/">CAC Criterion 3 (5)</a></td><td role="cell">Work well as a member or leader of a team</td><td role="cell">Part</td><td role="cell">Teams carry one project through five class periods. The project is a small piece of practice toward this outcome.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g10">ABET EAC student outcomes</h3>
+<p class="fine">2026-2027</p>      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2026-2027/">EAC Criterion 3 (2)</a></td><td role="cell">Design something that meets stated needs and weighs its wider effects</td><td role="cell">Part</td><td role="cell">Teams design, test and improve a control layout for a stated need. They weigh the player’s needs, and economic and environmental factors stay out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2026-2027/">EAC Criterion 3 (3)</a></td><td role="cell">Explain work clearly to different listeners</td><td role="cell">Part</td><td role="cell">Teams present their design and the numbers behind it to one audience, the class.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2026-2027/">EAC Criterion 3 (5)</a></td><td role="cell">Work well in a team that plans and meets its goals</td><td role="cell">Part</td><td role="cell">Teams carry one project through five class periods and meet a set of criteria together. The project is a small piece of practice toward this outcome.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g11">CS2023 (ACM, IEEE-CS, AAAI)</h3>
+<p class="fine">2023, body of knowledge</p>      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf">HCI-Accessibility</a></td><td role="cell">Design so that people with different abilities can use it</td><td role="cell">Part</td><td role="cell">Teams design a control layout for a player whose needs differ from the usual ones. They do the part on features that make access possible and leave out law and published standards.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">HCI-Design</span></a></td><td role="cell">Prototype, test and improve a system within limits</td><td role="cell">Part</td><td role="cell">Teams build a layout, test it, and improve it within stated constraints. They do the part on iterative design and leave out software patterns.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">HCI-Evaluation</span></a></td><td role="cell">Test a design with people</td><td role="cell">Part</td><td role="cell">Teams test two layouts in turns and collect numbers and a tester’s words. They leave out groups of testers and ethical approval.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">HCI-User</span></a></td><td role="cell">Learn what users need and what their bodies and minds can do</td><td role="cell">Part</td><td role="cell">Teams start from a player’s stated needs and turn them into requirements. They do the part on needs and leave out interviews and surveys of their own.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g12">California: Next Generation Science Standards</h3>
+<p class="fine">2013, in force in 2026-27</p>      <table role="table" aria-labelledby="g12">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/pl/documents/preferredintegratedgr8.pdf"><span class="nb">MS-ETS1-1</span></a></td><td role="cell">Set clear criteria and limits for a design problem</td><td role="cell">Part</td><td role="cell">Teams turn a player’s needs into criteria and constraints. Science and effects on nature are not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/pl/documents/preferredintegratedgr8.pdf"><span class="nb">MS-ETS1-2</span></a></td><td role="cell">Judge competing designs with a fair, organized method</td><td role="cell">Full</td><td role="cell">Teams play two layouts in turns on one course and score both against weighted criteria and their constraints.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/pl/documents/preferredintegratedgr8.pdf"><span class="nb">MS-ETS1-3</span></a></td><td role="cell">Compare test results of several designs and combine the best parts</td><td role="cell">Full</td><td role="cell">Teams compare two layouts part by part, build a third one from what was better in each, and test it.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/pl/documents/preferredintegratedgr8.pdf"><span class="nb">MS-ETS1-4</span></a></td><td role="cell">Build a model that gives test data, and use the data to improve a design</td><td role="cell">Part</td><td role="cell">Teams build working layouts, test them in two rounds and change them by the numbers. The course that gives the data is ready-made.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g13">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g13">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">6-8.AP.15</span></a></td><td role="cell">Use feedback from teammates and users to improve a solution</td><td role="cell">Part</td><td role="cell">Teams change their layout after a tester’s words and numbers. The player on the card is not asked.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">6-8.CS.1</span></a></td><td role="cell">Design changes to a device so that people can use it better</td><td role="cell">Full</td><td role="cell">Teams design a controller layout for a player’s stated needs, test it with times and errors, and improve it.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">6-8.IC.21</span></a></td><td role="cell">Discuss bias and accessibility in technology that exists</td><td role="cell">Part</td><td role="cell">Teams find out which players the usual controls leave out, and why. Bias in software is not covered.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="12">
+      <h3 id="g14">Florida: Computer Science</h3>
+<p class="fine">Florida’s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g14">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119702">SC.6.PE.3.5</a></td><td role="cell">Make a visual representation of a solution to a problem</td><td role="cell">Full</td><td role="cell">Teams draw the layout they propose for the player.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119789">SC.7.ET.3.1</a></td><td role="cell">Describe how adaptive technology helps people in daily life</td><td role="cell">Part</td><td role="cell">Teams explain how their layout helps one player. The part met is one case, game controls.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119851">SC.8.ET.1.2</a></td><td role="cell">Name challenges people meet when they learn to use a computer interface</td><td role="cell">Part</td><td role="cell">Teams list what in the usual controls their player can’t use. The part met is one interface and one player.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/120001">SC.912.ET.1.2</a></td><td role="cell">Describe physical and cognitive challenges people meet when they learn to use an interface</td><td role="cell">Part</td><td role="cell">Teams list what in the usual controls is hard for their player. The part met is the physical side.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119981">SC.912.TI.1.7</a></td><td role="cell">Judge how technology can improve accessibility for learners with different needs</td><td role="cell">Part</td><td role="cell">Teams test with times and errors whether a new layout serves the player better. The part met is one technology and one user.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="13">
+      <h3 id="g15">New York: Computer Science and Digital Fluency</h3>
+<p class="fine">December 2020, full implementation since September 2024</p>      <table role="table" aria-labelledby="g15">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">4-6.IC.6</span></a></td><td role="cell">Find and explain ways to make a device easier to use for people with different needs</td><td role="cell">Full</td><td role="cell">Teams find what in the usual controls stops a player and explain how their layout removes it.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">4-6.NSD.1</span></a></td><td role="cell">Suggest a better design after studying how people use a device</td><td role="cell">Full</td><td role="cell">Teams time a course with a layout, study the errors and propose a better one.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">7-8.IC.6</span></a></td><td role="cell">Judge how well a device suits the needs of its users</td><td role="cell">Full</td><td role="cell">Teams judge the usual controls and their own layouts against a player’s stated needs.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">7-8.NSD.1</span></a></td><td role="cell">Design an interface that is usable, accessible and pleasant</td><td role="cell">Part</td><td role="cell">Teams design controls that a player can use. Whether people like the design is not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">9-12.IC.6</span></a></td><td role="cell">Make things with a computer that meet the needs of users with disabilities</td><td role="cell">Part</td><td role="cell">Teams make a working layout for a player’s needs. They don’t check it against an accessibility standard.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="13">
+      <h3 id="g16">New York: P-12 Science</h3>
+<p class="fine">2016, in force in 2026-27</p>      <table role="table" aria-labelledby="g16">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/p-12-science-learning-standards.pdf"><span class="nb">MS-ETS1-1</span></a></td><td role="cell">Set clear criteria and limits for a design problem</td><td role="cell">Part</td><td role="cell">Teams turn a player’s needs into criteria and constraints. Science and effects on nature are not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/p-12-science-learning-standards.pdf"><span class="nb">MS-ETS1-2</span></a></td><td role="cell">Judge competing designs with a fair, organized method</td><td role="cell">Full</td><td role="cell">Teams play two layouts in turns on one course and score both against weighted criteria and their constraints.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/p-12-science-learning-standards.pdf"><span class="nb">MS-ETS1-4</span></a></td><td role="cell">Build a model that gives test data, and use the data to improve a design</td><td role="cell">Part</td><td role="cell">Teams build working layouts, test them in two rounds and change them by the numbers. The course that gives the data is ready-made.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/p-12-science-learning-standards.pdf"><span class="nb">HS-ETS1-3</span></a></td><td role="cell">Judge a solution by ranked criteria and trade-offs</td><td role="cell">Part</td><td role="cell">Teams rank criteria and name what their choice gives up. Cost, safety and effects on nature are not covered.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="14">
+      <h3 id="g17">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g17">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112b.pdf#page=3">§112.26(b)(1)(B)</a></td><td role="cell">Plan and carry out investigations, and design solutions with engineering practices</td><td role="cell">Part</td><td role="cell">Teams design a control layout for a player’s stated needs, test it and improve it. The part met is the engineering half.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112b.pdf#page=3">§112.26(b)(2)(D)</a></td><td role="cell">Judge the design of experiments and of engineered solutions</td><td role="cell">Part</td><td role="cell">Teams judge two layouts by numbers from one course. The part met is judging an engineering design.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=2">§126.17(c)(3)(B)</a></td><td role="cell">Carry out a design process with digital tools and compare and judge the results</td><td role="cell">Full</td><td role="cell">Teams carry out a design process in the lab and compare layouts by time and errors.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112b.pdf#page=7">§112.27(b)(1)(B)</a></td><td role="cell">Plan and carry out investigations, and design solutions with engineering practices</td><td role="cell">Part</td><td role="cell">Teams design a control layout for a player’s stated needs, test it and improve it. The part met is the engineering half.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112b.pdf#page=8">§112.27(b)(2)(D)</a></td><td role="cell">Judge the design of experiments and of engineered solutions</td><td role="cell">Part</td><td role="cell">Teams judge two layouts by numbers from one course. The part met is judging an engineering design.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=5">§126.18(c)(3)(B)</a></td><td role="cell">Carry out a design process, with planning and a choice of digital tools, and refine a prototype by trial</td><td role="cell">Part</td><td role="cell">Teams plan a layout, test it and refine it. The part met is planning and refining. The tool is given, not chosen.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112b.pdf#page=12">§112.28(b)(1)(B)</a></td><td role="cell">Plan and carry out investigations, and design solutions with engineering practices</td><td role="cell">Part</td><td role="cell">Teams design a control layout for a player’s stated needs, test it and improve it. The part met is the engineering half.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112b.pdf#page=12">§112.28(b)(2)(D)</a></td><td role="cell">Judge the design of experiments and of engineered solutions</td><td role="cell">Part</td><td role="cell">Teams judge two layouts by numbers from one course. The part met is judging an engineering design.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=8">§126.19(c)(3)(B)</a></td><td role="cell">Carry out a design process: plan, choose digital tools, test, judge the limits and refine</td><td role="cell">Part</td><td role="cell">Teams plan a layout, test it, judge it against their constraints and refine it. The tool is given, not chosen.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=4">§127.391(d)(10)(B)</a></td><td role="cell">Set goals, objectives and requirements for an engineering problem</td><td role="cell">Full</td><td role="cell">Teams turn a player’s stated needs into written criteria for the layout.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=4">§127.391(d)(10)(D)</a></td><td role="cell">Set and weigh the constraints of a problem, such as health, safety, social and legal ones</td><td role="cell">Part</td><td role="cell">Teams write the constraints that the player’s needs set. The part met is the limits of use, not legal or environmental ones.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=4">§127.391(d)(10)(F)</a></td><td role="cell">Test and judge proposed solutions with engineering methods</td><td role="cell">Full</td><td role="cell">Teams test their layout on a fixed course and judge it by time and errors.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=48">§127.402(d)(11)(C)</a></td><td role="cell">Judge a prototype with observation, experiments, evidence and statistics</td><td role="cell">Part</td><td role="cell">Teams judge layouts by measured times and errors. Statistics beyond the mean are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=49">§127.402(d)(12)(B)</a></td><td role="cell">Repeat steps of the design process to improve a solution</td><td role="cell">Full</td><td role="cell">Teams change the layout after the first test and test it again.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=49">§127.402(d)(13)(A)</a></td><td role="cell">Prepare and give a presentation on every step of the design process</td><td role="cell">Part</td><td role="cell">Teams give a talk of three minutes on the need, both tests and one change. Not every step is in it.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=60">§127.690(d)(6)(A)</a></td><td role="cell">Find the problems and needs of users in real settings</td><td role="cell">Part</td><td role="cell">Teams start from needs that a player states on a card. They meet no users in real settings.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=60">§127.690(d)(6)(F)</a></td><td role="cell">Improve a design in rounds with a set test procedure</td><td role="cell">Full</td><td role="cell">Teams play the older and the new layout in turns on one course and compare the numbers.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="15">
+      <h3 id="g18">Virginia: Standards of Learning, Computer Science</h3>
+<p class="fine">2024, in force in 2026-27</p>      <table role="table" aria-labelledby="g18">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://doe.virginia.gov/teaching-learning-assessment/instruction/computer-science">8.CSY.1</a></td><td role="cell">Suggest and design better devices for the needs of different users</td><td role="cell">Full</td><td role="cell">Teams find what the usual controls ask of a player, then design, test and recommend a better layout.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="15">
+      <h3 id="g19">Virginia: Standards of Learning, Science</h3>
+<p class="fine">2018, still in force. The 2025 addition covers eleven other high school courses</p>      <table role="table" aria-labelledby="g19">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/science/standards-of-learning">6.1</a></td><td role="cell">Ask, test, measure, explain and design the way scientists and engineers do</td><td role="cell">Part</td><td role="cell">Teams define a design problem, compare solutions against criteria and improve them with data. Reading scientific texts is not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/science/standards-of-learning">PS.1</a></td><td role="cell">Ask, test, measure and explain the way scientists do, in physical science</td><td role="cell">Part</td><td role="cell">Teams test a design, improve it with data and compare solutions against criteria. Scientific theory is not covered.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="16">
+      <h3 id="g20">National Career Clusters Framework</h3>
+<p class="fine">Modernized framework, October 2024</p>      <table role="table" aria-labelledby="g20">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://careertech.org/career-clusters/advanced-manufacturing/">Advanced Manufacturing: Engineering</a></td><td role="cell">Field of work: designing products and making production better</td><td role="cell">Part</td><td role="cell">Teams turn a player’s need into constraints and weighted criteria, test two layouts and defend one with numbers. Nothing is manufactured.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://careertech.org/wp-content/uploads/2024/11/Guidebook_-National-Career-Clusters-Framework-1.pdf">Arts, Entertainment, &amp; Design: Design &amp; Digital Arts</a></td><td role="cell">Field of work: making digital media, from animation to games and user interfaces</td><td role="cell">Part</td><td role="cell">Teams design the controls of a game for one player, test two layouts and keep what worked, which is the part of this field on user experience.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>The cards follow stories of players that SpecialEffect, a charity in the United Kingdom, has published. The words are ours and quote nobody: <a href="https://www.specialeffect.org.uk/news/arlo-tomas-and-alyssa-play-mario-kart"><span class="nb">players 1</span> <span class="nb">and 2</span></a>, <a href="https://www.specialeffect.org.uk/news/familiar-feeling-gives-ron-a-great-gaming-start"><span class="nb">player 3</span></a>, <a href="https://specialeffect.org.uk/news/i-can-play-games-like-anyone-else"><span class="nb">player 4</span></a>, <a href="https://www.specialeffect.org.uk/news/absolute-magicians"><span class="nb">player 5</span></a>.</li><li>Acting out a disability, two experiments: <a href="https://doi.org/10.1037/rep0000127">Nario-Redmond and others, 2017</a>. A review of 12 studies: <a href="https://doi.org/10.1371/journal.pone.0269357">Ma and Mak, 2022</a>.</li><li>Change every button, offer a switch in place of a hold, avoid fast presses and two at once: <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/107">Xbox Accessibility Guideline 107</a> and <a href="https://gameaccessibilityguidelines.com/full-list/">Game Accessibility Guidelines</a>.</li><li>Another button for a tiring action doesn’t make it less tiring: <a href="https://accessible.games/accessible-player-experiences/access-patterns/same-controls-but-different/">Accessible Player Experiences</a>.</li><li>Start from one person’s need, then see who else gains: <a href="https://download.microsoft.com/download/b/0/d/b0d4bf87-09ce-4417-8f28-d60703d672ed/inclusive_toolkit_manual_final.pdf">Microsoft, Inclusive</a>.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>National Core Arts Standards © 2014 National Coalition for Arts Standards. Rights administered by Young Audiences, Inc. New York, NY. <a href="https://www.nationalartsstandards.org">nationalartsstandards.org</a></p><p>ISTE Standards © 2024 4.02, ISTE (International Society for Technology in Education), iste.org. All rights reserved.</p><p>International Technology and Engineering Educators Association. (2020). Standards for technological and engineering literacy: The role of technology and engineering in STEM education. www.iteea.org/STEL.aspx</p><p>ABET did not review these lessons.</p><p>Xbox and Windows are trademarks of Microsoft.</p><p>Nintendo Switch is a trademark of Nintendo.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

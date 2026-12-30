@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>What the pin reads during one press. It is 1 at first. Then it falls to 0 four times and jumps back to 1 three times in between, and stays at 0. From the first touch to the last change it takes 1.63 milliseconds.</title>
+<rect x="150" y="60" width="427.06" height="180" rx="0" fill="#17303f" stroke="none"/>
+<path d="M126 90H150.0V210H171.0V90H338.6V210H375.3V90H459.2V210H511.6V90H577.1V210H840" fill="none" stroke="#ff6b2c" stroke-width="4" stroke-linejoin="miter" stroke-linecap="round"/>
+<line x1="150" y1="36" x2="566.82" y2="36" stroke="#7cc7ea" stroke-width="3" stroke-linecap="butt"/>
+<path d="M577.06 36L565.37 30.78L565.37 41.22Z" fill="#7cc7ea" stroke="none"/>
+<line x1="577.06" y1="36" x2="160.24" y2="36" stroke="#7cc7ea" stroke-width="3" stroke-linecap="butt"/>
+<path d="M150 36L161.69 41.22L161.69 30.78Z" fill="#7cc7ea" stroke="none"/>
+<line x1="126" y1="262" x2="840" y2="262" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="150" y1="262" x2="150" y2="270" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="281" y1="262" x2="281" y2="270" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="412" y1="262" x2="412" y2="270" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="543" y1="262" x2="543" y2="270" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="674" y1="262" x2="674" y2="270" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="805" y1="262" x2="805" y2="270" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<text x="100" y="99.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="100" y="99.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="100" y="219.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="100" y="219.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="160" y="239.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="348.64" y="239.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">2</text>
+<text x="469.16" y="239.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">3</text>
+<text x="591.06" y="239.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">4</text>
+<text x="363.53" y="23.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1.63 milliseconds</text>
+<text x="363.53" y="23.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">1.63 milliseconds</text>
+<text x="705.44" y="185.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">at rest</text>
+<text x="705.44" y="185.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">at rest</text>
+<text x="150" y="293.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="150" y="293.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="281" y="293.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0.5</text>
+<text x="281" y="293.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0.5</text>
+<text x="412" y="293.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="412" y="293.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="543" y="293.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1.5</text>
+<text x="543" y="293.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">1.5</text>
+<text x="674" y="293.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">2</text>
+<text x="674" y="293.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">2</text>
+<text x="805" y="293.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">2.5</text>
+<text x="805" y="293.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">2.5</text>
+<text x="840" y="317.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">milliseconds after the first touch</text>
+<text x="840" y="317.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">milliseconds after the first touch</text>
+<text x="44" y="157.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The pin</text>
+<text x="44" y="157.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The pin</text>
+</svg>

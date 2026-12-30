@@ -1,0 +1,48 @@
+/* What the tilt lab needs beside lab.css: a scene that can be dragged, the ring on the board, and a stage in two parts. */
+
+.scene { position: relative; flex: 1; min-width: 0; min-height: 0; margin: 0 1px; overflow: hidden; }
+.scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene.live { cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+.scene.turns { cursor: move; }
+.scene:focus-visible { outline-offset: -4px; border-radius: 20px; }
+
+.grip { position: absolute; left: 0; top: 0; width: 46px; min-height: 0; height: 46px; margin: -23px 0 0 -23px; padding: 0; border-radius: 50%; background: none; cursor: ns-resize; touch-action: none; }
+.grip:hover { background: none; }
+.grip::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 13l6-6 6 6M10 19l6 6 6-6' fill='none' stroke='%23ff6b2c' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; box-shadow: 0 0 0 3px var(--ember); }
+.grip:hover::before { box-shadow: 0 0 0 4px var(--ember-lift); }
+.grip.new::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; box-shadow: 0 0 0 3px var(--ember); animation: grip 1.8s var(--ease) infinite; }
+@keyframes grip { from { transform: scale(1); opacity: .9; } to { transform: scale(1.75); opacity: 0; } }
+
+.split { flex: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: 0; }
+.split.slim { grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); }
+.split.half { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+.split > * { min-height: 0; }
+.split .chart { margin: 14px 12px 10px 0; }
+
+.stats + .stats { margin-top: 0; }
+.stats.two .stat-value { font-size: 28px; }
+.stats.four .stat { padding-inline: 10px 4px; }
+.stats.four .stat-value { font-size: 21px; }
+.row.many { flex-wrap: nowrap; gap: 6px; }
+.row.many button { flex: 1 1 auto; padding-inline: 8px; font-size: 14px; white-space: nowrap; }
+.panel .slider.slim { --name: 4.6em; }
+.panel .row { margin-top: 10px; }
+.panel .chips { margin-top: 10px; }
+.sensor { display: grid; gap: 8px; }
+.sensor .row { margin: 0; }
+.sensor p { font-size: 14px; color: var(--text-2); line-height: 1.4; }
+.sensor p b { color: var(--text-1); font-weight: 600; }
+.word .small { flex: none; }
+.readings :is(th, td) { padding-inline: 5px; }
+.readings td:last-child:has(button) { width: 26px; }
+.readings td:last-child button { min-width: 26px; }
+
+@media (max-width: 779px) {
+    .stage > .scene { flex: none; height: min(76vw, 420px); }
+    .split, .split.slim, .split.half { grid-template-columns: minmax(0, 1fr); flex: none; }
+    .split .scene { height: 300px; }
+    .split .chart { flex: none; height: 290px; margin: 0 8px 8px 4px; }
+}
+@media (min-width: 1700px) { .stats.two .stat-value { font-size: 36px; } }
+@media (prefers-reduced-motion: reduce) { .grip.new::after { animation: none; } }
+.readings.no-angles :is(th, td):is(:nth-child(4), :nth-child(5)) { display: none; }

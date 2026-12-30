@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Every Byte Yours | PadForge Education</title>
+<meta name="description" content="Three bytes say what a player does. 45 more tell the PC how to read them. A free lesson for college: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/every-byte-yours/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/every-byte-yours/">
+<meta property="og:title" content="Every Byte Yours">
+<meta property="og:description" content="Three bytes say what a player does. 45 more tell the PC how to read them. A free lesson for college: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/every-byte-yours/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A white game controller lies beside a sheet of paper headed What I send you. The sheet carries 45 bytes in six rows, a signature over the words The controller, and a seal of orange wax with a small controller in it. The cable of the controller crosses a corner of the sheet">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Every Byte Yours",
+ "description": "Three bytes say what a player does. 45 more tell the PC how to read them.",
+ "url": "https://padforge.org/education/lessons/every-byte-yours/",
+ "image": "https://padforge.org/education/lessons/every-byte-yours/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades College",
+ "about": [
+  "Computer science",
+  "Computer engineering"
+ ],
+ "timeRequired": "PT150M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/embedded/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/embedded/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/embedded/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A white game controller lies beside a sheet of paper headed What I send you. The sheet carries 45 bytes in six rows, a signature over the words The controller, and a seal of orange wax with a small controller in it. The cable of the controller crosses a corner of the sheet" fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/embedded/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">Every Byte Yours</h1>
+    <div class="ls-go">
+      <p class="t-lede">Three bytes say what a player does. 45 more tell the PC how to read them.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/contract/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="B11-every-byte-yours.zip" data-files="B11-every-byte-yours-slides.pptx B11-every-byte-yours-slides.pdf B11-every-byte-yours-lesson-plan.docx B11-every-byte-yours-lesson-plan.pdf B11-every-byte-yours-student-sheet.docx B11-every-byte-yours-student-sheet.pdf B11-every-byte-yours-quiz.docx B11-every-byte-yours-quiz.pdf B11-every-byte-yours-answer-keys.docx B11-every-byte-yours-answer-keys.pdf B11-every-byte-yours-home-guide.docx B11-every-byte-yours-home-guide.pdf">Get everything<span class="ls-size">2.5 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>For</dt><dd>College</dd></div>
+    <div><dt>Subject</dt><dd>Computer science, Computer engineering</dd></div>
+    <div><dt>Time</dt><dd>2 periods of 75 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One Raspberry Pi with PadForge Embedded for each team of three or four (4 Model B, 400, 5, 500 or 500+). Nobody needs a game controller.</li><li>One Windows PC for each Raspberry Pi, with a terminal and a browser, connected to its USB-C port</li><li>The student sheet, one for each student</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Teams get three bytes and can’t say what they mean. They learn to read the contract that explains them, and then they write one for a game controller of their own. A Raspberry Pi becomes that controller, and a program of theirs moves its stick in a circle. At the end they break the contract on purpose and find out which faults a PC never notices.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="B11-every-byte-yours-slides.pptx" download aria-label="Slides, PowerPoint, 0.5 MB">PowerPoint<span>0.5 MB</span></a><a href="B11-every-byte-yours-slides.pdf" download aria-label="Slides, PDF, 0.5 MB">PDF<span>0.5 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="B11-every-byte-yours-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.3 MB">Word<span>0.3 MB</span></a><a href="B11-every-byte-yours-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.5 MB">PDF<span>0.5 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="B11-every-byte-yours-student-sheet.docx" download aria-label="Student sheet, Word, 39 KB">Word<span>39 KB</span></a><a href="B11-every-byte-yours-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="B11-every-byte-yours-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="B11-every-byte-yours-quiz.pdf" download aria-label="Quiz, PDF, 94 KB">PDF<span>94 KB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="B11-every-byte-yours-answer-keys.docx" download aria-label="Answer keys, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="B11-every-byte-yours-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="B11-every-byte-yours-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B11-every-byte-yours-home-guide.pdf" download aria-label="Home guide, PDF, 91 KB">PDF<span>91 KB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="B11-every-byte-yours-student-sheet.docx" download aria-label="Student sheet, Word, 39 KB">Word<span>39 KB</span></a><a href="B11-every-byte-yours-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="B11-every-byte-yours-answer-keys.docx" download aria-label="Answer keys, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="B11-every-byte-yours-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="B11-every-byte-yours-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="B11-every-byte-yours-quiz.pdf" download aria-label="Quiz, PDF, 94 KB">PDF<span>94 KB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="B11-every-byte-yours-home.zip" data-files="B11-every-byte-yours-student-sheet.docx B11-every-byte-yours-student-sheet.pdf B11-every-byte-yours-quiz.docx B11-every-byte-yours-quiz.pdf B11-every-byte-yours-answer-keys.docx B11-every-byte-yours-answer-keys.pdf B11-every-byte-yours-home-guide.docx B11-every-byte-yours-home-guide.pdf" aria-label="Everything for home, ZIP, 0.8 MB">ZIP<span>0.8 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: Every Byte Yours"><img src="media/slide-01.webp" width="560" height="315" alt="Every Byte Yours A white game controller lies beside a sheet of paper headed What I send you. The sheet carries 45 bytes in six rows, a signature over the words The controller, and a seal of orange wax with a small controller in it. The cable of the controller crosses a corner of the sheet. Three bytes say what a player does. 45 more tell the PC how to read them." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: What was the player doing?"><img src="media/slide-02.webp" width="560" height="315" alt="What was the player doing? The controller sent 02 7F 81." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: Now try again"><img src="media/slide-03.webp" width="560" height="315" alt="Now try again Bit 0 of the first byte is button 1. Bit 1 is button 2. The second byte is X. The third byte is Y. Both go from −127 to 127. Up is a Y below 0." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: The same three bytes, cut"><img src="media/slide-04.webp" width="560" height="315" alt="The same three bytes, cut The report 02 7F 81 as 24 bits. Each byte begins with its lowest bit. The contract cuts them into button 1, which is 0, button 2, which is 1, six empty bits, X, which is 127, and Y, which is minus 127. Button 2 is down, and the stick is pushed right and up. Button 2, right and up. The names come from somewhere else." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: Read six reports"><img src="media/slide-05.webp" width="560" height="315" alt="Read six reports Open the lab. It begins with Read. Set your pad until both rows of bits agree. Press Check. Read all six. Then do task 1 without the lab. QR code that opens padforge.org/education/labs/contract/#do=read. padforge.org/education. /labs/contract/#do=read." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: Write the contract"><img src="media/slide-06.webp" width="560" height="315" alt="Write the contract Choose Write. The contract has eight gaps. Click a clause, and the lab says it in words. Fill the gaps. Move the stick all the way. Does the PC follow? What are the six empty bits for? QR code that opens padforge.org/education/labs/contract/#do=write. padforge.org/education. /labs/contract/#do=write." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: One clause, taken apart"><img src="media/slide-07.webp" width="560" height="315" alt="One clause, taken apart The clause 75 08. Its first byte, 75, is 0111 01 01 in bits, with the highest bit first. 0111 is 7 and means bits for each number. 01 is the kind: it holds until it is changed. The last 01 says that one byte follows. That byte is 08, so each number has 8 bits. The first byte says what it is about, how long it counts and what follows." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: What holds, and what is used up"><img src="media/slide-08.webp" width="560" height="315" alt="What holds, and what is used up What the PC remembers at each of the three inputs of the contract. At the first input, 81 02, the page is buttons, the uses are button 1 and button 2, the numbers go from 0 to 1, and there are 2 of 1 bit each. That makes 2 bits. At the second input, 81 03, the page and the range still hold, there is no use any more, and there is one part of 6 bits. That makes 6 empty bits. At the third input, 81 02, the page is desktop, the uses are X and Y, the numbers go from minus 127 to 127, and there are 2 of 8 bits each. That makes 16 bits. At each 81, the PC makes a part of the report out of its list." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: Numbers below zero"><img src="media/slide-09.webp" width="560" height="315" alt="Numbers below zero All bytes from 00 to FF on a line, read in two ways. If the smallest number is 0, 81 is 129, and the bytes go from 0 to 255. If the smallest number is below 0, 81 is minus 127, and FF is minus 1. Up to 7F both readings agree. The same byte is 129 or −127. The contract decides." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: Words for today"><img src="media/slide-10.webp" width="560" height="315" alt="Words for today report. The bytes that a controller sends each time. Here there are three. report descriptor. The bytes that say what each bit of a report means. This lesson calls it the contract. item. One statement of a descriptor. This lesson calls it a clause. usage. What a number is for, written as a number itself. 30 is X, and 31 is Y." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: The contract says 0 to 255. What is 81?"><img src="media/slide-11.webp" width="560" height="315" alt="The contract says 0 to 255. What is 81? −127. 129. 81. −81." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: The contract says 0 to 255. What is 81?"><img src="media/slide-12.webp" width="560" height="315" alt="The contract says 0 to 255. What is 81? −127. 129  ✓. 81. −81. Its smallest number is 0, so no byte is below zero." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: A pad of your own"><img src="media/slide-13.webp" width="560" height="315" alt="A pad of your own Type your team’s word. It gives you a pad. Write its eight numbers on your sheet first. Fill the gaps, and press Copy contract.txt. On the Raspberry Pi, paste it into mine.txt. Let contract.py read it back to you. QR code that opens padforge.org/education/labs/contract/#do=write. padforge.org/education. /labs/contract/#do=write." loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: Let the Raspberry Pi read it back"><img src="media/slide-14.webp" width="560" height="315" alt="Let the Raspberry Pi read it back $ nano mine.txt. $ python3 contract.py mine.txt. ... 45 bytes describe a report of 24 bits.   bits  0 to 0   button 1  0 to 1.   bits  1 to 1   button 2  0 to 1.   bits  2 to 7   empty.   bits  8 to 15  X         -127 to 127.   bits 16 to 23  Y         -127 to 127." loading="lazy"></a></li>
+    <li><a href="slides/15.webp" data-slide aria-label="Open slide 15: Which one is used up at the next 81?"><img src="media/slide-15.webp" width="560" height="315" alt="Which one is used up at the next 81? 75 08, 8 bits each. 95 02, two of them. 09 30, use: X. 15 81, smallest −127." loading="lazy"></a></li>
+    <li><a href="slides/16.webp" data-slide aria-label="Open slide 16: Which one is used up at the next 81?"><img src="media/slide-16.webp" width="560" height="315" alt="Which one is used up at the next 81? 75 08, 8 bits each. 95 02, two of them. 09 30, use: X  ✓. 15 81, smallest −127. A use counts for one input. The others hold until they are changed." loading="lazy"></a></li>
+    <li><a href="slides/17.webp" data-slide aria-label="Open slide 17: Day 2: who plugged that in?"><img src="media/slide-17.webp" width="560" height="315" alt="Day 2: who plugged that in? The list was empty. Now it has a controller." loading="lazy"></a></li>
+    <li><a href="slides/18.webp" data-slide aria-label="Open slide 18: Put your pad on the cable"><img src="media/slide-18.webp" width="560" height="315" alt="Put your pad on the cable Stop PadForge. It uses the same port. sudo python3 usbpad.py mine.txt &#34;Team 7 Pad&#34; 7. Open Game Controllers, pick your pad and click Properties. In a second terminal, send three reports by hand. Write down what you expect before you press Enter." loading="lazy"></a></li>
+    <li><a href="slides/19.webp" data-slide aria-label="Open slide 19: A report by hand"><img src="media/slide-19.webp" width="560" height="315" alt="A report by hand $ printf &#39;\x01\x00\x00&#39; &gt; /dev/hidg0. $ printf &#39;\x00\xC0\x00&#39; &gt; /dev/hidg0. $ printf &#39;\x02\x40\xC0&#39; &gt; /dev/hidg0." loading="lazy"></a></li>
+    <li><a href="slides/20.webp" data-slide aria-label="Open slide 20: Let a program do it"><img src="media/slide-20.webp" width="560" height="315" alt="Let a program do it def report(buttons, x, y):.     return bytes([buttons, x, y]). for step in range(400):.     angle = 2 * math.pi * step / 100.     pad.write(report(0, 0, 0)).     time.sleep(0.01)." loading="lazy"></a></li>
+    <li><a href="slides/21.webp" data-slide aria-label="Open slide 21: x = cos and y = sin. Which way does it run?"><img src="media/slide-21.webp" width="560" height="315" alt="x = cos and y = sin. Which way does it run? clockwise. counterclockwise. up and down. It depends on the PC." loading="lazy"></a></li>
+    <li><a href="slides/22.webp" data-slide aria-label="Open slide 22: x = cos and y = sin. Which way does it run?"><img src="media/slide-22.webp" width="560" height="315" alt="x = cos and y = sin. Which way does it run? clockwise  ✓. counterclockwise. up and down. It depends on the PC. Y grows downward, so the second point lies below the first." loading="lazy"></a></li>
+    <li><a href="slides/23.webp" data-slide aria-label="Open slide 23: The PC reads the contract once"><img src="media/slide-23.webp" width="560" height="315" alt="The PC reads the contract once Three steps from left to right. Once, the PC asks who are you and gets 18 bytes. Once, it reads the contract, 45 bytes, and checks its grammar. A fault here is loud. Then come reports of 3 bytes, again and again, and the PC cuts each of them the way the contract says. A fault here is silent. After that, it cuts every report and believes it." loading="lazy"></a></li>
+    <li><a href="slides/24.webp" data-slide aria-label="Open slide 24: Every clause is right. The order isn’t."><img src="media/slide-24.webp" width="560" height="315" alt="Every clause is right. The order isn’t. The same 24 bits of the report 02 7F 81, cut twice. The pad means: button 1 is up, button 2 is down, X is 127, Y is minus 127. A contract that names the stick first makes the PC read X as 2, Y as 127, button 1 as down and button 2 as up. Only the player can notice." loading="lazy"></a></li>
+    <li><a href="slides/25.webp" data-slide aria-label="Open slide 25: It happens to real products"><img src="media/slide-25.webp" width="560" height="315" alt="It happens to real products Linux 6.18 has 50 drivers that change a device’s contract. One joystick names X four times. Some trackballs have more buttons than their contract says." loading="lazy"></a></li>
+    <li><a href="slides/26.webp" data-slide aria-label="Open slide 26: Break it on purpose"><img src="media/slide-26.webp" width="560" height="315" alt="Break it on purpose Pull your pad out with Ctrl+C, and . copy mine.txt. Take away the end. Guess first, then plug it in. Put the stick’s eight lines first. Guess, plug . in, send. Invent a fault that nobody will notice. Compare with Break in the lab. QR code that opens padforge.org/education/labs/contract/#do=break. padforge.org/education. /labs/contract/#do=break." loading="lazy"></a></li>
+    <li><a href="slides/27.webp" data-slide aria-label="Open slide 27: Who noticed what"><img src="media/slide-27.webp" width="560" height="315" alt="Who noticed what Eight broken contracts and what two systems do with them. No empty bits: Windows 11 refuses, Linux misreads. No end: Windows 11 refuses, Linux refuses. Stick first: Windows 11 misreads, Linux misreads. 16-bit stick: Windows 11 misreads, Linux misreads. 0 to 255: Windows 11 misreads, Linux misreads. Three buttons: Windows 11 reads right, Linux reads right. Y before X: Windows 11 misreads, Linux misreads. No names: Windows 11 refuses, Linux misreads. Three faults are loud on Windows. Four are silent." loading="lazy"></a></li>
+    <li><a href="slides/28.webp" data-slide aria-label="Open slide 28: Before you go"><img src="media/slide-28.webp" width="560" height="315" alt="Before you go Windows took the contract and listed the pad. Is it right?" loading="lazy"></a></li>
+    <li><a href="slides/29.webp" data-slide aria-label="Open slide 29: Credits"><img src="media/slide-29.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/embedded/education. Windows is a trademark of Microsoft. Raspberry Pi is a trademark of Raspberry Pi Ltd. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: How a clause is built, what holds and what counts once, and how numbers below zero are written: Device Class Definition for HID 1.11, USB Implementers Forum, sections 5.8 and 6.2.2. That a report always fills whole bytes: section 8.4. The numbers for buttons, X, Y and game pad: HID Usage Tables 1.7, USB Implementers Forum, January 2026. How Linux builds a USB device out of folders and files: Linux USB gadget configured through configfs and Linux USB HID gadget driver. The joystick with four X and the trackballs with too few buttons: hid-dr.c and hid-elecom.c in Linux 6.18. What Windows 11 and Linux do with broken contracts: our own runs in December 2026. Each contract was plugged in as a USB device and got three reports, on Windows 11 24H2 and on Linux 6.12. The numbers for tests: 1209:0001 to 1209:0010, pid.codes." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="B11" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-forty-five-bytes">Day 1: Forty-five bytes<span>75 min</span></a></li>
+      <li><a href="#p-day-2-on-the-cable">Day 2: On the cable<span>75 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-with-one-raspberry-pi">With one Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-without-a-raspberry-pi">Without a Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-getting-the-raspberry-pi-ready">Getting the Raspberry Pi ready</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Read a report of three bytes bit by bit with the help of its contract.</li><li>Write the contract for a game controller of your own and say what each clause does.</li><li>Turn a Raspberry Pi into that controller and move its stick with a program.</li><li>Predict what a PC does with a broken contract, and tell a loud fault from a silent one.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Get each Raspberry Pi ready. The steps are under “Getting the Raspberry Pi ready” in the plan.</li><li>Before <span class="nb">day 2,</span> run <code>usbpad.py</code> once yourself with <code>contract.txt</code>, and look at the pad in the window Game Controllers.</li><li>Ask your IT staff whether the PCs accept a new game controller. If they don’t, the lab takes the PC’s place on <span class="nb">day 2.</span></li><li>Print the sheet.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>report</dt><dd>The bytes that a controller sends each time. Here there are three.</dd></div><div><dt>report descriptor</dt><dd>The bytes that say what each bit of a report means. This lesson calls it the contract.</dd></div><div><dt>item</dt><dd>One statement of a descriptor. This lesson calls it a clause.</dd></div><div><dt>usage</dt><dd>What a number is for, written as a number itself. 30 is X, and 31 <span class="nb">is Y.</span></dd></div><div><dt>padding</dt><dd>Empty bits that fill up a byte.</dd></div><div><dt>two’s complement</dt><dd>How a byte holds a number below zero: 256 is added to it. For −127 the byte holds 129, which <span class="nb">is 81.</span></dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A game controller sends numbers without names. The bytes <code>02 7F 81</code> could mean anything, until somebody says which bit is which. The controller says it itself. Right after it has introduced itself, it hands the PC a second row of bytes, the report descriptor. For the pad in this lesson that row has <span class="nb">45 bytes.</span> From then on, the PC cuts every report the way they say.</p><figure><div class="scroll broad"><img src="media/cut.svg" width="600" height="172" alt="The report 02 7F 81 as 24 bits. Each byte begins with its lowest bit. The contract cuts them into button 1, which is 0, button 2, which is 1, six empty bits, X, which is 127, and Y, which is minus 127. Button 2 is down, and the stick is pushed right and up." loading="lazy"></div><figcaption>Three bytes, cut the way the contract says.</figcaption></figure><p>This lesson calls the descriptor a contract, because the controller promises to send its bytes just like that. The PC checks the grammar of the contract. It can’t check whether the contract is true. Leave out the end, and Windows refuses the controller. Swap X and Y, and nobody says a word until a player runs the wrong way.</p><p>On <span class="nb">day 1,</span> students read reports, take the contract apart and write one for a pad of their own. On <span class="nb">day 2,</span> a Raspberry Pi becomes that pad. Then they break the contract on purpose and see which faults the PC notices.</p>
+    </section>
+    <section id="p-day-1-forty-five-bytes" aria-labelledby="p-day-1-forty-five-bytes-h">
+      <h3 id="p-day-1-forty-five-bytes-h">Day 1: Forty-five bytes <span class="min">75 minutes</span></h3>
+      <h3><span>Engage</span> <span class="min">8 minutes</span></h3><p>Write <code>02 7F 81</code> on the board.</p><div class="say loud"><b>Say</b><p>A game controller sent this a moment ago. What was the player doing?</p></div><p>Pairs get two minutes. Some say that 7F is a large number. Sooner or later somebody asks what the bytes stand for, and that is the question of the day.</p><div class="say loud"><b>Ask</b><p>Your PC has the same problem. It has never seen this controller. Where could it find out?</p></div><div class="say"><b>Expect</b><p>“In a driver”, “on the internet”, “in the controller”. Write them down. A PC without a network can do it too, and so can one that meets a controller built this morning. That leaves the controller itself.</p></div><p>Show <span class="nb">slide 3,</span> which says what each bit stands for, and let pairs try again. Button 2 is down, and the stick is pushed right and up, both as far as it goes.</p><h3><span>Explore</span> <span class="min">25 minutes</span></h3><p>Two students share a screen and open the lab.</p><ol><li>Read, <span class="nb">10 minutes.</span> Six reports came over the cable. Pairs set their own pad until both rows of bits agree, and press Check. Then they do <span class="nb">task 1</span> without the lab.</li><li>Write, <span class="nb">15 minutes.</span> The contract is there, with eight gaps. Pairs fill them. A click on a clause says in words what it does, and the second pad shows what a PC makes of the contract so far.</li></ol><div class="say"><b>Look for</b><p><code>15 80</code> in place of <code>15 81</code>. That is −128, and the stick goes to −127. The lab says what comes of it: a stick at rest looks pushed <span class="nb">0.4 percent</span> to the right.</p></div><div class="say"><b>Look for</b><p>Pairs that are done early. Ask what the six empty bits are for, and let them set their number <span class="nb">to 5.</span></p></div><h3><span>Explain</span> <span class="min">15 minutes</span></h3><p>Take one clause apart. Its first byte says what it is about, how long it counts and how many bytes follow.</p><figure><div class="scroll broad"><img src="media/prefix.svg" width="600" height="213" alt="The clause 75 08. Its first byte, 75, is 0111 01 01 in bits, with the highest bit first. 0111 is 7 and means bits for each number. 01 is the kind: it holds until it is changed. The last 01 says that one byte follows. That byte is 08, so each number has 8 bits." loading="lazy"></div><figcaption>The first byte of a clause says how the clause is built.</figcaption></figure><p>Then go through the contract from top to bottom. The PC keeps a short list in its memory. A clause that holds changes one line of that list, and the line stays as it is until another clause changes it. A use counts for the next input only. At each <code>81</code>, the PC makes a part of the report out of its list and crosses out the uses.</p><figure><div class="scroll broad"><img src="media/holds.svg" width="600" height="260" alt="What the PC remembers at each of the three inputs of the contract. At the first input, 81 02, the page is buttons, the uses are button 1 and button 2, the numbers go from 0 to 1, and there are 2 of 1 bit each. That makes 2 bits. At the second input, 81 03, the page and the range still hold, there is no use any more, and there is one part of 6 bits. That makes 6 empty bits. At the third input, 81 02, the page is desktop, the uses are X and Y, the numbers go from minus 127 to 127, and there are 2 of 8 bits each. That makes 16 bits." loading="lazy"></div><figcaption>What the PC remembers at each of the three inputs.</figcaption></figure><div class="say loud"><b>Ask</b><p>Why does <code>05 01</code> stand in the contract twice?</p></div><div class="say"><b>Expect</b><p><code>05 09</code> changed the page for the buttons, and a page holds until it is changed. X and Y need the first page again.</p></div><div class="say loud"><b>Ask</b><p>No clause says in which byte X is. How does the PC know?</p></div><div class="say"><b>Expect</b><p>It counts. Two bits for the buttons and six empty ones make eight, so X begins with the next byte.</p></div><p>Now the numbers below zero.</p><figure><div class="scroll broad"><img src="media/signed.svg" width="600" height="167" alt="All bytes from 00 to FF on a line, read in two ways. If the smallest number is 0, 81 is 129, and the bytes go from 0 to 255. If the smallest number is below 0, 81 is minus 127, and FF is minus 1. Up to 7F both readings agree." loading="lazy"></div><figcaption>The same byte is 129 or −127. The contract decides.</figcaption></figure><p>At the end, give students the words of the standard. A clause is an item, a use is a usage, and the contract is a report descriptor. They will meet these words everywhere else.</p><h3><span>Elaborate</span> <span class="min">20 minutes</span></h3><p>Each team gets a pad of its own. In Write, teams type a word. It stands for a pad with three to seven buttons and a range of its own, and the same word always gives the same pad.</p><ol><li>Teams write the eight numbers of their pad on the sheet first. That is <span class="nb">task 2.</span></li><li>They fill the gaps in the lab and press Copy contract.txt.</li><li>They log in to their Raspberry Pi, paste the text into a new file and let <code>contract.py</code> read it back to them.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>cd class</b>
+</span><span><span class="you">$ </span><b>nano mine.txt</b>
+</span><span><span class="you">$ </span><b>python3 contract.py mine.txt</b>
+</span></code></pre><p>A right click pastes in Windows’ terminal, which may ask first whether you want to paste several lines. In nano, Ctrl+O and Enter save the file, and Ctrl+X leaves it. The program says every clause in words and ends with the place of each field.</p><div class="say"><b>Look for</b><p><span class="nb">“45 bytes</span> describe a report of <span class="nb">24 bits.”</span> Any other number of bits means that the buttons and the empty bits don’t add up <span class="nb">to 8.</span></p></div><h3><span>Evaluate</span> <span class="min">5 minutes</span></h3><p>Students do <span class="nb">task 3</span> alone: the first bytes of three clauses, bit by bit. Then ask why nothing follows <code>C0</code>. Its last two bits <span class="nb">are 00.</span></p>
+    </section>
+    <section id="p-day-2-on-the-cable" aria-labelledby="p-day-2-on-the-cable-h">
+      <h3 id="p-day-2-on-the-cable-h">Day 2: On the cable <span class="min">75 minutes</span></h3>
+      <h3><span>Engage</span> <span class="min">5 minutes</span></h3><p>Before class, stop PadForge on one Raspberry Pi. The command is in the next part. Put the window Game Controllers of its PC on the big screen: press the Windows key and R, type <code>joy.cpl</code> and press Enter. The list is empty. Then run <code>sudo python3 usbpad.py contract.txt "Class Pad" 16</code>, and a controller appears.</p><div class="say loud"><b>Say</b><p>Nobody in this room plugged in a controller.</p></div><div class="say loud"><b>Ask</b><p>What did the PC get before it showed this name?</p></div><div class="say"><b>Expect</b><p><span class="nb">18 bytes</span> that say who the device is, with its name as text, and then the contract.</p></div><h3><span>Explore</span> <span class="min">30 minutes</span></h3><p>Each team puts its own pad on the cable. PadForge uses the same port, so it has to stop first. The last number is the team’s, from 1 to 16. Windows remembers the name of a pad by its number, also after the pad is gone, so two teams at one PC need two.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>sudo systemctl stop padforge-embedded</b>
+</span><span><span class="you">$ </span><b>sudo python3 usbpad.py mine.txt "Team 7 Pad" 7</b>
+</span></code></pre><ol><li>In the window Game Controllers, teams pick their pad and click Properties. The window shows a light for each button and a cross for the stick.</li><li>They open a second terminal, log in again and send reports by hand. Before they press Enter, they write in <span class="nb">task 4</span> what they expect.</li><li>They open <code>send.py</code> in nano. It has two lines to change. When it is right, <code>python3 send.py</code> moves the cross in a circle.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>printf '\x01\x00\x00' &gt; /dev/hidg0</b>
+</span><span><span class="you">$ </span><b>printf '\x00\xC0\x00' &gt; /dev/hidg0</b>
+</span><span><span class="you">$ </span><b>printf '\x02\x40\xC0' &gt; /dev/hidg0</b>
+</span></code></pre><div class="say"><b>Look for</b><p>The same byte, C0, that moves the cross all the way in one team’s window and halfway in another’s. Each contract gives it another weight.</p></div><div class="say"><b>Look for</b><p><code>ValueError: bytes must be in range(0, 256)</code>. The circle has come to its first number below zero. Ask what <span class="nb">day 1</span> said about such numbers. In Python, <code>x % 256</code> writes them that way.</p></div><div class="say"><b>Look for</b><p>A <code>LIMIT</code> that is larger than the range in the team’s contract. Such numbers break the contract.</p></div><h3><span>Explain</span> <span class="min">12 minutes</span></h3><div class="say loud"><b>Ask</b><p>How often did your PC read the contract?</p></div><div class="say"><b>Expect</b><p>Once, when the pad came. After that it only cuts and believes.</p></div><figure><div class="scroll broad"><img src="media/when.svg" width="600" height="123" alt="Three steps from left to right. Once, the PC asks who are you and gets 18 bytes. Once, it reads the contract, 45 bytes, and checks its grammar. A fault here is loud. Then come reports of 3 bytes, again and again, and the PC cuts each of them the way the contract says. A fault here is silent." loading="lazy"></div><figcaption>The PC checks the grammar once. Nobody ever checks the meaning.</figcaption></figure><p>Then show a contract in which every clause is right and the order is wrong.</p><figure><div class="scroll broad"><img src="media/misread.svg" width="600" height="234" alt="The same 24 bits of the report 02 7F 81, cut twice. The pad means: button 1 is up, button 2 is down, X is 127, Y is minus 127. A contract that names the stick first makes the PC read X as 2, Y as 127, button 1 as down and button 2 as up." loading="lazy"></div><figcaption>The same <span class="nb">24 bits,</span> cut in two ways.</figcaption></figure><div class="say loud"><b>Ask</b><p>Who can notice this fault?</p></div><div class="say"><b>Expect</b><p>Only the player. The PC has nothing to compare the contract with.</p></div><p>It happens to real products. Linux 6.18 has 50 drivers that change a device’s descriptor before the system reads it. One of them is for a joystick whose maker named X four times. Linux throws its <span class="nb">101 bytes</span> away and uses 50 of its own. Another one is for trackballs with more buttons than their contract admits. On Linux the extra buttons did nothing, until somebody changed three bytes.</p><h3><span>Elaborate</span> <span class="min">20 minutes</span></h3><p>Teams break their own contract, one fault at a time. Ctrl+C pulls the pad out. They change a copy of the contract and plug it in again.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>cp mine.txt broken.txt</b>
+</span><span><span class="you">$ </span><b>nano broken.txt</b>
+</span><span><span class="you">$ </span><b>sudo python3 usbpad.py broken.txt "Team 7 Pad" 7</b>
+</span></code></pre><ol><li>No end: the last line, <code>C0</code>, goes.</li><li>Stick first: the eight lines from the second <code>05 01</code> to the last <code>81 02</code> move up, above <code>05 09</code>.</li><li>A fault of their own, one that they think nobody will notice.</li></ol><p>Before each run they guess in <span class="nb">task 5:</span> will the PC refuse it, misread it or read it right? After the last one, they open Break in the lab. It has eight changes, for Windows and for Linux.</p><figure><div class="scroll broad"><img src="media/eight.svg" width="600" height="260" alt="Eight broken contracts and what two systems do with them. No empty bits: Windows 11 refuses, Linux misreads. No end: Windows 11 refuses, Linux refuses. Stick first: Windows 11 misreads, Linux misreads. 16-bit stick: Windows 11 misreads, Linux misreads. 0 to 255: Windows 11 misreads, Linux misreads. Three buttons: Windows 11 reads right, Linux reads right. Y before X: Windows 11 misreads, Linux misreads. No names: Windows 11 refuses, Linux misreads." loading="lazy"></div><figcaption>What Windows 11 and Linux did with eight broken contracts.</figcaption></figure><div class="say"><b>Look for</b><p>“It works”, because the window says OK beside the pad. Windows says so for a pad with the stick first too. Ask the team to send its three reports again.</p></div><div class="say"><b>Look for</b><p>A <code>printf</code> that doesn’t come back. The PC has refused the contract, so nobody picks the report up. Ctrl+C ends it.</p></div><h3><span>Evaluate</span> <span class="min">6 minutes</span></h3><p>Students do <span class="nb">task 6</span> alone. Then the teams pull their pads out with Ctrl+C and start PadForge again.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>sudo systemctl start padforge-embedded</b>
+</span></code></pre>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Give Read as homework before <span class="nb">day 1.</span> On <span class="nb">day 2,</span> do two faults on the cable and look up the third one in the lab. Keep the circle. That is where students see that every byte on the cable is theirs.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“81 is −127.” In this contract it is. In another one the same byte is 129.</li><li>“Up is a number above zero.” For a game controller, Y grows downward, like the lines of a page.</li><li>“<code>75 08</code> says eight bytes.” It says eight bits for each number. <code>95 02</code> says that there are two numbers.</li><li>“The empty bits are a waste.” Without them X begins in the middle of a byte. Windows refuses that contract, because its report ends in the middle of a byte too.</li><li>“The PC would notice a wrong contract.” It notices bad grammar.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English get three sentences to finish: “The first byte says that ___.” “This clause holds until ___.” “The PC refused it because ___.” They say each one to a partner before they write.</p><p>Students with an IEP, a 504 plan or another accommodation can keep <code>contract.py</code> beside them. It says every clause in words, and a screen reader can read them aloud. In Write, the pad without a word is enough for <span class="nb">task 2,</span> because the class has seen it already. The lab works with the keyboard alone.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>Make the contract of the class pad shorter without changing what it says. <code>contract.py</code> tells you whether X, Y and the buttons still have their places. <span class="nb">44 bytes</span> are easy: <code>14</code> says “smallest 0” in a single byte, because its last two bits promise nothing more. 42 are possible, and Linux reads them right. Which clause can do without its own number of bits? Six empty parts of one bit each are as good as one part of six bits, so <code>95 06 81 03</code> does the work of <code>75 06 95 01 81 03</code>.</p><p>Read a contract that somebody else wrote. Plug a mouse or a keyboard into the Raspberry Pi. Linux keeps its contract in a file.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>cd /sys/class/hidraw/hidraw0/device</b>
+</span><span><span class="you">$ </span><b>od -An -v -tx1 report_descriptor &gt; ~/class/real.txt</b>
+</span><span><span class="you">$ </span><b>cd ~/class</b>
+</span><span><span class="you">$ </span><b>python3 contract.py real.txt</b>
+</span></code></pre>
+    </section>
+    <section id="p-with-one-raspberry-pi" aria-labelledby="p-with-one-raspberry-pi-h">
+      <h3 id="p-with-one-raspberry-pi-h">With one Raspberry Pi</h3>
+      <p><span class="nb">Day 1</span> needs none. On <span class="nb">day 2</span> it stays at the front, with a terminal and the window Game Controllers on the big screen. One team after the other brings its contract and puts its own number at the end of the command, and the class predicts what the reports will do. One team writes the circle. All teams break their contracts in the lab.</p>
+    </section>
+    <section id="p-without-a-raspberry-pi" aria-labelledby="p-without-a-raspberry-pi-h">
+      <h3 id="p-without-a-raspberry-pi-h">Without a Raspberry Pi</h3>
+      <p>Read and Write in the lab are <span class="nb">day 1.</span> Break shows what Windows 11 and Linux did with eight broken contracts when we plugged them in. <code>contract.py</code> runs on any computer with Python 3. For the circle, students work out the reports at <span class="nb">steps 0,</span> 25, 50 and 75 by hand.</p>
+    </section>
+    <section id="p-getting-the-raspberry-pi-ready" aria-labelledby="p-getting-the-raspberry-pi-ready-h">
+      <h3 id="p-getting-the-raspberry-pi-ready-h">Getting the Raspberry Pi ready</h3>
+      <p>This takes a while the first time and almost nothing after that.</p><ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give the Raspberry Pi a name, such as <code>hello1</code>, a user name, your Wi-Fi, and turn on SSH.</li><li>Connect the USB-C port to the PC with a cable that carries data, and give it two minutes.</li><li>Open a terminal on the PC, log in and get the class files with the lines below. The names <code>pi</code> and <code>hello1</code> stand for the ones you chose.</li><li>Read the class pad’s contract aloud with the last line. If it ends with the places of X and Y, everything is ready.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>ssh pi@hello1.local</b>
+</span><span><span class="you">$ </span><b>wget https://padforge.org/embedded/education/class.tar.gz</b>
+</span><span><span class="you">$ </span><b>tar xzf class.tar.gz</b>
+</span><span><span class="you">$ </span><b>cd class</b>
+</span><span><span class="you">$ </span><b>python3 contract.py contract.txt</b>
+</span></code></pre><p>The PC and the Raspberry Pi have to be in the same network. Many school networks keep devices apart. A small router without internet does the job. The command <code>scp class.tar.gz pi@hello1.local:</code> then brings the class files over from <span class="nb">the PC.</span></p><p>While PadForge is stopped, its page doesn’t answer. A restart of the Raspberry Pi brings it back as well. The pads in this lesson use the numbers <code>1209:0001</code> to <code>1209:0010</code>, which pid.codes keeps free for tests in a room of your own. The digits are hexadecimal, so that makes sixteen pads. A product needs numbers that belong to it.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 16-19, 80 minutes, about 60 of them on a screen. Counts as Computer science.</p>
+    <p class="ls-gets"><a href="B11-every-byte-yours-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B11-every-byte-yours-home-guide.pdf" download aria-label="Home guide, PDF, 91 KB">PDF<span>91 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child finds out why a PC can read a controller that it has never seen, writes the <span class="nb">45 bytes</span> that make it possible, and then breaks them on purpose. It helps if your child has met hexadecimal numbers and has written a loop before.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer with a browser. The lab has most of the lesson.</li><li>For the part on the cable, one Raspberry Pi with PadForge Embedded, a USB-C cable that carries data, and a Windows PC. Plan an hour for the first setup. The steps are in the lesson plan under “Getting the Raspberry Pi ready”.</li><li>The student sheet for your child, the answer key for you, and two slips of paper.</li></ul>
+    </section>
+    <section id="h-numbers-without-names" aria-labelledby="h-numbers-without-names-h">
+      <h3 id="h-numbers-without-names-h">Numbers without names <span class="min">10 minutes</span></h3>
+      <ol><li>Think of three things in the room: whether the light is on, whether the door is open, and how many people are here. Write them on a slip as three numbers, such as 1 <span class="nb">0 2.</span></li><li>Push the slip over. Your child guesses what the numbers mean.</li><li>Write on the second slip what each number stands for, and push it over too. Now your child reads the numbers aloud as sentences.</li></ol><div class="say loud"><b>Ask</b><p>What if my second slip had been wrong?</p></div><div class="say"><b>Expect</b><p>I would have read it wrong and been sure that I was right.</p></div>
+    </section>
+    <section id="h-read-and-write" aria-labelledby="h-read-and-write-h">
+      <h3 id="h-read-and-write-h">Read and write <span class="min">25 minutes</span></h3>
+      <p>Open the lab. Under Read, your child reads six reports and then does <span class="nb">task 1.</span> Under Write, your child fills the eight gaps for the first pad. Then type a word of your family’s, and your child writes the contract for that pad in <span class="nb">task 2.</span> <span class="nb">Task 3</span> needs only a pencil.</p>
+    </section>
+    <section id="h-put-it-on-the-cable" aria-labelledby="h-put-it-on-the-cable-h">
+      <h3 id="h-put-it-on-the-cable-h">Put it on the cable <span class="min">25 minutes</span></h3>
+      <ol><li>Your child stops PadForge, runs <code>usbpad.py</code> with the new contract and opens the window Game Controllers. The commands are in the lesson plan under <span class="nb">day 2.</span></li><li><span class="nb">Task 4</span> comes next. Your child says aloud what will happen, and only then presses Enter.</li><li>In <code>send.py</code>, two lines are waiting. The stick should run in a circle.</li></ol><div class="say loud"><b>Ask</b><p>Why did Python stop when the first number was below zero?</p></div><div class="say"><b>Expect</b><p>A byte has no sign. Before a number below zero can go out, 256 is added to it. −100 goes out as 156.</p></div>
+    </section>
+    <section id="h-break-it" aria-labelledby="h-break-it-h">
+      <h3 id="h-break-it-h">Break it <span class="min">15 minutes</span></h3>
+      <p>Choose Break in the lab. Your child guesses what the PC will do with each of the eight changes, and fills in <span class="nb">task 5.</span></p><div class="say loud"><b>Ask</b><p>Which fault would you want in your own work, a loud one or a silent one?</p></div><div class="say"><b>Expect</b><p>A loud one. Somebody notices it on the first day.</p></div>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">5 minutes</span></h3>
+      <p>Your child does <span class="nb">task 6</span> alone. Listen for two things: the PC checks only the grammar, and a test has to compare the hand with the screen.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 13 to 15: Play with the slips, do Read, and fill the gaps for the first pad in Write.</li><li>After a first college course: Do both tasks under “Stretch” in the plan.</li><li>Two children: One hides a fault in a contract. The other one finds it with <code>contract.py</code>.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Read and wrote a USB report descriptor, worked with bits, hexadecimal numbers and numbers below zero, turned a small computer into a game controller, and tested how a PC deals with faults. Keep the student sheet and the file <code>mine.txt</code>.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>ABET CAC student outcomes</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>ABET EAC student outcomes</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>CS2023 (ACM, IEEE-CS, AAAI)</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=71"><span class="nb">HS-DAT-DC-22</span></a></td><td role="cell">Write a table that names each field of a data set, its type, its allowed values and its links to other fields</td><td role="cell">Part</td><td role="cell">Students give every field of a three-byte report its use, its size and its smallest and largest value, and no field depends on another.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">ABET CAC student outcomes</h3>
+<p class="fine">2026-2027</p>      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-computing-programs-2026-2027/">CAC Criterion 3 (2)</a></td><td role="cell">Build and judge a computing solution against its requirements</td><td role="cell">Part</td><td role="cell">Students design a descriptor, run it as a USB device and judge what the PC makes of it, for one small device.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">ABET EAC student outcomes</h3>
+<p class="fine">2026-2027</p>      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2026-2027/">EAC Criterion 3 (2)</a></td><td role="cell">Design something that meets stated needs and weighs its wider effects</td><td role="cell">Part</td><td role="cell">Students design a report of three bytes and its descriptor for two buttons and a stick, without weighing safety, society or cost.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g4">CS2023 (ACM, IEEE-CS, AAAI)</h3>
+<p class="fine">2023, body of knowledge</p>      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">AR-IO</span></a></td><td role="cell">How a computer talks to its devices</td><td role="cell">Part</td><td role="cell">Students describe a controller to the computer over USB and send its reports by hand, and leave out interrupts and storage.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf">AR-Representation</a></td><td role="cell">How a machine stores numbers, letters and records</td><td role="cell">Part</td><td role="cell">Students pack two buttons and a stick into three bytes, bit by bit, without fractions or text.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">OS-Devices</span></a></td><td role="cell">How the system deals with the devices that are plugged in</td><td role="cell">Part</td><td role="cell">Students hand their descriptor to Linux’s USB gadget driver and see a device appear on the PC, and leave out buffering.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">SPD-Embedded</span></a></td><td role="cell">How programs work on small computers that are built into things</td><td role="cell">Part</td><td role="cell">Students turn a small board into a USB controller with a report of their own, and leave out deadlines and memory.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/embedded/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>How a clause is built, what holds and what counts once, and how numbers below zero are written: <a href="https://www.usb.org/document-library/device-class-definition-hid-111">Device Class Definition for HID 1.11</a>, USB Implementers Forum, sections 5.8 and 6.2.2. That a report always fills whole bytes: section 8.4.</li><li>The numbers for buttons, X, Y and game pad: <a href="https://www.usb.org/document-library/hid-usage-tables-17">HID Usage Tables 1.7</a>, USB Implementers Forum, January 2026.</li><li>How Linux builds a USB device out of folders and files: <a href="https://docs.kernel.org/usb/gadget_configfs.html">Linux USB gadget configured through configfs</a> and <a href="https://docs.kernel.org/usb/gadget_hid.html">Linux USB HID gadget driver</a>.</li><li>The joystick with four X and the trackballs with too few buttons: <a href="https://github.com/torvalds/linux/blob/v6.18/drivers/hid/hid-dr.c">hid-dr.c</a> and <a href="https://github.com/torvalds/linux/blob/v6.18/drivers/hid/hid-elecom.c">hid-elecom.c</a> in Linux 6.18.</li><li>What Windows 11 and Linux do with broken contracts: our own runs in December 2026. Each contract was plugged in as a USB device and got three reports, on Windows 11 24H2 and on Linux 6.12.</li><li>The numbers for tests: <a href="https://pid.codes/1209/0001/">1209:0001</a> to <a href="https://pid.codes/1209/0010/">1209:0010</a>, pid.codes.</li></ul>
+    <div class="ls-notes"><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>ABET did not review these lessons.</p><p>Windows is a trademark of Microsoft.</p><p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/embedded/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 268" width="860" height="268" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A staircase. The voltage goes to the right from 1.547 to 1.566 volts, and the count goes up by one every 3.2 thousandths of a volt: 480, 481, 482, 483, 484, 485. The step of 482 is marked. It reaches from 1.553 to 1.557 volts.</title>
+<path d="M120 206H238V174H356V142H474V110H592V78H710V46H828" fill="none" stroke="#7cc7ea" stroke-width="4" stroke-linejoin="miter" stroke-linecap="round"/>
+<path d="M356 142H474" fill="none" stroke="#ff6b2c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="120" y1="226" x2="828" y2="226" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="120" y1="226" x2="120" y2="234" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="238" y1="226" x2="238" y2="234" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="356" y1="226" x2="356" y2="234" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="474" y1="226" x2="474" y2="234" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="592" y1="226" x2="592" y2="234" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="710" y1="226" x2="710" y2="234" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="828" y1="226" x2="828" y2="234" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<text x="179" y="197.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">480</text>
+<text x="179" y="197.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">480</text>
+<text x="297" y="165.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">481</text>
+<text x="297" y="165.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">481</text>
+<text x="415" y="133.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">482</text>
+<text x="415" y="133.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">482</text>
+<text x="533" y="101.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">483</text>
+<text x="533" y="101.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">483</text>
+<text x="651" y="69.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">484</text>
+<text x="651" y="69.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">484</text>
+<text x="769" y="37.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">485</text>
+<text x="769" y="37.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">485</text>
+<text x="120" y="256.39" text-anchor="middle" font-size="18" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1.547</text>
+<text x="120" y="256.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">1.547</text>
+<text x="238" y="256.39" text-anchor="middle" font-size="18" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1.550</text>
+<text x="238" y="256.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">1.550</text>
+<text x="356" y="256.39" text-anchor="middle" font-size="18" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1.553</text>
+<text x="356" y="256.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">1.553</text>
+<text x="474" y="256.39" text-anchor="middle" font-size="18" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1.557</text>
+<text x="474" y="256.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">1.557</text>
+<text x="592" y="256.39" text-anchor="middle" font-size="18" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1.560</text>
+<text x="592" y="256.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">1.560</text>
+<text x="710" y="256.39" text-anchor="middle" font-size="18" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1.563</text>
+<text x="710" y="256.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">1.563</text>
+<text x="828" y="256.39" text-anchor="middle" font-size="18" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1.566</text>
+<text x="828" y="256.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">1.566</text>
+<text x="8" y="257.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Volts</text>
+<text x="8" y="257.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">Volts</text>
+<text x="8" y="149.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Count</text>
+<text x="8" y="149.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">Count</text>
+</svg>

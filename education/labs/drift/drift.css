@@ -1,0 +1,46 @@
+/* The drift lab's own parts: the block's floor in a corner of the cloud, the round close-up beside the large floor, and the repairs. */
+
+.scene { position: relative; flex: 1; min-width: 0; min-height: 0; }
+.scene > .plane, .scene > .chart, .over, .over canvas, .floor canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.over { pointer-events: none; }
+.scene .off { visibility: hidden; pointer-events: none; }
+
+.floor { position: absolute; left: 0; bottom: 0; width: 45%; height: 41%; border-radius: 18px; background: radial-gradient(closest-side, var(--field) 60%, transparent 96%); outline-offset: -4px; }
+.floor.big { left: 0; bottom: 0; width: 100%; height: 100%; background: none; }
+.floor.live { touch-action: none; user-select: none; -webkit-user-select: none; }
+.floor.big { cursor: grab; }
+.floor.big:active { cursor: grabbing; }
+.floor:not(.big) { pointer-events: none; }
+
+.lens { position: absolute; z-index: 2; left: 18px; top: 16px; width: clamp(140px, 30%, 236px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--field); box-shadow: 0 0 0 2px var(--line), 0 10px 30px rgba(0, 0, 0, .22); cursor: ew-resize; touch-action: none; }
+.lens .plane { position: absolute; inset: 0; pointer-events: none; }
+
+.hand .choice-row span { padding-inline: 6px; }
+.hand .row.tight { flex-wrap: nowrap; }
+.hand .row.tight button { flex: 1 1 auto; padding-inline: 9px; font-size: 14px; white-space: nowrap; }
+.hand[data-do="compare"] .pad { width: 64%; margin: -4% auto; }
+.panel > * + * { margin-top: 9px; }
+.panel > .quiet { line-height: 1.4; }
+.fix + .fix, .fix + .row { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line-soft); }
+.fix .toggle { color: var(--text-1); font-weight: 600; }
+.fix > .quiet { margin-left: 50px; font-size: 13.5px; line-height: 1.35; }
+.fix:has(.slider) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; }
+.fix:has(.slider) > .quiet { grid-column: 1 / -1; }
+.fix .slider.slim { grid-template-columns: minmax(0, 1fr) auto; }
+.fix .slider.slim input[type="range"] { grid-column: 1; }
+.fix .slider.slim .slider-field { grid-column: 2; }
+
+.notes .tight { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.tight table { font-size: 13.5px; }
+.tight th, .tight td { padding: 5px 3px !important; }
+.tight tbody th { white-space: nowrap; }
+.notes[data-do="compare"] td:first-child { text-align: left; }
+.tight .readings + button { align-self: flex-start; margin: 8px 0 0 12px; }
+
+@media (max-width: 1179px) { .notes .tight { display: block; } }
+@media (max-width: 779px) {
+    .scene { flex: none; aspect-ratio: 1; }
+    .floor { width: 48%; height: 40%; }
+    .lens { left: 10px; top: 10px; }
+}
+@media print { .floor { background: none; } }      /* on paper its ground would cover the corner of the grid */

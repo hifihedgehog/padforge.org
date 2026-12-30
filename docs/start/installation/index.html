@@ -237,6 +237,7 @@
     
   
 </form>
+    <a class="pf-site-link" href="/education/">Education</a>
     <a class="pf-site-link pf-site-link--docs" href="../../" aria-current="true">Documentation</a>
     <a class="pf-site-link" href="/press/">Press</a>
     <a class="pf-site-link" href="https://github.com/hifihedgehog/PadForge">GitHub</a>
@@ -839,6 +840,8 @@
     
       
     
+      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -1261,6 +1264,64 @@
   
   <span class="md-ellipsis">
     Remote Link
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_5" >
+      
+        <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    At school
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="At school">
+        <label class="md-nav__title" for="__nav_3_5">
+          <span class="md-nav__icon md-icon"></span>
+          At school
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/classroom/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PadForge in a classroom
   </span>
 
       </a>
@@ -4460,6 +4521,7 @@
   
   <div class="pf-drawer-foot">
     <a href="/">padforge.org</a>
+    <a href="/education/">Education</a>
     <a href="/press/">Press</a>
     <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
     <a class="pf-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
@@ -4796,7 +4858,7 @@ short video of a first virtual controller.</p>
 <hr/>
 <h2 id="hidmaestro">HIDMaestro<a class="headerlink" href="#hidmaestro" title="Permanent link">¶</a></h2>
 <p>HIDMaestro is the user-mode driver that creates the virtual controllers. PadForge needs it for the Xbox, PlayStation, Nintendo, and Extended controller types. Keyboard + Mouse and MIDI use their own paths and do not need it. The VR type rides HIDMaestro’s OpenVR driver, which registers itself with SteamVR instead of creating a HID device.</p>
-<p>The driver ships embedded in <code>PadForge.exe</code>. It installs automatically the first time an online device is assigned to an Xbox, PlayStation, Nintendo, or Extended controller. On Windows on ARM, HIDMaestro installs usbip-win2’s virtual USB host controller in place of its own driver, and every virtual controller runs there as a USB device. Creating the slot alone does not install it, because PadForge only builds the virtual controller once something is feeding it. There’s no button to click, and the startup UAC prompt covers it. Under <strong><a href="../../features/settings/">Settings</a> &gt; Drivers</strong>, the HIDMaestro row reads <strong>Not Installed</strong> until that first install puts the driver in Windows’ driver store, or on Windows on ARM installs the host controller, then <strong>Installed</strong>. Beside it stands the version of the installed driver, except on Windows on ARM, where HIDMaestro installs no driver of its own. After that, every Xbox, PlayStation, Nintendo, or Extended slot with an assigned device becomes a fresh HIDMaestro device. Delete the slot and the device disappears. Slots and devices stay 1:1.</p>
+<p>The driver ships embedded in <code>PadForge.exe</code>. It installs automatically the first time an online device is assigned to an Xbox, PlayStation, Nintendo, or Extended controller. It is signed with a certificate made on your PC, which goes into the computer’s Trusted Root and Trusted Publishers stores. The private key stays on your PC, and <strong>Uninstall</strong> removes the certificate with the driver. On Windows on ARM, HIDMaestro installs usbip-win2’s virtual USB host controller in place of its own driver, and every virtual controller runs there as a USB device. Creating the slot alone does not install it, because PadForge only builds the virtual controller once something is feeding it. There’s no button to click, and the startup UAC prompt covers it. Under <strong><a href="../../features/settings/">Settings</a> &gt; Drivers</strong>, the HIDMaestro row reads <strong>Not Installed</strong> until that first install puts the driver in Windows’ driver store, or on Windows on ARM installs the host controller, then <strong>Installed</strong>. Beside it stands the version of the installed driver, except on Windows on ARM, where HIDMaestro installs no driver of its own. After that, every Xbox, PlayStation, Nintendo, or Extended slot with an assigned device becomes a fresh HIDMaestro device. Delete the slot and the device disappears. Slots and devices stay 1:1.</p>
 <p>If you upgraded from PadForge v2, HIDMaestro replaces ViGEmBus and vJoy. The legacy driver cleanup dialog on first launch handles uninstalling them.</p>
 <p>See <a href="../../reference/hidmaestro-deep-dive/">HIDMaestro Deep Dive</a> for how PadForge talks to the driver under the hood.</p>
 <hr/>
@@ -4818,7 +4880,7 @@ short video of a first virtual controller.</p>
 <hr/>
 <h2 id="administrator-privileges">Administrator privileges<a class="headerlink" href="#administrator-privileges" title="Permanent link">¶</a></h2>
 <p>PadForge needs administrator rights and shows a UAC prompt at startup. HIDMaestro driver registration (automatic) and its removal from Settings, HidHide install / uninstall / whitelist edits, SteamVR install / uninstall, and the Windows MIDI Services runtime’s install / uninstall all need administrator access. Reading physical controllers needs it too. Declining the prompt means PadForge does not start.</p>
-<p>The UAC shield is on the EXE icon as a hint. PadForge prompts once per launch.</p>
+<p>PadForge prompts once per launch.</p>
 <hr/>
 <h2 id="start-at-login">Start at login<a class="headerlink" href="#start-at-login" title="Permanent link">¶</a></h2>
 <p>Turn on <strong>Settings &gt; General &gt; Window &gt; Start at Login</strong> to launch PadForge on sign-in.</p>
@@ -4856,7 +4918,7 @@ short video of a first virtual controller.</p>
 <ol>
 <li>Open <strong><a href="../../features/settings/">Settings</a> &gt; Drivers</strong> and click <strong>Uninstall</strong> on the HidHide and SteamVR rows if you installed them, and on the <strong>BthPS3 Bluetooth</strong> row if a PlayStation 3, Move or Navigation controller was paired. It also puts a DualShock 3 that PadForge left on Windows’ own WinUSB driver back on its own driver. The Windows MIDI Services row offers <strong>Uninstall</strong> while a runtime is installed. Other MIDI apps can use the runtime too, so remove it only if nothing else needs it. Click <strong>Uninstall</strong> on the HIDMaestro row last: it stops the engine and removes HIDMaestro’s virtual controllers, driver, certificate, registry keys and files (<a href="../../features/driver-management/#uninstall">what it removes</a>). Turn off <strong>Start at Login</strong> too if it is on, so Windows drops its logon task.</li>
 <li>Exit PadForge. If <strong>Close to System Tray</strong> is on, pick <strong>Exit</strong> from its tray icon’s menu, since closing the window leaves it running.</li>
-<li>Delete the PadForge folder.</li>
+<li>Delete the PadForge folder. What PadForge unpacked, downloaded or kept elsewhere is in <code>C:\ProgramData\PadForge</code>, <code>%LOCALAPPDATA%\PadForge</code>, <code>%TEMP%\.net\PadForge</code> and the folders in <code>%TEMP%</code> whose names start with <code>PadForge</code>. Delete those too, signed in as the person who ran PadForge.</li>
 </ol>
 <p>Already deleted PadForge? Download <code>HIDMaestro-v2.4.5.zip</code> (<code>HIDMaestro-v2.<wbr/>4.<wbr/>5-arm64.zip</code> on Windows on ARM) from the <a href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">HIDMaestro releases</a> and extract it. In a terminal opened as administrator, change to its <code>HIDMaestroUninstall</code> folder and run <code>.\<wbr/>HIDMaestroUninstall.exe</code>. It removes HIDMaestro the way the Uninstall button does, and asks first. <a href="../../troubleshooting/#removing-padforge-and-hidmaestro">Troubleshooting</a> covers the rest of what PadForge installs.</p>
 <p>If you previously had ViGEmBus or vJoy installed from PadForge v2, the legacy driver cleanup dialog on first launch removes them for you.</p>
@@ -4929,6 +4991,7 @@ short video of a first virtual controller.</p>
       <div>
         <h2>Learn</h2>
         <ul>
+          <li><a href="/education/">Education</a></li>
           <li><a href="../../">Documentation</a></li>
           <li><a href="../../embedded/">Embedded documentation</a></li>
           <li><a href="../../faq/">FAQ</a></li>

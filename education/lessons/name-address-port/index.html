@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Name, Address, Port | PadForge Education</title>
+<meta name="description" content="The name finds the address, the address finds the machine, and the port finds the program. A free lesson for grades 9-12: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/name-address-port/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/name-address-port/">
+<meta property="og:title" content="Name, Address, Port">
+<meta property="og:description" content="The name finds the address, the address finds the machine, and the port finds the program. A free lesson for grades 9-12: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/name-address-port/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small house of dark steel stands on a dark floor. Its number is 47, and its three doors say 22, 80 and 8088. Warm light falls out of door 8088">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Name, Address, Port",
+ "description": "The name finds the address, the address finds the machine, and the port finds the program.",
+ "url": "https://padforge.org/education/lessons/name-address-port/",
+ "image": "https://padforge.org/education/lessons/name-address-port/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 9-12",
+ "about": [
+  "Computer science",
+  "Networking"
+ ],
+ "timeRequired": "PT50M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/embedded/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/embedded/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/embedded/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A small house of dark steel stands on a dark floor. Its number is 47, and its three doors say 22, 80 and 8088. Warm light falls out of door 8088" fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/embedded/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">Name, Address, Port</h1>
+    <div class="ls-go">
+      <p class="t-lede">The name finds the address, the address finds the machine, and the port finds the program.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/path/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="B06-name-address-port.zip" data-files="B06-name-address-port-slides.pptx B06-name-address-port-slides.pdf B06-name-address-port-lesson-plan.docx B06-name-address-port-lesson-plan.pdf B06-name-address-port-student-sheet.docx B06-name-address-port-student-sheet.pdf B06-name-address-port-quiz.docx B06-name-address-port-quiz.pdf B06-name-address-port-answer-keys.docx B06-name-address-port-answer-keys.pdf B06-name-address-port-home-guide.docx B06-name-address-port-home-guide.pdf">Get everything<span class="ls-size">1.7 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>9-12</dd></div>
+    <div><dt>Subject</dt><dd>Computer science, Networking</dd></div>
+    <div><dt>Time</dt><dd>50 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One Raspberry Pi with PadForge Embedded for the whole class (4 Model B, 400, 5, 500 or 500+)</li><li>One Windows PC for every two students, with a terminal, in the same network as the Raspberry Pi</li><li>The student sheet, one for each student, and one blank sheet for each pair</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Pairs ask a Raspberry Pi six questions from the command line and read what comes back. One no takes <span class="nb">2 seconds,</span> another takes 21, and the difference tells them who is there. Then the teacher hides a fault, and they find the step that broke. They write a chart that leads somebody else to it, and they work out why a code of eight digits is long enough.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="B06-name-address-port-slides.pptx" download aria-label="Slides, PowerPoint, 0.2 MB">PowerPoint<span>0.2 MB</span></a><a href="B06-name-address-port-slides.pdf" download aria-label="Slides, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="B06-name-address-port-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="B06-name-address-port-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="B06-name-address-port-student-sheet.docx" download aria-label="Student sheet, Word, 50 KB">Word<span>50 KB</span></a><a href="B06-name-address-port-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="B06-name-address-port-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="B06-name-address-port-quiz.pdf" download aria-label="Quiz, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="B06-name-address-port-answer-keys.docx" download aria-label="Answer keys, Word, 94 KB">Word<span>94 KB</span></a><a href="B06-name-address-port-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="B06-name-address-port-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B06-name-address-port-home-guide.pdf" download aria-label="Home guide, PDF, 90 KB">PDF<span>90 KB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="B06-name-address-port-student-sheet.docx" download aria-label="Student sheet, Word, 50 KB">Word<span>50 KB</span></a><a href="B06-name-address-port-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="B06-name-address-port-answer-keys.docx" download aria-label="Answer keys, Word, 94 KB">Word<span>94 KB</span></a><a href="B06-name-address-port-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="B06-name-address-port-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="B06-name-address-port-quiz.pdf" download aria-label="Quiz, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="B06-name-address-port-home.zip" data-files="B06-name-address-port-student-sheet.docx B06-name-address-port-student-sheet.pdf B06-name-address-port-quiz.docx B06-name-address-port-quiz.pdf B06-name-address-port-answer-keys.docx B06-name-address-port-answer-keys.pdf B06-name-address-port-home-guide.docx B06-name-address-port-home-guide.pdf" aria-label="Everything for home, ZIP, 0.7 MB">ZIP<span>0.7 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: Name, Address, Port"><img src="media/slide-01.webp" width="560" height="315" alt="Name, Address, Port A small house of dark steel stands on a dark floor. Its number is 47, and its three doors say 22, 80 and 8088. Warm light falls out of door 8088. The name finds the address, the address finds the machine, and the port finds the program." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: What has to work before a page opens?"><img src="media/slide-02.webp" width="560" height="315" alt="What has to work before a page opens? The address opens it. The name doesn’t." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: Six questions for one machine"><img src="media/slide-03.webp" width="560" height="315" alt="Six questions for one machine &gt; ping -4 -n 1 hello1.local. &gt; ping -n 1 10.42.0.47. &gt; curl.exe -I http://hello1.local. &gt; curl.exe -I http://hello1.local:8088. &gt; curl.exe -I http://hello1.local:9000. &gt; curl.exe -I http://10.42.0.200." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: One address, three doors"><img src="media/slide-04.webp" width="560" height="315" alt="One address, three doors A house with the number 47, whose address is 10.42.0.47. It has three doors: 22 for SSH, 80 for Redirect and 8088 for PadForge. A fourth place, 9000, is only outlined, and nobody is there. A PC stands at the left, and an arrow leads from it along the street to door 8088. http means door 80, and https means door 443." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: 2 seconds or 21?"><img src="media/slide-05.webp" width="560" height="315" alt="2 seconds or 21? Both times, nobody opened. What is the difference?" loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: A quick no comes from somebody"><img src="media/slide-06.webp" width="560" height="315" alt="A quick no comes from somebody Two rows on a line of time from 0 to 21 seconds. In the upper row the PC asks at 0, 0.5, 1, 1.5 and 2 seconds, gets a no each time and gives up after 2 seconds. In the lower row it asks at 0, 1, 3, 7 and 15 seconds, hears nothing and gives up after 21 seconds. Silence means that nobody is there, or that a guard keeps quiet." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: Three digits from the program"><img src="media/slide-07.webp" width="560" height="315" alt="Three digits from the program Code, It means, Who said it today. 200, Here it is., PadForge, once it has the code. 302, Look over there., the program behind port 80. 401, The code first., PadForge. 429, Too many tries., PadForge, later today." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: From a name to a program"><img src="media/slide-08.webp" width="560" height="315" alt="From a name to a program Four boxes from left to right with arrows between them. A name, hello1.local. An address, 10.42.0.47. A machine, the Raspberry Pi. A program, PadForge. Under the arrows: the name finds the address, the address finds the machine, the port finds the program. When a page doesn’t open, one of these steps broke." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: Words for today"><img src="media/slide-09.webp" width="560" height="315" alt="Words for today address. The number of one machine in a network, such as 10.42.0.47. port. A number from 1 to 65,535 that leads to one program on a machine. timeout. What a PC reports when it has waited and nobody has answered. firewall. A guard in front of the ports. Its rules say what may pass." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: Port 9000 says no after 2 seconds. Why?"><img src="media/slide-10.webp" width="560" height="315" alt="Port 9000 says no after 2 seconds. Why? The machine is off. Nobody listens at port 9000. The name is wrong. A firewall threw the question away." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: Port 9000 says no after 2 seconds. Why?"><img src="media/slide-11.webp" width="560" height="315" alt="Port 9000 says no after 2 seconds. Why? The machine is off. Nobody listens at port 9000.  ✓. The name is wrong. A firewall threw the question away. The machine is on. Only somebody who is there can say no." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: Break it and find it"><img src="media/slide-12.webp" width="560" height="315" alt="Break it and find it Your teacher breaks one step and doesn’t say which. Ask questions and write down each answer. Name the step: name, machine, guard, program or code. Show the answer that proves it. QR code that opens padforge.org/education/labs/path/#do=find. padforge.org/education. /labs/path/#do=find." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: A chart for somebody else"><img src="media/slide-13.webp" width="560" height="315" alt="A chart for somebody else Begin with one question. Say for each answer what comes next. Your friend never had this lesson. Can your chart find the step that broke?" loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: How long does a code hold?"><img src="media/slide-14.webp" width="560" height="315" alt="How long does a code hold? Digits, At 20 tries a minute, At 1,000 tries a second. 4, 8.3 hours, 10 seconds. 6, 35 days, 17 minutes. 8, ?, ?" loading="lazy"></a></li>
+    <li><a href="slides/15.webp" data-slide aria-label="Open slide 15: Before you go"><img src="media/slide-15.webp" width="560" height="315" alt="Before you go The name doesn’t open the page, and the address does. Which step broke, and what works?" loading="lazy"></a></li>
+    <li><a href="slides/16.webp" data-slide aria-label="Open slide 16: Credits"><img src="media/slide-16.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/embedded/education. Windows is a trademark of Microsoft. Raspberry Pi is a trademark of Raspberry Pi Ltd. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: How a name that ends in .local finds its machine: RFC 6762, Multicast DNS. Why a port without a program says no: RFC 9293, Transmission Control Protocol, section 3.5.2. 200, 302 and 401: RFC 9110, HTTP Semantics, section 15. 429: RFC 6585, section 4. Who has ports 22, 80 and 443: Port numbers, Internet Assigned Numbers Authority. curl.exe is part of Windows: curl shipped by Microsoft. The lines and the seconds: read on a PC with Windows 11 on December 30, 2026, with ping and curl 8.22. PadForge’s ports, its code and the limit on wrong ones: Network and Page server internals." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="B06" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-engage">Engage<span>5 min</span></a></li>
+      <li><a href="#p-explore">Explore<span>14 min</span></a></li>
+      <li><a href="#p-explain">Explain<span>8 min</span></a></li>
+      <li><a href="#p-elaborate">Elaborate<span>16 min</span></a></li>
+      <li><a href="#p-evaluate">Evaluate<span>5 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-with-a-raspberry-pi-for-each-team">With a Raspberry Pi for each team</a></li>
+      <li class="sub"><a href="#p-without-a-terminal">Without a terminal</a></li>
+      <li class="sub"><a href="#p-without-a-raspberry-pi">Without a Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-getting-the-raspberry-pi-ready">Getting the Raspberry Pi ready</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Say what a name, an address and a port each do on the way to a page.</li><li>Run one test for each step and read what the PC answers.</li><li>Write a chart that leads somebody else to the step that broke.</li><li>Work out how long a code holds out against somebody who guesses.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Get the Raspberry Pi ready. The steps are under “Getting the Raspberry Pi ready” in the plan.</li><li>Ask your IT staff whether students may open a terminal. If they may not, the browser or the lab does the job, and the plan says how.</li><li>Find an address in your network that nobody has. A ping to it says “Destination host unreachable”. Write it on the board beside the Raspberry Pi’s name.</li><li>Right before class, log in to the Raspberry Pi and run <code>sudo python3 fault.py name</code>. The fault lasts <span class="nb">20 minutes.</span></li><li>Print the sheet.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>address</dt><dd>The number of one machine in a network, such as 10.42.0.47.</dd></div><div><dt>port</dt><dd>A number from 1 to 65,535 that leads to one program on a machine.</dd></div><div><dt>local name</dt><dd>A name that ends in .local. The machine that has it answers for itself.</dd></div><div><dt>status code</dt><dd>The three digits with which the answer of a web page begins.</dd></div><div><dt>timeout</dt><dd>What a PC reports when it has waited and nobody has answered.</dd></div><div><dt>firewall</dt><dd>A guard in front of the ports. Its rules say what may pass.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>Somebody types <code>hello1.local</code> into a browser, and a page opens. Before that, three things are found, one after the other.</p><figure><div class="scroll broad"><img src="media/way.svg" width="600" height="137" alt="Four boxes from left to right with arrows between them. A name, hello1.local. An address, 10.42.0.47. A machine, the Raspberry Pi. A program, PadForge. Under the arrows: the name finds the address, the address finds the machine, the port finds the program." loading="lazy"></div><figcaption>Each one finds the next.</figcaption></figure><p>The PC asks everybody in the network who <code>hello1.local</code> is, and the machine with that name answers with its address. The address leads to this one machine. Several programs run there, and each one listens at a number of its own, its port. Port 8088 is PadForge’s.</p><p>When a page doesn’t open, one of these steps broke. Each step has a test, and the PC’s answer says more than “it doesn’t work”. Even the wait says something: <span class="nb">2 seconds</span> mean one thing and <span class="nb">21 seconds</span> another. Students learn to read these answers, and then they find a fault that you hid.</p>
+    </section>
+    <section id="p-engage" aria-labelledby="p-engage-h">
+      <h3 id="p-engage-h">Engage <span class="min">5 minutes</span></h3>
+      <p>The name is broken, and only you know it. On the big screen, type <code>http://hello1.local</code> into the browser. It can’t find the page. Then type the address, such as <code>http://10.42.0.47</code>, and PadForge’s page opens.</p><div class="say loud"><b>Say</b><p>The same Raspberry Pi and the same page. One way works, and the other doesn’t.</p></div><div class="say loud"><b>Ask</b><p>What is broken?</p></div><div class="say"><b>Expect</b><p>“The Wi-Fi”, “the site is down”, “the Raspberry Pi is off”. Write the guesses on the board. The page opened, so none of the three is broken. It must be something that only the name needs.</p></div><p>Run <code>sudo python3 fault.py fix</code>, load the name once more, and it opens.</p>
+    </section>
+    <section id="p-explore" aria-labelledby="p-explore-h">
+      <h3 id="p-explore-h">Explore <span class="min">14 minutes</span></h3>
+      <p>Pairs open a terminal: press the Windows key, type <code>cmd</code> and press Enter. One types and one writes, and they swap after the third question.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">&gt; </span><b>ping -4 -n 1 hello1.local</b>
+</span><span><span class="you">&gt; </span><b>ping -n 1 10.42.0.47</b>
+</span><span><span class="you">&gt; </span><b>curl.exe -I http://hello1.local</b>
+</span><span><span class="you">&gt; </span><b>curl.exe -I http://hello1.local:8088</b>
+</span><span><span class="you">&gt; </span><b>curl.exe -I http://hello1.local:9000</b>
+</span><span><span class="you">&gt; </span><b>curl.exe -I http://10.42.0.200</b>
+</span></code></pre><ol><li>A ping asks one thing: are you there? The first one asks by name, and the PC prints the address that belongs to it.</li><li>The second ping uses that address.</li><li><code>curl.exe</code> is a browser without a window, and <code>-I</code> keeps the answer short. Questions 3 to 5 knock at three ports of the same machine.</li><li>The last question goes to an address that nobody has.</li></ol><div class="say"><b>Look for</b><p>The number after the name in question 1. It is the address from the big screen.</p></div><div class="say"><b>Look for</b><p>The long wait at question 6. It takes <span class="nb">21 seconds,</span> and nothing is stuck. Ask what the PC might be doing all that time.</p></div><div class="say"><b>Look for</b><p><code>curl</code> without its ending. In PowerShell that is another command, and it prints something else.</p></div>
+    </section>
+    <section id="p-explain" aria-labelledby="p-explain-h">
+      <h3 id="p-explain-h">Explain <span class="min">8 minutes</span></h3>
+      <p>An address is like the number of a house. It leads to one house and says nothing about who lives there. The ports are the doors.</p><figure><div class="scroll broad"><img src="media/house.svg" width="600" height="260" alt="A house with the number 47, whose address is 10.42.0.47. It has three doors: 22 for SSH, 80 for Redirect and 8088 for PadForge. A fourth place, 9000, is only outlined, and nobody is there. A PC stands at the left, and an arrow leads from it along the street to door 8088." loading="lazy"></div><figcaption>One address, three doors. Nobody is behind 9000.</figcaption></figure><div class="say loud"><b>Ask</b><p>In question 3 you typed no port. Which door did the PC take?</p></div><div class="say"><b>Expect</b><p>80, because <code>http</code> means 80. <code>https</code> means 443. The program behind 80 has one job. It says 302, which means “look over there”, and sends you to 8088.</p></div><div class="say loud"><b>Ask</b><p>Port 9000 said no after <span class="nb">2 seconds.</span> The address that nobody has took 21. Why?</p></div><div class="say"><b>Expect</b><p>A quick no comes from somebody. The Raspberry Pi is there, and it says that nobody listens at this port. At the other address there is nobody who could say no.</p></div><figure><div class="scroll broad"><img src="media/noes.svg" width="600" height="223" alt="Two rows on a line of time from 0 to 21 seconds. In the upper row the PC asks at 0, 0.5, 1, 1.5 and 2 seconds, gets a no each time and gives up after 2 seconds. In the lower row it asks at 0, 1, 3, 7 and 15 seconds, hears nothing and gives up after 21 seconds." loading="lazy"></div><figcaption>A PC with Windows 11 asks five times in both cases.</figcaption></figure><p>After a no, the PC asks again half a second later. After silence it waits <span class="nb">1 second,</span> then 2, 4 and 8, because the other side may only be slow. Six seconds after the fifth question it gives up. That is a timeout.</p><p>A guard can make the same silence. A firewall stands in front of the ports and throws away what its rules don’t allow, and it doesn’t tell anybody.</p><p>The three digits come from the program itself. 200 means “here it is”, 302 “look over there”, 401 “the code first”, and 429 “too many tries”. Students label the map of <span class="nb">task 2</span> and draw the arrows.</p>
+    </section>
+    <section id="p-elaborate" aria-labelledby="p-elaborate-h">
+      <h3 id="p-elaborate-h">Elaborate <span class="min">16 minutes</span></h3>
+      <h3><span>Break it and find it</span> <span class="min">7 minutes</span></h3><p>In your own window, which nobody else can see, run <code>sudo python3 fault.py</code>. It breaks one of five steps by chance and doesn’t say which. Pairs test, write the answers into <span class="nb">task 3</span> and name the step: name, machine, guard, program or code. After three minutes ask for verdicts. Then <code>sudo python3 fault.py fix</code> repairs it and says which one it was. Do a second round.</p><div class="say loud"><b>Say</b><p>Don’t guess. Show me the answer that proves it.</p></div><div class="say"><b>Look for</b><p>Pairs that test everything from the top. Ask which single question tells the most. It is the one to port 8088.</p></div><div class="say"><b>Look for</b><p>“Code”. In that round nothing is broken. PadForge answers 401, and all it wants is its code.</p></div><h3><span>A chart for somebody else</span> <span class="min">5 minutes</span></h3><p>In <span class="nb">task 4,</span> pairs draw a chart on a blank sheet, for a person who never had this lesson. It begins with one question. Each answer leads to the next question or to the step that broke. When they are done, two pairs swap charts and play one round: PadForge has stopped. Does the chart find it?</p><h3><span>How long does a code hold?</span> <span class="min">4 minutes</span></h3><p>PadForge’s page wants a code of eight digits. Ask with a wrong one on the big screen:</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">&gt; </span><b>curl.exe -I "http://hello1.local:8088/?code=00000000"</b>
+</span></code></pre><p>Press the arrow up and Enter, again and again. The first 20 answers say 401. The next one says 429, “Too Many Requests”. Until the first wrong try is a minute old, PadForge takes no code at all, not even the right one.</p><div class="say loud"><b>Say</b><p>This is our own Raspberry Pi. To try codes on somebody else’s machine is an attack.</p></div><p>Students work out <span class="nb">task 5.</span></p>
+    </section>
+    <section id="p-evaluate" aria-labelledby="p-evaluate-h">
+      <h3 id="p-evaluate-h">Evaluate <span class="min">5 minutes</span></h3>
+      <p>Students do <span class="nb">task 6</span> alone. Then ask one of them which steps work, and another for the answer that proves it.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Do one round of “Break it and find it”, and give <span class="nb">task 5</span> as homework. Keep the chart. It shows best who has understood the steps.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“It doesn’t work, so the Raspberry Pi is off.” Ask which answer proves that. A no after <span class="nb">2 seconds</span> proves that it is on.</li><li>“0% loss, so somebody is there.” When nobody has the address, the PC writes “Destination host unreachable” itself and still counts it as received. Read the line and leave the sum alone.</li><li>“No reply to a ping means that nobody is there.” It can also mean that a firewall drops pings. A page that opens proves more than a ping.</li><li>“401 is an error, so something broke.” The program answered. It wants the code.</li><li>“The port belongs to the address.” The address belongs to the machine and the port to one program on it.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English get two sentences to finish: “The ___ finds the ___” and “The answer came after ___ seconds, so ___.” They say each one to a partner before they write.</p><p>The commands are long, and one wrong letter spoils them. Put all six into a file that students can copy from. Students with an IEP or a 504 plan can ask questions 1, 3, 4 and 5 only, use a calculator, and speak or type their answers. What <code>ping</code> and <code>curl</code> print is plain text, and a screen reader can read it. In the lab each test is one button, and everything works with the keyboard.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>In the lab, open Find the break and type the word fern. It hides six faults. Nine tests for all six are a good result, and eight are possible without luck. Which test has to come first? Port 8088, because each of its answers leaves one or two steps.</p><p>On average somebody who guesses needs only half of the time. Why? The right code is as likely to come in the first half as in the second.</p><p>Read <code>fault.py</code>. With “machine” the Raspberry Pi plays dead, and yet you can still log in. Which line lets you in? <code>tcp dport 22 accept</code>. Port 22 belongs to SSH.</p>
+    </section>
+    <section id="p-with-a-raspberry-pi-for-each-team" aria-labelledby="p-with-a-raspberry-pi-for-each-team-h">
+      <h3 id="p-with-a-raspberry-pi-for-each-team-h">With a Raspberry Pi for each team</h3>
+      <p>Teams break it for each other. Each team logs in to its own Raspberry Pi, runs <code>sudo python3 fault.py</code>, and hands its PC to the team beside it with the window closed. The other team searches with its own chart.</p>
+    </section>
+    <section id="p-without-a-terminal" aria-labelledby="p-without-a-terminal-h">
+      <h3 id="p-without-a-terminal-h">Without a terminal</h3>
+      <p>The browser says the same. Its last line, in capital letters, names the step.</p><div class="scroll"><table style="--n:3"><thead><tr><th scope="col">The browser’s last line</th><th scope="col">In the terminal</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>DNS_PROBE_FINISHED_NXDOMAIN</td><td>(6)</td><td>Nobody answers to the name.</td></tr><tr><td>ERR_CONNECTION_REFUSED</td><td>(7)</td><td>The machine is there, and nobody listens at this port.</td></tr><tr><td>ERR_CONNECTION_TIMED_OUT</td><td>(28)</td><td>Nobody answers at all.</td></tr></tbody></table></div><p>Leave out the pings. Students find out whether the machine is there with a port that nobody has, such as <code>http://10.42.0.47:9000</code>. A quick no proves it.</p>
+    </section>
+    <section id="p-without-a-raspberry-pi" aria-labelledby="p-without-a-raspberry-pi-h">
+      <h3 id="p-without-a-raspberry-pi-h">Without a Raspberry Pi</h3>
+      <p>The lab has the whole lesson. Under Follow, students type an address and watch each step. Under Find the break, one of the five steps is broken, and four tests answer with the lines of a real PC. Under Guess the code, they set the digits and the tries. A word hides the same six faults on every screen, and so pairs can race.</p>
+    </section>
+    <section id="p-getting-the-raspberry-pi-ready" aria-labelledby="p-getting-the-raspberry-pi-ready-h">
+      <h3 id="p-getting-the-raspberry-pi-ready-h">Getting the Raspberry Pi ready</h3>
+      <p>This takes a while the first time and almost nothing after that.</p><ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give the Raspberry Pi a name, such as <code>hello1</code>, a user name, your Wi-Fi, and turn on SSH.</li><li>Connect its power supply and give it two minutes. A controller isn’t needed.</li><li>Open <code>http://hello1.local</code> on your PC. PadForge shows its access code. Write it down and type it. Until you have done that, the page shows the code to everybody.</li><li>Find the address with the first line below, open the page by its address as well, and type the code there too.</li><li>Log in and get the class files. Use the address, because the name is one of the things that will break. The name <code>pi</code> stands for the one you chose.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">&gt; </span><b>ping -4 -n 1 hello1.local</b>
+</span><span><span class="you">&gt; </span><b>ssh pi@10.42.0.47</b>
+</span><span><span class="you">$ </span><b>wget https://padforge.org/embedded/education/class.tar.gz</b>
+</span><span><span class="you">$ </span><b>tar xzf class.tar.gz</b>
+</span><span><span class="you">$ </span><b>cd class</b>
+</span><span><span class="you">$ </span><b>sudo python3 fault.py name</b>
+</span></code></pre><p>Keep this window open and out of sight. <code>sudo python3 fault.py fix</code> repairs everything. If you forget it, the Raspberry Pi repairs itself after <span class="nb">20 minutes,</span> and a restart does the same.</p><p>The PCs and the Raspberry Pi have to be in the same network. Many school networks keep devices apart. A small router without internet does the job. The command <code>scp class.tar.gz pi@10.42.0.47:</code> then brings the class files over from the PC. PadForge’s page uses <code>http</code>, which sends the code in the open, and that is one more reason for a network of your own.</p><p>On a Mac, the ping is <code>ping -c 1 hello1.local</code>, and <code>curl</code> has no ending. The seconds differ there.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 14-18, 60 minutes, about 40 of them on a screen. Counts as Computer science.</p>
+    <p class="ls-gets"><a href="B06-name-address-port-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B06-name-address-port-home-guide.pdf" download aria-label="Home guide, PDF, 90 KB">PDF<span>90 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child finds out what happens between typing a name and seeing a page. Then the Raspberry Pi hides a fault, and the two of you find it.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One Raspberry Pi with PadForge Embedded in your home network, and a Windows PC. Plan an hour for the first setup. The steps are in the lesson plan under “Getting the Raspberry Pi ready”.</li><li>No Raspberry Pi? The lab in the browser has the whole lesson, and any computer will do.</li><li>The student sheet for your child and the answer key for you.</li></ul>
+    </section>
+    <section id="h-ask-six-questions" aria-labelledby="h-ask-six-questions-h">
+      <h3 id="h-ask-six-questions-h">Ask six questions <span class="min">15 minutes</span></h3>
+      <ol><li>Press the Windows key, type <code>cmd</code> and press Enter. A black window opens.</li><li>Your child types the six questions of <span class="nb">task 1</span> and writes down each answer.</li><li>For question 6 you need an address that nobody has. Change the last number of the Raspberry Pi’s address to 200. If a ping to it says “Destination host unreachable”, take it.</li></ol><div class="say loud"><b>Ask</b><p>One no came after <span class="nb">2 seconds,</span> the other one after 21. What is the difference?</p></div><div class="say"><b>Expect</b><p>The quick no came from somebody. The Raspberry Pi is there and says that nobody listens at this port. The slow one is silence, because nobody has that address.</p></div>
+    </section>
+    <section id="h-draw-the-way" aria-labelledby="h-draw-the-way-h">
+      <h3 id="h-draw-the-way-h">Draw the way <span class="min">10 minutes</span></h3>
+      <p>Your child does <span class="nb">task 2</span> and explains it to you, arrow by arrow. Ask where the 8088 came from, when nobody typed it. The program behind port 80 sent it.</p>
+    </section>
+    <section id="h-hide-and-find" aria-labelledby="h-hide-and-find-h">
+      <h3 id="h-hide-and-find-h">Hide and find <span class="min">20 minutes</span></h3>
+      <ol><li>Open a second window and log in to the Raspberry Pi. Run <code>sudo python3 fault.py</code>. It breaks one step by chance, and even you don’t know which.</li><li>Your child asks questions, names the step and shows you the answer that proves it.</li><li>Run <code>sudo python3 fault.py fix</code>. It says which step it was.</li><li>After two rounds your child draws the chart of <span class="nb">task 4.</span> In the third round you do the searching, with that chart and nothing else.</li></ol>
+    </section>
+    <section id="h-how-long-does-a-code-hold" aria-labelledby="h-how-long-does-a-code-hold-h">
+      <h3 id="h-how-long-does-a-code-hold-h">How long does a code hold? <span class="min">10 minutes</span></h3>
+      <p>Your child does <span class="nb">task 5</span> with a calculator. Then open the lab, choose Guess the code and move the slider for the digits. How many digits last for a whole life? Nine do.</p>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">5 minutes</span></h3>
+      <p>Your child does <span class="nb">task 6</span> alone. Listen for this: the page opened, so the machine, the port and the program are fine.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 11 to 13: Do it all in the lab. Under Follow, watch five addresses. Under Find the break, play one word together.</li><li>Age 16 and up: Read <code>fault.py</code> and say what each of the five faults does before you try it.</li><li>Two children: One hides a fault with a word, such as <code>sudo python3 fault.py guard</code>. The other one finds it. Then they swap.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Tested a network connection step by step, read status codes and error messages, found hidden faults, drew a chart for finding them, and worked out how long a code holds out against guessing. Keep the student sheet with the map and the chart.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>AP® Computer Science Principles</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>AP® Networking</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw10"><span>National Career Clusters Framework</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]),.ls-tables:has(#fw10:checked) [data-fw]:not([data-fw="10"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=60"><span class="nb">N-Q.A.1</span></a></td><td role="cell">Let the units steer a multistep problem, and choose sensible units, scales and origins for formulas and graphs</td><td role="cell">Part</td><td role="cell">Students let the units lead from 100,000,000 codes at 20 tries a minute to 9.5 years, and they scale no graph.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=20"><span class="nb">3A-CS-03</span></a></td><td role="cell">Write a guide that helps other people find and repair faults</td><td role="cell">Part</td><td role="cell">Teams write a short chart that leads another person to the step that broke between a name and a page, and the repair is left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=27"><span class="nb">3B-NI-03</span></a></td><td role="cell">Say what can slow a network down or stop it</td><td role="cell">Part</td><td role="cell">Students describe what happens when one step between a name and a page breaks, and they do not measure load or delay.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g3">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=88"><span class="nb">HS-SYS-NT-34</span></a></td><td role="cell">Draw a network with its machines and its programs</td><td role="cell">Part</td><td role="cell">Students draw a labeled map from a typed name to the page, with the program behind each port, for a network of only two computers.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=119"><span class="nb">S1-CYB-NO-05</span></a></td><td role="cell">Find out with test commands why a connection fails, and repair it</td><td role="cell">Part</td><td role="cell">Students find the step that broke with ping and curl and write down where it was, without the layers of the OSI model.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.5.c</a></td><td role="cell">Take a problem apart, pull out what matters and describe how a complex system works</td><td role="cell">Full</td><td role="cell">Students split the way from a name to a page into steps, draw it as a map and use the map to find the step that broke.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">AP® Computer Science Principles</h3>
+<p class="fine">Effective Fall 2023, in force for 2026-27</p>      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">CSN-1.A</span></a></td><td role="cell">Say how the machines in a network work with each other</td><td role="cell">Part</td><td role="cell">Students explain how a PC and a Raspberry Pi find each other by name, address and port, without routes through a larger network.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">AP® Networking</h3>
+<p class="fine">2026-27 pilot framework, open to all schools from 2027-28</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-networking-course-framework.pdf">Networking 2.1.A</a></td><td role="cell">Find with test tools why a small office or home network fails</td><td role="cell">Part</td><td role="cell">Students use ping and curl to find the step that the teacher broke, without looking at lights, cables or a router.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.CS.3</span></a></td><td role="cell">Write a guide that helps other people find and repair faults</td><td role="cell">Part</td><td role="cell">Teams write down in which order to check name, address, port and code, so that others can find the fault, and leave the repair out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">Florida: Computer Science</h3>
+<p class="fine">Florida’s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119916">SC.912.CO.2.16</a></td><td role="cell">Say how a network tells its devices apart</td><td role="cell">Part</td><td role="cell">Students describe how a name leads to an address and the address to one machine, without public and private addresses.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g9">New York: Computer Science and Digital Fluency</h3>
+<p class="fine">December 2020, full implementation since September 2024</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">9-12.NSD.3</span></a></td><td role="cell">Work out steps for finding and repairing faults that other people can follow</td><td role="cell">Part</td><td role="cell">Teams make a chart that others can follow step by step to a fault on the way to a page, for finding it and not for fixing it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g10">Texas: TEKS</h3>
+<p class="fine">2015 adoption, taught since 2017-18</p>      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=34">§127.681(d)(4)(H)</a></td><td role="cell">Explain how to check a network connection and find its fault</td><td role="cell">Part</td><td role="cell">Students test name, address and port with ping and curl, and their chart explains how to find the one that fails, without the repair.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g11">National Career Clusters Framework</h3>
+<p class="fine">Modernized framework, October 2024</p>      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://careertech.org/career-clusters/digital-technology/">Digital Technology: Information Technology (IT) Support &amp; Services</a></td><td role="cell">Field of work: setting up computers and helping people when something breaks</td><td role="cell">Part</td><td role="cell">Students run one test for each step of a connection and write a chart that leads somebody else to the step that broke.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://careertech.org/career-clusters/digital-technology/">Digital Technology: Network Systems &amp; Cybersecurity</a></td><td role="cell">Field of work: building networks and keeping intruders out</td><td role="cell">Part</td><td role="cell">Students test a connection step by step, from the name to the port, and work out how long a code holds out against guessing. They set up no network of their own.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/embedded/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>How a name that ends in .local finds its machine: <a href="https://www.rfc-editor.org/rfc/rfc6762">RFC 6762</a>, Multicast DNS.</li><li>Why a port without a program says no: <a href="https://www.rfc-editor.org/rfc/rfc9293">RFC 9293</a>, Transmission Control Protocol, section 3.5.2.</li><li>200, 302 and 401: <a href="https://www.rfc-editor.org/rfc/rfc9110">RFC 9110</a>, HTTP Semantics, section 15. 429: <a href="https://www.rfc-editor.org/rfc/rfc6585">RFC 6585</a>, <span class="nb">section 4.</span></li><li>Who has ports 22, 80 and 443: <a href="https://www.iana.org/assignments/service-names-port-numbers/">Port numbers</a>, Internet Assigned Numbers Authority.</li><li><code>curl.exe</code> is part of Windows: <a href="https://curl.se/windows/microsoft.html">curl shipped by Microsoft</a>.</li><li>The lines and the seconds: read on a PC with Windows 11 on December 30, 2026, with ping and curl 8.22.</li><li>PadForge’s ports, its code and the limit on wrong ones: <a href="https://padforge.org/docs/embedded/features/network/">Network</a> and <a href="https://padforge.org/docs/embedded/reference/page-server-internals/">Page server internals</a>.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>ISTE Standards © 2024 4.02, ISTE (International Society for Technology in Education), iste.org. All rights reserved.</p><p>Windows is a trademark of Microsoft.</p><p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/embedded/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

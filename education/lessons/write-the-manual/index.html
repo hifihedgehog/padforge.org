@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Write the Manual | PadForge Education</title>
+<meta name="description" content="Find out what all 20 bytes of a report mean, and write it down so well that a stranger can read one with nothing else. A free project for grades 9-12: plan, slides, student packet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/write-the-manual/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/write-the-manual/">
+<meta property="og:title" content="Write the Manual">
+<meta property="og:description" content="Find out what all 20 bytes of a report mean, and write it down so well that a stranger can read one with nothing else. A free project for grades 9-12: plan, slides, student packet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/write-the-manual/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small printed manual lies open beside a game controller. Thin lines run from the drawing on its page to numbers.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Write the Manual",
+ "description": "Find out what all 20 bytes of a report mean, and write it down so well that a stranger can read one with nothing else.",
+ "url": "https://padforge.org/education/lessons/write-the-manual/",
+ "image": "https://padforge.org/education/lessons/write-the-manual/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Project",
+ "educationalLevel": "Grades 9-12",
+ "about": [
+  "Computer science"
+ ],
+ "timeRequired": "PT225M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A small printed manual lies open beside a game controller. Thin lines run from the drawing on its page to numbers." fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">Write the Manual</h1>
+    <div class="ls-go">
+      <p class="t-lede">Find out what all <span class="nb">20 bytes</span> of a report mean, and write it down so well that a stranger can read one with nothing else.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/wire/#do=manual">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="P7-write-the-manual.zip" data-files="P7-write-the-manual-slides.pptx P7-write-the-manual-slides.pdf P7-write-the-manual-project-plan.docx P7-write-the-manual-project-plan.pdf P7-write-the-manual-project-packet.docx P7-write-the-manual-project-packet.pdf P7-write-the-manual-answer-keys.docx P7-write-the-manual-answer-keys.pdf P7-write-the-manual-home-guide.docx P7-write-the-manual-home-guide.pdf">Get everything<span class="ls-size">1.5 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>9-12</dd></div>
+    <div><dt>Subject</dt><dd>Computer science</dd></div>
+    <div><dt>Time</dt><dd>5 periods of 45 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>Two computers or tablets with a browser for each team of four</li><li>The project packet, one for each team, and its last page for each student</li><li>A document that the whole class can open, where teams keep their links</li><li>One coin for each team</li></ul></dd></div>
+    <div class="ls-need"><dt>One team needs</dt><dd><ul><li>Two computers or tablets with a browser. One is enough if the pairs take turns.</li><li>A game controller, if you have one. The lab has one on the screen.</li><li>One project packet and one coin</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Each team gets a controller report of its own by a code word. It finds out what all <span class="nb">20 bytes</span> mean, writes a table and a sheet with worked examples, and hands both to strangers. They read five reports and answer five questions with the manual and nothing else. What they can’t answer shows what the manual leaves out. The team writes <span class="nb">version 2,</span> and new readers test both versions on one day.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="P7-write-the-manual-slides.pptx" download aria-label="Slides, PowerPoint, 0.2 MB">PowerPoint<span>0.2 MB</span></a><a href="P7-write-the-manual-slides.pdf" download aria-label="Slides, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Project plan</strong><span>Day by day</span></p>
+      <p class="ls-gets"><a href="P7-write-the-manual-project-plan.docx" download aria-label="Project plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="P7-write-the-manual-project-plan.pdf" download aria-label="Project plan, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>One for each team</span></p>
+      <p class="ls-gets"><a href="P7-write-the-manual-project-packet.docx" download aria-label="Project packet, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="P7-write-the-manual-project-packet.pdf" download aria-label="Project packet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="P7-write-the-manual-answer-keys.docx" download aria-label="Answer keys, Word, 75 KB">Word<span>75 KB</span></a><a href="P7-write-the-manual-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="P7-write-the-manual-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="P7-write-the-manual-home-guide.pdf" download aria-label="Home guide, PDF, 82 KB">PDF<span>82 KB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="P7-write-the-manual-project-packet.docx" download aria-label="Project packet, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="P7-write-the-manual-project-packet.pdf" download aria-label="Project packet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="P7-write-the-manual-answer-keys.docx" download aria-label="Answer keys, Word, 75 KB">Word<span>75 KB</span></a><a href="P7-write-the-manual-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="P7-write-the-manual-home.zip" data-files="P7-write-the-manual-project-packet.docx P7-write-the-manual-project-packet.pdf P7-write-the-manual-answer-keys.docx P7-write-the-manual-answer-keys.pdf P7-write-the-manual-home-guide.docx P7-write-the-manual-home-guide.pdf" aria-label="Everything for home, ZIP, 0.6 MB">ZIP<span>0.6 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: Write the Manual"><img src="media/slide-01.webp" width="560" height="315" alt="Write the Manual A small printed manual lies open beside a game controller. Thin lines run from the drawing on its page to numbers. Find out what all 20 bytes of a report mean, and write it down so well that a stranger can read one with nothing else." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: How many of ten will a stranger get right?"><img src="media/slide-02.webp" width="560" height="315" alt="How many of ten will a stranger get right? They have your manual, five reports and five questions. You may not say a word." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: Somebody needs it tomorrow"><img src="media/slide-03.webp" width="560" height="315" alt="Somebody needs it tomorrow A programmer wants a game to work with . your controller. She gets your manual, and she can’t ask . you anything. On Day 3 and Day 4, strangers read in her place. Knowing it doesn’t count. The manual has to . say it." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: A report of your own"><img src="media/slide-04.webp" width="560" height="315" alt="A report of your own Type your team’s code word and press Open. Hold A. Which byte and which bit answer? Every team has others. Read the maker’s note on page 1. Readers never see it. One pair writes rows under Name. The other pair stays under Watch. Press Copy link at the end. The lab . keeps nothing. QR code that opens padforge.org/education/labs/wire/#do=watch. padforge.org/education. /labs/wire/#do=watch." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: What earns points"><img src="media/slide-05.webp" width="560" height="315" alt="What earns points Earns points. Every bit has a row, or “we don’t know”. Every change has a reader’s reason. The rule is written before the scores. Earns nothing. A high score from . your readers. A long manual. A guess that came true." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: 4,096 of what?"><img src="media/slide-06.webp" width="560" height="315" alt="4,096 of what? A row of a manual: bytes 2 and 3, acceleration y, low byte first, with a sign, minus 32,768 to 32,767. Under it the two bytes 00 10 from a report. They make 4,096, and the reader asks: 4,096 of what? The row stands in a team’s table. The two bytes come from a report." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: A worked example shows every step"><img src="media/slide-07.webp" width="560" height="315" alt="A worked example shows every step A worked example in four steps. Step 1: in the 20 bytes of the report, byte 15 is not at rest. It reads 84, and at rest it reads 80. Step 2: in bits, 84 is 1000 0100. Step 3: bits 4 to 7 are the D-pad and read 8, so it is let go. Bit 2 is A and reads 1. Step 4: the player holds A, and nothing else. It is the first report of the code word meadow. No team has it." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: Strangers read your manual"><img src="media/slide-08.webp" width="560" height="315" alt="Strangers read your manual One pair goes one team on and reads there. The other . pair stays. Do the five reports in the lab. Press That’s it after each one. Write down the answer, and the line of the manual that says it. No line says it? Then write “not in the manual”. Writers say nothing. They write down where the readers stop." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: Questions 6 to 10"><img src="media/slide-09.webp" width="560" height="315" alt="Questions 6 to 10 , With the manual only. Answer 6 before the last That’s it. 6, Report 5: what does the left trigger read, and what is the most it can read? 7, How many reports got lost between report 1 and report 2? 8, The right trigger reads 200. Which bytes say so, and what do they read? 9, The right stick is all the way up. Which byte says so, and what does it read? 10, Acceleration x is −1 g. What do its two bytes read, in the order they come?" loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: One team, two versions, one coin"><img src="media/slide-10.webp" width="560" height="315" alt="One team, two versions, one coin Team 1 comes to read the manual of team 3. A coin splits it into two pairs. One pair reads with version 1, the other pair with version 2. Both get the same five reports and the same five questions on the same day. Each pair gets a score out of ten. Same day, same reports, same questions. Only the version differs." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: New questions 6 to 10"><img src="media/slide-11.webp" width="560" height="315" alt="New questions 6 to 10 , With the manual only. Answer 6 before the last That’s it. 6, Report 5: what does the left trigger read, and what is the most it can read? 7, How many reports got lost between report 3 and report 4? 8, Somebody holds Y and pushes the D-pad down and to the right. What does the byte read? 9, Which bytes go into the CRC-32, where does it stand, and which of its bytes is first? 10, Acceleration z is half of 1 g. What do its two bytes read, in the order they come?" loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: Before you go"><img src="media/slide-12.webp" width="560" height="315" alt="Before you go A programmer gets version 1 or version 2. Which one do you send, and how sure are you?" loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Credits"><img src="media/slide-13.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/education. Nintendo Switch is a trademark of Nintendo. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: The list of sources stands at the top of Linux, the driver for Nintendo Switch controllers. The notes with “Unknown”: Nintendo Switch Reverse Engineering, in the file bluetooth_hid_notes.md." loading="lazy"></a></li>
+  </ol>
+</section>
+
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Project plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-find-it-all">Day 1: Find it all<span>45 min</span></a></li>
+      <li><a href="#p-day-2-write-version-1">Day 2: Write version 1<span>45 min</span></a></li>
+      <li><a href="#p-day-3-strangers-read-it">Day 3: Strangers read it<span>45 min</span></a></li>
+      <li><a href="#p-day-4-version-2">Day 4: Version 2<span>45 min</span></a></li>
+      <li><a href="#p-day-5-the-verdict">Day 5: The verdict<span>45 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-without-a-controller">Without a controller</a></li>
+      <li class="sub"><a href="#p-with-padforge-on-a-windows-pc">With PadForge on a Windows PC</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Document every field of a report of <span class="nb">20 bytes,</span> with its place, size, sign, unit, resting value and allowed values.</li><li>Explain with worked examples how a report is read and how it is checked.</li><li>Test a manual with readers who have nothing else, and change it for reasons that they gave.</li><li>Compare two versions in a fair test, and say how sure the result is.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>In the lab, open the code word meadow and hold A. Byte 15 lights up. Meadow is the example in the answer key, and no team gets it.</li><li>Make teams of four. A team of three works too, and one of its pairs is then one student.</li><li>Print the packet on both sides, without staples. <span class="nb">Pages 3</span> and 4 are one sheet, the one for readers.</li><li>Plan a copy of that sheet for each team after <span class="nb">Day 3,</span> or let teams take pictures.</li><li>Cut the answers of <span class="nb">tasks 5</span> and 7 in the key into strips, one for each code word.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>field</dt><dd>A part of a report with one meaning, such as one bit or two bytes.</dd></div><div><dt>resting value</dt><dd>What a field reads when nobody touches anything.</dd></div><div><dt>unit</dt><dd>What a number counts. 8,192 is <span class="nb">1 g.</span></dd></div><div><dt>worked example</dt><dd>One case, solved on paper with every step.</dd></div><div><dt>version</dt><dd>One finished state of a text, with a number and a date.</dd></div><div><dt>change list</dt><dd>What is different in a new version, and why.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A controller sends a report many times a second, and nothing in it says what the bytes mean. In <a href="https://padforge.org/education/lessons/reading-the-wire/">Reading the Wire</a> your students found out what some of them mean. Now each team takes a report that no other team has, finds out what all <span class="nb">20 bytes</span> mean, and writes the manual. Then strangers read five reports with the manual and nothing else.</p><p>The lab says whether a row is right. It can’t say whether a stranger can use it. This row is right:</p><div class="scroll wide" tabindex="0" role="region" aria-label="Table"><table style="--n:4"><thead><tr><th scope="col">Byte</th><th scope="col">Name</th><th scope="col">How it is read</th><th scope="col">Allowed values</th></tr></thead><tbody><tr><td>2 <span class="nb">and 3</span></td><td>acceleration y</td><td>low byte first, with a sign</td><td>−32,768 to 32,767</td></tr></tbody></table></div><p>A reader finds 00 10 there and works out 4,096. Of what? The row doesn’t say. Everybody on the team knew it, so nobody missed it. Manuals fail by what they leave out, and the people who wrote them are the last to see it. That is why this project needs readers.</p><p>One rule makes the test fair. An answer counts when it is right and the reader can point to the line of the manual that says it. Whoever knows it from their own report writes “not in the manual”.</p><p>Programmers depend on such texts. The Linux driver for Nintendo Switch controllers names its sources, and the first one is a set of notes by volunteers, with the bytes in tables. Where they couldn’t find out what something does, the notes say “Unknown”. A reader can work with that.</p><p>Teams document the lab’s practice reports, or a controller that belongs to them. Nobody takes apart what belongs to somebody else.</p>
+    </section>
+    <section id="p-day-1-find-it-all" aria-labelledby="p-day-1-find-it-all-h">
+      <h3 id="p-day-1-find-it-all-h">Day 1: Find it all <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a map of its <span class="nb">20 bytes,</span> at least 13 of 26 rows in the lab, and a link that keeps them.</p><h3><span>Guess</span> <span class="min">7 minutes</span></h3><p>Show <span class="nb">slide 2</span> and give out the packets. Teams talk for a minute and write their guess on <span class="nb">page 1.</span> One student from each team puts a dot on a number line from 0 to 10 on the board, without a name. Take a picture of the line.</p><div class="say loud"><b>Ask</b><p>On <span class="nb">Day 3</span> strangers get your manual, five reports and five questions. How many of the ten will they get right?</p></div><div class="say"><b>Expect</b><p>Eight, nine, ten. Don’t say what you think of it.</p></div><p>Show <span class="nb">slide 3.</span> It says who needs the manual and how the test goes.</p><h3><span>A report of your own</span> <span class="min">8 minutes</span></h3><p>Show <span class="nb">slide 4.</span> Every team has a number and a code word. Keep this order, because neighbors in it differ in which end of a stick is up:</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col"><span class="nb">Teams 1</span> <span class="nb">to 5</span></th><th scope="col"><span class="nb">Teams 6</span> <span class="nb">to 10</span></th></tr></thead><tbody><tr><td>1 stone</td><td>6 orbit</td></tr><tr><td>2 ember</td><td>7 harbor</td></tr><tr><td>3 falcon</td><td>8 river</td></tr><tr><td>4 summit</td><td>9 beacon</td></tr><tr><td>5 lantern</td><td>10 comet</td></tr></tbody></table></div><p>Teams open the lab, type their code word, press Open and hold A. One box lights up and one bit turns to 1. No two teams have the same box and the same bit.</p><p>Read the maker’s note on <span class="nb">page 1</span> together. It says four things that nobody finds out by pressing. The readers never see <span class="nb">page 1,</span> so all of it has to go into the manual.</p><div class="say loud"><b>Ask</b><p>Which of the four things would you forget to pass on?</p></div><div class="say"><b>Expect</b><p>Any answer is fine. On <span class="nb">Day 3</span> the readers will know.</p></div><h3><span>Find and write</span> <span class="min">22 minutes</span></h3><p>Teams split into two pairs. One pair chooses Name and writes the rows for everything that has a button, a stick or a trigger. The other pair stays under Watch. It looks for what nobody can press and fills in the map on <span class="nb">page 3</span> of the packet, in pencil. After <span class="nb">11 minutes</span> the pairs swap seats. All rows go into one table, on one device.</p><ul><li><strong>Rows.</strong> Click the box, drag over its bits, say the rest and press Check this row. What is right goes to Your table.</li><li><strong>Motion.</strong> Lean it is a slider under Watch. Two of the three numbers answer to it. In each pair of boxes one runs and the other one creeps. The one that runs is the low byte.</li><li><strong>Counter and checksum.</strong> Press Hold, then Next report. One box goes up by 1. Four in a row are all new.</li></ul><div class="say"><b>Look for</b><p>Two buttons at once. Then two bits turn, and nobody can say which is which.</p></div><div class="say"><b>Look for</b><p>A team that opens another code word “just to look”. Its table is gone, and Back doesn’t bring it back. To look at another word, open a new tab.</p></div><h3><span>Keep it</span> <span class="min">6 minutes</span></h3><p>The whole table is in the address of the page, and the lab keeps nothing. Teams press Copy link and put the link into the class’s document beside their number. Then they fill in the form of <span class="nb">task 1.</span></p><p>Show <span class="nb">slide 5</span> before the bell. It says what earns points.</p>
+    </section>
+    <section id="p-day-2-write-version-1" aria-labelledby="p-day-2-write-version-1-h">
+      <h3 id="p-day-2-write-version-1-h">Day 2: Write version 1 <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has <span class="nb">version 1:</span> 26 rows, a sheet with a map and three worked examples, and a link with five reports that nobody has read. You sign <span class="nb">tasks 1</span> <span class="nb">to 4.</span></p><h3><span>4,096 of what?</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 6.</span></p><div class="say loud"><b>Ask</b><p>The lab says that this row is right. What can a stranger still not do with it?</p></div><div class="say"><b>Expect</b><p>Say what 4,096 is. It is half of <span class="nb">1 g,</span> because 8,192 is <span class="nb">1 g.</span> The row doesn’t say so.</p></div><div class="say loud"><b>Say</b><p>The lab never checks the field For readers. It has room for <span class="nb">60 letters,</span> and what stands nowhere else goes there.</p></div><h3><span>Finish it</span> <span class="min">17 minutes</span></h3><p>Teams open their link. One pair writes the missing rows. The other pair goes through the questions of <span class="nb">task 2</span> and says for each one where the manual answers it. Whoever is through first fills in the sheet of <span class="nb">task 3.</span></p><div class="say"><b>Look for</b><p>A stick whose y says “a number, 0 to 255”. Ask which end is up. For half of the code words it is 00, for the <span class="nb">others FF.</span></p></div><div class="say loud"><b>Ask</b><p>Which bits have no row?</p></div><div class="say"><b>Expect</b><p>Three bits beside the battery. They always read 0. “We don’t know what they are for” is a good line in a manual.</p></div><h3><span>Be your own readers</span> <span class="min">14 minutes</span></h3><p>Show <span class="nb">slide 7.</span> Teams choose Manual, then Readers’ test, and read the first five reports with their own table. They copy three of them into <span class="nb">task 4</span> before they press That’s it, and write how they read them.</p><div class="say"><b>Look for</b><p>“The player holds A”, and nothing else. That is an answer. An example says which byte, which bits and which row.</p></div><h3><span><span class="nb">Version 1</span></span> <span class="min">6 minutes</span></h3><p>After the fifth report teams press Five more reports, then Copy link. This link is <span class="nb">version 1.</span> It holds the table and five new reports. They write the 1 and the date on the sheet and put the link into the class’s document.</p><p>A team that isn’t through writes what is missing into the last box of the sheet: “Not documented yet: both triggers.” Readers can live with a gap that they know about.</p>
+    </section>
+    <section id="p-day-3-strangers-read-it" aria-labelledby="p-day-3-strangers-read-it-h">
+      <h3 id="p-day-3-strangers-read-it-h">Day 3: Strangers read it <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has ten answers by strangers, a score, and the readers’ words in <span class="nb">task 5.</span> You sign it.</p><h3><span>The rules</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 8.</span> One pair of each team goes one team on and reads there. The other pair stays, opens the link of <span class="nb">version 1,</span> lays the sheet beside it and says nothing from now on.</p><figure><div class="scroll broad"><img src="media/ring.svg" width="600" height="241" alt="Two circles of six teams, numbered 1 to 6. Arrows are readers. On Day 3 one pair of each team goes one team on: from 1 to 2, from 2 to 3 and so on, and from 6 to 1. On Day 4 the whole team goes two teams on: from 1 to 3, from 2 to 4 and so on, from 5 to 1 and from 6 to 2." loading="lazy"></div><figcaption>Who reads whose manual, with six teams. Three teams are enough for both days.</figcaption></figure><div class="say loud"><b>Say</b><p>Readers, the manual is on trial, not you. Knowing it from your own report doesn’t count. The manual has to say it.</p></div><div class="say loud"><b>Say</b><p>Writers, you may not help. Write down where your readers stop.</p></div><h3><span>Ten questions</span> <span class="min">22 minutes</span></h3><p>Show <span class="nb">slide 9</span> as soon as the readers sit. They write each answer into <span class="nb">task 5</span> of the team they visit, with the line of the manual that says it, and then press That’s it. The lab’s list Try this begins with a code word. The link has opened it already, so readers start with the second line.</p><p>Question 6 goes with report 5. It comes before the last That’s it, because the lab then shows the number. Question 7 goes with reports 1 and 2. The button The same five again brings them back.</p><div class="say"><b>Look for</b><p>Writers who point at the screen. Remind them with a finger on your lips.</p></div><div class="say"><b>Look for</b><p>A right answer without a line. Ask the readers to show you where it stands.</p></div><h3><span>Who was right?</span> <span class="min">5 minutes</span></h3><p>After the fifth report the lab says which ones were right. For questions 6 to 10 give each team its strip of the answer key, <span class="nb">task 5.</span> The writers fill in the last column and the score.</p><h3><span>What let them down</span> <span class="min">10 minutes</span></h3><p>Readers tell the writers for each miss what they looked for and where. The writers write down their words, not their own. Then the readers go home.</p><div class="say"><b>Look for</b><p>“Our readers were careless.” Ask which words in the manual would have helped a careless reader.</p></div><p>Before the bell, the writers press Five more reports and Copy link. The link still holds <span class="nb">version 1,</span> now with the reports for tomorrow. After class, copy the sheet of each team once.</p>
+    </section>
+    <section id="p-day-4-version-2" aria-labelledby="p-day-4-version-2-h">
+      <h3 id="p-day-4-version-2-h">Day 4: Version 2 <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has <span class="nb">version 2,</span> a change list and two scores from one day. You sign <span class="nb">tasks 6</span> <span class="nb">and 7.</span></p><h3><span>Change it</span> <span class="min">13 minutes</span></h3><p>Both devices of a team open the last link. One of them keeps <span class="nb">version 1.</span> On the other one the team chooses Name and writes the weak rows again. A row with the same name takes the place of the old one. The sheet has two copies now. One stays as it is. On the other one the team writes a 2, the date and its changes, in another color. Each change gets a line in <span class="nb">task 6.</span></p><p>A team whose readers missed nothing has a reason for a change too: the line that they looked for the longest.</p><div class="say"><b>Look for</b><p>A <span class="nb">version 2</span> that is only longer. Ask for each new line which reader needed it.</p></div><p>Then both devices go to Manual, Readers’ test. Both addresses must say round=3. If one doesn’t, press That’s it five times and then Five more reports.</p><h3><span>Write the rule</span> <span class="min">4 minutes</span></h3><div class="say loud"><b>Ask</b><p>How many more right answers would convince you that <span class="nb">version 2</span> is better?</p></div><div class="say"><b>Expect</b><p>One. Now ask whether two pairs with the very same manual always have the same score.</p></div><p>They rarely do. Suppose that the manual is the same, and each answer is right with a chance of 7 in 10. Then luck alone puts the second pair ahead this often. Write it on the board.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">Ahead by at least</th><th scope="col">In 100 tests</th></tr></thead><tbody><tr><td>1</td><td><span class="nb">40 times</span></td></tr><tr><td>2</td><td><span class="nb">23 times</span></td></tr><tr><td>3</td><td><span class="nb">11 times</span></td></tr><tr><td>4</td><td><span class="nb">4 times</span></td></tr></tbody></table></div><div class="say loud"><b>Say</b><p>Write your rule into <span class="nb">task 7</span> now, before you see a number.</p></div><h3><span>Two pairs, ten questions</span> <span class="min">20 minutes</span></h3><p>Show <span class="nb">slide 10.</span> All teams get up and go two teams on. There a coin decides which two readers get <span class="nb">version 1</span> and which two get <span class="nb">version 2.</span> Then show <span class="nb">slide 11.</span> Both pairs write their answers on a page of their own, with the line that says it.</p><div class="say loud"><b>Ask</b><p>Why don’t the same two people read both versions?</p></div><div class="say"><b>Expect</b><p>Whoever has read <span class="nb">version 2</span> knows what <span class="nb">version 1</span> leaves out. Nobody can forget that.</p></div><p>With one device, print both tables. One pair does the reports and questions 6 and 7 under its own link, the other one does questions 8 to 10 on paper, and after ten minutes they swap. With only two teams, the pair that stayed home on <span class="nb">Day 3</span> reads, one of them with each version.</p><h3><span>Count</span> <span class="min">6 minutes</span></h3><p>The readers leave their pages on the table and go home. Give each team its strip of the answer key, <span class="nb">task 7.</span> Teams fill in <span class="nb">task 7</span> with a check mark for each answer that counts.</p>
+    </section>
+    <section id="p-day-5-the-verdict" aria-labelledby="p-day-5-the-verdict-h">
+      <h3 id="p-day-5-the-verdict-h">Day 5: The verdict <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has shown its manual, and each student has written <span class="nb">task 8</span> alone.</p><h3><span>Back to the guess</span> <span class="min">6 minutes</span></h3><p>Draw the number line of <span class="nb">Day 1</span> again, with its dots. Each team adds a cross where its first readers ended up.</p><div class="say loud"><b>Ask</b><p>Where are the dots, and where are the crosses?</p></div><div class="say"><b>Expect</b><p>Many crosses stand farther left. You knew your report too well to see what was missing. If they don’t, ask a team which line did the most for its readers.</p></div><h3><span>Get ready</span> <span class="min">6 minutes</span></h3><p>Teams plan two minutes: one line that let a reader down, the line that took its place, the two scores of <span class="nb">Day 4</span> with the rule, and one thing the manual still leaves out.</p><h3><span>Show it</span> <span class="min">18 minutes</span></h3><p>Two minutes for each team and one question from the class. Six teams need <span class="nb">18 minutes.</span> With more teams, two halves of the room show theirs at the same time.</p><div class="say loud"><b>Ask</b><p>Which question came out better, and had you changed something for it?</p></div><div class="say"><b>Look for</b><p>“8 is more than 7.” Ask on which days and by whom the two numbers were made.</p></div><h3><span>Write it down</span> <span class="min">13 minutes</span></h3><p>Show <span class="nb">slide 12.</span> Each student writes <span class="nb">task 8</span> alone, on a last page of their own. Collect the packets and the links. Score with the rubric, which teams have had since <span class="nb">Day 1.</span></p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>With four days, leave out the talks and give <span class="nb">task 8</span> as homework. <span class="nb">Days 1</span> to 3 are a whole project too: <span class="nb">version 1,</span> a test by strangers, and <span class="nb">task 6</span> as homework. It is worth <span class="nb">32 points,</span> without the line for the verdict, and the change list alone counts for <span class="nb">version 2.</span></p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“All 26 rows are green, so the manual is done.” The lab checks places, kinds and values. Ask a stranger to read one row aloud and say what they would do with it.</li><li>“7 on <span class="nb">Day 3,</span> 8 today, so it got better.” Other people and other questions. Only the two scores of one day can be compared.</li><li>“Side by side means that it belongs together.” A trigger’s number and its bit stand in different bytes. Pull the trigger and see what else changes.</li><li>“8,192 is the most it can read.” It is <span class="nb">1 g.</span> The field goes to 32,767, nearly <span class="nb">4 g.</span></li><li>“Longer is better.” Readers have to find a line before they can use it.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Give students who learn English the six words on the wall, each with its example from meadow: “field: bits 4 to 7 of byte 15”, “resting value: 80”, “unit: 8,192 is <span class="nb">1 g”.</span> Readers have two sentence starters: “I looked for ___.” and “The manual doesn’t say ___.” When readers stop at a word, the writers change the word.</p><p>Students with an IEP or a 504 plan can take a part of the table that is whole in itself, such as both sticks, with four rows and one worked example. They can say their verdict or type it. As readers they can do the reports and leave the questions to their partner. The lab can be worked with the keyboard: Tab goes to a button of the controller, Space holds it down, and the arrow keys push a stick. In the Readers’ test, a reader who uses the keyboard says what the player did, and a partner clicks it. A screen reader reads the line over the boxes, which says which byte changed and how. The packet is a Word file too, for larger type.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>Where do the numbers for luck on <span class="nb">Day 4</span> come from? Let students write a program: two pairs, ten answers each, each one right with a chance of 7 in 10, and all of it <span class="nb">10,000 times.</span> How often is the second pair ahead by 3 or more? Exact counting gives 11 in 100. With a chance of 9 in 10 it is 3 in 100.</p><p>Another one: turn the manual into a program that takes <span class="nb">20 bytes</span> and says what the player was doing. It is the strictest reader of all. The five reports of the readers’ test are its test.</p><p>A team with a controller of its own can write the next manual for that one. Use a real controller, under Watch, works in Chrome and Edge on a computer. The lab writes the rows down and can’t check them. That takes another team.</p>
+    </section>
+    <section id="p-without-a-controller" aria-labelledby="p-without-a-controller-h">
+      <h3 id="p-without-a-controller-h">Without a controller</h3>
+      <p>Everything works without one. The controller on the screen sends the report of each code word, and every number in the answer key comes from it. The triggers are the two humps at the top edge of the drawing. A mouse pulls them all the way or not at all.</p>
+    </section>
+    <section id="p-with-padforge-on-a-windows-pc" aria-labelledby="p-with-padforge-on-a-windows-pc-h">
+      <h3 id="p-with-padforge-on-a-windows-pc-h">With PadForge on a Windows PC</h3>
+      <p>The lab shows bytes, and PadForge shows what a program makes of them. On the Devices page, choose a controller, press Test Inputs and open More. Every button is a circle with a number. Ask which columns of a manual a program needs to light one of these circles, and which ones only a person needs. The <a href="https://padforge.org/education/setup/">setup page</a> says what gets installed and who has to approve it.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 14-18, 225 minutes, about 120 of them on a screen. Counts as Computer science.</p>
+    <p class="ls-gets"><a href="P7-write-the-manual-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="P7-write-the-manual-home-guide.pdf" download aria-label="Home guide, PDF, 82 KB">PDF<span>82 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child finds out what the <span class="nb">20 bytes</span> of a controller’s message mean and writes a manual for them. Then you read messages with that manual and nothing else. For this it helps that you know nothing about it. It takes five days of <span class="nb">45 minutes.</span> Your child should have done <a href="https://padforge.org/education/lessons/reading-the-wire/">Reading the Wire</a> first.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer or tablet, the project packet, a coin and a place to keep two links. The lab has a controller on the screen.</li><li>You on <span class="nb">Day 3,</span> and two people on <span class="nb">Day 4</span> who haven’t seen the manual, such as a grandparent and a friend. Somebody far away gets the link and pictures of <span class="nb">pages 3</span> <span class="nb">and 4.</span></li><li>The code word stone. The packet speaks of teams and pairs. Your child is all of them.</li></ul>
+    </section>
+    <section id="h-day-1-find-it-all" aria-labelledby="h-day-1-find-it-all-h">
+      <h3 id="h-day-1-find-it-all-h">Day 1: Find it all <span class="min">45 minutes</span></h3>
+      <div class="say loud"><b>Ask</b><p>I will get your manual, five messages and five questions. How many of the ten will I get right?</p></div><div class="say"><b>Expect</b><p>A high number. Your child writes it on <span class="nb">page 1</span> of the packet, and it comes back on <span class="nb">Day 3.</span></p></div><p>Your child opens the lab, types stone, presses Open and does <span class="nb">task 1.</span> Rows are written under Name, and the lab says whether they are right. Half of the 26 rows are enough for today. At the end, press Copy link and keep the link. The lab keeps nothing, and another code word deletes the table.</p>
+    </section>
+    <section id="h-day-2-write-version-1" aria-labelledby="h-day-2-write-version-1-h">
+      <h3 id="h-day-2-write-version-1-h">Day 2: Write version 1 <span class="min">45 minutes</span></h3>
+      <p>Your child finishes the rows and does <span class="nb">tasks 2</span> to 4. For <span class="nb">task 4,</span> choose Manual, then Readers’ test, and read the first five messages. After the fifth one press Five more reports and Copy link. That link is <span class="nb">version 1.</span> Don’t look at the table yet. Tomorrow you have to be a stranger.</p>
+    </section>
+    <section id="h-day-3-you-are-the-reader" aria-labelledby="h-day-3-you-are-the-reader-h">
+      <h3 id="h-day-3-you-are-the-reader-h">Day 3: You are the reader <span class="min">45 minutes</span></h3>
+      <p>Open the link of <span class="nb">version 1</span> and lay <span class="nb">pages 3</span> and 4 beside it. A message is 20 boxes. Click a box, and you see it as a number and as eight bits. The table says what each one means. On the controller, click what the player was doing, and press That’s it. Its triggers are the two humps at the top edge. Your child says nothing and writes down where you stop.</p><p>Your child reads you questions 6 to 10. They stand in the answer key under <span class="nb">task 5,</span> with the answers for stone. Question 6 goes with message 5. Answer it before you press That’s it, because the lab then shows the number. Question 7 goes with messages 1 and 2, and the button The same five again brings them back. Leave out 8 and 10 if you have never written a number in hex, and count out of eight. An answer counts when it is right and you can point to the line that says it. Say plainly what you looked for and didn’t find. Your child writes down your words.</p><p>At the end press Five more reports and Copy link again, and take pictures of <span class="nb">pages 3</span> <span class="nb">and 4.</span></p>
+    </section>
+    <section id="h-day-4-version-2" aria-labelledby="h-day-4-version-2-h">
+      <h3 id="h-day-4-version-2-h">Day 4: Version 2 <span class="min">45 minutes</span></h3>
+      <p>Your child changes what let you down, on the sheet and under Name in the lab, and writes the change list <span class="nb">(task 6).</span> The new link is <span class="nb">version 2.</span> The pictures and the last link of yesterday stay <span class="nb">version 1.</span> Now your child writes the rule of <span class="nb">task 7.</span> Then a coin decides which of the two new readers gets which version. Both get the same five messages and the same questions. These stand in the answer key under <span class="nb">task 7.</span></p><p>If you find only one new reader, that person reads <span class="nb">version 2.</span> Your child says in the verdict why your score from yesterday is a weak comparison: another day, another person, other questions.</p>
+    </section>
+    <section id="h-day-5-the-verdict" aria-labelledby="h-day-5-the-verdict-h">
+      <h3 id="h-day-5-the-verdict-h">Day 5: The verdict <span class="min">45 minutes</span></h3>
+      <p>Your child does <span class="nb">task 8</span> and shows the manual to somebody in two minutes: a line that failed, the line that took its place, and what is still missing. Score the packet together with the rubric. The answer key ends with a finished example that has 36 of <span class="nb">40 points,</span> and the reasons.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 12 or 13: Only the buttons, the <span class="nb">D-pad</span> and both sticks, 15 rows. Test with reports 1 <span class="nb">to 4.</span></li><li>Age 18 and up: Two different readers for each version, and a program that reads the messages by the manual.</li><li>Two children: One takes stone, the other one ember. Each reads the other one’s manual on <span class="nb">Day 3.</span></li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Documented a binary format of <span class="nb">20 bytes,</span> tested the manual on readers, kept a change list, and compared two versions in a fair test. Keep the packet, both links and a print of the table.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>Standards for Technological and Engineering Literacy</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>AP® Computer Science Principles</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>ABET CAC student outcomes</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>CS2023 (ACM, IEEE-CS, AAAI)</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw10"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw11"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw12"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw13"><span>National Career Clusters Framework</span></label>
+      <label><input type="radio" name="fw" id="fw14"><span>Virginia</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]),.ls-tables:has(#fw10:checked) [data-fw]:not([data-fw="10"]),.ls-tables:has(#fw11:checked) [data-fw]:not([data-fw="11"]),.ls-tables:has(#fw12:checked) [data-fw]:not([data-fw="12"]),.ls-tables:has(#fw13:checked) [data-fw]:not([data-fw="13"]),.ls-tables:has(#fw14:checked) [data-fw]:not([data-fw="14"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=6">MP3</a></td><td role="cell">Build an argument from evidence, and weigh other people’s arguments</td><td role="cell">Part</td><td role="cell">Each student defends a choice between two versions with both scores and a rule from before the test, and each team answers one question from the class.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=7">MP6</a></td><td role="cell">Say exactly what a number counts and what a word means, and calculate with care</td><td role="cell">Part</td><td role="cell">Teams give numbers their units, such as 8,192 for 1 g, and change words that stopped a reader. Rounding to a sensible number of places is not met.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=8">MP8</a></td><td role="cell">Notice what repeats and turn it into a general rule</td><td role="cell">Part</td><td role="cell">Teams do one thing at a time, notice which byte answers each time, and write a table that holds for every report.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=60"><span class="nb">N-Q.A.1</span></a></td><td role="cell">Let the units steer a multistep problem, and choose sensible units, scales and origins for formulas and graphs</td><td role="cell">Part</td><td role="cell">Readers need the unit, 8,192 for 1 g, to write −1 g and half of 1 g as two bytes. Choosing the scale and origin of a graph is not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=82"><span class="nb">S-IC.B.5</span></a></td><td role="cell">Compare two treatments with data from an experiment in which chance decides who gets which, and judge with a simulation whether luck could make the difference</td><td role="cell">Part</td><td role="cell">A coin decides which readers get which version, and teams compare two scores by a rule set before the test. A table of what luck does is given in place of a simulation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20G%20-%20Crosscutting%20Concepts%20FINAL%20edited%204.10.13.pdf#page=15">CCC Patterns <span class="nb">(9-12)</span></a></td><td role="cell">Back a claimed pattern with evidence that was observed</td><td role="cell">Full</td><td role="cell">Teams name what a byte carries only after they do one thing at a time and see that byte change.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=13">SEP Engaging in Argument from Evidence <span class="nb">(9-12)</span></a></td><td role="cell">State a claim about nature or a design and defend it with evidence</td><td role="cell">Part</td><td role="cell">Each student says which version is better, or that no clear difference shows, and defends it with both scores and the rule. Scientific knowledge plays no part.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=15">SEP Obtaining, Evaluating, and Communicating Information <span class="nb">(9-12)</span></a></td><td role="cell">Find, judge and pass on technical information in several forms</td><td role="cell">Part</td><td role="cell">Teams pass on the format of a report in a table, a map and worked examples, and talk for two minutes about what they changed. Judging published sources is not covered.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=24"><span class="nb">3A-AP-21</span></a></td><td role="cell">Test a digital product and change it so that more people can use it with ease</td><td role="cell">Part</td><td role="cell">Teams test a manual with readers who have nothing else and change what stopped them. It gets easier to use, and access for people with disabilities is not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=21"><span class="nb">3A-DA-09</span></a></td><td role="cell">Change numbers, letters or pictures from one bit form to another</td><td role="cell">Full</td><td role="cell">Teams turn bytes into buttons, directions and signed numbers, and write 200 and −1 g as bytes in the right order.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=71"><span class="nb">HS-DAT-DC-22</span></a></td><td role="cell">Write a table that names each field of a data set, its type, its allowed values and its links to other fields</td><td role="cell">Full</td><td role="cell">Teams write a table with the place, name, type and allowed values of all 26 fields of a report, and the fields that belong together. Two other teams read reports with it.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=67"><span class="nb">HS-PRO-TR-20</span></a></td><td role="cell">Improve technology with test results and comments from users</td><td role="cell">Part</td><td role="cell">Teams change a manual for reasons that readers gave and test it again beside the old one. What they improve is the manual and not the device.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.4.c</a></td><td role="cell">Build a trial version, test it and improve it in rounds</td><td role="cell">Full</td><td role="cell">Teams write a first version of a manual, test it on readers, change it by their words and test both versions.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.5.c</a></td><td role="cell">Take a problem apart, pull out what matters and describe how a complex system works</td><td role="cell">Full</td><td role="cell">Teams take a report of 20 bytes apart, find what each part carries, and write a table that describes the whole report.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.6.d</a></td><td role="cell">Fit the message and its form to the people who will get it</td><td role="cell">Part</td><td role="cell">Teams write for one reader, a programmer who can’t ask them, and change the words that stopped the test readers. The forms, a table and a sheet, are given.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.7.c</a></td><td role="cell">Do a fair share in a team where people have different roles</td><td role="cell">Full</td><td role="cell">Each pair has its own job. One writes rows while the other looks for what nobody can press, and later one reads as a stranger while the other takes notes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">Standards for Technological and Engineering Literacy</h3>
+      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7Z</span></a></td><td role="cell">Design around the person who will use it</td><td role="cell">Part</td><td role="cell">Teams write for a programmer who can’t ask them, watch where readers stop, and change the manual there. They interview no programmer.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-8N</span></a></td><td role="cell">Show others in several ways how to use, look after and judge a product</td><td role="cell">Part</td><td role="cell">Teams explain with a table, a map and three worked examples how a controller’s report is read and checked. Upkeep of the controller is not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-8Q</span></a></td><td role="cell">Use data to decide about a product or system</td><td role="cell">Part</td><td role="cell">Teams decide between two versions from the scores of one day and a rule set before the test. They have few data and leave out trends over time.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">AP® Computer Science Principles</h3>
+<p class="fine">Effective Fall 2023, in force for 2026-27</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">CRD-2.C</span></a></td><td role="cell">Name what goes into a program</td><td role="cell">Part</td><td role="cell">Teams name the byte and the bits for each button, stick, trigger and sensor of one device. Events, sound and other kinds of input are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">DAT-1.A</span></a></td><td role="cell">Say how bits stand for numbers, letters, colors and measured values</td><td role="cell">Part</td><td role="cell">Teams show in three worked examples how bits stand for buttons, directions and numbers. Letters, colors and sampling are left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">ABET CAC student outcomes</h3>
+<p class="fine">2026-2027</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-computing-programs-2026-2027/">CAC Criterion 3 (3)</a></td><td role="cell">Explain work clearly in professional settings</td><td role="cell">Part</td><td role="cell">Teams write a manual that strangers use without help, and tell the class in two minutes what they changed. They practice one kind of technical writing.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g9">CS2023 (ACM, IEEE-CS, AAAI)</h3>
+<p class="fine">2023, body of knowledge</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">AR-IO</span></a></td><td role="cell">How a computer talks to its devices</td><td role="cell">Part</td><td role="cell">Teams document the whole report of one input device, its counter and its CRC-32 among them. They leave out interrupts and buses.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf">AR-Representation</a></td><td role="cell">How a machine stores numbers, letters and records</td><td role="cell">Part</td><td role="cell">Teams document single bits and numbers of one and two bytes with their sign and byte order, and write −1 g as two bytes. They leave out floating point and text.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">HCI-Evaluation</span></a></td><td role="cell">Test a design with people</td><td role="cell">Part</td><td role="cell">A coin gives each version to two readers, who get the same reports and questions. Teams compare the scores and leave out formal methods and ethical approval.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf">SEP-Communication</a></td><td role="cell">Write and talk about technical work so that others can use it</td><td role="cell">Part</td><td role="cell">Teams write reference material for a data format, and readers test whether it is right and clear. The part met is technical writing.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g10">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.AP.20</span></a></td><td role="cell">Test a program in rounds and make it faster, more reliable and easier for everybody to use</td><td role="cell">Part</td><td role="cell">Teams test a manual with readers, change it by their words and test both versions on one day. The goal is a manual that people can use. Speed and access are not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.DA.8</span></a></td><td role="cell">Translate between different ways to represent real things as data</td><td role="cell">Full</td><td role="cell">Teams turn bytes into stick positions, directions and signed numbers, and write 200 and half of 1 g as bytes in hexadecimal.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g11">Florida: Computer Science</h3>
+<p class="fine">Florida’s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119873">SC.912.CC.1.4</a></td><td role="cell">Make a digital product as a team and improve it in rounds</td><td role="cell">Full</td><td role="cell">Two pairs build one table in the lab, go through what readers missed, change the table and test it again.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119910">SC.912.CO.2.10</a></td><td role="cell">Explore the parts of a data packet</td><td role="cell">Part</td><td role="cell">Teams document every field of a controller’s report, its counter and checksum among them, and say how a lost report shows. The part met is a device report, not a network packet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g12">New York: Computer Science and Digital Fluency</h3>
+<p class="fine">December 2020, full implementation since September 2024</p>      <table role="table" aria-labelledby="g12">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">9-12.CT.10</span></a></td><td role="cell">Make something with a computer as a team for certain users, and explain it in writing</td><td role="cell">Part</td><td role="cell">Teams of four write a manual for a programmer who can’t ask them, which is the part on documentation. They make no program.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="12">
+      <h3 id="g13">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g13">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=52">§127.403(d)(7)(C)</a></td><td role="cell">Name the specifications of sensors: units, limits and errors</td><td role="cell">Part</td><td role="cell">Teams write down the unit and the limits of a motion sensor and of both triggers, such as 8,192 for 1 g. Errors of the sensor are not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=9">§127.673(d)(6)(K)</a></td><td role="cell">Convert between data and its binary form, for numbers and for text in ASCII or Unicode</td><td role="cell">Part</td><td role="cell">Teams turn pairs of bytes into numbers with a sign and write 200 and −1 g as bytes. The part met is number data, without ASCII or Unicode.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=60">§127.690(d)(6)(F)</a></td><td role="cell">Improve a design in rounds with a set test procedure</td><td role="cell">Full</td><td role="cell">Teams test the new version against the old one with the same reports and the same questions, by a rule set before the test.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g14">California: career and technical education</h3>
+<p class="fine">2013, in force in 2026-27</p>      <table role="table" aria-labelledby="g14">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/ct/sf/documents/infocomtech.pdf">ICT 2.7</a></td><td role="cell">Write technical texts that many kinds of people can work with</td><td role="cell">Part</td><td role="cell">Teams write a manual for strangers and change it after another team has read it. All readers are classmates.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="13">
+      <h3 id="g15">National Career Clusters Framework</h3>
+<p class="fine">Modernized framework, October 2024</p>      <table role="table" aria-labelledby="g15">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://careertech.org/wp-content/uploads/2024/10/Career-Ready-Practices.pdf">Career Ready Practice: Communicate clearly</a></td><td role="cell">Say what you mean so that the reader can use it</td><td role="cell">Part</td><td role="cell">Teams write a manual for readers who can’t ask back, test it on them and change what they didn’t understand.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://careertech.org/wp-content/uploads/2024/11/Guidebook_-National-Career-Clusters-Framework-1.pdf">Digital Technology: Software Solutions</a></td><td role="cell">Field of work: building software and keeping it running</td><td role="cell">Part</td><td role="cell">Teams write the manual for a report of 20 bytes, test it on strangers and repair it, which is the part of this field on documentation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="14">
+      <h3 id="g16">Virginia: career and technical education</h3>
+<p class="fine">2025 framework, current in December 2026</p>      <table role="table" aria-labelledby="g16">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cteresource.org/career-clusters/digital-technology/19180/">6640 Task 42</a></td><td role="cell">Explain how a computer turns data into bits and bytes and works with them</td><td role="cell">Part</td><td role="cell">Teams explain on a sheet for strangers how bits and bytes stand for buttons, sticks and motion, without ASCII or Unicode.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>The list of sources stands at the top of <a href="https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-nintendo.c">Linux, the driver for Nintendo Switch controllers</a>.</li><li>The notes with “Unknown”: <a href="https://github.com/dekuNukem/Nintendo_Switch_Reverse_Engineering">Nintendo Switch Reverse Engineering</a>, in the file bluetooth_hid_notes.md.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>ISTE Standards © 2024 4.02, ISTE (International Society for Technology in Education), iste.org. All rights reserved.</p><p>International Technology and Engineering Educators Association. (2020). Standards for technological and engineering literacy: The role of technology and engineering in STEM education. www.iteea.org/STEL.aspx</p><p>ABET did not review these lessons.</p><p>Windows is a trademark of Microsoft.</p><p>Nintendo and Nintendo Switch are trademarks of Nintendo.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

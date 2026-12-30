@@ -28,7 +28,7 @@
       imagesrcset="/assets/hero/seam-900.avif 900w, /assets/hero/seam-1400.avif 1400w, /assets/hero/seam-2200.avif 2200w, /assets/hero/seam-3200.avif 3200w"
       imagesizes="(max-width: 900px) 128vw, 88vw">
 <link rel="stylesheet" href="/assets/shell.css?v=7">
-<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7.1">
 <script>
 /* Known before the first picture is drawn: whether anything may move, and
    whether it is Christmas (December 24 through January 6 by the reader's own
@@ -57,6 +57,7 @@
       <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
     </nav>
     <nav class="sh-links" aria-label="Site">
+      <a href="/education/">Education</a>
       <a href="/docs/">Documentation</a>
       <a href="/press/">Press</a>
       <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
@@ -65,6 +66,7 @@
     <details class="sh-menu">
       <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
       <nav aria-label="Menu">
+        <a href="/education/">Education</a>
         <a href="/docs/">Documentation</a>
         <a href="/specs.html">Specifications</a>
         <a href="/press/">Press</a>
@@ -437,6 +439,20 @@
   </div>
 </section>
 
+<section class="learn" id="education" aria-labelledby="ed-h">
+  <div class="wrap">
+    <div>
+      <h2 class="t-1" id="ed-h">Every controller is a lab.</h2>
+      <p class="t-lede">Free lessons in math, science and computer science with a game controller, for school and for home. The labs run in the browser.</p>
+      <p class="more"><a href="/education/">PadForge Education<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+    </div>
+    <picture>
+      <source type="image/avif" srcset="/education/img/strand-explore-900.avif 900w, /education/img/strand-explore-1600.avif 1600w" sizes="(max-width: 900px) 110vw, 62vw">
+      <img src="/education/img/strand-explore.jpg" width="1200" height="675" alt="A white controller in front of a sheet of glass, on which a circle and a right triangle glow" loading="lazy">
+    </picture>
+  </div>
+</section>
+
 <section class="faq wrap" id="faq" aria-labelledby="faq-h">
   <h2 class="t-1" id="faq-h">Questions people ask.</h2>
   <div class="folds">
@@ -444,7 +460,7 @@
     <details class="fold"><summary>What does Remote Play need?</summary><div><p>PadForge open on the PC, and a phone, tablet or computer on the same network with a recent browser: Safari 15.4, Chrome or Edge 87, Firefox 132 or newer. An N edition of Windows also needs Microsoft’s Media Feature Pack. Away from home, install ZeroTier on both devices. <a href="/docs/features/remote-play/">The guide</a> has every step.</p></div></details>
     <details class="fold"><summary>Does it work outside Steam?</summary><div><p>Yes. PadForge creates a device at the driver level, so any game sees it, whatever launcher it came from. Steam Input applies inside Steam.</p></div></details>
     <details class="fold"><summary>Why does my game read two controllers?</summary><div><p>It sees your own controller and the virtual one at the same time. HidHide hides yours from games. Install it in Settings, under Drivers, then turn on <b>Hide from Games (HidHide)</b> for the device on the Devices page. Most games need it.</p></div></details>
-    <details class="fold"><summary>Will this get me banned?</summary><div><p>PadForge presents a normal HID device through a signed driver, the same way a physical controller does. It does not inject into games or read their memory. Kernel anti-cheat vendors still make their own rules about virtual input devices, and competitive titles change those rules without notice. Use your judgment in games with aggressive anti-cheat.</p></div></details>
+    <details class="fold"><summary>Will this get me banned?</summary><div><p>PadForge presents a normal HID device through a Windows driver, the same way a physical controller does. It does not inject into games or read their memory. Kernel anti-cheat vendors still make their own rules about virtual input devices, and competitive titles change those rules without notice. Use your judgment in games with aggressive anti-cheat.</p></div></details>
     <details class="fold"><summary>PadForge for Windows or PadForge Embedded?</summary><div><p>PadForge for Windows runs on the PC you play on, and it has everything: Remote Play from that PC, profiles that load with a game, overlays on its screen. PadForge Embedded runs on a Raspberry Pi and reaches the PC through a USB-C cable, for a computer where you cannot or would rather not install anything. You can use both together.</p></div></details>
     <details class="fold"><summary>Does it run on Windows on ARM?</summary><div><p>Yes, on Windows 11. Take the <span class="nb">win-arm64</span> zip. Every Xbox, PlayStation, Nintendo and Extended virtual controller works there, and so does HidHide. Razer Sensa HD haptics, Logitech G-keys and SteamVR input wait on their vendors’ ARM64 libraries.</p></div></details>
     <details class="fold"><summary>Something not working?</summary><div><p>The documentation’s <a href="/docs/troubleshooting/">troubleshooting pages</a> go from the symptom to the fix, and its <a href="/docs/faq/">FAQ</a> has many more answers.</p></div></details>
@@ -470,7 +486,7 @@
     <div class="sf-cols">
       <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
       <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
-      <div><h2>Learn</h2><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div>
       <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
       <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
     </div>
@@ -494,7 +510,7 @@
     </div>
     <button type="button" class="cinema-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <video data-cut="film" controls playsinline preload="none" width="1920" height="1080" data-poster="/assets/film/padforge-7.0-poster.jpg" data-src="/assets/film/padforge-7.0.mp4" data-christmas="/assets/film/padforge-7.0-christmas.mp4" aria-label="The PadForge 7 film, with music and words on the screen"></video>
+  <video data-cut="film" controls playsinline preload="none" width="1920" height="1080" data-poster="/assets/film/padforge-7.0-poster.jpg" data-src="https://hifihedgehog.github.io/padforge-media/film/padforge-7.0.mp4" data-christmas="https://hifihedgehog.github.io/padforge-media/film/padforge-7.0-christmas.mp4" aria-label="The PadForge 7 film, with music and words on the screen"></video>
   <video data-cut="narrated" controls playsinline preload="none" width="1920" height="1080" data-poster="/assets/film/padforge-7.0-narrated-poster.jpg" data-src="/assets/film/padforge-7.0-narrated.mp4" aria-label="The narrated film, with English captions" hidden><track kind="captions" srclang="en" label="English" data-src="/assets/film/padforge-7.0-narrated.vtt"></video>
   <p class="cinema-foot"><a href="/press/#film">Downloads and the transcript are on the press page</a></p>
 </dialog>

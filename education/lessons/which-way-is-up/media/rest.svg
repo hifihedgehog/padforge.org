@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 372" width="460" height="372" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A controller lies on a table. An arrow points up from its middle: the push of the table, 1 g. An arrow of the same length points down: gravity, 1 g.</title>
+<line x1="8" y1="262" x2="452" y2="262" stroke="#eef2f7" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M227.84 127.58L251.13 131.77L252.73 135.11L252.53 140L243.35 139.7L242.35 145.69L243.4 146.78L263.75 150.17L268.24 152.77L270.18 150.32L272.03 150.32L284.59 152.42L292.32 155.86L305.79 156.26L316.46 158.65L317.66 160.7L324.74 162.49L326.58 164.34L336.96 168.53L338.15 174.26L341.74 176.71L343.14 183.09L341.15 198.75L338.65 206.33L335.41 211.02L329.08 212.11L332.17 213.86L335.66 218.75L328.58 239.09L326.03 256.2L321.5 255.75L317.86 253.61L313.22 248.22L296.56 244.83L292.22 248.72L283.05 242.88L275.82 240.14L261.25 238.94L244.25 241.34L195.27 252.86L168.54 256.4L148.8 256.8L134.83 255.7L114.83 252.06L110.99 249.27L105.46 241.89L101.52 232.31L104.31 204.48L108.75 198.15L124.06 187.48L139.57 179.3L175.08 165.53L199.66 158.25L203.4 148.73L208.64 141.3L223.2 142.49L223.95 136.16L215.37 134.12L215.52 131.37L218.02 127.48L219.41 126.49Z" fill="#121925" stroke="#a9b4c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M331.77 173.81L338.15 174.26L341.74 176.71L343.14 183.09L341.15 198.75L338.65 206.33L335.41 211.02L329.08 212.11L320.8 210.12L324.99 197.9L328.68 183.14Z" fill="#5b687c" stroke="#a9b4c4" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M320.55 211.61L328.98 212.71L335.66 218.75L328.58 239.09L326.03 256.2L321.5 255.75L317.86 253.61L313.22 248.22L296.56 244.83L302.65 236L316.01 218.55Z" fill="#5b687c" stroke="#a9b4c4" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M227.84 127.58L251.13 131.77L252.73 135.11L252.53 140L243.35 139.7L242.35 145.69L250.68 149.23L235.07 150.62L212.88 154.61L199.66 158.25L203.4 148.73L208.64 141.3L223.2 142.49L223.95 136.16L215.37 134.12L215.52 131.37L218.02 127.48L219.41 126.49Z" fill="#5b687c" stroke="#a9b4c4" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M103.96 210.27L113.94 220.54L117.98 229.52L119.82 240.59L119.32 247.27L115.78 250.06L111.04 248.97L105.46 241.89L101.52 232.31Z" fill="#5b687c" stroke="#a9b4c4" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M113.94 220.54L131.19 220.34L146.85 218.65L162.61 216.35L178.57 212.86L194.73 208.17L210.98 202.89L227.24 197.6L243.4 192.91L259.46 188.82L275.32 185.93L290.73 185.73L305.79 187.63L326.83 192.36" fill="none" stroke="#5b687c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="224" y1="198.6" x2="224" y2="301.8" stroke="#eef2f7" stroke-width="5" stroke-linecap="butt" stroke-dasharray="9 6"/>
+<path d="M224 316.2L231.34 299.76L216.66 299.76Z" fill="#eef2f7" stroke="none"/>
+<line x1="224" y1="198.6" x2="224" y2="99.56" stroke="#ff6b2c" stroke-width="7" stroke-linecap="butt"/>
+<path d="M224 81L214.54 102.18L233.46 102.18Z" fill="#ff6b2c" stroke="none"/>
+<circle cx="224" cy="198.6" r="9" fill="#0a0e15"/>
+<circle cx="224" cy="198.6" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<text x="242" y="100.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">push of the table, 1 g</text>
+<text x="242" y="100.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">push of the table, 1 g</text>
+<text x="242" y="317.3" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">gravity, 1 g</text>
+<text x="242" y="317.3" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">gravity, 1 g</text>
+</svg>

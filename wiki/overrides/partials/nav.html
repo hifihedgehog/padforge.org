@@ -18,6 +18,7 @@
   {# The site's own links, which the header of a narrow window leaves out. #}
   <div class="pf-drawer-foot">
     <a href="/">padforge.org</a>
+    <a href="{{ '/embedded/education/' if config.extra.product == 'embedded' else '/education/' }}">Education</a>
     <a href="/press/">Press</a>
     <a href="{{ config.extra.repository }}">GitHub</a>
     <a class="pf-get" href="{{ config.extra.repository }}/releases/latest">Download</a>

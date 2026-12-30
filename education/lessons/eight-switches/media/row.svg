@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 208" width="708" height="208" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Eight switches in a row. Their worth stands above them: 128, 64, 32, 16, 8, 4, 2, 1. Under them stand the buttons LT, LB, left, right, X, B, RB, RT. The switches worth 64, 8 and 1 are on, and 64 + 8 + 1 = 73.</title>
+<rect x="24" y="40" width="72" height="72" rx="14" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<rect x="108" y="40" width="72" height="72" rx="14" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="192" y="40" width="72" height="72" rx="14" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<rect x="276" y="40" width="72" height="72" rx="14" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<rect x="360" y="40" width="72" height="72" rx="14" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="444" y="40" width="72" height="72" rx="14" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<rect x="528" y="40" width="72" height="72" rx="14" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<rect x="612" y="40" width="72" height="72" rx="14" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<text x="60" y="88.78" text-anchor="middle" font-size="36" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="60" y="27.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">128</text>
+<text x="60" y="139.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">LT</text>
+<text x="144" y="88.78" text-anchor="middle" font-size="36" font-weight="700" xml:space="preserve" fill="#160a03">1</text>
+<text x="144" y="27.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">64</text>
+<text x="144" y="139.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">LB</text>
+<text x="228" y="88.78" text-anchor="middle" font-size="36" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="228" y="27.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">32</text>
+<text x="228" y="139.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">left</text>
+<text x="312" y="88.78" text-anchor="middle" font-size="36" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="312" y="27.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">16</text>
+<text x="312" y="139.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">right</text>
+<text x="396" y="88.78" text-anchor="middle" font-size="36" font-weight="700" xml:space="preserve" fill="#160a03">1</text>
+<text x="396" y="27.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">8</text>
+<text x="396" y="139.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">X</text>
+<text x="480" y="88.78" text-anchor="middle" font-size="36" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="480" y="27.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">4</text>
+<text x="480" y="139.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">B</text>
+<text x="564" y="88.78" text-anchor="middle" font-size="36" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="564" y="27.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">2</text>
+<text x="564" y="139.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">RB</text>
+<text x="648" y="88.78" text-anchor="middle" font-size="36" font-weight="700" xml:space="preserve" fill="#160a03">1</text>
+<text x="648" y="27.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="648" y="139.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">RT</text>
+<text x="354" y="186.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">64 + 8 + 1 = 73</text>
+</svg>

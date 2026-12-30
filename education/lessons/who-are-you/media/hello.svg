@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 344" width="860" height="344" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>The 18 bytes of an Xbox controller with their names. 12 is the length, 01 the kind, 00 02 the USB version, FF the class, 47 the subclass, D0 the protocol, 40 the packet size. 5E 04 is the maker and 12 0B the product, both marked. 03 05 is the device version, 01 the text for the maker, 02 the text for the product, 03 the text for the serial number, 01 the number of configurations.</title>
+<rect x="8" y="6" width="79" height="62" rx="8" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<path d="M13 76V84H82V76" fill="none" stroke="#a9b4c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="93" y="6" width="79" height="62" rx="8" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<path d="M98 76V84H167V76" fill="none" stroke="#a9b4c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="178" y="6" width="79" height="62" rx="8" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="263" y="6" width="79" height="62" rx="8" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<path d="M183 76V84H337V76" fill="none" stroke="#a9b4c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="348" y="6" width="79" height="62" rx="8" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<path d="M353 76V84H422V76" fill="none" stroke="#a9b4c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="433" y="6" width="79" height="62" rx="8" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<path d="M438 76V84H507V76" fill="none" stroke="#a9b4c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="518" y="6" width="79" height="62" rx="8" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<path d="M523 76V84H592V76" fill="none" stroke="#a9b4c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="603" y="6" width="79" height="62" rx="8" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<path d="M608 76V84H677V76" fill="none" stroke="#a9b4c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="8" y="184" width="79" height="62" rx="8" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="93" y="184" width="79" height="62" rx="8" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<path d="M13 254V262H167V254" fill="none" stroke="#ff6b2c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="178" y="184" width="79" height="62" rx="8" fill="#17303f" stroke="#7cc7ea" stroke-width="3"/>
+<rect x="263" y="184" width="79" height="62" rx="8" fill="#17303f" stroke="#7cc7ea" stroke-width="3"/>
+<path d="M183 254V262H337V254" fill="none" stroke="#7cc7ea" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="348" y="184" width="79" height="62" rx="8" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="433" y="184" width="79" height="62" rx="8" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<path d="M353 254V262H507V254" fill="none" stroke="#a9b4c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="518" y="184" width="79" height="62" rx="8" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<path d="M523 254V262H592V254" fill="none" stroke="#a9b4c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="603" y="184" width="79" height="62" rx="8" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<path d="M608 254V262H677V254" fill="none" stroke="#a9b4c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="688" y="184" width="79" height="62" rx="8" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<path d="M693 254V262H762V254" fill="none" stroke="#a9b4c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="773" y="184" width="79" height="62" rx="8" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<path d="M778 254V262H847V254" fill="none" stroke="#a9b4c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text font-family="Consolas, Menlo, monospace" x="47.5" y="47.65" text-anchor="middle" font-size="30" xml:space="preserve" fill="#eef2f7">12</text>
+<text x="47.5" y="111.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">length</text>
+<text font-family="Consolas, Menlo, monospace" x="132.5" y="47.65" text-anchor="middle" font-size="30" xml:space="preserve" fill="#eef2f7">01</text>
+<text x="132.5" y="111.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">kind</text>
+<text font-family="Consolas, Menlo, monospace" x="217.5" y="47.65" text-anchor="middle" font-size="30" xml:space="preserve" fill="#eef2f7">00</text>
+<text font-family="Consolas, Menlo, monospace" x="302.5" y="47.65" text-anchor="middle" font-size="30" xml:space="preserve" fill="#eef2f7">02</text>
+<text x="260" y="111.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">USB version</text>
+<text font-family="Consolas, Menlo, monospace" x="387.5" y="47.65" text-anchor="middle" font-size="30" xml:space="preserve" fill="#eef2f7">FF</text>
+<text x="387.5" y="111.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">class</text>
+<text font-family="Consolas, Menlo, monospace" x="472.5" y="47.65" text-anchor="middle" font-size="30" xml:space="preserve" fill="#eef2f7">47</text>
+<text x="472.5" y="111.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">subclass</text>
+<text font-family="Consolas, Menlo, monospace" x="557.5" y="47.65" text-anchor="middle" font-size="30" xml:space="preserve" fill="#eef2f7">D0</text>
+<text x="557.5" y="111.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">protocol</text>
+<text font-family="Consolas, Menlo, monospace" x="642.5" y="47.65" text-anchor="middle" font-size="30" xml:space="preserve" fill="#eef2f7">40</text>
+<text x="642.5" y="111.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">packet</text>
+<text x="642.5" y="136.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">size</text>
+<text font-family="Consolas, Menlo, monospace" x="47.5" y="225.65" text-anchor="middle" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">5E</text>
+<text font-family="Consolas, Menlo, monospace" x="132.5" y="225.65" text-anchor="middle" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">04</text>
+<text x="90" y="289.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">maker</text>
+<text font-family="Consolas, Menlo, monospace" x="217.5" y="225.65" text-anchor="middle" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">12</text>
+<text font-family="Consolas, Menlo, monospace" x="302.5" y="225.65" text-anchor="middle" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">0B</text>
+<text x="260" y="289.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">product</text>
+<text font-family="Consolas, Menlo, monospace" x="387.5" y="225.65" text-anchor="middle" font-size="30" xml:space="preserve" fill="#eef2f7">03</text>
+<text font-family="Consolas, Menlo, monospace" x="472.5" y="225.65" text-anchor="middle" font-size="30" xml:space="preserve" fill="#eef2f7">05</text>
+<text x="430" y="289.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">device version</text>
+<text font-family="Consolas, Menlo, monospace" x="557.5" y="225.65" text-anchor="middle" font-size="30" xml:space="preserve" fill="#eef2f7">01</text>
+<text x="557.5" y="289.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">text for</text>
+<text x="557.5" y="314.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">maker</text>
+<text font-family="Consolas, Menlo, monospace" x="642.5" y="225.65" text-anchor="middle" font-size="30" xml:space="preserve" fill="#eef2f7">02</text>
+<text x="642.5" y="289.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">text for</text>
+<text x="642.5" y="314.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">product</text>
+<text font-family="Consolas, Menlo, monospace" x="727.5" y="225.65" text-anchor="middle" font-size="30" xml:space="preserve" fill="#eef2f7">03</text>
+<text x="727.5" y="289.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">text for</text>
+<text x="727.5" y="314.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">serial</text>
+<text font-family="Consolas, Menlo, monospace" x="812.5" y="225.65" text-anchor="middle" font-size="30" xml:space="preserve" fill="#eef2f7">01</text>
+<text x="812.5" y="289.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">configu-</text>
+<text x="812.5" y="314.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">rations</text>
+<text x="776" y="31.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The first 18</text>
+<text x="776" y="31.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">The first 18</text>
+<text x="776" y="57.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">bytes of an Xbox</text>
+<text x="776" y="57.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">bytes of an Xbox</text>
+<text x="776" y="83.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">controller</text>
+<text x="776" y="83.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">controller</text>
+</svg>

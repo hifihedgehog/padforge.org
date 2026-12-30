@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 184" width="600" height="184" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Two rows of eight cards with the names A, B, Select, Start, Up, Down, Left and Right above them. The upper row is the buttons: 1 0 0 0 0 1 0 0. The lower row is the copy with the same numbers. An arrow leads from the first card of the lower row, on the left, to the console.</title>
+<rect x="136" y="28" width="46" height="46" rx="9" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="159" y1="78" x2="159" y2="93.84" stroke="#7cc7ea" stroke-width="2" stroke-linecap="butt"/>
+<path d="M159 102L163.16 92.69L154.84 92.69Z" fill="#7cc7ea" stroke="none"/>
+<rect x="136" y="106" width="46" height="46" rx="9" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="194" y="28" width="46" height="46" rx="9" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<line x1="217" y1="78" x2="217" y2="93.84" stroke="#7cc7ea" stroke-width="2" stroke-linecap="butt"/>
+<path d="M217 102L221.16 92.69L212.84 92.69Z" fill="#7cc7ea" stroke="none"/>
+<rect x="194" y="106" width="46" height="46" rx="9" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<rect x="252" y="28" width="46" height="46" rx="9" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<line x1="275" y1="78" x2="275" y2="93.84" stroke="#7cc7ea" stroke-width="2" stroke-linecap="butt"/>
+<path d="M275 102L279.16 92.69L270.84 92.69Z" fill="#7cc7ea" stroke="none"/>
+<rect x="252" y="106" width="46" height="46" rx="9" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<rect x="310" y="28" width="46" height="46" rx="9" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<line x1="333" y1="78" x2="333" y2="93.84" stroke="#7cc7ea" stroke-width="2" stroke-linecap="butt"/>
+<path d="M333 102L337.16 92.69L328.84 92.69Z" fill="#7cc7ea" stroke="none"/>
+<rect x="310" y="106" width="46" height="46" rx="9" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<rect x="368" y="28" width="46" height="46" rx="9" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<line x1="391" y1="78" x2="391" y2="93.84" stroke="#7cc7ea" stroke-width="2" stroke-linecap="butt"/>
+<path d="M391 102L395.16 92.69L386.84 92.69Z" fill="#7cc7ea" stroke="none"/>
+<rect x="368" y="106" width="46" height="46" rx="9" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<rect x="426" y="28" width="46" height="46" rx="9" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="449" y1="78" x2="449" y2="93.84" stroke="#7cc7ea" stroke-width="2" stroke-linecap="butt"/>
+<path d="M449 102L453.16 92.69L444.84 92.69Z" fill="#7cc7ea" stroke="none"/>
+<rect x="426" y="106" width="46" height="46" rx="9" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="484" y="28" width="46" height="46" rx="9" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<line x1="507" y1="78" x2="507" y2="93.84" stroke="#7cc7ea" stroke-width="2" stroke-linecap="butt"/>
+<path d="M507 102L511.16 92.69L502.84 92.69Z" fill="#7cc7ea" stroke="none"/>
+<rect x="484" y="106" width="46" height="46" rx="9" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<rect x="542" y="28" width="46" height="46" rx="9" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<line x1="565" y1="78" x2="565" y2="93.84" stroke="#7cc7ea" stroke-width="2" stroke-linecap="butt"/>
+<path d="M565 102L569.16 92.69L560.84 92.69Z" fill="#7cc7ea" stroke="none"/>
+<rect x="542" y="106" width="46" height="46" rx="9" fill="none" stroke="#5b687c" stroke-width="2.5"/>
+<rect x="3" y="106" width="80" height="46" rx="9" fill="#121925" stroke="#5b687c" stroke-width="2.5"/>
+<line x1="131" y1="129" x2="99.32" y2="129" stroke="#ff6b2c" stroke-width="4" stroke-linecap="butt"/>
+<path d="M87 129L101.06 135.28L101.06 122.72Z" fill="#ff6b2c" stroke="none"/>
+<text x="159" y="21.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">A</text>
+<text x="159" y="60.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#160a03">1</text>
+<text x="159" y="138.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#160a03">1</text>
+<text x="217" y="21.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">B</text>
+<text x="217" y="60.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="217" y="138.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="275" y="21.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">Select</text>
+<text x="275" y="60.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="275" y="138.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="333" y="21.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">Start</text>
+<text x="333" y="60.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="333" y="138.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="391" y="21.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">Up</text>
+<text x="391" y="60.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="391" y="138.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="449" y="21.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Down</text>
+<text x="449" y="60.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#160a03">1</text>
+<text x="449" y="138.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#160a03">1</text>
+<text x="507" y="21.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">Left</text>
+<text x="507" y="60.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="507" y="138.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="565" y="21.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">Right</text>
+<text x="565" y="60.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="565" y="138.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="122" y="58.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">buttons</text>
+<text x="122" y="97.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">Hold!</text>
+<text x="43" y="136.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">console</text>
+<text x="110" y="159.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">clap</text>
+<text x="362" y="178.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">the copy</text>
+</svg>

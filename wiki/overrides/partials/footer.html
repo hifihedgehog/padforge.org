@@ -19,6 +19,7 @@
       <div>
         <h2>Learn</h2>
         <ul>
+          <li><a href="{{ '/embedded/education/' if config.extra.product == 'embedded' else '/education/' }}">Education</a></li>
           <li><a href="{{ site_link('/docs/', page) }}">Documentation</a></li>
           <li><a href="{{ site_link('/docs/embedded/', page) }}">Embedded documentation</a></li>
           <li><a href="{{ site_link('/docs/embedded/faq/' if config.extra.product == 'embedded' else '/docs/faq/', page) }}">FAQ</a></li>

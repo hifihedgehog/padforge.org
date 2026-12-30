@@ -237,6 +237,7 @@
     
   
 </form>
+    <a class="pf-site-link" href="/education/">Education</a>
     <a class="pf-site-link pf-site-link--docs" href="../" aria-current="true">Documentation</a>
     <a class="pf-site-link" href="/press/">Press</a>
     <a class="pf-site-link" href="https://github.com/hifihedgehog/PadForge">GitHub</a>
@@ -599,6 +600,8 @@
     
       
         
+      
+    
       
     
       
@@ -1029,6 +1032,64 @@
   
   <span class="md-ellipsis">
     Remote Link
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_5" >
+      
+        <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    At school
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="At school">
+        <label class="md-nav__title" for="__nav_3_5">
+          <span class="md-nav__icon md-icon"></span>
+          At school
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/classroom/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PadForge in a classroom
   </span>
 
       </a>
@@ -4973,6 +5034,7 @@
   
   <div class="pf-drawer-foot">
     <a href="/">padforge.org</a>
+    <a href="/education/">Education</a>
     <a href="/press/">Press</a>
     <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
     <a class="pf-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
@@ -6394,7 +6456,7 @@
 <li>Uninstall HidHide, SteamVR, BthPS3 Bluetooth and the Windows MIDI Services runtime from their rows on the same page if they are installed, and turn off <strong>Start at Login</strong>, which removes the <code>PadForge</code> task from Task Scheduler.</li>
 <li>If you used Automation, open it from <strong>Extras</strong>. Select <strong>Remove</strong> on each row of the <strong>Assistants</strong> card that reads “Added.”, which takes PadForge’s entry and its skill out of that program. Under the <strong>Scripts</strong> card’s <strong>More</strong>, select <strong>Remove All</strong>, which takes the script libraries out of Documents and out of each Python’s user site. Under the <strong>Assistants</strong> card’s <strong>More</strong>, turn off <strong>Reach PadForge From This Network</strong>, which removes the firewall rule <strong>PadForge Assistants on This Network</strong> and its address reservation (<a href="../features/assistants/">Assistants</a>, <a href="../features/scripts/">Scripts</a>).</li>
 <li>PadForge’s firewall rules and its certificate for the web pages stay in Windows. Open <strong>Windows Defender Firewall with Advanced Security</strong>, select <strong>Inbound Rules</strong> and delete each rule whose name starts with “PadForge”: “PadForge Web Controller” and “PadForge Remote Play” where those pages ran, “PadForge Head Tracking” and “PadForge Game Telemetry” where those listened. The certificate is “PadForge Web Controller” in the computer’s <strong>Personal</strong> store, which <code>certlm.msc</code> opens.</li>
-<li>Close PadForge and delete its folder (<a href="../start/installation/#uninstalling">Installation</a>).</li>
+<li>Close PadForge and delete its folder (<a href="../start/installation/#uninstalling">Installation</a>). What it unpacked, downloaded or kept elsewhere is in <code>C:\ProgramData\PadForge</code>, <code>%LOCALAPPDATA%\PadForge</code>, <code>%TEMP%\.net\PadForge</code> and the folders in <code>%TEMP%</code> whose names start with <code>PadForge</code>.</li>
 <li>Already deleted PadForge? Download <code>HIDMaestro-v2.4.5.zip</code> (<code>HIDMaestro-v2.<wbr/>4.<wbr/>5-arm64.zip</code> on Windows on ARM), or the same files of a later version, from the <a href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">HIDMaestro releases</a> and extract it. In a terminal opened as administrator, change to its <code>HIDMaestroUninstall</code> folder and run <code>.\<wbr/>HIDMaestroUninstall.exe</code>. Add <code>--include-usbip</code> to also remove usbip-win2 that an older PadForge set up with usbip-win2’s own installer, its USB root hub filter included. Taking the filter off restarts every USB 3 root hub, so USB devices disconnect for a moment. Then uninstall HidHide (on an x64 PC) and the Windows MIDI Services runtime in Windows under <strong>Settings → Apps → Installed apps</strong>, delete the SteamVR folder PadForge installed (<code>C:\SteamVR</code> unless you picked another), and delete the <code>PadForge</code> task in Task Scheduler and <code>C:\ProgramData\PadForge</code>. PadForge’s entry and skill in an assistant program, the script libraries and PadForge’s firewall rules stay until you remove them by hand. BthPS3 and a DualShock 3 left on Windows’ WinUSB driver come off from the <strong>BthPS3 Bluetooth</strong> row, so run PadForge once more for them.</li>
 <li>Each item the removal keeps is listed with the reason. A USB persona’s device record waits for the next restart, and a removal run after it takes the record. A program that still uses HIDMaestro blocks the removal until you close it.</li>
 </ol>
@@ -6788,6 +6850,7 @@
       <div>
         <h2>Learn</h2>
         <ul>
+          <li><a href="/education/">Education</a></li>
           <li><a href="../">Documentation</a></li>
           <li><a href="../embedded/">Embedded documentation</a></li>
           <li><a href="../faq/">FAQ</a></li>

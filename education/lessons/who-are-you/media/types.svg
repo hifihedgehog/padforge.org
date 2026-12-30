@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 176" width="860" height="176" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Three boxes from left to right. You press A on a game controller. The Raspberry Pi says to the PC: I am a keyboard. The PC types the letter h.</title>
+<rect x="6" y="10" width="252" height="96" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<line x1="262" y1="58" x2="290.76" y2="58" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M301 58L289.31 52.78L289.31 63.22Z" fill="#eef2f7" stroke="none"/>
+<rect x="304" y="10" width="252" height="96" rx="10" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="560" y1="58" x2="588.76" y2="58" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M599 58L587.31 52.78L587.31 63.22Z" fill="#eef2f7" stroke="none"/>
+<rect x="602" y="10" width="252" height="96" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<text x="132" y="51.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">You press A</text>
+<text x="132" y="79.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">on a game controller</text>
+<text x="430" y="51.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The Raspberry Pi says</text>
+<text x="430" y="79.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">“I am a keyboard.”</text>
+<text x="728" y="51.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The PC types</text>
+<text x="728" y="79.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">the letter h</text>
+<text x="430" y="153.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The PC sees no game controller. It sees what it was told.</text>
+<text x="430" y="153.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">The PC sees no game controller. It sees what it was told.</text>
+</svg>

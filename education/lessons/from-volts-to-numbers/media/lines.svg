@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 384" width="860" height="384" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A graph of the position over the count. Three rings stand at 164 and minus 1, at 482 and 0, and at 873 and 1. One blue line joins the first two rings, a flatter one joins the last two. A dashed line shows the program as it came. It starts at 0 and 0, ends at 1,023 and 1, and passes 0.47 at the count 482.</title>
+<line x1="150" y1="14" x2="150" y2="322" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="150" y1="14" x2="828" y2="14" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="234.75" y1="14" x2="234.75" y2="322" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="150" y1="52.5" x2="828" y2="52.5" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="319.5" y1="14" x2="319.5" y2="322" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="150" y1="91" x2="828" y2="91" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="404.25" y1="14" x2="404.25" y2="322" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="150" y1="129.5" x2="828" y2="129.5" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="489" y1="14" x2="489" y2="322" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="150" y1="168" x2="828" y2="168" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="573.75" y1="14" x2="573.75" y2="322" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="150" y1="206.5" x2="828" y2="206.5" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="658.5" y1="14" x2="658.5" y2="322" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="150" y1="245" x2="828" y2="245" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="743.25" y1="14" x2="743.25" y2="322" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="150" y1="283.5" x2="828" y2="283.5" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="828" y1="14" x2="828" y2="322" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="150" y1="322" x2="828" y2="322" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="150" y1="168" x2="828" y2="168" stroke="#eef2f7" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="150" y1="14" x2="150" y2="322" stroke="#eef2f7" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M150.0 168.0L827.337890625 14.0" fill="none" stroke="#a9b4c4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 8"/>
+<path d="M258.5859375 322.0L469.13671875 168.0L728.021484375 14.0" fill="none" stroke="#7cc7ea" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="469.14" y1="168" x2="469.14" y2="95.44" stroke="#ff6b2c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="469.14" cy="95.44" r="10" fill="#0a0e15"/>
+<circle cx="469.14" cy="95.44" r="8" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="258.59" cy="322" r="10" fill="#0a0e15"/>
+<circle cx="258.59" cy="322" r="8" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2.5"/>
+<circle cx="469.14" cy="168" r="10" fill="#0a0e15"/>
+<circle cx="469.14" cy="168" r="8" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2.5"/>
+<circle cx="728.02" cy="14" r="10" fill="#0a0e15"/>
+<circle cx="728.02" cy="14" r="8" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2.5"/>
+<text x="150" y="349.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="150" y="349.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="319.5" y="349.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">256</text>
+<text x="319.5" y="349.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">256</text>
+<text x="489" y="349.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">512</text>
+<text x="489" y="349.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">512</text>
+<text x="658.5" y="349.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">768</text>
+<text x="658.5" y="349.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">768</text>
+<text x="828" y="349.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1,024</text>
+<text x="828" y="349.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">1,024</text>
+<text x="138" y="21.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="138" y="21.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="138" y="98.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0.5</text>
+<text x="138" y="98.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">0.5</text>
+<text x="138" y="175.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="138" y="175.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="138" y="252.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">−0.5</text>
+<text x="138" y="252.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">−0.5</text>
+<text x="138" y="329.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">−1</text>
+<text x="138" y="329.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">−1</text>
+<text x="828" y="375.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Count</text>
+<text x="828" y="375.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Count</text>
+<text x="8" y="21.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Position</text>
+<text x="8" y="21.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Position</text>
+<text x="455.14" y="88.54" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0.47 at rest</text>
+<text x="455.14" y="88.54" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">0.47 at rest</text>
+<text x="306.59" y="311.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">left end, 164</text>
+<text x="306.59" y="311.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">left end, 164</text>
+<text x="485.14" y="195.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">rest, 482</text>
+<text x="485.14" y="195.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">rest, 482</text>
+<text x="662.02" y="82.7" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">right end, 873</text>
+<text x="662.02" y="82.7" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">right end, 873</text>
+<text x="176.48" y="116.58" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">count / 1023</text>
+<text x="176.48" y="116.58" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">count / 1023</text>
+</svg>

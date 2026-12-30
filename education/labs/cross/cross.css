@@ -1,0 +1,90 @@
+/* What only the cross lab has: the cross from above, two cuts with their lamps, the number, the chart of sixteen. */
+
+.cross-view { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 14px; padding: 10px 14px 8px; }
+.cross-left { grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 0; min-width: 0; }
+.cross-top { position: relative; align-self: center; width: 100%; max-width: min(100%, calc(100dvh - var(--bar) - 220px)); aspect-ratio: 1; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 26px; }
+.cross-top svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.cross-top:focus-visible { outline-offset: 2px; }
+.cross-cut { min-width: 0; min-height: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+
+.cross-case { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+.cross-pit { fill: var(--ground); stroke: var(--line); stroke-width: 1.5; }
+.cross-body { fill: #1a2029; fill-opacity: .4; stroke: #6c788a; stroke-width: 1.4; }
+.cross-arrow { fill: none; stroke: var(--text-2); stroke-width: 1.6; stroke-linejoin: round; }
+.cross-dent { fill: #0b0e13; fill-opacity: .5; stroke: #566275; stroke-width: 1; }
+.cross-pivot { fill: none; stroke: var(--cold); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.cross-half { fill: var(--text-3); }
+.cross-bridge { fill: var(--ember); opacity: 0; }
+.cross-halo { fill: var(--ember); opacity: 0; }
+.closed .cross-bridge { opacity: 1; }
+.closed .cross-halo { opacity: .28; }
+.closed .cross-half { fill: var(--ember); }
+.cross-thumb { fill: var(--text-1); fill-opacity: .16; stroke: var(--text-1); stroke-opacity: .75; stroke-width: 1.4; }
+.cross-ring { fill: none; stroke: var(--ember); stroke-width: 3; animation: ring 1.6s var(--ease) infinite; transform-box: fill-box; transform-origin: center; }
+.cross-cap { fill: #1a2029; fill-opacity: .4; stroke: #6c788a; stroke-width: 1.4; }
+.cross-cap.down { fill-opacity: .3; stroke: var(--ember); stroke-width: 2.4; }
+
+.cross-cut text { font: 600 16px/1 var(--font); fill: var(--text-1); text-anchor: middle; }
+.cross-cut .name { font-size: 14.5px; fill: var(--cold-text); }
+.cross-cut .head { font-size: 14px; font-weight: 400; fill: var(--text-2); text-anchor: start; }
+.cross-cut .digit { font: 600 44px/1 var(--font-display); fill: var(--text-3); }
+.cross-cut .closed.digit { fill: var(--ember-text); }
+.cross-lead { stroke: var(--cold); stroke-width: 1.3; fill: none; }
+.cross-plastic { fill: #232a35; stroke: #7a8699; stroke-width: 1.3; stroke-linejoin: round; }
+.cross-front { fill: #2f3846; }
+.cross-ball { fill: #3a4557; stroke: var(--cold); stroke-width: 2; }
+.cross-gone { fill: none; stroke: var(--cold); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.cross-rubber { fill: #97a1b0; stroke: #5f6b7d; stroke-width: 1; }
+.cross-skirt { fill: none; stroke: #97a1b0; stroke-width: 5; stroke-linecap: round; }
+.cross-pad { fill: #0c0f14; stroke: #5f6b7d; stroke-width: 1; }
+.closed.cross-pad, .closed.cross-metal { fill: var(--ember); stroke: var(--ember); }
+.cross-metal { fill: var(--text-2); }
+.cross-board { fill: var(--lift); stroke: var(--line); stroke-width: 1; }
+.cross-shell { fill: var(--raised); stroke: var(--line); stroke-width: 1.2; }
+.cross-wire { fill: none; stroke: var(--line); stroke-width: 3; }
+.cross-wire.closed { stroke: var(--ember); }
+.cross-glow { fill: var(--ember); opacity: 0; }
+.cross-glow.closed { opacity: .3; }
+.cross-lamp { opacity: 0; }
+.cross-lamp.closed { opacity: 1; }
+.cross-push { fill: var(--text-1); }
+.cross-push line { stroke: var(--text-1); stroke-width: 4; stroke-linecap: round; }
+
+.cross-number { display: flex; justify-content: center; gap: 4px; flex: none; }
+.cross-number span { display: grid; justify-items: center; width: 66px; font-size: 14px; line-height: 1.3; color: var(--text-2); }
+.cross-number b { font-family: var(--font-display); font-size: 54px; font-weight: 600; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--text-3); }
+.cross-number .closed b { color: var(--ember-text); }
+.cross-number .closed { color: var(--text-1); }
+.cross-number span:nth-child(3) { margin-left: 12px; }
+
+.cross-pad-box { position: relative; }
+.cross-pad-box img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.cross-pad-box svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cross-zone { fill: var(--ember); fill-opacity: 0; stroke: transparent; stroke-width: 5; cursor: pointer; touch-action: none; outline: none; }
+.cross-zone:hover { stroke: var(--cold); }
+.cross-zone:focus-visible { stroke: var(--focus); stroke-width: 8; }
+.cross-zone.on { fill-opacity: .7; stroke: var(--ember); }
+.cross-cap-line { margin-top: 6px; font-size: 13.5px; color: var(--text-2); text-align: center; }
+
+.cross-panel { display: flex; flex-direction: column; gap: 10px; }
+
+.cross-chart { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 4px; margin-top: 4px; }
+.cross-chart th { font-size: 13px; font-weight: 600; color: var(--text-2); text-align: center; line-height: 1.15; padding: 0; }
+.cross-chart th:first-child { width: 54px; text-align: right; padding-right: 4px; }
+.cross-chart td { height: 31px; padding: 0; border-radius: 9px; box-shadow: inset 0 0 0 1px var(--line); font-size: 15.5px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; color: var(--text-1); }
+.cross-chart td.got { background: var(--raised); box-shadow: inset 0 0 0 1.5px var(--cold); }
+.cross-chart td.now { background: var(--ember); box-shadow: none; color: var(--ember-ink); }
+.cross-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+@media (min-width: 1600px) and (min-height: 860px) {
+    .cross-left { gap: 20px; }
+    .cross-number span { width: 104px; font-size: 20px; }
+    .cross-number b { font-size: 88px; }
+}
+@media (max-width: 779px) {
+    .cross-view { display: flex; flex-direction: column; gap: 14px; padding: 12px; }
+    .cross-left { flex: none; }
+    .cross-top { max-width: 100%; }
+    .cross-cut { flex: none; height: auto; }
+    .cross-chart td { height: 40px; font-size: 17px; }
+}

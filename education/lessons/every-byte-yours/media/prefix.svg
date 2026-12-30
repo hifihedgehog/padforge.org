@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 306" width="860" height="306" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>The clause 75 08. Its first byte, 75, is 0111 01 01 in bits, with the highest bit first. 0111 is 7 and means bits for each number. 01 is the kind: it holds until it is changed. The last 01 says that one byte follows. That byte is 08, so each number has 8 bits.</title>
+<rect x="174" y="6" width="104" height="62" rx="9" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="292" y="6" width="104" height="62" rx="9" fill="#17303f" stroke="#7cc7ea" stroke-width="3"/>
+<line x1="174" y1="72" x2="10" y2="106" stroke="#ff6b2c" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="278" y1="72" x2="442" y2="106" stroke="#ff6b2c" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="6 5"/>
+<rect x="12" y="110" width="50" height="54" rx="6" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="66" y="110" width="50" height="54" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="120" y="110" width="50" height="54" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="174" y="110" width="50" height="54" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="228" y="110" width="50" height="54" rx="6" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="282" y="110" width="50" height="54" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="336" y="110" width="50" height="54" rx="6" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="390" y="110" width="50" height="54" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.5"/>
+<path d="M15 172V180H221V172" fill="none" stroke="#eef2f7" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M231 172V180H329V172" fill="none" stroke="#eef2f7" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M339 172V180H437V172" fill="none" stroke="#eef2f7" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="480" y="104" width="376" height="178" rx="10" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<text font-family="Consolas, Menlo, monospace" x="226" y="50.78" text-anchor="middle" font-size="36" font-weight="700" xml:space="preserve" fill="#eef2f7">75</text>
+<text font-family="Consolas, Menlo, monospace" x="344" y="50.78" text-anchor="middle" font-size="36" font-weight="700" xml:space="preserve" fill="#eef2f7">08</text>
+<text x="412" y="33.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The first byte says how the</text>
+<text x="412" y="33.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">The first byte says how the</text>
+<text x="412" y="59.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">clause is built. 08 is its number.</text>
+<text x="412" y="59.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">clause is built. 08 is its number.</text>
+<text font-family="Consolas, Menlo, monospace" x="37" y="146.23" text-anchor="middle" font-size="26" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="91" y="146.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="145" y="146.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="199" y="146.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="253" y="146.23" text-anchor="middle" font-size="26" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="307" y="146.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text font-family="Consolas, Menlo, monospace" x="361" y="146.23" text-anchor="middle" font-size="26" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="415" y="146.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="118" y="209.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">7</text>
+<text x="118" y="209.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">7</text>
+<text x="118" y="237.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">bits for each number</text>
+<text x="118" y="237.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">bits for each number</text>
+<text x="280" y="209.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">01</text>
+<text x="280" y="209.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">01</text>
+<text x="280" y="237.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">it holds</text>
+<text x="280" y="237.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">it holds</text>
+<text x="388" y="209.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">01</text>
+<text x="388" y="209.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">01</text>
+<text x="388" y="237.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1 byte</text>
+<text x="388" y="237.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">1 byte</text>
+<text x="388" y="263.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">follows</text>
+<text x="388" y="263.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">follows</text>
+<text x="500" y="137.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Two bits for the kind</text>
+<text font-family="Consolas, Menlo, monospace" x="500" y="173.81" text-anchor="start" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">00</text>
+<text x="540" y="173.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">does something</text>
+<text font-family="Consolas, Menlo, monospace" x="500" y="211.81" text-anchor="start" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">01</text>
+<text x="540" y="211.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">holds until it is changed</text>
+<text font-family="Consolas, Menlo, monospace" x="500" y="249.81" text-anchor="start" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">10</text>
+<text x="540" y="249.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">counts for the next input only</text>
+</svg>

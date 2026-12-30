@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 330" width="500" height="330" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>The foil button from the side. The cardboard is folded at the left, so that one half is a flap over the two pieces of foil. A third piece of foil sits under the flap. Folded strips of cardboard at both ends hold the flap up. A press brings the foil under the flap down onto the two pieces, and the gap is closed.</title>
+<path d="M42 258H480" fill="none" stroke="#5b687c" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M108 249H258M286 249H436" fill="none" stroke="#eef2f7" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M42 258C12 222 18 174 54 164L474 124" fill="none" stroke="#5b687c" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 163L380 142.5" fill="none" stroke="#ff6b2c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M63 250L71 176L79 250L87 176L95 250" fill="none" stroke="#5b687c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M441 250L449 142L457 250L465 142L473 250" fill="none" stroke="#5b687c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="272" y1="46" x2="272" y2="110.56" stroke="#ff6b2c" stroke-width="5.5" stroke-linecap="butt"/>
+<path d="M272 126L279.87 108.38L264.13 108.38Z" fill="#ff6b2c" stroke="none"/>
+<text x="272" y="31.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">press</text>
+<text x="272" y="31.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">press</text>
+<text x="280" y="193.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">foil under the flap</text>
+<text x="280" y="193.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">foil under the flap</text>
+<text x="272" y="293.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the two pieces of foil</text>
+<text x="272" y="293.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">the two pieces of foil</text>
+<text x="272" y="321.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Folded strips hold the flap up.</text>
+<text x="272" y="321.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">Folded strips hold the flap up.</text>
+</svg>

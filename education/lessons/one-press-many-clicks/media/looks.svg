@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A time line of 40 milliseconds with three rows. In the first, the bounce of one press is a narrow block, 1.6 milliseconds wide. In the second, the program button.py looks at the pin every 10 milliseconds and finds 1, 0, 0, 0. In the third, a game draws a picture every 16.7 milliseconds.</title>
+<line x1="232" y1="52" x2="847" y2="52" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="232" y1="132" x2="847" y2="132" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="232" y1="212" x2="847" y2="212" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<rect x="322" y="30" width="24.45" height="44" rx="0" fill="#ff6b2c" stroke="none"/>
+<circle cx="262" cy="132" r="10" fill="#0a0e15"/>
+<circle cx="262" cy="132" r="8" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2.5"/>
+<circle cx="412" cy="132" r="10" fill="#0a0e15"/>
+<circle cx="412" cy="132" r="8" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2.5"/>
+<circle cx="562" cy="132" r="10" fill="#0a0e15"/>
+<circle cx="562" cy="132" r="8" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2.5"/>
+<circle cx="712" cy="132" r="10" fill="#0a0e15"/>
+<circle cx="712" cy="132" r="8" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2.5"/>
+<line x1="424" y1="156" x2="540.8" y2="156" stroke="#a9b4c4" stroke-width="2.5" stroke-linecap="butt"/>
+<path d="M550 156L539.5 151.31L539.5 160.69Z" fill="#a9b4c4" stroke="none"/>
+<line x1="550" y1="156" x2="433.2" y2="156" stroke="#a9b4c4" stroke-width="2.5" stroke-linecap="butt"/>
+<path d="M424 156L434.5 160.69L434.5 151.31Z" fill="#a9b4c4" stroke="none"/>
+<rect x="269.5" y="198" width="30" height="28" rx="4" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<rect x="520" y="198" width="30" height="28" rx="4" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<rect x="770.5" y="198" width="30" height="28" rx="4" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<line x1="306.5" y1="240" x2="503.8" y2="240" stroke="#a9b4c4" stroke-width="2.5" stroke-linecap="butt"/>
+<path d="M513 240L502.5 235.31L502.5 244.69Z" fill="#a9b4c4" stroke="none"/>
+<line x1="513" y1="240" x2="315.7" y2="240" stroke="#a9b4c4" stroke-width="2.5" stroke-linecap="butt"/>
+<path d="M306.5 240L317 244.69L317 235.31Z" fill="#a9b4c4" stroke="none"/>
+<text x="8" y="59.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The contact</text>
+<text x="8" y="59.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The contact</text>
+<text x="8" y="139.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">button.py looks</text>
+<text x="8" y="139.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">button.py looks</text>
+<text x="8" y="219.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">A game draws</text>
+<text x="8" y="219.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">A game draws</text>
+<text x="358.45" y="39.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">bounces for 1.6 ms, then rests</text>
+<text x="358.45" y="39.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">bounces for 1.6 ms, then rests</text>
+<text x="262" y="113.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="262" y="113.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="412" y="113.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="412" y="113.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="562" y="113.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="562" y="113.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="712" y="113.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="712" y="113.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="487" y="181.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">10 ms</text>
+<text x="487" y="181.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">10 ms</text>
+<text x="409.75" y="265.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">16.7 ms</text>
+<text x="409.75" y="265.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">16.7 ms</text>
+<text x="847" y="293.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The whole line is 41 milliseconds long.</text>
+<text x="847" y="293.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">The whole line is 41 milliseconds long.</text>
+</svg>

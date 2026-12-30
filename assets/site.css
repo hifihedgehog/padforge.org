@@ -975,6 +975,22 @@ html:not(.move) .upright { display: none; }
 .give { margin-top: 28px; }
 @media (max-width: 900px) { .get-pair { grid-template-columns: 1fr; } }
 
+/* ── Education ────────────────────────────────────────────────────── */
+
+/* The picture runs out in the ground, so it needs no frame and may reach over the margin. */
+.learn { overflow: clip; padding-top: clamp(56px, 5vw, 92px); }
+.learn .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+.learn .t-1 { font-size: clamp(2.5rem, 4.9vw, 4.75rem); }
+.learn .t-lede { margin-top: 20px; max-width: 24em; }
+.learn .more { margin-top: 22px; }
+.learn img { display: block; width: calc(100% + var(--gutter)); max-width: none; height: auto; }
+.learn + .faq { padding-top: clamp(56px, 5vw, 92px); }
+@media (max-width: 900px) {
+    .learn .wrap { grid-template-columns: minmax(0, 1fr); }
+    .learn picture { margin-top: 8px; }
+    .learn img { width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); }
+}
+
 /* ── Questions ────────────────────────────────────────────────────── */
 
 .faq { display: grid; grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); gap: 32px clamp(32px, 5vw, 80px); padding: clamp(84px, 7.5vw, 132px) 0 0; align-items: start; }
@@ -1084,6 +1100,8 @@ dialog { color: var(--text-sub); }
     .tile .tile-copy { padding-bottom: 6mm; background: none; }
     .tile { min-height: 0 !important; }
     .phone-up, .phone-in, .phone-body, .screen, .tv-panel, .lid, .tablet { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .learn .wrap { grid-template-columns: 1fr; }
+    .learn img { width: 110mm; margin: 4mm 0 0; }
     .swap, .pi-art, .tile, .rail figure, .get-pair article, .numbers dl > div, figure, tr, h1, h2, h3 { break-inside: avoid; }
     h2, h3 { break-after: avoid; }
 }

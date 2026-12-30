@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 372" width="860" height="372" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Eight broken contracts and what two systems do with them. No empty bits: Windows 11 refuses, Linux misreads. No end: Windows 11 refuses, Linux refuses. Stick first: Windows 11 misreads, Linux misreads. 16-bit stick: Windows 11 misreads, Linux misreads. 0 to 255: Windows 11 misreads, Linux misreads. Three buttons: Windows 11 reads right, Linux reads right. Y before X: Windows 11 misreads, Linux misreads. No names: Windows 11 refuses, Linux misreads.</title>
+<rect x="456" y="37" width="192" height="36" rx="7" fill="#121925" stroke="#eef2f7" stroke-width="1.75"/>
+<rect x="656" y="37" width="192" height="36" rx="7" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="456" y="79" width="192" height="36" rx="7" fill="#121925" stroke="#eef2f7" stroke-width="1.75"/>
+<rect x="656" y="79" width="192" height="36" rx="7" fill="#121925" stroke="#eef2f7" stroke-width="1.75"/>
+<rect x="456" y="121" width="192" height="36" rx="7" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="656" y="121" width="192" height="36" rx="7" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="456" y="163" width="192" height="36" rx="7" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="656" y="163" width="192" height="36" rx="7" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="456" y="205" width="192" height="36" rx="7" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="656" y="205" width="192" height="36" rx="7" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="456" y="247" width="192" height="36" rx="7" fill="#0a0e15" stroke="#5b687c" stroke-width="1.75"/>
+<rect x="656" y="247" width="192" height="36" rx="7" fill="#0a0e15" stroke="#5b687c" stroke-width="1.75"/>
+<rect x="456" y="289" width="192" height="36" rx="7" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="656" y="289" width="192" height="36" rx="7" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="456" y="331" width="192" height="36" rx="7" fill="#121925" stroke="#eef2f7" stroke-width="1.75"/>
+<rect x="656" y="331" width="192" height="36" rx="7" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<text x="552" y="23.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Windows 11</text>
+<text x="552" y="23.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Windows 11</text>
+<text x="752" y="23.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Linux</text>
+<text x="752" y="23.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Linux</text>
+<text x="6" y="62.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">No empty bits</text>
+<text x="6" y="62.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">No empty bits</text>
+<text x="158" y="62.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the six bits are left out</text>
+<text x="158" y="62.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">the six bits are left out</text>
+<text x="552" y="62.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">refuses</text>
+<text x="752" y="62.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">misreads</text>
+<text x="6" y="104.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">No end</text>
+<text x="6" y="104.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">No end</text>
+<text x="158" y="104.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the last byte is gone</text>
+<text x="158" y="104.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">the last byte is gone</text>
+<text x="552" y="104.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">refuses</text>
+<text x="752" y="104.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">refuses</text>
+<text x="6" y="146.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Stick first</text>
+<text x="6" y="146.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Stick first</text>
+<text x="158" y="146.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the buttons’ clauses come last</text>
+<text x="158" y="146.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">the buttons’ clauses come last</text>
+<text x="552" y="146.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">misreads</text>
+<text x="752" y="146.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">misreads</text>
+<text x="6" y="188.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">16-bit stick</text>
+<text x="6" y="188.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">16-bit stick</text>
+<text x="158" y="188.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">16 bits each, and 8 are sent</text>
+<text x="158" y="188.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">16 bits each, and 8 are sent</text>
+<text x="552" y="188.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">misreads</text>
+<text x="752" y="188.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">misreads</text>
+<text x="6" y="230.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0 to 255</text>
+<text x="6" y="230.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">0 to 255</text>
+<text x="158" y="230.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">in place of −127 to 127</text>
+<text x="158" y="230.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">in place of −127 to 127</text>
+<text x="552" y="230.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">misreads</text>
+<text x="752" y="230.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">misreads</text>
+<text x="6" y="272.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Three buttons</text>
+<text x="6" y="272.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Three buttons</text>
+<text x="158" y="272.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">and five empty bits</text>
+<text x="158" y="272.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">and five empty bits</text>
+<text x="552" y="272.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">reads right</text>
+<text x="752" y="272.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">reads right</text>
+<text x="6" y="314.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Y before X</text>
+<text x="6" y="314.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Y before X</text>
+<text x="158" y="314.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the two uses are swapped</text>
+<text x="158" y="314.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">the two uses are swapped</text>
+<text x="552" y="314.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">misreads</text>
+<text x="752" y="314.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">misreads</text>
+<text x="6" y="356.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">No names</text>
+<text x="6" y="356.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">No names</text>
+<text x="158" y="356.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">X and Y have no use</text>
+<text x="158" y="356.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">X and Y have no use</text>
+<text x="552" y="356.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">refuses</text>
+<text x="752" y="356.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">misreads</text>
+</svg>

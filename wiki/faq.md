@@ -18,6 +18,10 @@ Windows 10 and 11 on x64, and Windows 11 on ARM64, each with its own build. Sinc
 
 Yes. Playing games with PadForge, streaming them, recording videos and using it on a work machine draw no license action. The license's NonCommercial term covers the software itself: it stops anyone from redistributing PadForge, modified or not, for profit. The maintainer said so in [discussion #304](https://github.com/hifihedgehog/PadForge/discussions/304), and [LICENSE](https://github.com/hifihedgehog/PadForge/blob/main/LICENSE) holds the full terms.
 
+### Can I use PadForge at school?
+
+Yes, in class too, and at no cost. The [lessons and labs](https://padforge.org/education/) on this site run in a browser and need no PadForge. A teacher who wants to show how PadForge changes a stick, a trigger or a light bar sets it up on one PC. More: [PadForge in a Classroom](guides/classroom.md).
+
 ### Is PadForge portable? What does another PC need?
 
 PadForge is one executable in a ZIP, and it keeps its settings in `PadForge.xml` beside it, so the folder moves as a unit. Drivers do not travel with it. Each PC installs HIDMaestro the first time a virtual controller is created there, and hiding, MIDI, Bluetooth DualShock 3 input and VR each bring their own installs. More: [Requirements](start/installation.md#requirements).
@@ -346,4 +350,4 @@ A recognized phrase is a 175 ms press, not a held key. To make a phrase change s
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.1.*

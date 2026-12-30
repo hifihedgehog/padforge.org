@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 268" width="860" height="268" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Left, Right, and somebody in between who has the secret 6. Left says 17, and the one in between keeps it and sends 8 to Right. Right says 21, and the one in between keeps it and sends 8 to Left. Left and the one in between both get 12. Right and the one in between both get 18.</title>
+<rect x="4" y="6" width="206" height="226" rx="12" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<rect x="650" y="6" width="206" height="226" rx="12" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<rect x="314" y="6" width="232" height="226" rx="12" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="218" y1="92" x2="295.76" y2="92" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M306 92L294.31 86.78L294.31 97.22Z" fill="#eef2f7" stroke="none"/>
+<line x1="306" y1="150" x2="228.24" y2="150" stroke="#ff6b2c" stroke-width="3" stroke-linecap="butt"/>
+<path d="M218 150L229.69 155.22L229.69 144.78Z" fill="#ff6b2c" stroke="none"/>
+<line x1="642" y1="92" x2="564.24" y2="92" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M554 92L565.69 97.22L565.69 86.78Z" fill="#eef2f7" stroke="none"/>
+<line x1="554" y1="150" x2="631.76" y2="150" stroke="#ff6b2c" stroke-width="3" stroke-linecap="butt"/>
+<path d="M642 150L630.31 144.78L630.31 155.22Z" fill="#ff6b2c" stroke="none"/>
+<text x="107" y="37.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">Left</text>
+<text x="20" y="79.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">secret</text>
+<text x="194" y="81.23" text-anchor="end" font-size="26" font-weight="700" xml:space="preserve" fill="#7cc7ea">7</text>
+<text x="20" y="131.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">says</text>
+<text x="194" y="133.23" text-anchor="end" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">17</text>
+<text x="20" y="183.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">gets</text>
+<text x="194" y="185.23" text-anchor="end" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">12</text>
+<text x="753" y="37.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">Right</text>
+<text x="666" y="79.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">secret</text>
+<text x="840" y="81.23" text-anchor="end" font-size="26" font-weight="700" xml:space="preserve" fill="#7cc7ea">13</text>
+<text x="666" y="131.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">says</text>
+<text x="840" y="133.23" text-anchor="end" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">21</text>
+<text x="666" y="183.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">gets</text>
+<text x="840" y="185.23" text-anchor="end" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">18</text>
+<text x="430" y="37.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">In between</text>
+<text x="330" y="79.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">secret</text>
+<text x="530" y="81.23" text-anchor="end" font-size="26" font-weight="700" xml:space="preserve" fill="#7cc7ea">6</text>
+<text x="330" y="131.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">says</text>
+<text x="530" y="133.23" text-anchor="end" font-size="26" font-weight="700" xml:space="preserve" fill="#ff6b2c">8</text>
+<text x="330" y="183.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">gets</text>
+<text x="530" y="185.23" text-anchor="end" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">12 and 18</text>
+<text x="262" y="80.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">17</text>
+<text x="262" y="80.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">17</text>
+<text x="262" y="138.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">8</text>
+<text x="262" y="138.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#ff6b2c">8</text>
+<text x="598" y="80.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">21</text>
+<text x="598" y="80.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">21</text>
+<text x="598" y="138.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">8</text>
+<text x="598" y="138.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#ff6b2c">8</text>
+<text x="430" y="262.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">“I said 17 and heard 8.” “I said 21 and heard 8.” It doesn’t fit.</text>
+<text x="430" y="262.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">“I said 17 and heard 8.” “I said 21 and heard 8.” It doesn’t fit.</text>
+</svg>

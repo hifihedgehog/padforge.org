@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 322" width="860" height="322" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Five questions, one under the other, each with a bar. 1.650 volts or more? The answer is 0, and the left half of the bar is left over. It becomes the whole of the next bar. 0.825 volts or more? 1. 1.237? 1. 1.444? 1. 1.547? 1. After each answer half of the bar is left. Five more questions follow.</title>
+<path d="M232.0 56.0L232 86.0M452.0 56.0L672 86.0" fill="none" stroke="#7cc7ea" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="232" y="32" width="220" height="24" rx="0" fill="#17303f" stroke="#7cc7ea" stroke-width="2"/>
+<rect x="452" y="32" width="220" height="24" rx="0" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<circle cx="439.32" cy="44" r="9" fill="#0a0e15"/>
+<circle cx="439.32" cy="44" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<path d="M452.0 110.0L232 140.0M672.0 110.0L672 140.0" fill="none" stroke="#7cc7ea" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="232" y="86" width="220" height="24" rx="0" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="452" y="86" width="220" height="24" rx="0" fill="#17303f" stroke="#7cc7ea" stroke-width="2"/>
+<circle cx="646.65" cy="98" r="9" fill="#0a0e15"/>
+<circle cx="646.65" cy="98" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<path d="M452.0 164.0L232 194.0M672.0 164.0L672 194.0" fill="none" stroke="#7cc7ea" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="232" y="140" width="220" height="24" rx="0" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="452" y="140" width="220" height="24" rx="0" fill="#17303f" stroke="#7cc7ea" stroke-width="2"/>
+<circle cx="621.3" cy="152" r="9" fill="#0a0e15"/>
+<circle cx="621.3" cy="152" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<path d="M452.0 218.0L232 248.0M672.0 218.0L672 248.0" fill="none" stroke="#7cc7ea" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="232" y="194" width="220" height="24" rx="0" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="452" y="194" width="220" height="24" rx="0" fill="#17303f" stroke="#7cc7ea" stroke-width="2"/>
+<circle cx="570.59" cy="206" r="9" fill="#0a0e15"/>
+<circle cx="570.59" cy="206" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="232" y="248" width="220" height="24" rx="0" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25"/>
+<rect x="452" y="248" width="220" height="24" rx="0" fill="#17303f" stroke="#7cc7ea" stroke-width="2"/>
+<circle cx="469.19" cy="260" r="9" fill="#0a0e15"/>
+<circle cx="469.19" cy="260" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<text x="8" y="51.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1.650 V or more?</text>
+<text x="8" y="51.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1.650 V or more?</text>
+<text x="718" y="53.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="718" y="53.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="830" y="51.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">512</text>
+<text x="830" y="51.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">512</text>
+<text x="8" y="105.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0.825 V or more?</text>
+<text x="8" y="105.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">0.825 V or more?</text>
+<text x="718" y="107.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="718" y="107.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#7cc7ea">1</text>
+<text x="830" y="105.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">256</text>
+<text x="830" y="105.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">256</text>
+<text x="8" y="159.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1.237 V or more?</text>
+<text x="8" y="159.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1.237 V or more?</text>
+<text x="718" y="161.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="718" y="161.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#7cc7ea">1</text>
+<text x="830" y="159.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">128</text>
+<text x="830" y="159.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">128</text>
+<text x="8" y="213.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1.444 V or more?</text>
+<text x="8" y="213.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1.444 V or more?</text>
+<text x="718" y="215.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="718" y="215.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#7cc7ea">1</text>
+<text x="830" y="213.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">64</text>
+<text x="830" y="213.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">64</text>
+<text x="8" y="267.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1.547 V or more?</text>
+<text x="8" y="267.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1.547 V or more?</text>
+<text x="718" y="269.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="718" y="269.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#7cc7ea">1</text>
+<text x="830" y="267.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">32</text>
+<text x="830" y="267.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">32</text>
+<text x="452" y="19.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The dot is the voltage: 1.555 volts.</text>
+<text x="452" y="19.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">The dot is the voltage: 1.555 volts.</text>
+<text x="718" y="19.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Answer</text>
+<text x="718" y="19.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">Answer</text>
+<text x="830" y="19.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Worth</text>
+<text x="830" y="19.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">Worth</text>
+<text x="8" y="313.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Five more questions follow, worth 16, 8, 4, 2 and 1.</text>
+<text x="8" y="313.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">Five more questions follow, worth 16, 8, 4, 2 and 1.</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A long bar is the track. It has 10,000 ohms from end to end. Its left end is wired to ground, 0 volts, and its right end to 3.3 volts. A contact touches it a little left of the middle. The part to the left of the contact has 4,700 ohms, the part to the right 5,300. The contact gives 1.55 volts.</title>
+<rect x="70" y="132" width="338.4" height="48" rx="0" fill="#17303f" stroke="#7cc7ea" stroke-width="2.5"/>
+<rect x="408.4" y="132" width="381.6" height="48" rx="0" fill="#121925" stroke="#5b687c" stroke-width="2.5"/>
+<path d="M70 156.0H40V230" fill="none" stroke="#eef2f7" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="24" y1="230" x2="56" y2="230" stroke="#eef2f7" stroke-width="3" stroke-linecap="round"/>
+<line x1="30" y1="237" x2="50" y2="237" stroke="#eef2f7" stroke-width="3" stroke-linecap="round"/>
+<line x1="36" y1="244" x2="44" y2="244" stroke="#eef2f7" stroke-width="3" stroke-linecap="round"/>
+<path d="M790 156.0H820V230" fill="none" stroke="#eef2f7" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="820" cy="232" r="6" fill="#eef2f7" stroke="#eef2f7" stroke-width="2.5"/>
+<line x1="408.4" y1="56" x2="408.4" y2="116.68" stroke="#ff6b2c" stroke-width="4" stroke-linecap="butt"/>
+<path d="M408.4 129L414.68 114.94L402.12 114.94Z" fill="#ff6b2c" stroke="none"/>
+<text x="239.2" y="163.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">4,700 ohms</text>
+<text x="599.2" y="163.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">5,300 ohms</text>
+<text x="70" y="241.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0 volts</text>
+<text x="70" y="241.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">0 volts</text>
+<text x="800" y="241.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">3.3 volts</text>
+<text x="800" y="241.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">3.3 volts</text>
+<text x="408.4" y="41.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The contact gives 1.55 volts.</text>
+<text x="408.4" y="41.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">The contact gives 1.55 volts.</text>
+<text x="430" y="285.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The left part has 47 hundredths of the ohms, and it gets 47 hundredths of the 3.3 volts.</text>
+<text x="430" y="285.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">The left part has 47 hundredths of the ohms, and it gets 47 hundredths of the 3.3 volts.</text>
+</svg>

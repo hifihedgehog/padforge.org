@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://padforge.org/sitemap.xml
+Sitemap: https://padforge.org/docs/sitemap.xml

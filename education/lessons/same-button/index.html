@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Same Button, Different Number | PadForge Education</title>
+<meta name="description" content="A game says that button 0 jumps. On the next controller the same button is number 1. Who sorts that out? A free lesson for grades 9-12, college: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/same-button/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/same-button/">
+<meta property="og:title" content="Same Button, Different Number">
+<meta property="og:description" content="A game says that button 0 jumps. On the next controller the same button is number 1. Who sorts that out? A free lesson for grades 9-12, college: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/same-button/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four controllers of different makers. One button glows on each, and the cards in front of them show the numbers 0, 1, 2 and 0.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Same Button, Different Number",
+ "description": "A game says that button 0 jumps. On the next controller the same button is number 1. Who sorts that out?",
+ "url": "https://padforge.org/education/lessons/same-button/",
+ "image": "https://padforge.org/education/lessons/same-button/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 9-12, college",
+ "about": [
+  "Computer science"
+ ],
+ "timeRequired": "PT50M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="Four controllers of different makers. One button glows on each, and the cards in front of them show the numbers 0, 1, 2 and 0." fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a> <span aria-hidden="true">/</span> <a href="/education/history/">Look Back</a></p>
+    <h1 class="t-hero" id="ls-h">Same Button, Different Number</h1>
+    <div class="ls-go">
+      <p class="t-lede">A game says that button 0 jumps. On the next controller the same button is number 1. Who sorts that out?</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/names/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="H14-same-button-different-number.zip" data-files="H14-same-button-different-number-slides.pptx H14-same-button-different-number-slides.pdf H14-same-button-different-number-lesson-plan.docx H14-same-button-different-number-lesson-plan.pdf H14-same-button-different-number-student-sheet.docx H14-same-button-different-number-student-sheet.pdf H14-same-button-different-number-quiz.docx H14-same-button-different-number-quiz.pdf H14-same-button-different-number-answer-keys.docx H14-same-button-different-number-answer-keys.pdf H14-same-button-different-number-home-guide.docx H14-same-button-different-number-home-guide.pdf">Get everything<span class="ls-size">3.0 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>9-12, college</dd></div>
+    <div><dt>Subject</dt><dd>Computer science</dd></div>
+    <div><dt>Time</dt><dd>50 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer, tablet or phone with a browser for every two students</li><li>The student sheet, one for each student</li><li>Any game controller, if you have one. The lab has four on the screen.</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Students press the same place on four controllers and get different numbers. They write the table that repairs a small game, and read a line of the public list that does this work for real games. Then they count the tables for 10 games and 20 controllers. It takes 200, or 30 with one imagined pad in the middle. At the end they compare how a company, volunteers and the web solved the problem, and whom each answer leaves out.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="H14-same-button-different-number-slides.pptx" download aria-label="Slides, PowerPoint, 0.9 MB">PowerPoint<span>0.9 MB</span></a><a href="H14-same-button-different-number-slides.pdf" download aria-label="Slides, PDF, 0.9 MB">PDF<span>0.9 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="H14-same-button-different-number-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.3 MB">Word<span>0.3 MB</span></a><a href="H14-same-button-different-number-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="H14-same-button-different-number-student-sheet.docx" download aria-label="Student sheet, Word, 92 KB">Word<span>92 KB</span></a><a href="H14-same-button-different-number-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="H14-same-button-different-number-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="H14-same-button-different-number-quiz.pdf" download aria-label="Quiz, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="H14-same-button-different-number-answer-keys.docx" download aria-label="Answer keys, Word, 43 KB">Word<span>43 KB</span></a><a href="H14-same-button-different-number-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="H14-same-button-different-number-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="H14-same-button-different-number-home-guide.pdf" download aria-label="Home guide, PDF, 89 KB">PDF<span>89 KB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="H14-same-button-different-number-student-sheet.docx" download aria-label="Student sheet, Word, 92 KB">Word<span>92 KB</span></a><a href="H14-same-button-different-number-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="H14-same-button-different-number-answer-keys.docx" download aria-label="Answer keys, Word, 43 KB">Word<span>43 KB</span></a><a href="H14-same-button-different-number-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="H14-same-button-different-number-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="H14-same-button-different-number-quiz.pdf" download aria-label="Quiz, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="H14-same-button-different-number-home.zip" data-files="H14-same-button-different-number-student-sheet.docx H14-same-button-different-number-student-sheet.pdf H14-same-button-different-number-quiz.docx H14-same-button-different-number-quiz.pdf H14-same-button-different-number-answer-keys.docx H14-same-button-different-number-answer-keys.pdf H14-same-button-different-number-home-guide.docx H14-same-button-different-number-home-guide.pdf" aria-label="Everything for home, ZIP, 0.7 MB">ZIP<span>0.7 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: Same Button, Different Number"><img src="media/slide-01.webp" width="560" height="315" alt="Same Button, Different Number Four controllers of different makers. One button glows on each, and the cards in front of them show the numbers 0, 1, 2 and 0. A game says that button 0 jumps. On the next controller the same button is number 1. Who sorts that out?" loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: How many of these four can play the game?"><img src="media/slide-02.webp" width="560" height="315" alt="How many of these four can play the game? Four controllers in a row: an Xbox 360 controller, a DualShock 4, a Switch Pro Controller and a plain drawing of a SideWinder pad. The game says: button 0 jumps, button 7 pauses. It was made with the Xbox 360 controller." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: Say the place"><img src="media/slide-03.webp" width="560" height="315" alt="Say the place A game gets a number. The number doesn’t say where the button is. We say bottom, right, left, top and Start. What is printed on it comes later. The right half of an Xbox 360 controller. Five of its buttons have their place written beside them: top, right, bottom, left and Start." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: Your turn"><img src="media/slide-04.webp" width="560" height="315" alt="Your turn Open the lab. Press the bottom button, then Start. Task 1: press five places on each controller. Write the numbers. Task 2: find two numbers that work with the most controllers. Type them in and press Test all four. QR code that opens padforge.org/education/labs/names. padforge.org/education. /labs/names." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: A PS3 controller sends bottom 2, right 1, left 3, top 0, Start 8. What does the game do?"><img src="media/slide-05.webp" width="560" height="315" alt="A PS3 controller sends bottom 2, right 1, left 3, top 0, Start 8. What does the game do? Bottom jumps, Start pauses. Bottom jumps, Start does nothing. Top jumps, Start pauses. Top jumps, Start does nothing." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: A PS3 controller sends bottom 2, right 1, left 3, top 0, Start 8. What does the game do?"><img src="media/slide-06.webp" width="560" height="315" alt="A PS3 controller sends bottom 2, right 1, left 3, top 0, Start 8. What does the game do? Bottom jumps, Start pauses. Bottom jumps, Start does nothing. Top jumps, Start pauses. Top jumps, Start does nothing.  ✓. Here the top button sends 0. Start sends 8, and the game waits for 7." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: Repair it, then hand it over"><img src="media/slide-07.webp" width="560" height="315" alt="Repair it, then hand it over Repair: give each controller two numbers of its own. Choose Top. The player wants to jump with the top button now. How many numbers did you change? List: do the same with one word. QR code that opens padforge.org/education/labs/names/#do=repair. padforge.org/education. /labs/names/#do=repair." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: One line of the list"><img src="media/slide-08.webp" width="560" height="315" alt="One line of the list 030000004c050000c405000000000000,PS4 Controller,. a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,. dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,. leftstick:b10,lefttrigger:a3,leftx:a0,lefty:a1,. rightshoulder:b5,rightstick:b11,righttrigger:a4,. rightx:a2,righty:a5,start:b9,touchpad:b13,. x:b0,y:b3,platform:Windows,." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: Three signs, one place"><img src="media/slide-09.webp" width="560" height="315" alt="Three signs, one place The four round buttons of three controllers. A ring marks the bottom one on each. On the Xbox 360 it is marked A, on the DualShock 4 it is marked with a cross, on the Switch pad it is marked B. The volunteers’ list calls all three a. In the list, the bottom button is a, whatever is printed on it." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: Many numbers in, one name out"><img src="media/slide-10.webp" width="560" height="315" alt="Many numbers in, one name out Four controllers send a number for their bottom button: the Xbox 360 0, the DualShock 4 1, the Switch Pro 0, the SideWinder 0. A line of the list for each one turns the number into the name a. The game waits for a only. Each controller has a line of its own. The game knows only a." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: Could one better rule do it?"><img src="media/slide-11.webp" width="560" height="315" alt="Could one better rule do it? Bars for the number of the bottom button in 868 lines of the list for Windows. Button 0: 352 lines. Button 1: 347. Button 2: 130. Something else: 39. The number of the bottom button in 868 lines for Windows. These are models, not controllers sold." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: Two ways to join them"><img src="media/slide-12.webp" width="560" height="315" alt="Two ways to join them Two pictures of 10 games on the left and 20 controllers on the right. In the first each game is joined to each controller: 200 lines. In the second each game and each controller is joined to one imagined pad in the middle: 30 lines. Each line is one table. On the right, everybody talks to one pad in the middle." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: How many tables?"><img src="media/slide-13.webp" width="560" height="315" alt="How many tables? Games, Controllers, Each with each, One in the middle. 1, 4, 4, 5. 2, 4, 8, 6. 10, 20, 200, 30. 100, 873, 87,300, 973. G, P, G × P, G + P." loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: Words for today"><img src="media/slide-14.webp" width="560" height="315" alt="Words for today special case. A rule that is right for one thing and wrong for the next. mapping. A table that says which number belongs to which place. layout. An agreed list of places, each with a number or a name of its own. abstraction. One simple thing that stands for many different ones. A program deals with it and leaves the many to somebody else." loading="lazy"></a></li>
+    <li><a href="slides/15.webp" data-slide aria-label="Open slide 15: Four answers, all in use"><img src="media/slide-15.webp" width="560" height="315" alt="Four answers, all in use Who, Since, What it does. Microsoft, XInput, 2005, Names for pads that act like an Xbox 360 pad. Volunteers, the list, 2013, One line for each model that somebody added. Linux, 2013, Drivers say south, east, west or north. The web, W3C, 2012, Today’s draft: bottom 0, right 1, left 2, top 3, Start 9." loading="lazy"></a></li>
+    <li><a href="slides/16.webp" data-slide aria-label="Open slide 16: Before you go"><img src="media/slide-16.webp" width="560" height="315" alt="Before you go A new controller comes out. Ten games use the list. What must be written? And without the list, how many tables?" loading="lazy"></a></li>
+    <li><a href="slides/17.webp" data-slide aria-label="Open slide 17: Credits"><img src="media/slide-17.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/education. Xbox and Windows are trademarks of Microsoft. DualShock is a trademark of Sony Interactive Entertainment. Nintendo Switch is a trademark of Nintendo. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: The four lines, the count of the lines and the year in which the list began: SDL_GameControllerDB, our count of the copy of November 26, 2026. Copyright 1997 to 2025 Sam Lantinga and contributors, zlib license. The web’s layout and its state: W3C, Gamepad, working draft of November 19, 2026. Its first draft of May 29, 2012 names no places. Names, sticks and up to four controllers in XInput: Microsoft, Getting started with XInput and XINPUT_GAMEPAD. It came with the DirectX SDK of October 2005. Which pads XInput doesn’t recognize, and the two triggers on one axis: Microsoft, XInput and DirectInput. South, east, west and north, a rule of 2013 that older drivers often don’t keep: Linux kernel, Gamepad specification. The SideWinder pad and its six buttons: Microsoft, September 24, 1996." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="H14" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-engage">Engage<span>5 min</span></a></li>
+      <li><a href="#p-explore">Explore<span>18 min</span></a></li>
+      <li><a href="#p-explain">Explain<span>12 min</span></a></li>
+      <li><a href="#p-elaborate">Elaborate<span>8 min</span></a></li>
+      <li><a href="#p-evaluate">Evaluate<span>5 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Write the table that makes one game work with four controllers.</li><li>Read a line of a public list in which letters stand for places.</li><li>Compare how many tables are needed with and without one imagined controller in the middle.</li><li>Compare two answers to the same problem and say whom each one leaves out.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Open the lab on one student device. Press the bottom button, take the DualShock 4 and press it again.</li><li>Open the two pages named under Elaborate and see whether your network shows them.</li><li>Print the sheet. It is one page, front and back.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>special case</dt><dd>A rule that is right for one thing and wrong for the next.</dd></div><div><dt>mapping</dt><dd>A table that says which number belongs to which place.</dd></div><div><dt>layout</dt><dd>An agreed list of places, each with a number or a name of its own.</dd></div><div><dt>abstraction</dt><dd>One simple thing that stands for many different ones. A program deals with it and leaves the many to somebody else.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A game that reads a controller by itself gets numbers. “Button 0 is down” says nothing about where button 0 is. On an Xbox 360 controller it is the bottom one of the four round buttons. On a DualShock 4 the bottom one sends 1, and 0 is the one on the left.</p><figure><img src="media/places.svg" width="450" height="377" alt="The right half of an Xbox 360 controller. Five of its buttons have their place written beside them: top, right, bottom, left and Start." loading="lazy"><figcaption>This lesson names a button by its place. What is printed on it changes from maker to maker.</figcaption></figure><p>So a game made with one controller fails with the next. One repair is a table for each controller. That is fine for one game. With 10 games and 20 controllers it takes 200 tables, because each game needs one for each controller.</p><p>The other repair is a pad that nobody can buy. Its bottom button is called <code>a</code>, its right one <code>b</code>, its left one <code>x</code> and its top one <code>y</code>. Each controller gets one table that says which of its numbers is <code>a</code>. Each game gets one that says what <code>a</code> does. That makes 30 tables. Such an imagined pad is an abstraction. Students feel the need for it first and get the word last.</p><div class="scroll"><table style="--n:3"><thead><tr><th scope="col">Controller</th><th scope="col">Bottom, right, left, top</th><th scope="col">Start</th></tr></thead><tbody><tr><td>Xbox 360</td><td>0, 1, <span class="nb">2, 3</span></td><td>7</td></tr><tr><td><span class="nb">DualShock 4</span></td><td>1, 2, <span class="nb">0, 3</span></td><td>9, marked Options</td></tr><tr><td>Switch Pro</td><td>0, 1, <span class="nb">2, 3</span></td><td>9, marked +</td></tr><tr><td>SideWinder</td><td>0, 1, <span class="nb">3, 4</span></td><td>9</td></tr></tbody></table></div><p>The numbers come from a list that volunteers keep, and they are the ones for Windows. On another system the same controller can have others. Microsoft announced a SideWinder game pad in 1996. It had six buttons, so the line in the list decides which of them stand for the four places. The lab shows it as a plain drawing.</p>
+    </section>
+    <section id="p-engage" aria-labelledby="p-engage-h">
+      <h3 id="p-engage-h">Engage <span class="min">5 minutes</span></h3>
+      <p>Show <span class="nb">slide 2.</span></p><div class="say loud"><b>Say</b><p>This little game was made with an Xbox 360 controller. It says: button 0 jumps, button 7 pauses.</p></div><div class="say loud"><b>Ask</b><p>Here are four controllers. How many of them can play it?</p></div><div class="say"><b>Expect</b><p>Most students say all four. Write the guesses on the board.</p></div><p>Open the lab for everybody to see. Press the bottom button of the Xbox 360, and the figure jumps. Take the DualShock 4 and press the same place. The game answers that the button sent 1, and nothing happens. Leave it there.</p><p>Show <span class="nb">slide 3.</span> From now on the class says places: bottom, right, left, top and Start.</p>
+    </section>
+    <section id="p-explore" aria-labelledby="p-explore-h">
+      <h3 id="p-explore-h">Explore <span class="min">18 minutes</span></h3>
+      <p>Show <span class="nb">slide 4.</span> Pairs open the lab. Its five parts stand at the top: Play, Repair, List, Count and Yours. One student presses, the other one writes, and they swap after two controllers.</p><ol><li><span class="nb">Task 1,</span> about six minutes. Five places on four controllers. The Xbox 360 stands on the sheet already.</li><li><span class="nb">Task 2,</span> about four minutes. Pairs look for the pair of numbers that works with the most controllers. In the lab they type two numbers and press Test all four.</li></ol><div class="say"><b>Look for</b><p>“A sends 0.” Ask for the place. On the Switch Pro the A is at the right and <span class="nb">sends 1.</span></p></div><div class="say"><b>Look for</b><p>Students who write 1 for the first button. The count begins <span class="nb">at 0.</span></p></div><p>Close with <span class="nb">slides 5</span> and 6, a fifth controller. Students show one to four fingers.</p><p>Then <span class="nb">slide 7,</span> about seven minutes. In Repair each controller gets two numbers of its own, until the lab says “All four controllers can play.” Then they choose Top, because the player wants to jump with the top button now, and four numbers have to change. In List the same wish takes one word: <code>a</code> becomes <code>y</code>.</p><div class="say loud"><b>Ask</b><p>Your table is gone. Who does its work now?</p></div><div class="say"><b>Expect</b><p>A line of the list. Somebody wrote it down once for each controller, and the game asks for <code>y</code>.</p></div>
+    </section>
+    <section id="p-explain" aria-labelledby="p-explain-h">
+      <h3 id="p-explain-h">Explain <span class="min">12 minutes</span></h3>
+      <p>Show <span class="nb">slide 8,</span> a whole line of the list.</p><div class="say loud"><b>Say</b><p>Volunteers have collected such lines since 2013. This one is for the DualShock 4 on Windows. <code>a:b1</code> means that the place called <code>a</code> is <span class="nb">button 1.</span></p></div><p>Show <span class="nb">slide 9.</span></p><div class="say loud"><b>Ask</b><p>What does the list call the button with the B on it, on a Switch pad?</p></div><div class="say"><b>Expect</b><p>Many say <code>b</code>. It is <code>a</code>, because it is the bottom one. The letters are names of places, whatever is printed on the button.</p></div><p>Students do <span class="nb">task 3</span> alone, three minutes. Then show <span class="nb">slide 10:</span> different numbers go in, one name comes out.</p><div class="say loud"><b>Ask</b><p>Could one better rule do the work of the whole list?</p></div><p>Show <span class="nb">slide 11.</span> The list has 873 lines for Windows. The bottom button is number 0 in 352 of them and number 1 in 347. The best pair for jump and pause is 1 and 9, and it fits 254 of the 873 lines, <span class="nb">29 percent.</span> These are models in a list. Nobody can tell from it how many of each were sold.</p><p>Pairs open Count in the lab. They say a number for 10 games and 20 controllers before they set the sliders. Then they switch on “One imagined pad in the middle” and do <span class="nb">task 4.</span> <span class="nb">Slide 12</span> shows both pictures, <span class="nb">slide 13</span> the numbers.</p><div class="say"><b>Expect</b><p>Many say 30 at once, because they add. Draw 2 games and 4 controllers on the board and count the lines. There <span class="nb">are 8.</span></p></div><p>Now show <span class="nb">slide 14,</span> with the word for it.</p><div class="say loud"><b>Say</b><p>The pad in the middle doesn’t exist. Every game that uses the list knows it, and nobody can buy it. Programmers call that an abstraction.</p></div>
+    </section>
+    <section id="p-elaborate" aria-labelledby="p-elaborate-h">
+      <h3 id="p-elaborate-h">Elaborate <span class="min">8 minutes</span></h3>
+      <p>Show <span class="nb">slide 15.</span> Four answers to the same problem are in use today. Half of the class opens the page of the list, the other half the page of the W3C, the group that writes many rules of the web. Give them two minutes.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">Page</th><th scope="col">What to look at</th></tr></thead><tbody><tr><td>The list: <a href="https://github.com/mdqinc/SDL_GameControllerDB">github.com/mdqinc/SDL_GameControllerDB</a></td><td>The picture under “Mapping Guide”, its top row. A Nintendo pad has a button marked B. What becomes of it? It turns into A, because it is the bottom one.</td></tr><tr><td>The web’s layout: <a href="https://www.w3.org/TR/gamepad/">w3.org/TR/gamepad</a></td><td>The date and the words “Working Draft” under the title. Then the table in section 14, Remapping: which numbers do the bottom button and Start have? They have 0 and 9. The table calls Start the right button in the center cluster.</td></tr></tbody></table></div><p>Without the internet, <span class="nb">slide 9</span> shows what the first page says, and <span class="nb">slide 15</span> has the numbers of the second.</p><div class="say loud"><b>Ask</b><p>Which column of <span class="nb">task 1</span> counts like the web’s layout?</p></div><div class="say"><b>Expect</b><p>The Switch Pro. In ten places, the Xbox 360 agrees in six, and the DualShock 4 and the SideWinder in five.</p></div><p>Pairs choose two of the four answers and do <span class="nb">task 5.</span></p><div class="say loud"><b>Ask</b><p>Whom does your answer leave out?</p></div><div class="say"><b>Expect</b><p>Owners of old pads, of rare pads, of pads that nobody has added yet, or people on another system. Each answer works for somebody and leaves somebody out.</p></div><p>A student with a controller opens Yours in the lab. It shows the raw numbers, the controller’s name, and whether the browser knows it. On a Windows PC, the free program PadForge lets a controller act as an Xbox 360 controller, for games that know only that one.</p>
+    </section>
+    <section id="p-evaluate" aria-labelledby="p-evaluate-h">
+      <h3 id="p-evaluate-h">Evaluate <span class="min">5 minutes</span></h3>
+      <p>Show <span class="nb">slide 16.</span> Students do <span class="nb">task 6</span> alone and hand in the sheet.</p><p>One new line in the list is enough, and the ten games stay as they are. Without the list it takes ten tables. For another day there is a quiz of ten minutes with two forms.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Show Repair and List yourself, and leave the pairs in Play until <span class="nb">task 2</span> is done. If you are still short, give <span class="nb">task 5</span> as homework. The sheet has the facts for it.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“<code>a</code> is the button with the A on it.” On a Switch pad the A is at the right, and the list calls it <code>b</code>. Let them press it in the lab.</li><li>“Take the numbers that most pads have.” No pair fits even a third of the lines for Windows.</li><li>They add where every game meets every controller: <span class="nb">10 + 20</span> in place of <span class="nb">10 × 20.</span> Let them draw 2 games and 4 controllers.</li><li>“The pad in the middle always saves work.” With one game it costs one table more.</li><li>“Forty percent of all controllers send 0.” The list counts models. A rare pad has a line in it, just like one that was sold by the million.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English point and say: bottom, right, left, top. Leave <span class="nb">slide 3</span> up for them. Give them two sentence starters: “The bottom button sends ___, but the game waits for ___.” and “This answer leaves out ___, because ___.”</p><p>Students with an IEP or a 504 plan can take two controllers in place of four, the Xbox 360 and the DualShock 4, or say the numbers while a partner writes. The lab works with the keyboard alone. A block waits until the figure jumps, so nobody has to be fast. The Light button gives dark type on a light ground.</p><p>Students who lose the thread in <span class="nb">task 4</span> draw one line for each table and count the lines.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p><strong>The table as data.</strong> Write the four mappings so that a program can look a button up. A map in a map does it:</p><pre class="code num" tabindex="0" role="region" aria-label="Code"><code><span>pads = {
+</span><span>    "030000004c050000c405000000000000":
+</span><span>        {1: "a", 2: "b", 0: "x", 3: "y", 9: "start"},
+</span><span>}
+</span><span>place = pads.get(pad_id, {}).get(number)
+</span></code></pre><p>What does the program get for a controller that is not in the table? It gets nothing. A good program then asks the player to press each place once and keeps the answers.</p><p><strong>Up is not always up.</strong> On the web, a stick pushed all the way up reads −1. In Microsoft’s XInput it reads 32,767. A game is moved from one to the other. What does the player notice, and where does the repair belong? Up and down are swapped. The sign changes once, in the table of that system and not in each game.</p><p><strong>Two triggers, one axis.</strong> The Xbox 360’s line says <code>lefttrigger:+a2</code> and <code>righttrigger:-a2</code>. Through an older part of Windows both triggers move the same axis, one up and one down. Each trigger alone has 256 positions. How many different values are left, and what does a game read when both are pulled all the way? The 65,536 pairs of positions leave 511 values. With both pulled, the game reads the middle, just as if nobody touched them. Microsoft wrote that this was on purpose, because older games expect an axis to rest in the middle.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 14-18, 45 minutes, about 25 of them on a screen. Counts as Computer science.</p>
+    <p class="ls-gets"><a href="H14-same-button-different-number-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="H14-same-button-different-number-home-guide.pdf" download aria-label="Home guide, PDF, 89 KB">PDF<span>89 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child presses the same button on four controllers, and each time you write down a number. By the end you both know how one game can work with hundreds of controllers.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer, tablet or phone. The lab has the four controllers on the screen, so you don’t need one of your own.</li><li>The student sheet and a pencil.</li><li>The answer key, for you.</li></ul>
+    </section>
+    <section id="h-guess" aria-labelledby="h-guess-h">
+      <h3 id="h-guess-h">Guess <span class="min">5 minutes</span></h3>
+      <p>Open the lab. A small figure stands in front of a block. The game was made with an Xbox 360 controller, and its rule stands at the top: button 0 jumps, button 7 pauses.</p><div class="say loud"><b>Ask</b><p>Here are four controllers. How many of them can play this game?</p></div><div class="say"><b>Expect</b><p>Most people say all four. It is one. Write the guess down and don’t say anything yet.</p></div>
+    </section>
+    <section id="h-play-and-write" aria-labelledby="h-play-and-write-h">
+      <h3 id="h-play-and-write-h">Play and write <span class="min">15 minutes</span></h3>
+      <ol><li>Your child presses the bottom button of the Xbox 360, then Start. The figure jumps, and the game pauses.</li><li>Take the DualShock 4 and press the same two places. Nothing happens. Ask what the line at the top says. The button sent 1, and the game waits <span class="nb">for 0.</span></li><li>Do <span class="nb">task 1</span> together. One of you presses, the other one writes. Swap after two controllers.</li><li>Your child does <span class="nb">task 2</span> and uses Test all four. The best pair is 0 and 9, and it works with two controllers.</li></ol>
+    </section>
+    <section id="h-repair-it" aria-labelledby="h-repair-it-h">
+      <h3 id="h-repair-it-h">Repair it <span class="min">10 minutes</span></h3>
+      <ol><li>Choose Repair. Your child gives each controller two numbers of its own, until all four can play.</li><li>Choose Top. Now the top button should jump, and four numbers have to change.</li><li>Choose List and do the same with one word: <code>a</code> becomes <code>y</code>.</li></ol><div class="say loud"><b>Say</b><p>Volunteers have written down the numbers of hundreds of controllers. The game asks for a place, and the list knows the number.</p></div><p>This is a good point to stop for the day.</p>
+    </section>
+    <section id="h-find-out-why" aria-labelledby="h-find-out-why-h">
+      <h3 id="h-find-out-why-h">Find out why <span class="min">10 minutes</span></h3>
+      <p>Your child does <span class="nb">task 3.</span> The letters of the list are places. On a Switch pad the bottom button is marked B, and the list calls it <code>a</code>.</p><p>Then choose Count.</p><div class="say loud"><b>Ask</b><p>Ten games, twenty controllers, one table for each pair. How many tables is that?</p></div><div class="say"><b>Expect</b><p>200, because <span class="nb">10 × 20</span> is 200. Whoever says 30 has added.</p></div><p>Switch on “One imagined pad in the middle”. Now it is <span class="nb">10 + 20,</span> and 30 is right. Your child fills in <span class="nb">task 4.</span> Programmers have a word for this pad that nobody can buy. It is an abstraction, one simple thing that stands for many.</p>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">5 minutes</span></h3>
+      <p>Your child does <span class="nb">task 6</span> alone and tells you the answer. One new line in the list is enough. Without the list it takes ten tables, one in each game.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 12 or 13: Do <span class="nb">tasks 1</span> and 2 and Repair. Then your child explains to somebody else why the game failed.</li><li>Age 18 and up: Do <span class="nb">task 5</span> with the two web pages that the teacher’s plan names under Elaborate. Then write the four mappings as data in a language your child knows. The plan shows how to begin.</li><li>Two children: one presses with the screen turned away, the other one says which place it was, going by the number alone.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Found out why a program that reads raw button numbers fails with another controller, wrote a mapping for four controllers, read a data format, and compared a product with a sum. Keep the student sheet.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CS2023 (ACM, IEEE-CS, AAAI)</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>National Career Clusters Framework</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=8">MP7</a></td><td role="cell">Look for a pattern or structure and put it to use</td><td role="cell">Part</td><td role="cell">Students see that each game with each controller makes a product and one pad in the middle a sum, and they write both with letters.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=24"><span class="nb">3A-AP-21</span></a></td><td role="cell">Test a digital product and change it so that more people can use it with ease</td><td role="cell">Part</td><td role="cell">Students test a small game with four controllers and change it until all four can play.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=19"><span class="nb">3A-CS-01</span></a></td><td role="cell">Explain how everyday devices hide the way they work inside</td><td role="cell">Part</td><td role="cell">Students explain how one imagined pad hides the numbers of four real controllers from a game.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=21"><span class="nb">3A-DA-10</span></a></td><td role="cell">Weigh what is gained and lost by the way data is arranged and kept</td><td role="cell">Part</td><td role="cell">Students compare numbers kept in every game with numbers kept once in a list, and count the tables both ways.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=29"><span class="nb">3B-AP-15</span></a></td><td role="cell">Study a large problem and find patterns that one solution can serve</td><td role="cell">Part</td><td role="cell">Students find out why no single pair of numbers fits four pads, and replace the special cases by one name for each place.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">CS2023 (ACM, IEEE-CS, AAAI)</h3>
+<p class="fine">2023, body of knowledge</p>      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">AR-IO</span></a></td><td role="cell">How a computer talks to its devices</td><td role="cell">Part</td><td role="cell">Students map the button numbers of four real devices onto one common set of places. They leave out interrupts and buses.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g4">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf#page=103"><span class="nb">9-12.CS.1</span></a></td><td role="cell">Describe how the inner workings of a system are hidden to make it easier to use</td><td role="cell">Part</td><td role="cell">Students describe how one imagined pad spares each game the numbers of the real ones.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.DA.9</span></a></td><td role="cell">Describe the tradeoffs in how data is organized and stored</td><td role="cell">Part</td><td role="cell">Students compare numbers kept in every game with numbers kept once in a list, and count the tables both ways.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g5">National Career Clusters Framework</h3>
+<p class="fine">Modernized framework, October 2024</p>      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://careertech.org/wp-content/uploads/2024/11/Guidebook_-National-Career-Clusters-Framework-1.pdf">Digital Technology: Software Solutions</a></td><td role="cell">Field of work: building software and keeping it running</td><td role="cell">Part</td><td role="cell">Students write the table that lets one game read four different controllers, which is a small job of this field.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>The four lines, the count of the lines and the year in which the list began: <a href="https://github.com/mdqinc/SDL_GameControllerDB">SDL_GameControllerDB</a>, our count of the copy of November 26, 2026. Copyright 1997 to 2025 Sam Lantinga and contributors, zlib license.</li><li>The web’s layout and its state: <a href="https://www.w3.org/TR/gamepad/">W3C, Gamepad</a>, working draft of November 19, 2026. Its <a href="https://www.w3.org/TR/2012/WD-gamepad-20120529/">first draft of May 29, 2012</a> names no places.</li><li>Names, sticks and up to four controllers in XInput: <a href="https://learn.microsoft.com/en-us/windows/win32/xinput/getting-started-with-xinput">Microsoft, Getting started with XInput</a> and <a href="https://learn.microsoft.com/en-us/windows/win32/api/xinput/ns-xinput-xinput_gamepad">XINPUT_GAMEPAD</a>. It came with the <a href="https://learn.microsoft.com/en-us/archive/blogs/johanl/october-update-of-directx-sdk-released">DirectX SDK of October 2005</a>.</li><li>Which pads XInput doesn’t recognize, and the two triggers on one axis: <a href="https://learn.microsoft.com/en-us/windows/win32/xinput/xinput-and-directinput">Microsoft, XInput and DirectInput</a>.</li><li>South, east, west and north, a rule of 2013 that older drivers often don’t keep: <a href="https://www.kernel.org/doc/html/latest/input/gamepad.html">Linux kernel, Gamepad specification</a>.</li><li>The SideWinder pad and its six buttons: <a href="https://news.microsoft.com/source/1996/09/24/team-up-with-your-friends-for-hot-action-gaming-on-your-pc/">Microsoft, September 24, 1996</a>.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>Xbox and Windows are trademarks of Microsoft.</p><p>DualShock is a trademark of Sony Interactive Entertainment.</p><p>Nintendo and Nintendo Switch are trademarks of Nintendo.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

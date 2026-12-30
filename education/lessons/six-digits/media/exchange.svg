@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 238" width="860" height="238" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Left has the secret 7 and says 17. Right has the secret 13 and says 21. Both numbers cross the space between them, where everybody hears them. Left takes the power 7 of 21, Right the power 13 of 17, and both get 10.</title>
+<rect x="4" y="6" width="250" height="226" rx="12" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<rect x="606" y="6" width="250" height="226" rx="12" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<line x1="268" y1="92" x2="579.76" y2="92" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M590 92L578.31 86.78L578.31 97.22Z" fill="#eef2f7" stroke="none"/>
+<line x1="590" y1="146" x2="278.24" y2="146" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M268 146L279.69 151.22L279.69 140.78Z" fill="#eef2f7" stroke="none"/>
+<text x="129" y="37.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">Left</text>
+<text x="20" y="79.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">secret</text>
+<text x="238" y="81.23" text-anchor="end" font-size="26" font-weight="700" xml:space="preserve" fill="#7cc7ea">7</text>
+<text x="20" y="131.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">says</text>
+<text x="238" y="133.23" text-anchor="end" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">17</text>
+<text x="20" y="183.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">gets</text>
+<text x="238" y="185.23" text-anchor="end" font-size="26" font-weight="700" xml:space="preserve" fill="#ff6b2c">10</text>
+<text x="731" y="37.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">Right</text>
+<text x="622" y="79.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">secret</text>
+<text x="840" y="81.23" text-anchor="end" font-size="26" font-weight="700" xml:space="preserve" fill="#7cc7ea">13</text>
+<text x="622" y="131.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">says</text>
+<text x="840" y="133.23" text-anchor="end" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">21</text>
+<text x="622" y="183.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">gets</text>
+<text x="840" y="185.23" text-anchor="end" font-size="26" font-weight="700" xml:space="preserve" fill="#ff6b2c">10</text>
+<text x="430" y="35.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Everybody hears</text>
+<text x="430" y="35.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Everybody hears</text>
+<text x="430" y="82.65" text-anchor="middle" font-size="30" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">17</text>
+<text x="430" y="82.65" text-anchor="middle" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">17</text>
+<text x="430" y="136.65" text-anchor="middle" font-size="30" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">21</text>
+<text x="430" y="136.65" text-anchor="middle" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">21</text>
+<text x="430" y="203.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Nobody says the 10.</text>
+<text x="430" y="203.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Nobody says the 10.</text>
+</svg>

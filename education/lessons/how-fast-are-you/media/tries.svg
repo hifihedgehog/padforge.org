@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 262" width="520" height="262" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Ten tries on a line from 200 to 420 milliseconds, and their box plot. The box goes from the lower quartile 231 to the upper quartile 259, with the median at 243.5. One try stands far away at 402, as a ring of its own.</title>
+<line x1="22" y1="0" x2="22" y2="196" stroke="#263142" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="22" y1="196" x2="22" y2="205" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="43.64" y1="196" x2="43.64" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="65.27" y1="196" x2="65.27" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="86.91" y1="196" x2="86.91" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="108.55" y1="0" x2="108.55" y2="196" stroke="#263142" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="108.55" y1="196" x2="108.55" y2="205" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="130.18" y1="196" x2="130.18" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="151.82" y1="196" x2="151.82" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="173.45" y1="196" x2="173.45" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="195.09" y1="0" x2="195.09" y2="196" stroke="#263142" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="195.09" y1="196" x2="195.09" y2="205" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="216.73" y1="196" x2="216.73" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="238.36" y1="196" x2="238.36" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="260" y1="196" x2="260" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="281.64" y1="0" x2="281.64" y2="196" stroke="#263142" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="281.64" y1="196" x2="281.64" y2="205" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="303.27" y1="196" x2="303.27" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="324.91" y1="196" x2="324.91" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="346.55" y1="196" x2="346.55" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="368.18" y1="0" x2="368.18" y2="196" stroke="#263142" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="368.18" y1="196" x2="368.18" y2="205" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="389.82" y1="196" x2="389.82" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="411.45" y1="196" x2="411.45" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="433.09" y1="196" x2="433.09" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="454.73" y1="0" x2="454.73" y2="196" stroke="#263142" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="454.73" y1="196" x2="454.73" y2="205" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="476.36" y1="196" x2="476.36" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="498" y1="196" x2="498" y2="201" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="14" y1="196" x2="506" y2="196" stroke="#5b687c" stroke-width="2" stroke-linecap="butt"/>
+<path d="M89.07 80L89.07 14L190.76 14" fill="none" stroke="#a9b4c4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M116.12 80L116.12 40L190.76 40" fill="none" stroke="#a9b4c4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M149.65 80L149.65 66L190.76 66" fill="none" stroke="#a9b4c4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="47.96" y1="104" x2="89.07" y2="104" stroke="#7cc7ea" stroke-width="3" stroke-linecap="round"/>
+<line x1="149.65" y1="104" x2="169.13" y2="104" stroke="#7cc7ea" stroke-width="3" stroke-linecap="round"/>
+<line x1="47.96" y1="92" x2="47.96" y2="116" stroke="#7cc7ea" stroke-width="3" stroke-linecap="round"/>
+<line x1="169.13" y1="92" x2="169.13" y2="116" stroke="#7cc7ea" stroke-width="3" stroke-linecap="round"/>
+<rect x="89.07" y="80" width="60.58" height="48" rx="0" fill="#17303f" stroke="#7cc7ea" stroke-width="3"/>
+<line x1="116.12" y1="80" x2="116.12" y2="128" stroke="#7cc7ea" stroke-width="6" stroke-linecap="butt"/>
+<circle cx="459.05" cy="104" r="8.5" fill="#0a0e15"/>
+<circle cx="459.05" cy="104" r="6.5" fill="#0a0e15" stroke="#7cc7ea" stroke-width="2.5"/>
+<circle cx="47.96" cy="180" r="8" fill="#0a0e15"/>
+<circle cx="47.96" cy="180" r="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="76.09" cy="180" r="8" fill="#0a0e15"/>
+<circle cx="76.09" cy="180" r="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="89.07" cy="165" r="8" fill="#0a0e15"/>
+<circle cx="89.07" cy="165" r="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="104.22" cy="180" r="8" fill="#0a0e15"/>
+<circle cx="104.22" cy="180" r="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="108.55" cy="165" r="8" fill="#0a0e15"/>
+<circle cx="108.55" cy="165" r="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="123.69" cy="180" r="8" fill="#0a0e15"/>
+<circle cx="123.69" cy="180" r="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="132.35" cy="165" r="8" fill="#0a0e15"/>
+<circle cx="132.35" cy="165" r="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="149.65" cy="180" r="8" fill="#0a0e15"/>
+<circle cx="149.65" cy="180" r="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="169.13" cy="180" r="8" fill="#0a0e15"/>
+<circle cx="169.13" cy="180" r="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="459.05" cy="180" r="8" fill="#0a0e15"/>
+<circle cx="459.05" cy="180" r="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<text x="22" y="226.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">200</text>
+<text x="108.55" y="226.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">240</text>
+<text x="195.09" y="226.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">280</text>
+<text x="281.64" y="226.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">320</text>
+<text x="368.18" y="226.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">360</text>
+<text x="454.73" y="226.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">400</text>
+<text x="260" y="254.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Reaction time (milliseconds)</text>
+<text x="197.76" y="21.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">lower quartile 231</text>
+<text x="197.76" y="21.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">lower quartile 231</text>
+<text x="197.76" y="47.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">median 243.5</text>
+<text x="197.76" y="47.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">median 243.5</text>
+<text x="197.76" y="73.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">upper quartile 259</text>
+<text x="197.76" y="73.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">upper quartile 259</text>
+<text x="467.05" y="141.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">402, an outlier</text>
+<text x="467.05" y="141.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">402, an outlier</text>
+</svg>

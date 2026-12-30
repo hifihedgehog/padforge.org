@@ -262,9 +262,9 @@ Use the caps to shorten the throw on a direction deliberately. To fix a stick th
 
 A circular preview next to the sliders shows the stick in real time.
 
-- **RAW dot.** The stick's position before any processing, in cold blue.
-- **OUT dot.** The fully processed position, in ember. The gap between RAW and OUT is what your settings do.
-- **Numbers.** Each dot has its two axes in units and in percent. The two count the vertical axis in opposite directions: a push up takes RAW to 0% and OUT to 100%.
+- **Raw dot.** The stick's position before any processing, in cold blue.
+- **Output dot.** The fully processed position, in ember. The gap between the two dots is what your settings do.
+- **Numbers.** Each dot has its two axes in units and in percent. The two count the vertical axis in opposite directions: a push up takes Raw to 0% and Output to 100%.
 - **Deadzone region.** Shaded shape in the center matching the selected geometry (circle, cross, or wedges).
 - **Measured boundary.** After you run Calibrate Boundary, the mapped edge draws as an outline. The gap between it and the outer ring is what the reshape corrects. A Keyboard + Mouse slot has no boundary calibration and draws no outline, also when **Copy From** brought one along from a gamepad.
 
@@ -277,7 +277,7 @@ Each card shows what the mappings take from the picked device for that stick, al
 | Testing drift | Release the stick. Dot off-center? Raise deadzone or calibrate center offset. |
 | Testing shape | Push slowly outward in different directions. The dot starts moving at the deadzone edge. |
 | Testing sensitivity | Push from center to edge. Watch how fast the dot accelerates. |
-| Testing range | Push to the physical limit. OUT dot not reaching the edge? Run Calibrate Boundary or lower a range cap. |
+| Testing range | Push to the physical limit. Output dot not reaching the edge? Run Calibrate Boundary or lower a range cap. |
 
 ---
 
@@ -447,4 +447,4 @@ Every stick gets its own deadzone, anti-deadzone, linear setting, and preview.
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.1.*

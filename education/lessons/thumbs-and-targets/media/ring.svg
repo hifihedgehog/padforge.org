@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 410" width="430" height="410" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Nine round targets stand in a circle, and one of them is lit. An arrow runs from the middle of the target at the top to the middle of the lit one, almost straight across. Its length is marked D. The width of the lit target is marked W.</title>
+<circle cx="215.0" cy="38.0" r="30" fill="#121925" stroke="#5b687c" stroke-width="2"/>
+<circle cx="316.6" cy="75.0" r="30" fill="#121925" stroke="#5b687c" stroke-width="2"/>
+<circle cx="370.6" cy="168.6" r="30" fill="#121925" stroke="#5b687c" stroke-width="2"/>
+<circle cx="351.8" cy="275.0" r="30" fill="#121925" stroke="#5b687c" stroke-width="2"/>
+<circle cx="161.0" cy="344.5" r="30" fill="#121925" stroke="#5b687c" stroke-width="2"/>
+<circle cx="78.2" cy="275.0" r="30" fill="#121925" stroke="#5b687c" stroke-width="2"/>
+<circle cx="59.4" cy="168.6" r="30" fill="#121925" stroke="#5b687c" stroke-width="2"/>
+<circle cx="113.4" cy="75.0" r="30" fill="#121925" stroke="#5b687c" stroke-width="2"/>
+<circle cx="269.0" cy="344.5" r="30" fill="#40200f" stroke="#ff6b2c" stroke-width="4"/>
+<line x1="215" y1="38" x2="267.26" y2="334.39" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M269.04 344.47L272.15 332.06L261.87 333.87Z" fill="#eef2f7" stroke="none"/>
+<line x1="239.04" y1="388.47" x2="299.04" y2="388.47" stroke="#ff6b2c" stroke-width="3" stroke-linecap="butt"/>
+<line x1="239.04" y1="380.47" x2="239.04" y2="396.47" stroke="#ff6b2c" stroke-width="3" stroke-linecap="butt"/>
+<line x1="299.04" y1="380.47" x2="299.04" y2="396.47" stroke="#ff6b2c" stroke-width="3" stroke-linecap="butt"/>
+<text x="254.02" y="181.89" text-anchor="start" font-size="30" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">D</text>
+<text x="254.02" y="181.89" text-anchor="start" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">D</text>
+<text x="313.04" y="399.12" text-anchor="start" font-size="30" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">W</text>
+<text x="313.04" y="399.12" text-anchor="start" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">W</text>
+</svg>

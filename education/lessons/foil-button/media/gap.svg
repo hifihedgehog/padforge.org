@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Two drawings of the same circuit. In both, 3.3 volts inside the Raspberry Pi go through a resistor to GPIO 17, and a wire leads on to a piece of foil. A second piece of foil is wired to ground. On the left there is a gap between the two pieces and the pin reads 1. On the right a third piece of foil bridges the gap, current runs around the loop to ground, and the pin reads 0.</title>
+<rect x="6" y="40" width="196" height="284" rx="10" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<line x1="158" y1="62" x2="186" y2="62" stroke="#eef2f7" stroke-width="4" stroke-linecap="round"/>
+<line x1="172" y1="62" x2="172" y2="84" stroke="#eef2f7" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M172 84L182 88.5L162 97.5L182 106.5L162 115.5L182 124.5L162 133.5L172 138" fill="none" stroke="#eef2f7" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="172" y1="138" x2="172" y2="168" stroke="#eef2f7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="172" y1="168" x2="300" y2="168" stroke="#eef2f7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="172" y1="262" x2="300" y2="262" stroke="#eef2f7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="172" y1="262" x2="172" y2="286" stroke="#eef2f7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="156" y1="286" x2="188" y2="286" stroke="#eef2f7" stroke-width="3" stroke-linecap="round"/>
+<line x1="162" y1="293" x2="182" y2="293" stroke="#eef2f7" stroke-width="3" stroke-linecap="round"/>
+<line x1="168" y1="300" x2="176" y2="300" stroke="#eef2f7" stroke-width="3" stroke-linecap="round"/>
+<circle cx="172" cy="168" r="6" fill="#eef2f7" stroke="#eef2f7" stroke-width="2.5"/>
+<rect x="10.85" y="131" width="146.3" height="90" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<rect x="262" y="142" width="120" height="46" rx="4" fill="#263142" stroke="#5b687c" stroke-width="2"/>
+<line x1="283.6" y1="150.28" x2="312.4" y2="179.72" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="322" y1="150.28" x2="355.6" y2="179.72" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="348.4" y1="150.28" x2="376" y2="179.72" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<rect x="262" y="240" width="120" height="46" rx="4" fill="#263142" stroke="#5b687c" stroke-width="2"/>
+<line x1="283.6" y1="248.28" x2="312.4" y2="277.72" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="322" y1="248.28" x2="355.6" y2="277.72" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="348.4" y1="248.28" x2="376" y2="277.72" stroke="#5b687c" stroke-width="1.25" stroke-linecap="round"/>
+<rect x="446" y="40" width="196" height="284" rx="10" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<line x1="598" y1="62" x2="626" y2="62" stroke="#ff6b2c" stroke-width="4" stroke-linecap="round"/>
+<line x1="612" y1="62" x2="612" y2="84" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M612 84L622 88.5L602 97.5L622 106.5L602 115.5L622 124.5L602 133.5L612 138" fill="none" stroke="#ff6b2c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="612" y1="138" x2="612" y2="168" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="612" y1="168" x2="740" y2="168" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="612" y1="262" x2="740" y2="262" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="612" y1="262" x2="612" y2="286" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="596" y1="286" x2="628" y2="286" stroke="#ff6b2c" stroke-width="3" stroke-linecap="round"/>
+<line x1="602" y1="293" x2="622" y2="293" stroke="#ff6b2c" stroke-width="3" stroke-linecap="round"/>
+<line x1="608" y1="300" x2="616" y2="300" stroke="#ff6b2c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="612" cy="168" r="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="450.85" y="131" width="146.3" height="90" rx="10" fill="#0a0e15" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="702" y="142" width="120" height="46" rx="4" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="723.6" y1="150.28" x2="752.4" y2="179.72" stroke="#ff6b2c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="762" y1="150.28" x2="795.6" y2="179.72" stroke="#ff6b2c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="788.4" y1="150.28" x2="816" y2="179.72" stroke="#ff6b2c" stroke-width="1.25" stroke-linecap="round"/>
+<rect x="702" y="240" width="120" height="46" rx="4" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="723.6" y1="248.28" x2="752.4" y2="277.72" stroke="#ff6b2c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="762" y1="248.28" x2="795.6" y2="277.72" stroke="#ff6b2c" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="788.4" y1="248.28" x2="816" y2="277.72" stroke="#ff6b2c" stroke-width="1.25" stroke-linecap="round"/>
+<rect x="720" y="160" width="84" height="108" rx="4" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="658" y1="168" x2="676.72" y2="168" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="butt"/>
+<path d="M688 168L675.13 162.25L675.13 173.75Z" fill="#ff6b2c" stroke="none"/>
+<line x1="690" y1="262" x2="671.28" y2="262" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="butt"/>
+<path d="M660 262L672.87 267.75L672.87 256.25Z" fill="#ff6b2c" stroke="none"/>
+<text x="104" y="27.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Inside the Pi</text>
+<text x="104" y="27.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">Inside the Pi</text>
+<text x="300" y="27.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Open</text>
+<text x="300" y="27.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Open</text>
+<text x="100" y="69.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">3.3 volts</text>
+<text x="100" y="299.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">ground</text>
+<text x="84" y="159.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">The pin reads</text>
+<text x="84" y="207.62" text-anchor="middle" font-size="44" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="322" y="221.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">gap</text>
+<text x="322" y="221.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">gap</text>
+<text x="544" y="27.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Inside the Pi</text>
+<text x="544" y="27.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">Inside the Pi</text>
+<text x="740" y="27.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Closed</text>
+<text x="740" y="27.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Closed</text>
+<text x="540" y="69.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">3.3 volts</text>
+<text x="540" y="299.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">ground</text>
+<text x="524" y="159.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">The pin reads</text>
+<text x="524" y="207.62" text-anchor="middle" font-size="44" font-weight="700" xml:space="preserve" fill="#ff6b2c">0</text>
+<text x="762" y="221.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">bridge</text>
+</svg>

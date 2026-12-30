@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reading the Wire | PadForge Education</title>
+<meta name="description" content="Twenty bytes arrive, many times a second, and none of them says what it means. Find out, and write it down for somebody else. A free lesson for grades 9-12 and college: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/reading-the-wire/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/reading-the-wire/">
+<meta property="og:title" content="Reading the Wire">
+<meta property="og:description" content="Twenty bytes arrive, many times a second, and none of them says what it means. Find out, and write it down for somebody else. A free lesson for grades 9-12 and college: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/reading-the-wire/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cable cut open. Small blocks with two characters each, such as 7F and 80, come out of it in a row.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Reading the Wire",
+ "description": "Twenty bytes arrive, many times a second, and none of them says what it means. Find out, and write it down for somebody else.",
+ "url": "https://padforge.org/education/lessons/reading-the-wire/",
+ "image": "https://padforge.org/education/lessons/reading-the-wire/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 9-12 and college",
+ "about": [
+  "Computer science"
+ ],
+ "timeRequired": "PT90M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A cable cut open. Small blocks with two characters each, such as 7F and 80, come out of it in a row." fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">Reading the Wire</h1>
+    <div class="ls-go">
+      <p class="t-lede">Twenty bytes arrive, many times a second, and none of them says what it means. Find out, and write it down for somebody else.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/wire/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="E14-reading-the-wire.zip" data-files="E14-reading-the-wire-slides.pptx E14-reading-the-wire-slides.pdf E14-reading-the-wire-lesson-plan.docx E14-reading-the-wire-lesson-plan.pdf E14-reading-the-wire-student-sheet.docx E14-reading-the-wire-student-sheet.pdf E14-reading-the-wire-quiz.docx E14-reading-the-wire-quiz.pdf E14-reading-the-wire-answer-keys.docx E14-reading-the-wire-answer-keys.pdf E14-reading-the-wire-home-guide.docx E14-reading-the-wire-home-guide.pdf">Get everything<span class="ls-size">1.5 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>9-12 and college</dd></div>
+    <div><dt>Subject</dt><dd>Computer science</dd></div>
+    <div><dt>Time</dt><dd>2 periods of 45 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer, tablet or phone with a browser for every two students</li><li>Game controllers, if you have them. The lab has one on the screen.</li><li>The student sheet for each student, and a calculator for every two</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Students press one thing at a time and see which byte answers. They write what they find as a table. Then a team that has never seen their report gets the table and five captured reports, and it has to say what the player was doing. On the way they read numbers of two bytes, low byte first and with a sign, and find out which mistakes a counter, a sum and a CRC-32 notice.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="E14-reading-the-wire-slides.pptx" download aria-label="Slides, PowerPoint, 0.3 MB">PowerPoint<span>0.3 MB</span></a><a href="E14-reading-the-wire-slides.pdf" download aria-label="Slides, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="E14-reading-the-wire-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="E14-reading-the-wire-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="E14-reading-the-wire-student-sheet.docx" download aria-label="Student sheet, Word, 38 KB">Word<span>38 KB</span></a><a href="E14-reading-the-wire-student-sheet.pdf" download aria-label="Student sheet, PDF, 84 KB">PDF<span>84 KB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="E14-reading-the-wire-quiz.docx" download aria-label="Quiz, Word, 39 KB">Word<span>39 KB</span></a><a href="E14-reading-the-wire-quiz.pdf" download aria-label="Quiz, PDF, 82 KB">PDF<span>82 KB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="E14-reading-the-wire-answer-keys.docx" download aria-label="Answer keys, Word, 44 KB">Word<span>44 KB</span></a><a href="E14-reading-the-wire-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="E14-reading-the-wire-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="E14-reading-the-wire-home-guide.pdf" download aria-label="Home guide, PDF, 80 KB">PDF<span>80 KB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="E14-reading-the-wire-student-sheet.docx" download aria-label="Student sheet, Word, 38 KB">Word<span>38 KB</span></a><a href="E14-reading-the-wire-student-sheet.pdf" download aria-label="Student sheet, PDF, 84 KB">PDF<span>84 KB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="E14-reading-the-wire-answer-keys.docx" download aria-label="Answer keys, Word, 44 KB">Word<span>44 KB</span></a><a href="E14-reading-the-wire-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="E14-reading-the-wire-quiz.docx" download aria-label="Quiz, Word, 39 KB">Word<span>39 KB</span></a><a href="E14-reading-the-wire-quiz.pdf" download aria-label="Quiz, PDF, 82 KB">PDF<span>82 KB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="E14-reading-the-wire-home.zip" data-files="E14-reading-the-wire-student-sheet.docx E14-reading-the-wire-student-sheet.pdf E14-reading-the-wire-quiz.docx E14-reading-the-wire-quiz.pdf E14-reading-the-wire-answer-keys.docx E14-reading-the-wire-answer-keys.pdf E14-reading-the-wire-home-guide.docx E14-reading-the-wire-home-guide.pdf" aria-label="Everything for home, ZIP, 0.6 MB">ZIP<span>0.6 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: Reading the Wire"><img src="media/slide-01.webp" width="560" height="315" alt="Reading the Wire A cable cut open. Small blocks with two characters each, such as 7F and 80, come out of it in a row. Twenty bytes arrive, many times a second, and none of them says what it means. Find out, and write it down for somebody else." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: 28 came from a controller. What does it mean?"><img src="media/slide-02.webp" width="560" height="315" alt="28 came from a controller. What does it mean? It came 125 times a second while somebody held one button." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: Your turn"><img src="media/slide-03.webp" width="560" height="315" alt="Your turn Open the lab. Press A and hold it. Which box answers? Left half: no code word. Right half: type willow, press Open. Task 1: one thing at a time. Write the byte before and after. Let go. Which bytes still change? QR code that opens padforge.org/education/labs/wire. padforge.org/education. /labs/wire." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: The same byte, two meanings"><img src="media/slide-04.webp" width="560" height="315" alt="The same byte, two meanings The byte 28 as eight bits: 0010 1000. Over it stand the names in the first format: Y, B, A and X for the upper four bits, and the D-pad for the lower four. A is 1, and the D-pad reads 8, so nobody presses it. Under it stand the names in the second format: right trigger, View, left bumper, left stick, left trigger, right stick, right bumper and Menu. The left bumper and the left trigger are 1. Byte 5 reads 28 in both reports. Only the format says what that means." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: A mask takes the byte apart"><img src="media/slide-05.webp" width="560" height="315" alt="A mask takes the byte apart The byte 28, which is 0010 1000. The mask 0F, 0000 1111, leaves the lower half: 0000 1000, which is 8. Nobody presses the D-pad. The mask 20, 0010 0000, leaves 0010 0000. That is not 0, so A is down. One byte holds the D-pad and four buttons. A mask leaves the part you ask for." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: In this format, a byte reads 12. What is down?"><img src="media/slide-06.webp" width="560" height="315" alt="In this format, a byte reads 12. What is down? Only X. X, and right on the D-pad. X, and up on the D-pad. B, and nobody presses the D-pad." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: In this format, a byte reads 12. What is down?"><img src="media/slide-07.webp" width="560" height="315" alt="In this format, a byte reads 12. What is down? Only X. X, and right on the D-pad  ✓. X, and up on the D-pad. B, and nobody presses the D-pad. 12 is 0001 0010. Bit 4 is X, and the D-pad reads 2, which is right." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: Four rows from a real driver"><img src="media/slide-08.webp" width="560" height="315" alt="Four rows from a real driver Place, Name, How it is read, Values, Belongs with. byte 0, left stick x, a number, 00 is left, 0 to 255, left stick y. byte 7, bits 0 to 3, D-pad, a number, 0 is up, 8 is let go, 0 to 8, nothing. byte 7, bit 5, Cross, one bit, 1 is pressed, 0 to 1, nothing. bytes 21 and 22, motion x, low byte first, with a sign, −32,768 to 32,767, motion y and z." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: Write it for a stranger"><img src="media/slide-09.webp" width="560" height="315" alt="Write it for a stranger Task 2: write one row for each control. Check three rows in the lab: choose Name, then Check this row. Read your table as if you had never seen the lab. Do task 3 alone, on paper." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: What comes after 00 00?"><img src="media/slide-10.webp" width="560" height="315" alt="What comes after 00 00? Two bytes make one number, and each step takes 1 away: 03 00, 02 00, 01 00, 00 00." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: The low byte comes first"><img src="media/slide-11.webp" width="560" height="315" alt="The low byte comes first The bytes F4 01 come over the wire. Turned around they are 01 F4. As 16 bits that is 0000 0001 1111 0100. The top bit is 0. 1 × 256 + 244 = 500. F4 01 is 500. The second byte counts the 256s." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: Below 0 the top bit is 1"><img src="media/slide-12.webp" width="560" height="315" alt="Below 0 the top bit is 1 The bytes D4 FE come over the wire. Turned around they are FE D4. As 16 bits that is 1111 1110 1101 0100. The top bit is 1. 254 × 256 + 212 = 65,236, and 65,236 − 65,536 = −300. D4 FE is −300. If the top bit is 1, take 65,536 away." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Who notices a mistake?"><img src="media/slide-13.webp" width="560" height="315" alt="Who notices a mistake? What went wrong, Counter, Sum, CRC-32. One bit flipped, no, yes, yes. Two bytes swapped, no, no, yes. A report got lost, yes, no, no." loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: Give your table away"><img src="media/slide-14.webp" width="560" height="315" alt="Give your table away Give one sheet to a team with the other report. Readers: choose Manual, then Readers’ test. Type their code word, press Open. Click what the player was doing, and press That’s it. Circle what was right on their sheet, in task 6. Writers: watch, and say nothing. QR code that opens padforge.org/education/labs/wire. padforge.org/education. /labs/wire." loading="lazy"></a></li>
+    <li><a href="slides/15.webp" data-slide aria-label="Open slide 15: What did your table not say?"><img src="media/slide-15.webp" width="560" height="315" alt="What did your table not say? Which end of the stick is up? Where does the D-pad start to count? What does it send when you let go? The first six bytes of two captured reports. Without a code word they are 07 80 FF 7F 80 08, and the left stick is down. With the code word willow they are 09 80 FF 00 00 00, and the left stick is up. Byte 2 reads FF in both." loading="lazy"></a></li>
+    <li><a href="slides/16.webp" data-slide aria-label="Open slide 16: Before you go"><img src="media/slide-16.webp" width="560" height="315" alt="Before you go 28 is A in one report and two other buttons in another. How can both be right?" loading="lazy"></a></li>
+    <li><a href="slides/17.webp" data-slide aria-label="Open slide 17: Credits"><img src="media/slide-17.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/education. Xbox is a trademark of Microsoft. PlayStation is a trademark of Sony Interactive Entertainment. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: The rules for controllers at a USB port, with the low byte first: USB Device Class Definition for HID 1.11, section 5.8. The rows on slide 8, the D-pad from 0 to 8, and the CRC-32 over Bluetooth: Linux, the driver for PlayStation controllers. The D-pad of an Xbox controller over Bluetooth, 1 to 8 clockwise from up: SDL, the driver for Xbox controllers. How a web page reads a controller: WebHID." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="E14" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-find-it">Day 1: Find it<span>45 min</span></a></li>
+      <li><a href="#p-day-2-hand-it-over">Day 2: Hand it over<span>45 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-without-a-controller">Without a controller</a></li>
+      <li class="sub"><a href="#p-with-padforge-on-a-windows-pc">With PadForge on a Windows PC</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Find which byte and which bits carry a control by changing one thing at a time.</li><li>Read buttons, positions and signed numbers from bytes, and write numbers as two bytes.</li><li>Tell which mistakes a counter, a sum and a CRC-32 notice, and which ones they miss.</li><li>Write a format so that somebody else can read a report with it.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Open the lab on a student device and hold A. Byte 5 lights up.</li><li>Decide which half types the code word willow. The answer key has both reports.</li><li>Choose Manual, then Readers’ test, and read five reports yourself with the key.</li><li>Print the sheet, front and back. <span class="nb">Day 1</span> needs the front and <span class="nb">task 3.</span></li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>report</dt><dd>One message from a controller. It says what every control is doing.</dd></div><div><dt>format</dt><dd>A table that says what each byte and each bit of a message means.</dd></div><div><dt>low byte first</dt><dd>The byte that counts the ones comes first. Also called little-endian.</dd></div><div><dt>two’s complement</dt><dd>The way computers write numbers below 0. Their top bit <span class="nb">is 1.</span></dd></div><div><dt>checksum</dt><dd>A number worked out from the bytes, so that a receiver notices mistakes.</dd></div><div><dt>CRC-32</dt><dd>A checksum of <span class="nb">32 bits</span> that also depends on the order of the bytes.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A controller sends a short message many times a second, whether anybody presses something or not. The message is called a report. The one in this lesson has <span class="nb">20 bytes,</span> and no byte says what it means. The meaning comes from a format: a table that the maker of the controller and the writer of the driver share.</p><p>You can find a format that nobody gave you. Change one thing and see what changes. With A down, byte 5 goes from 08 to 28. One bit turned to 1, so that bit <span class="nb">is A.</span></p><figure><div class="scroll broad"><img src="media/map.svg" width="600" height="208" alt="The twenty bytes of one report, in two rows of ten, with A held down. Byte 0 is a counter. Bytes 1 and 2 are the left stick, 3 and 4 the right stick. Byte 5 reads 28 and holds the D-pad with A, B, X and Y. Byte 6 holds eight more buttons, bytes 7 and 8 the triggers. Bytes 9 to 14 are the motion sensor, two bytes for each direction. Byte 15 is the battery. Bytes 16 to 19 are the checksum." loading="lazy"></div><figcaption>The report of the student sheet with A held down. Students see the bytes without the names.</figcaption></figure><p>Finding it is half of the work. The other half is to write it down for somebody who wasn’t there. On <span class="nb">day 2</span> another team reads five reports with nothing but the table. Where they fail, the table has to change.</p><p>Half of the class works on another report, which the lab makes from the code word willow. There A is in byte 13. So nobody can read the neighbors’ report without their table.</p><p>Students should know bits and hex. The lesson <a href="https://padforge.org/education/lessons/eight-switches/">Eight Switches, One Number</a> shows them. In a first college course on how computers work, the homework is the whole format: all 26 rows, under Name in the lab.</p>
+    </section>
+    <section id="p-day-1-find-it" aria-labelledby="p-day-1-find-it-h">
+      <h3 id="p-day-1-find-it-h">Day 1: Find it <span class="min">45 minutes</span></h3>
+      <h3><span>Engage</span> <span class="min">4 minutes</span></h3><p>Show <span class="nb">slide 2.</span></p><div class="say loud"><b>Ask</b><p>A controller sent these two characters. What do they mean?</p></div><div class="say"><b>Expect</b><p>Twenty-eight, <span class="nb">28 percent,</span> a code. Somebody who knows hex says 40. Write every guess on the board. Nobody can know yet.</p></div><div class="say loud"><b>Say</b><p>In ten minutes you will know what it means. In the other half of the room it will mean something else.</p></div><h3><span>Explore</span> <span class="min">15 minutes</span></h3><p>Show <span class="nb">slide 3.</span> Pairs open the lab, press A on the controller on the screen or on a real one, and hold it. One box lights up. Give them two minutes to press what they like.</p><p>Then divide the room. The left half leaves the code word empty. The right half types willow and presses Open.</p><ol><li>Pairs do <span class="nb">task 1.</span> One student presses, the other one writes the byte before and after. They swap after each row. The eight bits under the report show which bit turned, and the mark stays after they let go.</li><li>Then they let go of everything and look for the bytes that still change. They click one of them, and the line under the bits shows its last five seconds.</li></ol><div class="say"><b>Look for</b><p>Teams that press two things at once. Two changes come together, and nobody can say which is which.</p></div><div class="say"><b>Look for</b><p>Right on the <span class="nb">D-pad</span>. Two bits turn. Let them go around the <span class="nb">D-pad</span> and read only the digit that changes. It counts.</p></div><div class="say loud"><b>Ask</b><p>Why does a byte change when nobody touches the controller?</p></div><div class="say"><b>Expect</b><p>A clock, a counter, trembling. Leave the answer open until <span class="nb">day 2.</span></p></div><p>A team with a controller of its own can press Use a real controller. That works in Chrome and Edge on a computer. The rule is: only devices that are your own. Many open-source drivers began this way. Somebody pressed one button at a time and wrote down what changed.</p><h3><span>Explain</span> <span class="min">10 minutes</span></h3><p>Show <span class="nb">slide 4.</span> Let both halves say where they <span class="nb">found A.</span></p><div class="say loud"><b>Ask</b><p>Teams with willow, press the left bumper, then pull the left trigger. What does byte 5 read each time?</p></div><div class="say"><b>Expect</b><p>20 and 08. Both at once make 28. The other half saw 28 too, and there it <span class="nb">was A.</span></p></div><div class="say loud"><b>Say</b><p>The byte is the same. The format is different. Go back to your guesses on the board: 28 alone means nothing.</p></div><p>This happens with real controllers. For the <span class="nb">D-pad</span>, a PlayStation controller sends 8 when nobody presses it. An Xbox controller over Bluetooth sends 8 for up and left.</p><p>Show <span class="nb">slide 5.</span> One byte often holds several things. In the report without a code word, the <span class="nb">D-pad</span> has the four bits at the right of byte 5, and four buttons have the others. A program takes them apart with masks. 28 AND 0F leaves 8, so nobody presses the <span class="nb">D-pad</span>. 28 AND 20 doesn’t leave 0, so A is down.</p><div class="say loud"><b>Ask</b><p>What does the byte read with A and right on the <span class="nb">D-pad</span> down?</p></div><div class="say"><b>Expect</b><p>22. The first digit says A, the second one says right.</p></div><p>Write the format on the board: bits 0 to 3 are the <span class="nb">D-pad</span>, bit 4 is X, 5 is A, 6 is B, 7 is Y. Show <span class="nb">slides 6</span> and 7. Students show one to four fingers.</p><p>Show <span class="nb">slide 8.</span> These rows come from the open-source driver for PlayStation 5 controllers. Each one says where a thing is, what it is, how it is read, which values it can have, and what it belongs with.</p><h3><span>Elaborate</span> <span class="min">10 minutes</span></h3><p>Show <span class="nb">slide 9.</span> Pairs write <span class="nb">task 2,</span> one row for each control, and check three of them in the lab: A, the <span class="nb">D-pad</span> and left stick y. They choose Name, click the box and its bits, say the rest and press Check this row. For the <span class="nb">D-pad</span> they drag over its four bits.</p><div class="say"><b>Look for</b><p>A row such as “byte 2, left stick y, 0 to 255”. Leave it as it is. Its writers know which end is up. Tomorrow their readers won’t.</p></div><div class="say"><b>Look for</b><p>“0 to 7” for the <span class="nb">D-pad</span>. Ask: What does it send when you let go?</p></div><p>A team that writes its table in the lab can keep it. The table is part of the address, and Copy link copies it.</p><h3><span>Evaluate</span> <span class="min">4 minutes</span></h3><p>Students do <span class="nb">task 3</span> alone, on paper. The byte is 96: X, Y and left on the <span class="nb">D-pad</span>. Collect the sheets. Students who missed the <span class="nb">D-pad</span> see <span class="nb">slide 5</span> again at the start of <span class="nb">day 2.</span></p>
+    </section>
+    <section id="p-day-2-hand-it-over" aria-labelledby="p-day-2-hand-it-over-h">
+      <h3 id="p-day-2-hand-it-over-h">Day 2: Hand it over <span class="min">45 minutes</span></h3>
+      <h3><span>Engage</span> <span class="min">3 minutes</span></h3><p>Give the sheets back and show <span class="nb">slide 10.</span></p><div class="say loud"><b>Ask</b><p>What comes after <span class="nb">00 00?</span></p></div><div class="say"><b>Expect</b><p>00 00 again, or that it stops. Few students say FF FF. Don’t say what is right. The lab does that in a minute.</p></div><h3><span>Explore</span> <span class="min">7 minutes</span></h3><p>Pairs choose Number in the lab. The controller leans to its side, and two bytes say how far.</p><ol><li>They press One less until they are below 0. After 00 00 comes FF FF, and the number is −1.</li><li>They type 255 into the field and press One more. The first box starts again at 00, and the second one goes <span class="nb">to 01.</span></li><li>They pull the slider and watch. One box runs, the other one creeps.</li></ol><div class="say loud"><b>Ask</b><p>What is 1 in the second box worth?</p></div><div class="say"><b>Expect</b><p>256. The first box has to go around once before the second one moves by 1. Show the steps tells them if they are right.</p></div><h3><span>Explain</span> <span class="min">14 minutes</span></h3><p><strong>Two bytes, seven minutes.</strong> Show <span class="nb">slide 11.</span> The rules for controllers at a USB port say that the low byte comes first. So F4 01 is turned around: 1 × 256 + 244 = 500.</p><div class="say loud"><b>Ask</b><p>What do you get if you forget to turn it around?</p></div><div class="say"><b>Expect</b><p>244 × 256 + 1 = 62,465. Nothing in the bytes warns you. Only the format says which one comes first.</p></div><p>Show <span class="nb">slide 12.</span> Two bytes have 65,536 patterns, and half of them stand for numbers below 0. The top bit says which half it is. If it is 1, take 65,536 away. This way of writing is called two’s complement. Then students do <span class="nb">task 4.</span></p><div class="say"><b>Look for</b><p>02 BC for 700. Ask: Which of your two bytes counts the ones?</p></div><p><strong>Who notices a mistake, seven minutes.</strong> On <span class="nb">day 1</span> five bytes never stood still. One of them is a counter, and it goes up by 1 in every report. The other four are a checksum. The sender works it out from all bytes before it. The receiver does the same and compares.</p><p>Pairs choose Check in the lab and do <span class="nb">task 5.</span> They flip a bit, swap two bytes and lose a report. Then show <span class="nb">slide 13.</span></p><div class="say loud"><b>Ask</b><p>Why does the sum miss the swap?</p></div><div class="say"><b>Expect</b><p><span class="nb">10 + 20</span> is the same as <span class="nb">20 + 10.</span> A CRC-32 also depends on the order.</p></div><div class="say loud"><b>Say</b><p>PlayStation controllers put a CRC-32 into their reports over Bluetooth only. Over a cable there is none in the report, because USB checks its own packets.</p></div><h3><span>Elaborate</span> <span class="min">14 minutes</span></h3><p>Show <span class="nb">slide 14.</span> Every team gives one of its sheets to a team with the other report and takes one of theirs.</p><ol><li>The readers choose Manual in the lab, then Readers’ test. They put the code word of the sheet into the field, or leave it empty, and press Open.</li><li>The lab shows five captured reports, one after the other. For each one, the readers compare the bytes with the table, click on the controller what the player was doing, and press That’s it.</li><li>After the fifth report the lab says which ones were right. The readers circle those on the sheet they were given.</li></ol><div class="say loud"><b>Say</b><p>Writers, you may watch, but you may not help. Everything you want to say belongs in your table.</p></div><div class="say"><b>Look for</b><p>The third report. Byte 2 reads FF for both halves. In one report the stick is down, in the other it is up. A table that doesn’t say which end is up fails here.</p></div><p>Show <span class="nb">slide 15</span> when the first teams are through. The sheets go back. The writers look at what the readers missed and write the new row in <span class="nb">task 6.</span> If there is time, the readers get the sheet again and press Five more reports.</p><h3><span>Evaluate</span> <span class="min">5 minutes</span></h3><p>Show <span class="nb">slide 16.</span> Students do <span class="nb">task 7</span> alone and hand in the sheet. For another day there is a quiz of ten minutes with two forms. It needs a calculator.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>On <span class="nb">day 1,</span> partners share <span class="nb">task 2,</span> five rows each. On <span class="nb">day 2,</span> leave out Check and <span class="nb">task 5.</span> Both work as homework with the lab. Don’t cut the readers’ test.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“Byte 5 is the fifth byte.” The first one is byte 0, so byte 5 is the sixth.</li><li>They read the pair from left to right, and F4 01 becomes 62,465. Ask which byte counts the ones.</li><li>They take 65,536 away from every pair. Ask for the top bit first.</li><li>“The checksum repairs the report.” It says that something is wrong, and it doesn’t say where. The receiver throws the report away and waits for the next one.</li><li>“The readers were careless.” Ask which words in the table would have helped them.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Give students who learn English two sentence starters, to say before they write: “When I press ___, byte ___ goes from ___ to ___.” and “Our readers could not tell ___, so we wrote ___.”</p><p>Students with an IEP or a 504 plan can write five rows of the table while the partner writes the other five. They can use a calculator, and Decimal in the lab shows each byte as a number from 0 to 255. They can say their answers. Nobody has to hold two buttons at once. The lab works with the keyboard alone: Tab goes to a button of the controller, Space holds it down, and the arrow keys push a stick.</p><p>The Light button at the top gives dark type on a light ground. A screen reader reads the line over the boxes, which says which byte changed and how. The sheet is a Word file too, for larger type.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>How many reports in a row can get lost without the counter noticing? The answer is 256. The counter has one byte, so after 256 lost reports the next one has the number that the receiver expects. At 125 reports a second that is about <span class="nb">2 seconds</span> of silence, and a clock notices it.</p><p>Another one: type the code word maple and choose Number. Which byte comes first there? It is the high byte, and nothing in the report says so. The controller has to lean slowly. The box that runs is the low byte.</p>
+    </section>
+    <section id="p-without-a-controller" aria-labelledby="p-without-a-controller-h">
+      <h3 id="p-without-a-controller-h">Without a controller</h3>
+      <p>The whole lesson works without one. The controller in the lab sends the report on the sheet.</p><p>It also works without computers. The lab prints a key of two pages, the finished format and five reports, for any code word. The one for willow is at <a href="https://padforge.org/education/labs/wire/#do=manual&amp;key=1&amp;code=willow">padforge.org/education/labs/wire/</a> with #do=manual&amp;key=1&amp;code=willow at the end of the address. Fold the answers under, and teams read the five reports with the format. For another key, put another word in place of willow.</p>
+    </section>
+    <section id="p-with-padforge-on-a-windows-pc" aria-labelledby="p-with-padforge-on-a-windows-pc-h">
+      <h3 id="p-with-padforge-on-a-windows-pc-h">With PadForge on a Windows PC</h3>
+      <p>The lab shows the bytes. PadForge shows what a program makes of them. On the Devices page, choose a controller, press Test Inputs and open More. Every button is a circle with a number. Let students press A in both and say what stands between 28 and the circle. It is the format. The <a href="https://padforge.org/education/setup/">setup page</a> says what gets installed and who has to approve it.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 14-18, 75 minutes, about 45 of them on a screen. Counts as Computer science.</p>
+    <p class="ls-gets"><a href="E14-reading-the-wire-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="E14-reading-the-wire-home-guide.pdf" download aria-label="Home guide, PDF, 80 KB">PDF<span>80 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child finds out what the bytes of a controller mean and writes it down as a table. Then you read five messages with nothing but that table. You don’t need to know anything about computers. For this it helps that you don’t.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer, tablet or phone. A game controller helps, but the lab has one on the screen.</li><li>The student sheet, a pencil and a calculator. The answer key is for you. Use its tables for the report without a code word.</li><li>Your child should know bits and hex. The lesson <a href="https://padforge.org/education/lessons/eight-switches/">Eight Switches, One Number</a> shows them.</li></ul>
+    </section>
+    <section id="h-guess" aria-labelledby="h-guess-h">
+      <h3 id="h-guess-h">Guess <span class="min">5 minutes</span></h3>
+      <div class="say loud"><b>Ask</b><p>A controller sent two characters: 28. What do they mean?</p></div><div class="say"><b>Expect</b><p>Any guess is fine. Nobody can know yet. Write the guesses down.</p></div>
+    </section>
+    <section id="h-find-it" aria-labelledby="h-find-it-h">
+      <h3 id="h-find-it-h">Find it <span class="min">20 minutes</span></h3>
+      <ol><li>Open the lab and leave the code word empty. Your child presses A on the controller on the screen and holds it. One box goes from 08 to 28. So here 28 means that A is down.</li><li>Do <span class="nb">task 1.</span> Your child presses, and you write. Do one thing at a time.</li><li>Look at the eight small boxes under the report. They are the same byte, written with 1 and 0. The four at the right are the <span class="nb">D-pad</span>, the cross on the controller. The four at the left are Y, B, A <span class="nb">and X.</span></li><li>Your child does <span class="nb">task 3</span> alone.</li></ol>
+    </section>
+    <section id="h-write-it-down" aria-labelledby="h-write-it-down-h">
+      <h3 id="h-write-it-down-h">Write it down <span class="min">15 minutes</span></h3>
+      <p>Your child writes the table of <span class="nb">task 2</span> alone, ten rows. If a row leaves something out, say nothing. You will find out in the last part.</p><p>This is a good place to stop for the day.</p>
+    </section>
+    <section id="h-two-bytes-one-number" aria-labelledby="h-two-bytes-one-number-h">
+      <h3 id="h-two-bytes-one-number-h">Two bytes, one number <span class="min">15 minutes</span></h3>
+      <ol><li>Choose Number in the lab and press One less until you are <span class="nb">below 0.</span></li></ol><div class="say loud"><b>Ask</b><p>What comes after <span class="nb">00 00?</span></p></div><div class="say"><b>Expect</b><p>FF FF. Half of all patterns stand for numbers below 0, and −1 is the last one of them.</p></div><ol start="2"><li>In each box the first character counts 16s, the second one counts 1s, and A to F stand for 10 to 15. So F4 is 15 × 16 + 4 = 244.</li><li>The first box counts ones, and the second one counts 256s. So F4 01 is 1 × 256 + 244 = 500. If the second box starts with 8, 9 or a letter, take 65,536 away. Your child does <span class="nb">task 4.</span></li><li>Choose Check and do <span class="nb">task 5.</span> A counter finds a message that got lost. A checksum finds a message that arrived with a mistake.</li></ol>
+    </section>
+    <section id="h-be-the-reader" aria-labelledby="h-be-the-reader-h">
+      <h3 id="h-be-the-reader-h">Be the reader <span class="min">20 minutes</span></h3>
+      <ol><li>Choose Manual, then Readers’ test, and leave the code word empty. Now you read, and your child says nothing.</li><li>Compare each message with the table. Click on the controller what the player was doing, and press That’s it.</li><li>After the fifth one the lab says which were right. Circle them in <span class="nb">task 6.</span> Where you were wrong, your child writes the row again. Then press Five more reports.</li><li>Your child does <span class="nb">task 7</span> alone.</li></ol>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 11 to 13: Do <span class="nb">tasks 1</span> and 3, and write six rows in <span class="nb">task 2:</span> A, B, X, Y, the <span class="nb">D-pad</span> and left stick y. Read only the first three reports.</li><li>Age 18 and up: Type a code word that you make up, choose Name and write all 26 rows. The lab says what is right.</li><li>Two children: one leaves the code word empty, the other one types willow. Then each one reads with the other one’s table. The answer key has both.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Found the format of a controller’s messages by changing one thing at a time, wrote it down as a table, read signed numbers of two bytes, and tested the table on a reader. Keep the sheet with the row before and after.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>AP® Computer Science Principles</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>ABET CAC student outcomes</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>CS2023 (ACM, IEEE-CS, AAAI)</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw10"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw11"><span>Virginia</span></label>
+      <label><input type="radio" name="fw" id="fw12"><span>National Career Clusters Framework</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]),.ls-tables:has(#fw10:checked) [data-fw]:not([data-fw="10"]),.ls-tables:has(#fw11:checked) [data-fw]:not([data-fw="11"]),.ls-tables:has(#fw12:checked) [data-fw]:not([data-fw="12"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=8">MP7</a></td><td role="cell">Look for a pattern or structure and put it to use</td><td role="cell">Part</td><td role="cell">Students use place value in base 256 to join two bytes into one number, and see single buttons as single bits.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=8">MP8</a></td><td role="cell">Notice what repeats and turn it into a general rule</td><td role="cell">Part</td><td role="cell">Students press one control at a time, notice which byte answers each time, and write a table that holds for every report.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20G%20-%20Crosscutting%20Concepts%20FINAL%20edited%204.10.13.pdf#page=15">CCC Patterns <span class="nb">(9-12)</span></a></td><td role="cell">Back a claimed pattern with evidence that was observed</td><td role="cell">Full</td><td role="cell">Students name what a byte carries only after they press one control and see that byte change.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=19"><span class="nb">3A-CS-01</span></a></td><td role="cell">Explain how everyday devices hide the way they work inside</td><td role="cell">Part</td><td role="cell">Students uncover the bytes that a controller sends behind a button press. The part left out is explaining why a player never has to see them.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=21"><span class="nb">3A-DA-09</span></a></td><td role="cell">Change numbers, letters or pictures from one bit form to another</td><td role="cell">Full</td><td role="cell">Students turn bytes into buttons, stick positions and signed numbers, with masks and the low byte first, and write a number as two bytes again.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=71"><span class="nb">HS-DAT-DC-22</span></a></td><td role="cell">Write a table that names each field of a data set, its type, its allowed values and its links to other fields</td><td role="cell">Full</td><td role="cell">Students write a table with the place, name, type and allowed values of ten fields of a report, and the fields that belong together. Another team reads five reports with it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.1.d</a></td><td role="cell">Know the basic ideas behind technology, choose tools well and explore new ones with care</td><td role="cell">Part</td><td role="cell">Students learn what a controller really sends when a button is pressed, which is the part about how technology works.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.5.c</a></td><td role="cell">Take a problem apart, pull out what matters and describe how a complex system works</td><td role="cell">Full</td><td role="cell">Students press one control at a time, note which bits turn, and write a table that describes how the report works.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">AP® Computer Science Principles</h3>
+<p class="fine">Effective Fall 2023, in force for 2026-27</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">CRD-2.C</span></a></td><td role="cell">Name what goes into a program</td><td role="cell">Part</td><td role="cell">Students press one control at a time and name the byte that carries it to the computer. They cover the buttons and sticks of one device, and leave out events, sound and other kinds of input.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">DAT-1.A</span></a></td><td role="cell">Say how bits stand for numbers, letters, colors and measured values</td><td role="cell">Part</td><td role="cell">Students find out which bytes of a report are numbers, which are buttons and which is a counter. They explain why the same byte means two things in two formats. Letters and colors are left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">ABET CAC student outcomes</h3>
+<p class="fine">2026-2027</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-computing-programs-2026-2027/">CAC Criterion 3 (3)</a></td><td role="cell">Explain work clearly in professional settings</td><td role="cell">Part</td><td role="cell">Students write the format of a report so that another team can read it, and write a row again where that team failed. They practice one kind of technical writing.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">CS2023 (ACM, IEEE-CS, AAAI)</h3>
+<p class="fine">2023, body of knowledge</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">AR-IO</span></a></td><td role="cell">How a computer talks to its devices</td><td role="cell">Part</td><td role="cell">Students work out what one input device sends in each report. They do the part on input devices and leave out interrupts and buses.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf">AR-Representation</a></td><td role="cell">How a machine stores numbers, letters and records</td><td role="cell">Part</td><td role="cell">Students read numbers of one and two bytes, two’s complement, single bits and byte order in a report. They leave out floating point and text.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g9">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.DA.8</span></a></td><td role="cell">Translate between different ways to represent real things as data</td><td role="cell">Full</td><td role="cell">Students turn bytes into stick positions and button presses, and move between hexadecimal, bits and decimal numbers in both directions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g10">Florida: Computer Science</h3>
+<p class="fine">Florida’s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119910">SC.912.CO.2.10</a></td><td role="cell">Explore the parts of a data packet</td><td role="cell">Part</td><td role="cell">Students find the buttons, the sticks, the counter and the checksum in a controller’s report, and say which mistakes the last two notice. The part met is a device report, not a network packet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g11">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=9">§127.673(d)(6)(K)</a></td><td role="cell">Convert between data and its binary form, for numbers and for text in ASCII or Unicode</td><td role="cell">Part</td><td role="cell">Students turn pairs of bytes into numbers and a number into two bytes, by way of its 16 bits. The part met is number data.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=13">§127.394(d)(7)(A)</a></td><td role="cell">Understand binary numbers and how they relate to decimal numbers</td><td role="cell">Part</td><td role="cell">Students write pairs of bytes as 16 bits and as decimal numbers. The part met is the number system, not the design of logic circuits.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=12">§127.674(d)(5)(N)</a></td><td role="cell">Count, convert and calculate in decimal, binary, octal and hexadecimal</td><td role="cell">Part</td><td role="cell">Students convert between hexadecimal, binary and decimal, below 0 too, and count past FF. The part left out is octal and arithmetic inside the other systems.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g12">Virginia: Standards of Learning, Mathematics</h3>
+<p class="fine">2023, fully in force since 2024-25</p>      <table role="table" aria-labelledby="g12">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/standards-of-learning/2023-mathematics-sol">CM.DRS.1</a></td><td role="cell">Write data in different number systems and convert between them</td><td role="cell">Part</td><td role="cell">Students turn bytes in hexadecimal into bits and a decimal number, and write 700 as bits and as two bytes in hexadecimal. The part met is these three systems.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="12">
+      <h3 id="g13">National Career Clusters Framework</h3>
+<p class="fine">Modernized framework, October 2024</p>      <table role="table" aria-labelledby="g13">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://careertech.org/wp-content/uploads/2024/11/Guidebook_-National-Career-Clusters-Framework-1.pdf">Digital Technology: Software Solutions</a></td><td role="cell">Field of work: building software and keeping it running</td><td role="cell">Part</td><td role="cell">Students find out what each byte of a controller’s report means and write a format that somebody else can read, which is a small job of this field.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>The rules for controllers at a USB port, with the low byte first: <a href="https://www.usb.org/sites/default/files/hid1_11.pdf">USB Device Class Definition for HID 1.11</a>, section 5.8.</li><li>The rows on <span class="nb">slide 8,</span> the <span class="nb">D-pad</span> from 0 to 8, and the CRC-32 over Bluetooth: <a href="https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-playstation.c">Linux, the driver for PlayStation controllers</a>.</li><li>The <span class="nb">D-pad</span> of an Xbox controller over Bluetooth, 1 to 8 clockwise from up: <a href="https://raw.githubusercontent.com/libsdl-org/SDL/main/src/joystick/hidapi/SDL_hidapi_xboxone.c">SDL, the driver for Xbox controllers</a>.</li><li>How a web page reads a controller: <a href="https://wicg.github.io/webhid/">WebHID</a>.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>ISTE Standards © 2024 4.02, ISTE (International Society for Technology in Education), iste.org. All rights reserved.</p><p>ABET did not review these lessons.</p><p>Xbox and Windows are trademarks of Microsoft.</p><p>PlayStation is a trademark of Sony Interactive Entertainment.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

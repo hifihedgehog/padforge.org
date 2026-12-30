@@ -256,6 +256,13 @@ LOST = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found | PadForge</title>
+<script>
+/* Four large films have moved to the site's second address. */
+(function () {
+    var film = /^\\/assets\\/film\\/(padforge-(?:7\\.0|embedded)(?:-christmas)?\\.mp4)$/.exec(location.pathname);
+    if (film) location.replace("https://hifihedgehog.github.io/padforge-media/film/" + film[1]);
+})();
+</script>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a0e15">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 262" width="860" height="262" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Three browser windows. Test 1, the board without its card: the page can't be found. Test 2, with the card: the page asks what games should see. Test 3, with the controller: the page shows four buttons, and A is lit.</title>
+<rect x="6" y="44" width="268" height="208" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<line x1="6" y1="74" x2="274" y2="74" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="24" cy="59" r="4.5" fill="#5b687c" stroke="#5b687c" stroke-width="2.5"/>
+<circle cx="42" cy="59" r="4.5" fill="#5b687c" stroke="#5b687c" stroke-width="2.5"/>
+<circle cx="60" cy="59" r="4.5" fill="#5b687c" stroke="#5b687c" stroke-width="2.5"/>
+<rect x="296" y="44" width="268" height="208" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<line x1="296" y1="74" x2="564" y2="74" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="314" cy="59" r="4.5" fill="#5b687c" stroke="#5b687c" stroke-width="2.5"/>
+<circle cx="332" cy="59" r="4.5" fill="#5b687c" stroke="#5b687c" stroke-width="2.5"/>
+<circle cx="350" cy="59" r="4.5" fill="#5b687c" stroke="#5b687c" stroke-width="2.5"/>
+<rect x="312" y="140" width="74" height="74" rx="8" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="393" y="140" width="74" height="74" rx="8" fill="#0a0e15" stroke="#5b687c" stroke-width="2"/>
+<rect x="474" y="140" width="74" height="74" rx="8" fill="#0a0e15" stroke="#5b687c" stroke-width="2"/>
+<path d="M335 165H363C371 165 376 181 376 188C376 195 367 194 362 184H336C331 194 322 195 322 188C322 181 327 165 335 165Z" fill="none" stroke="#ff6b2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="336" cy="175" r="3.5" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="362" cy="175" r="3.5" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<path d="M416 165H444C452 165 457 181 457 188C457 195 448 194 443 184H417C412 194 403 195 403 188C403 181 408 165 416 165Z" fill="none" stroke="#eef2f7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="417" cy="175" r="3.5" fill="#eef2f7" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="443" cy="175" r="3.5" fill="#eef2f7" stroke="#eef2f7" stroke-width="2.5"/>
+<rect x="487" y="163" width="48" height="28" rx="4" fill="#0a0e15" stroke="#eef2f7" stroke-width="3"/>
+<line x1="498" y1="182" x2="524" y2="182" stroke="#eef2f7" stroke-width="3" stroke-linecap="round"/>
+<rect x="586" y="44" width="268" height="208" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<line x1="586" y1="74" x2="854" y2="74" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="604" cy="59" r="4.5" fill="#5b687c" stroke="#5b687c" stroke-width="2.5"/>
+<circle cx="622" cy="59" r="4.5" fill="#5b687c" stroke="#5b687c" stroke-width="2.5"/>
+<circle cx="640" cy="59" r="4.5" fill="#5b687c" stroke="#5b687c" stroke-width="2.5"/>
+<circle cx="720" cy="117" r="23" fill="#eef2f7" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="720" cy="117" r="20.5" fill="#0a0e15" stroke="#0a0e15" stroke-width="2.5"/>
+<circle cx="674" cy="163" r="23" fill="#eef2f7" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="674" cy="163" r="20.5" fill="#0a0e15" stroke="#0a0e15" stroke-width="2.5"/>
+<circle cx="766" cy="163" r="23" fill="#eef2f7" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="766" cy="163" r="20.5" fill="#0a0e15" stroke="#0a0e15" stroke-width="2.5"/>
+<circle cx="720" cy="209" r="23" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<text x="140" y="33.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1. Without the card</text>
+<text x="140" y="33.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1. Without the card</text>
+<text x="140" y="157.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">No page is found.</text>
+<text x="430" y="33.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">2. With the card</text>
+<text x="430" y="33.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">2. With the card</text>
+<text x="430" y="113.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">What should games see?</text>
+<text x="720" y="33.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">3. With the controller</text>
+<text x="720" y="33.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">3. With the controller</text>
+<text x="720" y="125.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">Y</text>
+<text x="674" y="171.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">X</text>
+<text x="766" y="171.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">B</text>
+<text x="720" y="217.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#160a03">A</text>
+</svg>

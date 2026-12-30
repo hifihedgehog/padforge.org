@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 224" width="860" height="224" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Two lines. Left: 21 to the power of 7 is the same as 5 to the power of 13, to the power of 7, and that is 5 to the power of 91. Right: 17 to the power of 13 is the same as 5 to the power of 7, to the power of 13, and that is 5 to the power of 91 as well.</title>
+<text x="8" y="70.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Left</text>
+<text x="8" y="70.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">Left</text>
+<text x="108" y="76.91" text-anchor="start" font-size="42" font-weight="700" xml:space="preserve" fill="#eef2f7">21</text>
+<text x="155.72" y="57.53" text-anchor="start" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">7</text>
+<text x="186.4" y="69.81" text-anchor="start" font-size="22" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">comes from</text>
+<text x="186.4" y="69.81" text-anchor="start" font-size="22" xml:space="preserve" fill="#eef2f7">comes from</text>
+<text x="315.32" y="76.91" text-anchor="start" font-size="42" xml:space="preserve" fill="#eef2f7">(</text>
+<text x="330.32" y="76.91" text-anchor="start" font-size="42" font-weight="700" xml:space="preserve" fill="#eef2f7">5</text>
+<text x="354.68" y="57.53" text-anchor="start" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">13</text>
+<text x="389.05" y="76.91" text-anchor="start" font-size="42" xml:space="preserve" fill="#eef2f7">)</text>
+<text x="405.05" y="57.65" text-anchor="start" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">7</text>
+<text x="435.73" y="76.91" text-anchor="start" font-size="42" xml:space="preserve" fill="#eef2f7">=</text>
+<text x="475.73" y="76.91" text-anchor="start" font-size="42" font-weight="700" xml:space="preserve" fill="#ff6b2c">5</text>
+<text x="500.09" y="57.53" text-anchor="start" font-size="30" font-weight="700" xml:space="preserve" fill="#ff6b2c">91</text>
+<text x="852" y="69.81" text-anchor="end" font-size="22" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">13 times 7 is 91</text>
+<text x="852" y="69.81" text-anchor="end" font-size="22" xml:space="preserve" fill="#eef2f7">13 times 7 is 91</text>
+<text x="8" y="178.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Right</text>
+<text x="8" y="178.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">Right</text>
+<text x="108" y="184.91" text-anchor="start" font-size="42" font-weight="700" xml:space="preserve" fill="#eef2f7">17</text>
+<text x="155.72" y="165.53" text-anchor="start" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">13</text>
+<text x="203.09" y="177.81" text-anchor="start" font-size="22" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">comes from</text>
+<text x="203.09" y="177.81" text-anchor="start" font-size="22" xml:space="preserve" fill="#eef2f7">comes from</text>
+<text x="332" y="184.91" text-anchor="start" font-size="42" xml:space="preserve" fill="#eef2f7">(</text>
+<text x="347" y="184.91" text-anchor="start" font-size="42" font-weight="700" xml:space="preserve" fill="#eef2f7">5</text>
+<text x="371.36" y="165.53" text-anchor="start" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">7</text>
+<text x="389.05" y="184.91" text-anchor="start" font-size="42" xml:space="preserve" fill="#eef2f7">)</text>
+<text x="405.05" y="165.65" text-anchor="start" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">13</text>
+<text x="452.42" y="184.91" text-anchor="start" font-size="42" xml:space="preserve" fill="#eef2f7">=</text>
+<text x="492.42" y="184.91" text-anchor="start" font-size="42" font-weight="700" xml:space="preserve" fill="#ff6b2c">5</text>
+<text x="516.77" y="165.53" text-anchor="start" font-size="30" font-weight="700" xml:space="preserve" fill="#ff6b2c">91</text>
+<text x="852" y="177.81" text-anchor="end" font-size="22" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">7 times 13 is 91</text>
+<text x="852" y="177.81" text-anchor="end" font-size="22" xml:space="preserve" fill="#eef2f7">7 times 13 is 91</text>
+</svg>

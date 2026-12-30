@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 256" width="480" height="256" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A graph of a turning rate over one second. It starts at 0, rises fast at first and then more slowly, and ends at 90 degrees per second.</title>
+<defs><clipPath id="p"><rect x="60" y="42" width="394" height="154"/></clipPath></defs>
+<line x1="64" y1="192" x2="450" y2="192" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="64" y1="162.8" x2="450" y2="162.8" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="64" y1="133.6" x2="450" y2="133.6" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="64" y1="104.4" x2="450" y2="104.4" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="64" y1="75.2" x2="450" y2="75.2" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="64" y1="46" x2="450" y2="46" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="64" y1="192" x2="450" y2="192" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="64" y1="192" x2="64" y2="197" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="160.5" y1="192" x2="160.5" y2="197" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="257" y1="192" x2="257" y2="197" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="353.5" y1="192" x2="353.5" y2="197" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="450" y1="192" x2="450" y2="197" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<path d="M64 192L66.41 190.36L68.83 188.74L71.24 187.12L73.65 185.51L76.06 183.92L78.47 182.33L80.89 180.75L83.3 179.19L85.71 177.63L88.12 176.09L90.54 174.55L92.95 173.03L95.36 171.51L97.78 170.01L100.19 168.52L102.6 167.03L105.01 165.56L107.43 164.1L109.84 162.65L112.25 161.2L114.66 159.77L117.08 158.35L119.49 156.94L121.9 155.54L124.31 154.15L126.72 152.76L129.14 151.39L131.55 150.03L133.96 148.68L136.38 147.34L138.79 146.02L141.2 144.7L143.61 143.39L146.02 142.09L148.44 140.8L150.85 139.52L153.26 138.25L155.68 137L158.09 135.75L160.5 134.51L162.91 133.29L165.32 132.07L167.74 130.86L170.15 129.67L172.56 128.48L174.97 127.31L177.39 126.14L179.8 124.99L182.21 123.84L184.62 122.71L187.04 121.58L189.45 120.47L191.86 119.37L194.28 118.27L196.69 117.19L199.1 116.12L201.51 115.05L203.92 114L206.34 112.96L208.75 111.93L211.16 110.91L213.58 109.9L215.99 108.89L218.4 107.9L220.81 106.92L223.22 105.95L225.64 104.99L228.05 104.04L230.46 103.1L232.88 102.18L235.29 101.26L237.7 100.35L240.11 99.45L242.53 98.56L244.94 97.68L247.35 96.82L249.76 95.96L252.17 95.11L254.59 94.28L257 93.45L259.41 92.63L261.82 91.83L264.24 91.03L266.65 90.25L269.06 89.47L271.48 88.71L273.89 87.95L276.3 87.21L278.71 86.47L281.12 85.75L283.54 85.04L285.95 84.33L288.36 83.64L290.77 82.96L293.19 82.29L295.6 81.62L298.01 80.97L300.43 80.33L302.84 79.7L305.25 79.08L307.66 78.47L310.07 77.87L312.49 77.28L314.9 76.7L317.31 76.13L319.73 75.57L322.14 75.02L324.55 74.48L326.96 73.95L329.38 73.43L331.79 72.92L334.2 72.43L336.61 71.94L339.03 71.46L341.44 70.99L343.85 70.54L346.26 70.09L348.68 69.65L351.09 69.23L353.5 68.81L355.91 68.41L358.32 68.01L360.74 67.63L363.15 67.25L365.56 66.89L367.97 66.53L370.39 66.19L372.8 65.86L375.21 65.53L377.62 65.22L380.04 64.92L382.45 64.62L384.86 64.34L387.28 64.07L389.69 63.81L392.1 63.56L394.51 63.32L396.93 63.08L399.34 62.86L401.75 62.65L404.16 62.45L406.57 62.26L408.99 62.08L411.4 61.91L413.81 61.75L416.22 61.61L418.64 61.47L421.05 61.34L423.46 61.22L425.88 61.11L428.29 61.02L430.7 60.93L433.11 60.85L435.53 60.78L437.94 60.73L440.35 60.68L442.76 60.65L445.18 60.62L447.59 60.61L450 60.6" fill="none" stroke="#ff6b2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="450" cy="60.6" r="9" fill="#0a0e15"/>
+<circle cx="450" cy="60.6" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<text x="64" y="218.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">0.00</text>
+<text x="160.5" y="218.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">0.25</text>
+<text x="257" y="218.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">0.50</text>
+<text x="353.5" y="218.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">0.75</text>
+<text x="450" y="218.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">1.00</text>
+<text x="54" y="199.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="54" y="169.9" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">20</text>
+<text x="54" y="140.7" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">40</text>
+<text x="54" y="111.5" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">60</text>
+<text x="54" y="82.3" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">80</text>
+<text x="54" y="53.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">100</text>
+<text x="257" y="244.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Time in seconds</text>
+<text x="54" y="31.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">Rate in degrees per second</text>
+</svg>

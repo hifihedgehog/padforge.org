@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 377.18" width="420" height="377.18" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Three circles of light that overlap on a wall: red, green and blue. Where red and green meet it is yellow, where red and blue meet it is magenta, where green and blue meet it is cyan. In the middle, where all three meet, it is white.</title>
+<path d="M84 130a126 126 0 1 0 252 0a126 126 0 1 0 -252 0Z" fill="#ff0000" stroke="none"/>
+<path d="M16.35 247.18a126 126 0 1 0 252 0a126 126 0 1 0 -252 0Z" fill="#00ff00" stroke="none"/>
+<path d="M151.65 247.18a126 126 0 1 0 252 0a126 126 0 1 0 -252 0Z" fill="#0000ff" stroke="none"/>
+<path d="M84.12 135.44A126 126 0 0 1 268.23 241.74A126 126 0 0 1 84.12 135.44Z" fill="#ffff00" stroke="none"/>
+<path d="M210 353.48A126 126 0 0 1 210 140.88A126 126 0 0 1 210 353.48Z" fill="#00ffff" stroke="none"/>
+<path d="M151.77 241.74A126 126 0 0 1 335.88 135.44A126 126 0 0 1 151.77 241.74Z" fill="#ff00ff" stroke="none"/>
+<path d="M268.23 241.74A126 126 0 0 0 210 140.88A126 126 0 0 0 151.77 241.74A126 126 0 0 0 268.23 241.74Z" fill="#ffffff" stroke="none"/>
+<path d="M84 130a126 126 0 1 0 252 0a126 126 0 1 0 -252 0Z" fill="none" stroke="#eef2f7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16.35 247.18a126 126 0 1 0 252 0a126 126 0 1 0 -252 0Z" fill="none" stroke="#eef2f7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M151.65 247.18a126 126 0 1 0 252 0a126 126 0 1 0 -252 0Z" fill="none" stroke="#eef2f7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="210" y="77.8" text-anchor="middle" font-size="18" font-weight="700" fill="#0a0e15" class="on">Red</text>
+<text x="91.61" y="282.86" text-anchor="middle" font-size="18" font-weight="700" fill="#0a0e15" class="on">Green</text>
+<text x="328.39" y="282.87" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff" class="on">Blue</text>
+<text x="131.52" y="168.85" text-anchor="middle" font-size="17" font-weight="700" fill="#0a0e15" class="on">Yellow</text>
+<text x="210" y="305.13" text-anchor="middle" font-size="18" font-weight="700" fill="#0a0e15" class="on">Cyan</text>
+<text x="288.48" y="168.85" text-anchor="middle" font-size="17" font-weight="700" fill="#0a0e15" class="on">Magenta</text>
+<text x="210" y="214.51" text-anchor="middle" font-size="18" font-weight="700" fill="#0a0e15" class="on">White</text>
+</svg>

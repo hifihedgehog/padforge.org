@@ -73,10 +73,21 @@
 
 </div>
 
+<div class="pf-index" markdown>
+
+## At school
+
+- **[PadForge in a classroom](classroom.md)**
+  What PadForge adds to the free lessons, one PC or thirty, and the list for the IT team.
+- **[Lessons and labs](https://padforge.org/education/)**
+  Free lessons in math, science and computer science with a game controller.
+
+</div>
+
 Every guide assumes an installed PadForge, and most assume a connected device.
 Remote Link also needs PadForge on the other PC. Remote Play needs only a browser
 on the other device.
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.1.*

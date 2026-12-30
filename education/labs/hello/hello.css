@@ -1,0 +1,122 @@
+/* The introduction lab: 18 bytes in their places, what a PC writes down, and the door with eight arrivals. */
+
+.body { flex: 1; display: flex; flex-direction: column; min-height: 0; min-width: 0; gap: 12px; padding: 12px 14px 14px; }
+.box { border-radius: 14px; background: var(--band); box-shadow: inset 0 0 0 1px var(--line-soft); }
+.panel > legend, .panel .head { font: 600 16px/1.3 var(--font-display); color: var(--text-1); }
+.panel .field-row { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); align-items: center; gap: 8px; min-height: 38px; font-size: 14.5px; color: var(--text-2); }
+.panel .field-row .field { width: 100%; text-align: left; font-weight: 600; font-size: 14.5px; }
+
+/* ---- the question of the PC ---- */
+
+.asks { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 9px 14px; font-size: 15px; color: var(--text-2); }
+.asks b { color: var(--text-1); font-weight: 600; }
+.asks code { font: 600 15px var(--mono); color: var(--cold-text); white-space: nowrap; }
+
+/* ---- 18 places ---- */
+
+.hello { flex: none; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 9px 6px; border: 0; min-width: 0; }
+.place { position: relative; grid-column: span var(--size); display: flex; flex-direction: column; min-width: 0; cursor: pointer; }
+.place[data-at="8"] { grid-column: 1 / span 2; }
+.place > input[type="radio"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.cells { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.cells b, .cells i { display: grid; place-items: center; border-radius: 10px; background: var(--raised); color: var(--text-1); font: 600 21px/1 var(--mono); height: 46px; }
+.cells i { height: 27px; margin-top: 4px; font-size: 16px; font-style: normal; color: var(--text-2); background: var(--band); box-shadow: inset 0 0 0 1px var(--line); }
+.cells div { min-width: 0; }
+.cells .none { color: var(--text-3); }
+.cells .land { animation: land .32s var(--ease) both; animation-delay: calc(var(--i) * 42ms); }
+@keyframes land { from { opacity: 0; transform: translateX(26px); } }
+.place .name { margin-top: 5px; font-size: 13px; line-height: 1.2; font-weight: 600; text-align: center; color: var(--text-2); }
+.place[data-size="2"] .name { border-top: 2.5px solid var(--line); padding-top: 3px; margin-inline: 4px; }
+.place:hover b { background: var(--lift); }
+.place:has(input:checked) b { background: var(--ember); color: var(--ember-ink); }
+.place:has(input:checked) .name { color: var(--text-1); border-color: var(--ember); }
+.place:has(input[type="radio"]:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 10px; }
+.cells .diff { box-shadow: inset 0 0 0 2.5px var(--cold); color: var(--text-1); }
+.place:has(input:checked) b.diff { box-shadow: inset 0 0 0 2.5px var(--text-1); }
+
+.cells input { width: 100%; height: 42px; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text-1); font: 600 20px/1 var(--mono); text-align: center; text-transform: uppercase; }
+.cells input:hover { border-color: var(--text-3); }
+.cells input:focus { border-color: var(--focus); outline: 2px solid var(--focus); outline-offset: 1px; }
+.cells input.changed { border-color: var(--ember); box-shadow: inset 0 0 0 1px var(--ember); }
+.cells input[aria-invalid] { border-style: dashed; border-color: var(--ember); color: var(--ember-text); }
+
+/* ---- what a place means ---- */
+
+.means { flex: 1; min-height: 148px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 22px; padding: 12px 20px; }
+.means .num { font: 700 50px/1 var(--mono); letter-spacing: -.02em; color: var(--cold-text); }
+.means h3 { font-size: 18px; margin-bottom: 3px; }
+.means p { font-size: 16px; line-height: 1.4; color: var(--text-sub); }
+.means p.sum { margin-top: 4px; font: 500 15px/1.4 var(--mono); color: var(--text-2); }
+.means form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.means form .field { width: 5.2em; min-height: 38px; font: 600 20px/1 var(--mono); text-align: center; text-transform: uppercase; }
+.means form button { min-height: 38px; padding-inline: 16px; }
+.means.idle { display: grid; place-items: center; grid-template-columns: minmax(0, 1fr); text-align: center; color: var(--text-2); }
+
+/* ---- the shelf ---- */
+
+.shelf { border: 0; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.shelf label { position: relative; display: flex; align-items: center; min-height: 41px; padding: 4px 22px 4px 11px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; line-height: 1.2; font-weight: 600; color: var(--text-2); cursor: pointer; }
+.shelf label:hover { background: var(--raised); color: var(--text-1); }
+.shelf input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.shelf label:has(input:checked) { box-shadow: inset 0 0 0 2px var(--ember); color: var(--text-1); }
+.shelf label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.shelf .tick { position: absolute; right: 9px; top: 50%; width: 8px; height: 8px; min-height: 0; margin-top: -4px; border-radius: 50%; background: var(--good); box-shadow: none; }
+.shelf .tick::before { content: none; }
+
+/* ---- what the PC writes down ---- */
+
+.book { flex: 1; min-height: 210px; padding: 13px 20px; display: flex; flex-direction: column; }
+.book h3 { font-size: 17px; margin-bottom: 8px; }
+.book dl { margin: 0; display: grid; grid-template-columns: 8.4em minmax(0, 1fr); gap: 7px 14px; font-size: 16px; line-height: 1.35; }
+.book dt { color: var(--text-2); }
+.book dd { margin: 0; color: var(--text-1); font-weight: 600; overflow-wrap: anywhere; }
+.book dd code { font: 600 15px var(--mono); color: var(--cold-text); }
+.book dd .quiet { font-weight: 400; }
+.book .no { display: grid; gap: 8px; align-content: center; flex: 1; font-size: 16px; line-height: 1.4; }
+.book .no b { font: 700 25px/1.2 var(--font-display); color: var(--ember-text); }
+.answer { display: grid; gap: 0; border: 0; min-width: 0; }
+.answer legend { font: 600 16px/1.3 var(--font-display); color: var(--text-1); margin-bottom: 3px; }
+.answer label { display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 15px; color: var(--text-sub); cursor: pointer; }
+.answer input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--ember); }
+
+/* ---- the door ---- */
+
+.ways { flex: none; }
+.ways .choice-row span { padding-block: 8px; font-size: 15px; }
+.arrive { flex: 1; min-height: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; }
+.arrive li { display: flex; flex-direction: column; align-items: center; min-width: 0; min-height: 0; padding: 8px 8px 7px; border-radius: 14px; background: var(--band); box-shadow: inset 0 0 0 1px var(--line); text-align: center; }
+.arrive svg { flex: none; width: 64px; height: 44px; color: var(--text-1); }
+.arrive h3 { margin-top: 3px; min-height: 2.4em; display: grid; align-items: center; font: 600 14.5px/1.2 var(--font); letter-spacing: 0; }
+.arrive .says { font-size: 13px; line-height: 1.35; color: var(--text-2); }
+.arrive .says code { font: 600 13px var(--mono); color: var(--cold-text); }
+.dots { display: flex; gap: 3.5px; margin: 6px 0 4px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--text-3); }
+.dots i.in { background: var(--good); box-shadow: none; }
+.arrive .false .dots i.in { background: var(--ember); }
+.arrive .why { flex: 1; display: grid; align-items: center; font-size: 13px; line-height: 1.3; color: var(--text-sub); }
+.arrive .why button { min-height: 32px; padding: 0 12px; font-size: 13px; }
+.arrive .false { box-shadow: inset 0 0 0 1.5px var(--text-3); }
+.arrive .false h3 { color: var(--ember-text); }
+
+.readings :is(th, td):first-child { text-align: left; }
+
+@media (max-width: 779px) {
+    .body { padding: 10px; }
+    .hello { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .place[data-at="4"], .place[data-at="14"] { grid-column: 1 / span 1; }
+    .means { grid-template-columns: minmax(0, 1fr); flex: none; padding: 14px 16px; min-height: 210px; align-content: center; }
+    .means .num { font-size: 42px; }
+    .book { flex: none; }
+    .book dl { grid-template-columns: 6.4em minmax(0, 1fr); font-size: 15px; }
+    .arrive { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+}
+@media (min-width: 1700px) {
+    .cells b { height: 84px; font-size: 38px; } .cells i { height: 48px; font-size: 27px; } .cells input { height: 78px; font-size: 36px; } .place .name { font-size: 17px; } .asks, .asks code { font-size: 21px; }
+    .means h3 { font-size: 30px; } .means p { font-size: 26px; } .means p.sum { font-size: 25px; } .means .num { font-size: 120px; } .means { gap: 6px 44px; padding-inline: 36px; } .means form .field { font-size: 32px; min-height: 56px; } .means form button { font-size: 20px; min-height: 52px; padding-inline: 24px; }
+    .book { padding: 26px 34px; } .book h3 { font-size: 29px; margin-bottom: 18px; } .book dl { font-size: 27px; gap: 20px 24px; } .book .no { font-size: 26px; gap: 14px; } .book .no b { font-size: 46px; } .book .no .quiet { font-size: 22px; } .book dd code { font-size: 25px; }
+    .shelf label { min-height: 58px; font-size: 16.5px; } .answer label { font-size: 17px; min-height: 40px; } .panel .field-row { min-height: 46px; font-size: 16.5px; }
+    .ways .choice-row span { font-size: 21px; padding-block: 12px; } .arrive li { padding: 18px 14px; } .arrive svg { width: 160px; height: 110px; } .arrive h3 { font-size: 23px; margin-top: 10px; } .arrive .says, .arrive .says code, .arrive .why { font-size: 20px; } .dots { gap: 6px; margin: 12px 0 8px; } .dots i { width: 17px; height: 17px; } .arrive .why button { font-size: 19px; min-height: 46px; padding-inline: 20px; }
+}
+@media (forced-colors: active) { .place:has(input:checked) b, .shelf label:has(input:checked) { outline: 3px solid Highlight; } .dots i.in { background: Highlight; } }
+
+.about ul + p { margin-top: 14px; }

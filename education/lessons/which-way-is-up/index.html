@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which Way Is Up? | PadForge Education</title>
+<meta name="description" content="A motion sensor at rest reads 1 g. How that 1 g splits says which way it leans. A free lesson for grades 9-12: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/which-way-is-up/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/which-way-is-up/">
+<meta property="og:title" content="Which Way Is Up?">
+<meta property="og:description" content="A motion sensor at rest reads 1 g. How that 1 g splits says which way it leans. A free lesson for grades 9-12: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/which-way-is-up/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A controller lies on a steep board. A glowing arrow points straight down from it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Which Way Is Up?",
+ "description": "A motion sensor at rest reads 1 g. How that 1 g splits says which way it leans.",
+ "url": "https://padforge.org/education/lessons/which-way-is-up/",
+ "image": "https://padforge.org/education/lessons/which-way-is-up/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 9-12",
+ "about": [
+  "Physics",
+  "Math"
+ ],
+ "timeRequired": "PT50M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A controller lies on a steep board. A glowing arrow points straight down from it." fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">Which Way Is Up?</h1>
+    <div class="ls-go">
+      <p class="t-lede">A motion sensor at rest reads <span class="nb">1 g.</span> How that <span class="nb">1 g</span> splits says which way it leans.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/tilt/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="E11-which-way-is-up.zip" data-files="E11-which-way-is-up-slides.pptx E11-which-way-is-up-slides.pdf E11-which-way-is-up-lesson-plan.docx E11-which-way-is-up-lesson-plan.pdf E11-which-way-is-up-student-sheet.docx E11-which-way-is-up-student-sheet.pdf E11-which-way-is-up-quiz.docx E11-which-way-is-up-quiz.pdf E11-which-way-is-up-answer-keys.docx E11-which-way-is-up-answer-keys.pdf E11-which-way-is-up-home-guide.docx E11-which-way-is-up-home-guide.pdf">Get everything<span class="ls-size">1.5 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>9-12</dd></div>
+    <div><dt>Subject</dt><dd>Physics, Math</dd></div>
+    <div><dt>Time</dt><dd>50 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer, tablet or phone with a browser for every two students</li><li>The student sheet, one for each student</li><li>A calculator with sine and tangent for every two students, set to degrees</li><li>If you have one, a DualSense, DualShock 4, Switch Pro or phone, a few books and a ruler</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Students lean a controller on a stack of books and find its angle in two ways, with a ruler and the sine, and with the two numbers of its motion sensor and the tangent. The two answers come out almost two degrees apart. Then they find out which one is wrong, and by how much.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="E11-which-way-is-up-slides.pptx" download aria-label="Slides, PowerPoint, 0.2 MB">PowerPoint<span>0.2 MB</span></a><a href="E11-which-way-is-up-slides.pdf" download aria-label="Slides, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="E11-which-way-is-up-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="E11-which-way-is-up-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="E11-which-way-is-up-student-sheet.docx" download aria-label="Student sheet, Word, 61 KB">Word<span>61 KB</span></a><a href="E11-which-way-is-up-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="E11-which-way-is-up-quiz.docx" download aria-label="Quiz, Word, 82 KB">Word<span>82 KB</span></a><a href="E11-which-way-is-up-quiz.pdf" download aria-label="Quiz, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="E11-which-way-is-up-answer-keys.docx" download aria-label="Answer keys, Word, 78 KB">Word<span>78 KB</span></a><a href="E11-which-way-is-up-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="E11-which-way-is-up-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="E11-which-way-is-up-home-guide.pdf" download aria-label="Home guide, PDF, 82 KB">PDF<span>82 KB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="E11-which-way-is-up-student-sheet.docx" download aria-label="Student sheet, Word, 61 KB">Word<span>61 KB</span></a><a href="E11-which-way-is-up-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="E11-which-way-is-up-answer-keys.docx" download aria-label="Answer keys, Word, 78 KB">Word<span>78 KB</span></a><a href="E11-which-way-is-up-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="E11-which-way-is-up-quiz.docx" download aria-label="Quiz, Word, 82 KB">Word<span>82 KB</span></a><a href="E11-which-way-is-up-quiz.pdf" download aria-label="Quiz, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="E11-which-way-is-up-home.zip" data-files="E11-which-way-is-up-student-sheet.docx E11-which-way-is-up-student-sheet.pdf E11-which-way-is-up-quiz.docx E11-which-way-is-up-quiz.pdf E11-which-way-is-up-answer-keys.docx E11-which-way-is-up-answer-keys.pdf E11-which-way-is-up-home-guide.docx E11-which-way-is-up-home-guide.pdf" aria-label="Everything for home, ZIP, 0.8 MB">ZIP<span>0.8 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: Which Way Is Up?"><img src="media/slide-01.webp" width="560" height="315" alt="Which Way Is Up? A controller lies on a steep board. A glowing arrow points straight down from it. A motion sensor at rest reads 1 g. How that 1 g splits says which way it leans." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: What does a sensor read when nothing moves?"><img src="media/slide-02.webp" width="560" height="315" alt="What does a sensor read when nothing moves? A controller lies still on the table. Zero, less than 1 g, exactly 1 g, or more?" loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: One sensor, two directions"><img src="media/slide-03.webp" width="560" height="315" alt="One sensor, two directions Along points up the board. Across points straight out of the board. Total is the two together. All three are in g. A controller lies on a board whose far end rests on books. Two arrows start in its middle. The arrow along runs up the board. The arrow across points straight out of the board." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: Your turn"><img src="media/slide-04.webp" width="560" height="315" alt="Your turn Open the lab. Drag the ring and lift the board for three minutes. Task 1: lay the board flat and write down . the total. Task 2: set the books to 0, 30, 60 and 80 mm. Press Save each time. Copy all three decimals from Saved readings. QR code that opens padforge.org/education/labs/tilt. padforge.org/education. /labs/tilt." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: You lift the board higher. What does the total do?"><img src="media/slide-05.webp" width="560" height="315" alt="You lift the board higher. What does the total do? It grows. It shrinks. It stays close to 1 g. It drops to 0." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: You lift the board higher. What does the total do?"><img src="media/slide-06.webp" width="560" height="315" alt="You lift the board higher. What does the total do? It grows. It shrinks. It stays close to 1 g  ✓. It drops to 0. Flat or steep, the push has to hold it up." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: A push holds it up"><img src="media/slide-07.webp" width="560" height="315" alt="A push holds it up The table pushes up. Without it the controller would fall. The sensor measures that push. It can’t feel gravity itself. The push is as large as the weight, so it reads 1 g. A controller lies on a table. An arrow points up from its middle: the push of the table, 1 g. An arrow of the same length points down: gravity, 1 g." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: And while it falls?"><img src="media/slide-08.webp" width="560" height="315" alt="And while it falls? Nothing holds it up now. What does the sensor read?" loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: In the air it reads 0"><img src="media/slide-09.webp" width="560" height="315" alt="In the air it reads 0 A graph of what the sensor reads. Until it is let go it reads 1 g. In the air it reads 0 for 0.32 seconds. On the cushion it reads 6 g for a moment, and then 1 g again. Half a meter takes 0.32 seconds. Then the cushion stops it, and the sensor reads 6 g." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: Two triangles, one angle"><img src="media/slide-10.webp" width="560" height="315" alt="Two triangles, one angle On the left a controller lies on a board that leans on books. The board is 160 mm long and its far end is 60 mm high, which makes a right triangle with the angle theta at the foot of the board. On the right the push on the sensor, drawn larger: 1 g straight up is the long side of a right triangle, its legs are across and along, and the angle between the push and across is theta too. The board turned by θ, so across turned by θ too. The push still points straight up." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: 60 mm of books, two ways"><img src="media/slide-11.webp" width="560" height="315" alt="60 mm of books, two ways From the books. sin θ = 60 ÷ 160. sin θ = 0.375. θ = 22.0°. From the sensor. tan θ = 0.406 ÷ 0.927. tan θ = 0.438. θ = 23.7°." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: Words for today"><img src="media/slide-12.webp" width="560" height="315" alt="Words for today g. The unit of the push. 1 g just holds a thing up against its weight. along. The part of the push that points up the slope. across. The part of the push that points straight out of the slope. inverse sine and tangent. They turn a sine or a tangent back into its angle." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: How far apart are the two ways?"><img src="media/slide-13.webp" width="560" height="315" alt="How far apart are the two ways? Books, From the books, From the sensor, Apart. 30 mm, 10.8°, 12.6°, 1.8°. 60 mm, 22.0°, 23.7°, 1.7°. 80 mm, 30.0°, 31.5°, 1.5°." loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: The same error every time"><img src="media/slide-14.webp" width="560" height="315" alt="The same error every time Books, Along should read, Along reads, Too much. 0 mm, 0.000, 0.031, 0.031. 30 mm, 0.188, 0.219, 0.031. 60 mm, 0.375, 0.406, 0.031. 80 mm, 0.500, 0.531, 0.031." loading="lazy"></a></li>
+    <li><a href="slides/15.webp" data-slide aria-label="Open slide 15: Before you go"><img src="media/slide-15.webp" width="560" height="315" alt="Before you go A sensor reads 0.60 g along and 0.80 g across. How steep is the board? Could the controller be lying still?" loading="lazy"></a></li>
+    <li><a href="slides/16.webp" data-slide aria-label="Open slide 16: Credits"><img src="media/slide-16.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/education. DualSense and DualShock are trademarks of Sony Interactive Entertainment. Nintendo Switch is a trademark of Nintendo. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: An accelerometer reads 1 g upward at rest and 0 in free fall: Penn State, The accelerometer. The angle from two axes stays precise when the sensor stands nearly upright, the angle from one axis doesn’t: STMicroelectronics, Design tip DT0140. Before it is calibrated, the sensor in Switch controllers may be wrong by 0.04 g, which is 2.3 degrees: STMicroelectronics, LSM6DS3, and which controllers have it. Phones report the push with different signs, so the lab asks which way is up: W3C, Device Orientation and Motion." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="E11" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-engage">Engage<span>5 min</span></a></li>
+      <li><a href="#p-explore">Explore<span>15 min</span></a></li>
+      <li><a href="#p-explain">Explain<span>15 min</span></a></li>
+      <li><a href="#p-elaborate">Elaborate<span>8 min</span></a></li>
+      <li><a href="#p-evaluate">Evaluate<span>5 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-without-a-controller">Without a controller</a></li>
+      <li class="sub"><a href="#p-with-padforge-on-a-windows-pc">With PadForge on a Windows PC</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Say what a motion sensor measures at rest and in free fall, and why.</li><li>Find the angle of a slope from its height and length with the inverse sine.</li><li>Split <span class="nb">1 g</span> into its parts on a slope, and find the angle with the inverse tangent.</li><li>Compare two measurements of one angle and find the error of a sensor.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Open the lab on one student device. Drag the ring and watch the arrows follow the board.</li><li>Do <span class="nb">tasks 1</span> and 2 once with the controller on the screen. That takes five minutes.</li><li>Open the lab on your own computer too, and choose Fall. You show it in Explain.</li><li>Print the sheet. It is one page, front and back.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>accelerometer</dt><dd>The sensor that measures the push on it.</dd></div><div><dt>g</dt><dd>The unit of that push. <span class="nb">1 g</span> just holds a thing up against its weight.</dd></div><div><dt>along</dt><dd>The part of the push that points up the slope.</dd></div><div><dt>across</dt><dd>The part of the push that points straight out of the slope.</dd></div><div><dt>inverse sine</dt><dd>It turns a sine back into its angle. The inverse tangent does so for a tangent.</dd></div><div><dt>calibrate</dt><dd>To find the error of a sensor and take it away.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A phone can tell which way is up, and so can many game controllers. Inside is an accelerometer. It measures the push on it. On a table that is the push of the table, as large as the controller’s own weight. So the sensor reads <span class="nb">1 g,</span> straight up, although nothing moves. In free fall nothing pushes, and it reads 0, although gravity pulls all the way down.</p><figure><img src="media/rest.svg" width="460" height="372" alt="A controller lies on a table. An arrow points up from its middle: the push of the table, 1 g. An arrow of the same length points down: gravity, 1 g." loading="lazy"><figcaption>The table pushes up with <span class="nb">1 g.</span> The sensor measures that push. It can’t feel gravity itself.</figcaption></figure><p>Now lean the controller on a stack of books. The push still points straight up, and it is still <span class="nb">1 g.</span> But the sensor leans with the controller, and it measures the push in two parts, one along the board and one across it. They are the legs of a right triangle, and the long side is always <span class="nb">1 g.</span> The steeper the board, the more of the <span class="nb">1 g</span> is along. So the two numbers tell the angle.</p><p>Students find that angle twice, with a ruler and with the sensor. The answers come out one to three degrees apart, and <span class="nb">task 4</span> shows where the error is.</p><p>A motion sensor has a second part, the gyroscope. It measures turning and reads 0 at rest. This lesson leaves it out.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">You teach</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Geometry</td><td><span class="nb">Tasks 1,</span> 2, 3 and 5. The two triangles are the center of the lesson.</td></tr><tr><td>Physics</td><td>All tasks. Across is the normal force and along is friction, each divided by the mass. On a flat table and in a fall, the push is the apparent weight.</td></tr><tr><td>Precalculus</td><td>All tasks and the two questions under Stretch. The push is a vector, along and across are its components.</td></tr></tbody></table></div>
+    </section>
+    <section id="p-engage" aria-labelledby="p-engage-h">
+      <h3 id="p-engage-h">Engage <span class="min">5 minutes</span></h3>
+      <p>Show <span class="nb">slide 2.</span> Lay a controller or a phone where everybody can see it, and take your hand away.</p><div class="say loud"><b>Say</b><p>There is a motion sensor in here. It counts in g. <span class="nb">1 g</span> is the acceleration of a falling thing, <span class="nb">9.8 meters</span> per second squared.</p></div><div class="say loud"><b>Ask</b><p>Nothing moves. What does the sensor read right now? Zero, less than <span class="nb">1 g,</span> exactly <span class="nb">1 g,</span> or more?</p></div><div class="say"><b>Expect</b><p>Most students say zero. Count the hands for each answer, write the four numbers on the whiteboard, and leave them there. Don’t say yet who is right.</p></div>
+    </section>
+    <section id="p-explore" aria-labelledby="p-explore-h">
+      <h3 id="p-explore-h">Explore <span class="min">15 minutes</span></h3>
+      <p>Show <span class="nb">slide 3,</span> then <span class="nb">slide 4.</span> Pairs open the lab, drag the ring and lift the board for three minutes with no task. The arrows show the push and its two parts.</p><ol><li><span class="nb">Task 1,</span> one minute. Students lay the board flat and write down the total. The rest of <span class="nb">task 1</span> waits for Explain.</li><li><span class="nb">Task 2,</span> nine minutes. One student sets the books and presses Save, the other one reads the three decimals from Saved readings aloud, and both write. They swap after two rows.</li></ol><p>At least two pairs use the controller on the screen. Its error is always the same, and the class needs it in Elaborate.</p><p>The others can take a real one. On a phone they press Use this device, and an iPhone then asks for permission. With a DualSense, DualShock 4 or Switch Pro controller they press Use a real controller, in Chrome or Edge. An Xbox controller has no motion sensor. They lay it on a flat table and press It lies flat. Then they lean a hardcover book on a stack of books, lay the controller on it, and type in two lengths: the height of the stack, and the length of the book from the table to the edge of the stack.</p><div class="say"><b>Look for</b><p>The flat row says 0.031 along. Some students write 0, because a flat board “must” be 0. Ask them to copy what they see.</p></div><div class="say loud"><b>Ask</b><p>Which of the three numbers stays the same while you lift the board?</p></div><p>Close with <span class="nb">slides 5</span> and 6. Students show one to four fingers.</p>
+    </section>
+    <section id="p-explain" aria-labelledby="p-explain-h">
+      <h3 id="p-explain-h">Explain <span class="min">15 minutes</span></h3>
+      <p>Show <span class="nb">slide 7.</span> Every student lays a book on one flat hand.</p><div class="say loud"><b>Say</b><p>Your hand has to push, or the book falls. The table does the same for the controller. That push is what the sensor measures, and it is <span class="nb">1 g.</span></p></div><div class="say loud"><b>Ask</b><p>Look at our guesses. Who was right? And what does the sensor read while the controller falls?</p></div><p>Take a few answers with <span class="nb">slide 8.</span> Don’t drop a controller in class. Show Fall in the lab, let the class vote, and press Let go. <span class="nb">Slide 9</span> has the same fall as a graph.</p><div class="say"><b>Expect</b><p>It reads 0 all the way down. Some students now say that gravity stops in the air. Pull the Moment slider back to the middle of the fall. The arrow of gravity is still there. The push is gone.</p></div><p>A student may ask how it can gain speed and still read 0. Gravity pulls on the case and on the inside of the sensor alike, so the sensor doesn’t notice it.</p><p>Students finish <span class="nb">task 1.</span> Then show <span class="nb">slide 10</span> and draw both triangles on the whiteboard.</p><div class="say loud"><b>Say</b><p>When the board was flat, across pointed straight up. We turned the board by θ, so across turned by θ too. The push still points straight up. That is why the same angle stands in both triangles.</p></div><p>Work out the angle for 60 millimeters together, with <span class="nb">slide 11.</span></p><p class="formula"><img class="eq" src="media/formula-1-dark.svg" width="296" height="39" alt="The sine of theta is 60 over 160, which is 0.375, so theta is 22.0 degrees."></p><p class="formula"><img class="eq" src="media/formula-2-dark.svg" width="313" height="39" alt="The tangent of theta is 0.406 over 0.927, which is 0.438, so theta is 23.7 degrees."></p><p>Pairs do the rest of <span class="nb">task 3.</span> One student takes the left half of the table, the other one the right half. After three minutes they explain their halves to each other, and both fill in what is missing. <span class="nb">Slide 12</span> has the words and stays up while they write.</p>
+    </section>
+    <section id="p-elaborate" aria-labelledby="p-elaborate-h">
+      <h3 id="p-elaborate-h">Elaborate <span class="min">8 minutes</span></h3>
+      <p>Show <span class="nb">slide 13.</span> In the lab, pairs turn on Angles and see both ways side by side.</p><div class="say loud"><b>Ask</b><p>The two angles are almost two degrees apart. Which one would you trust?</p></div><div class="say"><b>Expect</b><p>Many trust the sensor, because it gives three decimals. A sensor can be precise and still wrong.</p></div><p>Students do <span class="nb">task 4.</span> They work out what the sensor should read at <span class="nb">22.0 degrees,</span> and compare. Across fits. Along is <span class="nb">0.031 g</span> too large, and it was <span class="nb">0.031 g</span> too large on the flat table as well. Show <span class="nb">slide 14</span> when most have found it.</p><div class="say loud"><b>Say</b><p>This sensor is always wrong by the same amount, so we can take it away. That is called calibrating. The lab does it with a real controller, and that is why it asks you to lay it flat first.</p></div><p>Pairs with a real controller compare theirs. One to three degrees between the two ways is a good result.</p>
+    </section>
+    <section id="p-evaluate" aria-labelledby="p-evaluate-h">
+      <h3 id="p-evaluate-h">Evaluate <span class="min">5 minutes</span></h3>
+      <p>Show <span class="nb">slide 15.</span> Students do <span class="nb">task 5</span> alone and hand in the sheet.</p><p>The angle is <span class="nb">36.9 degrees.</span> The squares are 0.36 and 0.64 and make 1, so the push is <span class="nb">1 g,</span> and the controller could be lying still. A student who gives only the angle gets one point of two. For another day there is a quiz of ten minutes with two forms.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Leave out the rows with 30 millimeters, and do <span class="nb">task 4</span> together on the whiteboard with <span class="nb">slide 14.</span></p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“It reads 0, because nothing moves.” Ask what would happen without the table.</li><li>“It measures gravity.” Ask what it would then read during the fall.</li><li>They take the tangent for the books. Ask which side the ruler measured, the board or the table under it. The board is the long side of the triangle, so its ratio is the sine.</li><li>The calculator says 0.384 in place of 22.0. It counts in radians. The sine of 30 has to give 0.5.</li><li>They add 0.406 and 0.927 and get 1.333. Ask what the lab says for the total. Two parts at right angles add up by their squares.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English tell a partner first and write afterward. Give them two sentence starters: “The sensor reads <span class="nb">1 g</span> because ___.” and “When the board gets steeper, along ___ and across ___.”</p><p>Students with an IEP or a 504 plan can take two heights in place of three, read numbers aloud to a partner, or type their answers. The lab works with the keyboard alone: Tab goes to the ring, the arrow keys lift the board, and S saves. Saved readings is a table that a screen reader can read. The Light button gives dark type on a light ground.</p><p>Students who have had no trigonometry yet draw the board in its real size, 160 millimeters long with its end 60 millimeters above the table, and measure the angle with a protractor.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>How high must the books be so that along and across are the same? Each part is then the sine of <span class="nb">45 degrees,</span> <span class="nb">0.707 g.</span> The height is <span class="nb">160 × 0.707,</span> about 113 millimeters. The lab shows 0.737 and 0.708 there, because of its error.</p><p>A second one: turn the controller so that all three axes read the same. What do they read? Three equal squares make 1, so each one is <img class="tex" src="media/formula-3-dark.svg" width="46" height="25" alt="the square root of 1 divided by 3" style="vertical-align:-0.332em;width:2.73em">, about <span class="nb">0.577 g.</span> Try it under Axes in the lab.</p>
+    </section>
+    <section id="p-without-a-controller" aria-labelledby="p-without-a-controller-h">
+      <h3 id="p-without-a-controller-h">Without a controller</h3>
+      <p>The whole lesson works without one. The lab has a controller on the screen. Students drag the ring of its board, use the slider, or type the height of the books. Every pair gets the same readings, and the answer key has them. If you have one phone, let a pair measure it and tell the class what it found.</p>
+    </section>
+    <section id="p-with-padforge-on-a-windows-pc" aria-labelledby="p-with-padforge-on-a-windows-pc-h">
+      <h3 id="p-with-padforge-on-a-windows-pc-h">With PadForge on a Windows PC</h3>
+      <p>PadForge shows the accelerometer of a real controller. On the controller’s page, open Motion &amp; Touch. The Gyro card has a horizon that leans with the controller, and Live Accelerometer shows X, Y and Z in g. Flat on the table, Y is close to 1. Lift the edge with the triggers, and Y gets smaller while Z goes below zero. Z is the lab’s along with the other sign.</p><p>PadForge also reads the motion of Joy-Con controllers and of the Wii Remote, which the lab doesn’t. The <a href="https://padforge.org/education/setup/">setup page</a> says what gets installed and who has to approve it.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 14-18, 45 minutes, about 25 of them on a screen. Counts as Physics and math.</p>
+    <p class="ls-gets"><a href="E11-which-way-is-up-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="E11-which-way-is-up-home-guide.pdf" download aria-label="Home guide, PDF, 82 KB">PDF<span>82 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Every phone knows which way is up. Your child finds out how, with a sensor, a ruler and two triangles. You ask the questions and hold the books.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer, tablet or phone. The lab has a controller on the screen.</li><li>A phone for the last step, four or five books, one with a hard cover, and a ruler in mm.</li><li>The student sheet, a pencil, and a calculator with sine and tangent, set to degrees.</li><li>The answer key, for you.</li></ul>
+    </section>
+    <section id="h-guess" aria-labelledby="h-guess-h">
+      <h3 id="h-guess-h">Guess <span class="min">5 minutes</span></h3>
+      <p>Lay a phone on the table and take your hand away. In it is a motion sensor that counts in g. <span class="nb">1 g</span> is the acceleration of a falling thing.</p><div class="say loud"><b>Ask</b><p>Nothing moves. What does the sensor read: 0, less than <span class="nb">1 g,</span> exactly <span class="nb">1 g,</span> or more?</p></div><div class="say"><b>Expect</b><p>Most people say 0. Write the guess on the sheet and leave it there.</p></div>
+    </section>
+    <section id="h-try-it" aria-labelledby="h-try-it-h">
+      <h3 id="h-try-it-h">Try it <span class="min">15 minutes</span></h3>
+      <ol><li>Open the lab. Your child drags the ring, lifts the board and watches the arrows for three minutes.</li><li>In <span class="nb">task 1,</span> write down the total on the flat board. It says 1.00. The rest of <span class="nb">task 1</span> comes later.</li><li>Do <span class="nb">task 2.</span> Your child sets the books and presses Save, you write. Swap after two rows.</li></ol><div class="say loud"><b>Ask</b><p>Along and across change all the time. What stays the same?</p></div><div class="say"><b>Expect</b><p>The total. It goes from 1.00 to 1.02, however steep the board is.</p></div>
+    </section>
+    <section id="h-find-out-why" aria-labelledby="h-find-out-why-h">
+      <h3 id="h-find-out-why-h">Find out why <span class="min">15 minutes</span></h3>
+      <p>Lay a book on your child’s flat hand.</p><div class="say loud"><b>Say</b><p>Your hand has to push, or the book falls. The table pushes the same way, and the sensor measures that push. That is why it reads <span class="nb">1 g</span> while nothing moves.</p></div><p>Choose Fall in the lab, guess, and press Let go. It reads 0 in the air, because nothing holds the controller up. Gravity still pulls, or it wouldn’t fall. Now your child finishes <span class="nb">task 1.</span> This is a good place to stop for the day.</p><p>Next comes <span class="nb">task 3.</span> The picture on the sheet has two right triangles with the same angle.</p><ul><li>The books: the ruler knows the height and the length of the board. 60 divided by 160 is 0.375. That is the sine, and the calculator turns it back into <span class="nb">22.0 degrees.</span></li><li>The sensor: it knows the two parts of the push. 0.406 divided by 0.927 is 0.438. That is the tangent, and it gives <span class="nb">23.7 degrees.</span></li></ul><p>The small −1 above the keys for sine and tangent turns a ratio back into its angle.</p>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">10 minutes</span></h3>
+      <p>Your child does <span class="nb">task 5</span> alone and tells you how they know. Then measure a real slope with the phone.</p><ol><li>Open the lab on the phone and press Use this device. If the phone asks for permission, allow it.</li><li>Lay the phone on the table and press It lies flat.</li><li>Lean the hardcover book on a stack of books. Lay the phone on it, with its top edge up.</li><li>Type in the height of the stack and the length of the book from the table to the stack.</li><li>Turn on Angles and compare.</li></ol><p>One to three degrees between the two answers is a good result. <span class="nb">Task 4</span> is for another day. It finds the error of the sensor in the lab.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 12 or 13: Leave out sine and tangent. Draw the board in its real size, <span class="nb">160 mm</span> long with its end <span class="nb">60 mm</span> above the table, and measure the angle with a protractor. It is <span class="nb">22 degrees.</span></li><li>Age 17 and up: Turn the controller under Axes until all three numbers are the same. What are they? Three equal squares make 1, so each is the square root of 1/3, about 0.577.</li><li>Two children: one takes the books, the other one the sensor. Then they compare.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Measured the angle of a slope with a ruler and the inverse sine and with a motion sensor and the inverse tangent, compared the two, and explained why a sensor reads <span class="nb">1 g</span> at rest and 0 in free fall. Keep the student sheet.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>AP® Physics 1</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>AP® Physics C</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>AP® Precalculus</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw10"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw11"><span>Virginia</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]),.ls-tables:has(#fw10:checked) [data-fw]:not([data-fw="10"]),.ls-tables:has(#fw11:checked) [data-fw]:not([data-fw="11"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=7">MP4</a></td><td role="cell">Describe a real situation with math, then check the model against reality and improve it</td><td role="cell">Part</td><td role="cell">Students model a board on books as a right triangle, compare its angle with the sensor’s and find the error. The model is given.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=71"><span class="nb">F-TF.B.7</span></a></td><td role="cell">Solve a trigonometric equation from a real situation with an inverse function, calculate the answer and explain it</td><td role="cell">Full</td><td role="cell">Students solve sin θ = 0.375 and tan θ = 0.438 for one board with inverse functions and a calculator, and explain the gap.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=77"><span class="nb">G-SRT.C.8</span></a></td><td role="cell">Find the missing sides and angles of right triangles in practical problems</td><td role="cell">Full</td><td role="cell">Students find a board’s angle from two sides and the parts of 1 g from that angle, and use the Pythagorean Theorem to check them.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=61"><span class="nb">N-VM.A.1</span></a></td><td role="cell">Treat a quantity with size and direction as a vector, draw it as an arrow and use vector notation</td><td role="cell">Part</td><td role="cell">Students see the push on a sensor as an arrow of 1 g and find its direction from its two parts. Vector notation is not covered.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=10">SEP Using Mathematics and Computational Thinking <span class="nb">(9-12)</span></a></td><td role="cell">Describe and solve a science or engineering problem with algebra and functions</td><td role="cell">Full</td><td role="cell">Students work out what a sensor should read on a slope as 1 g times the sine and the cosine of the angle, and find the angle from its readings with the inverse tangent.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=83"><span class="nb">HS-SYS-HW-30</span></a></td><td role="cell">Use a device on a real task and show what it can and cannot do</td><td role="cell">Part</td><td role="cell">Students use a motion sensor as an angle meter, find its error, and see that it reads 0 in a fall. They do not choose the device.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=161"><span class="nb">S1-XCS-XC-05</span></a></td><td role="cell">Judge how well an algorithm serves another subject by its accuracy, its cost and its use for the goal</td><td role="cell">Part</td><td role="cell">Students check the rule that turns two readings into an angle against a measured triangle. That is the check for accuracy only.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g4">AP® Physics 1: Algebra-Based</h3>
+<p class="fine">Effective Fall 2024, in force for 2026-27</p>      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf">Physics 1 1.5.A</a></td><td role="cell">Split a vector into two parts at right angles</td><td role="cell">Full</td><td role="cell">Students read the two parts of 1 g on a slope, add their squares, find the angle with the tangent, and both parts with sine and cosine.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf">Physics 1 2.6.C</a></td><td role="cell">Say when a system seems lighter or heavier than the pull of gravity on it</td><td role="cell">Part</td><td role="cell">Students say what pushes on a controller on a table and in a fall, and why its sensor reads 1 g and then 0. The part met is rest and free fall.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g5">AP® Physics C: Mechanics</h3>
+<p class="fine">Effective Fall 2024, in force for 2026-27</p>      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-physics-c-mechanics-course-and-exam-description.pdf">Physics C Mechanics 1.1.A</a></td><td role="cell">Describe a quantity by its size and, for a vector, its direction</td><td role="cell">Part</td><td role="cell">Students find the size of a push from the squares of its two parts and its direction as an angle. They do not use unit vectors.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-physics-c-mechanics-course-and-exam-description.pdf">Physics C Mechanics 2.6.C</a></td><td role="cell">Say when a system seems lighter or heavier than the pull of gravity on it</td><td role="cell">Part</td><td role="cell">Students say what pushes on a controller on a table and in a fall, and why its sensor reads 1 g and then 0. The part met is rest and free fall.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g6">AP® Precalculus</h3>
+<p class="fine">Effective Fall 2026</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf">Precalculus 3.10.A</a></td><td role="cell">Solve equations and inequalities with sine, cosine or tangent in them</td><td role="cell">Part</td><td role="cell">Students solve equations such as sin θ = 0.375 with inverse functions. Inequalities and repeated solutions are left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g7">California: Common Core, mathematics</h3>
+<p class="fine">2010, modified January 2013, in force in 2026-27</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf"><span class="nb">G-SRT.8</span></a></td><td role="cell">Use trigonometric ratios and the Pythagorean Theorem to solve right triangles in real problems</td><td role="cell">Full</td><td role="cell">Students find a board’s angle from two sides and the parts of 1 g from that angle, and use the Pythagorean Theorem to check them.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g8">Florida: B.E.S.T. Mathematics</h3>
+<p class="fine">Florida’s B.E.S.T. Standards for Mathematics, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/15541">MA.912.NSO.3.1</a></td><td role="cell">Write vectors in the plane with proper notation and find size and direction from components</td><td role="cell">Part</td><td role="cell">Students find the size and the direction of the push on a sensor from its two parts. Vector notation is not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/15720">MA.912.T.1.2</a></td><td role="cell">Solve right triangles with trigonometric ratios and the Pythagorean Theorem</td><td role="cell">Part</td><td role="cell">Students find a board’s angle from two sides, then the parts of 1 g, and use the Pythagorean Theorem. Special triangles are left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g9">Florida: NGSSS Science</h3>
+<p class="fine">Next Generation Sunshine State Standards for Science (2008, 2016 rule text), taught in 2026-27. The B.E.S.T. science standards approved in December 2026 enter classrooms from 2028-29, with full use in 2029-30.</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/1856">SC.912.N.1.1</a></td><td role="cell">Set a problem in a science, investigate it, measure with care, and explain and defend the result</td><td role="cell">Part</td><td role="cell">Students find a slope from its height and length and from a sensor, and explain the difference. The part met is measuring and comparing.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/1931">SC.912.P.12.1</a></td><td role="cell">Tell scalars from vectors and choose the right one for an event</td><td role="cell">Part</td><td role="cell">Students see that the push of 1 g keeps its size and splits into two parts when the board leans. The part met is why a push is a vector.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g10">New York: Next Generation Mathematics</h3>
+<p class="fine">2017, updated June 2019, in force in 2026-27</p>      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/nys-next-generation-mathematics-p-12-standards.pdf"><span class="nb">GEO-G.SRT.8</span></a></td><td role="cell">Solve right triangles in real problems with trigonometry and the Pythagorean Theorem</td><td role="cell">Part</td><td role="cell">Students find a board’s angle from two sides, then the parts of 1 g, and use the Pythagorean Theorem. Special triangles are left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g11">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf#page=12">§111.41(c)(9)(A)</a></td><td role="cell">Find sides and angles of right triangles with sine, cosine and tangent</td><td role="cell">Full</td><td role="cell">Students find an angle with sine and tangent, and the two parts of 1 g with sine and cosine.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf#page=15">§111.42(c)(4)(E)</a></td><td role="cell">Find values of trigonometric ratios and solve problems with them</td><td role="cell">Full</td><td role="cell">Students find an angle from a sine or a tangent, and the parts of 1 g from its sine and cosine.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf#page=16">§111.42(c)(4)(I)</a></td><td role="cell">Model situations that have size and direction with vectors</td><td role="cell">Full</td><td role="cell">Students treat the push as an arrow of 1 g and work with its parts along a slope and across it.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=15">§112.45(c)(2)(B)</a></td><td role="cell">Look through data for statistical features, patterns, sources of error or limits</td><td role="cell">Part</td><td role="cell">Students find that a reading is always too large by the same amount and say how to repair it. Statistical features are not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=15">§112.45(c)(2)(C)</a></td><td role="cell">Use calculations to judge how quantities in the data relate</td><td role="cell">Full</td><td role="cell">Students add the squares of two readings, find an angle in two ways, and see that one reading is always too large by the same amount.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=29">§127.398(d)(4)(A)</a></td><td role="cell">Apply sine, cosine and tangent to problems in space</td><td role="cell">Full</td><td role="cell">Students find how far a board leans with the sine and with the tangent, and what the sensor should read with sine and cosine.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g12">Virginia: Standards of Learning, Mathematics</h3>
+<p class="fine">2023, fully in force since 2024-25</p>      <table role="table" aria-labelledby="g12">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/standards-of-learning/2023-mathematics-sol">G.TR.4</a></td><td role="cell">Solve problems with right triangle trigonometry and the Pythagorean Theorem</td><td role="cell">Part</td><td role="cell">Students find a board’s angle from two sides, then the parts of 1 g, and use the Pythagorean Theorem. Special triangles are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/standards-of-learning/2023-mathematics-sol">T.TT.1</a></td><td role="cell">Use the six trigonometric ratios to solve right triangles</td><td role="cell">Part</td><td role="cell">Students use sine, cosine and tangent to find sides and angles. The other three are not used.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g13">Virginia: Standards of Learning, Science</h3>
+<p class="fine">2018, still in force. The 2025 addition covers eleven other high school courses</p>      <table role="table" aria-labelledby="g13">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/science/standards-of-learning">PH.1</a></td><td role="cell">Investigate, analyze, model and explain the way physicists do</td><td role="cell">Part</td><td role="cell">Students find a slope in two ways and explain the difference. They do not plan the investigation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>An accelerometer reads <span class="nb">1 g</span> upward at rest and 0 in free fall: <a href="https://oer.hax.psu.edu/lul29/sites/phys211/the-accelerometer">Penn State, The accelerometer</a>.</li><li>The angle from two axes stays precise when the sensor stands nearly upright, the angle from one axis doesn’t: <a href="https://www.st.com/resource/en/design_tip/dt0140-tilt-computation-using-accelerometer-data-for-inclinometer-applications-stmicroelectronics.pdf">STMicroelectronics, Design tip DT0140</a>.</li><li>Before it is calibrated, the sensor in Switch controllers may be wrong by <span class="nb">0.04 g,</span> which is <span class="nb">2.3 degrees:</span> <a href="https://docs.arduino.cc/resources/datasheets/LSM6DS3-datasheet.pdf">STMicroelectronics, LSM6DS3</a>, and <a href="https://github.com/dekuNukem/Nintendo_Switch_Reverse_Engineering">which controllers have it</a>.</li><li>Phones report the push with different signs, so the lab asks which way is up: <a href="https://www.w3.org/TR/orientation-event/">W3C, Device Orientation and Motion</a>.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>Xbox and Windows are trademarks of Microsoft.</p><p>DualSense and DualShock are trademarks of Sony Interactive Entertainment.</p><p>Nintendo, Nintendo Switch, Joy-Con and Wii are trademarks of Nintendo.</p><p>iPad and iPhone are trademarks of Apple Inc.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

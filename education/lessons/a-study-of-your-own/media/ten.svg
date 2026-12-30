@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 384" width="640" height="384" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Ten people, each with two reaction times in milliseconds. Person 1: A 233, B 222. Person 2: A 261, B 287. Person 3: A 220, B 179. Person 4: A 221, B 202. Person 5: A 293, B 268. Person 6: A 190, B 196. Person 7: A 254, B 250. Person 8: A 249, B 243. Person 9: A 265, B 239. Person 10: A 271, B 251. B is faster for eight of them.</title>
+<defs><clipPath id="p"><rect x="70" y="40" width="550" height="284"/></clipPath></defs>
+<line x1="107.88" y1="44" x2="107.88" y2="320" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="192.56" y1="44" x2="192.56" y2="320" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="277.25" y1="44" x2="277.25" y2="320" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="361.94" y1="44" x2="361.94" y2="320" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="446.62" y1="44" x2="446.62" y2="320" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="531.31" y1="44" x2="531.31" y2="320" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="616" y1="44" x2="616" y2="320" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="74" y1="320" x2="616" y2="320" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="107.88" y1="320" x2="107.88" y2="325" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="192.56" y1="320" x2="192.56" y2="325" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="277.25" y1="320" x2="277.25" y2="325" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="361.94" y1="320" x2="361.94" y2="325" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="446.62" y1="320" x2="446.62" y2="325" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="531.31" y1="320" x2="531.31" y2="325" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="616" y1="320" x2="616" y2="325" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="332.3" y1="57.8" x2="285.72" y2="57.8" stroke="#5b687c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="332.3" cy="57.8" r="9" fill="#0a0e15"/>
+<circle cx="332.3" cy="57.8" r="7" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="285.72" cy="57.8" r="9" fill="#0a0e15"/>
+<circle cx="285.72" cy="57.8" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="450.86" y1="85.4" x2="560.95" y2="85.4" stroke="#5b687c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="450.86" cy="85.4" r="9" fill="#0a0e15"/>
+<circle cx="450.86" cy="85.4" r="7" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="560.95" cy="85.4" r="9" fill="#0a0e15"/>
+<circle cx="560.95" cy="85.4" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="277.25" y1="113" x2="103.64" y2="113" stroke="#5b687c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="277.25" cy="113" r="9" fill="#0a0e15"/>
+<circle cx="277.25" cy="113" r="7" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="103.64" cy="113" r="9" fill="#0a0e15"/>
+<circle cx="103.64" cy="113" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="281.48" y1="140.6" x2="201.03" y2="140.6" stroke="#5b687c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="281.48" cy="140.6" r="9" fill="#0a0e15"/>
+<circle cx="281.48" cy="140.6" r="7" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="201.03" cy="140.6" r="9" fill="#0a0e15"/>
+<circle cx="201.03" cy="140.6" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="586.36" y1="168.2" x2="480.5" y2="168.2" stroke="#5b687c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="586.36" cy="168.2" r="9" fill="#0a0e15"/>
+<circle cx="586.36" cy="168.2" r="7" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="480.5" cy="168.2" r="9" fill="#0a0e15"/>
+<circle cx="480.5" cy="168.2" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="150.22" y1="195.8" x2="175.62" y2="195.8" stroke="#5b687c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="150.22" cy="195.8" r="9" fill="#0a0e15"/>
+<circle cx="150.22" cy="195.8" r="7" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="175.62" cy="195.8" r="9" fill="#0a0e15"/>
+<circle cx="175.62" cy="195.8" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="421.22" y1="223.4" x2="404.28" y2="223.4" stroke="#5b687c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="421.22" cy="223.4" r="9" fill="#0a0e15"/>
+<circle cx="421.22" cy="223.4" r="7" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="404.28" cy="223.4" r="9" fill="#0a0e15"/>
+<circle cx="404.28" cy="223.4" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="400.05" y1="251" x2="374.64" y2="251" stroke="#5b687c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="400.05" cy="251" r="9" fill="#0a0e15"/>
+<circle cx="400.05" cy="251" r="7" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="374.64" cy="251" r="9" fill="#0a0e15"/>
+<circle cx="374.64" cy="251" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="467.8" y1="278.6" x2="357.7" y2="278.6" stroke="#5b687c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="467.8" cy="278.6" r="9" fill="#0a0e15"/>
+<circle cx="467.8" cy="278.6" r="7" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="357.7" cy="278.6" r="9" fill="#0a0e15"/>
+<circle cx="357.7" cy="278.6" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="493.2" y1="306.2" x2="408.52" y2="306.2" stroke="#5b687c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="493.2" cy="306.2" r="9" fill="#0a0e15"/>
+<circle cx="493.2" cy="306.2" r="7" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="408.52" cy="306.2" r="9" fill="#0a0e15"/>
+<circle cx="408.52" cy="306.2" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="228" cy="18" r="9" fill="#0a0e15"/>
+<circle cx="228" cy="18" r="7" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="388" cy="18" r="9" fill="#0a0e15"/>
+<circle cx="388" cy="18" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<text x="107.88" y="346.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">180</text>
+<text x="192.56" y="346.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">200</text>
+<text x="277.25" y="346.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">220</text>
+<text x="361.94" y="346.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">240</text>
+<text x="446.62" y="346.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">260</text>
+<text x="531.31" y="346.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">280</text>
+<text x="616" y="346.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">300</text>
+<text x="345" y="373.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Median of ten tries (ms)</text>
+<text x="6" y="25.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Person</text>
+<text x="6" y="25.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">Person</text>
+<text x="48" y="64.9" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="48" y="64.9" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">1</text>
+<text x="48" y="92.5" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">2</text>
+<text x="48" y="92.5" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">2</text>
+<text x="48" y="120.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">3</text>
+<text x="48" y="120.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">3</text>
+<text x="48" y="147.7" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">4</text>
+<text x="48" y="147.7" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">4</text>
+<text x="48" y="175.3" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">5</text>
+<text x="48" y="175.3" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">5</text>
+<text x="48" y="202.9" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">6</text>
+<text x="48" y="202.9" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">6</text>
+<text x="48" y="230.5" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">7</text>
+<text x="48" y="230.5" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">7</text>
+<text x="48" y="258.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">8</text>
+<text x="48" y="258.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">8</text>
+<text x="48" y="285.7" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">9</text>
+<text x="48" y="285.7" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">9</text>
+<text x="48" y="313.3" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">10</text>
+<text x="48" y="313.3" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">10</text>
+<text x="244" y="25.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">controller A</text>
+<text x="244" y="25.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">controller A</text>
+<text x="404" y="25.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">controller B</text>
+<text x="404" y="25.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">controller B</text>
+</svg>

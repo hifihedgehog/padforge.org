@@ -1,0 +1,130 @@
+/* The one wire lab: the pad, the chip in it, five wires and the console. All sizes are multiples of --u, so the drawing grows
+   as one piece. Orange is what is alive in the pad and on the wire, blue is what the program has written down. */
+
+.shift-tabs .choice-row span { padding-inline: 5px; }
+.shift-scene { flex: 1; min-height: 0; container-type: size; }
+.shift-in { --u: min(100cqw / 678, 100cqh / 524); --cells: 8; position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; font-variant-numeric: tabular-nums; }
+.shift-in.n16 { --cells: 16; }
+.shift-in.with-tv { --u: min(100cqw / 678, 100cqh / 494); }
+.shift-ruler { position: absolute; width: calc(var(--u) * 100); height: 0; }
+.shift-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+
+/* ---- the pad, with a place to press on every button ---- */
+
+.shift-top { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 20); }
+.shift-pad { position: relative; width: calc(var(--u) * 412); aspect-ratio: 960 / 416; user-select: none; -webkit-user-select: none; }
+.with-tv .shift-pad { width: calc(var(--u) * 316); }
+.n16 .shift-pad { width: calc(var(--u) * 392); }
+.shift-pad img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
+.shift-key { position: absolute; min-height: 0; padding: 0; background: none; border-radius: var(--r, 14%); transform: translate(-50%, -50%); -webkit-tap-highlight-color: transparent; }
+.shift-key::before { content: ""; position: absolute; inset: -5px; }
+.shift-key:hover { background: none; box-shadow: 0 0 0 2.5px var(--cold); }
+.shift-key.on { background: rgba(255, 107, 44, .34); box-shadow: 0 0 0 calc(var(--u) * 3) var(--ember), 0 0 calc(var(--u) * 16) calc(var(--u) * 3) rgba(255, 107, 44, .5); }
+
+.shift-tv { width: calc(var(--u) * 312); border-radius: calc(var(--u) * 14); overflow: hidden; box-shadow: 0 0 0 calc(var(--u) * 3) #2b384c; }
+.shift-tv svg { display: block; width: 100%; height: auto; }
+.shift-hero { transition: transform .17s var(--ease); }
+
+/* ---- a row of places: the chip and the console ---- */
+
+.shift-chip, .shift-console { position: relative; width: calc(var(--u) * 654); display: grid; grid-template-columns: calc(var(--u) * 46) repeat(var(--cells), minmax(0, 1fr)); padding: calc(var(--u) * 7) calc(var(--u) * 8); border-radius: calc(var(--u) * 9); }
+.shift-chip { background: #1d2736; color: #eef2f7; box-shadow: inset 0 0 0 1px #35445b; }
+.shift-chip .shift-cell { position: relative; }
+.shift-chip .shift-cell::before, .shift-chip .shift-cell::after { content: ""; position: absolute; left: 50%; width: calc(var(--u) * 13); height: calc(var(--u) * 7); margin-left: calc(var(--u) * -6.5); background: #8693a6; }
+.shift-chip .shift-cell::before { top: calc(var(--u) * -14); } .shift-chip .shift-cell::after { bottom: calc(var(--u) * -14); }
+.shift-chip .shift-cell:has(.shift-lamp.on)::before { background: #ff6b2c; }
+.shift-console { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.shift-cell, .shift-side { display: grid; justify-items: center; align-items: center; min-width: 0; }
+.shift-chip :is(.shift-cell, .shift-side) { grid-template-rows: calc(var(--u) * 20) calc(var(--u) * 34) calc(var(--u) * 48); }
+.shift-console :is(.shift-cell, .shift-side) { grid-template-rows: calc(var(--u) * 48) calc(var(--u) * 20) auto; }
+.shift-side { justify-items: start; font-size: max(12.5px, calc(var(--u) * 14)); font-weight: 600; color: var(--text-2); }
+.shift-chip .shift-side { color: #a9b4c4; }
+.shift-side.again { display: none; }
+.shift-name { font-size: max(11.5px, calc(var(--u) * 14)); font-weight: 600; line-height: 1; white-space: nowrap; color: var(--text-2); }
+.shift-chip .shift-name { color: #cfd7e3; }
+.n16 .shift-name { font-size: max(11px, calc(var(--u) * 12)); letter-spacing: -.02em; }
+.shift-worth { font-size: max(11.5px, calc(var(--u) * 14)); font-weight: 600; line-height: 1.3; color: var(--cold-text); }
+
+.shift-lamp { display: grid; place-items: center; width: calc(var(--u) * 28); height: calc(var(--u) * 28); min-height: 0; padding: 0; border-radius: 50%; background: #0d131d; box-shadow: inset 0 0 0 1.5px #8693a6; color: #a9b4c4; font-size: calc(var(--u) * 16); font-weight: 700; line-height: 1; position: relative; -webkit-tap-highlight-color: transparent; }
+button.shift-lamp::before { content: ""; position: absolute; inset: calc(var(--u) * -6) calc(var(--u) * -5); }
+button.shift-lamp:hover { background: #2b384c; }
+.shift-lamp.on, button.shift-lamp.on:hover { background: #ff6b2c; box-shadow: 0 0 calc(var(--u) * 10) rgba(255, 107, 44, .6); color: #160a03; }
+.shift-lamp.none { box-shadow: none; background: none; color: #8693a6; }
+
+.shift-box, .shift-slot { position: relative; display: grid; place-items: center; width: 82%; height: calc(var(--u) * 42); border-radius: calc(var(--u) * 7); font-size: calc(var(--u) * 27); font-weight: 700; line-height: 1; }
+.shift-box { background: #0d131d; color: #8693a6; box-shadow: inset 0 0 0 1px #2b384c; }
+/* A small arrow before each box: the row is a belt that runs toward the wire. */
+.shift-cell + .shift-cell .shift-box::before { content: ""; position: absolute; right: calc(100% + var(--u) * 2.5); width: calc(var(--u) * 6); height: calc(var(--u) * 6); border: solid #8693a6; border-width: 0 0 calc(var(--u) * 2) calc(var(--u) * 2); transform: rotate(45deg); }
+.n16 .shift-cell + .shift-cell .shift-box::before { right: calc(100% + var(--u) * .5); width: calc(var(--u) * 4); height: calc(var(--u) * 4); border-width: 0 0 calc(var(--u) * 1.5) calc(var(--u) * 1.5); }
+.shift-box.one { background: #eef2f7; color: #131a26; }
+.shift-box.front { box-shadow: 0 0 0 calc(var(--u) * 3) #ff6b2c; }
+.shift-box.in { outline: calc(var(--u) * 2) dashed #ff8a57; outline-offset: calc(var(--u) * -4); }
+.shift-slot { color: var(--text-1); box-shadow: inset 0 0 0 1.5px var(--line); }
+.shift-slot.empty { box-shadow: none; outline: 1.5px dashed var(--text-3); outline-offset: -1.5px; }
+.shift-slot.one { background: var(--cold); color: var(--ground); box-shadow: none; }
+.n16 :is(.shift-box, .shift-slot) { width: 86%; font-size: calc(var(--u) * 21); }
+
+.shift-cable { height: calc(var(--u) * 52); width: calc(var(--u) * 654); position: relative; }
+.with-tv .shift-cable { height: calc(var(--u) * 72); }
+.shift-token { position: absolute; left: 0; top: 0; z-index: 3; display: grid; place-items: center; width: calc(var(--u) * 34); height: calc(var(--u) * 34); margin: calc(var(--u) * -17); border-radius: calc(var(--u) * 7); background: var(--ember); color: var(--ember-ink); font-size: calc(var(--u) * 23); font-weight: 700; line-height: 1; pointer-events: none; opacity: 0; }
+.shift-token.out { background: var(--text-3); color: var(--ground); }
+.shift-lost { position: absolute; left: 0; bottom: calc(var(--u) * 4); width: calc(var(--u) * 58); text-align: center; font-size: max(12px, calc(var(--u) * 13)); font-weight: 600; line-height: 1.15; color: var(--text-2); }
+.shift-lost b { display: block; margin: 0 auto calc(var(--u) * 2); width: calc(var(--u) * 28); height: calc(var(--u) * 28); border-radius: calc(var(--u) * 6); background: var(--lift); color: var(--text-1); font-size: calc(var(--u) * 19); line-height: calc(var(--u) * 28); text-decoration: line-through; }
+.shift-drum { position: absolute; right: calc(var(--u) * 6); top: 50%; display: flex; align-items: center; gap: calc(var(--u) * 12); transform: translateY(-50%); }
+.shift-drum svg { display: block; width: calc(var(--u) * 72); height: auto; overflow: visible; }
+.shift-drum svg + svg { width: calc(var(--u) * 124); }
+
+.shift-lines .fan { fill: none; stroke: #ff6b2c; stroke-width: 2.5; opacity: 0; transition: opacity .12s; }
+.shift-lines .fan.on { opacity: .9; }
+.shift-lines .wire { stroke-width: 2.5; stroke: var(--text-3); fill: none; }
+.shift-lines .wire.sig { stroke: var(--cold); }
+.shift-lines .wire.data { stroke: var(--ember); stroke-width: 5; }
+.shift-lines .tip { fill: var(--cold); } .shift-lines .tip.data { fill: var(--ember); }
+.shift-lines .link { stroke: var(--ember-text); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+.fast .shift-lines .sig, .fast .shift-lines .data { stroke-dasharray: 9 5; animation: shift-flow 1s linear infinite; } .fast .shift-lines .data { animation-direction: reverse; }
+@keyframes shift-flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 56; } }
+.shift-lines text { font: 600 13px var(--font); fill: var(--text-2); }
+.shift-lines .pulse { fill: var(--cold); }
+.shift-lines .pulse.drum { fill: var(--ember-text); }
+
+.shift-sees { min-height: calc(var(--u) * 34); width: calc(var(--u) * 654); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 calc(var(--u) * 26); font-size: max(17px, calc(var(--u) * 22)); font-weight: 600; line-height: 1.35; color: var(--text-1); text-align: center; }
+.shift-sees b { color: var(--cold-text); }
+.shift-sees .sum { color: var(--cold-text); }
+
+/* ---- the middle column and the drawing of the signals ---- */
+
+.shift-go { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.shift-go .big { min-height: 54px; border-radius: 18px; font-size: 19px; }
+.shift-go .wide { grid-column: 1 / -1; }
+.hand .panel > .quiet { margin-bottom: 9px; }
+.shift-chart h2 { margin-bottom: 4px; }
+.shift-chart svg { display: block; width: 100%; height: auto; }
+.shift-chart text { font: 600 12.5px var(--font); fill: var(--text-2); }
+.shift-chart .bit { fill: var(--text-1); text-anchor: middle; font-weight: 700; }
+.shift-chart .bit.gone { fill: var(--text-3); text-decoration: line-through; }
+.shift-chart path { fill: none; stroke: var(--cold); stroke-width: 2; stroke-linejoin: round; }
+.shift-chart path.data { stroke: var(--ember); stroke-width: 2.5; }
+.shift-chart path.drum { stroke: var(--ember-text); stroke-width: 2.5; stroke-dasharray: 3 2.5; }
+.shift-chart path.base { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.shift-table :is(th, td) { padding-block: 3px; }
+.shift-table td:last-child { width: 44%; }
+.shift-repair p { font-size: 14.5px; }
+.shift-repair .toggle { margin-top: 6px; }
+
+@media (max-width: 779px) {
+    .shift-scene { container-type: inline-size; flex: none; padding-block: 14px; }
+    .shift-in, .shift-in.with-tv { --u: calc(100cqw / 430); height: auto; justify-content: flex-start; gap: 13px; }
+    .shift-in.n16 { --cells: 8; }
+    .shift-chip, .shift-console, .shift-cable, .shift-sees { width: calc(var(--u) * 418); }
+    .shift-chip, .shift-console { padding-inline: calc(var(--u) * 3); }
+    .n16 .shift-pad { width: calc(var(--u) * 412); }
+    .shift-top { flex-direction: column-reverse; gap: 12px; }
+    .with-tv .shift-pad { width: calc(var(--u) * 380); }
+    .shift-chip .shift-cell::after, .n16 .shift-chip .shift-cell:nth-of-type(n + 10)::before { display: none; }
+    .with-tv .shift-cable { height: calc(var(--u) * 104); }
+    .shift-drum { flex-direction: column-reverse; gap: calc(var(--u) * 4); right: 0; }
+    .shift-drum svg, .shift-drum svg + svg { width: calc(var(--u) * 58); }
+    .shift-side.again { display: grid; }
+    .shift-cable { margin-block: -6px; }
+    .n16 .shift-name { font-size: 11.5px; }
+}

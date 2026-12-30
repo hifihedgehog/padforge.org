@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game controller lessons for school, college and home | PadForge Education</title>
+<meta name="description" content="Free lessons, browser labs, slides, quizzes and exams that turn a game controller into a lab for math, physics, computer science and history. Grades K to 12, college and homeschool.">
+<link rel="canonical" href="https://padforge.org/education/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/">
+<meta property="og:title" content="Every controller is a lab.">
+<meta property="og:description" content="Free lessons, browser labs, slides, quizzes and exams that turn a game controller into a lab for math, physics, computer science and history. Grades K to 12, college and homeschool.">
+<meta property="og:image" content="https://padforge.org/education/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A game controller with a clear shell. Its sticks, motors and circuit board show.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/education/img/hero-out-1200.avif 1200w, /education/img/hero-out-1800.avif 1800w, /education/img/hero-out-2400.avif 2400w" imagesizes="min(131vh, 165vw)">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/edu.css?v=b0cae92a">
+<script type="module" src="/education/edu.js?v=b0cae92a"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "Every controller is a lab.",
+ "description": "Free lessons, browser labs, slides, quizzes and exams that turn a game controller into a lab for math, physics, computer science and history. Grades K to 12, college and homeschool.",
+ "url": "https://padforge.org/education/",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="edu ">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh sh-clear" data-clear>
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="page">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<section class="eh" aria-labelledby="eh-h">
+  <div class="eh-stage" id="lens">
+    <picture class="eh-in"><source type="image/avif" srcset="/education/img/hero-in-1200.avif 1200w, /education/img/hero-in-1800.avif 1800w, /education/img/hero-in-2400.avif 2400w" sizes="min(131vh, 165vw)"><img src="/education/img/hero-in.jpg" width="1600" height="900" alt="The same controller with a clear shell. Two sticks, two motors, gears behind the triggers and a circuit board show." fetchpriority=&#34;high&#34;></picture>
+
+    <picture class="eh-out"><source type="image/avif" srcset="/education/img/hero-out-1200.avif 1200w, /education/img/hero-out-1800.avif 1800w, /education/img/hero-out-2400.avif 2400w" sizes="min(131vh, 165vw)"><img src="/education/img/hero-out.jpg" width="1600" height="900" alt="A white game controller." fetchpriority=&#34;high&#34;></picture>
+
+    <input class="swap-range" id="lensRange" type="range" min="0" max="100" value="50" step="1" aria-label="How much of the white shell shows, the rest is clear">
+    <div class="swap-line" aria-hidden="true"><span class="swap-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+  </div>
+  <div class="wrap eh-copy">
+    <h1 class="t-hero" id="eh-h"><span>Every controller</span> <span>is a lab.</span></h1>
+    <div class="eh-side">
+      <p class="t-lede">Free lessons, browser labs, quizzes and exams for grades K to 12, first college courses and learning at home.</p>
+      <p class="actions"><a class="btn btn-ember" href="#find">Find a lesson</a><a class="btn btn-steel" href="/education/labs/">Open a lab</a></p>
+      <p class="fine">Use the controller you have, or the one on the screen. Nothing to install, no account.</p>
+    </div>
+  </div>
+</section>
+
+<section class="er" aria-labelledby="er-h">
+  <div class="wrap er-top"><h2 class="t-1" id="er-h"><span>The equipment is already</span> <span>in the living room.</span></h2></div>
+  <picture class="er-art"><source type="image/avif" srcset="/education/img/room-1000.avif 1000w, /education/img/room-1600.avif 1600w, /education/img/room-2400.avif 2400w" sizes="100vw"><img src="/education/img/room.jpg" width="1600" height="900" alt="A living room in the evening. A white controller lies on the table beside a laptop that shows the stick lab." loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+  <div class="wrap">
+    <dl class="er-nums">
+      <div><dt>home consoles sold by <a href="https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html">Nintendo</a> and <a href="https://sonyinteractive.com/en/our-company/business-data-sales/">Sony</a> since 1983. Each one came with a controller.</dt><dd>1 billion</dd></div>
+      <div><dt>students of a class have a console or a handheld at home, going by a <a href="https://about.commonsensemedia.org/sites/default/files/research-reports/commonsensemedia_techmediausetweensteens_report_2026_1.pdf">2026 survey</a> of Americans ages 9 to 17.</dt><dd>21 of 25</dd></div>
+      <div><dt>for a <a href="https://www.logitechg.com/en-us/shop/p/f310-gamepad">new wired controller</a> with two sticks, two triggers and fourteen buttons, in December 2026.</dt><dd>$15</dd></div>
+    </dl>
+    <figure class="er-note">
+      <blockquote><p>“Game controllers are everywhere, they cost little, and they connect at once with the playful mind of children, teenagers and even adults. That’s how I got so deep into PadForge and HIDMaestro myself.”</p></blockquote>
+      <figcaption>hifihedgehog, who makes PadForge and HIDMaestro</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="es" aria-labelledby="es-h">
+  <div class="wrap es-in">
+    <h2 class="t-1" id="es-h"><span>One controller.</span> <span>Six subjects.</span></h2>
+    <div class="es-art" aria-hidden="true">
+      <picture class="es-sticks"><source type="image/avif" srcset="/education/img/six-sticks-800.avif 800w, /education/img/six-sticks-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 60vw"><img src="/education/img/six-sticks.jpg" width="1200" height="825" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+      <picture class="es-motion"><source type="image/avif" srcset="/education/img/six-motion-800.avif 800w, /education/img/six-motion-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 60vw"><img src="/education/img/six-motion.jpg" width="1200" height="825" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+      <picture class="es-shakers"><source type="image/avif" srcset="/education/img/six-shakers-800.avif 800w, /education/img/six-shakers-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 60vw"><img src="/education/img/six-shakers.jpg" width="1200" height="825" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+      <picture class="es-light"><source type="image/avif" srcset="/education/img/six-light-800.avif 800w, /education/img/six-light-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 60vw"><img src="/education/img/six-light.jpg" width="1200" height="825" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+      <picture class="es-buttons"><source type="image/avif" srcset="/education/img/six-buttons-800.avif 800w, /education/img/six-buttons-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 60vw"><img src="/education/img/six-buttons.jpg" width="1200" height="825" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+      <picture class="es-chip"><source type="image/avif" srcset="/education/img/six-chip-800.avif 800w, /education/img/six-chip-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 60vw"><img src="/education/img/six-chip.jpg" width="1200" height="825" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    </div>
+    <fieldset class="es-list">
+      <legend class="vh">Pick a part of the controller</legend>
+      <div class="es-part">
+        <label><input type="radio" name="part" value="sticks" checked><span class="es-name">Sticks</span><span class="es-sub">Math</span></label>
+        <div class="es-more"><p>Each stick is a coordinate plane. Its rim is a circle, and the way it feels is a function that someone chose.</p><p class="es-links"><a href="/education/lessons/treasure-on-the-grid/">Treasure on the Grid</a><a href="/education/lessons/full-tilt/">How Far Is Full Tilt?</a><a href="/education/lessons/bend-the-curve/">Bend the Curve</a></p></div>
+      </div>
+      <div class="es-part">
+        <label><input type="radio" name="part" value="motion"><span class="es-name">Motion sensor</span><span class="es-sub">Physics</span></label>
+        <div class="es-more"><p>At rest it reads 1 g, the push that holds the controller up. In motion it reads how fast you turn.</p><p class="es-links"><a href="/education/lessons/which-way-is-up/">Which Way Is Up?</a><a href="/education/lessons/adding-up-a-turn/">Adding Up a Turn</a></p></div>
+      </div>
+      <div class="es-part">
+        <label><input type="radio" name="part" value="shakers"><span class="es-name">Motors</span><span class="es-sub">Sound</span></label>
+        <div class="es-more"><p>A small weight runs in a circle, and the whole controller shakes. You can feel it, hear it and count it.</p><p class="es-links"><a href="/education/lessons/feel-the-buzz/">Feel the Buzz</a></p></div>
+      </div>
+      <div class="es-part">
+        <label><input type="radio" name="part" value="light"><span class="es-name">Light bar</span><span class="es-sub">Color</span></label>
+        <div class="es-more"><p>Red, green and blue light make every color on it. Three numbers say how much of each.</p><p class="es-links"><a href="/education/lessons/mixing-light/">Mixing Light</a></p></div>
+      </div>
+      <div class="es-part">
+        <label><input type="radio" name="part" value="buttons"><span class="es-name">Buttons</span><span class="es-sub">Logic</span></label>
+        <div class="es-more"><p>A button is on or off. Eight of them can write any number from 0 to 255.</p><p class="es-links"><a href="/education/lessons/two-button-messages/">Two-Button Messages</a><a href="/education/lessons/eight-switches/">Eight Switches, One Number</a></p></div>
+      </div>
+      <div class="es-part">
+        <label><input type="radio" name="part" value="chip"><span class="es-name">Main chip</span><span class="es-sub">Computer science</span></label>
+        <div class="es-more"><p>It looks at every part, packs what it finds into bytes, and sends them many times a second.</p><p class="es-links"><a href="/education/lessons/caught-in-between/">Caught in Between</a><a href="/education/lessons/reading-the-wire/">Reading the Wire</a></p></div>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section class="ep" aria-labelledby="ep-h">
+  <div class="wrap ep-in">
+    <div class="ep-copy">
+      <h2 class="t-1" id="ep-h">Push the stick.</h2>
+      <p class="t-lede">It moves the point, and the numbers follow your thumb. If a controller is connected, press one of its buttons and use the real one.</p>
+    </div>
+    <div class="ep-pad"><div id="hubPad"><img src="/education/img/pad.webp" width="900" height="675" alt="A controller with its left stick pushed up and to the right." loading="lazy"></div></div>
+    <div class="ep-plane"><div id="hubPlane"><svg viewBox="0 0 640 640" role="img" aria-label="The point (0.60, 0.80) on a coordinate plane. It lies on the circle around the center with the radius 1."><g fill="none" stroke-width="1.5"><path d="M58.0 58.0V582.0M58.0 582.0H582.0" class="g" stroke="#2a3546"/><path d="M84.2 58.0V582.0M58.0 555.8H582.0" class="g" stroke="#1a2230"/><path d="M110.4 58.0V582.0M58.0 529.6H582.0" class="g" stroke="#1a2230"/><path d="M136.6 58.0V582.0M58.0 503.4H582.0" class="g" stroke="#1a2230"/><path d="M162.8 58.0V582.0M58.0 477.2H582.0" class="g" stroke="#1a2230"/><path d="M189.0 58.0V582.0M58.0 451.0H582.0" class="g" stroke="#2a3546"/><path d="M215.2 58.0V582.0M58.0 424.8H582.0" class="g" stroke="#1a2230"/><path d="M241.4 58.0V582.0M58.0 398.6H582.0" class="g" stroke="#1a2230"/><path d="M267.6 58.0V582.0M58.0 372.4H582.0" class="g" stroke="#1a2230"/><path d="M293.8 58.0V582.0M58.0 346.2H582.0" class="g" stroke="#1a2230"/><path d="M346.2 58.0V582.0M58.0 293.8H582.0" class="g" stroke="#1a2230"/><path d="M372.4 58.0V582.0M58.0 267.6H582.0" class="g" stroke="#1a2230"/><path d="M398.6 58.0V582.0M58.0 241.4H582.0" class="g" stroke="#1a2230"/><path d="M424.8 58.0V582.0M58.0 215.2H582.0" class="g" stroke="#1a2230"/><path d="M451.0 58.0V582.0M58.0 189.0H582.0" class="g" stroke="#2a3546"/><path d="M477.2 58.0V582.0M58.0 162.8H582.0" class="g" stroke="#1a2230"/><path d="M503.4 58.0V582.0M58.0 136.6H582.0" class="g" stroke="#1a2230"/><path d="M529.6 58.0V582.0M58.0 110.4H582.0" class="g" stroke="#1a2230"/><path d="M555.8 58.0V582.0M58.0 84.2H582.0" class="g" stroke="#1a2230"/><path d="M582.0 58.0V582.0M58.0 58.0H582.0" class="g" stroke="#2a3546"/><path d="M26.6 320.0H613.4M320.0 613.4V26.6" stroke="#8693a6" stroke-width="2.5"/><circle cx="320.0" cy="320.0" r="262" stroke="#a9b4c4" stroke-width="2.5" stroke-dasharray="7 8"/></g><path d="M320.0 320.0H477.2V110.4Z" fill="#7cc7ea" fill-opacity=".14"/><g fill="none" stroke-width="5" stroke-linecap="round"><path d="M320.0 320.0H477.2V110.4" stroke="#7cc7ea"/><path d="M320.0 320.0L477.2 110.4" stroke="#ff6b2c"/></g><circle cx="477.2" cy="110.4" r="12" fill="#ff6b2c"/><g fill="#a9b4c4" font-family="Segoe UI, sans-serif" font-size="19" text-anchor="middle"><text x="596.0" y="345.0">1</text><text x="41.0" y="345.0">−1</text><text x="305.0" y="47.0">1</text><text x="300.0" y="606.0">−1</text><text x="623.9" y="326.0" fill="#eef2f7">x</text><text x="320.0" y="18.7" fill="#eef2f7">y</text></g></svg></div></div>
+    <div class="ep-say">
+      <p class="ep-line" id="hubLine"><b>0.60</b>² + <b>0.80</b>² <span>=</span> <b>1.00</b>²</p>
+      <p class="ep-word" id="hubWord">x is 0.60 and y is 0.80. The point is 1.00 from the center.</p>
+      <p class="vh" role="status" id="hubSay"></p>
+      <p class="more"><a href="/education/labs/stick/">Open the stick lab <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ef" id="find" aria-labelledby="ef-h">
+  <div class="ef-top">
+    <h2 class="t-1" id="ef-h">Find a lesson.</h2>
+    <p class="t-lede">49 lessons and projects. Each has its plan, slides, student sheet, answers and a guide for home.</p>
+  </div>
+  <form class="ef-form" id="finder" role="search" aria-label="Find a lesson" hidden>
+    <fieldset class="picks ef-picks"><legend class="vh">Grades</legend>
+      <label><input type="radio" name="band" value="" checked><span>All grades</span></label>
+      <label><input type="radio" name="band" value="K-2"><span>K to 2</span></label>
+      <label><input type="radio" name="band" value="3-5"><span>3 to 5</span></label>
+      <label><input type="radio" name="band" value="6-8"><span>6 to 8</span></label>
+      <label><input type="radio" name="band" value="9-12"><span>9 to 12</span></label>
+      <label><input type="radio" name="band" value="college"><span>College</span></label>
+    </fieldset>
+    <label class="ef-select"><span class="vh">Subject</span><select name="subject"><option value="">All subjects</option><option value="math">Math</option><option value="science">Science</option><option value="computing">Computer science</option><option value="engineering">Engineering and technology</option><option value="arts">Music and media arts</option><option value="history">History and social studies</option><option value="writing">Reading and writing</option></select></label>
+    <label class="ef-field"><span class="vh">Words</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" name="q" placeholder="A topic, such as triangles" autocomplete="off" spellcheck="false"></label>
+    <p class="vh" role="status" id="found"></p>
+  </form>
+  <ul class="lcs" id="lessons" data-first="9">
+    <li class="lc" data-bands="6-8" data-subjects="math" data-strand="explore" data-find="how far is full tilt? a stick pushed to its rim is a point in the plane. how far from the center is it? how far is &#34;all the way&#34;? math grade 6 mathematics grade 7 mathematics grade 8 mathematics read a stick&#39;s position as an ordered pair in all four quadrants. find a point&#39;s distance from the center with the pythagorean theorem. decide from measured points whether a rim is a circle. compare the area of a circle with the area of the square around it. ordered pair quadrant distance radius rim pythagorean theorem distance formula coordinates hypotenuse radius square root integers negative numbers trig geometry triangle right triangle pi area circle percent joystick decimal ratio homeschool home edition">
+  <a href="/education/lessons/full-tilt/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/full-tilt-480.avif 480w, /education/img/tiles/full-tilt-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/full-tilt.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>How Far Is Full Tilt?</strong><span class="lc-facts">Grades 6 to 8, math, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="6-8" data-subjects="math science arts" data-strand="explore" data-find="mixing light a color of light is three numbers. what do red light and green light make? what do red light and green light make? science math media arts grade 6 science grade 7 science grade 8 science grade 6 mathematics grade 8 mathematics middle school media arts predict the color that two or three lights make together. explain with a model what a colored sheet sends back in colored light. write a color as percents, as numbers from 0 to 255 and as a hex code. measure how far apart two colors are with the pythagorean theorem. reflect absorb model hex code light bar rgb hex color colors percent primary additive wave spectrum optics art design pixel eye cone cells mixing homeschool home edition">
+  <a href="/education/lessons/mixing-light/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/mixing-light-480.avif 480w, /education/img/tiles/mixing-light-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/mixing-light.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Mixing Light</strong><span class="lc-facts">Grades 6 to 8, science and math, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="K-2" data-subjects="science" data-strand="explore" data-find="feel the buzz sprinkles jump on a bowl, and nobody touched it. what made them jump? what makes a sound? science kindergarten science grade 1 science grade 2 science show that a thing that makes a sound shakes. show that a sound can make another thing shake. plan one small test, make a guess, and tell what happened. name the button as the input and the motor as the output. vibrate motor input output vibration vibrate sound waves motor motors rumble haptic energy cause and effect five senses touch homeschool home edition">
+  <a href="/education/lessons/feel-the-buzz/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/feel-the-buzz-480.avif 480w, /education/img/tiles/feel-the-buzz-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/feel-the-buzz.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Feel the Buzz</strong><span class="lc-facts">Grades K to 2, science, 35 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="6-8" data-subjects="computing" data-strand="code" data-find="open the lock a program is a list of steps. six of them in the right order open this lock. what does a computer do with a list of steps? computer science middle school computer science first high school computer science course read a program from the top and say what it does before it runs. write a list of steps in c# that opens the lock. find the mistake in a program and repair it. program statement sequence bug program programming variables loop condition c# windows first program brute force combination coding if statement debugging bug homeschool home edition">
+  <a href="https://hidmaestro.org/education/lessons/open-the-lock/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/open-the-lock-480.avif 480w, /education/img/tiles/open-the-lock-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/open-the-lock.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Open the Lock</strong><span class="lc-facts">Grades 6 to 8, computer science, 45 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12" data-subjects="math science" data-strand="explore" data-find="which way is up? a motion sensor at rest reads 1 g. how that 1 g splits says which way it leans. what does a motion sensor read while nothing moves? physics math physics geometry precalculus say what a motion sensor measures at rest and in free fall, and why. find the angle of a slope from its height and length with the inverse sine. split 1 g into its parts on a slope, and find the angle with the inverse tangent. compare two measurements of one angle and find the error of a sensor. accelerometer g along across inverse sine calibrate trigonometry trig sine cosine tangent arctangent vector vectors force components accelerometer gravity free fall inclined plane triangle right triangle angle degrees slope tilt ratio homeschool home edition">
+  <a href="/education/lessons/which-way-is-up/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/which-way-is-up-480.avif 480w, /education/img/tiles/which-way-is-up-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/which-way-is-up.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Which Way Is Up?</strong><span class="lc-facts">Grades 9 to 12, physics and math, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="6-8" data-subjects="science computing engineering" data-strand="build" data-find="a button made of foil two pieces of foil, two wires and eleven lines of code make a button for a game controller. how does a game know that you pressed a button? computer science engineering science middle school computer science middle school technology and engineering physical science build a switch from foil and tell from a 1 or a 0 whether its circuit is closed. predict which materials close a circuit, then test them. read a short program, say what it will do, and change it. find a fault by checking one link of the chain at a time. circuit switch conductor insulator pin ground circuit circuits copper conductor resistor pull-up button gpio raspberry pi electronics voltage debounce electricity python coding programming homeschool home edition">
+  <a href="/education/lessons/foil-button/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/foil-button-480.avif 480w, /education/img/tiles/foil-button-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/foil-button.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>A Button Made of Foil</strong><span class="lc-facts">Grades 6 to 8, computer science and engineering, 2 periods</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="3-5" data-subjects="science computing" data-strand="explore" data-find="two-button messages two buttons can send any word when both sides know the code. which code is the best one? how can two buttons send any word? science computer science grade 3 science grade 4 science grade 5 science elementary computer science send a word with two buttons in three different codes. count presses, and use the counts to say which code fits a job. show what one wrong press does to a message. invent a code and check that nobody can mix it up. code pattern pause noise morse communication code decode encryption secret message information patterns binary homeschool home edition">
+  <a href="/education/lessons/two-button-messages/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/two-button-messages-480.avif 480w, /education/img/tiles/two-button-messages-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/two-button-messages.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Two-Button Messages</strong><span class="lc-facts">Grades 3 to 5, science and computer science, 45 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="6-8 9-12" data-subjects="math computing" data-strand="code" data-find="344 controllers, one question a program counts what a person can&#39;t. what it says depends on what you count. do wheels have more buttons than gamepads? computer science math grade 8 computer science high school computer science computer science principles statistics filter and count records with a loop and a condition. find missing values and outliers in data, and show how they change an answer. answer a question with a number, a chart and one sentence that says what the data can&#39;t tell. record missing value mean median outlier filter data analysis json query filter chart sorting files api coding programming if statement boolean logic mean median outlier career homeschool home edition">
+  <a href="https://hidmaestro.org/education/lessons/344-controllers/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/344-controllers-480.avif 480w, /education/img/tiles/344-controllers-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/344-controllers.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>344 Controllers, One Question</strong><span class="lc-facts">Grades 8 to 12, computer science and math, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="6-8 9-12" data-subjects="computing engineering" data-strand="explore" data-find="controls for everyone a controller can fit the player. build a layout for a stated need, test it, and show with numbers that it fits. which layout is better, and for whom? engineering technology computer science middle school science technology and engineering education computer science game design turn a player&#39;s stated need into constraints and into criteria with weights. build two layouts for one need and test them in a fair way. combine the best parts of two layouts and test the new one against the older one. choose a layout and defend the choice with numbers and a tester&#39;s words. layout need constraint criterion weight tester accessibility accessible inclusive design thinking user experience ux engineering design process prototype disability special education universal design barriers inclusion remapping career homeschool home edition">
+  <a href="/education/lessons/controls-for-everyone/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/controls-for-everyone-480.avif 480w, /education/img/tiles/controls-for-everyone-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/controls-for-everyone.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Controls for Everyone</strong><span class="lc-facts">Grades 6 to 12, engineering and technology, 5 days</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="K-2" data-subjects="science engineering arts" data-strand="explore" data-find="a sound you can see pluck a ruler or a rubber band. make a low and a high sound that friends can&#39;t mix up. what makes a sound high or low? science engineering music kindergarten science grade 1 science grade 2 science elementary music find out which end of a ruler and which rubber band sounds high. show that a slow wiggle sounds low and a fast one sounds high. make a thing with a low and a high sound, and draw what shakes. test with friends whether a soft sound can be high. high low pluck tight instrument music pitch rubber band ruler vibration sound waves maker craft homeschool home edition">
+  <a href="/education/lessons/a-sound-you-can-see/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/a-sound-you-can-see-480.avif 480w, /education/img/tiles/a-sound-you-can-see-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/a-sound-you-can-see.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>A Sound You Can See</strong><span class="lc-facts">Grades K to 2, science and engineering, 2 days</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="3-5" data-subjects="math" data-strand="explore" data-find="treasure on the grid two numbers lead to one place. what happens when you swap them? how can two numbers name one place? math grade 5 mathematics find a place from two numbers, first right and then up. name the origin, the x-axis and the y-axis. show what happens when somebody swaps the two numbers. turn two rules into points, and say what the points have in common. ordered pair origin x-axis y-axis coordinate plane coordinates ordered pair graphing first quadrant map grid geometry joystick counting homeschool home edition">
+  <a href="/education/lessons/treasure-on-the-grid/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/treasure-on-the-grid-480.avif 480w, /education/img/tiles/treasure-on-the-grid-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/treasure-on-the-grid.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Treasure on the Grid</strong><span class="lc-facts">Grade 5, math, 45 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="3-5" data-subjects="science computing engineering" data-strand="explore" data-find="invent a code somebody needs a code of a&#39;s and b&#39;s. invent one that fits, test it with another team, and make it better. which code is good, and for whom? science engineering computer science grade 3 science grade 4 science grade 5 science elementary computer science read what a code has to do well, and pick the number that shows it. make a code for eight words that nobody can mix up. test a code with another team, change one thing, and test both codes on one day. tell a person which code to use, with a number as the reason, and name its weak spot. code need flip fair test weak spot engineering design communication error correction signal morse pattern homeschool home edition">
+  <a href="/education/lessons/invent-a-code/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/invent-a-code-480.avif 480w, /education/img/tiles/invent-a-code-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/invent-a-code.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Invent a Code</strong><span class="lc-facts">Grades 3 to 5, science and engineering, 3 days</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="6-8" data-subjects="computing engineering" data-strand="build" data-find="the card decides one small board can be a desktop computer, a music player or a controller adapter. its card decides. what makes this computer a controller adapter? computer science engineering middle school computer science middle school technology and engineering test a computer with and without its card, and tell what the hardware does and what the software does. draw a system and label its input, its program and its output. predict from a rule what will come out, then test it. change a rule so that a button does another job. hardware software program system input output raspberry pi linux boot sd card operating system install ssh terminal wi-fi hotspot computer inside homeschool home edition">
+  <a href="/education/lessons/the-card-decides/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/the-card-decides-480.avif 480w, /education/img/tiles/the-card-decides-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/the-card-decides.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>The Card Decides</strong><span class="lc-facts">Grades 6 to 8, computer science and engineering, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="6-8" data-subjects="math" data-strand="explore" data-find="the stick that won&#39;t sit still let go of a thumbstick, and it still reads something. two numbers say what is wrong. nobody touches the stick. what does it read? math grade 6 mathematics grade 7 mathematics grade 8 mathematics describe 200 readings with two numbers, the offset of their center and their spread. draw a dot plot and work out its mean and its mean absolute deviation. choose a dead zone from data and say what it costs. tell drift from noise, and name the repair that fits each one. offset spread noise dead zone mean absolute deviation dot plot statistics mean median average variability histogram dot plot box plot data stick drift calibration measurement error joystick percent decimal homeschool home edition">
+  <a href="/education/lessons/wont-sit-still/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/wont-sit-still-480.avif 480w, /education/img/tiles/wont-sit-still-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/wont-sit-still.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>The Stick That Won’t Sit Still</strong><span class="lc-facts">Grades 6 to 8, math, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="6-8" data-subjects="math science" data-strand="explore" data-find="how fast are you? a lamp lights up and you press. ten tries tell you more than one. which of your numbers is your time? science math middle school life science grade 6 mathematics grade 7 mathematics find the median and the quartiles of ten tries and draw them as a box plot. decide with a rule that was made before looking which tries count. compare two groups by their medians and boxes and say whether they differ. explain how sense, nerves, brain, muscle and machine share a reaction time. reaction time median quartile box plot outlier receptor statistics median quartile outlier box plot reflex nervous system neuron biology brain psychology bluetooth wireless cable latency delay homeschool home edition">
+  <a href="/education/lessons/how-fast-are-you/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/how-fast-are-you-480.avif 480w, /education/img/tiles/how-fast-are-you-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/how-fast-are-you.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>How Fast Are You?</strong><span class="lc-facts">Grades 6 to 8, science and math, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="6-8" data-subjects="math computing" data-strand="explore" data-find="eight switches, one number a button is on or off. eight of them can write any number from 0 to 255, or a letter. how many different numbers can eight switches make? computer science math middle school computer science grade 6 mathematics grade 7 technology applications grade 8 technology applications turn eight buttons into one number from 0 to 255, and back. show the same byte as switches, as a number, in hex and as a letter. find how many bits are enough for a number of positions. use a mask to check one button inside a byte. bit byte binary hex mask binary base 2 powers of two exponents ascii place value logic mask bitwise hexadecimal bits counting on and off lights addition homeschool home edition">
+  <a href="/education/lessons/eight-switches/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/eight-switches-480.avif 480w, /education/img/tiles/eight-switches-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/eight-switches.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Eight Switches, One Number</strong><span class="lc-facts">Grades 6 to 8, computer science and math, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="6-8" data-subjects="engineering history writing" data-strand="history" data-find="the cross one part on one support does the work of four switches, and a patent from the 1980s says how. how can one part do the work of four switches? engineering reading social studies grade 6 to 8 technology and engineering grade 6 to 8 social studies find all patterns that four switches can make, and those that a cross on a support makes. explain why seven of the sixteen patterns can&#39;t happen. read a drawing and three claims of a patent, and tell what the patent protects. contact pattern support patent claim history patent invention lever pivot switch d-pad primary source technical reading combinations homeschool home edition">
+  <a href="/education/lessons/the-cross/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/the-cross-480.avif 480w, /education/img/tiles/the-cross-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/the-cross.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>The Cross</strong><span class="lc-facts">Grades 6 to 8, engineering and reading, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="6-8" data-subjects="math engineering" data-strand="explore" data-find="the controller test lab three controllers, three tests, and two buyers who want different things. measure, and write the one page that both can use. which controller is the better one, and for whom? math engineering grade 6 mathematics grade 7 mathematics grade 8 mathematics middle school science and engineering turn what a buyer says into a rule for &#34;better&#34;, and plan a fair test before you measure. measure three controllers and describe each set of data by its middle and its spread. compare two sets of data and decide whether the test shows a difference. write one page on which every claim has a number, a graph and a reason for how sure you are. claim farthest reading rim spread gap overlap statistics fair test experiment report consumer product test box plot measurement bluetooth test lab review homeschool home edition">
+  <a href="/education/lessons/controller-test-lab/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/controller-test-lab-480.avif 480w, /education/img/tiles/controller-test-lab-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/controller-test-lab.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>The Controller Test Lab</strong><span class="lc-facts">Grades 6 to 8, math and engineering, 5 days</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="6-8 9-12" data-subjects="science engineering" data-strand="build" data-find="the controller they asked for cardboard, foil and foam make a controller for one player. build it three times, test it each time, and show why it fits. how hard should a button be to press? engineering technology science middle school technology and engineering introduction to engineering physical computing physical science turn what a player says into targets that can be measured. draw the circuit of two switches and build a controller from it. test two versions in a fair way and change one thing at a time. choose a version and defend it with measurements and a tester&#39;s words. push spacer target version ground tester accessibility disability engineering design prototype circuit electricity interview user test force grams capstone python coding programming raspberry pi career homeschool home edition">
+  <a href="/education/lessons/the-controller-they-asked-for/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/the-controller-they-asked-for-480.avif 480w, /education/img/tiles/the-controller-they-asked-for-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/the-controller-they-asked-for.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>The Controller They Asked For</strong><span class="lc-facts">Grades 6 to 12, engineering and technology, 8 days</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="6-8 9-12" data-subjects="math computing arts" data-strand="code" data-find="keep the beat a loop plays a drum 40 times. does it stay on time? how does a program keep the beat? computer science math music middle school computer science first high school computer science course grade 6 mathematics grade 7 mathematics turn a tempo in beats a minute into milliseconds for one beat, and back. write a loop in c# that repeats a drum pattern. explain from measurements why small delays add up, and repair the loop with a clock. loop beat tempo millisecond loop time rhythm beats per minute tempo music timer coding programming homeschool home edition">
+  <a href="https://hidmaestro.org/education/lessons/keep-the-beat/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/keep-the-beat-480.avif 480w, /education/img/tiles/keep-the-beat-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/keep-the-beat.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Keep the Beat</strong><span class="lc-facts">Grades 6 to 9, computer science and math, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="6-8 9-12" data-subjects="math computing" data-strand="code" data-find="one switch, every button an algorithm can give someone a way in, and its order decides how fast it is. how can one switch press eight buttons? computer science math grade 8 computer science first high school computer science course computer science principles statistics write a program that walks through a list and acts on one switch. work out the mean wait for an order, and compare it with a measurement. make the scanner faster with a better order or with groups, and show it with data. give reasons for a design from what a player needs. scan list index algorithm share mean accessibility switch access state machine scanning assistive technology coding programming if statement boolean disability career homeschool home edition">
+  <a href="https://hidmaestro.org/education/lessons/one-switch/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/one-switch-480.avif 480w, /education/img/tiles/one-switch-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/one-switch.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>One Switch, Every Button</strong><span class="lc-facts">Grades 8 to 12, computer science and math, 2 periods</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="6-8 9-12" data-subjects="computing engineering" data-strand="history" data-find="eight buttons, one wire a game pad of 1985 has eight buttons, and a single wire carries them all. how? how can one wire tell about eight buttons? computer science engineering middle school computer science computer science principles engineering explain how two signals and one wire bring eight buttons to a console. read eight bits as buttons and as one number, and write them for given buttons. find what one lost bit does to a reading, and plan a repair. compare a reading of 8 bits with one of 16, and say what grows and what stays. latch clock bit shift register microsecond history shift register serial parallel clock latch bits binary computer hardware protocol homeschool home edition">
+  <a href="/education/lessons/eight-buttons-one-wire/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/eight-buttons-one-wire-480.avif 480w, /education/img/tiles/eight-buttons-one-wire-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/eight-buttons-one-wire.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Eight Buttons, One Wire</strong><span class="lc-facts">Grades 6 to 12, computer science and engineering, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12" data-subjects="math computing engineering" data-strand="build" data-find="one press, many clicks a button bounces for a few thousandths of a second, and a program has to know how long to wait. how many times did you press? computer science engineering mathematics high school computer science engineering statistics measure something that is too fast for the eye with time stamps. draw a histogram of measured times and say what its middle and its longest value tell you. choose how long a program waits, and defend the choice with two limits that you measured. compare two ways to hide a bounce by what each one costs. bounce time stamp histogram millisecond debounce latency debounce switch bounce probability chance python coding programming statistics homeschool home edition">
+  <a href="/education/lessons/one-press-many-clicks/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/one-press-many-clicks-480.avif 480w, /education/img/tiles/one-press-many-clicks-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/one-press-many-clicks.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>One Press, Many Clicks</strong><span class="lc-facts">Grades 9 to 12, computer science and engineering, 2 periods</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12" data-subjects="math science computing engineering" data-strand="build" data-find="from volts to numbers a thumbstick gives a voltage, a chip turns it into a number, and your function turns the number into a move. how does a stick&#39;s position get into a computer? engineering physics mathematics computer science engineering physics algebra 1 high school computer science work out the voltage of a divider, and check it with a measurement. say how a chip turns a voltage into a number with ten questions. write the function that turns a count into a position, from three measured points. find the fault in a stick&#39;s program from what the player does. voltage divider converter sample bit slope intercept analog to digital converter adc voltage divider ohm&#39;s law ohms linear equation joystick python coding programming circuit electricity potentiometer binary search fraction ratio share career homeschool home edition">
+  <a href="/education/lessons/from-volts-to-numbers/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/from-volts-to-numbers-480.avif 480w, /education/img/tiles/from-volts-to-numbers-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/from-volts-to-numbers.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>From Volts to Numbers</strong><span class="lc-facts">Grades 9 to 12, engineering and physics, 2 periods</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12" data-subjects="computing" data-strand="build" data-find="name, address, port the name finds the address, the address finds the machine, and the port finds the program. what has to work before a page opens? computer science networking high school computer science networking cybersecurity say what a name, an address and a port each do on the way to a page. run one test for each step and read what the pc answers. write a chart that leads somebody else to the step that broke. work out how long a code holds out against somebody who guesses. address port local name status code timeout firewall ip address tcp udp port network networking packet server client lan internet web page website browser http python coding troubleshooting career homeschool home edition">
+  <a href="/education/lessons/name-address-port/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/name-address-port-480.avif 480w, /education/img/tiles/name-address-port-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/name-address-port.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Name, Address, Port</strong><span class="lc-facts">Grades 9 to 12, computer science and networking, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12" data-subjects="math computing" data-strand="code" data-find="draw with a stick cosine and sine turn time into a point on a circle. what do x and y have to do to draw a circle? math computer science algebra 2 precalculus high school computer science explain how x = r cos t and y = r sin t lead a dot around a circle. predict what a new radius, start, direction or speed does to the figure, and check it. read amplitude and period from the graph of x over time. radian amplitude period parameter parametric equations sine cosine circle unit circle trigonometry polar lissajous coding programming angle degrees pi joystick homeschool home edition">
+  <a href="https://hidmaestro.org/education/lessons/draw-with-a-stick/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/draw-with-a-stick-480.avif 480w, /education/img/tiles/draw-with-a-stick-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/draw-with-a-stick.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Draw With a Stick</strong><span class="lc-facts">Grades 9 to 12, math and computer science, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12" data-subjects="computing engineering arts" data-strand="code" data-find="a controller of your own choose what it is for, write its program, let three people try it, and say why you changed it. how do you find out whether a controller is good? computer science engineering design high school computer science computer science principles engineering design game design turn a purpose into a list of things a controller has to do that anybody can check. plan a controller on paper and write the program that makes it work. let three people try it, and change it for reasons that stand in the table of the test. describe it on one page so that a stranger can use it. key map tester version label report data sheet capstone design project engineering iteration user testing virtual controller coding programming presentation career homeschool home edition">
+  <a href="https://hidmaestro.org/education/lessons/a-controller-of-your-own/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/a-controller-of-your-own-480.avif 480w, /education/img/tiles/a-controller-of-your-own-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/a-controller-of-your-own.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>A Controller of Your Own</strong><span class="lc-facts">Grades 9 to 12, computer science and engineering, 10 days</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12" data-subjects="math" data-strand="explore" data-find="bend the curve between your thumb and the game stands a function. its shape decides how the game feels. what does the game do with your thumb? math algebra 2 precalculus write a stick&#39;s response as a piecewise function with the domain of each part. explain the dead zone as a shift and a stretch, and say what both do to a graph. find average rates of change near the center and near the rim and compare them. find the dead zone and the power of an unknown curve from measured points. dead zone piecewise function average rate of change logarithm functions exponential power function transformation composition piecewise domain range slope rate of change logarithm response curve sensitivity dead zone precalculus joystick graph homeschool home edition">
+  <a href="/education/lessons/bend-the-curve/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/bend-the-curve-480.avif 480w, /education/img/tiles/bend-the-curve-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/bend-the-curve.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Bend the Curve</strong><span class="lc-facts">Grades 9 to 12, math, 2 periods</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12" data-subjects="science computing" data-strand="explore" data-find="caught in between a computer never sees your push. it looks now and then, and the rest is gone. how often is often enough? computer science physics computer science principles physics engineering describe what a list of samples keeps of a push and what it loses. work out how many short taps a sampling rate catches, and which rate is enough. find the size of a step from the number of bits. work out how much room a recording takes, and say what a copy of it keeps. analog digital sample sampling rate bit step sampling aliasing nyquist frequency period digital audio analog signal wave data storage probability chance percent bits analog to digital homeschool home edition">
+  <a href="/education/lessons/caught-in-between/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/caught-in-between-480.avif 480w, /education/img/tiles/caught-in-between-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/caught-in-between.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Caught in Between</strong><span class="lc-facts">Grades 9 to 12, computer science and physics, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12" data-subjects="math engineering" data-strand="explore" data-find="design a feel write the function between a thumb and a game, test it in a fair way, and defend it with its properties and your data. is your curve better, or did you get lucky? math engineering algebra 2 precalculus write a function for a stated job, with its domain, range and parameters, and show that it keeps three rules. compare average rates of change near the center and near the rim, and say what they mean for the thumb. test two curves in a fair way, and decide by a bar that was set before the test. change one thing for a reason, test again, and defend the curve with its properties and the data. response function parameter average rate of change gap bar functions modeling precalculus user test exponential piecewise engineering design joystick homeschool home edition">
+  <a href="/education/lessons/design-a-feel/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/design-a-feel-480.avif 480w, /education/img/tiles/design-a-feel-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/design-a-feel.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Design a Feel</strong><span class="lc-facts">Grades 9 to 12, math and engineering, 4 days</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12" data-subjects="math science" data-strand="explore" data-find="a pendulum with buttons hang a controller from two strings, let it time its own swing, and find out how strong gravity is in your room. how strong is gravity in this room, and how sure are you? physics math physics physical science algebra 2 time a pendulum over ten swings, and test whether the size of the swing changes the time. plan four string lengths, and find g from the slope of t² against l. explain why a ruler that is wrong by the same amount every time leaves that slope alone. give g with an uncertainty, and defend it on one page. period center of mass slope systematic error random error uncertainty pendulum period gravity g simple harmonic motion linear regression graph uncertainty spreadsheet line of best fit linear equation degrees homeschool home edition">
+  <a href="/education/lessons/pendulum-with-buttons/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/pendulum-with-buttons-480.avif 480w, /education/img/tiles/pendulum-with-buttons-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/pendulum-with-buttons.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>A Pendulum With Buttons</strong><span class="lc-facts">Grades 9 to 12, physics and math, 3 days</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12" data-subjects="computing" data-strand="explore" data-find="write the manual find out what all 20 bytes of a report mean, and write it down so well that a stranger can read one with nothing else. what does a stranger need to know that you know without noticing? computer science computer science principles computer science technology and engineering education document every field of a report of 20 bytes, with its place, size, sign, unit, resting value and allowed values. explain with worked examples how a report is read and how it is checked. test a manual with readers who have nothing else, and change it for reasons that they gave. compare two versions in a fair test, and say how sure the result is. field resting value unit worked example version change list documentation technical writing protocol specification hexadecimal reverse engineering career homeschool home edition">
+  <a href="/education/lessons/write-the-manual/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/write-the-manual-480.avif 480w, /education/img/tiles/write-the-manual-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/write-the-manual.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Write the Manual</strong><span class="lc-facts">Grades 9 to 12, computer science, 5 days</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12 college" data-subjects="computing" data-strand="build" data-find="six digits two sides agree on a secret out loud. six digits show whether somebody sits in between. how do two strangers agree on a secret while everybody listens? computer science cybersecurity high school computer science cybersecurity discrete mathematics work out a shared secret from numbers that everybody may hear. explain why longer numbers stop a listener. show how somebody in between gives themselves away. say why six digits are enough when one side has to choose first. shared secret public number remainder person in the middle hash commitment probability chance password code pairing cryptography encryption key exchange diffie hellman modular arithmetic remainder powers exponents hash cybersecurity homeschool home edition">
+  <a href="/education/lessons/six-digits/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/six-digits-480.avif 480w, /education/img/tiles/six-digits-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/six-digits.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Six Digits</strong><span class="lc-facts">Grades 10 to 12 and college, computer science and cybersecurity, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12 college" data-subjects="computing" data-strand="build" data-find="who are you? a usb device introduces itself with 18 bytes, and the computer takes its word. how does a pc know what you plugged in? computer science cybersecurity high school computer science cybersecurity introduction to computer systems read the first 18 bytes of a usb device and name its maker, its product and its class. turn two bytes, low byte first, into one number, and back. change what a device says about itself and predict what the pc will write down. compare ways to keep a false keyboard out, by what they stop and by what they cost. descriptor vendor id product id low byte first device class byte usb descriptor vendor product identity cybersecurity trust spoofing security python coding programming career homeschool home edition">
+  <a href="/education/lessons/who-are-you/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/who-are-you-480.avif 480w, /education/img/tiles/who-are-you-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/who-are-you.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Who Are You?</strong><span class="lc-facts">Grades 10 to 12 and college, computer science and cybersecurity, 2 periods</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12 college" data-subjects="science computing" data-strand="code" data-find="swing small steps in time turn a law into motion. two lines in the wrong order break it. can a program break a law of physics? physics computer science high school physics ap physics 1 college physics high school computer science write a pendulum&#39;s law of motion as lines of a program that run again and again. measure the period of a simulated and of a real pendulum and compare it with 2π√(l/g). decide from the swing and its energy which of two programs is true to physics. say what a shorter time step changes and what it can&#39;t repair. angular acceleration time step simulation period energy simple harmonic motion pendulum spring oscillation damping physics simulation sine coding programming angle degrees homeschool home edition">
+  <a href="https://hidmaestro.org/education/lessons/swing/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/swing-480.avif 480w, /education/img/tiles/swing-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/swing.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Swing</strong><span class="lc-facts">Grades 11 to 12 and college, physics and computer science, 75 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12 college" data-subjects="computing engineering" data-strand="code" data-find="write your own label a device describes itself, and the computer believes the description. what does a computer do when a label is wrong? computer science computer engineering high school computer science computer science principles introduction to computer systems match the bytes of a label with what they say. work out the size of a report from its parts. change a label and predict what the computer will see. byte hexadecimal report descriptor hid report descriptor bits bytes usb format specification data structure coding programming homeschool home edition">
+  <a href="https://hidmaestro.org/education/lessons/your-own-label/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/your-own-label-480.avif 480w, /education/img/tiles/your-own-label-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/your-own-label.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Write Your Own Label</strong><span class="lc-facts">Grades 10 to 12 and college, computer science and computer engineering, 75 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12 college" data-subjects="computing" data-strand="code" data-find="the game talks back some code waits to be called. a game shakes the controller, and your program answers. when does a line of code run? computer science high school computer science computer science principles game programming first college programming course say in which order the lines of a program run when some of them wait for an event. turn a strength from 0 to 1 into a byte and write it in hexadecimal. write a handler that reacts to a message, with a bar and with a button. event handler callback byte hexadecimal events callback feedback output rumble haptics input state coding programming if statement career homeschool home edition">
+  <a href="https://hidmaestro.org/education/lessons/the-game-talks-back/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/the-game-talks-back-480.avif 480w, /education/img/tiles/the-game-talks-back-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/the-game-talks-back.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>The Game Talks Back</strong><span class="lc-facts">Grades 9 to 12 and college, computer science, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12 college" data-subjects="math computing engineering" data-strand="code" data-find="too little, too much feedback measures, compares and corrects. too strong, and it comes back as a swing. how strongly should a program correct itself? engineering math computer science high school engineering algebra 2 precalculus high school computer science first college course in engineering write the correction of a feedback loop and name its three steps. predict the error after n corrections from the gain and check it against data. choose a gain by settling time and overshoot and defend it with a graph. explain why late answers need less gain. feedback error gain overshoot settling time stable coding programming control theory feedback loop gain exponential decay geometric sequence percent error overshoot stability career homeschool home edition">
+  <a href="https://hidmaestro.org/education/lessons/too-little-too-much/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/too-little-too-much-480.avif 480w, /education/img/tiles/too-little-too-much-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/too-little-too-much.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Too Little, Too Much</strong><span class="lc-facts">Grades 11 to 12 and college, engineering and math, 75 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12 college" data-subjects="math computing" data-strand="code" data-find="how long is a millisecond? ask for one millisecond, 500 times. the answers say more than an average can. how long does a wait of one millisecond really take? statistics computer science ap® statistics course introductory statistics introduction to computer systems collect 500 measurements with a program, and describe their histogram by shape, center, spread and outliers. say which question the median, the mean and the 95th percentile each answer, and choose one for a purpose. explain why a wait takes longer than asked. distribution median mean percentile quartile outlier timing latency jitter histogram operating system scheduler threads clock coding programming statistics bluetooth decimal career homeschool home edition">
+  <a href="https://hidmaestro.org/education/lessons/how-long-is-a-millisecond/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/how-long-is-a-millisecond-480.avif 480w, /education/img/tiles/how-long-is-a-millisecond-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/how-long-is-a-millisecond.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>How Long Is a Millisecond?</strong><span class="lc-facts">Grades 11 to 12 and college, statistics and computer science, 60 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12 college" data-subjects="science computing engineering" data-strand="code" data-find="autopilot a program steers a small car along a road, and the car swings. find out why, and build a better one. the program always steers back to the middle. why does the car leave the road? engineering computer science physics high school engineering high school computer science computer science principles robotics first college course in engineering explain from a graph why a program that knows only the offset swings, and steer against the change of the offset as well. plan versions that change one thing at a time, and test them in a fair way. show in a table and in lines what each change did, and say why. choose a version for a job and defend it with numbers, also from a road it has never seen. offset gain change damp proportional derivative control theory feedback loop robot simulation pid automation autonomous coding programming career homeschool home edition">
+  <a href="https://hidmaestro.org/education/lessons/autopilot/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/autopilot-480.avif 480w, /education/img/tiles/autopilot-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/autopilot.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Autopilot</strong><span class="lc-facts">Grades 11 to 12 and college, engineering and computer science, 10 days</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12 college" data-subjects="math science" data-strand="explore" data-find="adding up a turn a sensor says how fast a controller turns. add it up, and you know how far. how does a game know how far you turned, when its sensor only says how fast? math science precalculus calculus high school physics first college course in calculus or physics read the area under a graph of a turning rate as the angle turned, with its unit and its sign. add up rate times time with left, right, midpoint and trapezoid sums, and write the exact total as an integral. compare how the error of each sum changes when the number of intervals doubles. work out how a small constant error in a rate grows in the sum, and take it away. angular velocity riemann sum definite integral rest calculus integral integration riemann sum area under a curve gyroscope angular velocity derivative drift error angle degrees rate of change career homeschool home edition">
+  <a href="/education/lessons/adding-up-a-turn/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/adding-up-a-turn-480.avif 480w, /education/img/tiles/adding-up-a-turn-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/adding-up-a-turn.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Adding Up a Turn</strong><span class="lc-facts">Grades 11 to 12 and college, math and science, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12 college" data-subjects="computing" data-strand="explore" data-find="reading the wire twenty bytes arrive, many times a second, and none of them says what it means. find out, and write it down for somebody else. how do you find out what a byte means when nobody tells you? computer science computer science principles computer science introduction to computer organization find which byte and which bits carry a control by changing one thing at a time. read buttons, positions and signed numbers from bytes, and write numbers as two bytes. tell which mistakes a counter, a sum and a crc-32 notice, and which ones they miss. write a format so that somebody else can read a report with it. report format low byte first two&#39;s complement checksum crc-32 hexadecimal hex bytes byte endian two&#39;s complement signed checksum crc reverse engineering protocol usb hid cybersecurity bluetooth career homeschool home edition">
+  <a href="/education/lessons/reading-the-wire/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/reading-the-wire-480.avif 480w, /education/img/tiles/reading-the-wire-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/reading-the-wire.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Reading the Wire</strong><span class="lc-facts">Grades 9 to 12 and college, computer science, 2 periods</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12 college" data-subjects="math computing" data-strand="explore" data-find="thumbs and targets farther and smaller takes longer. one straight line says by how much, for a stylus of 1954 and for a thumb today. four times as far. how much longer does it take? statistics computer science human-computer interaction introductory statistics ap® statistics course measure two devices in a random order, and say what the order is good for. describe a scatterplot of time over difficulty by its form, direction, strength and unusual points. say what the slope, the intercept, a residual and r² of a fitted line mean, with their units. use fitted lines to compare two devices and to choose the size of a button. index of difficulty slope intercept r² residual regression scatterplot correlation residual least squares fitts human computer interaction hci experiment design logarithm statistics line of best fit linear equation linear model joystick mouse scatter plot career homeschool home edition">
+  <a href="/education/lessons/thumbs-and-targets/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/thumbs-and-targets-480.avif 480w, /education/img/tiles/thumbs-and-targets-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/thumbs-and-targets.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Thumbs and Targets</strong><span class="lc-facts">Grades 11 to 12 and college, statistics and computer science, 75 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12 college" data-subjects="computing" data-strand="history" data-find="same button, different number a game says that button 0 jumps. on the next controller the same button is number 1. who sorts that out? how can one game work with hundreds of controllers? computer science high school computer science computer science principles introduction to programming write the table that makes one game work with four controllers. read a line of a public list in which letters stand for places. compare how many tables are needed with and without one imagined controller in the middle. compare two answers to the same problem and say whom each one leaves out. special case mapping layout abstraction history abstraction mapping table standard api browser gamepad json lookup career homeschool home edition">
+  <a href="/education/lessons/same-button/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/same-button-480.avif 480w, /education/img/tiles/same-button-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/same-button.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Same Button, Different Number</strong><span class="lc-facts">Grades 9 to 12 and college, computer science, 50 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="9-12 college" data-subjects="math computing" data-strand="explore" data-find="a study of your own ask one question, get your plan signed, measure about ten people or twelve recordings, and say how sure you can be. an ad says that 8 of 10 players are faster with controller b. would you buy it? statistics computer science introductory statistics ap® statistics course human-computer interaction research methods turn a question into two treatments and one number, and write down before the test which difference would matter. plan matched pairs with an order by chance, a reason for the number of people, and consent. analyze matched pairs with a graph and a t interval or a t test, and check the conditions. write a paper that a reader without statistics understands, and say what the study can&#39;t show. treatment matched pairs threshold confidence interval margin of error consent experiment design matched pairs confidence interval t-test hypothesis test research paper statistics probability spreadsheet poster presentation paper homeschool home edition">
+  <a href="/education/lessons/a-study-of-your-own/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/a-study-of-your-own-480.avif 480w, /education/img/tiles/a-study-of-your-own-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/a-study-of-your-own.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>A Study of Your Own</strong><span class="lc-facts">Grades 11 to 12 and college, statistics and computer science, two weeks</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="college" data-subjects="computing engineering" data-strand="build" data-find="every byte yours three bytes say what a player does. 45 more tell the pc how to read them. how does a pc know what three bytes mean? computer science computer engineering introduction to computer systems embedded systems operating systems read a report of three bytes bit by bit with the help of its contract. write the contract for a game controller of your own and say what each clause does. turn a raspberry pi into that controller and move its stick with a program. predict what a pc does with a broken contract, and tell a loud fault from a silent one. report report descriptor item usage padding two&#39;s complement usb hid report descriptor bytes c python linux gadget protocol engineering coding programming homeschool home edition">
+  <a href="/education/lessons/every-byte-yours/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/every-byte-yours-480.avif 480w, /education/img/tiles/every-byte-yours-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/every-byte-yours.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Every Byte Yours</strong><span class="lc-facts">College, computer science and computer engineering, 2 periods</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="college" data-subjects="computing" data-strand="code" data-find="three bytes a controller sends bytes without names. both sides agreed what each bit means. how do two numbers and eight buttons fit into three bytes? computer science first college course in computer systems second college course in programming set, clear and test single bits with shifts and masks. work out by hand which bits of which bytes hold a value, also when it crosses a byte border. write a function that packs a state and one that unpacks it, test the pair, and say what the test can&#39;t show. byte mask shift bit field little-endian round trip low level bytes driver report protocol bit fields packing endianness coding programming boolean career homeschool home edition">
+  <a href="https://hidmaestro.org/education/lessons/three-bytes/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/three-bytes-480.avif 480w, /education/img/tiles/three-bytes-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/three-bytes.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Three Bytes</strong><span class="lc-facts">College, computer science, 2 periods</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="college" data-subjects="computing" data-strand="code" data-find="the torn circle two threads share x and y. almost half of the points on the screen never existed. every line of the program is right. why is the picture wrong? computer science second college course in programming computer systems operating systems find the order of steps that makes a pair of x and y that never existed. repair the program with a lock, and say what the lock guarantees and what it costs. repair it without a lock by swapping one reference, and compare the two. thread race condition critical section mutual exclusion lock atomic threads race condition concurrency lock synchronization shared memory coding programming joystick career homeschool home edition">
+  <a href="https://hidmaestro.org/education/lessons/the-torn-circle/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/the-torn-circle-480.avif 480w, /education/img/tiles/the-torn-circle-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/the-torn-circle.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>The Torn Circle</strong><span class="lc-facts">College, computer science, 75 minutes</span></span>
+  </a>
+</li>
+
+    <li class="lc" data-bands="college" data-subjects="math computing engineering" data-strand="explore" data-find="smooth but slow average a trembling signal and it gets calm. it also gets late. what does a calm signal cost? engineering computer science math signals introduction to engineering introduction to computer science statistics work out a moving average by hand. measure the noise a filter leaves and its delay, and find the rule behind each. write both filters down, one as steps and one as a line of code, and use them. choose a filter for a limit and defend the choice with numbers. noise filter moving average exponential filter delay independent signal processing noise filter moving average exponential smoothing latency delay standard deviation joystick lag career homeschool home edition">
+  <a href="/education/lessons/smooth-but-slow/">
+    <picture><source type="image/avif" srcset="/education/img/tiles/smooth-but-slow-480.avif 480w, /education/img/tiles/smooth-but-slow-900.avif 900w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 460px"><img src="/education/img/tiles/smooth-but-slow.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    <span class="lc-say"><strong>Smooth but Slow</strong><span class="lc-facts">College, engineering and computer science, 75 minutes</span></span>
+  </a>
+</li>
+
+  </ul>
+  <p class="ef-none" id="none" hidden>No lesson fits all of that yet. <button type="button" class="ef-reset">Show all lessons</button></p>
+  <p class="ef-all" id="all" hidden><button type="button" class="btn btn-steel">Show all 49</button></p>
+</section>
+
+<section class="ed" aria-labelledby="ed-h">
+  <picture class="ed-art"><source type="image/avif" srcset="/education/img/desk-1000.avif 1000w, /education/img/desk-1600.avif 1600w, /education/img/desk-2400.avif 2400w" sizes="(max-width: 900px) 130vw, 68vw"><img src="/education/img/desk.jpg" width="1600" height="900" alt="A desk with a printed lesson plan, a student sheet, a quiz, a pencil, a tablet that shows a slide, and a white controller." loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+  <div class="wrap ed-in">
+    <div class="ed-copy">
+      <h2 class="t-1" id="ed-h"><span>Print it.</span> <span>Teach it.</span></h2>
+      <dl class="ed-list">
+        <div><dt>Lesson plan</dt><dd>What to say and ask, minute by minute, what students often get wrong, and what to leave out when time is short.</dd></div>
+        <div><dt>Slides</dt><dd>With notes for you under each one.</dd></div>
+        <div><dt>Student sheet</dt><dd>One page, front and back.</dd></div>
+        <div><dt>Quiz</dt><dd>Ten minutes, form A and form B.</dd></div>
+        <div><dt>Answers</dt><dd>With the steps, the points, and what each wrong answer tells you.</dd></div>
+        <div><dt>Home guide</dt><dd>For a parent and one child, or two.</dd></div>
+      </dl>
+      <p>The Word and PowerPoint files are yours to change. The PDFs are ready for the printer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ew" aria-labelledby="ew-h" id="word">
+  <div class="ew-copy">
+    <h2 class="t-1" id="ew-h"><span>A new quiz</span> <span>with every word.</span></h2>
+    <p class="t-lede">Type a word, and the quiz gets new numbers and a key that fits them. The same word makes the same quiz again, so a colleague can print yours.</p>
+    <form class="ew-form" id="wordForm" hidden>
+      <label for="wordIn">Your word</label>
+      <input id="wordIn" type="text" value="maple" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <fieldset class="picks"><legend class="vh">Form</legend>
+        <label><input type="radio" name="form" value="A" checked><span>Form A</span></label>
+        <label><input type="radio" name="form" value="B"><span>Form B</span></label>
+        <label><input type="radio" name="form" value="key"><span>Key of A</span></label>
+      </fieldset>
+      <p class="vh" role="status" id="wordSay"></p>
+    </form>
+    <p class="more"><a href="/education/exams/">Open the quiz and exam maker <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  </div>
+  <div class="ew-paper" id="paper" tabindex="0" role="region" aria-label="The quiz"><img src="/education/img/quiz.png" width="1200" height="875" alt="The first questions of a quiz about distances on the coordinate plane." loading="lazy"></div>
+</section>
+
+<section class="et" aria-labelledby="et-h">
+  <div class="wrap">
+    <h2 class="t-1" id="et-h">Four ways in.</h2>
+    <ul class="et-grid">
+      <li class="et-tile et-explore"><a href="/education/lessons/?strand=explore">
+        <picture><source type="image/avif" srcset="/education/img/strand-explore-900.avif 900w, /education/img/strand-explore-1600.avif 1600w" sizes="(max-width: 900px) 92vw, 680px"><img src="/education/img/strand-explore.jpg" width="1200" height="675" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="et-say"><strong>Explore</strong><span>Measure, graph, decode and design in the browser. No code.</span></span>
+      </a></li>
+      <li class="et-tile et-history"><a href="/education/history/">
+        <picture><source type="image/avif" srcset="/education/img/strand-history-900.avif 900w, /education/img/strand-history-1600.avif 1600w" sizes="(max-width: 900px) 92vw, 680px"><img src="/education/img/strand-history.jpg" width="1200" height="675" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="et-say"><strong>Look Back</strong><span>How the knob of 1958 became the controller in your hands, and who decided.</span></span>
+      </a></li>
+      <li class="et-tile et-build"><a href="/embedded/education/">
+        <picture><source type="image/avif" srcset="/education/img/strand-build-900.avif 900w, /education/img/strand-build-1600.avif 1600w" sizes="(max-width: 900px) 92vw, 680px"><img src="/education/img/strand-build.jpg" width="1200" height="675" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="et-say"><strong>Build</strong><span>Make a controller from foil, wires and a Raspberry Pi.</span></span>
+      </a></li>
+      <li class="et-tile et-code"><a href="https://hidmaestro.org/education/">
+        <picture><source type="image/avif" srcset="/education/img/strand-code-900.avif 900w, /education/img/strand-code-1600.avif 1600w" sizes="(max-width: 900px) 92vw, 680px"><img src="/education/img/strand-code.jpg" width="1200" height="675" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="et-say"><strong>Code</strong><span>Write a C# program, and Windows sees a game controller.</span></span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap ec" aria-labelledby="ec-h" id="standards">
+  <h2 class="t-1" id="ec-h">It counts.</h2>
+  <p class="t-lede">Each lesson says which standards it fits, and whether in full or in part.</p>
+  <form class="find ec-find" id="standardFind" role="search" aria-label="Find a standard" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input type="search" aria-label="A code, a state or a topic" placeholder="A code, a state or a topic" autocomplete="off" spellcheck="false">
+  </form>
+  <div class="found" id="standardHits" aria-live="polite"></div>
+  <ul class="ec-sets">
+    <li><a href="/education/standards/#math">Common Core math<span>59</span></a></li>
+    <li><a href="/education/standards/#reading">Common Core reading and writing<span>13</span></a></li>
+    <li><a href="/education/standards/#science">Next Generation Science Standards*<span>52</span></a></li>
+    <li><a href="/education/standards/#computer-science">CSTA computer science<span>92</span></a></li>
+    <li><a href="/education/standards/#engineering">Engineering and technology (STEL)<span>27</span></a></li>
+    <li><a href="/education/standards/#digital">ISTE Standards for Students<span>10</span></a></li>
+    <li><a href="/education/standards/#arts">Music and media arts<span>7</span></a></li>
+    <li><a href="/education/standards/#exam-courses">AP® courses<span>92</span></a></li>
+    <li><a href="/education/standards/#california">California<span>78</span></a></li>
+    <li><a href="/education/standards/#florida">Florida<span>153</span></a></li>
+    <li><a href="/education/standards/#new-york">New York<span>72</span></a></li>
+    <li><a href="/education/standards/#texas">Texas<span>211</span></a></li>
+    <li><a href="/education/standards/#virginia">Virginia<span>45</span></a></li>
+    <li><a href="/education/standards/#college">College frameworks<span>38</span></a></li>
+    <li><a href="/education/standards/#careers">Career clusters<span>14</span></a></li>
+  </ul>
+</section>
+
+<section class="wrap ea" aria-labelledby="ea-h">
+  <h2 class="t-1" id="ea-h">Where do you teach?</h2>
+  <ul class="ea-list">
+    <li><a href="/education/for/elementary/">Elementary school<span>Ages 5 to 10</span></a></li>
+    <li><a href="/education/for/middle-school/">Middle school<span>Grades 6 to 8</span></a></li>
+    <li><a href="/education/for/high-school/">High school<span>Grades 9 to 12</span></a></li>
+    <li><a href="/education/for/career-technical/">Career and technical<span>Programs of study</span></a></li>
+    <li><a href="/education/for/college/">College<span>First courses</span></a></li>
+    <li><a href="/education/homeschool/">At home<span>Ages 5 to 18</span></a></li>
+    <li><a href="/education/for/special-education/">Special education<span>One switch is enough</span></a></li>
+    <li><a href="/education/for/libraries-and-clubs/">Libraries and clubs<span>An hour or a season</span></a></li>
+    <li><a href="/education/for/esports/">Esports<span>The science of the gear</span></a></li>
+    <li><a href="/education/for/music-art-pe/">Music, art and PE<span>Rhythm, color, movement</span></a></li>
+    <li><a href="/education/for/adults/">Adults<span>Any age, any start</span></a></li>
+  </ul>
+</section>
+
+<section class="wrap faq eq" aria-labelledby="eq-h">
+  <h2 class="t-1" id="eq-h"><span>Good questions</span> <span>before you start.</span></h2>
+  <div>
+    <details class="fold"><summary>Do we need a controller for every student?</summary><div><p>One for every two students is plenty, and none is needed. Every lab has a controller on the screen that works with a mouse, a finger or the keyboard. Controllers with a cable are the easiest in a class, because nothing has to be paired or charged.</p></div></details>
+    <details class="fold"><summary>Does it run on Chromebooks and iPads?</summary><div><p>Yes. The labs run in Chrome, Edge, Firefox and Safari. On an iPad the controller doesn’t shake, and Firefox doesn’t shake it either. The lessons that read a controller’s raw bytes need Chrome or Edge on a computer or a Chromebook, and they have example data for everybody else.</p></div></details>
+    <details class="fold"><summary>What do you learn about my students?</summary><div><p>Nothing. No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p></div></details>
+    <details class="fold"><summary>What does our IT department have to do?</summary><div><p>For the lessons of the strands Explore and Look Back, allow padforge.org. For the code lessons, allow hidmaestro.org. They run in the browser too, and a Windows computer with the .NET SDK is an extra for those who want one. PadForge itself is a Windows program that no lesson requires. It asks for an administrator each time it starts. <a href="/education/setup/">The setup page</a> has a list for IT.</p></div></details>
+    <details class="fold"><summary>May I change the papers and share them?</summary><div><p>Yes. The license is <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: copy, change and share them with the same license and the source, and don’t sell them. The program PadForge has the same license.</p></div></details>
+    <details class="fold"><summary>Can students find the answers here?</summary><div><p>The answer keys of the student sheets and of the printed quizzes stand on this site for everybody. For a quiz that counts, make one with a word of your own. Its numbers and its key are on no page.</p></div></details>
+    <details class="fold"><summary>Can I teach this without knowing it?</summary><div><p>Yes. Each plan starts with the idea in one minute, says what to ask and what to expect, and takes 15 minutes to prepare.</p></div></details>
+  </div>
+</section>
+
+<section class="get el" aria-labelledby="el-h">
+  <div class="wrap">
+    <h2 class="t-1" id="el-h">Start with one lesson.</h2>
+    <p class="t-lede">Open a lab on the projector, push the stick, and ask what the two numbers mean. The rest of the plan is one click away.</p>
+    <p class="actions"><a class="btn btn-ember" href="/education/lessons/full-tilt/">How Far Is Full Tilt?</a><a class="btn btn-steel" href="/education/lessons/">All lessons</a><a class="btn btn-steel" href="/education/projects/">Projects</a><a class="btn btn-steel" href="/education/exams/">Quizzes and exams</a></p>
+    <p class="fine el-give">The lessons are free, and they stay free.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p>
+      <p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p>
+      <p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p>
+      <p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p>
+      <p>National Core Arts Standards © 2014 National Coalition for Arts Standards. Rights administered by Young Audiences, Inc. New York, NY. https://www.nationalartsstandards.org</p>
+      <p>ISTE Standards © 2024 4.02, ISTE (International Society for Technology in Education), iste.org. All rights reserved.</p>
+      <p>International Technology and Engineering Educators Association. (2020). Standards for technological and engineering literacy: The role of technology and engineering in STEM education. www.iteea.org/STEL.aspx</p>
+      <p>ABET did not review these lessons.</p>
+      <p>Windows is a trademark of Microsoft.</p>
+      <p>Nintendo is a trademark of Nintendo.</p>
+      <p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p>
+      <p>Chromebook and Google are trademarks of Google LLC.</p>
+      <p>iPad and iPhone are trademarks of Apple Inc.</p>
+      <p>Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p>
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

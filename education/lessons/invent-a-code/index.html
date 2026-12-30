@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invent a Code | PadForge Education</title>
+<meta name="description" content="Somebody needs a code of A’s and B’s. Invent one that fits, test it with another team, and make it better. A free project for grades 3-5: plan, slides, student packet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/invent-a-code/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/invent-a-code/">
+<meta property="og:title" content="Invent a Code">
+<meta property="og:description" content="Somebody needs a code of A’s and B’s. Invent one that fits, test it with another team, and make it better. A free project for grades 3-5: plan, slides, student packet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/invent-a-code/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two white game controllers face each other. A paper tape with a row of A’s and B’s runs from one to the other.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Invent a Code",
+ "description": "Somebody needs a code of A’s and B’s. Invent one that fits, test it with another team, and make it better.",
+ "url": "https://padforge.org/education/lessons/invent-a-code/",
+ "image": "https://padforge.org/education/lessons/invent-a-code/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Project",
+ "educationalLevel": "Grades 3-5",
+ "about": [
+  "Science",
+  "Engineering",
+  "Computer science"
+ ],
+ "timeRequired": "PT135M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="Two white game controllers face each other. A paper tape with a row of A’s and B’s runs from one to the other." fetchpriority="high" style="object-position: 50% 60%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">Invent a Code</h1>
+    <div class="ls-go">
+      <p class="t-lede">Somebody needs a code of A’s and B’s. Invent one that fits, test it with another team, and make it better.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/message/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="P2-invent-a-code.zip" data-files="P2-invent-a-code-slides.pptx P2-invent-a-code-slides.pdf P2-invent-a-code-project-plan.docx P2-invent-a-code-project-plan.pdf P2-invent-a-code-project-packet.docx P2-invent-a-code-project-packet.pdf P2-invent-a-code-answer-keys.docx P2-invent-a-code-answer-keys.pdf P2-invent-a-code-home-guide.docx P2-invent-a-code-home-guide.pdf">Get everything<span class="ls-size">1.7 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>3-5</dd></div>
+    <div><dt>Subject</dt><dd>Science, Engineering, Computer science</dd></div>
+    <div><dt>Time</dt><dd>3 periods of 45 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer or tablet with a browser for each team of three or four</li><li>Game controllers, if you have them. The lab also has two big buttons on the screen.</li><li>The project packet, one for each team, and its last page for each student</li><li>Index cards, two for each team, and scrap paper for the readers</li><li>A clock that shows seconds, for each team or on the wall</li></ul></dd></div>
+    <div class="ls-need"><dt>One team needs</dt><dd><ul><li>One computer or tablet with a browser</li><li>One game controller, if you have one</li><li>One project packet</li><li>Two index cards, scrap paper, and a clock that shows seconds</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>A card tells each team who needs a code and what counts most. The team gives eight words a code of A’s and B’s and sends five messages to another team. It counts presses, seconds and right words, changes one thing, and tests both codes on one day. At the end each student writes to the person on the card.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="P2-invent-a-code-slides.pptx" download aria-label="Slides, PowerPoint, 0.4 MB">PowerPoint<span>0.4 MB</span></a><a href="P2-invent-a-code-slides.pdf" download aria-label="Slides, PDF, 0.5 MB">PDF<span>0.5 MB</span></a></p></li>
+    <li><p><strong>Project plan</strong><span>Day by day</span></p>
+      <p class="ls-gets"><a href="P2-invent-a-code-project-plan.docx" download aria-label="Project plan, Word, 90 KB">Word<span>90 KB</span></a><a href="P2-invent-a-code-project-plan.pdf" download aria-label="Project plan, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>One for each team</span></p>
+      <p class="ls-gets"><a href="P2-invent-a-code-project-packet.docx" download aria-label="Project packet, Word, 40 KB">Word<span>40 KB</span></a><a href="P2-invent-a-code-project-packet.pdf" download aria-label="Project packet, PDF, 93 KB">PDF<span>93 KB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="P2-invent-a-code-answer-keys.docx" download aria-label="Answer keys, Word, 93 KB">Word<span>93 KB</span></a><a href="P2-invent-a-code-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="P2-invent-a-code-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="P2-invent-a-code-home-guide.pdf" download aria-label="Home guide, PDF, 80 KB">PDF<span>80 KB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="P2-invent-a-code-project-packet.docx" download aria-label="Project packet, Word, 40 KB">Word<span>40 KB</span></a><a href="P2-invent-a-code-project-packet.pdf" download aria-label="Project packet, PDF, 93 KB">PDF<span>93 KB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="P2-invent-a-code-answer-keys.docx" download aria-label="Answer keys, Word, 93 KB">Word<span>93 KB</span></a><a href="P2-invent-a-code-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="P2-invent-a-code-home.zip" data-files="P2-invent-a-code-project-packet.docx P2-invent-a-code-project-packet.pdf P2-invent-a-code-answer-keys.docx P2-invent-a-code-answer-keys.pdf P2-invent-a-code-home-guide.docx P2-invent-a-code-home-guide.pdf" aria-label="Everything for home, ZIP, 0.5 MB">ZIP<span>0.5 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: Invent a Code"><img src="media/slide-01.webp" width="560" height="315" alt="Invent a Code Two white game controllers face each other. A paper tape with a row of A’s and B’s runs from one to the other. Somebody needs a code of A’s and B’s. Invent one that fits, test it with another team, and make it better." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: Which code is better?"><img src="media/slide-02.webp" width="560" height="315" alt="Which code is better? Code 1 takes 3 presses for each word. Code 2 takes 9." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: Who needs a code?"><img src="media/slide-03.webp" width="560" height="315" alt="Who needs a code? Four cards with a drawing each. 1 Ships: two ships send short and long flashes, and a crew talks to another crew. 2 Railroad: a train with a horn on its roof sends a short and a long blast, and it calls to the gate. 3 Player: two large buttons, A and B, and a player talks to friends. 4 Radio: a radio with a jagged line for the noise, and a hut calls for help. What counts most for each of them?" loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: How many codes are there?"><img src="media/slide-04.webp" width="560" height="315" alt="How many codes are there? All codes of A and B as a tree. A goes left, B goes right. One press makes 2 codes, A and B. Two presses make 4, AA, AB, BA and BB. Three presses make 8: AAA, AAB, ABA, ABB, BAA, BAB, BBA and BBB. Each press doubles the codes: 2, 4, 8." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: Open your card in the lab"><img src="media/slide-05.webp" width="560" height="315" alt="Open your card in the lab Four QR codes. Each one opens the message lab with the eight words of a card: 1 Ships, 2 Railroad, 3 Player and 4 Radio. The address without a card is padforge.org/education/labs/message, and there the activity is Invent. Give each word a code. Read the line on top. Copy your code onto a card." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: A fair test"><img src="media/slide-06.webp" width="560" height="315" alt="A fair test Two of you send. The others read for the other team. Press Send with it. Switch on Hide the letters. The clock runs from the first press to the last word on paper. A press went wrong? Finish the word and send the next one. Count presses, seconds and right words." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: One press goes wrong"><img src="media/slide-07.webp" width="560" height="315" alt="One press goes wrong ROPE is B A A. On the left, each press goes out once. The last press flips from A to B, B A B arrives, and the reader writes DOCTOR. On the right, each press goes out three times: B B B, A A A, A A A. One press flips, and B B B, A A A, A B A arrives. Two of three count, so the reader has B A A and writes ROPE. Three times the presses, and the word survives one mistake." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: Four ideas for one change"><img src="media/slide-08.webp" width="560" height="315" alt="Four ideas for one change Four ideas, each with an example. Busy words get short codes: GO is A, and NICE is A B B. All words get the same length: GO is A A A, and NICE is A B B. Opposite words get opposite codes: FAST is A A B, and SLOW is B B A. Each press goes out three times: ROPE is B A A and goes out as B B B, A A A, A A A. Pick one, or have an idea of your own." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: Both codes, one day"><img src="media/slide-09.webp" width="560" height="315" alt="Both codes, one day Open the lab in two windows, one for each code. Take turns: code 1, code 2, code 1, code 2. Same readers, same ten words, a new order each time. Write down the numbers of each turn." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: Which code has the two best turns?"><img src="media/slide-10.webp" width="560" height="315" alt="Which code has the two best turns? Three teams want few seconds, and each code had two turns. Better: code 1 took 58 and 52 seconds, code 2 took 41 and 44 seconds. No clear difference: code 1 took 58 and 47 seconds, code 2 took 50 and 44 seconds. Worse: code 1 took 43 and 45 seconds, code 2 took 49 and 51 seconds. All three answers earn the same points." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: Which code is better, and for whom?"><img src="media/slide-11.webp" width="560" height="315" alt="Which code is better, and for whom? For ten words, Code 1, Code 2. Presses, 30, 90. Seconds, at one press a second, 30, 90. Right words of 100 in noise, 68 and 75, 88 and 88. Fits, the player, the radio." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: Before you go"><img src="media/slide-12.webp" width="560" height="315" alt="Before you go Another team says your code is worse, because it takes more presses. What do you answer?" loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Credits"><img src="media/slide-13.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/education. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: A lamp that sends Morse code by hand, July 2017: Office of Naval Research. Two long blasts, one short and one long at a road crossing: 49 CFR 222.21. MAYDAY three times: 46 CFR 184.510, the radio instructions for small passenger boats. Players with two large buttons: SpecialEffect, a charity in the United Kingdom. Card 3 is in our words and quotes nobody." loading="lazy"></a></li>
+  </ol>
+</section>
+
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Project plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-make-a-code-for-somebody">Day 1: Make a code for somebody<span>45 min</span></a></li>
+      <li><a href="#p-day-2-test-it-then-change-one-thing">Day 2: Test it, then change one thing<span>45 min</span></a></li>
+      <li><a href="#p-day-3-both-codes-one-day">Day 3: Both codes, one day<span>45 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-without-a-controller">Without a controller</a></li>
+      <li class="sub"><a href="#p-with-padforge-on-a-windows-pc">With PadForge on a Windows PC</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Read what a code has to do well, and pick the number that shows it.</li><li>Make a code for eight words that nobody can mix up.</li><li>Test a code with another team, change one thing, and test both codes on one day.</li><li>Tell a person which code to use, with a number as the reason, and name its weak spot.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Try the lab once. Press Invent, give the four words a code, press Send with it, and send two words with Hide the letters switched on. Then press Noise and Send it <span class="nb">20 times.</span></li><li>Print the packet, and its last page once for each student. The four cards and the rubric are in it.</li><li>Make teams of three or four, and decide which two teams read for each other. Give the two different cards. With an odd number of teams, three of them read in a ring.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>code</dt><dd>A rule that both sides know. It says which presses mean which word.</dd></div><div><dt>need</dt><dd>What somebody has to do, and what is hard about it.</dd></div><div><dt>flip</dt><dd>On the way, an A turns into a B, or a B into <span class="nb">an A.</span></dd></div><div><dt>fair test</dt><dd>A test in which only one thing is different.</dd></div><div><dt>weak spot</dt><dd>What a design still does badly.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A code says which presses mean which word. Three presses of A or B make eight codes, and that is enough for a card with eight words. A code like that is quickly made. Whether it is a good one depends on who needs it.</p><div class="scroll"><table style="--n:3"><thead><tr><th scope="col">For ten words</th><th scope="col" class="r"><span class="nb">Code 1</span></th><th scope="col" class="r"><span class="nb">Code 2</span></th></tr></thead><tbody><tr><td>Presses</td><td class="r">30</td><td class="r">90</td></tr><tr><td>Right words of 100, when one press in ten flips</td><td class="r">68 <span class="nb">and 75</span></td><td class="r">88 <span class="nb">and 88</span></td></tr></tbody></table></div><p>These are the numbers of the example in the answer key. <span class="nb">Code 2</span> is <span class="nb">code 1</span> with each press sent three times, and the reader goes by two of three. A person for whom each press is work wants <span class="nb">code 1.</span> A person with a radio full of noise wants <span class="nb">code 2.</span> Each team gets the card of one person, makes a code for this person, and finds out with a test whether it fits.</p><p>The four cards come from real life. In 2017, sailors of the U.S. Navy still sent Morse code with a lamp, by hand. A federal rule gives trains a horn signal for road crossings: two long blasts, a short one and a long one. Some players press two large buttons, because the usual controls don’t fit them. And a boat in danger says MAYDAY three times.</p><p>The class should have used the lab once. The lesson <a href="https://padforge.org/education/lessons/two-button-messages/">Two-Button Messages</a> does that in <span class="nb">45 minutes.</span></p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">You teach</th><th scope="col">Use</th></tr></thead><tbody><tr><td><span class="nb">Grade 3</span></td><td>Cards 1, 2 and 3. Students write the letter with the sentence starters under Support.</td></tr><tr><td><span class="nb">Grades 4</span> <span class="nb">and 5</span></td><td>All four cards. Card 4 asks for the most work, because its team also tests in the noise.</td></tr></tbody></table></div>
+    </section>
+    <section id="p-day-1-make-a-code-for-somebody" aria-labelledby="p-day-1-make-a-code-for-somebody-h">
+      <h3 id="p-day-1-make-a-code-for-somebody-h">Day 1: Make a code for somebody <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a card, five messages, and <span class="nb">code 1</span> on a code card. You sign <span class="nb">tasks 1</span> <span class="nb">to 4.</span></p><h3><span>Guess</span> <span class="min">5 minutes</span></h3><p>Show <span class="nb">slide 2.</span></p><div class="say loud"><b>Say</b><p>Two teams made a code for the same eight words. With <span class="nb">code 1,</span> each word takes 3 presses. With <span class="nb">code 2,</span> each word <span class="nb">takes 9.</span></p></div><div class="say loud"><b>Ask</b><p>Which code is better? Raise your hand for <span class="nb">code 1.</span> Now for <span class="nb">code 2.</span></p></div><div class="say"><b>Expect</b><p>Nearly everybody picks <span class="nb">code 1.</span> Write both counts on the board and leave them there until <span class="nb">Day 3.</span> If somebody asks “Better for whom?”, say that this is the question of the whole project.</p></div><h3><span>Who needs a code?</span> <span class="min">9 minutes</span></h3><p>Show <span class="nb">slide 3</span> and read the four cards in the packet aloud. Then each team gets one card and does <span class="nb">task 1.</span></p><div class="say loud"><b>Ask</b><p>Who of the four doesn’t mind a slow code?</p></div><div class="say"><b>Expect</b><p>The player. The card says, “I have time to wait.” The ships mind it most.</p></div><div class="say"><b>Look for</b><p>A team that writes “few presses” because short sounds good. Ask which words on the card say so.</p></div><p>Nobody pretends to be the player. The card says that each press is work, so the team counts presses.</p><h3><span>Five messages</span> <span class="min">5 minutes</span></h3><p>Teams do <span class="nb">task 2.</span> They keep their messages covered, because another team will read them from the tape.</p><div class="say loud"><b>Say</b><p>These ten words go through every test. That way you can compare your codes.</p></div><h3><span>How many codes are there?</span> <span class="min">8 minutes</span></h3><p>Teams do <span class="nb">task 3.</span> Show <span class="nb">slide 4</span> when most of them are done.</p><div class="say loud"><b>Ask</b><p>How do you know that no code is missing?</p></div><div class="say"><b>Expect</b><p>Each code of two presses can go on with an A or with a B. Two times four is eight.</p></div><div class="say loud"><b>Ask</b><p>Why are two presses too few?</p></div><div class="say"><b>Expect</b><p>They make four codes. With A and B alone it is six, and the card has eight words.</p></div><h3><span>Make <span class="nb">code 1</span></span> <span class="min">13 minutes</span></h3><p>Show <span class="nb">slide 5.</span> Teams open the lab with the words of their card and do <span class="nb">task 4.</span> The four QR codes on the slide and these links do the same: <a href="https://padforge.org/education/labs/message/#do=invent&amp;my=ICE-ROCKS-FOG-SHIP-NORTH-SOUTH-EAST-WEST">ships</a>, <a href="https://padforge.org/education/labs/message/#do=invent&amp;my=GO-STOP-FAST-SLOW-AHEAD-BACK-OPEN-SHUT">railroad</a>, <a href="https://padforge.org/education/labs/message/#do=invent&amp;my=GO-STOP-LEFT-RIGHT-JUMP-HIDE-HELP-NICE">player</a>, <a href="https://padforge.org/education/labs/message/#do=invent&amp;my=SEND-COME-HELP-FOOD-ROPE-DOCTOR-SNOW-WAIT">radio</a>.</p><p>The line on top of the lab names two words that have the same code. It also says when one word is the beginning of another one. Such a code works, but it needs a pause after each word.</p><p>The button Copy link for a team puts a code into an address. If your class has a shared page, teams leave their addresses there, and nobody types a code again on <span class="nb">Days 2</span> <span class="nb">and 3.</span></p><div class="say"><b>Look for</b><p>A code that lives only in the lab. The lab keeps nothing, so <span class="nb">code 1</span> goes into the packet and onto the code card.</p></div><div class="say loud"><b>Ask</b><p>What does the reader have to know besides the eight codes?</p></div><div class="say"><b>Expect</b><p>Where a word ends. It ends after three presses, or after a pause.</p></div><h3><span>Before you go</span> <span class="min">3 minutes</span></h3><p>Each team tells its test team which number it will watch, and which words on the card say so. Collect the packets and the code cards.</p>
+    </section>
+    <section id="p-day-2-test-it-then-change-one-thing" aria-labelledby="p-day-2-test-it-then-change-one-thing-h">
+      <h3 id="p-day-2-test-it-then-change-one-thing-h">Day 2: Test it, then change one thing <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has the numbers of its first test, one change with a reason, and <span class="nb">code 2</span> on a code card. You sign <span class="nb">tasks 5</span> <span class="nb">and 6.</span></p><h3><span>A fair test</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 6.</span> Two teams sit down together. In each team two students send: one presses, the other one points at the codes and watches the clock. The rest go to the other team and read.</p><div class="say loud"><b>Ask</b><p>What would make this test unfair?</p></div><div class="say"><b>Expect</b><p>A reader who has seen the messages. A sender who says the word aloud.</p></div><div class="say loud"><b>Say</b><p>If a press goes wrong, don’t go back. Finish the word and send the next one. Then one word is wrong and the rest is right.</p></div><h3><span>The first test</span> <span class="min">14 minutes</span></h3><p>The senders open the address of <span class="nb">code 1.</span> Or they open the lab with the words of their card, type in <span class="nb">code 1</span> and press Send with it. Then they switch on Hide the letters. Both teams test at the same time, each at its own device. The readers write ten words on scrap paper, with the code card beside them. The clock starts with the first press and stops when the readers have the last word. Then the teams compare the words, count the presses on the tape, and do <span class="nb">task 5.</span></p><p>With card 2, the readers first learn the code card for one minute and turn it over. A team with card 4 also presses Noise, types one word of each message, and presses Send it <span class="nb">20 times.</span> That is 100 words.</p><div class="say"><b>Look for</b><p>Words that are right at first and then all wrong. A press is missing there, or there is one too many, and each group after it has slipped. The senders press Start over and send all five messages again.</p></div><div class="say loud"><b>Ask</b><p>What took longer, the pressing or the reading?</p></div><div class="say"><b>Expect</b><p>Either one. It shows a team with card 1 where its seconds go.</p></div><h3><span>One press goes wrong</span> <span class="min">7 minutes</span></h3><p>Show <span class="nb">slide 7.</span> Then open <a href="https://padforge.org/education/labs/message/#do=noise&amp;by=my&amp;my=SEND.AAA-COME.AAB-HELP.ABA-FOOD.ABB-ROPE.BAA-DOCTOR.BAB-SNOW.BBA-WAIT.BBB&amp;word=DOCTOR+ROPE+FOOD+WAIT+HELP">this code</a> in front of the class and flip the last press of ROPE on the lower tape.</p><div class="say loud"><b>Ask</b><p>What does the reader write?</p></div><div class="say"><b>Expect</b><p>DOCTOR. That is a word too, so nobody notices.</p></div><p>Switch on Send each press three times and flip a press again. The word still arrives.</p><div class="say loud"><b>Ask</b><p>A boat in danger says MAYDAY three times. What is that good for?</p></div><div class="say"><b>Expect</b><p>One of them may get lost in the noise, and the others still arrive.</p></div><h3><span>Change one thing</span> <span class="min">13 minutes</span></h3><p>Show <span class="nb">slide 8.</span> Each team picks one idea or has its own, and does <span class="nb">task 6.</span> Then it writes <span class="nb">code 2</span> beside <span class="nb">code 1</span> and onto the second code card.</p><div class="say loud"><b>Say</b><p>One thing is one idea. “Busy words get short codes” is one idea, even if all eight codes change.</p></div><div class="say loud"><b>Ask</b><p>You change two things and the code gets better. Which of them did it?</p></div><div class="say"><b>Expect</b><p>Nobody can tell.</p></div><div class="say"><b>Look for</b><p>“We expect it to be better.” Ask which number will change, and which way.</p></div><h3><span>Before you go</span> <span class="min">3 minutes</span></h3><p>Each team tells its test team what it changed and what it expects. Collect everything.</p>
+    </section>
+    <section id="p-day-3-both-codes-one-day" aria-labelledby="p-day-3-both-codes-one-day-h">
+      <h3 id="p-day-3-both-codes-one-day-h">Day 3: Both codes, one day <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has tested both codes and has its answer, and each student has written a letter. You sign <span class="nb">task 7.</span></p><h3><span>Why <span class="nb">code 1</span> runs again</span> <span class="min">4 minutes</span></h3><p>Show <span class="nb">slide 9.</span></p><div class="say loud"><b>Ask</b><p>We have the numbers of <span class="nb">code 1</span> from last time. Why does it run again?</p></div><div class="say"><b>Expect</b><p>The readers have practiced since then. Old numbers beside new ones would make <span class="nb">code 2</span> look better than it is.</p></div><div class="say loud"><b>Say</b><p>And the same code can give other seconds and other mistakes the next time. That is why each code gets two turns.</p></div><h3><span>Take turns</span> <span class="min">19 minutes</span></h3><p>Teams open the lab in two windows, one for each code, and do the first table of <span class="nb">task 7.</span> A turn takes three to four minutes with everything around it. The messages come in a new order each time. With card 2, the readers learn the code card again for one minute before each turn.</p><p>A team that sends each press three times keeps <span class="nb">code 1</span> in the lab and presses three times. On the tape, each group of three is then one press. Noise has a switch for it: Send each press three times.</p><div class="say"><b>Look for</b><p>A tape that is full. On a small screen it shows about 15 groups. The readers scroll it. Or they say “ready” after two messages, the sender counts the presses and starts over.</p></div><div class="say"><b>Look for</b><p>Card 2. The readers know <span class="nb">code 1</span> from last time, and that helps <span class="nb">code 1.</span> If <span class="nb">code 2</span> still wins, it has earned it.</p></div><div class="say"><b>Look for</b><p>Card 4. The lab’s noise begins the same each time the lab is opened, so turn 1 can repeat the number of the first test. Turn 3 has new noise.</p></div><h3><span>What did you find?</span> <span class="min">4 minutes</span></h3><p>Show <span class="nb">slide 10.</span> Teams look at the number of their card and circle their answer in <span class="nb">task 7:</span> which code has the two best turns?</p><div class="say loud"><b>Say</b><p>Each code has one, or both codes have the same numbers? Then there is no clear difference, and that is an answer. It earns as many points as the other two.</p></div><div class="say"><b>Look for</b><p>A code that got faster and lost words. Ask what the person on the card would say to that. It is a weak spot for the letter.</p></div><h3><span>Back to the guess</span> <span class="min">4 minutes</span></h3><p>Go back to the count on the board, and ask before you show <span class="nb">slide 11.</span></p><div class="say loud"><b>Ask</b><p>Which code is better, and for whom?</p></div><div class="say"><b>Expect</b><p><span class="nb">Code 1</span> for the player, because each press is work. <span class="nb">Code 2</span> for the people with the radio. With <span class="nb">code 2,</span> 88 of 100 words arrive right. With <span class="nb">code 1</span> it is 68 the first time and 75 the second time.</p></div><div class="say loud"><b>Say</b><p>On <span class="nb">Day 1</span> we asked only half of the question. The other half is: for whom?</p></div><h3><span>Write the letter</span> <span class="min">9 minutes</span></h3><p>Show <span class="nb">slide 12.</span> Each student does <span class="nb">task 8</span> alone, on their own copy of the packet’s last page.</p><h3><span>Read it aloud</span> <span class="min">3 minutes</span></h3><p>Each student reads the letter to somebody from the test team. The listener checks three things: the need, a number from the test and a weak spot. What is missing can still go in. Collect the packets, the letters and the code cards.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Two days still make a project. Do <span class="nb">Days 1</span> and 2, and let students write the letter at home or in a writing lesson. It says what the first test showed and what <span class="nb">code 2</span> should do better. Leave out the rubric’s line on both codes and score <span class="nb">16 points.</span></p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“The shortest code is the best one.” Send them back to the card. What does this person mind most: a press, a second or a mistake?</li><li>“Fewer presses take less time.” A pause takes time too. Pressed twice a second, ten words with 30 presses and no pause take <span class="nb">15 seconds.</span> With short codes they have 18 presses, and a pause of <span class="nb">2 seconds</span> after each word makes it <span class="nb">24 seconds.</span></li><li>“A longer code is safer.” Only when two of three count. A code of nine presses that has to arrive whole gets 39 of 100 words through the noise, and a code of three presses <span class="nb">gets 73.</span></li><li>“Our code lost.” Teams compare with a need and not with each other. A team that shows that its change didn’t help has found something out. Ask what it knows now about its person.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English get the five words on the wall, each with a drawing. They tell a partner their reason before they write it. Sentence starters for the letter: “You need a code that ___.” “Use code ___, because ___.” “It is still bad at ___.”</p><p>Students with an IEP or a 504 plan can say the letter and have a partner write it. Under Send, the pause can be <span class="nb">3 s,</span> or Button only, and then a word ends when they press Next word. A team uses the same pause for both codes. Whoever finds pressing hard can read, point at the codes or keep the clock.</p><p>The lab takes a mouse, a finger, the keys A, B and Space, or a controller, and it makes no sound. Every press shows its letter, so nobody has to tell colors apart. The Light button gives dark type on a light ground. If a student can’t see the tape, a partner reads the A’s and B’s aloud, and the student finds the words.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>Four presses for each word make 16 codes. Choose eight of them so that one wrong press never turns a word into another word. Answer: the eight codes with an even number of B’s, AAAA, AABB, ABAB, ABBA, BAAB, BABA, BBAA and BBBB. One wrong press makes the number of B’s odd. Then the reader knows that something went wrong and asks again.</p>
+    </section>
+    <section id="p-without-a-controller" aria-labelledby="p-without-a-controller-h">
+      <h3 id="p-without-a-controller-h">Without a controller</h3>
+      <p>Nobody needs one: the lab has two big buttons on the screen. Without a computer, the sender taps the table, left hand for A and right hand for B, and a helper writes the letters down for the readers. For noise, roll a die for each press. A 6 flips it.</p>
+    </section>
+    <section id="p-with-padforge-on-a-windows-pc" aria-labelledby="p-with-padforge-on-a-windows-pc-h">
+      <h3 id="p-with-padforge-on-a-windows-pc-h">With PadForge on a Windows PC</h3>
+      <p>In PadForge, one press can go out three times. Open the virtual controller, go to Macros &amp; Menus, and click the + beside Macros. Record the left bumper as the trigger, and add the action Button Press with A for <span class="nb">50 ms.</span> For the repeat, choose Fixed Count with 3 runs and a Delay of <span class="nb">100 ms.</span> The right bumper gets the same with B. Press any button once before that, so that the browser finds the controller.</p><p>Ask what this saves. The hand presses <span class="nb">30 times</span> for ten words, and 90 presses still go out. The <a href="https://padforge.org/education/setup/">setup page</a> says what gets installed and who has to approve it.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 8-11, 135 minutes, about 60 of them on a screen. Counts as Science or technology.</p>
+    <p class="ls-gets"><a href="P2-invent-a-code-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="P2-invent-a-code-home-guide.pdf" download aria-label="Home guide, PDF, 80 KB">PDF<span>80 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child makes a code for somebody who needs one, tests it with you, and makes it better. It takes three days of <span class="nb">45 minutes.</span></p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer, tablet or phone. A game controller is fun, but the lab has two big buttons on the screen.</li><li>The project packet. Where it speaks of a team, your child is the team. You are the other team, and you read the tape.</li><li>Two index cards, scrap paper, and a clock that shows seconds.</li><li>The answer key, for you.</li></ul>
+    </section>
+    <section id="h-day-1-make-a-code" aria-labelledby="h-day-1-make-a-code-h">
+      <h3 id="h-day-1-make-a-code-h">Day 1: Make a code <span class="min">45 minutes</span></h3>
+      <div class="say loud"><b>Ask</b><p><span class="nb">Code 1</span> takes 3 presses for each word. <span class="nb">Code 2</span> takes 9. Which one is better?</p></div><div class="say"><b>Expect</b><p>Your child will probably say <span class="nb">code 1.</span> Write it down. It comes back on <span class="nb">Day 3.</span></p></div><p>Read the four cards in the packet together. Your child picks one and does <span class="nb">tasks 1</span> to 3. Don’t look at the five messages. You will read them from the tape.</p><div class="say loud"><b>Ask</b><p>Why are two presses too few?</p></div><div class="say"><b>Expect</b><p>They make four codes: AA, AB, BA and BB. The card has eight words.</p></div><p>Then your child opens the lab, presses Invent, types the eight words and gives each one a code <span class="nb">(task 4).</span> The line on top says when two words can be mixed up. The lab keeps nothing, so <span class="nb">code 1</span> goes into the packet and onto an index card for you. The button Copy link for a team gives an address with the code in it. Save it, and nobody has to type the code again.</p>
+    </section>
+    <section id="h-day-2-you-read-the-tape" aria-labelledby="h-day-2-you-read-the-tape-h">
+      <h3 id="h-day-2-you-read-the-tape-h">Day 2: You read the tape <span class="min">45 minutes</span></h3>
+      <p>Your child opens the saved address, or types the words and <span class="nb">code 1</span> under Invent and presses Send with it. Then your child switches on Hide the letters and sends the five messages. You write down ten words with the code card beside you. Start the clock at the first press and stop it after your last word. With card 2, learn the code card for one minute and turn it over. With card 4, your child also presses Noise, types one word of each message, and presses Send it <span class="nb">20 times.</span></p><p>Compare the words and fill in <span class="nb">task 5.</span> Are they right at first and then all wrong? Then a press is missing, or there is one too many. Press Start over and send all five again. The code is on trial, not you and not your child.</p><p>Now your child changes one thing and says why <span class="nb">(task 6).</span> One thing is one idea, such as short codes for busy words. Ask which number will change, and which way.</p><p>You can stop here, and then <span class="nb">task 8</span> comes today. A code, a test and a plan for a better code are a finished piece of work.</p>
+    </section>
+    <section id="h-day-3-both-codes" aria-labelledby="h-day-3-both-codes-h">
+      <h3 id="h-day-3-both-codes-h">Day 3: Both codes <span class="min">45 minutes</span></h3>
+      <p>Do <span class="nb">task 7.</span> Open the lab in two windows, one for each code, and take turns: <span class="nb">code 1,</span> <span class="nb">code 2,</span> <span class="nb">code 1,</span> <span class="nb">code 2.</span> Your child sends the messages in a new order each time. If <span class="nb">code 2</span> sends each press three times, keep <span class="nb">code 1</span> in the lab and press three times. Noise has a switch for it.</p><div class="say loud"><b>Ask</b><p>We tested <span class="nb">code 1</span> already. Why again?</p></div><div class="say"><b>Expect</b><p>You have had practice since then. Old numbers would make <span class="nb">code 2</span> look better than it is.</p></div><p>Which code has the two best turns? The packet says what that means. The same numbers for both codes are no clear difference. All three answers are good ones.</p><p>Then go back to the guess. <span class="nb">Code 2</span> was <span class="nb">code 1</span> with each press sent three times. When one press in ten goes wrong, 88 of 100 words arrive with <span class="nb">code 2,</span> and 68 or 75 with <span class="nb">code 1.</span> So who needs <span class="nb">code 2?</span> The people with the radio. The player on card 3 is better off with <span class="nb">code 1.</span></p><p>Your child writes the letter in <span class="nb">task 8</span> alone and reads it to you. Score the packet together with the rubric. The answer key has a finished example.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 6 or 7: Take four words, such as YES, NO, HELP and WAIT, with two presses each. You send, your child reads, and then you swap.</li><li>Age 12 and up: Give each word four presses, so that one wrong press never turns a word into another word. The answer is in the plan under Stretch.</li><li>Two children: Each one takes a card, and they read for each other.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Made a code of two signs for a stated need, tested it in turns against a second version, counted presses, seconds and right words, and gave a reason with data. Keep the packet and both code cards.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>Standards for Technological and Engineering Literacy</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw10"><span>Virginia</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]),.ls-tables:has(#fw10:checked) [data-fw]:not([data-fw="10"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, English language arts</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/ELA_Standards1.pdf#page=20">W.3.1</a></td><td role="cell">Write what you think about a topic and back it with reasons</td><td role="cell">Part</td><td role="cell">Each student writes a letter that says which code to use, with a number from the test as the reason (task 8). An ending that sums it up is not asked for.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/ELA_Standards1.pdf#page=20">W.4.1</a></td><td role="cell">Write what you think about a topic and back it with reasons and facts</td><td role="cell">Part</td><td role="cell">Each student writes a letter that says which code to use, with a number from the test as the reason (task 8). An ending that sums it up is not asked for.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/ELA_Standards1.pdf#page=20">W.5.1</a></td><td role="cell">Write what you think about a topic and back it with reasons and facts</td><td role="cell">Part</td><td role="cell">Each student writes a letter that says which code to use, with a number from the test as the reason (task 8). An ending that sums it up is not asked for.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="1">
+      <h3 id="g2">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=6">MP3</a></td><td role="cell">Build an argument from evidence, and weigh other people’s arguments</td><td role="cell">Part</td><td role="cell">Each student backs the choice of a code with a number from the test (task 8). Nobody answers another student’s argument in writing.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g3">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/3-5-ets1-1-engineering-design"><span class="nb">3-5-ETS1-1</span></a></td><td role="cell">Say what a design has to do for somebody’s need, how to tell that it works, and what limits it has</td><td role="cell">Part</td><td role="cell">Teams read what a person needs, name what counts most, and pick the number that shows it (task 1). The need stands on a card, so teams don’t find the problem themselves.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/3-5-ets1-2-engineering-design"><span class="nb">3-5-ETS1-2</span></a></td><td role="cell">Come up with several answers to a design problem and compare how well each fits the goals and limits</td><td role="cell">Full</td><td role="cell">Each team makes two codes for the person on its card and compares them by the number that this person cares about, such as presses or seconds (tasks 4 to 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/3-5-ets1-3-engineering-design"><span class="nb">3-5-ETS1-3</span></a></td><td role="cell">Run fair tests, changing one thing at a time, and use what fails to see what to improve</td><td role="cell">Part</td><td role="cell">The same readers get the same ten words with both codes, in turns, and the first test shows what to change (tasks 5 to 7). The packet gives the plan of the test.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/dci-arrangement/3-5-ets1-engineering-design"><span class="nb">3-5.ETS1.C</span></a></td><td role="cell">Know that solutions must be tested to find the one that fits the goals and limits best</td><td role="cell">Full</td><td role="cell">Teams test two codes on one day and use the four turns to decide which one fits the need on their card (task 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=13">SEP Engaging in Argument from Evidence <span class="nb">(3-5)</span></a></td><td role="cell">Claim that a solution is good and back the claim with evidence tied to the goals and limits</td><td role="cell">Full</td><td role="cell">Each student writes a letter that says which code to use, backs it with a number from the test, and names the need on the card and the weak spot (task 8).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=7">SEP Planning and Carrying Out Investigations <span class="nb">(3-5)</span></a></td><td role="cell">Try two versions of one thing and find out which one does its job better</td><td role="cell">Full</td><td role="cell">Teams send the same ten words with two codes to the same readers, two turns each, and find out which one does better at what their card asks for (task 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/4-ps4-3-waves-and-their-applications-technologies-information-transfer"><span class="nb">4-PS4-3</span></a></td><td role="cell">Come up with several ways to send information as a pattern, and compare them</td><td role="cell">Full</td><td role="cell">Teams invent two codes of A and B for the same eight words, send ten words with each, and compare presses, seconds and right words (tasks 4 to 7).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=10"><span class="nb">1B-AP-08</span></a></td><td role="cell">Try several procedures for one job and choose the one that suits it best</td><td role="cell">Full</td><td role="cell">Teams make a rule that turns words into presses, change one thing about it, test both rules, and say which one suits the person on their card (tasks 4 to 8).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=9"><span class="nb">1B-DA-07</span></a></td><td role="cell">Use data to make a point, show a cause or predict</td><td role="cell">Full</td><td role="cell">Teams write which number their change will move and which way (task 6). Each student then uses a number from the test to tell a person which code to take (task 8).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g5">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=50"><span class="nb">E3-ALG-IM-03</span></a></td><td role="cell">Compare what different procedures do for people with different needs</td><td role="cell">Full</td><td role="cell">On Day 3 the class compares two ways to send the same words and says whom each one fits: few presses fit a player for whom each press is work, three times the presses fit a noisy radio.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=50"><span class="nb">E4-ALG-IM-03</span></a></td><td role="cell">Judge whom it helps and whom it hurts when one task is done by different procedures</td><td role="cell">Full</td><td role="cell">On Day 3 the class says who gains and who loses when each press is sent three times: the people with the noisy radio get more right words, and the player has three times the work.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g6">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.4.a</a></td><td role="cell">Follow a planned design process to solve a real problem</td><td role="cell">Part</td><td role="cell">Teams go from a need to a first design, a test, one change with a reason and a second test (tasks 1 to 7). The needs come from cards that were written for class.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.4.c</a></td><td role="cell">Build a trial version, test it and improve it in rounds</td><td role="cell">Full</td><td role="cell">Teams make a first code, test it with another team, change one thing and test both codes again (tasks 4 to 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.7.c</a></td><td role="cell">Do a fair share in a team where people have different roles</td><td role="cell">Full</td><td role="cell">In each test one student presses, one points at the codes and watches the clock, and the others read for the other team (tasks 5 and 7).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g7">Standards for Technological and Engineering Literacy</h3>
+      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7I</span></a></td><td role="cell">Go through the steps of a design, from the problem to a trial version, a test and a better version</td><td role="cell">Full</td><td role="cell">Teams name the need, make a code, test it, plan one change, test both codes and write down each step in one packet (tasks 1 to 8).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7J</span></a></td><td role="cell">Judge designs by what they must do and the limits they have</td><td role="cell">Part</td><td role="cell">Teams judge two codes by the number that their card asks for, with a rule that stands in the packet before the test (tasks 1 and 7). Standards are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7M</span></a></td><td role="cell">Say what is strong and what is weak in a design, your own among them</td><td role="cell">Full</td><td role="cell">Each student says in a letter what a code of the team does well, with a number, and what it still does badly (task 8). The class judges two given codes the same way.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g8">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">3-5.AP.10</span></a></td><td role="cell">Compare ways to do one task, improve them and pick the best fit</td><td role="cell">Full</td><td role="cell">Teams make a rule that turns words into presses, change one thing about it, test both rules, and say which one suits the person on their card (tasks 4 to 8).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g9">Florida: Computer Science</h3>
+<p class="fine">Florida’s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119577">SC.3.PE.2.1</a></td><td role="cell">Collect data with a digital tool</td><td role="cell">Full</td><td role="cell">Teams count the presses on the lab’s tape. With card 4 they also collect how many of 100 words arrive right in the lab’s Noise (tasks 5 and 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119649">SC.5.PE.2.3</a></td><td role="cell">Analyze the data of a given case</td><td role="cell">Full</td><td role="cell">Teams look at four turns of two codes, find the two best ones and decide which code does better at what their card asks for (task 7).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g10">New York: Computer Science and Digital Fluency</h3>
+<p class="fine">December 2020, full implementation since September 2024</p>      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">2-3.NSD.4</span></a></td><td role="cell">Know that one message can be sent in different forms with different rules</td><td role="cell">Full</td><td role="cell">Teams send the same ten words with two codes, each with its own rule for the presses and for the end of a word (tasks 4 and 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">4-6.CT.6</span></a></td><td role="cell">Compare algorithms for a task and name the good and bad sides of each</td><td role="cell">Full</td><td role="cell">Teams test two rules that turn words into presses. The class says whom each kind fits and why, and each student names the weak spot of one (task 8).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g11">New York: P-12 Science</h3>
+<p class="fine">2016, in force in 2026-27</p>      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/p-12-science-learning-standards.pdf"><span class="nb">4-PS4-3</span></a></td><td role="cell">Make and compare ways to send information with patterns</td><td role="cell">Full</td><td role="cell">Teams invent two codes of A and B for the same eight words, send ten words with each, and compare presses, seconds and right words (tasks 4 to 7).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g12">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g12">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112a.pdf#page=15">§112.5(b)(1)(B)</a></td><td role="cell">Plan and carry out investigations, and design solutions with engineering practices</td><td role="cell">Part</td><td role="cell">Teams design a code for a need, test it, change one thing and test both codes (tasks 4 to 7). The plan of the test comes from the packet.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112a.pdf#page=15">§112.5(b)(2)(D)</a></td><td role="cell">Judge a design or an object against criteria</td><td role="cell">Full</td><td role="cell">Teams say what counts most on their card, pick the number that shows it, and judge two codes by that number (tasks 1 and 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112a.pdf#page=15">§112.5(b)(3)(B)</a></td><td role="cell">Share explanations and solutions alone and with others, in several places and forms</td><td role="cell">Full</td><td role="cell">Each team tells its test team what it changed and what it expects. Each student writes a letter to the person on the card and reads it aloud (task 8).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126a.pdf#page=9">§126.8(c)(5)(A)</a></td><td role="cell">Find and collect data in numbers</td><td role="cell">Full</td><td role="cell">Teams pick the number that fits their card, and collect presses, seconds and right words for each turn (tasks 1, 5 and 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112a.pdf#page=19">§112.6(b)(1)(B)</a></td><td role="cell">Plan and carry out investigations, and design solutions with engineering practices</td><td role="cell">Part</td><td role="cell">Teams design a code for a need, test it, change one thing and test both codes (tasks 4 to 7). The plan of the test comes from the packet.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112a.pdf#page=19">§112.6(b)(2)(D)</a></td><td role="cell">Judge a design or an object against criteria</td><td role="cell">Full</td><td role="cell">Teams say what counts most on their card, pick the number that shows it, and judge two codes by that number (tasks 1 and 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112a.pdf#page=20">§112.6(b)(3)(B)</a></td><td role="cell">Share explanations and solutions alone and with others, in several places and forms</td><td role="cell">Full</td><td role="cell">Each team tells its test team what it changed and what it expects. Each student writes a letter to the person on the card and reads it aloud (task 8).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112a.pdf#page=23">§112.7(b)(1)(B)</a></td><td role="cell">Plan and carry out investigations, and design solutions with engineering practices</td><td role="cell">Part</td><td role="cell">Teams design a code for a need, test it, change one thing and test both codes (tasks 4 to 7). The plan of the test comes from the packet.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112a.pdf#page=24">§112.7(b)(2)(D)</a></td><td role="cell">Judge the design of experiments and of engineered solutions</td><td role="cell">Full</td><td role="cell">Teams judge two codes by the number of their card (task 7). The class also says what makes a test unfair, and why code 1 has to run again on the last day.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112a.pdf#page=24">§112.7(b)(3)(B)</a></td><td role="cell">Share explanations and solutions alone and with others, in several places and forms</td><td role="cell">Full</td><td role="cell">Each team tells its test team what it changed and what it expects. Each student writes a letter to the person on the card and reads it aloud (task 8).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g13">Virginia: Standards of Learning, Computer Science</h3>
+<p class="fine">2024, in force in 2026-27</p>      <table role="table" aria-labelledby="g13">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://doe.virginia.gov/teaching-learning-assessment/instruction/computer-science">4.AP.1</a></td><td role="cell">Find patterns and compare several algorithms for one task</td><td role="cell">Part</td><td role="cell">Teams design a rule that turns eight words into presses, improve it and compare both versions (tasks 4 to 7). They don’t break a problem into smaller ones.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://doe.virginia.gov/teaching-learning-assessment/instruction/computer-science">4.DA.1.c</a></td><td role="cell">Use numbers such as binary, ASCII and RGB values to stand for things that are not numbers</td><td role="cell">Part</td><td role="cell">Teams let three presses of A or B, which is a binary code, stand for eight words (tasks 3 and 4). ASCII and RGB values are not used.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>A lamp that sends Morse code by hand, July 2017: <a href="https://www.onr.navy.mil/media-center/news-releases/text-tech-can-navy-vessels-use-shipboard-signal-lamps-text-messaging">Office of Naval Research</a>.</li><li>Two long blasts, one short and one long at a road crossing: <a href="https://www.law.cornell.edu/cfr/text/49/222.21">49 CFR 222.21</a>.</li><li>MAYDAY three times: <a href="https://www.law.cornell.edu/cfr/text/46/184.510">46 CFR 184.510</a>, the radio instructions for small passenger boats.</li><li>Players with two large buttons: <a href="https://www.specialeffect.org.uk/news/arlo-tomas-and-alyssa-play-mario-kart">SpecialEffect</a>, a charity in the United Kingdom. Card 3 is in our words and quotes nobody.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>ISTE Standards © 2024 4.02, ISTE (International Society for Technology in Education), iste.org. All rights reserved.</p><p>International Technology and Engineering Educators Association. (2020). Standards for technological and engineering literacy: The role of technology and engineering in STEM education. www.iteea.org/STEL.aspx</p><p>Windows is a trademark of Microsoft.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

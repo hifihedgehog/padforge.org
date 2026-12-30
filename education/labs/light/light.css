@@ -1,0 +1,97 @@
+/* What the light lab has beyond lab.css. The room on its stage is dark in both looks, because light needs the dark. */
+
+.room { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden; background: #05070c; color: #eef2f7; }
+.room > canvas, .box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wall { cursor: pointer; }
+
+/* A lamp on the wall: its name, its number, on or off. */
+.room .lamp { position: absolute; z-index: 1; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 15px 0 13px; background: #18202e; color: #eef2f7; font-size: 16px; box-shadow: inset 0 0 0 1.5px #56657c; }
+.room .lamp:hover { background: #28354a; }
+.room .lamp i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px #a9b4c4; }
+.room .lamp b { min-width: 1.85em; text-align: right; font-variant-numeric: tabular-nums; }
+.room .lamp[aria-pressed="true"] { background: #eef2f7; color: #10161f; box-shadow: none; }
+.room .lamp.pick { outline: 2.5px solid #ff6b2c; outline-offset: 2.5px; }
+.room .lamp:focus-visible { outline: 3px solid #7cc7ea; outline-offset: 3px; }
+
+/* The controller with its light bar: the glowing picture stands where the plain one was. */
+.pad .glow { position: absolute; inset: 0; }
+.pad.lit .pad-body { visibility: hidden; }
+.hand > .pad { margin-inline: auto; }
+@media (min-width: 780px) and (max-height: 740px) { .hand > .pad { width: 236px; } }
+
+/* Three lights, a row each. */
+.lamps { display: grid; gap: 3px; margin-left: -8px; }
+.lamp-row { padding-left: 8px; border-left: 3px solid transparent; }
+.lamp-row.pick { border-left-color: var(--ember); }
+.lamp-row .slider.slim { --name: 3.1em; min-height: 36px; gap: 0 10px; }
+.lamp-row .slider.slim > label { font-weight: 600; color: var(--text-1); }
+.lamp-row .slider.slim .slider-field input { width: 3em; min-height: 33px; font-size: 18px; }
+.lamp-row .slider input[type="range"] { --fill: linear-gradient(to right, var(--lamp) calc(var(--at, 0) * 100%), var(--lift) 0); }
+.lamp-row.red { --lamp: #ff4d42; } .lamp-row.green { --lamp: #2fcf6a; } .lamp-row.blue { --lamp: #4f83ff; }
+.lamp-row .as { display: flex; gap: 16px; margin: -3px 0 3px 3.9em; font-size: 14px; line-height: 1.2; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.lamp-row .as b { font-weight: 600; color: var(--text-1); }
+.panel > .chips, .panel > .row, .panel > .choice, .panel > .pair { margin-top: 10px; }
+.panel > .choice legend, .panel > .field-name { font-size: 14px; color: var(--text-2); }
+
+/* Paper. */
+.sheets { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; border: 0; min-width: 0; }
+.sheets legend { margin-bottom: 6px; font-size: 14px; color: var(--text-2); }
+.sheets label { position: relative; cursor: pointer; }
+.sheets input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sheets span { display: grid; justify-items: center; gap: 4px; padding: 6px 0 4px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.sheets span::before { content: ""; width: 30px; height: 22px; border-radius: 3px; background: var(--sheet); box-shadow: 0 0 0 1px var(--text-3); }
+.sheets label:hover span { background: var(--raised); color: var(--text-1); }
+.sheets input:checked + span { color: var(--text-1); box-shadow: inset 0 0 0 1.5px var(--ember); }
+.sheets input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+.guess { display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 12px; border: 0; border-bottom: 1px solid var(--line-soft); }
+.guess button { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 8px; font-size: 14px; }
+.guess button i { width: 13px; height: 13px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 1px var(--text-3); }
+.guess button:disabled { opacity: .55; }
+.guess button:disabled:is(.hit, [aria-pressed="true"]) { opacity: 1; }
+.guess .hit i { display: none; }
+.guess .hit::before { content: "\2713"; color: var(--good); font-size: 16px; }
+.guess .hit[aria-pressed="true"]::before { color: inherit; }
+.readings.tight-table :is(th, td) { padding-inline: 5px; white-space: nowrap; }
+
+/* Match: two halves of one wall, and what lies between them. */
+.halves { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.half { position: relative; display: grid; align-content: center; justify-items: center; min-width: 0; }
+.half h2 { position: absolute; left: 12px; top: 12px; padding: 4px 12px; border-radius: 999px; background: #05070c; color: #eef2f7; font-size: 15px; }
+.half dl { display: grid; grid-template-columns: auto auto; gap: 2px 14px; margin: 0; padding: 12px 20px; border-radius: 16px; background: #05070c; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.half dd { margin: 0; text-align: right; }
+.room.checked .halves { bottom: 60%; }
+.between { position: absolute; inset: 40% 0 0; display: grid; grid-template-columns: minmax(0, 41%) minmax(0, 1fr); background: #0a0e15; border-top: 1px solid #2a3546; }
+.between dl { align-self: center; display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; margin: 0; padding: 0 6px 0 22px; font-size: 17px; font-variant-numeric: tabular-nums; }
+.between dt { color: #a9b4c4; } .between dd { margin: 0; text-align: right; font-weight: 600; }
+.between .sum { grid-column: 1 / -1; padding-top: 7px; border-top: 1px solid #2a3546; font-weight: 600; text-align: left; }
+.between .sum strong { color: #ff8a57; font-size: 24px; }
+.box { position: relative; min-width: 0; min-height: 0; }
+
+/* A signal: the controller large, its steps under it. */
+.room.signal { --strip: 112px; container-type: size; }
+.big-pad { position: absolute; inset: 0 0 calc(var(--strip) + 16px); display: grid; place-items: center; }
+.big-pad .pad { width: min(100%, (100cqh - var(--strip) - 16px) * 1.45); margin-block: -40px; }
+.strip { position: absolute; left: 14px; right: 14px; bottom: 12px; height: var(--strip); }
+.strip canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.strip button { position: absolute; bottom: 0; height: 100%; min-width: 0; padding: 0; border-radius: 8px; background: none; color: #eef2f7; font-size: 13.5px; line-height: 1.25; overflow: hidden; }
+.strip button span { position: absolute; left: 2px; right: 0; bottom: 3px; white-space: nowrap; }
+.strip button small { display: block; font-size: 13px; font-weight: 400; color: #a9b4c4; }
+.room .strip button:hover { background: rgba(255, 255, 255, .05); }
+.room .strip button[aria-pressed="true"] { background: none; color: #fff; box-shadow: inset 0 0 0 2px #ff6b2c; }
+.says { display: grid; gap: 5px; }
+.says label { font-size: 14px; color: var(--text-2); }
+.says > input { width: 100%; min-height: 36px; padding: 0 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); color: var(--text-1); font-size: 15px; font-weight: 600; }
+
+/* The whole screen as a lamp for real paper. */
+.fill { position: fixed; inset: 0; z-index: 100; display: grid; align-items: end; justify-items: center; cursor: pointer; }
+.fill p { margin: 0 0 18px; padding: 7px 18px; border-radius: 999px; background: #05070c; color: #a9b4c4; font-size: 15px; }
+
+@media (max-width: 779px) {
+    .room { flex: none; height: 104vw; max-height: 640px; }
+    .room .lamp { min-height: 42px; padding: 0 12px 0 10px; gap: 7px; font-size: 15px; }
+    .guess button { flex: 1 1 22%; }
+    .half dl { font-size: 17px; padding: 9px 13px; }
+    .room.checked { height: 600px; max-height: none; } .room.checked .halves { bottom: calc(100% - 150px); } .between { inset: 150px 0 0; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); } .between dl { padding: 14px 18px 0; font-size: 16px; } .between .sum strong { font-size: 20px; }
+}
+@media (min-width: 1700px) { .room .lamp { font-size: 19px; min-height: 52px; padding: 0 20px 0 17px; } .between dl { font-size: 21px; } .half dl { font-size: 26px; } .room.signal { --strip: 168px; } .strip button { font-size: 18px; } .strip button small { font-size: 16.5px; } }
+@media (prefers-contrast: more) { .room .lamp { box-shadow: inset 0 0 0 2px #fff; } }

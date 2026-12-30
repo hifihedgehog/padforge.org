@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eight Buttons, One Wire | PadForge Education</title>
+<meta name="description" content="A game pad of 1985 has eight buttons, and a single wire carries them all. How? A free lesson for grades 6-12: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/eight-buttons-one-wire/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/eight-buttons-one-wire/">
+<meta property="og:title" content="Eight Buttons, One Wire">
+<meta property="og:description" content="A game pad of 1985 has eight buttons, and a single wire carries them all. How? A free lesson for grades 6-12: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/eight-buttons-one-wire/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A flat gray game pad. Its cable carries a row of eight small lights, and two of them are lit.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Eight Buttons, One Wire",
+ "description": "A game pad of 1985 has eight buttons, and a single wire carries them all. How?",
+ "url": "https://padforge.org/education/lessons/eight-buttons-one-wire/",
+ "image": "https://padforge.org/education/lessons/eight-buttons-one-wire/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 6-12",
+ "about": [
+  "Computer science",
+  "Engineering"
+ ],
+ "timeRequired": "PT50M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A flat gray game pad. Its cable carries a row of eight small lights, and two of them are lit." fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a> <span aria-hidden="true">/</span> <a href="/education/history/">Look Back</a></p>
+    <h1 class="t-hero" id="ls-h">Eight Buttons, One Wire</h1>
+    <div class="ls-go">
+      <p class="t-lede">A game pad of 1985 has eight buttons, and a single wire carries them all. How?</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/shift/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="H12-eight-buttons-one-wire.zip" data-files="H12-eight-buttons-one-wire-slides.pptx H12-eight-buttons-one-wire-slides.pdf H12-eight-buttons-one-wire-lesson-plan.docx H12-eight-buttons-one-wire-lesson-plan.pdf H12-eight-buttons-one-wire-student-sheet.docx H12-eight-buttons-one-wire-student-sheet.pdf H12-eight-buttons-one-wire-quiz.docx H12-eight-buttons-one-wire-quiz.pdf H12-eight-buttons-one-wire-answer-keys.docx H12-eight-buttons-one-wire-answer-keys.pdf H12-eight-buttons-one-wire-home-guide.docx H12-eight-buttons-one-wire-home-guide.pdf">Get everything<span class="ls-size">2.0 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>6-12</dd></div>
+    <div><dt>Subject</dt><dd>Computer science, Engineering</dd></div>
+    <div><dt>Time</dt><dd>50 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer, tablet or phone with a browser for every two students</li><li>16 half sheets of paper, each with a large 0 on one side and a large 1 on the other</li><li>The student sheet, one for each student</li><li>A calculator for every two students in <span class="nb">grades 9</span> <span class="nb">to 12</span></li><li>A game controller, if you have one. The lab also has the old pad on the screen.</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Eight students stand in a row and are the chip inside a game pad of 1985. In the lab they read the real pad bit by bit, find out why a drum could press one of its buttons, and invent the repair. Older students work out how long one reading takes.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="H12-eight-buttons-one-wire-slides.pptx" download aria-label="Slides, PowerPoint, 0.6 MB">PowerPoint<span>0.6 MB</span></a><a href="H12-eight-buttons-one-wire-slides.pdf" download aria-label="Slides, PDF, 0.6 MB">PDF<span>0.6 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="H12-eight-buttons-one-wire-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="H12-eight-buttons-one-wire-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="H12-eight-buttons-one-wire-student-sheet.docx" download aria-label="Student sheet, Word, 39 KB">Word<span>39 KB</span></a><a href="H12-eight-buttons-one-wire-student-sheet.pdf" download aria-label="Student sheet, PDF, 82 KB">PDF<span>82 KB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="H12-eight-buttons-one-wire-quiz.docx" download aria-label="Quiz, Word, 39 KB">Word<span>39 KB</span></a><a href="H12-eight-buttons-one-wire-quiz.pdf" download aria-label="Quiz, PDF, 80 KB">PDF<span>80 KB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="H12-eight-buttons-one-wire-answer-keys.docx" download aria-label="Answer keys, Word, 43 KB">Word<span>43 KB</span></a><a href="H12-eight-buttons-one-wire-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="H12-eight-buttons-one-wire-home-guide.docx" download aria-label="Home guide, Word, 58 KB">Word<span>58 KB</span></a><a href="H12-eight-buttons-one-wire-home-guide.pdf" download aria-label="Home guide, PDF, 93 KB">PDF<span>93 KB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="H12-eight-buttons-one-wire-student-sheet.docx" download aria-label="Student sheet, Word, 39 KB">Word<span>39 KB</span></a><a href="H12-eight-buttons-one-wire-student-sheet.pdf" download aria-label="Student sheet, PDF, 82 KB">PDF<span>82 KB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="H12-eight-buttons-one-wire-answer-keys.docx" download aria-label="Answer keys, Word, 43 KB">Word<span>43 KB</span></a><a href="H12-eight-buttons-one-wire-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="H12-eight-buttons-one-wire-quiz.docx" download aria-label="Quiz, Word, 39 KB">Word<span>39 KB</span></a><a href="H12-eight-buttons-one-wire-quiz.pdf" download aria-label="Quiz, PDF, 80 KB">PDF<span>80 KB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="H12-eight-buttons-one-wire-home.zip" data-files="H12-eight-buttons-one-wire-student-sheet.docx H12-eight-buttons-one-wire-student-sheet.pdf H12-eight-buttons-one-wire-quiz.docx H12-eight-buttons-one-wire-quiz.pdf H12-eight-buttons-one-wire-answer-keys.docx H12-eight-buttons-one-wire-answer-keys.pdf H12-eight-buttons-one-wire-home-guide.docx H12-eight-buttons-one-wire-home-guide.pdf" aria-label="Everything for home, ZIP, 0.6 MB">ZIP<span>0.6 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: Eight Buttons, One Wire"><img src="media/slide-01.webp" width="560" height="315" alt="Eight Buttons, One Wire A flat gray game pad. Its cable carries a row of eight small lights, and two of them are lit. A game pad of 1985 has eight buttons, and a single wire carries them all. How?" loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: How many wires for eight buttons?"><img src="media/slide-02.webp" width="560" height="315" alt="How many wires for eight buttons? The gray pad of 1985, seen from the front, with the names of its eight buttons: Up, Right, Left and Down on the cross, then Select, Start, B and A. The console has to know which of them are pressed." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: The cable has five wires"><img src="media/slide-03.webp" width="560" height="315" alt="The cable has five wires The gray pad of 1985, seen from the front, joined to the console by five wires. 5 volts and ground bring power. Latch and clock are signals from the console to the pad. Data goes from the pad to the console. Two bring power, two bring signals. One is left for the answer." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: Be the chip"><img src="media/slide-04.webp" width="560" height="315" alt="Be the chip Stand in a line: A, B, Select, Start, Up, Down, Left, Right. Left card: your button. Right card: your copy. “Hold!” Turn your copy to match your button. Then it stays as it is. Clap! Pass your copy one place toward the console, A first. The console writes each arriving number on the board." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: Your turn"><img src="media/slide-05.webp" width="560" height="315" alt="Your turn Open the lab. Play with the old pad for two minutes. Task 1: read A and Down, then two buttons of your own. Task 2: press Hold first and B after it. What does the console read? QR code that opens padforge.org/education/labs/shift. padforge.org/education. /labs/shift." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: B is pressed after Hold. What does the console read for B?"><img src="media/slide-06.webp" width="560" height="315" alt="B is pressed after Hold. What does the console read for B? 0. 1. Nothing at all. First 0, then 1." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: B is pressed after Hold. What does the console read for B?"><img src="media/slide-07.webp" width="560" height="315" alt="B is pressed after Hold. What does the console read for B? 0  ✓. 1. Nothing at all. First 0, then 1. The chip made its copy at Hold. B will be in the next copy." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: One latch, eight clock pulses"><img src="media/slide-08.webp" width="560" height="315" alt="One latch, eight clock pulses Three wires over time while A and Down are pressed. The latch has one pulse at the start. Then the clock has eight pulses. At each pulse the data wire brings one bit: A 1, B 0, Select 0, Start 0, Up 0, Down 1, Left 0, Right 0. A and Down are pressed. The data wire brings 1 0 0 0 0 1 0 0." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: Words for today"><img src="media/slide-09.webp" width="560" height="315" alt="Words for today latch. The signal that says: copy all buttons now, and keep the copy. clock. The signal that says: hand out the next bit. One of these signals is called a pulse. bit. The smallest piece of information, 0 or 1. Here 1 means pressed. shift register. A row of boxes for bits. At each pulse every bit moves on by one box." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: The same idea in U.S. patent 5,207,426"><img src="media/slide-10.webp" width="560" height="315" alt="The same idea in U.S. patent 5,207,426 A drawing after figure 7 of U.S. patent 5,207,426. In the controller, the switches 12, 13 and 14 lead to circuit 18, a shift register, all at the same time. In the game machine, processor 21 sends circuit 18 a parallel write signal and a clock signal. The serial output of circuit 18 goes to port 22. “serially outputs data stored in shift register in synchronization with a clock signal”." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: Who pressed Right?"><img src="media/slide-11.webp" width="560" height="315" alt="Who pressed Right? Don’t touch the pad. Press Drum five times. Where does the robot go? Set the speed to By hand. Press Hold, Step, Drum and Run. Which bit got lost? Where does the last 1 come from? Do task 4. Invent a repair and write it down. Only then press What games did. QR code that opens padforge.org/education/labs/shift/#do=drum. padforge.org/education. /labs/shift/#do=drum." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: One bit lost, and the rest moves up"><img src="media/slide-12.webp" width="560" height="315" alt="One bit lost, and the rest moves up The copy in the chip is 1 0 0 0 0 1 0 0, which is A and Down. The second bit is lost. The other bits are read one place earlier, and a 1 comes in at the end. The console reads 1 0 0 0 1 0 0 1, which is A, Up and Right. A and Down were pressed. The game sees A, Up and Right." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: What games did"><img src="media/slide-13.webp" width="560" height="315" alt="What games did Read twice. Read the pad two times. The same? Believe it. Different? Read again. Read at a quiet moment. Sounds are fetched from the memory. At some moments that can’t happen. Read the pad just then." loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: Sixteen places, the same five wires"><img src="media/slide-14.webp" width="560" height="315" alt="Sixteen places, the same five wires The gray pad of 1990 with twelve buttons, seen from the front, over its sixteen places. The first eight are B, Y, Select, Start, Up, Down, Left and Right. Then come A, X, L and R. The last four have no button and are always 0. The pad of the Super NES, first sold in Japan in 1990. Four places are always 0." loading="lazy"></a></li>
+    <li><a href="slides/15.webp" data-slide aria-label="Open slide 15: Before you go"><img src="media/slide-15.webp" width="560" height="315" alt="Before you go Select and Left are pressed. The third bit gets lost. What does the console read, and what does the game see?" loading="lazy"></a></li>
+    <li><a href="slides/16.webp" data-slide aria-label="Open slide 16: Credits"><img src="media/slide-16.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/education. Nintendo and NES are trademarks of Nintendo. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: The five wires, the order of the buttons, the 1 for pressed, and the ninth bit: NESdev, Standard controller. NESdev is written by people who still program this console. The pulse too many, the bit it takes away, and the repairs: NESdev, Controller reading. The loop of 132 steps for eight bits: NESdev, Controller reading code. 1,789,773 steps and 60.0988 pictures in a second, on the console sold in the United States: NESdev, Cycle reference chart. October 1985 in New York: Video Game History Foundation. The sixteen places of the newer pad: NESdev, SNES controller. Its 12 microseconds are one hobbyist’s measurement: Jim Christy, repairfaq.org. The patent of Yoshihiro Inoue and Kenichiro Ashida for Nintendo, granted in May 1993: U.S. patent 5,207,426. A chip of this kind: Texas Instruments, CD4021B." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="H12" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-engage">Engage<span>5 min</span></a></li>
+      <li><a href="#p-explore">Explore<span>17 min</span></a></li>
+      <li><a href="#p-explain">Explain<span>10 min</span></a></li>
+      <li><a href="#p-elaborate">Elaborate<span>12 min</span></a></li>
+      <li><a href="#p-evaluate">Evaluate<span>4 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Explain how two signals and one wire bring eight buttons to a console.</li><li>Read eight bits as buttons and as one number, and write them for given buttons.</li><li>Find what one lost bit does to a reading, and plan a repair.</li><li>Compare a reading of <span class="nb">8 bits</span> with one of 16, and say what grows and what stays.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Write the 16 cards.</li><li>Open the lab, click A and Down on the pad, press Hold and then Run, and watch eight bits arrive.</li><li>Find FIG. 7 in U.S. patent 5,207,426, or print it. The address stands under Explain.</li><li>Draw eight empty places for bits on the board.</li><li>Print the sheet, front and back.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>latch</dt><dd>The signal that says: copy all buttons now, and keep the copy.</dd></div><div><dt>clock</dt><dd>The signal that says: hand out the next bit. One of these signals is called a pulse.</dd></div><div><dt>bit</dt><dd>The smallest piece of information, 0 or 1. Here 1 means pressed.</dd></div><div><dt>shift register</dt><dd>A row of boxes for bits. At each pulse every bit moves on by one box.</dd></div><div><dt>microsecond</dt><dd>A millionth of a second. For <span class="nb">grades 9</span> <span class="nb">to 12.</span></dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A game pad has to tell the console, the box that runs the game, which buttons are pressed. The pad of the Nintendo Entertainment System (NES), on sale in New York from October 1985, has eight buttons. Its cable has five wires. Two bring power, two bring signals from the console, and one takes the answer back.</p><p>In the pad sits a chip with eight boxes in a row. The first signal is the latch. It tells the chip to copy all eight buttons at one moment. The second signal is the clock. At each pulse of the clock the chip hands out one bit, and all the others move up by one box. The console writes down 1 for pressed and 0 for not pressed. No name travels through the wire. The order tells the button: A, B, Select, Start, Up, Down, Left, Right.</p><figure><img src="media/signals.svg" width="600" height="296" alt="Three wires over time while A and Down are pressed. The latch has one pulse at the start. Then the clock has eight pulses. At each pulse the data wire brings one bit: A 1, B 0, Select 0, Start 0, Up 0, Down 1, Left 0, Right 0." loading="lazy"><figcaption>A and Down are pressed. One latch, eight clock pulses, and the console has 1 0 0 0 0 1 <span class="nb">0 0.</span></figcaption></figure><p>What travels is the copy. Whatever a thumb does meanwhile, the reading belongs to one moment.</p><p>The order is also the weak spot. One clock pulse too many, and a bit is lost. Every later bit is read one place too early, and a 1 comes in at the end, where Right stands. On this console a recorded drum could cause that pulse. So a drum could press Right. Students find the fault and plan the repair.</p><p>If you read elsewhere that the clock of this pad ticks every 12 microseconds, that number belongs to the Super NES. On the NES the program makes each pulse itself, as fast as its loop runs.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">You teach</th><th scope="col">Use, <span class="nb">20 points</span> either way</th></tr></thead><tbody><tr><td><span class="nb">Grades 6</span> <span class="nb">to 8</span></td><td><span class="nb">Tasks 1</span> to 4, <span class="nb">part A</span> of <span class="nb">task 5,</span> <span class="nb">task 6.</span> Students stop at counting pulses.</td></tr><tr><td><span class="nb">Grades 9</span> <span class="nb">to 12</span></td><td><span class="nb">Tasks 1</span> to 4, <span class="nb">part B</span> of <span class="nb">task 5,</span> <span class="nb">task 6.</span> Students work out steps and microseconds.</td></tr></tbody></table></div>
+    </section>
+    <section id="p-engage" aria-labelledby="p-engage-h">
+      <h3 id="p-engage-h">Engage <span class="min">5 minutes</span></h3>
+      <p>Leave <span class="nb">slide 1</span> up while students come in. Then show <span class="nb">slide 2.</span></p><div class="say loud"><b>Say</b><p>This pad went on sale in New York in October 1985. It has a cross with four directions, two round buttons, Select and Start. That makes eight buttons.</p></div><div class="say loud"><b>Ask</b><p>How many wires does its cable need, so that the console knows which of them are pressed?</p></div><div class="say"><b>Expect</b><p>Most students say eight. Some add one or two for power. Write the numbers on the board and leave them there.</p></div><p>Show <span class="nb">slide 3.</span> There are five wires, and only one of them brings the answer.</p><div class="say loud"><b>Ask</b><p>Eight buttons, one wire. How could that work?</p></div><div class="say"><b>Expect</b><p>“One after the other” and “with different voltages” are both good ideas. Write two of them down, and don’t say yet which one this pad uses.</p></div>
+    </section>
+    <section id="p-explore" aria-labelledby="p-explore-h">
+      <h3 id="p-explore-h">Explore <span class="min">17 minutes</span></h3>
+      <p>Show <span class="nb">slide 4.</span> The class is the chip first, for eight minutes and without any device.</p><ol><li>Eight students stand in a line as A, B, Select, Start, Up, Down, Left and Right, and a ninth one is the console and stands beside A, at the left as the class sees it.</li><li>Each of the eight holds a card in each hand, the left one is the button, and you tap two students, who turn theirs from 0 <span class="nb">to 1.</span></li><li>When the console calls “Hold!”, everybody turns the right card to match the left one, and from then on the right card stays as it is.</li><li>At each clap of the console everybody passes the right card one place toward it, A first, and the console writes the number of the arriving card on the board.</li></ol><p>With fewer than ten students, lay the cards on a table in two rows of eight. One student turns the upper row. A second one copies it into the lower row at “Hold!” and moves that row up at each clap. A third one is the console. With two students, one of them does both rows.</p><figure><img src="media/rows.svg" width="600" height="184" alt="Two rows of eight cards with the names A, B, Select, Start, Up, Down, Left and Right above them. The upper row is the buttons: 1 0 0 0 0 1 0 0. The lower row is the copy with the same numbers. An arrow leads from the first card of the lower row, on the left, to the console." loading="lazy"><figcaption>Right after Hold. The lower row is a copy of the upper one, and each clap moves it one place toward the console.</figcaption></figure><p><strong><span class="nb">Round 1.</span></strong> Tap A and Down. The board says 1 0 0 0 0 1 0 0. Ask what was pressed. Hand the cards back.</p><p><strong><span class="nb">Round 2.</span></strong> Tap A and Down again. Right after “Hold!” tap B as well, who turns the left card <span class="nb">to 1.</span></p><div class="say loud"><b>Ask</b><p>What will the console write <span class="nb">for B?</span></p></div><div class="say"><b>Expect</b><p>Many say 1. Clap it through, and the board says 0. The copy was made before B was pressed. The next “Hold!” will show it.</p></div><div class="say"><b>Look for</b><p>A right card that changes after “Hold!”. Ask the row which of the two cards may still change.</p></div><p>Show <span class="nb">slide 5.</span> Pairs open the lab, play for two minutes, and do <span class="nb">tasks 1</span> and 2, nine minutes in all. In the lab, Hold is the call and Step is the clap. A pair with a real controller can use it: A, B, the <span class="nb">D-pad</span> and the two small buttons in the middle press the old pad’s buttons, the left trigger is Hold and the right trigger is Step.</p><div class="say"><b>Look for</b><p>Pairs who wait for a name on the wire. Point at the boxes: only 0 and 1 come out.</p></div><p>Close with <span class="nb">slides 6</span> and 7. Students show one to four fingers.</p>
+    </section>
+    <section id="p-explain" aria-labelledby="p-explain-h">
+      <h3 id="p-explain-h">Explain <span class="min">10 minutes</span></h3>
+      <p>Show <span class="nb">slide 8.</span></p><div class="say loud"><b>Say</b><p>Engineers call your “Hold!” the latch and your clap the clock. The chip with the row of boxes is a shift register, because its bits shift by one box at each pulse.</p></div><div class="say loud"><b>Ask</b><p>Only 0 and 1 came through the wire. How does the console know that the sixth one is Down?</p></div><div class="say"><b>Expect</b><p>Both sides agreed on the order before. If nobody says so, ask what would happen if the console believed that Down comes first.</p></div><p>Go back to the guesses on the board.</p><div class="say loud"><b>Ask</b><p>One wire does the work of eight. What does the pad pay for that?</p></div><div class="say"><b>Expect</b><p>Time. The bits have to take turns. All eight together take about 74 millionths of a second, so no thumb notices.</p></div><p>Show <span class="nb">slide 9</span> and read the words with the class.</p><p>Now a paper of the time, for three minutes. Show <span class="nb">slide 10</span> and open <a href="https://patents.google.com/patent/US5207426A/en">U.S. patent 5,207,426</a>. It describes the pad of the Super NES and was granted in 1993. Look at FIG. 7, the last drawing, and find the paragraph that begins “Referring to FIG. 7”. The chip in the pad has the number 18, the console’s processor the <span class="nb">number 21.</span></p><div class="say loud"><b>Ask</b><p>Which words of the patent are our “Hold!”, and which are our clap?</p></div><div class="say"><b>Expect</b><p>“Hold!” is the parallel write signal, because all buttons are written at the same moment. The clap is the clock signal. The word latch doesn’t stand in this patent.</p></div><p>Without the internet, <span class="nb">slide 10</span> is enough. Then students do <span class="nb">task 3</span> alone, three minutes.</p>
+    </section>
+    <section id="p-elaborate" aria-labelledby="p-elaborate-h">
+      <h3 id="p-elaborate-h">Elaborate <span class="min">12 minutes</span></h3>
+      <p>Show <span class="nb">slide 11.</span> Pairs open the part Drum of the lab, eight minutes. Nobody touches the pad. They press Drum five times, and the robot goes five stones to the right.</p><div class="say loud"><b>Ask</b><p>Who pressed Right?</p></div><div class="say"><b>Expect</b><p>Nobody did. Some students say that the drum is joined to the button. Let them look for the way it took.</p></div><p>Pairs set the speed to By hand and press Hold, Step, Drum and Run. The drum sends one pulse that the program didn’t make. One bit comes out, and nobody writes it down.</p><div class="say loud"><b>Ask</b><p>Where does the last 1 come from?</p></div><div class="say"><b>Expect</b><p>The boxes moved up, and the empty box at the end was filled with a 1. The last place is Right.</p></div><p>The row can show it too. You clap once, the next card falls to the floor, and the last student gets <span class="nb">a 1.</span></p><p>Students do <span class="nb">task 4.</span> Then show <span class="nb">slide 12,</span> so that they can check the reading. Two pairs compare their repairs for one minute. Only after that do they press What games did, and you show <span class="nb">slide 13.</span></p><div class="say"><b>Expect</b><p>“Read twice and compare” is what many games did. “Ignore Right” stops the robot, and then nobody can walk to the right. “No drums” works too, and the music pays for it.</p></div><p>Show <span class="nb">slide 14</span> for the last four minutes. The newer pad sends sixteen bits through the same five wires. Students do their part of <span class="nb">task 5.</span> <span class="nb">Part B</span> uses the old program’s loop for both pads.</p>
+    </section>
+    <section id="p-evaluate" aria-labelledby="p-evaluate-h">
+      <h3 id="p-evaluate-h">Evaluate <span class="min">4 minutes</span></h3>
+      <p>Show <span class="nb">slide 15.</span> Students do <span class="nb">task 6</span> alone and hand in the sheet.</p><p>The console reads 0 0 0 0 0 1 0 1, and the game sees Down and Right. For another day there is a quiz of ten minutes with two forms.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Give <span class="nb">task 5</span> as homework. It needs no lab. You can also run only the second round of the row. <span class="nb">Grades 9</span> to 12 need those three minutes for <span class="nb">part B</span> in class.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“The pad sends something when I press.” Ask who claps. The console asks, and the pad answers.</li><li>“The wire carries the button’s name.” Ask what came through the wire in the row.</li><li>They get 33 for A and Down, because they start with 1 at the left. The first bit that arrives is worth 128.</li><li>They leave a gap where the bit was lost. The console made eight pulses and got eight answers.</li><li>“Twice the buttons need twice the wires.” Ask which of the five wires they would double.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English show the two signals with their hands before they name them: a flat hand for the latch, a clap for the clock. Give them two sentence starters: “The console reads ___ for B because ___.” and “When one bit gets lost, the next bits ___.”</p><p>Students with an IEP or a 504 plan can be the console in the row, say the bits aloud to a partner who writes, or do only the first row of <span class="nb">tasks 1</span> and 3. A raised hand can take the place of the clap. The lab makes no sound until somebody turns it on. The keyboard alone is enough for it, with 1 to 8 for the buttons, H for Hold and S for Step. The Light button at the top gives dark type on a light ground.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>Students write the loop that turns the eight bits into one number. In words it is short:</p><pre class="code num" tabindex="0" role="region" aria-label="Code"><code><span>number = 0
+</span><span>repeat 8 times
+</span><span>    number = number x 2 + next bit
+</span></code></pre><p>The first bit is doubled seven times, so it is worth 128. On the NES the program also makes the pulse. Each time it asks for the next bit, the clock wire gets one.</p><p>How can a game find out whether a pad is plugged in at all? It asks for a ninth bit. A pad by Nintendo answers 1, and an empty socket answers 0. The ninth bit doesn’t show that a drum took a bit away, because then it is a 1 as well.</p><p>One more fact: in the pad a pressed button is a 0, because it joins its wire to ground. The console turns every bit over.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 11-14, 45 minutes, about 20 of them on a screen. Counts as Computer science.</p>
+    <p class="ls-gets"><a href="H12-eight-buttons-one-wire-home-guide.docx" download aria-label="Home guide, Word, 58 KB">Word<span>58 KB</span></a><a href="H12-eight-buttons-one-wire-home-guide.pdf" download aria-label="Home guide, PDF, 93 KB">PDF<span>93 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>A game pad of 1985 sends eight buttons through a single wire to the console, the box that runs the game. You and your child do the same with coins, and then find out how a drum could press a button.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer, tablet or phone. The lab has the old pad on the screen.</li><li>17 coins, and a strip of paper with eight names: A, B, Select, Start, Up, Down, Left, Right.</li><li>The student sheet and a pencil, and the answer key for you.</li></ul>
+    </section>
+    <section id="h-guess" aria-labelledby="h-guess-h">
+      <h3 id="h-guess-h">Guess <span class="min">5 minutes</span></h3>
+      <div class="say loud"><b>Ask</b><p>A pad has eight buttons. How many wires does its cable need, so that the console knows which ones are pressed?</p></div><div class="say"><b>Expect</b><p>Most people say eight or more. The pad of 1985 has five. Two bring power, two bring signals, and one takes the answer back. Leave it open how one wire can be enough.</p></div>
+    </section>
+    <section id="h-be-the-chip" aria-labelledby="h-be-the-chip-h">
+      <h3 id="h-be-the-chip-h">Be the chip <span class="min">12 minutes</span></h3>
+      <p>Lay two rows of eight coins under the names, all tails up. Heads is 1, pressed. Tails is 0. The upper row is the buttons. The lower row is the copy that a chip in the pad makes. You are the console.</p><figure><img src="media/rows.svg" width="600" height="184" alt="Two rows of eight cards with the names A, B, Select, Start, Up, Down, Left and Right above them. The upper row is the buttons: 1 0 0 0 0 1 0 0. The lower row is the copy with the same numbers. An arrow leads from the first card of the lower row, on the left, to the console." loading="lazy"><figcaption>Right after Hold, with heads <span class="nb">as 1.</span></figcaption></figure><ol><li>Your child turns A and Down in the upper row to heads. You say “Hold!”, and your child makes the lower row the same as the upper one.</li><li>You clap. At each clap your child hands you the first coin of the lower row and moves the others one place to the left. You write 1 for heads and 0 for tails: 1 0 0 0 0 1 <span class="nb">0 0.</span></li><li>Play it again. This time your child turns B in the upper row to heads right after “Hold!”.</li></ol><div class="say loud"><b>Ask</b><p>What will I write for B? And how do I know that the sixth coin is Down?</p></div><div class="say"><b>Expect</b><p>For B you write 0, because the copy was made before. The sixth coin is Down, because you both agreed on the order. No name comes with a coin.</p></div>
+    </section>
+    <section id="h-the-lab" aria-labelledby="h-the-lab-h">
+      <h3 id="h-the-lab-h">The lab <span class="min">13 minutes</span></h3>
+      <p>Open the lab and let your child play for three minutes. Hold is your call, Step is your clap. Then your child does <span class="nb">tasks 1</span> and 2 of the sheet. This is a good place for a break.</p>
+    </section>
+    <section id="h-the-drum" aria-labelledby="h-the-drum-h">
+      <h3 id="h-the-drum-h">The drum <span class="min">10 minutes</span></h3>
+      <p>In the lab press Drum at the top, then the large Drum button five times. Nobody touches the pad, and the robot walks to the right. Find the reason with the coins:</p><ol><li>Lay both rows again, with A and Left as heads. Say “Hold!”, clap once and write <span class="nb">the 1.</span></li><li>Knock on the table. That is the drum. Your child hands you the next coin and moves the row, but you write nothing. The 17th coin goes to the end of the row, heads up.</li><li>Clap until you have eight bits: 1 0 0 0 0 1 0 1. That is A, Down and Right.</li></ol><p>Your child does <span class="nb">task 4</span> and invents a repair. Then press What games did in the lab.</p>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">5 minutes</span></h3>
+      <p>Your child does <span class="nb">tasks 3</span> and 6 alone and says how they know. Keep <span class="nb">task 5</span> for the next day.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 9 or 10: Play the coins and the first part of the lab. Leave out the numbers in <span class="nb">tasks 1</span> <span class="nb">and 3.</span></li><li>Age 15 and up: Do <span class="nb">part B</span> of <span class="nb">task 5.</span> It asks how many millionths of a second a reading takes.</li><li>Two children: one is the pad, the other one is the console, and you are the drum.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Showed how eight buttons travel through one wire, read and wrote eight-bit patterns, found what one lost bit does, and planned a repair. Keep the student sheet.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>AP® Computer Science Principles</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>Texas</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=70"><span class="nb">F-LE.A.1b</span></a></td><td role="cell">Spot when one quantity changes by the same amount for every equal step of another</td><td role="cell">Part</td><td role="cell">In grades 9 to 12, students use that each bit adds the same 14 steps, and say why twice the bits take less than twice the time (task 5, part B). The rate is given.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=60"><span class="nb">N-Q.A.1</span></a></td><td role="cell">Let the units steer a multistep problem, and choose sensible units, scales and origins for formulas and graphs</td><td role="cell">Part</td><td role="cell">In grades 9 to 12, students go from steps to microseconds and to a percent of the time between two pictures (task 5, part B). Graphs are not covered.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=15"><span class="nb">2-DA-07</span></a></td><td role="cell">Write the same information in more than one code</td><td role="cell">Full</td><td role="cell">Students write the same press as button names, as eight bits and as one number, and go from each of the three to the other two (tasks 1 and 3).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=21"><span class="nb">3A-DA-09</span></a></td><td role="cell">Change numbers, letters or pictures from one bit form to another</td><td role="cell">Part</td><td role="cell">Students turn eight bits into button names and into a number, and both back into bits (tasks 1 and 3). Letters and pictures are left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.1.d</a></td><td role="cell">Know the basic ideas behind technology, choose tools well and explore new ones with care</td><td role="cell">Part</td><td role="cell">Students learn how two signals and one wire bring eight buttons to a console, which is the part about how technology works.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g4">AP® Computer Science Principles</h3>
+<p class="fine">Effective Fall 2023, in force for 2026-27</p>      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">DAT-1.A</span></a></td><td role="cell">Say how bits stand for numbers, letters, colors and measured values</td><td role="cell">Part</td><td role="cell">Students read the same eight bits as pressed buttons and as one number (tasks 1 and 3). Letters, colors and measured values are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">DAT-1.C</span></a></td><td role="cell">Change numbers between base 10 and base 2, and put binary numbers in order</td><td role="cell">Part</td><td role="cell">Students turn eight bits into a number and 129 back into bits (tasks 1 and 3). They do not put binary numbers in order.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g5">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">6-8.DA.7</span></a></td><td role="cell">Show the same data in more than one way</td><td role="cell">Full</td><td role="cell">Students show the same press as button names, as eight bits and as a number (tasks 1 and 3).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g6">Florida: Computer Science</h3>
+<p class="fine">Florida’s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119675">SC.6.CO.1.4</a></td><td role="cell">Describe how information is translated and passed between computers and devices on a network</td><td role="cell">Part</td><td role="cell">Students describe how eight buttons become bits and pass from a pad to a console, one after the other (task 2). A cable joins the two devices, not a network.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119765">SC.7.PE.2.1</a></td><td role="cell">Predict outputs from an understanding of the inputs</td><td role="cell">Full</td><td role="cell">Students write the bits of two buttons before they test them in the lab (task 1), and work out what the console reads when a bit gets lost (tasks 4 and 6).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g7">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=5">§126.18(c)(5)(A)</a></td><td role="cell">Show how data can be written in a binary number system</td><td role="cell">Full</td><td role="cell">Students write pressed buttons as eight bits and as a number, and read both back (tasks 1 and 3).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=6">§127.672(d)(4)(B)</a></td><td role="cell">Explain binary data, convert between decimal and binary, and count in binary</td><td role="cell">Part</td><td role="cell">Students turn eight bits into a number and 129 back into bits (tasks 1 and 3). They do not count in binary. This is a high school course.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>The five wires, the order of the buttons, the 1 for pressed, and the ninth bit: <a href="https://www.nesdev.org/wiki/Standard_controller">NESdev, Standard controller</a>. NESdev is written by people who still program this console.</li><li>The pulse too many, the bit it takes away, and the repairs: <a href="https://www.nesdev.org/wiki/Controller_reading">NESdev, Controller reading</a>.</li><li>The loop of 132 steps for eight bits: <a href="https://www.nesdev.org/wiki/Controller_reading_code">NESdev, Controller reading code</a>.</li><li>1,789,773 steps and 60.0988 pictures in a second, on the console sold in the United States: <a href="https://www.nesdev.org/wiki/Cycle_reference_chart">NESdev, Cycle reference chart</a>.</li><li>October 1985 in New York: <a href="https://gamehistory.org/nes-launch-collection-1985/">Video Game History Foundation</a>.</li><li>The sixteen places of the newer pad: <a href="https://www.nesdev.org/wiki/SNES_controller">NESdev, SNES controller</a>. Its 12 microseconds are one hobbyist’s measurement: <a href="https://repairfaq.org/REPAIR/F_SNES.html">Jim Christy, repairfaq.org</a>.</li><li>The patent of Yoshihiro Inoue and Kenichiro Ashida for Nintendo, granted in May 1993: <a href="https://patents.google.com/patent/US5207426A/en">U.S. patent 5,207,426</a>.</li><li>A chip of this kind: <a href="https://www.ti.com/lit/ds/symlink/cd4021b.pdf">Texas Instruments, CD4021B</a>.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>ISTE Standards © 2024 4.02, ISTE (International Society for Technology in Education), iste.org. All rights reserved.</p><p>Nintendo and NES are trademarks of Nintendo.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

@@ -45,6 +45,12 @@
 .pr-latest .pr-copy { grid-column: 1; grid-row: 1; padding: 0 0 0 max(var(--gutter), (100vw - 1440px) / 2); }
 .pr-latest + .pr-news { margin-top: clamp(72px, 8vw, 128px); }
 
+/* The lessons: the same shape with the picture on the other side. */
+.pr-school { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); margin-top: clamp(80px, 9vw, 140px); }
+.pr-school figure { grid-column: 1; }
+.pr-school figcaption { padding: 10px clamp(24px, 3.4vw, 56px) 0 max(var(--gutter), (100vw - 1440px) / 2); }
+.pr-school .pr-copy { grid-column: 2; padding: 0 max(var(--gutter), (100vw - 1440px) / 2) 0 clamp(8px, 1.4vw, 24px); }
+
 /* ── The news: two products in one dark room ──────────────────────────
    Both pictures end in the ground color, so they meet without an edge. */
 
@@ -187,6 +193,7 @@ html:not(.js) .pr-take-text, html:not(.js) .pr-pick { display: none; }
     .pr-latest figure { grid-column: 1; }
     .pr-latest figcaption { padding: 10px var(--gutter) 0; }
     .pr-latest .pr-copy { grid-row: 2; padding: 0 var(--gutter); }
+    .pr-school .pr-copy { grid-column: 1; }
     .pr-tables, .pr-about-in { grid-template-columns: 1fr; }
     /* A phone's screenshot stands beside its words and has a line to itself. */
     .pr-row:has(.pr-tall) { flex-direction: column; gap: clamp(40px, 4.4vw, 72px); }

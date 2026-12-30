@@ -1,0 +1,38 @@
+/* What the filter lab has beyond lab.css. */
+.filter-do .choice-row span { padding-inline: 6px; }
+.filter-panel { display: grid; gap: 8px; padding-block: 12px; }
+.filter-panel > .row { min-height: 0; }
+.filter-knobs { display: grid; gap: 6px; }
+.filter-ends { display: grid; gap: 2px; }
+.filter-panel > button { justify-self: start; }
+.filter-ends:empty { display: none; }
+.filter-answer { justify-content: space-between; }
+.filter-answer label span, .filter-panel form label span { font-style: normal; font-size: 14.5px; }
+.pair input.filter-word { width: 8em; text-align: left; }
+
+.stage .chart { margin: 4px 10px 4px 14px; }
+
+/* Which line is which. The two differ in width as well as in color. */
+.filter-key { display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 10px 18px 0; font-size: 15px; font-weight: 600; color: var(--text-2); }
+.filter-key span { display: inline-flex; align-items: center; gap: 9px; }
+.filter-key span::before { content: ""; flex: none; width: 26px; height: 0; border-top: 1.5px solid var(--axis); }
+.filter-key .out { color: var(--ember-text); }
+.filter-key .out::before { border-top: 4px solid var(--ember); border-radius: 2px; }
+.filter-key .line { color: var(--cold-text); order: 1; }
+.filter-key .line::before { border-top: 3px solid var(--cold); }
+.filter-key .out { order: 2; }
+.filter-key.dots .raw::before { width: 7px; height: 7px; border: 0; border-radius: 50%; background: var(--text-1); }
+.filter-key.dots .out::before { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ember); }
+/* The setting stands first in every table here, as a name does. */
+.readings td { white-space: nowrap; }
+.readings td:first-child { text-align: left; padding-left: 0; font-weight: 600; }
+.word .toggle { font-weight: 400; font-size: 15px; }
+
+@media (min-width: 780px) and (max-height: 760px) { .hand[data-do="measure"] .filter-pad { width: 78%; margin-inline: auto; } }        /* room for the code word on a small laptop */
+
+@media (max-width: 779px) {
+    .stage .chart { height: 270px; }
+    .stage .chart ~ .chart, .stage .chart:has(~ .chart) { height: 190px; }
+    .hand[data-do="measure"] .filter-pad { order: 9; }          /* the slider stands right under what it changes */
+    .filter-key { padding-inline: 14px; font-size: 14px; }
+}

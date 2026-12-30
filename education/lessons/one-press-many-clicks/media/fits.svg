@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 226" width="860" height="226" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A time line from 0 on. At the left stands the longest bounce. Far to the right stands the shortest press or pause. The space between them is marked: the wait goes here.</title>
+<rect x="20" y="92" width="120" height="64" rx="0" fill="#263142" stroke="none"/>
+<line x1="140" y1="60" x2="140" y2="168" stroke="#eef2f7" stroke-width="4" stroke-linecap="round"/>
+<rect x="140" y="92" width="460" height="64" rx="0" fill="#40200f" stroke="none"/>
+<line x1="600" y1="60" x2="600" y2="168" stroke="#eef2f7" stroke-width="4" stroke-linecap="round"/>
+<rect x="600" y="92" width="240" height="64" rx="0" fill="#263142" stroke="none"/>
+<text x="80" y="131.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">bounces</text>
+<text x="148" y="47.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">longest bounce</text>
+<text x="148" y="47.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">longest bounce</text>
+<text x="370" y="131.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">The wait goes here.</text>
+<text x="600" y="47.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">shortest press or pause</text>
+<text x="600" y="47.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">shortest press or pause</text>
+<text x="720" y="131.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">your finger</text>
+<text x="20" y="203.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Shorter: one press counts twice.</text>
+<text x="20" y="203.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">Shorter: one press counts twice.</text>
+<text x="840" y="203.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Longer: a quick press is lost.</text>
+<text x="840" y="203.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">Longer: a quick press is lost.</text>
+</svg>

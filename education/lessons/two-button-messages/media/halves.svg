@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 368" width="820" height="368" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>How Five finds the letter C. 32 places in a row hold the 26 letters. Press A keeps the left half, 16 places. A again keeps 8, A again keeps 4, which are A, B, C and D. Press B keeps the right half, C and D. Press A keeps C. So C is A A A B A.</title>
+<rect x="336" y="32" width="328" height="38" rx="6" fill="none" stroke="#5b687c" stroke-width="1.3"/>
+<rect x="8" y="32" width="328" height="38" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<circle cx="694" cy="51" r="14" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="172" y="89" width="164" height="38" rx="6" fill="none" stroke="#5b687c" stroke-width="1.3"/>
+<rect x="8" y="89" width="164" height="38" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="345" y1="108" x2="672" y2="108" stroke="#5b687c" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 6"/>
+<circle cx="694" cy="108" r="14" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="90" y="146" width="82" height="38" rx="6" fill="none" stroke="#5b687c" stroke-width="1.3"/>
+<rect x="8" y="146" width="82" height="38" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="181" y1="165" x2="672" y2="165" stroke="#5b687c" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 6"/>
+<circle cx="694" cy="165" r="14" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="8" y="203" width="41" height="38" rx="6" fill="none" stroke="#5b687c" stroke-width="1.3"/>
+<rect x="49" y="203" width="41" height="38" rx="6" fill="#17303f" stroke="#7cc7ea" stroke-width="3"/>
+<line x1="99" y1="222" x2="672" y2="222" stroke="#5b687c" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 6"/>
+<circle cx="694" cy="222" r="14" fill="#0a0e15" stroke="#7cc7ea" stroke-width="2.5"/>
+<rect x="69.5" y="260" width="20.5" height="38" rx="6" fill="none" stroke="#5b687c" stroke-width="1.3"/>
+<rect x="49" y="260" width="20.5" height="38" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="99" y1="279" x2="672" y2="279" stroke="#5b687c" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 6"/>
+<circle cx="694" cy="279" r="14" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="49" y="317" width="20.5" height="38" rx="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="3"/>
+<text x="8" y="19.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">32 places, and 26 of them are letters</text>
+<text x="8" y="19.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">32 places, and 26 of them are letters</text>
+<text x="18.25" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">A</text>
+<text x="38.75" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">B</text>
+<text x="59.25" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">C</text>
+<text x="79.75" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">D</text>
+<text x="100.25" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">E</text>
+<text x="120.75" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">F</text>
+<text x="141.25" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">G</text>
+<text x="161.75" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">H</text>
+<text x="182.25" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">I</text>
+<text x="202.75" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">J</text>
+<text x="223.25" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">K</text>
+<text x="243.75" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">L</text>
+<text x="264.25" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">M</text>
+<text x="284.75" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">N</text>
+<text x="305.25" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">O</text>
+<text x="325.75" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">P</text>
+<text x="346.25" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">Q</text>
+<text x="366.75" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">R</text>
+<text x="387.25" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">S</text>
+<text x="407.75" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">T</text>
+<text x="428.25" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">U</text>
+<text x="448.75" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">V</text>
+<text x="469.25" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">W</text>
+<text x="489.75" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">X</text>
+<text x="510.25" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">Y</text>
+<text x="530.75" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">Z</text>
+<text x="551.25" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">·</text>
+<text x="571.75" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">·</text>
+<text x="592.25" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">·</text>
+<text x="612.75" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">·</text>
+<text x="633.25" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">·</text>
+<text x="653.75" y="58.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">·</text>
+<text x="694" y="58.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#160a03">A</text>
+<text x="718" y="58.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">keeps 16</text>
+<text x="718" y="58.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">keeps 16</text>
+<text x="18.25" y="115.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">A</text>
+<text x="38.75" y="115.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">B</text>
+<text x="59.25" y="115.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">C</text>
+<text x="79.75" y="115.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">D</text>
+<text x="100.25" y="115.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">E</text>
+<text x="120.75" y="115.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">F</text>
+<text x="141.25" y="115.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">G</text>
+<text x="161.75" y="115.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">H</text>
+<text x="182.25" y="115.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">I</text>
+<text x="202.75" y="115.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">J</text>
+<text x="223.25" y="115.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">K</text>
+<text x="243.75" y="115.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">L</text>
+<text x="264.25" y="115.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">M</text>
+<text x="284.75" y="115.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">N</text>
+<text x="305.25" y="115.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">O</text>
+<text x="325.75" y="115.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">P</text>
+<text x="694" y="115.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#160a03">A</text>
+<text x="718" y="115.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">keeps 8</text>
+<text x="718" y="115.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">keeps 8</text>
+<text x="18.25" y="172.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">A</text>
+<text x="38.75" y="172.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">B</text>
+<text x="59.25" y="172.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">C</text>
+<text x="79.75" y="172.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">D</text>
+<text x="100.25" y="172.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">E</text>
+<text x="120.75" y="172.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">F</text>
+<text x="141.25" y="172.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">G</text>
+<text x="161.75" y="172.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">H</text>
+<text x="694" y="172.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#160a03">A</text>
+<text x="718" y="172.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">keeps 4</text>
+<text x="718" y="172.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">keeps 4</text>
+<text x="18.25" y="229.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">A</text>
+<text x="38.75" y="229.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">B</text>
+<text x="59.25" y="229.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">C</text>
+<text x="79.75" y="229.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">D</text>
+<text x="694" y="229.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">B</text>
+<text x="718" y="229.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">keeps 2</text>
+<text x="718" y="229.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">keeps 2</text>
+<text x="59.25" y="286.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">C</text>
+<text x="79.75" y="286.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#5b687c">D</text>
+<text x="694" y="286.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#160a03">A</text>
+<text x="718" y="286.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">keeps 1</text>
+<text x="718" y="286.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">keeps 1</text>
+<text x="59.25" y="343.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#160a03">C</text>
+<text x="85.5" y="343.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">is A A A B A</text>
+<text x="85.5" y="343.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">is A A A B A</text>
+</svg>

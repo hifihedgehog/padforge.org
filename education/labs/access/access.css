@@ -1,0 +1,153 @@
+/* The access lab's own parts: the player's card, the six tiles, the course, the table of points. */
+
+.access-card { flex: none; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 14px 18px 12px; border-bottom: 1px solid var(--line-soft); }
+.access-card h2 { font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--text-2); align-self: center; }
+.access-card .access-says { grid-column: 1 / -1; font: 600 21px/1.25 var(--font-display); letter-spacing: -.014em; color: var(--text-1); }
+.access-card .access-facts { grid-column: 1 / -1; font-size: 15px; line-height: 1.45; }
+.access-card .access-facts b { font-weight: 600; color: var(--text-1); }
+.access-letters .choice-row span { padding: 4px 11px; }
+.access-slots .choice-row span { padding-inline: 9px; }
+.access-slots .choice-row::before { content: "Layout"; content: "Layout" / ""; align-self: center; padding: 0 5px 0 10px; font-size: 13px; color: var(--text-2); }
+.access-letters legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.stage > .word { flex: none; }
+
+.access-tiles { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; padding: 12px; }
+button.access-tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: 0; padding: 6px 8px 9px; border-radius: 16px; background: var(--card); box-shadow: var(--shade); color: var(--text-1); overflow: hidden; touch-action: manipulation; }
+button.access-tile:hover { background: var(--raised); }
+button.access-tile[aria-current="true"] { box-shadow: inset 0 0 0 2px var(--ember); }
+.access-tile svg { flex: 1 1 60px; min-height: 40px; width: 100%; max-height: 150px; }
+.access-name { font-size: 16px; line-height: 1.25; }
+.access-chip { max-width: 100%; padding: 3px 11px; border-radius: 999px; background: var(--raised); font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.access-tile:hover .access-chip { background: var(--lift); }
+.access-chip.none { background: none; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--text-2); }
+.access-chip.wait { background: none; box-shadow: inset 0 0 0 1.5px var(--ember); color: var(--ember-text); }
+.access-chip.down { background: var(--ember) !important; color: var(--ember-ink); }
+.access-help { position: absolute; right: 9px; top: 9px; padding: 2px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--cold); font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--cold-text); }
+.access-help:empty { display: none; }
+
+.ax-path { fill: var(--raised); stroke: var(--cold); stroke-width: 1.4; }
+.ax-dot { fill: var(--ember); }
+.ax-halo { fill: var(--ember); opacity: .2; }
+.ax-glass { fill: var(--line); stroke: var(--axis); stroke-width: 1.6; }
+.ax-line { fill: none; stroke: var(--axis); stroke-width: 1.8; stroke-linecap: round; }
+.ax-shine { fill: #ffc46b; opacity: 0; }
+.ax-lift { transition: transform .16s var(--ease); }
+.ax-on .ax-shine { opacity: .28; }
+.ax-on .ax-glass { fill: #ffd996; }
+.ax-on .ax-glass, .ax-on .ax-line { stroke: var(--text-1); }
+.ax-frame { fill: none; stroke: var(--axis); stroke-width: 3; stroke-linejoin: round; }
+.ax-leaf { fill: var(--line); }
+.ax-notches circle { fill: var(--line); }
+.ax-notches .on { fill: var(--ember); }
+.ax-round { fill: var(--raised); stroke: var(--axis); stroke-width: 2; }
+.ax-bars { fill: var(--text-2); }
+.ax-on .ax-round { fill: var(--ember); stroke: var(--ember); }
+.ax-on .ax-bars { fill: var(--ember-ink); }
+
+/* the signs on the drawn controller and on the switches */
+.access-sign { position: absolute; z-index: 2; width: 19px; height: 19px; margin: -9.5px 0 0 -9.5px; border-radius: 50%; background: var(--text-1); pointer-events: none; box-shadow: 0 0 0 2px var(--ground); }
+.access-sign svg { display: block; width: 13px; height: 13px; margin: 3px; fill: var(--ground); }
+.access-sign.hot { background: var(--ember); }
+.access-sign.hot svg { fill: var(--ember-ink); }
+
+.access-keys { display: flex; justify-content: center; gap: 14px; margin-top: -4px; }
+button.access-key { position: relative; width: 96px; height: 89px; min-height: 0; padding: 0; border-radius: 40px; background: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+button.access-key:hover { background: none; }
+.access-key img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.access-key img + img { opacity: 0; }
+.access-key.on img { opacity: 0; }
+.access-key.on img + img { opacity: 1; }
+
+.hand > .panel .row { margin-top: 8px; }
+.access-help-panel { display: grid; gap: 3px; }
+.access-help-panel h2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 30px; }
+.access-help-panel p { font-size: 14px; line-height: 1.4; }
+.access-help-panel .slider.slim { --name: 5em; column-gap: 9px; }
+.access-help-panel .slider.slim:has([max="1000"]) { --name: 7.3em; }
+.access-controls { display: grid; grid-template-columns: auto 1fr; gap: 1px 12px; margin: 0; font-size: 14px; line-height: 1.5; }
+.access-controls dt { color: var(--text-2); }
+.access-controls dd { margin: 0; font-weight: 600; color: var(--text-1); }
+.access-word input { width: 7.4em; text-align: left; }
+
+.access-asks { padding: 13px 16px; }
+.access-asks ul { list-style: none; margin: 7px 0 0; padding: 0; display: grid; gap: 4px; }
+.access-asks li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; font-size: 14.5px; line-height: 1.35; color: var(--text-sub); }
+.access-asks li::before { content: "\2713"; width: 20px; height: 20px; border-radius: 50%; background: var(--good); color: var(--good-ink); font-size: 13px; font-weight: 700; line-height: 20px; text-align: center; }
+.access-asks li.no { color: var(--text-1); font-weight: 600; }
+.access-asks li.no::before { content: "!"; background: var(--ember); color: var(--ember-ink); }
+.access-asks li.so::before { content: ""; background: none; box-shadow: inset 0 0 0 1.5px var(--text-3); }
+.access-asks .row { margin-top: 10px; }
+
+.access-game { position: relative; flex: 1; min-height: 0; outline-offset: -4px; border-radius: 0 0 20px 20px; }
+.access-game canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.access-start { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 10px; width: min(92%, 440px); padding: 20px 22px; border-radius: 22px; background: var(--card); box-shadow: 0 18px 50px rgba(0, 0, 0, .4); text-align: center; }
+.access-start h2 { font-size: 23px; }
+.access-start p { font-size: 15px; line-height: 1.45; }
+.access-start .row { justify-content: center; }
+.access-clock { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ember-text); }
+
+.access-run { flex: 1; min-height: 0; padding: 12px 14px; overflow: auto; scrollbar-width: thin; }
+.access-run h2 { font-size: 16px; margin-bottom: 4px; }
+.access-run .table th, .access-run .table td { padding: 4px 4px; font-size: 14.5px; }
+.access-run .table thead th { font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.access-run .table th:first-child, .access-means .table th:first-child, .access-points th:first-child { text-align: left; }
+.access-means .table th, .access-means .table td { padding-inline: 3px; }
+.access-means h2 { margin-bottom: 4px; }
+.access-run .table td, .access-run .table tbody th { color: var(--text-1); }
+.access-run .table tbody th { font-weight: 600; }
+.access-run tr.sum > * { border-bottom: 0; font-weight: 600; }
+.access-run tr.here > * { color: var(--ember-text); }
+
+.access-chart { flex: 1; min-height: 150px; display: flex; padding: 10px 6px 0 14px; }
+.access-points { flex: none; padding: 4px 16px 12px; border-top: 1px solid var(--line-soft); }
+.access-points table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.access-points th, .access-points td { padding: 3px 4px; text-align: center; font-weight: 600; color: var(--text-1); }
+.access-points thead th { font-size: 13px; color: var(--text-2); }
+.access-points .field { width: 100%; text-align: left; }
+.access-points select { width: 52px; min-height: 32px; padding: 0 4px; border: 1px solid var(--line); border-radius: 9px; background: var(--field); color: var(--text-1); text-align: center; text-align-last: center; font-weight: 600; }
+.access-points select:hover { border-color: var(--text-3); }
+.access-points option { background: var(--card); color: var(--text-1); }
+.access-points tr.sum th, .access-points tr.sum td { padding-top: 7px; font-size: 19px; font-variant-numeric: tabular-nums; }
+.access-points tr.sum th { font-size: 15px; }
+.access-points td.best { color: var(--ember-text); }
+
+dialog.access-code { max-width: 420px; padding: 20px; border: 0; border-radius: 22px; background: var(--card); color: var(--text-sub); text-align: center; }
+dialog.access-code::backdrop { background: rgba(4, 7, 11, .7); }
+dialog.access-code canvas { display: block; width: min(320px, 72vw); height: auto; margin: 12px auto; border-radius: 12px; image-rendering: pixelated; }
+dialog.access-code p { font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+dialog.access-code .row { justify-content: center; margin-top: 12px; }
+
+@media (max-width: 779px) {
+    .access-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 148px; }
+    .access-game { flex: none; height: 272px; }
+    .pad.access-idle { display: none; }
+    .access-start { padding: 14px; gap: 7px; }
+    .access-start h2 { font-size: 20px; }
+    .access-chart { flex: none; height: 250px; }
+    .access-points { padding-inline: 8px; }
+    .access-points select { width: 40px; }
+    .access-card .access-says { font-size: 19px; }
+}
+/* A tablet held upright has narrow tiles, and "Jump and Lantern" has to fit. */
+@media (min-width: 780px) and (max-width: 899px) { .access-chip { padding-inline: 6px; font-size: 13px; } }
+/* A run on a small screen: the course, its controls and a button that ends it. Nothing scrolls away under the thumbs. */
+.access-stop { display: none; }
+@media (max-width: 779px), (max-height: 559px) {
+    .access-on .bar, .access-on .about, .access-on .foot, .access-on .notes, .access-on .hand > :not(.pad, .access-keys) { display: none; }
+    .access-on .bench { position: fixed; inset: 0; gap: 6px; padding: 8px; height: auto; min-height: 0; max-height: none; background: var(--ground); grid-template: "stage" minmax(0, 1fr) "hand" auto / minmax(0, 1fr); touch-action: none; overscroll-behavior: none; }
+    .access-on .stage, .access-on .hand { height: auto; min-height: 0; max-height: none; }
+    .access-on .hand { gap: 0; overflow: visible; justify-content: center; }
+    .access-on .access-game { flex: 1; height: auto; }
+    .access-on .pad { width: min(100%, 52vh); margin: -3vh auto; }
+    .access-on .word { height: 52px; min-height: 0; padding: 0 14px; font-size: 15px; line-height: 1.3; }
+    .access-on .access-clock { position: absolute; z-index: 1; left: 14px; top: 60px; font-size: 14px; }
+    .access-on .access-stop { display: block; position: absolute; z-index: 1; right: 8px; top: 58px; min-height: 36px; padding: 0 14px; }
+}
+@media (max-height: 559px) and (orientation: landscape) {
+    .access-on .bench { grid-template: "stage hand" minmax(0, 1fr) / minmax(0, 1fr) min(300px, 44vw); }
+    .access-on .pad { width: min(100%, 78vh); margin-block: -4.5vh; }
+}
+@media (min-width: 1700px) { .access-card .access-says { font-size: 27px; } .access-card .access-facts { font-size: 17.5px; } .access-name { font-size: 20px; } .access-chip { font-size: 16px; } .access-help { font-size: 14px; } .access-asks li { font-size: 16.5px; } .access-run .table th, .access-run .table td { font-size: 16.5px; padding: 7px 5px; } .access-points table { font-size: 17px; } .access-controls { font-size: 16px; } }
+@media (forced-colors: active) { button.access-tile[aria-current="true"] { outline: 3px solid Highlight; } .access-chip.down { outline: 2px solid Highlight; } }
+
+.access-count { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); font: 600 92px/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--text-1); pointer-events: none; }

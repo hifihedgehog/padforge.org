@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 372" width="860" height="372" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>What the PC remembers at each of the three inputs of the contract. At the first input, 81 02, the page is buttons, the uses are button 1 and button 2, the numbers go from 0 to 1, and there are 2 of 1 bit each. That makes 2 bits. At the second input, 81 03, the page and the range still hold, there is no use any more, and there is one part of 6 bits. That makes 6 empty bits. At the third input, 81 02, the page is desktop, the uses are X and Y, the numbers go from minus 127 to 127, and there are 2 of 8 bits each. That makes 16 bits.</title>
+<rect x="116" y="66" width="238" height="36" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.25"/>
+<rect x="362" y="66" width="238" height="36" rx="6" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25" stroke-dasharray="6 5"/>
+<rect x="608" y="66" width="238" height="36" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.25"/>
+<rect x="116" y="106" width="238" height="36" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.25"/>
+<rect x="362" y="106" width="238" height="36" rx="6" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25" stroke-dasharray="6 5"/>
+<rect x="608" y="106" width="238" height="36" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.25"/>
+<rect x="116" y="146" width="238" height="36" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.25"/>
+<rect x="362" y="146" width="238" height="36" rx="6" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25" stroke-dasharray="6 5"/>
+<rect x="608" y="146" width="238" height="36" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.25"/>
+<rect x="116" y="186" width="238" height="36" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.25"/>
+<rect x="362" y="186" width="238" height="36" rx="6" fill="#0a0e15" stroke="#5b687c" stroke-width="1.25" stroke-dasharray="6 5"/>
+<rect x="608" y="186" width="238" height="36" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.25"/>
+<rect x="116" y="226" width="238" height="36" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.25"/>
+<rect x="362" y="226" width="238" height="36" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.25"/>
+<rect x="608" y="226" width="238" height="36" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.25"/>
+<rect x="116" y="266" width="238" height="36" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.25"/>
+<rect x="362" y="266" width="238" height="36" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.25"/>
+<rect x="608" y="266" width="238" height="36" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="2.25"/>
+<text font-family="Consolas, Menlo, monospace" x="235" y="24.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">81 02</text>
+<text x="235" y="51.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the buttons</text>
+<text x="235" y="51.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">the buttons</text>
+<text font-family="Consolas, Menlo, monospace" x="481" y="24.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">81 03</text>
+<text x="481" y="51.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the empty bits</text>
+<text x="481" y="51.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">the empty bits</text>
+<text font-family="Consolas, Menlo, monospace" x="727" y="24.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">81 02</text>
+<text x="727" y="51.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the stick</text>
+<text x="727" y="51.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">the stick</text>
+<text x="102" y="91.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">page</text>
+<text x="102" y="91.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">page</text>
+<text x="235" y="91.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">buttons</text>
+<text x="481" y="91.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">buttons</text>
+<text x="727" y="91.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">desktop</text>
+<text x="102" y="131.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">use</text>
+<text x="102" y="131.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">use</text>
+<text x="235" y="131.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">button 1, button 2</text>
+<text x="481" y="131.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">used up</text>
+<text x="727" y="131.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">X, Y</text>
+<text x="102" y="171.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">smallest</text>
+<text x="102" y="171.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">smallest</text>
+<text x="235" y="171.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="481" y="171.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="727" y="171.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">−127</text>
+<text x="102" y="211.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">largest</text>
+<text x="102" y="211.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">largest</text>
+<text x="235" y="211.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="481" y="211.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">1</text>
+<text x="727" y="211.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">127</text>
+<text x="102" y="251.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">bits each</text>
+<text x="102" y="251.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">bits each</text>
+<text x="235" y="251.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="481" y="251.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">6</text>
+<text x="727" y="251.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">8</text>
+<text x="102" y="291.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">how many</text>
+<text x="102" y="291.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">how many</text>
+<text x="235" y="291.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">2</text>
+<text x="481" y="291.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="727" y="291.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">2</text>
+<text x="235" y="334.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">2 bits</text>
+<text x="235" y="334.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#7cc7ea">2 bits</text>
+<text x="481" y="334.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">6 bits</text>
+<text x="481" y="334.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#7cc7ea">6 bits</text>
+<text x="727" y="334.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">16 bits</text>
+<text x="727" y="334.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#7cc7ea">16 bits</text>
+<text x="102" y="333.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">makes</text>
+<text x="102" y="333.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">makes</text>
+<text x="430" y="365.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Orange is new at this input. Gray still holds from before.</text>
+<text x="430" y="365.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">Orange is new at this input. Gray still holds from before.</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 356" width="820" height="356" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Three rows of eight switches. The byte is 0010 1010, which is 42. The mask is 0000 1000: only the switch of X is on. What gets through is 0000 1000. The switches worth 32 and 2 were stopped, and X, worth 8, came through. 8 is left.</title>
+<rect x="452" y="2" width="70" height="350" rx="14" fill="#17303f" stroke="none"/>
+<line x1="337" y1="124" x2="337" y2="150" stroke="#ff6b2c" stroke-width="4" stroke-linecap="butt"/>
+<line x1="321" y1="154" x2="353" y2="154" stroke="#eef2f7" stroke-width="4" stroke-linecap="round"/>
+<line x1="487" y1="120" x2="487" y2="153.68" stroke="#ff6b2c" stroke-width="4" stroke-linecap="butt"/>
+<path d="M487 166L493.28 151.94L480.72 151.94Z" fill="#ff6b2c" stroke="none"/>
+<line x1="487" y1="228" x2="487" y2="261.68" stroke="#ff6b2c" stroke-width="4" stroke-linecap="butt"/>
+<path d="M487 274L493.28 259.94L480.72 259.94Z" fill="#ff6b2c" stroke="none"/>
+<line x1="619" y1="124" x2="619" y2="150" stroke="#ff6b2c" stroke-width="4" stroke-linecap="butt"/>
+<line x1="603" y1="154" x2="635" y2="154" stroke="#eef2f7" stroke-width="4" stroke-linecap="round"/>
+<rect x="176" y="62" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="242" y="62" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="308" y="62" width="58" height="58" rx="10" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
+<rect x="374" y="62" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="458" y="62" width="58" height="58" rx="10" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
+<rect x="524" y="62" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="590" y="62" width="58" height="58" rx="10" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
+<rect x="656" y="62" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="176" y="170" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="242" y="170" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="308" y="170" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="374" y="170" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="458" y="170" width="58" height="58" rx="10" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
+<rect x="524" y="170" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="590" y="170" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="656" y="170" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="176" y="278" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="242" y="278" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="308" y="278" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="374" y="278" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="458" y="278" width="58" height="58" rx="10" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
+<rect x="524" y="278" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="590" y="278" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<rect x="656" y="278" width="58" height="58" rx="10" fill="none" stroke="#5b687c" stroke-width="2"/>
+<text x="154" y="98.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The byte</text>
+<text x="780" y="101.65" text-anchor="middle" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">42</text>
+<text x="154" y="206.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The mask</text>
+<text x="780" y="209.65" text-anchor="middle" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">8</text>
+<text x="154" y="314.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Gets through</text>
+<text x="780" y="317.65" text-anchor="middle" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">8</text>
+<text x="205" y="53.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">128</text>
+<text x="271" y="53.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">64</text>
+<text x="337" y="53.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">32</text>
+<text x="403" y="53.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">16</text>
+<text x="487" y="53.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">8</text>
+<text x="553" y="53.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">4</text>
+<text x="619" y="53.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">2</text>
+<text x="685" y="53.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">1</text>
+<text x="487" y="26.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">X</text>
+<text x="205" y="100.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="271" y="100.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="337" y="100.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#160a03">1</text>
+<text x="403" y="100.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="487" y="100.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#160a03">1</text>
+<text x="553" y="100.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="619" y="100.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#160a03">1</text>
+<text x="685" y="100.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="205" y="208.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="271" y="208.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="337" y="208.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="403" y="208.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="487" y="208.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#160a03">1</text>
+<text x="553" y="208.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="619" y="208.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="685" y="208.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="205" y="316.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="271" y="316.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="337" y="316.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="403" y="316.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="487" y="316.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#160a03">1</text>
+<text x="553" y="316.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="619" y="316.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="685" y="316.94" text-anchor="middle" font-size="28" font-weight="700" xml:space="preserve" fill="#a9b4c4">0</text>
+</svg>

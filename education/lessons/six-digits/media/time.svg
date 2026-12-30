@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 372" width="860" height="372" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A chart. Across: how many digits the numbers have, from 0 to 80. Up: how long it takes to try them all, on a scale on which each step is a million million times as long. A straight line rises from the lower left to the upper right. It passes one second at 8 digits, a human life at 17 to 18 digits and the age of the universe at 26 digits. PadForge's numbers have 77 digits, far above.</title>
+<line x1="172" y1="304" x2="846" y2="304" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="172" y1="304" x2="172" y2="14" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="172" y1="275" x2="846" y2="275" stroke="#5b687c" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 7"/>
+<line x1="172" y1="240.92" x2="846" y2="240.92" stroke="#5b687c" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 7"/>
+<line x1="172" y1="211.06" x2="846" y2="211.06" stroke="#5b687c" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 7"/>
+<line x1="172" y1="304" x2="846" y2="14" stroke="#7cc7ea" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="239.4" cy="275" r="8" fill="#0a0e15"/>
+<circle cx="239.4" cy="275" r="6" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2.5"/>
+<circle cx="323.65" cy="238.75" r="8" fill="#0a0e15"/>
+<circle cx="323.65" cy="238.75" r="6" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2.5"/>
+<circle cx="391.05" cy="209.75" r="8" fill="#0a0e15"/>
+<circle cx="391.05" cy="209.75" r="6" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2.5"/>
+<circle cx="820.73" cy="24.88" r="12" fill="#0a0e15"/>
+<circle cx="820.73" cy="24.88" r="10" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="820.73" y1="40.88" x2="820.73" y2="104.88" stroke="#5b687c" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="239.4" y1="304" x2="239.4" y2="312" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="323.65" y1="304" x2="323.65" y2="312" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="391.05" y1="304" x2="391.05" y2="312" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="509" y1="304" x2="509" y2="312" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="677.5" y1="304" x2="677.5" y2="312" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="820.73" y1="304" x2="820.73" y2="312" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<text x="188" y="33.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">How long it takes to try them all</text>
+<text x="188" y="33.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">How long it takes to try them all</text>
+<text x="160" y="283.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">one second</text>
+<text x="160" y="283.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">one second</text>
+<text x="160" y="249.02" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">a life</text>
+<text x="160" y="249.02" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">a life</text>
+<text x="160" y="219.16" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the universe</text>
+<text x="160" y="219.16" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">the universe</text>
+<text x="846" y="131.97" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">PadForge’s numbers</text>
+<text x="846" y="131.97" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">PadForge’s numbers</text>
+<text x="846" y="157.97" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">have up to 77 digits.</text>
+<text x="846" y="157.97" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">have up to 77 digits.</text>
+<text x="239.4" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">8</text>
+<text x="239.4" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">8</text>
+<text x="323.65" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">18</text>
+<text x="323.65" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">18</text>
+<text x="391.05" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">26</text>
+<text x="391.05" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">26</text>
+<text x="509" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">40</text>
+<text x="509" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">40</text>
+<text x="677.5" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">60</text>
+<text x="677.5" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">60</text>
+<text x="820.73" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">77</text>
+<text x="820.73" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">77</text>
+<text x="846" y="366.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Digits of the numbers</text>
+<text x="846" y="366.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Digits of the numbers</text>
+</svg>

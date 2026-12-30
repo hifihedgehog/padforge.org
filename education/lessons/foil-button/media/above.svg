@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 372" width="470" height="372" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>The foil switch from above. Cardboard, 15 by 10 centimeters, with two pieces of foil, 5 by 6 centimeters each, and a gap of 1 centimeter between them. A wire is taped to each piece. One leads to pin 9 and one to pin 11.</title>
+<rect x="10" y="8" width="450" height="300" rx="6" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="70" y="80" width="150" height="180" rx="4" fill="#263142" stroke="#5b687c" stroke-width="2"/>
+<path d="M145 218V340" fill="none" stroke="#7cc7ea" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="121" y="186" width="48" height="40" rx="0" fill="#0a0e15" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="250" y="80" width="150" height="180" rx="4" fill="#263142" stroke="#5b687c" stroke-width="2"/>
+<path d="M325 218V340" fill="none" stroke="#ff6b2c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="301" y="186" width="48" height="40" rx="0" fill="#0a0e15" stroke="#5b687c" stroke-width="1.5"/>
+<line x1="235" y1="44" x2="235" y2="74.8" stroke="#eef2f7" stroke-width="2.5" stroke-linecap="butt"/>
+<path d="M235 84L239.69 73.5L230.31 73.5Z" fill="#eef2f7" stroke="none"/>
+<text x="145" y="121.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">foil</text>
+<text x="145" y="149.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">5 × 6 cm</text>
+<text x="145" y="213.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">tape</text>
+<text x="145" y="363.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">pin 9</text>
+<text x="145" y="363.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">pin 9</text>
+<text x="325" y="121.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">foil</text>
+<text x="325" y="149.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">5 × 6 cm</text>
+<text x="325" y="213.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">tape</text>
+<text x="325" y="363.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">pin 11</text>
+<text x="325" y="363.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">pin 11</text>
+<text x="235" y="37.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">gap 1 cm</text>
+</svg>

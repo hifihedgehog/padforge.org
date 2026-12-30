@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 844 292" width="844" height="292" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>The twenty bytes of one report, in two rows of ten, with A held down. Byte 0 is a counter. Bytes 1 and 2 are the left stick, 3 and 4 the right stick. Byte 5 reads 28 and holds the D-pad with A, B, X and Y. Byte 6 holds eight more buttons, bytes 7 and 8 the triggers. Bytes 9 to 14 are the motion sensor, two bytes for each direction. Byte 15 is the battery. Bytes 16 to 19 are the checksum.</title>
+<rect x="16" y="34" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="98" y="34" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="180" y="34" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="262" y="34" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="344" y="34" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="426" y="34" width="74" height="46" rx="9" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="508" y="34" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="590" y="34" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="672" y="34" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="754" y="34" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="16" y="176" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="98" y="176" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="180" y="176" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="262" y="176" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="344" y="176" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="426" y="176" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="508" y="176" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="590" y="176" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="672" y="176" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<rect x="754" y="176" width="74" height="46" rx="9" fill="#121925" stroke="#263142" stroke-width="1.5"/>
+<path d="M18 87L18 93L88 93L88 87" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M100 87L100 93L252 93L252 87" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M264 87L264 93L416 93L416 87" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M428 87L428 93L498 93L498 87" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M510 87L510 93L580 93L580 87" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M592 87L592 93L744 93L744 87" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M756 87L756 93L826 93L826 87" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M18 229L18 235L416 235L416 229" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M428 229L428 235L498 235L498 229" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M510 229L510 235L826 235L826 229" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="53" y="25.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">0</text>
+<text font-family="Consolas, Menlo, monospace" x="53" y="65.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">3C</text>
+<text x="135" y="25.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">1</text>
+<text font-family="Consolas, Menlo, monospace" x="135" y="65.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">80</text>
+<text x="217" y="25.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">2</text>
+<text font-family="Consolas, Menlo, monospace" x="217" y="65.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">80</text>
+<text x="299" y="25.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">3</text>
+<text font-family="Consolas, Menlo, monospace" x="299" y="65.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">80</text>
+<text x="381" y="25.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">4</text>
+<text font-family="Consolas, Menlo, monospace" x="381" y="65.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">80</text>
+<text x="463" y="25.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">5</text>
+<text font-family="Consolas, Menlo, monospace" x="463" y="65.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#160a03">28</text>
+<text x="545" y="25.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">6</text>
+<text font-family="Consolas, Menlo, monospace" x="545" y="65.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">00</text>
+<text x="627" y="25.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">7</text>
+<text font-family="Consolas, Menlo, monospace" x="627" y="65.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">00</text>
+<text x="709" y="25.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">8</text>
+<text font-family="Consolas, Menlo, monospace" x="709" y="65.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">00</text>
+<text x="791" y="25.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">9</text>
+<text font-family="Consolas, Menlo, monospace" x="791" y="65.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">00</text>
+<text x="53" y="167.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">10</text>
+<text font-family="Consolas, Menlo, monospace" x="53" y="207.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">00</text>
+<text x="135" y="167.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">11</text>
+<text font-family="Consolas, Menlo, monospace" x="135" y="207.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">00</text>
+<text x="217" y="167.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">12</text>
+<text font-family="Consolas, Menlo, monospace" x="217" y="207.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">20</text>
+<text x="299" y="167.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">13</text>
+<text font-family="Consolas, Menlo, monospace" x="299" y="207.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">00</text>
+<text x="381" y="167.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">14</text>
+<text font-family="Consolas, Menlo, monospace" x="381" y="207.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">00</text>
+<text x="463" y="167.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">15</text>
+<text font-family="Consolas, Menlo, monospace" x="463" y="207.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">09</text>
+<text x="545" y="167.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">16</text>
+<text font-family="Consolas, Menlo, monospace" x="545" y="207.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">D8</text>
+<text x="627" y="167.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">17</text>
+<text font-family="Consolas, Menlo, monospace" x="627" y="207.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">F1</text>
+<text x="709" y="167.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">18</text>
+<text font-family="Consolas, Menlo, monospace" x="709" y="207.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">69</text>
+<text x="791" y="167.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">19</text>
+<text font-family="Consolas, Menlo, monospace" x="791" y="207.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">52</text>
+<text x="53" y="115.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">counter</text>
+<text x="176" y="115.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">left stick</text>
+<text x="340" y="115.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">right stick</text>
+<text x="463" y="115.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">D-pad</text>
+<text x="463" y="138.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">A B X Y</text>
+<text x="545" y="115.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">8 more</text>
+<text x="545" y="138.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">buttons</text>
+<text x="668" y="115.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">triggers</text>
+<text x="791" y="115.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">motion</text>
+<text x="217" y="257.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">motion, two bytes for a number</text>
+<text x="463" y="257.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">battery</text>
+<text x="668" y="257.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">checksum</text>
+</svg>

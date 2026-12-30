@@ -418,7 +418,7 @@ The slot guards read your saved slots, not what the engine is running, so they h
 | HidHide hides controllers from other apps | Add those apps to the whitelist on the **Settings** page (see [HidHide Whitelisted Applications](settings.md#hidhide-whitelisted-applications)). |
 | The message line says HidHide blocked PadForge from a device it had hidden | PadForge took the hide back, so the controller keeps working in PadForge, and it hides again as soon as HidHide's whitelist changes or its Inverse application cloak goes off. The diagnostics log names the device path, the Windows error HidHide answered with, and whether PadForge was on HidHide's whitelist at that moment. |
 | The message line says HidHide's Inverse application cloak is on | PadForge hides no controllers while this HidHide option is on. With it on, HidHide hides devices only from the programs on its list, so it cannot hide a controller from a game that is not listed. The line clears and PadForge hides again when the option goes off. |
-| Antivirus flags a driver installer | HIDMaestro and HidHide are open-source, signed drivers. Add an exception or pause real-time scanning during install. |
+| Antivirus flags a driver installer | HidHide is signed by its maker. HIDMaestro's driver is signed with a certificate that PadForge makes on your PC ([HIDMaestro](../start/installation.md#hidmaestro)). The source of both is public. Allow the file in your antivirus program, then install again. |
 
 ---
 

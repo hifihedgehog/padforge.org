@@ -1,0 +1,80 @@
+/* The reaction lab. The lamp is lit by one class, without a transition, so that it is there in the next picture the screen draws. */
+
+.reaction { flex: 1; min-height: 0; display: flex; flex-direction: column; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.reaction-lamps { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 5%; padding: 16px 16px 8px; }
+.reaction-lamp { position: relative; flex: none; height: 100%; max-height: 520px; aspect-ratio: 716 / 713; }
+.reaction-lamps.two .reaction-lamp { height: auto; width: 46%; max-width: 420px; }
+.reaction-lamp img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.reaction-lamp .on { visibility: hidden; }
+.reaction-lamp::before { content: ""; position: absolute; inset: -16%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 140, 60, .5) 62%, rgba(255, 120, 40, .16) 80%, transparent); visibility: hidden; }
+.reaction-lamp.lit .on, .reaction-lamp.lit::before { visibility: visible; }
+
+.reaction-glass { position: absolute; left: 50%; top: 51.7%; width: 65%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; color: #eef2f7; container-type: inline-size; }
+.reaction-glass.dark { background: rgba(9, 13, 20, .9); }
+.reaction-glass b { font-family: var(--font-display); font-size: 34cqw; font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.reaction-glass b.small { font-size: 14cqw; letter-spacing: -.01em; max-width: 84%; line-height: 1.2; }
+.reaction-glass small { font-size: max(14px, 9cqw); color: #a9b4c4; }
+.reaction-glass button { min-height: 52px; min-width: 62%; font-size: 19px; box-shadow: 0 0 0 7px rgba(9, 13, 20, .55); }
+.reaction-glass [hidden], .reaction-glass:not(.dark) small:empty { display: none; }
+
+.stage .reaction .chart { flex: none; height: 118px; margin: 0 10px; }
+.reaction-order { list-style: none; margin: 0; padding: 0 14px 10px; min-height: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-1); }
+.reaction-order li { padding: 2px 8px; border-radius: 8px; background: var(--raised); }
+.reaction-order li.mid { margin-left: 20px; position: relative; }
+.reaction-order li.mid::before { content: ""; position: absolute; left: -14px; top: -2px; bottom: -2px; width: 4px; border-radius: 2px; background: var(--cold); }
+.reaction-order li.one { box-shadow: inset 0 0 0 2px var(--cold); }
+.reaction-order p { margin-right: 8px; font-weight: 400; font-size: 14px; color: var(--text-2); }
+
+.reaction-who { margin-top: 8px; }
+.reaction-who .choice-row { flex-wrap: wrap; }
+.reaction-who .choice-row label { flex: 1 1 40%; max-width: 100%; }
+.reaction-who .choice-row span { overflow: hidden; text-overflow: ellipsis; padding-block: 6px; }
+.reaction-who small { margin-left: 6px; font-weight: 500; color: var(--text-2); }
+.reaction-own { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.reaction-own span { font-size: 14px; color: var(--text-sub); }
+.reaction-own input { flex: 1; min-width: 0; width: auto; text-align: left; font-weight: 500; }
+.reaction-own button { min-height: 34px; padding: 0 14px; font-size: 14px; }
+.reaction-groups { margin-top: 12px; }
+.reaction-groups .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reaction-groups .chips span { overflow: hidden; text-overflow: ellipsis; }
+.reaction-table { padding-block: 10px; }
+.reaction-table .readings-head { margin-bottom: 2px; }
+.reaction-table :is(th, td) { padding-block: 2px; line-height: 1.4; }
+.reaction-note { margin-top: 10px; min-height: 2.8em; font-size: 14.5px; line-height: 1.4; }
+.reaction-note b { color: var(--text-1); font-variant-numeric: tabular-nums; }
+
+/* The machine's part, a hatched piece in front of the person's own. */
+.reaction-bars { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; gap: 10px; padding: 14px 24px 18px; }
+.reaction-bar { display: grid; grid-template-columns: 74px minmax(0, 1fr) 54px; align-items: center; gap: 4px 14px; }
+.reaction-bar h3 { font-size: 21px; }
+.reaction-bar .track { position: relative; display: flex; height: clamp(48px, 11vh, 92px); border-radius: 12px; background: var(--raised); overflow: hidden; }
+.reaction-bar .part { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; transition: width .7s var(--ease); }
+.reaction-bar .machine { color: var(--text-1); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--cold) 34%, var(--field)) 0 7px, color-mix(in srgb, var(--cold) 16%, var(--field)) 7px 14px); box-shadow: inset -3px 0 0 var(--cold); }
+.reaction-bar .you { color: var(--ember-ink); background: var(--ember); }
+.reaction-bar .sum { grid-column: 2; font-size: 14.5px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.reaction-bar .rank { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--text-3); font-size: 19px; font-weight: 600; color: var(--text-1); }
+.reaction-bar .rank.first { box-shadow: inset 0 0 0 3px var(--ember); color: var(--ember-text); }
+.reaction-bar.none .track { box-shadow: inset 0 0 0 1px var(--line); background: none; align-items: center; padding: 0 16px; color: var(--text-2); }
+.reaction-away .machine { box-shadow: none; }
+.reaction-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14.5px; color: var(--text-sub); padding-left: 88px; }
+.reaction-legend span::before { content: ""; display: inline-block; width: 22px; height: 13px; margin-right: 8px; border-radius: 4px; vertical-align: -1px; background: var(--ember); }
+.reaction-legend .machine::before { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--cold) 34%, var(--field)) 0 4px, color-mix(in srgb, var(--cold) 16%, var(--field)) 4px 8px); box-shadow: inset 0 0 0 1px var(--cold); }
+
+@media (max-width: 1179px) { .reaction-lamp { max-height: 400px; } }
+@media (max-width: 779px) {
+    .reaction-lamps { flex: none; height: 250px; padding: 14px 10px 4px; }
+    .reaction-lamps.two { height: auto; }
+    .stage .reaction .chart { height: 112px; margin: 0 4px; }
+    .reaction-order { font-size: 14px; padding-inline: 6px; }
+    .reaction-order li { padding-inline: 5px; }
+    .reaction-bars { padding: 16px 14px; gap: 18px; }
+    .reaction-bar { grid-template-columns: minmax(0, 1fr) 44px; }
+    .reaction-bar h3 { grid-column: 1 / -1; font-size: 18px; }
+    .reaction-bar .sum { grid-column: 1; }
+    .reaction-bar .track { height: 48px; }
+    .reaction-bar .part { font-size: 16px; }
+    .reaction-bar .rank { width: 42px; height: 42px; font-size: 16px; }
+    .reaction-legend { padding-left: 0; }
+}
+@media (min-width: 1700px) { .reaction-bar .part { font-size: 26px; } .reaction-bar h3 { font-size: 26px; } .reaction-bar { grid-template-columns: 96px minmax(0, 1fr) 60px; } .reaction-legend { padding-left: 110px; } .stage .reaction .chart { height: 150px; } }
+@media (forced-colors: active) { .reaction-lamp.lit .reaction-glass { background: Highlight; } .reaction-bar .machine { border: 2px solid ButtonText; } .reaction-bar .you { background: Highlight; } }

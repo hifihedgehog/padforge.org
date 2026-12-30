@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Three steps between Left and Right. Step 1: Left sends a closed envelope with its number inside. Step 2: Right says its number openly. Step 3: Left shows what is inside. Under it, both screens show 274961.</title>
+<rect x="4" y="6" width="120" height="196" rx="12" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<rect x="736" y="6" width="120" height="196" rx="12" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<line x1="136" y1="64" x2="713.76" y2="64" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M724 64L712.31 58.78L712.31 69.22Z" fill="#eef2f7" stroke="none"/>
+<line x1="724" y1="124" x2="146.24" y2="124" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M136 124L147.69 129.22L147.69 118.78Z" fill="#eef2f7" stroke="none"/>
+<line x1="136" y1="184" x2="713.76" y2="184" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M724 184L712.31 178.78L712.31 189.22Z" fill="#eef2f7" stroke="none"/>
+<rect x="776" y="52" width="40" height="26" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<path d="M778 55L796 67.08L814 55" fill="none" stroke="#ff6b2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="776" y="174" width="40" height="22" rx="5" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<path d="M776 177L796 161.9L816 177" fill="none" stroke="#ff6b2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="4" y="226" width="190" height="68" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<rect x="666" y="226" width="190" height="68" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<text x="64" y="39.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">Left</text>
+<text x="796" y="39.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">Right</text>
+<text x="158" y="47.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1</text>
+<text x="158" y="47.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#7cc7ea">1</text>
+<text x="430" y="47.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Left hands over a closed envelope.</text>
+<text x="430" y="47.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Left hands over a closed envelope.</text>
+<text x="158" y="107.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">2</text>
+<text x="158" y="107.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#7cc7ea">2</text>
+<text x="430" y="107.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Right says its number.</text>
+<text x="430" y="107.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Right says its number.</text>
+<text x="158" y="167.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">3</text>
+<text x="158" y="167.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#7cc7ea">3</text>
+<text x="430" y="167.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Left shows what is inside.</text>
+<text x="430" y="167.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Left shows what is inside.</text>
+<text x="99" y="273.07" text-anchor="middle" font-size="34" font-weight="700" xml:space="preserve" fill="#ff6b2c">274961</text>
+<text x="761" y="273.07" text-anchor="middle" font-size="34" font-weight="700" xml:space="preserve" fill="#ff6b2c">274961</text>
+<text x="430" y="253.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The digits come out of all three.</text>
+<text x="430" y="253.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">The digits come out of all three.</text>
+<text x="430" y="281.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Whoever is in between has to choose blind.</text>
+<text x="430" y="281.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Whoever is in between has to choose blind.</text>
+</svg>

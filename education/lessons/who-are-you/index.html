@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who Are You? | PadForge Education</title>
+<meta name="description" content="A USB device introduces itself with 18 bytes, and the computer takes its word. A free lesson for grades 10-12, college: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/who-are-you/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/who-are-you/">
+<meta property="og:title" content="Who Are You?">
+<meta property="og:description" content="A USB device introduces itself with 18 bytes, and the computer takes its word. A free lesson for grades 10-12, college: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/who-are-you/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A white game controller wears a name badge of dark steel, hung on its own USB cable. The badge says Hello, I am, and under that stand 18 bytes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Who Are You?",
+ "description": "A USB device introduces itself with 18 bytes, and the computer takes its word.",
+ "url": "https://padforge.org/education/lessons/who-are-you/",
+ "image": "https://padforge.org/education/lessons/who-are-you/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 10-12, college",
+ "about": [
+  "Computer science",
+  "Cybersecurity"
+ ],
+ "timeRequired": "PT90M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/embedded/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/embedded/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/embedded/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A white game controller wears a name badge of dark steel, hung on its own USB cable. The badge says Hello, I am, and under that stand 18 bytes" fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/embedded/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">Who Are You?</h1>
+    <div class="ls-go">
+      <p class="t-lede">A USB device introduces itself with <span class="nb">18 bytes,</span> and the computer takes its word.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/hello/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="B08-who-are-you.zip" data-files="B08-who-are-you-slides.pptx B08-who-are-you-slides.pdf B08-who-are-you-lesson-plan.docx B08-who-are-you-lesson-plan.pdf B08-who-are-you-student-sheet.docx B08-who-are-you-student-sheet.pdf B08-who-are-you-quiz.docx B08-who-are-you-quiz.pdf B08-who-are-you-answer-keys.docx B08-who-are-you-answer-keys.pdf B08-who-are-you-home-guide.docx B08-who-are-you-home-guide.pdf">Get everything<span class="ls-size">2.3 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>10-12, college</dd></div>
+    <div><dt>Subject</dt><dd>Computer science, Cybersecurity</dd></div>
+    <div><dt>Time</dt><dd>2 periods of 45 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One Raspberry Pi with PadForge Embedded for each team of three or four (4 Model B, 400, 5, 500 or 500+)</li><li>One Windows PC for each Raspberry Pi, with a terminal and a browser, connected to its USB-C port</li><li>The student sheet, one for each student</li></ul></dd></div>
+    <div class="ls-need"><dt>One team needs</dt><dd><ul><li>One game controller with a cable that carries data. Two or three different models in the room are enough.</li><li>A second USB device of the school’s, such as a mouse or a keyboard</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Teams plug a game controller into a Raspberry Pi and read the <span class="nb">18 bytes</span> with which it introduces itself. They work out which bytes name the maker and why those bytes come in the wrong order. On the second day they write an introduction of their own and watch a PC believe it. Then they try four ways to keep a false keyboard out of a school, count what each one stops, and argue for one of them.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="B08-who-are-you-slides.pptx" download aria-label="Slides, PowerPoint, 0.5 MB">PowerPoint<span>0.5 MB</span></a><a href="B08-who-are-you-slides.pdf" download aria-label="Slides, PDF, 0.6 MB">PDF<span>0.6 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="B08-who-are-you-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.2 MB">Word<span>0.2 MB</span></a><a href="B08-who-are-you-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="B08-who-are-you-student-sheet.docx" download aria-label="Student sheet, Word, 85 KB">Word<span>85 KB</span></a><a href="B08-who-are-you-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="B08-who-are-you-quiz.docx" download aria-label="Quiz, Word, 59 KB">Word<span>59 KB</span></a><a href="B08-who-are-you-quiz.pdf" download aria-label="Quiz, PDF, 95 KB">PDF<span>95 KB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="B08-who-are-you-answer-keys.docx" download aria-label="Answer keys, Word, 63 KB">Word<span>63 KB</span></a><a href="B08-who-are-you-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="B08-who-are-you-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B08-who-are-you-home-guide.pdf" download aria-label="Home guide, PDF, 90 KB">PDF<span>90 KB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="B08-who-are-you-student-sheet.docx" download aria-label="Student sheet, Word, 85 KB">Word<span>85 KB</span></a><a href="B08-who-are-you-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="B08-who-are-you-answer-keys.docx" download aria-label="Answer keys, Word, 63 KB">Word<span>63 KB</span></a><a href="B08-who-are-you-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="B08-who-are-you-quiz.docx" download aria-label="Quiz, Word, 59 KB">Word<span>59 KB</span></a><a href="B08-who-are-you-quiz.pdf" download aria-label="Quiz, PDF, 95 KB">PDF<span>95 KB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="B08-who-are-you-home.zip" data-files="B08-who-are-you-student-sheet.docx B08-who-are-you-student-sheet.pdf B08-who-are-you-quiz.docx B08-who-are-you-quiz.pdf B08-who-are-you-answer-keys.docx B08-who-are-you-answer-keys.pdf B08-who-are-you-home-guide.docx B08-who-are-you-home-guide.pdf" aria-label="Everything for home, ZIP, 0.7 MB">ZIP<span>0.7 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: Who Are You?"><img src="media/slide-01.webp" width="560" height="315" alt="Who Are You? A white game controller wears a name badge of dark steel, hung on its own USB cable. The badge says Hello, I am, and under that stand 18 bytes. A USB device introduces itself with 18 bytes, and the computer takes its word." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: How does a PC know what you plugged in?"><img src="media/slide-02.webp" width="560" height="315" alt="How does a PC know what you plugged in? One controller, one cable, three names." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: Ask the controller"><img src="media/slide-03.webp" width="560" height="315" alt="Ask the controller Plug the controller into the Raspberry Pi. Type cd class and then python3 hello.py. Copy its 18 bytes onto your sheet. Find the maker in the table. Read a second device the same way." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: 18 bytes with names"><img src="media/slide-04.webp" width="560" height="315" alt="18 bytes with names The 18 bytes of an Xbox controller with their names. 12 is the length, 01 the kind, 00 02 the USB version, FF the class, 47 the subclass, D0 the protocol, 40 the packet size. 5E 04 is the maker and 12 0B the product, both marked. 03 05 is the device version, 01 the text for the maker, 02 the text for the product, 03 the text for the serial number, 01 the number of configurations. The maker is in bytes 9 and 10, the product in 11 and 12." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: 5E 04 isn’t in the table"><img src="media/slide-05.webp" width="560" height="315" alt="5E 04 isn’t in the table 045E is. What happened on the way?" loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: The low byte comes first"><img src="media/slide-06.webp" width="560" height="315" alt="The low byte comes first How two bytes become one number. The cable brings 5E and then 04. You write them the other way around, 04 5E, and that is the number 045E. Worked out: 5E is 94, 04 stands for 4 times 256, which is 1,024, and together they are 1,118. 5E counts single steps, and 04 counts 256s." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: One question, one answer"><img src="media/slide-07.webp" width="560" height="315" alt="One question, one answer A PC on the left and a game controller on the right. The PC sends eight bytes: 80 06 00 01 00 00 12 00. They mean: who are you, send me up to 18 bytes. The controller answers with 18 bytes: 12 01 00 02 FF 47 D0 40 5E 04 12 0B 03 05 01 02 03 01. The ninth and tenth byte, 5E 04, are marked as the maker, and the next two, 12 0B, as the product. Eight bytes ask, and 18 bytes answer." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: Who hands out the numbers?"><img src="media/slide-08.webp" width="560" height="315" alt="Who hands out the numbers? The USB Implementers Forum gives each maker one number. The maker pays a fee and numbers its . own products. Two bytes are enough for 65,536 numbers." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: Words for today"><img src="media/slide-09.webp" width="560" height="315" alt="Words for today descriptor. A short row of bytes in which a USB device describes itself. vendor ID. The number of a device’s maker, in two bytes. VID for short. product ID. The maker’s own number for a product, in two bytes. PID for short. low byte first. The order in which USB sends a number of two bytes: the small part, then the large one." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: The cable brings 7E 05. Which number is that?"><img src="media/slide-10.webp" width="560" height="315" alt="The cable brings 7E 05. Which number is that? 7E05. 057E. 50E7. E750." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: The cable brings 7E 05. Which number is that?"><img src="media/slide-11.webp" width="560" height="315" alt="The cable brings 7E 05. Which number is that? 7E05. 057E  ✓. 50E7. E750. The bytes change places. The digits inside a byte don’t." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: Two of a family"><img src="media/slide-12.webp" width="560" height="315" alt="Two of a family The 18 bytes of two controllers, one under the other. DualSense: 12 01 00 02 00 00 00 40 4C 05 E6 0C 00 01 01 02 03 01. DualSense Edge: 12 01 00 02 00 00 00 40 4C 05 F2 0D 00 01 01 02 03 01. Task 3: circle every byte that differs." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Same maker, another product"><img src="media/slide-13.webp" width="560" height="315" alt="Same maker, another product The same two rows of 18 bytes. The eleventh and the twelfth byte are marked, because they differ: E6 0C for the DualSense and F2 0D for the DualSense Edge. They are the product. All others are the same. 0CE6 and 0DF2, both by Sony." loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: Day 2: write your own hello"><img src="media/slide-14.webp" width="560" height="315" alt="Day 2: write your own hello On the left the card Extended Controller on PadForge’s page. Customize is on, Product String is Team 7, VID is 0xBEEF and PID is 0x2468. On the right what Windows writes down: the name Team 7 in the window Game Controllers, and HID, VID BEEF, PID 2468 in Device Manager. Between them the bytes EF BE 68 24 run over the cable. You type it here, and Windows writes it down there." loading="lazy"></a></li>
+    <li><a href="slides/15.webp" data-slide aria-label="Open slide 15: Predict, type, read"><img src="media/slide-15.webp" width="560" height="315" alt="Predict, type, read Change the controller’s type to Extended. Pick a name and four hexadecimal digits. Write down the four bytes that you expect. Type both into the card. Press Enter each time. Read the name and the numbers on the PC." loading="lazy"></a></li>
+    <li><a href="slides/16.webp" data-slide aria-label="Open slide 16: Your PID is 1A2B. Which bytes cross the cable?"><img src="media/slide-16.webp" width="560" height="315" alt="Your PID is 1A2B. Which bytes cross the cable? 1A 2B. 2B 1A. B2 A1. A1 B2." loading="lazy"></a></li>
+    <li><a href="slides/17.webp" data-slide aria-label="Open slide 17: Your PID is 1A2B. Which bytes cross the cable?"><img src="media/slide-17.webp" width="560" height="315" alt="Your PID is 1A2B. Which bytes cross the cable? 1A 2B. 2B 1A  ✓. B2 A1. A1 B2. 2B is the low byte, so it goes first." loading="lazy"></a></li>
+    <li><a href="slides/18.webp" data-slide aria-label="Open slide 18: What proves that the numbers are true?"><img src="media/slide-18.webp" width="560" height="315" alt="What proves that the numbers are true? No company owns BEEF, and the PC didn’t mind." loading="lazy"></a></li>
+    <li><a href="slides/19.webp" data-slide aria-label="Open slide 19: A game controller that types"><img src="media/slide-19.webp" width="560" height="315" alt="A game controller that types Three boxes from left to right. You press A on a game controller. The Raspberry Pi says to the PC: I am a keyboard. The PC types the letter h. The same buttons, another introduction." loading="lazy"></a></li>
+    <li><a href="slides/20.webp" data-slide aria-label="Open slide 20: 297 sticks on a campus"><img src="media/slide-20.webp" width="560" height="315" alt="297 sticks on a campus 297 small squares, one for each USB stick that was left on a campus. 135 are filled: somebody opened a file on them. 155 more were picked up. 7 were still there. Researchers left them there in 2015." loading="lazy"></a></li>
+    <li><a href="slides/21.webp" data-slide aria-label="Open slide 21: Eight at the door"><img src="media/slide-21.webp" width="560" height="315" alt="Eight at the door Open the lab and choose The door. Try all four ways and fill in the table. Agree with another pair on one way for this school. Write down who pays for it. Say how the school can help them. QR code that opens padforge.org/education/labs/hello. padforge.org/education. /labs/hello." loading="lazy"></a></li>
+    <li><a href="slides/22.webp" data-slide aria-label="Open slide 22: Four ways to guard a door"><img src="media/slide-22.webp" width="560" height="315" alt="Four ways to guard a door Way, At the door, Where you can find it. Open, Everything gets in., most PCs. List, Only numbers on a list get in., Windows, for schools. Ask, A person says yes or no., Mac laptops. Code, A keyboard types a code., wireless keyboards." loading="lazy"></a></li>
+    <li><a href="slides/23.webp" data-slide aria-label="Open slide 23: Before you go"><img src="media/slide-23.webp" width="560" height="315" alt="Before you go A stick says that a large company made it. Your friend trusts it. What is wrong with that?" loading="lazy"></a></li>
+    <li><a href="slides/24.webp" data-slide aria-label="Open slide 24: Credits"><img src="media/slide-24.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/embedded/education. Xbox and Windows are trademarks of Microsoft. PlayStation and DualSense are trademarks of Sony Interactive Entertainment. Nintendo is a trademark of Nintendo. Raspberry Pi is a trademark of Raspberry Pi Ltd. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. The sources of all numbers stand in the lesson plan." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="B08" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-eighteen-bytes">Day 1: Eighteen bytes<span>45 min</span></a></li>
+      <li><a href="#p-day-2-the-computer-takes-its-word">Day 2: The computer takes its word<span>45 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-with-one-raspberry-pi">With one Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-without-a-raspberry-pi">Without a Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-getting-the-raspberry-pi-ready">Getting the Raspberry Pi ready</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Read the first <span class="nb">18 bytes</span> of a USB device and name its maker, its product and its class.</li><li>Turn two bytes, low byte first, into one number, and back.</li><li>Change what a device says about itself and predict what the PC will write down.</li><li>Compare ways to keep a false keyboard out, by what they stop and by what they cost.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Get each Raspberry Pi ready. The steps are under “Getting the Raspberry Pi ready” in the plan.</li><li>Ask your IT staff whether the PCs accept a new game controller and a new keyboard. If they don’t, the lab takes the PC’s place on <span class="nb">day 2,</span> and you have a good example of “List”.</li><li>Try the opening of <span class="nb">day 1</span> on the screen that the class will see.</li><li>Set up the controller that types for <span class="nb">day 2.</span> That takes five minutes, and the steps are in the plan.</li><li>Print the sheet.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>descriptor</dt><dd>A short row of bytes in which a USB device describes itself.</dd></div><div><dt><span class="nb">vendor ID</span></dt><dd>The number of a device’s maker, in two bytes. VID for short.</dd></div><div><dt><span class="nb">product ID</span></dt><dd>The maker’s own number for a product, in two bytes. PID for short.</dd></div><div><dt>low byte first</dt><dd>The order in which USB sends a number of two bytes: the small part, then the large one.</dd></div><div><dt>device class</dt><dd>One byte that says what sort of device it is.</dd></div><div><dt>byte</dt><dd>A number from 0 to 255, written with two hexadecimal digits.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>Plug something into a PC, and the PC asks it a question: who are you? The answer is a row of <span class="nb">18 bytes,</span> the device descriptor. It holds a number for the maker, a number for the product, a byte for the sort of device, and little else.</p><figure><div class="scroll broad"><img src="media/ask.svg" width="600" height="230" alt="A PC on the left and a game controller on the right. The PC sends eight bytes: 80 06 00 01 00 00 12 00. They mean: who are you, send me up to 18 bytes. The controller answers with 18 bytes: 12 01 00 02 FF 47 D0 40 5E 04 12 0B 03 05 01 02 03 01. The ninth and tenth byte, 5E 04, are marked as the maker, and the next two, 12 0B, as the product." loading="lazy"></div><figcaption>The PC asks with <span class="nb">8 bytes.</span> The device answers <span class="nb">with 18.</span></figcaption></figure><p>The PC believes what it hears. It looks at the numbers, picks a driver and gets to work. Nothing in the <span class="nb">18 bytes</span> proves that they are true, and any device can send any numbers.</p><p>PadForge Embedded lives on that. A Raspberry Pi tells the PC that it is an Xbox controller, and the PC treats it as one. An old trick of attackers lives on it too. A stick that looks like a flash drive says that it is a keyboard, and then it types.</p><p>On <span class="nb">day 1</span> students read what real devices say. On <span class="nb">day 2</span> they write an introduction of their own, and they decide what a school can do about a device that lies.</p>
+    </section>
+    <section id="p-day-1-eighteen-bytes" aria-labelledby="p-day-1-eighteen-bytes-h">
+      <h3 id="p-day-1-eighteen-bytes-h">Day 1: Eighteen bytes <span class="min">45 minutes</span></h3>
+      <h3><span>Engage</span> <span class="min">6 minutes</span></h3><p>Plug a game controller into your Raspberry Pi and the Raspberry Pi into your PC. On the big screen, put PadForge’s page beside the window Game Controllers. To open that window, press the Windows key and R, type <code>joy.cpl</code> and press Enter. PadForge plays an Xbox controller, and the window lists one.</p><div class="say loud"><b>Say</b><p>One controller, one cable. Watch the name in this window.</p></div><p>On PadForge’s page, click the symbol of the type beside the controller’s number and pick PlayStation. The PC loses one controller and finds another. Then pick Extended, and the name changes again.</p><div class="say loud"><b>Ask</b><p>Nobody touched the cable. What did the PC look at, to know what was there?</p></div><div class="say"><b>Expect</b><p>“The shape of the plug”, “the brand on it”, “the internet”. Write them on the board. Plug and brand were the same all three times. Whatever changed has to come through the cable.</p></div><h3><span>Explore</span> <span class="min">20 minutes</span></h3><p>One student types, one plugs, and one writes. They swap for the second device.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>cd class</b>
+</span><span><span class="you">$ </span><b>python3 hello.py</b>
+</span><span>
+</span><span>Microsoft Controller
+</span><span>12 01 00 02 FF 47 D0 40 5E 04 12 0B 03 05 01 02 03 01
+</span></code></pre><ol><li>Teams plug the game controller into the Raspberry Pi and run <code>hello.py</code>. It prints the name and the first <span class="nb">18 bytes</span> of each USB device.</li><li>They copy the <span class="nb">18 bytes</span> of their controller into the boxes of <span class="nb">task 1.</span></li><li>They look for the maker in the table on the sheet. Most teams stop here, because 5E 04 isn’t in it. Let them look at the table for a while. 045E is there.</li><li>When they have found their maker, they unplug the controller and read a second device.</li></ol><div class="say"><b>Look for</b><p>Teams that are stuck at 5E 04. Ask which number in the table is made of the same digits.</p></div><div class="say"><b>Look for</b><p>Devices that nobody plugged in. A Raspberry Pi 400 lists a hub and its own keyboard. The keyboard says 04D9, which is Holtek, the maker of the chip inside.</p></div><div class="say"><b>Look for</b><p>The little USB stick of a wireless controller. It introduces itself, and says nothing about the controller.</p></div><div class="say"><b>Look for</b><p>Flash drives from home. Only the school’s devices go in. <span class="nb">Day 2</span> shows why.</p></div><h3><span>Explain</span> <span class="min">12 minutes</span></h3><p>Ask one team to tell how it found its maker. Then show the <span class="nb">18 bytes</span> with their names.</p><figure><div class="scroll broad"><img src="media/hello.svg" width="600" height="240" alt="The 18 bytes of an Xbox controller with their names. 12 is the length, 01 the kind, 00 02 the USB version, FF the class, 47 the subclass, D0 the protocol, 40 the packet size. 5E 04 is the maker and 12 0B the product, both marked. 03 05 is the device version, 01 the text for the maker, 02 the text for the product, 03 the text for the serial number, 01 the number of configurations." loading="lazy"></div><figcaption>14 fields in <span class="nb">18 bytes.</span> One names the maker, one the product.</figcaption></figure><div class="say loud"><b>Say</b><p>USB sends a number of two bytes with the low byte first. 5E comes first because it is worth less.</p></div><figure><div class="scroll broad"><img src="media/lowfirst.svg" width="600" height="209" alt="How two bytes become one number. The cable brings 5E and then 04. You write them the other way around, 04 5E, and that is the number 045E. Worked out: 5E is 94, 04 stands for 4 times 256, which is 1,024, and together they are 1,118." loading="lazy"></div><figcaption>Swap the two bytes, and 5E 04 is 045E.</figcaption></figure><p>Work it out together. 5E is 94. The 04 counts 256s, and four of them are 1,024. Together that is 1,118, or 045E in hexadecimal.</p><div class="say loud"><b>Ask</b><p>Who decided that 1,118 is Microsoft?</p></div><div class="say"><b>Expect</b><p>The USB Implementers Forum, a group of companies. It gives each maker one number, for a fee. The maker then numbers its own products.</p></div><div class="say loud"><b>Ask</b><p>The first byte says 12. What does it count?</p></div><div class="say"><b>Expect</b><p>The bytes of the answer. It is hexadecimal: one 16 and 2 <span class="nb">make 18.</span></p></div><p>Then the class byte. FF means “my maker’s own kind”, and the PC needs a driver that knows this maker. 00 means “ask my parts”, and each part of the device says for itself what it is. Students do <span class="nb">task 2.</span></p><h3><span>Evaluate</span> <span class="min">5 minutes</span></h3><p>Students do <span class="nb">task 3</span> alone: two controllers of one maker, side by side. Ask one of them which bytes differ, and another why the rest don’t.</p>
+    </section>
+    <section id="p-day-2-the-computer-takes-its-word" aria-labelledby="p-day-2-the-computer-takes-its-word-h">
+      <h3 id="p-day-2-the-computer-takes-its-word-h">Day 2: The computer takes its word <span class="min">45 minutes</span></h3>
+      <h3><span>Explore</span> <span class="min">14 minutes</span></h3><p>Each team gives its Raspberry Pi a new introduction. The game controller stays plugged in.</p><figure><div class="scroll broad"><img src="media/card.svg" width="600" height="222" alt="On the left the card Extended Controller on PadForge&#x27;s page. Customize is on, Product String is Team 7, VID is 0xBEEF and PID is 0x2468. On the right what Windows writes down: the name Team 7 in the window Game Controllers, and HID, VID BEEF, PID 2468 in Device Manager. Between them the bytes EF BE 68 24 run over the cable." loading="lazy"></div><figcaption>What a team types on the left, Windows writes down on the right.</figcaption></figure><ol><li>On PadForge’s page, teams change the controller’s type to Extended. On Mappings, under the picture, they find the card Extended Controller.</li><li>They pick a name for Product String and four hexadecimal digits for PID. The maker stays 0xBEEF.</li><li>Before they type, they do the first half of <span class="nb">task 4:</span> which four bytes will cross the cable, and what will the PC write down?</li><li>They type the name and the number. Each one counts when they press Enter.</li><li>They read what the PC wrote down, in two places. The window Game Controllers shows the name. Device Manager shows the numbers.</li></ol><p>To see the numbers, right-click Start and open Device Manager. Open Human Interface Devices, then HID-compliant game controller, then the tab Details, and choose Hardware Ids.</p><div class="say"><b>Look for</b><p>EF BE 24 68 for the number 2468. The product’s two bytes are swapped as well.</p></div><div class="say"><b>Look for</b><p>An old name in the window. Windows keeps a controller’s name under its two numbers. If another team used the same number on this PC, its name comes back. Pick a new number.</p></div><h3><span>Explain</span> <span class="min">8 minutes</span></h3><div class="say loud"><b>Ask</b><p>Is BEEF in the table of makers?</p></div><div class="say"><b>Expect</b><p>No. It belongs to no company. PadForge uses it for controllers that no shop sells, and the PC took it without a question.</p></div><div class="say loud"><b>Ask</b><p>Then what proves that 045E comes from Microsoft?</p></div><div class="say"><b>Expect</b><p>Nothing. A number is easy to copy.</p></div><p>Now show your own controller that types. Open an empty text file, press A, then B. The PC writes “hi”.</p><figure><div class="scroll broad"><img src="media/types.svg" width="600" height="123" alt="Three boxes from left to right. You press A on a game controller. The Raspberry Pi says to the PC: I am a keyboard. The PC types the letter h." loading="lazy"></div><figcaption>A press becomes a letter, because the device says that it is a keyboard.</figcaption></figure><div class="say loud"><b>Say</b><p>This is my PC, and I set it up this way. It helps people who can hold a controller better than they can type. Done to somebody else’s PC without their yes, it is an attack, and in many places a crime.</p></div><p>Then the sticks. In 2015, researchers left 297 of them on a university campus. People picked up 290 and opened files on 135. The first one was in a computer after less than six minutes. Most of those who said why wanted to find the owner.</p><div class="say loud"><b>Ask</b><p>What if such a stick had said “I am a keyboard”?</p></div><div class="say"><b>Expect</b><p>It could have typed anything that the person at the PC can type. A virus scanner looks through files, and here there is no file.</p></div><h3><span>Elaborate</span> <span class="min">14 minutes</span></h3><p>Pairs open the lab and choose The door. Eight devices come to each of ten PCs in a school. Six are honest, and two are sticks that type. The door can work in four ways.</p><div class="scroll wide" tabindex="0" role="region" aria-label="Table"><table style="--n:3"><thead><tr><th scope="col">Way</th><th scope="col">What happens at the door</th><th scope="col">Where you can find it</th></tr></thead><tbody><tr><td>Open</td><td>Everything gets in.</td><td>most PCs as they come</td></tr><tr><td>List</td><td>Only numbers on a list get in.</td><td>a setting in Windows for schools and companies</td></tr><tr><td>Ask</td><td>The PC asks the person in front of it.</td><td>Mac laptops with Apple silicon</td></tr><tr><td>Code</td><td>A new keyboard has to type a code that is on the screen.</td><td>some wireless keyboards, when you pair them</td></tr></tbody></table></div><ol><li>Each pair tries all four and fills in the table of <span class="nb">task 5.</span> That takes <span class="nb">7 minutes.</span></li><li>Two pairs agree on one way for this school. They write down who pays for it and how they would help. That takes <span class="nb">4 minutes.</span></li><li>Two groups with different picks say why. The class votes in the last <span class="nb">3 minutes.</span></li></ol><div class="say"><b>Look for</b><p>Pairs that look only at the false keyboards. Ask who can’t get in anymore.</p></div><div class="say"><b>Look for</b><p>The braille keyboard. “List” sends it away until somebody adds it. “Code” sends it away because its user can’t read the code on the screen. In the lab, the PC can read the code aloud, and then it gets in.</p></div><h3><span>Evaluate</span> <span class="min">7 minutes</span></h3><p>Students do <span class="nb">task 6</span> alone. Then ask for one thing that everybody can do from today on and that costs nothing. It is this: a stick that you find goes to the office, and never into <span class="nb">a PC.</span></p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>On <span class="nb">day 1,</span> read one device in place of two. On <span class="nb">day 2,</span> one team types on the big screen while the others predict the bytes. Keep the lab’s door in full. It is the part where students have to weigh one good thing against another.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“5E 04 is the number 5E04.” It is 045E. Ask which of the two bytes counts single steps and which counts 256s.</li><li>“The first byte is twelve.” It is 18. All of these bytes are hexadecimal.</li><li>“The PC knows the brand.” It knows two numbers and looks up the rest.</li><li>“The name shows who made it.” The name is text, and the device sends it.</li><li>“A virus scanner stops that.” The stick types, and to the PC that looks like a person who types.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English get two sentences to finish: “Bytes ___ and ___ name the maker” and “The number is ___, because the low byte comes first.” They say each one to a partner before they write.</p><p>Run <code>python3 hello.py names</code> for students who lose their place in a row of <span class="nb">18 bytes.</span> It prints each field on a line of its own, with its name and its number. Students with an IEP or a 504 plan can work with four fields in place of 14, use a calculator that knows hexadecimal, and speak or type their answers. In the lab everything works with the keyboard.</p><p>For the braille keyboard and the code, give students time. Some of them will know somebody whom a rule like that keeps out.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>Let the bytes count themselves. Add up the sizes of the 14 fields. The sum is 18, and the first byte said so.</p><p>The Raspberry Pi asks twice. Linux begins with <code>80 06 00 01 00 00 40 00</code> and then sends the question in the picture. What is different? The seventh byte says how many bytes the device may send at most: 40 is 64, and 12 is 18. How long could the answer be if both bytes of that number were used in full? <span class="nb">65,535 bytes.</span></p><p>Read <code>hello.py</code>. <span class="nb">Line 28</span> turns the bytes of one field into a number. Which word in it says “low byte first”? It is <code>"little"</code>. Change it to <code>"big"</code>, run <code>python3 hello.py names</code>, and Microsoft turns into 5E04.</p>
+    </section>
+    <section id="p-with-one-raspberry-pi" aria-labelledby="p-with-one-raspberry-pi-h">
+      <h3 id="p-with-one-raspberry-pi-h">With one Raspberry Pi</h3>
+      <p>Keep it at the front, with its terminal on the big screen. Each team brings one device and reads its bytes aloud, and the class writes them down. For the second device, teams use the shelf in the lab. On <span class="nb">day 2</span> one team types the class’s own name and number, and all others predict the four bytes.</p>
+    </section>
+    <section id="p-without-a-raspberry-pi" aria-labelledby="p-without-a-raspberry-pi-h">
+      <h3 id="p-without-a-raspberry-pi-h">Without a Raspberry Pi</h3>
+      <p>The lab has the whole lesson. Under Read, eight controllers answer with their <span class="nb">18 bytes.</span> Under Write, students type an introduction of their own and see what the PC writes down. If a game controller is connected to the PC, the lab reads its two numbers through the browser.</p>
+    </section>
+    <section id="p-getting-the-raspberry-pi-ready" aria-labelledby="p-getting-the-raspberry-pi-ready-h">
+      <h3 id="p-getting-the-raspberry-pi-ready-h">Getting the Raspberry Pi ready</h3>
+      <p>This takes a while the first time and almost nothing after that.</p><ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give the Raspberry Pi a name, such as <code>hello1</code>, a user name, your Wi-Fi, and turn on SSH.</li><li>Connect the USB-C port to the PC with a cable that carries data, and give it two minutes.</li><li>Open a terminal on the PC, log in and get the class files with the lines below. The names <code>pi</code> and <code>hello1</code> stand for the ones you chose.</li><li>Plug in the game controller and open <code>http://hello1.local</code> in the PC’s browser. The first time, the page shows an access code. Write it on a sticker for the board and click Open Page, because every other browser asks for it. PadForge then names the controller, says “Connected” and asks what games should see. Click Xbox.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>ssh pi@hello1.local</b>
+</span><span><span class="you">$ </span><b>wget https://padforge.org/embedded/education/class.tar.gz</b>
+</span><span><span class="you">$ </span><b>tar xzf class.tar.gz</b>
+</span><span><span class="you">$ </span><b>cd class</b>
+</span><span><span class="you">$ </span><b>python3 hello.py</b>
+</span></code></pre><p>The PC and the Raspberry Pi have to be in the same network. Many school networks keep devices apart. A small router without internet does the job. The command <code>scp class.tar.gz pi@hello1.local:</code> then brings the class files over from <span class="nb">the PC.</span></p><p>For the controller that types, take your own Raspberry Pi after <span class="nb">day 1.</span> Change the type to Keyboard + Mouse. On Mappings, click the key H in the picture and press A on the controller. Then click the key I and press B. Open an empty text file and try it. Leave it that way until <span class="nb">day 2.</span></p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 14-18, 75 minutes, about 45 of them on a screen. Counts as Computer science.</p>
+    <p class="ls-gets"><a href="B08-who-are-you-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B08-who-are-you-home-guide.pdf" download aria-label="Home guide, PDF, 90 KB">PDF<span>90 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child reads how a game controller introduces itself to a computer, writes an introduction of their own, and then decides how to guard a computer against a device that lies.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One Raspberry Pi with PadForge Embedded, a USB-C cable that carries data, and a Windows PC. Plan an hour for the first setup. The steps are in the lesson plan under “Getting the Raspberry Pi ready”.</li><li>One game controller with a cable that carries data. A mouse or a keyboard is the second device.</li><li>No Raspberry Pi? The lab in the browser has the whole lesson, and any computer will do.</li><li>The student sheet for your child and the answer key for you.</li></ul>
+    </section>
+    <section id="h-read-a-hello" aria-labelledby="h-read-a-hello-h">
+      <h3 id="h-read-a-hello-h">Read a hello <span class="min">20 minutes</span></h3>
+      <ol><li>Plug the controller into the Raspberry Pi and run <code>python3 hello.py</code> in the folder <code>class</code>.</li><li>Your child copies the <span class="nb">18 bytes</span> into the boxes of <span class="nb">task 1</span> and looks for the maker in the table.</li><li>The two bytes won’t be in the table. Wait. Your child will find the same digits in another order.</li><li>Read the second device the same way.</li></ol><div class="say loud"><b>Ask</b><p>Why is it 045E, when the cable brings <span class="nb">5E 04?</span></p></div><div class="say"><b>Expect</b><p>USB sends the low byte first. 5E counts single steps, and 04 counts 256s. Together they make 1,118.</p></div>
+    </section>
+    <section id="h-work-with-the-numbers" aria-labelledby="h-work-with-the-numbers-h">
+      <h3 id="h-work-with-the-numbers-h">Work with the numbers <span class="min">15 minutes</span></h3>
+      <p>Your child does <span class="nb">tasks 2</span> and 3 with pencil and paper. A calculator that knows hexadecimal is fine for checking.</p>
+    </section>
+    <section id="h-write-your-own" aria-labelledby="h-write-your-own-h">
+      <h3 id="h-write-your-own-h">Write your own <span class="min">20 minutes</span></h3>
+      <ol><li>On PadForge’s page, change the controller’s type to Extended and open Mappings. The card Extended Controller is under the picture.</li><li>Your child picks a name and a number, and writes down the four bytes first. That is <span class="nb">task 4.</span></li><li>Then your child types both. Press the Windows key and R, type <code>joy.cpl</code> and press Enter. The window shows the name.</li></ol><div class="say loud"><b>Say</b><p>The PC believes all of this. You may do that with our own PC. With somebody else’s PC, and without their yes, it is an attack.</p></div>
+    </section>
+    <section id="h-guard-the-door" aria-labelledby="h-guard-the-door-h">
+      <h3 id="h-guard-the-door-h">Guard the door <span class="min">15 minutes</span></h3>
+      <p>Open the lab and choose The door. Your child tries all four ways, fills in the table of <span class="nb">task 5</span> and picks one, for your home this time. You take the other side and argue for a different one. What about a visitor with a keyboard of their own?</p>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">5 minutes</span></h3>
+      <p>Your child does <span class="nb">task 6</span> alone. Listen for two things: the stick says its own name, and nothing proves it.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 11 to 13: Read two devices, find the makers, and stop after the first two rows of <span class="nb">task 2.</span> Then play with the lab’s door together.</li><li>Age 16 and up: Read <code>hello.py</code> line by line and do the three questions under “Stretch” in the plan.</li><li>Two children: Each writes an introduction in secret. The other one reads it on the PC and says which four bytes crossed the cable.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Read USB descriptors, turned hexadecimal numbers into decimal ones, changed how a device introduces itself, and compared four ways to guard a computer. Keep the student sheet and a photo of the window with the name your child picked.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>AP® Computer Science Principles</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>AP® Cybersecurity</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>CS2023 (ACM, IEEE-CS, AAAI)</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>National Career Clusters Framework</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=21"><span class="nb">3A-DA-09</span></a></td><td role="cell">Change numbers, letters or pictures from one bit form to another</td><td role="cell">Part</td><td role="cell">Students turn the bytes of a USB descriptor, low byte first, into the numbers that they stand for, without text or images.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=20"><span class="nb">3A-NI-06</span></a></td><td role="cell">Advise how to protect a system in a given situation, with effort and fairness in mind</td><td role="cell">Part</td><td role="cell">Students suggest what a school can do about a stick that calls itself a keyboard, in this one scenario.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="1">
+      <h3 id="g2">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=86"><span class="nb">HS-SYS-SE-33</span></a></td><td role="cell">Suggest how to close a weak spot in a system</td><td role="cell">Part</td><td role="cell">Students name what a stick that calls itself a keyboard could do and what the school does about it, without working out a full plan.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=150"><span class="nb">S1-PHY-PP-08</span></a></td><td role="cell">Judge where the security of a small device and its data could fail</td><td role="cell">Part</td><td role="cell">Students judge what a USB device can do to a PC that takes its word, and the privacy of data does not come up.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g3">AP® Computer Science Principles</h3>
+<p class="fine">Effective Fall 2023, in force for 2026-27</p>      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">DAT-1.A</span></a></td><td role="cell">Say how bits stand for numbers, letters, colors and measured values</td><td role="cell">Part</td><td role="cell">Students find numbers of one and two bytes in a USB descriptor, and no analog values or colors.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">AP® Cybersecurity</h3>
+<p class="fine">Effective Fall 2026</p>      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-cybersecurity-course-and-exam-description.pdf">Cybersecurity 2.3.B</a></td><td role="cell">Pick measures against attackers who can reach the hardware itself</td><td role="cell">Part</td><td role="cell">Students decide what a school can do about a stick that calls itself a keyboard, without locks, gates or guards.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">CS2023 (ACM, IEEE-CS, AAAI)</h3>
+<p class="fine">2023, body of knowledge</p>      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">AR-IO</span></a></td><td role="cell">How a computer talks to its devices</td><td role="cell">Part</td><td role="cell">Students read how a USB device introduces itself to a computer, and leave out interrupts and storage.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf">AR-Representation</a></td><td role="cell">How a machine stores numbers, letters and records</td><td role="cell">Part</td><td role="cell">Students find numbers of one and two bytes in a descriptor and meet the order with the low byte first, without fractions or text.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.DA.8</span></a></td><td role="cell">Translate between different ways to represent real things as data</td><td role="cell">Part</td><td role="cell">Students read 18 raw bytes as fields with names and numbers, and they translate no characters or images.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">Florida: Computer Science</h3>
+<p class="fine">Florida’s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119898">SC.912.CO.1.7</a></td><td role="cell">Describe how to guard a computer’s hardware against misuse</td><td role="cell">Part</td><td role="cell">Students describe how a school can guard the USB ports of its PCs, and no other part of the hardware.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">New York: Computer Science and Digital Fluency</h3>
+<p class="fine">December 2020, full implementation since September 2024</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">9-12.CY.2</span></a></td><td role="cell">Describe what protects information: locks, software and good habits</td><td role="cell">Part</td><td role="cell">Students describe what protects a PC against a stick that calls itself a keyboard, and no other threat.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g9">Texas: TEKS</h3>
+<p class="fine">2022 adoption, taught since 2023-24</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=18">§127.676(d)(7)(F)</a></td><td role="cell">Find and study security problems in buildings, networks, the cloud and the web</td><td role="cell">Part</td><td role="cell">Students study one problem at the USB port, a device that says it is something else, and leave out networks, cloud and web.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g10">National Career Clusters Framework</h3>
+<p class="fine">Modernized framework, October 2024</p>      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://careertech.org/career-clusters/digital-technology/">Digital Technology: Network Systems &amp; Cybersecurity</a></td><td role="cell">Field of work: building networks and keeping intruders out</td><td role="cell">Part</td><td role="cell">Students read what a USB device says about itself, see a controller type like a keyboard, and compare ways to keep a false keyboard out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/embedded/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>The 14 fields and their order: <a href="https://www.usb.org/document-library/usb-20-specification">USB 2.0 Specification</a>, section 9.6.1. The same table stands in Linux, in the file <a href="https://github.com/torvalds/linux/blob/master/include/uapi/linux/usb/ch9.h">ch9.h</a>.</li><li>Who hands out makers’ numbers, and for what fee: <a href="https://www.usb.org/getting-vendor-id">Getting a <span class="nb">Vendor ID</span></a>, USB Implementers Forum.</li><li>What the class byte says: <a href="https://www.usb.org/defined-class-codes">Defined Class Codes</a>, USB Implementers Forum.</li><li>How Windows writes down the numbers: <a href="https://learn.microsoft.com/windows-hardware/drivers/install/standard-usb-identifiers">Standard USB Identifiers</a>, Microsoft.</li><li>The 297 sticks: <a href="https://zakird.com/papers/usb.pdf">Users Really Do Plug in USB Drives They Find</a>, IEEE Symposium on Security and Privacy, 2016.</li><li>How a USB device can play a keyboard, and why a virus scanner can’t see it: <a href="https://srlabs.de/blog/usb-peripherals-turn">USB peripherals can turn against their users</a>, SR Labs. In January 2022 the FBI warned of sticks like that which had come to companies by mail: <a href="https://therecord.media/fbi-fin7-hackers-target-us-companies-with-badusb-devices-to-install-ransomware/">The Record</a>.</li><li>“List” in real life: <a href="https://learn.microsoft.com/en-us/windows/client-management/manage-device-installation-with-group-policy">Manage Device Installation with Group Policy</a>, Microsoft.</li><li>“Ask” in real life: <a href="https://support.apple.com/en-us/102282">Allow USB and other accessories to connect to your Mac</a>, Apple.</li><li>“Code” in real life: <a href="https://support.apple.com/119917">Set up your Magic Keyboard, Magic Mouse, or Magic Trackpad with your Mac</a>, Apple, the part on earlier devices.</li><li>Types, names and numbers on PadForge’s page: <a href="https://padforge.org/docs/embedded/features/virtual-controllers/">Virtual controllers</a>.</li></ul>
+    <div class="ls-notes"><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>Xbox and Windows are trademarks of Microsoft.</p><p>PlayStation and DualSense are trademarks of Sony Interactive Entertainment.</p><p>Nintendo is a trademark of Nintendo.</p><p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/embedded/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

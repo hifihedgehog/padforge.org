@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 240" width="860" height="240" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>All bytes from 00 to FF on a line, read in two ways. If the smallest number is 0, 81 is 129, and the bytes go from 0 to 255. If the smallest number is below 0, 81 is minus 127, and FF is minus 1. Up to 7F both readings agree.</title>
+<rect x="559" y="10" width="293" height="222" rx="0" fill="#121925" stroke="#5b687c" stroke-width="1.25"/>
+<line x1="559" y1="10" x2="559" y2="232" stroke="#eef2f7" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="272" y1="58" x2="846" y2="58" stroke="#eef2f7" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="272" y1="51" x2="272" y2="65" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="416.06" y1="51" x2="416.06" y2="65" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="557.87" y1="51" x2="557.87" y2="65" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="562.38" y1="51" x2="562.38" y2="65" stroke="#ff6b2c" stroke-width="4" stroke-linecap="round"/>
+<line x1="704.19" y1="51" x2="704.19" y2="65" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="846" y1="51" x2="846" y2="65" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="272" y1="136" x2="846" y2="136" stroke="#eef2f7" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="272" y1="129" x2="272" y2="143" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="416.06" y1="129" x2="416.06" y2="143" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="557.87" y1="129" x2="557.87" y2="143" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="562.38" y1="129" x2="562.38" y2="143" stroke="#ff6b2c" stroke-width="4" stroke-linecap="round"/>
+<line x1="704.19" y1="129" x2="704.19" y2="143" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="846" y1="129" x2="846" y2="143" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="272" y1="214" x2="846" y2="214" stroke="#eef2f7" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="272" y1="207" x2="272" y2="221" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="416.06" y1="207" x2="416.06" y2="221" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="557.87" y1="207" x2="557.87" y2="221" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="562.38" y1="207" x2="562.38" y2="221" stroke="#ff6b2c" stroke-width="4" stroke-linecap="round"/>
+<line x1="704.19" y1="207" x2="704.19" y2="221" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="846" y1="207" x2="846" y2="221" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<text x="4" y="45.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The byte</text>
+<text x="4" y="45.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The byte</text>
+<text x="4" y="111.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Smallest is 0:</text>
+<text x="4" y="111.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Smallest is 0:</text>
+<text x="4" y="137.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">a plain number</text>
+<text x="4" y="137.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">a plain number</text>
+<text x="4" y="189.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Smallest is below 0:</text>
+<text x="4" y="189.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Smallest is below 0:</text>
+<text x="4" y="215.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">from 80 on, take 256 away</text>
+<text x="4" y="215.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">from 80 on, take 256 away</text>
+<text font-family="Consolas, Menlo, monospace" x="270" y="43.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">00</text>
+<text x="270" y="121.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="270" y="121.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="270" y="199.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="270" y="199.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text font-family="Consolas, Menlo, monospace" x="416.06" y="43.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">40</text>
+<text x="416.06" y="121.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">64</text>
+<text x="416.06" y="121.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">64</text>
+<text x="416.06" y="199.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">64</text>
+<text x="416.06" y="199.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">64</text>
+<text font-family="Consolas, Menlo, monospace" x="551.87" y="43.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">7F</text>
+<text x="551.87" y="121.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">127</text>
+<text x="551.87" y="121.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">127</text>
+<text x="551.87" y="199.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">127</text>
+<text x="551.87" y="199.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">127</text>
+<text font-family="Consolas, Menlo, monospace" x="568.38" y="44.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" fill="#ff6b2c">81</text>
+<text x="568.38" y="122.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">129</text>
+<text x="568.38" y="122.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" fill="#ff6b2c">129</text>
+<text x="568.38" y="200.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">−127</text>
+<text x="568.38" y="200.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" fill="#ff6b2c">−127</text>
+<text font-family="Consolas, Menlo, monospace" x="704.19" y="43.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">C0</text>
+<text x="704.19" y="121.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">192</text>
+<text x="704.19" y="121.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">192</text>
+<text x="704.19" y="199.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">−64</text>
+<text x="704.19" y="199.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">−64</text>
+<text font-family="Consolas, Menlo, monospace" x="848" y="43.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">FF</text>
+<text x="848" y="121.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">255</text>
+<text x="848" y="121.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">255</text>
+<text x="848" y="199.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">−1</text>
+<text x="848" y="199.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">−1</text>
+</svg>

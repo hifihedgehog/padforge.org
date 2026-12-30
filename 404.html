@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found | PadForge</title>
+<script>
+/* Four large films have moved to the site's second address. */
+(function () {
+    var film = /^\/assets\/film\/(padforge-(?:7\.0|embedded)(?:-christmas)?\.mp4)$/.exec(location.pathname);
+    if (film) location.replace("https://hifihedgehog.github.io/padforge-media/film/" + film[1]);
+})();
+</script>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a0e15">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
@@ -36,6 +43,7 @@
       <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
     </nav>
     <nav class="sh-links" aria-label="Site">
+      <a href="/education/">Education</a>
       <a href="/docs/">Documentation</a>
       <a href="/press/">Press</a>
       <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
@@ -44,6 +52,7 @@
     <details class="sh-menu">
       <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
       <nav aria-label="Menu">
+        <a href="/education/">Education</a>
         <a href="/docs/">Documentation</a>
         <a href="/specs.html">Specifications</a>
         <a href="/press/">Press</a>
@@ -69,7 +78,7 @@
     <div class="sf-cols">
       <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
       <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
-      <div><h2>Learn</h2><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div>
       <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
       <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
     </div>

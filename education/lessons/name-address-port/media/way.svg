@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 196" width="860" height="196" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Four boxes from left to right with arrows between them. A name, hello1.local. An address, 10.42.0.47. A machine, the Raspberry Pi. A program, PadForge. Under the arrows: the name finds the address, the address finds the machine, the port finds the program.</title>
+<rect x="6" y="6" width="177.5" height="92" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<line x1="187.5" y1="52" x2="216.26" y2="52" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M226.5 52L214.81 46.78L214.81 57.22Z" fill="#eef2f7" stroke="none"/>
+<rect x="229.5" y="6" width="177.5" height="92" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<line x1="411" y1="52" x2="439.76" y2="52" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M450 52L438.31 46.78L438.31 57.22Z" fill="#eef2f7" stroke="none"/>
+<rect x="453" y="6" width="177.5" height="92" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<line x1="634.5" y1="52" x2="663.26" y2="52" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M673.5 52L661.81 46.78L661.81 57.22Z" fill="#eef2f7" stroke="none"/>
+<rect x="676.5" y="6" width="177.5" height="92" rx="10" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="206.5" y1="62" x2="206.5" y2="116" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="430" y1="62" x2="430" y2="116" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<line x1="653.5" y1="62" x2="653.5" y2="116" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<text x="94.75" y="45.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">A name</text>
+<text x="94.75" y="73.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">hello1.local</text>
+<text x="318.25" y="45.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">An address</text>
+<text x="318.25" y="73.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">10.42.0.47</text>
+<text x="541.75" y="45.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">A machine</text>
+<text x="541.75" y="73.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">the Raspberry Pi</text>
+<text x="765.25" y="45.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">A program</text>
+<text x="765.25" y="73.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">PadForge</text>
+<text x="206.5" y="143.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The name</text>
+<text x="206.5" y="143.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The name</text>
+<text x="206.5" y="169.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">finds the address.</text>
+<text x="206.5" y="169.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">finds the address.</text>
+<text x="430" y="143.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The address</text>
+<text x="430" y="143.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The address</text>
+<text x="430" y="169.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">finds the machine.</text>
+<text x="430" y="169.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">finds the machine.</text>
+<text x="653.5" y="143.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The port, 8088,</text>
+<text x="653.5" y="143.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The port, 8088,</text>
+<text x="653.5" y="169.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">finds the program.</text>
+<text x="653.5" y="169.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">finds the program.</text>
+</svg>

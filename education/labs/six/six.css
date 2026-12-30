@@ -1,0 +1,123 @@
+/* The six lab: tables with a side in each column, the rows of powers, the number that is sought, two screens and a thousand
+   squares. */
+
+.word { min-height: 70px; flex-wrap: nowrap; }
+.body { flex: 1; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.panel.two { display: grid; gap: 10px; }
+.key { font-size: 14px; line-height: 1.4; }
+.ask { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; }
+.ask label { font-size: 15px; color: var(--text-sub); }
+.ask .field { width: 3.6em; }
+.ask .field.wide { grid-column: 2 / -1; width: 9.6em; text-align: left; font-family: var(--mono); text-transform: uppercase; }
+.ask .field:disabled { opacity: .45; }
+.ask button { min-height: 34px; padding: 0 14px; font-size: 14px; }
+.ask p { grid-column: 1 / -1; min-height: 1.4em; line-height: 1.4; }
+.notes .readings table { font-size: 14px; }
+.notes .readings :is(th, td) { padding-inline: 4px; }
+.notes .readings :is(th, td):first-child { padding-left: 0; text-align: left; }
+
+/* ---- a side in each column ---- */
+
+.sides { flex: none; width: calc(100% - 28px); margin: 12px 14px 0; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.sides thead th { padding: 6px 12px 7px; font: 600 16px/1.2 var(--font-display); color: var(--text-1); text-align: left; }
+.sides tbody th { padding: 6px 8px 6px 0; font-size: 14px; font-weight: 500; line-height: 1.25; text-align: left; color: var(--text-2); }
+.sides thead td, .sides tbody th { width: 92px; }
+.sides td.left, .sides td.right, .sides td.you, .sides td.air { padding: 7px 12px; background: var(--card); border-bottom: 1px solid var(--line-soft); font-size: 17px; color: var(--text-1); overflow-wrap: anywhere; }
+.sides td.you, .sides td.air { background: none; }
+.sides tbody tr:first-child td { border-radius: 14px 14px 0 0; }
+.sides tbody tr:last-child td { border-radius: 0 0 14px 14px; border-bottom: 0; }
+.sides sup { font-size: .68em; line-height: 0; margin-left: 1px; }
+.sides.talk tbody td { height: 54px; font: 600 25px/1.1 var(--font-display); }
+.sides.talk tbody td .quiet { font: 400 15px var(--font); }
+.talk .secret td { color: var(--cold-text); }
+.talk td.air { text-align: center; }
+.talk thead th.air { text-align: center; }
+.talk .says td.air { color: var(--ember-text); }
+.talk .works td b { margin-left: 14px; color: var(--text-3); }
+.talk .works td b.got { color: var(--good); }
+.talk .sum { font-weight: 500; }
+.to { display: inline-block; position: relative; width: 34px; height: 2.5px; margin: 0 2px 0 16px; vertical-align: middle; background: var(--ember); border-radius: 2px; }
+.to::after { content: ""; position: absolute; right: 0; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border: solid var(--ember); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
+.to.back { margin: 0 16px 0 2px; transform: rotate(180deg); }
+
+/* ---- the rows of powers ---- */
+
+.strips { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; min-height: 0; margin: 4px 14px 8px; }
+.strip p { margin-bottom: 4px; font-size: 14.5px; font-weight: 600; color: var(--text-2); }
+.strip.off { opacity: .4; }
+.cells { display: grid; grid-template-columns: repeat(22, minmax(0, 1fr)); gap: 2px; }
+.cells span { display: grid; justify-items: center; padding: 2px 0 3px; border-radius: 6px; background: var(--raised); }
+.cells i { font: 400 10.5px/1.25 var(--font); color: var(--text-2); }
+.cells b { font-size: 14.5px; line-height: 1.2; font-weight: 600; color: var(--text-1); font-variant-numeric: tabular-nums; }
+.cells .on { background: var(--ember); }
+.cells .on :is(i, b) { color: var(--ember-ink); }
+
+/* ---- the listener ---- */
+
+.known { flex: none; min-height: 128px; margin: 14px 18px 0; }
+.known p { font-size: 19px; line-height: 1.4; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+.known p b { font: 600 25px/1.3 var(--font-display); color: var(--text-1); }
+.known sup { font-size: .7em; line-height: 0; }
+.known.far p:first-child { font-size: 16px; }
+.known.far p:first-child b { display: block; font: 600 17px/1.4 var(--mono); overflow-wrap: anywhere; }
+.known .tries { margin-top: 8px; min-height: 34px; }
+.known .tries .hit { color: var(--ember-text); }
+.body > .chart { margin: 0 10px 10px; }
+.stats.two { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+.stats.two .stat:nth-child(3) { grid-column: 1 / -1; }
+.sizes button { flex: 1 1 auto; padding-inline: 11px !important; font-size: 13.5px !important; min-height: 32px !important; }
+
+/* ---- in between ---- */
+
+.sides.deal td { padding-block: 10px; }
+.deal td div { line-height: 1.55; }
+.deal td .quiet { font-size: 14.5px; }
+.deal td b { font-weight: 600; }
+.deal td .mine { color: var(--ember-text); }
+.deal code { font: 600 14.5px var(--mono); color: var(--cold-text); }
+.deal .secret td b, .deal .shares td b { font: 600 22px/1.2 var(--font-display); }
+.deal .shares td b { color: var(--cold-text); }
+.deal .aloud.off { opacity: .5; }
+
+/* ---- two screens, and a thousand squares ---- */
+
+.screens { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); align-items: center; gap: 12px; margin: 16px 14px 4px; }
+.screens .left, .screens .right { padding: 12px 10px 14px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); text-align: center; }
+.screens p { font-size: 14.5px; color: var(--text-2); }
+.digits { display: flex; justify-content: center; font: 700 44px/1.15 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: .04em; color: var(--text-1); }
+.digits .dim { color: var(--text-3); opacity: .55; }
+.digits .fit { color: var(--ember-text); }
+.screens .you { text-align: center; }
+.screens .you b { display: block; font: 600 27px/1.2 var(--font-display); font-variant-numeric: tabular-nums; color: var(--text-1); }
+.screens .you span { font-size: 14.5px; line-height: 1.35; color: var(--text-2); display: block; }
+.under { flex: 1; position: relative; display: flex; flex-direction: column; min-height: 0; margin: 8px 10px 10px; }
+.squares { position: relative; flex: 1; min-height: 0; }
+.squares canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.teams { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding-block: 10px; }
+.teams label { font-size: 14px; font-weight: 600; color: var(--text-2); }
+.teams .field { flex: 1; min-width: 0; width: auto; text-align: left; }
+.teams button { min-height: 34px; padding: 0 13px; font-size: 14px; }
+.teams p { flex-basis: 100%; font-size: 13.5px; line-height: 1.35; }
+
+@media (max-width: 779px) {
+    .stage { scroll-margin-top: 68px; }
+    .word { min-height: 86px; font-size: 16.5px; }
+    .sides { width: calc(100% - 20px); margin-inline: 10px; }
+    .sides thead td, .sides tbody th { width: 58px; }
+    .sides tbody th { font-size: 12.5px; padding-right: 4px; } .sides thead th { font-size: 14.5px; padding-inline: 7px; }
+    .sides td.left, .sides td.right, .sides td.you, .sides td.air { padding: 7px; font-size: 15px; }
+    .sides.talk tbody td { font-size: 21px; } .sides.talk tbody td .quiet { font-size: 13px; } .sides.deal td { padding-block: 7px; } .talk .works td b { display: block; margin: 3px 0 0; } .to { width: 20px; margin-left: 8px; } .to.back { margin-right: 8px; }
+    .strips { flex: none; gap: 12px; margin: 14px 10px 14px; } .cells { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+    .known { margin-inline: 14px; min-height: 150px; } .known p { font-size: 16.5px; } .known p b { font-size: 21px; } .known.far p:first-child b { font-size: 14px; }
+    .deal td .quiet { font-size: 12.5px; } .deal code { font-size: 12.5px; }
+    .screens { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin: 12px 10px 4px; } .screens .you { grid-column: 1 / -1; grid-row: 2; min-height: 54px; } .digits { font-size: 34px; }
+    .under { flex: none; height: 380px; }
+}
+@media (min-width: 1700px) {
+    .sides thead td, .sides tbody th { width: 130px; } .sides thead th { font-size: 20px; } .sides tbody th { font-size: 17px; } .sides td.left, .sides td.right, .sides td.you, .sides td.air { font-size: 22px; padding: 12px 18px; } .sides.talk tbody td { font-size: 34px; height: 76px; } .sides.talk tbody td .quiet { font-size: 19px; } .sides.deal td { padding-block: 16px; }
+    .strip p { font-size: 18px; } .cells i { font-size: 14px; } .cells b { font-size: 20px; } .cells span { padding: 5px 0 6px; }
+    .known p { font-size: 24px; } .known p b { font-size: 33px; } .known.far p:first-child { font-size: 20px; } .known.far p:first-child b { font-size: 23px; } .known { min-height: 170px; }
+    .deal td .quiet { font-size: 18px; } .deal code { font-size: 18px; } .deal .secret td b, .deal .shares td b { font-size: 29px; }
+    .digits { font-size: 66px; } .screens { grid-template-columns: minmax(0, 1fr) 210px minmax(0, 1fr); } .screens p, .screens .you span { font-size: 18px; } .screens .you b { font-size: 36px; }
+    .notes .readings table { font-size: 16px; }
+}

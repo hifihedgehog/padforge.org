@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eight Switches, One Number | PadForge Education</title>
+<meta name="description" content="A button is on or off. Eight of them can write any number from 0 to 255, or a letter. A free lesson for grades 6-8: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/eight-switches/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/eight-switches/">
+<meta property="og:title" content="Eight Switches, One Number">
+<meta property="og:description" content="A button is on or off. Eight of them can write any number from 0 to 255, or a letter. A free lesson for grades 6-8: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/eight-switches/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eight large lever switches in a row. Three of them are up, and their lamps glow.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Eight Switches, One Number",
+ "description": "A button is on or off. Eight of them can write any number from 0 to 255, or a letter.",
+ "url": "https://padforge.org/education/lessons/eight-switches/",
+ "image": "https://padforge.org/education/lessons/eight-switches/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 6-8",
+ "about": [
+  "Computer science",
+  "Math"
+ ],
+ "timeRequired": "PT50M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="Eight large lever switches in a row. Three of them are up, and their lamps glow." fetchpriority="high" style="object-position: 50% 45%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">Eight Switches, One Number</h1>
+    <div class="ls-go">
+      <p class="t-lede">A button is on or off. Eight of them can write any number from 0 to 255, or a letter.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/bits/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="E07-eight-switches-one-number.zip" data-files="E07-eight-switches-one-number-slides.pptx E07-eight-switches-one-number-slides.pdf E07-eight-switches-one-number-lesson-plan.docx E07-eight-switches-one-number-lesson-plan.pdf E07-eight-switches-one-number-student-sheet.docx E07-eight-switches-one-number-student-sheet.pdf E07-eight-switches-one-number-quiz.docx E07-eight-switches-one-number-quiz.pdf E07-eight-switches-one-number-answer-keys.docx E07-eight-switches-one-number-answer-keys.pdf E07-eight-switches-one-number-home-guide.docx E07-eight-switches-one-number-home-guide.pdf">Get everything<span class="ls-size">1.6 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>6-8</dd></div>
+    <div><dt>Subject</dt><dd>Computer science, Math</dd></div>
+    <div><dt>Time</dt><dd>50 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer, tablet or phone with a browser for every two students</li><li>One game controller for every two students, if you have them. The lab also has one on the screen.</li><li>The student sheet, one for each student</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Students throw eight switches and see one number. They count from 0 to 15 and find the pattern, make numbers that the lab asks for, and find out that two of them are letters. Then they work out how many bits a <span class="nb">D-pad</span> needs, and use a mask to read one button out of a byte.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="E07-eight-switches-one-number-slides.pptx" download aria-label="Slides, PowerPoint, 0.3 MB">PowerPoint<span>0.3 MB</span></a><a href="E07-eight-switches-one-number-slides.pdf" download aria-label="Slides, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="E07-eight-switches-one-number-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="E07-eight-switches-one-number-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="E07-eight-switches-one-number-student-sheet.docx" download aria-label="Student sheet, Word, 38 KB">Word<span>38 KB</span></a><a href="E07-eight-switches-one-number-student-sheet.pdf" download aria-label="Student sheet, PDF, 83 KB">PDF<span>83 KB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="E07-eight-switches-one-number-quiz.docx" download aria-label="Quiz, Word, 51 KB">Word<span>51 KB</span></a><a href="E07-eight-switches-one-number-quiz.pdf" download aria-label="Quiz, PDF, 88 KB">PDF<span>88 KB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="E07-eight-switches-one-number-answer-keys.docx" download aria-label="Answer keys, Word, 62 KB">Word<span>62 KB</span></a><a href="E07-eight-switches-one-number-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="E07-eight-switches-one-number-home-guide.docx" download aria-label="Home guide, Word, 52 KB">Word<span>52 KB</span></a><a href="E07-eight-switches-one-number-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="E07-eight-switches-one-number-student-sheet.docx" download aria-label="Student sheet, Word, 38 KB">Word<span>38 KB</span></a><a href="E07-eight-switches-one-number-student-sheet.pdf" download aria-label="Student sheet, PDF, 83 KB">PDF<span>83 KB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="E07-eight-switches-one-number-answer-keys.docx" download aria-label="Answer keys, Word, 62 KB">Word<span>62 KB</span></a><a href="E07-eight-switches-one-number-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="E07-eight-switches-one-number-quiz.docx" download aria-label="Quiz, Word, 51 KB">Word<span>51 KB</span></a><a href="E07-eight-switches-one-number-quiz.pdf" download aria-label="Quiz, PDF, 88 KB">PDF<span>88 KB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="E07-eight-switches-one-number-home.zip" data-files="E07-eight-switches-one-number-student-sheet.docx E07-eight-switches-one-number-student-sheet.pdf E07-eight-switches-one-number-quiz.docx E07-eight-switches-one-number-quiz.pdf E07-eight-switches-one-number-answer-keys.docx E07-eight-switches-one-number-answer-keys.pdf E07-eight-switches-one-number-home-guide.docx E07-eight-switches-one-number-home-guide.pdf" aria-label="Everything for home, ZIP, 0.6 MB">ZIP<span>0.6 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: Eight Switches, One Number"><img src="media/slide-01.webp" width="560" height="315" alt="Eight Switches, One Number Eight large lever switches in a row. Three of them are up, and their lamps glow. A button is on or off. Eight of them can write any number from 0 to 255, or a letter." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: How many different numbers can eight switches make?"><img src="media/slide-02.webp" width="560" height="315" alt="How many different numbers can eight switches make? Each switch is on or off." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: Your turn"><img src="media/slide-03.webp" width="560" height="315" alt="Your turn Open the lab. Throw switches for . three minutes. Task 1: press All off, then Add 1 until you reach 15. Task 2: choose Make and make all eight numbers. Write the last three on your sheet. QR code that opens padforge.org/education/labs/bits. padforge.org/education. /labs/bits." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: Which number is 0110 0100?"><img src="media/slide-04.webp" width="560" height="315" alt="Which number is 0110 0100? 3. 38. 100. 155." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: Which number is 0110 0100?"><img src="media/slide-05.webp" width="560" height="315" alt="Which number is 0110 0100? 3. 38. 100  ✓. 155. 64 + 32 + 4 = 100." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: Look down one column"><img src="media/slide-06.webp" width="560" height="315" alt="Look down one column The right switch changes every time. The next one changes every second time. Then every fourth time. Then every eighth time. The numbers from 0 to 15, one under the other, each with four switches worth 8, 4, 2 and 1. The right column goes 0, 1, 0, 1 and changes in every row. The next one changes in every second row, the next in every fourth. The left column is 0 from 0 to 7 and 1 from 8 to 15." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: Each new switch doubles the patterns"><img src="media/slide-07.webp" width="560" height="315" alt="Each new switch doubles the patterns On the left, the four patterns of two switches: 00, 01, 10 and 11. On the right, the eight patterns of three switches. The first four are the same four patterns with a 0 in front, the new switch off. The other four are the same with a 1 in front, the new switch on. With one to eight switches: 2, 4, 8, 16, 32, 64, 128, 256." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: The largest number is 255"><img src="media/slide-08.webp" width="560" height="315" alt="The largest number is 255 Eight switches in a row, all of them on. 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255. Eight switches make 256 numbers, and 0 is one of them." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: You wrote two letters"><img src="media/slide-09.webp" width="560" height="315" alt="You wrote two letters Two rows of eight switches. 0100 1000 makes 64 + 8 = 72, and 72 is the letter H. 0100 1001 makes 64 + 8 + 1 = 73, and 73 is the letter I. A is 65, B is 66, and so on. People agreed on this code, and computers use it." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: Hex: one digit for each half"><img src="media/slide-10.webp" width="560" height="315" alt="Hex: one digit for each half The byte 0100 1010 in two halves. Each half has switches worth 8, 4, 2 and 1. The left half is 4. The right half is 8 + 2 = 10, and hex writes 10 as A. Together the byte is 4A. 0100 1010 is 74, and in hex it is 4A: 4 sixteens and 10 ones." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: Words for today"><img src="media/slide-11.webp" width="560" height="315" alt="Words for today bit. One switch. It is on or off, 1 or 0. byte. Eight bits in a row. They make a number from 0 to 255. binary. Numbers written with 1 and 0 only. Each place is worth twice the place to its right. hex. A byte written with two digits, one for each half. After 9 come A to F." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: How many bits does a D-pad need?"><img src="media/slide-12.webp" width="560" height="315" alt="How many bits does a D-pad need? It points in eight directions." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Nine positions need four bits"><img src="media/slide-13.webp" width="560" height="315" alt="Nine positions need four bits Up is 0. Then clockwise to 7. Nobody presses: 8. Three bits give 8 patterns. Four bits give 16. The nine positions of a D-pad. Up is 0. Clockwise around the pad stand 1, right 2, 3, down 4, 5, left 6 and 7. In the middle stands 8, for nobody presses. With each number stand its four bits, from 0000 for 0 to 0111 for 7, and 1000 for 8." loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: Is X down?"><img src="media/slide-14.webp" width="560" height="315" alt="Is X down? Three rows of eight switches. The byte is 0010 1010, which is 42. The mask is 0000 1000: only the switch of X is on. What gets through is 0000 1000. The switches worth 32 and 2 were stopped, and X, worth 8, came through. 8 is left. The mask lets X through and stops the others. 8 is left, so X is down." loading="lazy"></a></li>
+    <li><a href="slides/15.webp" data-slide aria-label="Open slide 15: Before you go"><img src="media/slide-15.webp" width="560" height="315" alt="Before you go Which number is 0100 1100? Which letter is it, if A is 65?" loading="lazy"></a></li>
+    <li><a href="slides/16.webp" data-slide aria-label="Open slide 16: Credits"><img src="media/slide-16.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/education. Xbox and Windows are trademarks of Microsoft. PlayStation is a trademark of Sony Interactive Entertainment. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: The code for letters, with A at 65, H at 72, I at 73 and a at 97: RFC 20, ASCII format for network interchange. The controllers of the PlayStation 4 and 5 send the D-pad as a number from 0 to 8: Linux, the driver for PlayStation controllers. A game on Windows gets the D-pad of an Xbox controller as four bits: Microsoft, XINPUT_GAMEPAD." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="E07" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-engage">Engage<span>4 min</span></a></li>
+      <li><a href="#p-explore">Explore<span>17 min</span></a></li>
+      <li><a href="#p-explain">Explain<span>12 min</span></a></li>
+      <li><a href="#p-elaborate">Elaborate<span>11 min</span></a></li>
+      <li><a href="#p-evaluate">Evaluate<span>4 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-without-a-controller">Without a controller</a></li>
+      <li class="sub"><a href="#p-with-padforge-on-a-windows-pc">With PadForge on a Windows PC</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Turn eight buttons into one number from 0 to 255, and back.</li><li>Show the same byte as switches, as a number, in hex and as a letter.</li><li>Find how many bits are enough for a number of positions.</li><li>Use a mask to check one button inside a byte.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Open the lab on one student device. If you have a controller, plug it in and press a button on it.</li><li>Choose Make in the lab and make all eight numbers yourself. The last two show you what the lesson builds up to.</li><li>Print the sheet. It is one page, front and back.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>bit</dt><dd>One switch. It is on or off, 1 <span class="nb">or 0.</span></dd></div><div><dt>byte</dt><dd>Eight bits in a row. They make a number from 0 to 255.</dd></div><div><dt>binary</dt><dd>Numbers written with 1 and 0 only. Each place is worth twice the place to its right.</dd></div><div><dt>hex</dt><dd>A byte written with two digits, one for each half. After 9 come A <span class="nb">to F.</span></dd></div><div><dt>mask</dt><dd>A row of bits that lets some switches through and stops the others.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A button is a switch. It is on or off, and a computer writes that as 1 or 0. That is one bit. Eight switches in a row are a byte, and the row is read as one number.</p><p>Each switch is worth twice as much as the one to its right. The one at the right end is worth 1, the one at the left end 128. Add the worth of the switches that are on, and you have the number.</p><figure><div class="scroll broad"><img src="media/row.svg" width="600" height="176" alt="Eight switches in a row. Their worth stands above them: 128, 64, 32, 16, 8, 4, 2, 1. Under them stand the buttons LT, LB, left, right, X, B, RB, RT. The switches worth 64, 8 and 1 are on, and 64 + 8 + 1 = 73." loading="lazy"></div><figcaption>64 + 8 + 1 = 73. Under each switch stands the button that throws it in the lab.</figcaption></figure><p>What the number means is up to people. In the code for letters, 72 is H and 73 is I. In a controller, a bit can be a button. A program that wants to know about one button covers the other bits with a mask.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">You teach</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Computer science or technology</td><td>All tasks.</td></tr><tr><td><span class="nb">Grade 6</span> math</td><td><span class="nb">Tasks 1,</span> 2, 4 and 6. Powers of two are the center of the lesson.</td></tr></tbody></table></div>
+    </section>
+    <section id="p-engage" aria-labelledby="p-engage-h">
+      <h3 id="p-engage-h">Engage <span class="min">4 minutes</span></h3>
+      <p>Show <span class="nb">slide 2.</span> Hold up a controller, if you have one, and press a button.</p><div class="say loud"><b>Say</b><p>This button is a switch. It is on or off, and that is all it can say.</p></div><div class="say loud"><b>Ask</b><p>Eight switches stand in a row. How many different numbers can they make?</p></div><div class="say"><b>Expect</b><p>8, 16 and 64 are common answers. Write the guesses on the board and leave them there. The class comes back to them in Explain.</p></div>
+    </section>
+    <section id="p-explore" aria-labelledby="p-explore-h">
+      <h3 id="p-explore-h">Explore <span class="min">17 minutes</span></h3>
+      <p>Show <span class="nb">slide 3.</span> Pairs open the lab and throw switches for three minutes with no task. On a controller, each button throws the switch above its name, A adds 1, and Y turns all of them off. Without one, students click the switches or use the keys 1 <span class="nb">to 8.</span></p><ol><li><span class="nb">Task 1,</span> about five minutes. One student presses Add 1. The other one says which switches will change before they do. The lab keeps every row, so at 15 they can look down each column.</li><li><span class="nb">Task 2,</span> about nine minutes. Students choose Make, and the lab asks for eight numbers. They swap after each one. After the last two, 72 and 73, the lab writes a word. Don’t tell them before.</li></ol><div class="say"><b>Look for</b><p>Pairs that throw switches at random. Ask: Which is the largest worth that still fits? For 50 it is 32, and 18 are left. Then it is 16, <span class="nb">then 2.</span></p></div><div class="say"><b>Look for</b><p>Students who read from right to left. In the first row that they work out alone, they get 200 in place <span class="nb">of 19.</span></p></div><div class="say loud"><b>Ask</b><p>You have 72. Which one switch makes <span class="nb">it 73?</span></p></div><p>Close with <span class="nb">slides 4</span> and 5. Students show one to four fingers.</p>
+    </section>
+    <section id="p-explain" aria-labelledby="p-explain-h">
+      <h3 id="p-explain-h">Explain <span class="min">12 minutes</span></h3>
+      <p>Show <span class="nb">slide 6,</span> the list from 0 <span class="nb">to 15.</span></p><div class="say loud"><b>Ask</b><p>Look down one column. How often does the switch change?</p></div><div class="say"><b>Expect</b><p>The right one every time, the next every second time, then every fourth and every eighth.</p></div><p>Show <span class="nb">slide 7.</span> Two switches make four patterns. A third switch can be off or on with each of them, so there are eight. Four switches made 16, the numbers from 0 to 15. Let the class go on: 32, 64, 128, 256.</p><div class="say loud"><b>Say</b><p>Back to our guesses. Eight switches make 256 different numbers.</p></div><p>Show <span class="nb">slide 8.</span> The largest number is 255 and not 256, because 0 is one of them.</p><div class="say loud"><b>Ask</b><p>Which is larger, <span class="nb">0100 0000</span> or <span class="nb">0011 1111?</span></p></div><div class="say"><b>Expect</b><p>The first, although only one switch is on. It is 64, and the other one is 63. A switch is worth more than all the switches to its right together.</p></div><p>Show <span class="nb">slide 9,</span> the word from the lab.</p><div class="say loud"><b>Say</b><p>In the code that computers use for letters, A is 65, B is 66, and so on. H is 72 and I is 73. You wrote two letters with switches. Everything a computer writes is made like that.</p></div><div class="say loud"><b>Ask</b><p>A player holds LB and X. That makes 72 too. Did the player write <span class="nb">an H?</span></p></div><div class="say"><b>Expect</b><p>The switches are the same. A game reads two buttons, a text program reads a letter. The program decides what a byte means.</p></div><p>Show <span class="nb">slide 10.</span> Hex writes a byte with two digits, one for each half. The left digit counts sixteens, the right digit counts ones. A half goes up to 15, so after 9 come A for 10, B for 11, and so on to F <span class="nb">for 15.</span></p><p>Show <span class="nb">slide 11</span> and name what the class has used. A switch is a bit, eight are a byte, and the way they counted is binary. Leave it up while students do <span class="nb">task 3</span> alone. They check each row under Letters.</p><div class="say loud"><b>Ask</b><p>Compare A and a. What is different?</p></div><div class="say"><b>Expect</b><p>Only the switch worth 32. Every small letter is its large letter with that one switch on.</p></div>
+    </section>
+    <section id="p-elaborate" aria-labelledby="p-elaborate-h">
+      <h3 id="p-elaborate-h">Elaborate <span class="min">11 minutes</span></h3>
+      <p><strong>The <span class="nb">D-pad</span>, five minutes.</strong> Show <span class="nb">slide 12</span> and take guesses. Many students say three bits, because three bits give eight patterns.</p><p>Pairs choose <span class="nb">D-pad</span> in the lab, go around the ring, and let go. Some controllers send the <span class="nb">D-pad</span> as one number: 0 for up, clockwise to 7, and 8 when nobody presses. Students write <span class="nb">task 4.</span> Then show <span class="nb">slide 13.</span></p><div class="say loud"><b>Ask</b><p>Press Up and down at once. What can four switches say that one number can’t?</p></div><div class="say"><b>Expect</b><p>That two opposite sides are down. The controllers of the PlayStation 4 and 5 send one number. From an Xbox controller, a game on Windows gets four switches.</p></div><p><strong>The mask, six minutes.</strong> Show <span class="nb">slide 14.</span> A byte holds eight buttons at once, and a game often wants to know about one of them.</p><div class="say loud"><b>Say</b><p>The mask lets one switch through and stops the others. 8 is left, so X is down. If X were up, 0 would be left.</p></div><figure><div class="scroll broad"><img src="media/mask.svg" width="600" height="260" alt="Three rows of eight switches. The byte is 0010 1010, which is 42. The mask is 0000 1000: only the switch of X is on. What gets through is 0000 1000. The switches worth 32 and 2 were stopped, and X, worth 8, came through. 8 is left." loading="lazy"></div><figcaption>A 1 comes through only where both rows above it have <span class="nb">a 1.</span></figcaption></figure><p>Pairs choose Mask in the lab and answer two questions there. Then they do <span class="nb">task 5</span> on paper.</p><div class="say"><b>Look for</b><p>A mask that is the wrong way around, with 1 everywhere except at the button. Ask: What do you want to see?</p></div>
+    </section>
+    <section id="p-evaluate" aria-labelledby="p-evaluate-h">
+      <h3 id="p-evaluate-h">Evaluate <span class="min">4 minutes</span></h3>
+      <p>Show <span class="nb">slide 15.</span> Students do <span class="nb">task 6</span> alone and hand in the sheet. The number is 76, and the letter is L. Go back to <span class="nb">slide 1</span> for those who are done. Its switches make 64 + 2 + 1 = 67, which is C. For another day there is a quiz of ten minutes with two forms.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Leave out the mask, which is <span class="nb">slide 14</span> and <span class="nb">task 5.</span> It can be homework, with the lab or without it. If you are still short, leave out the last two rows of <span class="nb">task 2.</span></p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>They read the row from right to left, and <span class="nb">0001 0011</span> becomes 200. Ask which switch is <span class="nb">worth 1.</span></li><li>They count the switches that are on. Ask what the switch at the left end is worth.</li><li>“The largest number is 256.” Ask which number the row shows when all switches are off.</li><li>They write 74 as 410 in hex. Each half gets one digit. Ask what comes <span class="nb">after 9.</span></li><li>“Three bits are enough for the <span class="nb">D-pad</span>.” Ask what the controller sends when nobody presses it.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English say each sum aloud before they write it: “64 and 8 make 72.” Give them two sentence starters: “The number is ___ because these switches are on: ___.” and “Four bits are enough because ___.”</p><p>Students with an IEP or a 504 plan can do two rows of <span class="nb">task 3</span> in place of three, say their answers to a partner, or use a calculator. Nobody has to hold two buttons at once, because a switch stays where it is put. The lab works with the keyboard alone: the keys 1 to 8 throw the switches, 0 turns all of them off, and the plus sign adds 1. The Light button at the top gives dark type on a light ground.</p><p>Students who can’t see the switches can hear them. A screen reader names each switch by its worth and its button, and after each throw the lab says the switch and the number. Click sound adds a click, higher for on and lower for off. The sheet comes as a Word file too, so its type can be made larger.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>Turn all eight switches on and press Add 1. What happens, and why? The number goes back to 0. The next one would be 256, and there is no ninth switch for it.</p><p>A second one: choose Stick in the lab. The same place is measured with 2, 4 and <span class="nb">8 bits,</span> which give 4, 16 and 256 marks. In the middle, <span class="nb">2 bits</span> are off by <span class="nb">16.7 percent</span> of the whole way, <span class="nb">4 bits</span> by 3.3 and <span class="nb">8 bits</span> by 0.2. Each new bit cuts the largest error to about half.</p>
+    </section>
+    <section id="p-without-a-controller" aria-labelledby="p-without-a-controller-h">
+      <h3 id="p-without-a-controller-h">Without a controller</h3>
+      <p>The whole lesson works without one. Students click the switches or use the keys 1 <span class="nb">to 8.</span></p><p>It also works without a computer. Eight students stand in a row and hold cards with 128 to 1. A raised hand is a 1. The class calls a number, and the row makes it. For the mask, a second row of eight stands in front of the first one.</p>
+    </section>
+    <section id="p-with-padforge-on-a-windows-pc" aria-labelledby="p-with-padforge-on-a-windows-pc-h">
+      <h3 id="p-with-padforge-on-a-windows-pc-h">With PadForge on a Windows PC</h3>
+      <p>PadForge shows what a real controller sends. On the Devices page, choose the controller and press Test Inputs. Under More, every button is a circle with a number, and the <span class="nb">D-pad</span> is a compass with one line.</p><p>The browser then sees two controllers, the real one and PadForge’s virtual one. Pick the virtual one in the lab’s menu and map one button to another in PadForge. The same press throws another switch. The <a href="https://padforge.org/education/setup/">setup page</a> says what gets installed and who has to approve it.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 11-14, 45 minutes, about 15 of them on a screen. Counts as Computer science.</p>
+    <p class="ls-gets"><a href="E07-eight-switches-one-number-home-guide.docx" download aria-label="Home guide, Word, 52 KB">Word<span>52 KB</span></a><a href="E07-eight-switches-one-number-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child throws eight switches, and you ask the questions. By the end you have written a word the way a computer does.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer, tablet or phone. A game controller helps, but the lab has one on the screen.</li><li>The student sheet and a pencil. The answer key is for you.</li></ul>
+    </section>
+    <section id="h-guess" aria-labelledby="h-guess-h">
+      <h3 id="h-guess-h">Guess <span class="min">5 minutes</span></h3>
+      <p>A switch is on or off. Eight of them stand in a row.</p><div class="say loud"><b>Ask</b><p>How many different numbers can they make?</p></div><div class="say"><b>Expect</b><p>8, 16 and 64 are common answers. Write the guess on the sheet and leave it there.</p></div>
+    </section>
+    <section id="h-try-it" aria-labelledby="h-try-it-h">
+      <h3 id="h-try-it-h">Try it <span class="min">17 minutes</span></h3>
+      <ol><li>Open the lab and let your child throw switches for three minutes. The large number adds up the switches that are on.</li><li>Do <span class="nb">task 1.</span> Your child presses Add 1, and you say which switches will change. Then swap.</li><li>Do <span class="nb">task 2.</span> Choose Make and take turns. Start with the largest number over a switch that still fits. For 50 that is 32, and 18 are left. Then 16 fits, and <span class="nb">then 2.</span></li><li>After the last number the lab writes a word. Don’t tell your child before.</li></ol>
+    </section>
+    <section id="h-find-out-why" aria-labelledby="h-find-out-why-h">
+      <h3 id="h-find-out-why-h">Find out why <span class="min">13 minutes</span></h3>
+      <figure><div class="scroll broad"><img src="media/row.svg" width="600" height="176" alt="Eight switches in a row. Their worth stands above them: 128, 64, 32, 16, 8, 4, 2, 1. Under them stand the buttons LT, LB, left, right, X, B, RB, RT. The switches worth 64, 8 and 1 are on, and 64 + 8 + 1 = 73." loading="lazy"></div><figcaption>64 + 8 + 1 = 73. Each switch is worth twice as much as the one to its right.</figcaption></figure><div class="say loud"><b>Ask</b><p>Four switches made the numbers from 0 to 15. How many numbers is that?</p></div><div class="say"><b>Expect</b><p>16, because 0 is one of them. One more switch can be off or on with each of them, so five switches make 32. Go on: 64, 128, 256.</p></div><p>Look at the guess again. Eight switches make 256 numbers. The largest is 255.</p><div class="say loud"><b>Ask</b><p>Why did the lab <span class="nb">write HI?</span></p></div><div class="say"><b>Expect</b><p>Computers use a code for letters. A is 65, B is 66, and so on, so 72 is H and 73 is I. Everything a computer writes is made like that.</p></div><p>Now do <span class="nb">task 3.</span> A switch is called a bit, and eight of them are a byte. Hex is a short way to write a byte, with one digit for each half. A half goes up to 15, so after 9 come A for 10, B for 11, C for 12, D for 13, E for 14 and F for 15. The lab shows it under Letters.</p>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">10 minutes</span></h3>
+      <p>Your child does <span class="nb">tasks 4</span> and 6 alone and tells you how they know. The <span class="nb">D-pad</span> is the cross on the left side of a controller. It has eight directions and a ninth position, where nobody presses it. Three bits give only 8 patterns, so it needs four.</p><p><span class="nb">Task 5</span> is a good one for the next day. A mask is a second row of switches. It lets a button through where it shows 1 and stops it where it shows 0. Answer the first questions under Mask in the lab together, then your child does the task alone.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 9 or 10: Do <span class="nb">tasks 1</span> and 2 with the lab. Then make four cards with 8, 4, 2 and 1 on them. Turn a card over when its switch is off, and make every number from 0 <span class="nb">to 15.</span></li><li>Age 15 and up: Give them the harder question. A ninth switch stands at the left end. What is it worth, and what is the largest number now? It is worth 256, and the largest number is 511.</li><li>Two children: the younger one throws switches and covers the large number with a hand. The older one says which number it is.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Counted in binary, turned switches into numbers and back, wrote letters and hex for the same byte, and found how many bits are enough for a number of positions. Keep the student sheet.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>AP® Computer Science Principles</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>Texas</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=8">MP7</a></td><td role="cell">Look for a pattern or structure and put it to use</td><td role="cell">Part</td><td role="cell">Students count from 0 to 15, find that each switch changes half as often as the one to its right and is worth twice as much, and use that to make and read numbers.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=43">6.EE.A.1</a></td><td role="cell">Write and work out number expressions that have whole-number powers</td><td role="cell">Part</td><td role="cell">Students write the number of patterns of three, four and eight bits as a power of 2 and work it out: 8, 16 and 256. The part met is powers of two.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=15"><span class="nb">2-DA-07</span></a></td><td role="cell">Write the same information in more than one code</td><td role="cell">Full</td><td role="cell">Students write one byte as switches, as a number, in hex and as a letter, and compare a D-pad sent as one number with one sent as four bits.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.1.d</a></td><td role="cell">Know the basic ideas behind technology, choose tools well and explore new ones with care</td><td role="cell">Part</td><td role="cell">Students learn that eight switches are eight bits and one number, which is the part about how technology works.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g4">AP® Computer Science Principles</h3>
+<p class="fine">Effective Fall 2023, in force for 2026-27</p>      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">DAT-1.A</span></a></td><td role="cell">Say how bits stand for numbers, letters, colors and measured values</td><td role="cell">Part</td><td role="cell">Students make numbers and then letters with the same eight switches, so one pattern has two meanings. They do the part on bits, bytes and characters, and leave out sampling.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">DAT-1.B</span></a></td><td role="cell">Say what goes wrong when a value has a fixed number of bits</td><td role="cell">Part</td><td role="cell">Students find that eight switches stop at 255 and that three bits are too few for the nine positions of a D-pad. They do the part on limited range.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">DAT-1.C</span></a></td><td role="cell">Change numbers between base 10 and base 2, and put binary numbers in order</td><td role="cell">Part</td><td role="cell">Students turn numbers up to 255 into binary and back, count in order from 0 to 15, and compare two binary numbers. They do not put a list in order.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g5">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">6-8.DA.7</span></a></td><td role="cell">Show the same data in more than one way</td><td role="cell">Full</td><td role="cell">Students show the same byte as eight switches, as a number from 0 to 255, in hex and as a letter.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g6">Florida: Computer Science</h3>
+<p class="fine">Florida’s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119675">SC.6.CO.1.4</a></td><td role="cell">Describe how information is translated and passed between computers and devices on a network</td><td role="cell">Part</td><td role="cell">Students turn button presses into one number and the number into a letter. The part met is how information is translated for a computer, not how it moves on a network.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119765">SC.7.PE.2.1</a></td><td role="cell">Predict outputs from an understanding of the inputs</td><td role="cell">Full</td><td role="cell">Students say which switches will change before they press, and work out the number of a set of switches before they check it in the lab.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g7">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=5">§126.18(c)(5)(A)</a></td><td role="cell">Show how data can be written in a binary number system</td><td role="cell">Full</td><td role="cell">Students throw eight switches as eight bits to show numbers up to 255, and then letters.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=8">§126.19(c)(5)(A)</a></td><td role="cell">Compare data types: binary, whole numbers, real numbers, true or false, and text</td><td role="cell">Part</td><td role="cell">Students read the same eight switches as binary, as a whole number and as a letter. The part met is these three types.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=6">§127.672(d)(4)(B)</a></td><td role="cell">Explain binary data, convert between decimal and binary, and count in binary</td><td role="cell">Part</td><td role="cell">Students turn numbers up to 255 into binary and back, and count in binary from 0 to 15. The part met is numbers of up to eight bits. This is a high school course.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>The code for letters, with A at 65, H at 72, I at 73 and a at 97: <a href="https://www.rfc-editor.org/rfc/rfc20.txt">RFC 20, ASCII format for network interchange</a>.</li><li>The controllers of the PlayStation 4 and 5 send the <span class="nb">D-pad</span> as a number from 0 to 8: <a href="https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-playstation.c">Linux, the driver for PlayStation controllers</a>.</li><li>A game on Windows gets the <span class="nb">D-pad</span> of an Xbox controller as four bits: <a href="https://learn.microsoft.com/en-us/windows/win32/api/xinput/ns-xinput-xinput_gamepad">Microsoft, XINPUT_GAMEPAD</a>.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>ISTE Standards © 2024 4.02, ISTE (International Society for Technology in Education), iste.org. All rights reserved.</p><p>Xbox and Windows are trademarks of Microsoft.</p><p>PlayStation is a trademark of Sony Interactive Entertainment.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 176" width="860" height="176" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Three steps from left to right. Once, the PC asks who are you and gets 18 bytes. Once, it reads the contract, 45 bytes, and checks its grammar. A fault here is loud. Then come reports of 3 bytes, again and again, and the PC cuts each of them the way the contract says. A fault here is silent.</title>
+<rect x="6" y="10" width="252" height="90" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<line x1="262" y1="55" x2="290.76" y2="55" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M301 55L289.31 49.78L289.31 60.22Z" fill="#eef2f7" stroke="none"/>
+<rect x="304" y="10" width="252" height="90" rx="10" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="560" y1="55" x2="588.76" y2="55" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M599 55L587.31 49.78L587.31 60.22Z" fill="#eef2f7" stroke="none"/>
+<rect x="602" y="10" width="252" height="90" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<text x="132" y="48.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Who are you?</text>
+<text x="132" y="76.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">18 bytes, once</text>
+<text x="430" y="48.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The contract</text>
+<text x="430" y="76.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">45 bytes, once</text>
+<text x="728" y="48.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Reports</text>
+<text x="728" y="76.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">3 bytes, again and again</text>
+<text x="132" y="135.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The PC looks for a driver.</text>
+<text x="132" y="135.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">The PC looks for a driver.</text>
+<text x="430" y="135.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The PC checks the grammar.</text>
+<text x="430" y="135.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">The PC checks the grammar.</text>
+<text x="728" y="135.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The PC cuts and believes.</text>
+<text x="728" y="135.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">The PC cuts and believes.</text>
+<text x="430" y="163.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">A fault here is loud.</text>
+<text x="430" y="163.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">A fault here is loud.</text>
+<text x="728" y="163.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">A fault here is silent.</text>
+<text x="728" y="163.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">A fault here is silent.</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 96" width="860" height="96" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Five boxes with arrows between them: the thumb gives a place, the track 0 to 3.3 volts, the chip 0 to 1,023, the program minus 1 to 1, the game a move.</title>
+<rect x="6" y="9" width="148.8" height="78" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<line x1="158.8" y1="48" x2="167.56" y2="48" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M177.8 48L166.11 42.78L166.11 53.22Z" fill="#eef2f7" stroke="none"/>
+<rect x="180.8" y="9" width="148.8" height="78" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<line x1="333.6" y1="48" x2="342.36" y2="48" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M352.6 48L340.91 42.78L340.91 53.22Z" fill="#eef2f7" stroke="none"/>
+<rect x="355.6" y="9" width="148.8" height="78" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<line x1="508.4" y1="48" x2="517.16" y2="48" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M527.4 48L515.71 42.78L515.71 53.22Z" fill="#eef2f7" stroke="none"/>
+<rect x="530.4" y="9" width="148.8" height="78" rx="10" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="683.2" y1="48" x2="691.96" y2="48" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M702.2 48L690.51 42.78L690.51 53.22Z" fill="#eef2f7" stroke="none"/>
+<rect x="705.2" y="9" width="148.8" height="78" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<text x="80.4" y="41.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Thumb</text>
+<text x="80.4" y="69.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">a place</text>
+<text x="255.2" y="41.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Track</text>
+<text x="255.2" y="69.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">0 to 3.3 volts</text>
+<text x="430" y="41.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Chip</text>
+<text x="430" y="69.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">0 to 1,023</text>
+<text x="604.8" y="41.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Program</text>
+<text x="604.8" y="69.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">−1 to 1</text>
+<text x="779.6" y="41.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Game</text>
+<text x="779.6" y="69.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">a move</text>
+</svg>

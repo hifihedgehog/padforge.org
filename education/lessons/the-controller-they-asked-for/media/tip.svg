@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 262" width="860" height="262" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Two switches from the side. On the left a finger presses in the middle. The top goes down level and squeezes all the foam. On the right a finger presses near the edge. The top tips, and the gap closes at that side first, with less push.</title>
+<rect x="40" y="196" width="330" height="14" rx="3" fill="#121925" stroke="#5b687c" stroke-width="2"/>
+<rect x="99.4" y="166" width="211.2" height="30" rx="2" fill="#121925" stroke="#5b687c" stroke-width="2"/>
+<line x1="99.4" y1="163" x2="310.6" y2="163" stroke="#eef2f7" stroke-width="5" stroke-linecap="round"/>
+<rect x="46" y="158" width="30" height="38" rx="4" fill="#17303f" stroke="#7cc7ea" stroke-width="2.5"/>
+<rect x="334" y="158" width="30" height="38" rx="4" fill="#17303f" stroke="#7cc7ea" stroke-width="2.5"/>
+<path d="M40 158L370 158L370 144L40 144Z" fill="#121925" stroke="#5b687c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="99.4" y1="159" x2="310.6" y2="159" stroke="#ff6b2c" stroke-width="5" stroke-linecap="round"/>
+<line x1="205" y1="58" x2="205" y2="124.56" stroke="#ff6b2c" stroke-width="5.5" stroke-linecap="butt"/>
+<path d="M205 140L212.87 122.38L197.13 122.38Z" fill="#ff6b2c" stroke="none"/>
+<rect x="490" y="196" width="330" height="14" rx="3" fill="#121925" stroke="#5b687c" stroke-width="2"/>
+<rect x="549.4" y="166" width="211.2" height="30" rx="2" fill="#121925" stroke="#5b687c" stroke-width="2"/>
+<line x1="549.4" y1="163" x2="760.6" y2="163" stroke="#eef2f7" stroke-width="5" stroke-linecap="round"/>
+<rect x="496" y="128" width="30" height="68" rx="4" fill="#17303f" stroke="#7cc7ea" stroke-width="2.5"/>
+<rect x="784" y="166" width="30" height="30" rx="4" fill="#17303f" stroke="#7cc7ea" stroke-width="2.5"/>
+<path d="M490 125.23L820 168.77L820 154.77L490 111.23Z" fill="#121925" stroke="#5b687c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="549.4" y1="134.07" x2="760.6" y2="161.93" stroke="#ff6b2c" stroke-width="5" stroke-linecap="round"/>
+<line x1="793.6" y1="58" x2="793.6" y2="131.85" stroke="#ff6b2c" stroke-width="5.5" stroke-linecap="butt"/>
+<path d="M793.6 147.29L801.47 129.66L785.73 129.66Z" fill="#ff6b2c" stroke="none"/>
+<text x="205" y="47.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">in the middle</text>
+<text x="205" y="47.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">in the middle</text>
+<text x="205" y="245.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">All the foam gives way.</text>
+<text x="205" y="245.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">All the foam gives way.</text>
+<text x="763.6" y="47.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">at the edge</text>
+<text x="763.6" y="47.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">at the edge</text>
+<text x="655" y="245.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The top tips. Less push is enough.</text>
+<text x="655" y="245.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">The top tips. Less push is enough.</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 372" width="860" height="372" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A house with the number 47, whose address is 10.42.0.47. It has three doors: 22 for SSH, 80 for Redirect and 8088 for PadForge. A fourth place, 9000, is only outlined, and nobody is there. A PC stands at the left, and an arrow leads from it along the street to door 8088.</title>
+<line x1="4" y1="338" x2="856" y2="338" stroke="#5b687c" stroke-width="2" stroke-linecap="round"/>
+<rect x="410" y="130" width="426" height="208" rx="0" fill="#121925" stroke="#eef2f7" stroke-width="3"/>
+<path d="M390 132L623 12L856 132" fill="none" stroke="#eef2f7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="390" y1="132" x2="856" y2="132" stroke="#eef2f7" stroke-width="3" stroke-linecap="round"/>
+<rect x="583" y="62" width="80" height="50" rx="8" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<rect x="422" y="208" width="93" height="128" rx="6" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<circle cx="501" cy="276" r="6" fill="#0a0e15"/>
+<circle cx="501" cy="276" r="4" fill="#eef2f7" stroke="#eef2f7" stroke-width="2.5"/>
+<rect x="525" y="208" width="93" height="128" rx="6" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<circle cx="604" cy="276" r="6" fill="#0a0e15"/>
+<circle cx="604" cy="276" r="4" fill="#eef2f7" stroke="#eef2f7" stroke-width="2.5"/>
+<rect x="628" y="208" width="93" height="128" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<circle cx="707" cy="276" r="6" fill="#0a0e15"/>
+<circle cx="707" cy="276" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="731" y="208" width="93" height="128" rx="6" fill="#0a0e15" stroke="#5b687c" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="20" y="192" width="150" height="96" rx="8" fill="#0a0e15" stroke="#eef2f7" stroke-width="3"/>
+<line x1="95" y1="290" x2="95" y2="314" stroke="#eef2f7" stroke-width="3" stroke-linecap="round"/>
+<line x1="60" y1="314" x2="130" y2="314" stroke="#eef2f7" stroke-width="3" stroke-linecap="round"/>
+<line x1="354" y1="87" x2="565.76" y2="87" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M576 87L564.31 81.78L564.31 92.22Z" fill="#eef2f7" stroke="none"/>
+<path d="M95 318V358H662.5V340" fill="none" stroke="#ff6b2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="662.5" y1="342" x2="662.5" y2="280.32" stroke="#ff6b2c" stroke-width="4" stroke-linecap="butt"/>
+<path d="M662.5 268L656.22 282.06L668.78 282.06Z" fill="#ff6b2c" stroke="none"/>
+<text x="623" y="98.65" text-anchor="middle" font-size="30" font-weight="700" xml:space="preserve" fill="#eef2f7">47</text>
+<text font-family="Consolas, Menlo, monospace" x="623" y="163.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">10.42.0.47</text>
+<text x="468.5" y="197.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">SSH</text>
+<text x="468.5" y="255.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">22</text>
+<text x="571.5" y="197.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Redirect</text>
+<text x="571.5" y="255.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#eef2f7">80</text>
+<text x="674.5" y="197.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">PadForge</text>
+<text x="674.5" y="255.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#ff6b2c">8088</text>
+<text x="777.5" y="197.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">nobody</text>
+<text x="777.5" y="255.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#a9b4c4">9000</text>
+<text x="95" y="247.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Your PC</text>
+<text x="344" y="94.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The address finds the house.</text>
+<text x="344" y="94.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">The address finds the house.</text>
+<text x="276" y="323.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The port finds the door.</text>
+<text x="276" y="323.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The port finds the door.</text>
+</svg>

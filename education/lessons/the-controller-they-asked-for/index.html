@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Controller They Asked For | PadForge Education</title>
+<meta name="description" content="Cardboard, foil and foam make a controller for one player. Build it three times, test it each time, and show why it fits. A free project for grades 6-12: plan, slides, student packet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/the-controller-they-asked-for/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/the-controller-they-asked-for/">
+<meta property="og:title" content="The Controller They Asked For">
+<meta property="og:description" content="Cardboard, foil and foam make a controller for one player. Build it three times, test it each time, and show why it fits. A free project for grades 6-12: plan, slides, student packet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/the-controller-they-asked-for/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A wooden board with a lever that has a tennis ball on its top and two very large round buttons, one orange and one white. A pinned note says: bigger, please">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "The Controller They Asked For",
+ "description": "Cardboard, foil and foam make a controller for one player. Build it three times, test it each time, and show why it fits.",
+ "url": "https://padforge.org/education/lessons/the-controller-they-asked-for/",
+ "image": "https://padforge.org/education/lessons/the-controller-they-asked-for/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Project",
+ "educationalLevel": "Grades 6-12",
+ "about": [
+  "Engineering",
+  "Technology",
+  "Science"
+ ],
+ "timeRequired": "PT360M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/embedded/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/embedded/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/embedded/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A wooden board with a lever that has a tennis ball on its top and two very large round buttons, one orange and one white. A pinned note says: bigger, please" fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/embedded/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">The Controller They Asked For</h1>
+    <div class="ls-go">
+      <p class="t-lede">Cardboard, foil and foam make a controller for one player. Build it three times, test it each time, and show why it fits.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/access/#do=test&amp;layout=auto_x_y.t_x_0_y.l&amp;B=auto_x_y.t_x_0_y.l">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="B13-the-controller-they-asked-for.zip" data-files="B13-the-controller-they-asked-for-slides.pptx B13-the-controller-they-asked-for-slides.pdf B13-the-controller-they-asked-for-project-plan.docx B13-the-controller-they-asked-for-project-plan.pdf B13-the-controller-they-asked-for-project-packet.docx B13-the-controller-they-asked-for-project-packet.pdf B13-the-controller-they-asked-for-answer-keys.docx B13-the-controller-they-asked-for-answer-keys.pdf B13-the-controller-they-asked-for-home-guide.docx B13-the-controller-they-asked-for-home-guide.pdf">Get everything<span class="ls-size">1.7 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>6-12</dd></div>
+    <div><dt>Subject</dt><dd>Engineering, Technology, Science</dd></div>
+    <div><dt>Time</dt><dd>8 periods of 45 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One Raspberry Pi with PadForge Embedded for each team of three or four (4 Model B, 400, 5, 500 or 500+), and a computer with a browser for each</li><li>A kitchen scale for every two teams, or a roll of 40 nickels for each. A roll costs two dollars, and you get them back.</li><li>One tennis ball for the class</li><li>The project packet, one for each team, and its last page for each student</li></ul></dd></div>
+    <div class="ls-need"><dt>One team needs</dt><dd><ul><li>Six jumper wires, female to male, about <span class="nb">20 centimeters</span> long</li><li>Three meters of cardboard strip, <span class="nb">12 centimeters</span> wide</li><li>Kitchen foil, tape, scissors, a ruler and a marker</li><li>Something that holds the switch open. That is soft foam or sponge, rubber bands about <span class="nb">9 centimeters</span> long, felt, or paper to fold.</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>A card tells each team what one player says about pressing buttons. The team turns that into targets, builds two large switches from cardboard, foil and foam, and wires them to a Raspberry Pi that is a game controller for the PC. It tests every version with a scale, a count of presses and a course of one minute, changes one thing, and tests the old version against the new one. On the last day each student says which version the player should get, and why.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="B13-the-controller-they-asked-for-slides.pptx" download aria-label="Slides, PowerPoint, 0.2 MB">PowerPoint<span>0.2 MB</span></a><a href="B13-the-controller-they-asked-for-slides.pdf" download aria-label="Slides, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Project plan</strong><span>Day by day</span></p>
+      <p class="ls-gets"><a href="B13-the-controller-they-asked-for-project-plan.docx" download aria-label="Project plan, Word, 0.2 MB">Word<span>0.2 MB</span></a><a href="B13-the-controller-they-asked-for-project-plan.pdf" download aria-label="Project plan, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>One for each team</span></p>
+      <p class="ls-gets"><a href="B13-the-controller-they-asked-for-project-packet.docx" download aria-label="Project packet, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="B13-the-controller-they-asked-for-project-packet.pdf" download aria-label="Project packet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="B13-the-controller-they-asked-for-answer-keys.docx" download aria-label="Answer keys, Word, 74 KB">Word<span>74 KB</span></a><a href="B13-the-controller-they-asked-for-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="B13-the-controller-they-asked-for-home-guide.docx" download aria-label="Home guide, Word, 41 KB">Word<span>41 KB</span></a><a href="B13-the-controller-they-asked-for-home-guide.pdf" download aria-label="Home guide, PDF, 93 KB">PDF<span>93 KB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="B13-the-controller-they-asked-for-project-packet.docx" download aria-label="Project packet, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="B13-the-controller-they-asked-for-project-packet.pdf" download aria-label="Project packet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="B13-the-controller-they-asked-for-answer-keys.docx" download aria-label="Answer keys, Word, 74 KB">Word<span>74 KB</span></a><a href="B13-the-controller-they-asked-for-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="B13-the-controller-they-asked-for-home.zip" data-files="B13-the-controller-they-asked-for-project-packet.docx B13-the-controller-they-asked-for-project-packet.pdf B13-the-controller-they-asked-for-answer-keys.docx B13-the-controller-they-asked-for-answer-keys.pdf B13-the-controller-they-asked-for-home-guide.docx B13-the-controller-they-asked-for-home-guide.pdf" aria-label="Everything for home, ZIP, 0.7 MB">ZIP<span>0.7 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: The Controller They Asked For"><img src="media/slide-01.webp" width="560" height="315" alt="The Controller They Asked For A wooden board with a lever that has a tennis ball on its top and two very large round buttons, one orange and one white. A pinned note says: bigger, please. Cardboard, foil and foam make a controller for one player. Build it three times, test it each time, and show why it fits." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: Who would want a button that is hard to press?"><img src="media/slide-02.webp" width="560" height="315" alt="Who would want a button that is hard to press? One switch closes under 4 nickels. Another one needs 89." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: Five switches that players buy"><img src="media/slide-03.webp" width="560" height="315" alt="Five switches that players buy Five stacks of nickels, one for each of five switches that players buy. The switches close under 20, 66, 110, 205 and 443 grams. That is 4, 13, 22, 41 and 89 nickels. An occupational therapist measured them on a kitchen scale. A nickel weighs 5 grams." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: Player 6"><img src="media/slide-04.webp" width="560" height="315" alt="Player 6 My hand shakes on its way down. It brushes things I don’t mean. I want a press only when I mean it. Which of the five switches would you try first?" loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: One sandwich, many spacers"><img src="media/slide-05.webp" width="560" height="315" alt="One sandwich, many spacers One switch from the side. Two plates of cardboard lie one over the other. A spacer at the corners, here foam, holds the top up. Each plate has foil on the side that faces the other one. The lower foil lies on a landing of cardboard, so that only one nickel fits into the gap. One nickel fits into the gap. Two don’t." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: Two switches, three wires"><img src="media/slide-06.webp" width="560" height="315" alt="Two switches, three wires The circuit of two switches. Inside the Raspberry Pi, 3.3 volts go through one resistor to GPIO 17, which is pin 11, and through another one to GPIO 27, which is pin 13. Pin 9 is ground. The wire 1X leads from pin 11 to the top foil of switch X, the wire 1Y from pin 13 to the top foil of switch Y. The two bottom foils are joined, and the wire 1 ground leads from them to pin 9. Each switch has a pin of its own. Both share one way to ground." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: Build X and Y"><img src="media/slide-07.webp" width="560" height="315" alt="Build X and Y Half of the team builds X. The other half builds Y. Keep the foil smooth. Metal touches foil, tape goes on top. Join the two lower tongues with foil. Tape on 1 ground, 1X, 1Y. Press Enter. Then press each switch 20 times, slowly. Not 20? Open the switch like a book and look." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: Five checks for every version"><img src="media/slide-08.webp" width="560" height="315" alt="Five checks for every version Count: 20 slow presses are 20. Push: three times in the middle, three times at the edge. Your player’s own check. The course: one warm-up, then three runs. The tester’s own words. QR code that opens padforge.org/education/labs/access/#do=test&amp;layout=auto_x_y.t_x_0_y.l&amp;B=auto_x_y.t_x_0_y.l. padforge.org/education. /labs/access/#do=test. &amp;layout=auto_x_y.t_x_0_y.l. &amp;B=auto_x_y.t_x_0_y.l." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: What could you change?"><img src="media/slide-09.webp" width="560" height="315" alt="What could you change? You want, Try one of these. More push, or less, More or less foam, more or fewer rubber bands. An edge that needs more push, A smaller landing, so that the top tips less. No press by accident, A frame around the switch, as high as its top. A switch that is easy to hit, A larger top. A switch that stays put, A rubber mat or a damp cloth under it. X and Y that nobody mixes up, Felt on one of them, more room, or a wall." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: Old, new, new, old"><img src="media/slide-10.webp" width="560" height="315" alt="Old, new, new, old Four runs in a row: the old version, the new one, the new one again and the old one. The tester gets better from run to run. The old version has the first and the last place, the new one the two in the middle, so both get the same amount of practice. Numbers from last week don’t count. Both versions play today." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: Version 2 or version 3?"><img src="media/slide-11.webp" width="560" height="315" alt="Version 2 or version 3? For player 6, Target, Version 2, Version 3. Push in the middle, 120 to 250 g, 148 g, yes, 296 g, no. Push at the edge, 100 g or more, 89 g, no, 178 g, yes. Ball rolls over it, 1 of 20 or none, 0, yes, 0, yes. Presses too many, 2 or fewer, 0.5, yes, 0, yes. The tester, , I press when I mean it., I had to lean on it." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: Before you go"><img src="media/slide-12.webp" width="560" height="315" alt="Before you go Your controller is finished. What would you ask your player first?" loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Credits"><img src="media/slide-13.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/embedded/education. Raspberry Pi is a trademark of Raspberry Pi Ltd. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: The push of switches in the middle and at the edge, and what too much or too little of it does: Ace Centre, 2025, measured by an occupational therapist. Sizes of switches: AbleNet, Switch Selection Guide. The cards follow stories of players that others have published. The words are ours and quote nobody. SpecialEffect, a charity in the United Kingdom, writes about larger buttons for hands that press the wrong one and a low stick for an arm that shakes for player 6, very light buttons and two setups for fingers that tire for player 7, three foot switches on a tray and foot switches with large sticks for player 8, and a controller for one hand for player 10. Player 9 follows an article on games for people with low vision in All About Vision. Acting out a disability, two experiments: Nario-Redmond and others, 2017. A review of 12 studies: Ma and Mak, 2022. Two builds of such a switch, one with rubber bands and one with foam: Makey Makey, stomp switch and Instructables, pressure switch. A nickel weighs 5 grams by law: 31 U.S.C. 5112. A tennis ball weighs 56.0 to 59.4 grams: ITF, ball approval tests. First-year engineers do a project like this one: University of Michigan, Engineering 100." loading="lazy"></a></li>
+  </ol>
+</section>
+
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Project plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-whose-hand-is-it">Day 1: Whose hand is it?<span>45 min</span></a></li>
+      <li><a href="#p-day-2-what-holds-it-open">Day 2: What holds it open?<span>45 min</span></a></li>
+      <li><a href="#p-day-3-build-version-1">Day 3: Build version 1<span>45 min</span></a></li>
+      <li><a href="#p-day-4-test-version-1">Day 4: Test version 1<span>45 min</span></a></li>
+      <li><a href="#p-day-5-build-version-2">Day 5: Build version 2<span>45 min</span></a></li>
+      <li><a href="#p-day-6-old-against-new">Day 6: Old against new<span>45 min</span></a></li>
+      <li><a href="#p-day-7-version-3">Day 7: Version 3<span>45 min</span></a></li>
+      <li><a href="#p-day-8-show-and-decide">Day 8: Show and decide<span>45 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-with-one-raspberry-pi">With one Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-without-a-raspberry-pi">Without a Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-getting-the-raspberry-pi-ready">Getting the Raspberry Pi ready</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Turn what a player says into targets that can be measured.</li><li>Draw the circuit of two switches and build a controller from it.</li><li>Test two versions in a fair way and change one thing at a time.</li><li>Choose a version and defend it with measurements and a tester’s words.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Get each Raspberry Pi ready and put its six wires on. The steps and the picture are at the end of the plan.</li><li>Cut large boxes into strips, <span class="nb">12 centimeters</span> wide. A box of 45 by 45 by <span class="nb">40 centimeters</span> gives enough for three teams.</li><li>Build one switch yourself, with four pieces of foam, and play the course with it once. It is the class’s switch for <span class="nb">player 6,</span> and you will know where building goes wrong.</li><li>Put the link to the course where every team finds it. The lab’s button on this project’s page has it.</li><li>Ask whether anybody is allergic to latex. Rubber bands can contain it. Latex-free bands or foam do the same job.</li><li>Decide which two teams test for each other from <span class="nb">Day 4</span> on.</li><li>Print the packet, and its last page once for each student.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>push</dt><dd>The weight that closes a switch, in grams.</dd></div><div><dt>spacer</dt><dd>What keeps two pieces of foil apart and lifts the top up again.</dd></div><div><dt>target</dt><dd>A number that tells when a design is good enough.</dd></div><div><dt>version</dt><dd>One state of a design that has been built and tested.</dd></div><div><dt>ground</dt><dd>The side of a circuit that counts as 0 volts. All switches can share it.</dd></div><div><dt>tester</dt><dd>Somebody who tries a design and says how it went.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>Every switch has a push, the weight that closes it. An occupational therapist put switches that players use on a kitchen scale and pressed until each one closed.</p><div class="scroll wide" tabindex="0" role="region" aria-label="Table"><table style="--n:4"><thead><tr><th scope="col">A switch that players buy</th><th scope="col">Pressed in the middle</th><th scope="col">In nickels</th><th scope="col">Pressed at the edge</th></tr></thead><tbody><tr><td>A small, very light one</td><td><span class="nb">20 g</span></td><td>4</td><td>no number given</td></tr><tr><td>A round one, <span class="nb">6.4 cm</span> wide</td><td><span class="nb">66 g</span></td><td>13</td><td><span class="nb">28 g</span></td></tr><tr><td>Another one of the same size</td><td><span class="nb">110 g</span></td><td>22</td><td><span class="nb">57 g</span></td></tr><tr><td>The hardest of all</td><td><span class="nb">443 g</span></td><td>89</td><td><span class="nb">296 g</span></td></tr></tbody></table></div><p>A light push is easy for a tired finger. A heavy one forgives a hand that shakes. Neither is better until you know whose hand it is. Teams find that out with a card, some cardboard, foil, and whatever they put between two pieces of foil to hold them apart. More foam needs more push, so they can choose the push that their player asks for. A Raspberry Pi with PadForge Embedded turns two such switches into X and Y of a game controller on <span class="nb">the PC.</span></p><p>Each team builds three versions, with one change from one to the next. Each new version plays against the older one on the same day, with the same tester. A design is finished when the numbers and the person both say so.</p><p>Nobody in this project acts out a disability, because studies of such exercises found that they do not reliably help and can do harm (Nario-Redmond 2017, Ma and Mak 2022). The five cards follow published stories of players instead. They are <span class="nb">players 6</span> to 10. <span class="nb">Players 1</span> to 5 belong to the project “Controls for Everyone”, where teams change what a control does. Here they build the control. A class can do either one first.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">You teach</th><th scope="col">Use</th></tr></thead><tbody><tr><td><span class="nb">Grades 6</span> <span class="nb">to 8</span></td><td>You put the six wires on each Raspberry Pi. Teams round their means to whole grams.</td></tr><tr><td><span class="nb">Grades 9</span> <span class="nb">to 12</span></td><td>Students put the wires on after the picture, with the USB-C cable pulled out. They give each push in newtons too, and predict the push at the edge as in the stretch task.</td></tr></tbody></table></div><p>The lesson “A Button Made of Foil” explains the switch, the pin and why a press is a 0. A class that hasn’t done it needs its first day before this project.</p>
+    </section>
+    <section id="p-day-1-whose-hand-is-it" aria-labelledby="p-day-1-whose-hand-is-it-h">
+      <h3 id="p-day-1-whose-hand-is-it-h">Day 1: Whose hand is it? <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a player, its targets and a bet, and you sign <span class="nb">tasks 1</span> <span class="nb">and 2.</span></p><h3><span>Who wants the hard one?</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 2.</span></p><div class="say loud"><b>Ask</b><p>One switch closes under 4 nickels. Another one needs 89. Players buy both. Who would want the hard one?</p></div><div class="say"><b>Expect</b><p>“Nobody” comes first. Then somebody thinks of a hand that presses by accident.</p></div><p>Write the answers on the board and leave them there until <span class="nb">Day 8.</span></p><h3><span>Feel the push</span> <span class="min">10 minutes</span></h3><p>Show <span class="nb">slide 3.</span> Everybody presses a kitchen scale with one finger until it shows 20, then 110, then <span class="nb">440 grams.</span> Without a scale, lay 4 nickels on one fingertip, then a stack of 22, then two full rolls and nine more.</p><div class="say loud"><b>Ask</b><p>Which one could you press twelve times in a row? Which one would you never press by accident?</p></div><div class="say"><b>Expect</b><p>The light one is easy twelve times. The hard one never closes by accident.</p></div><div class="say loud"><b>Say</b><p>Both are good for somebody. So we have to know the hand.</p></div><h3><span>Whose words count</span> <span class="min">3 minutes</span></h3><p>Read this aloud.</p><div class="say loud"><b>Say</b><p>We don’t act out how a player lives. Ten minutes of that say nothing about somebody who has played that way for years. We read what the player says, and we take it seriously.</p></div><h3><span>Pick a player</span> <span class="min">9 minutes</span></h3><p>Show <span class="nb">slide 4.</span> <span class="nb">Player 6</span> is the example that the whole class shares. Each team picks one of <span class="nb">players 7</span> to 10 and does <span class="nb">task 1.</span> Two teams may pick the same one, and on <span class="nb">Day 8</span> they see two answers to one question. A team that did “Controls for Everyone” may keep its <span class="nb">player 1</span> or 4 there, and borrows the check that fits best.</p><div class="say"><b>Look for</b><p>A guess about what the player “has”. No card says that, and the design doesn’t need it.</p></div><h3><span>Set targets</span> <span class="min">11 minutes</span></h3><p>Write the first target together, for <span class="nb">player 6.</span> Then teams do <span class="nb">task 2.</span></p><div class="say loud"><b>Ask</b><p>“Easy to press” is not a target yet. What would the scale show?</p></div><div class="say"><b>Expect</b><p>A number of grams, and whether more or less than that is fine.</p></div><div class="say loud"><b>Say</b><p>Your targets may change until the first test on <span class="nb">Day 4.</span> After that they stand. Nobody moves a target after seeing a number.</p></div><h3><span>The bet</span> <span class="min">4 minutes</span></h3><div class="say loud"><b>Ask</b><p>You will build three versions. Which one will be the best, the first, the second or the third?</p></div><p>Each team writes its bet at the end of <span class="nb">task 2.</span> Count hands and write the three numbers on the board. They stay there until <span class="nb">Day 8.</span></p>
+    </section>
+    <section id="p-day-2-what-holds-it-open" aria-labelledby="p-day-2-what-holds-it-open-h">
+      <h3 id="p-day-2-what-holds-it-open-h">Day 2: What holds it open? <span class="min">45 minutes</span></h3>
+      <p>At the end of this day the board has a table of spacers, and each team has a circuit in <span class="nb">task 4.</span></p><h3><span>One sandwich, many spacers</span> <span class="min">25 minutes</span></h3><p>Show <span class="nb">slide 5</span> and leave it up. All teams build the same switch, and each one holds it open with something else.</p><div class="scroll"><table style="--n:3"><thead><tr><th scope="col">Team</th><th scope="col">Spacer</th><th scope="col">How it goes in</th></tr></thead><tbody><tr><td>1</td><td>soft foam</td><td>four pieces of 1 by <span class="nb">1 cm,</span> one at each corner</td></tr><tr><td>2</td><td>soft foam</td><td>four pieces of 2 by <span class="nb">1 cm</span></td></tr><tr><td>3</td><td>soft foam</td><td>four pieces of 2 by <span class="nb">2 cm</span></td></tr><tr><td>4</td><td>rubber bands</td><td>two around the bottom plate, over the foil</td></tr><tr><td>5</td><td>rubber bands</td><td>four, evenly spread</td></tr><tr><td>6</td><td>rubber bands</td><td>six, evenly spread</td></tr><tr><td>7</td><td>felt</td><td>two strips of 2 by <span class="nb">12 cm,</span> along two sides</td></tr><tr><td>8</td><td>paper</td><td>four strips folded like an accordion, one at each corner</td></tr></tbody></table></div><p>With fewer teams, keep the three with foam, because they make a series. Foam about <span class="nb">1 centimeter</span> thick is right, from a makeup sponge, a package or the soft side of a dish sponge. A sponge that is hard when it is dry doesn’t work.</p><p>Each team does <span class="nb">task 3.</span> The wires “1 ground” and “1X” go on the switch, and a star behind 1X in the window of <code>controller.py</code> means that it is closed. Then the team writes its line on the board: spacer, middle, edge, and whether the top comes up again.</p><div class="say"><b>Look for</b><p>A gap that is too high. When two nickels fit between the foils, the lower foil needs a landing of cardboard.</p></div><div class="say"><b>Look for</b><p>A star that never goes out. The foils touch at an edge, or their tongues do.</p></div><h3><span>What sets the push?</span> <span class="min">6 minutes</span></h3><div class="say loud"><b>Ask</b><p>What do the three teams with foam tell us?</p></div><div class="say"><b>Expect</b><p>More foam needs more push. Twice the foam needs about twice the push, because every piece pushes back as hard as the others.</p></div><div class="say loud"><b>Ask</b><p>Why is the edge lighter than the middle?</p></div><div class="say"><b>Expect</b><p>At the edge the top tips, like a small table when somebody leans on its side. One side closes first.</p></div><figure><div class="scroll broad"><img src="media/tip.svg" width="600" height="183" alt="Two switches from the side. On the left a finger presses in the middle. The top goes down level and squeezes all the foam. On the right a finger presses near the edge. The top tips, and the gap closes at that side first, with less push." loading="lazy"></div><figcaption>In the middle all the foam has to give way. At the edge the top tips.</figcaption></figure><p>Bought switches do it too. In the therapist’s list they closed at the edge under 42 to <span class="nb">67 percent</span> of the push in the middle.</p><h3><span>The circuit on paper</span> <span class="min">9 minutes</span></h3><p>Teams do <span class="nb">task 4.</span> Show <span class="nb">slide 6</span> after they have tried.</p><div class="say loud"><b>Ask</b><p>Two switches have four pieces of foil. Why are three wires enough?</p></div><div class="say"><b>Expect</b><p>Each switch needs a pin of its own. The way to ground can be the same for both.</p></div><h3><span>Before you go</span> <span class="min">3 minutes</span></h3><p>Each team says which spacer from the board it would start with, and which words on its card are the reason. The drawing in <span class="nb">task 5</span> can begin at home.</p>
+    </section>
+    <section id="p-day-3-build-version-1" aria-labelledby="p-day-3-build-version-1-h">
+      <h3 id="p-day-3-build-version-1-h">Day 3: Build version 1 <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a drawing, two switches on the first set of wires, and a count of 20 out of 20. You sign <span class="nb">tasks 3</span> <span class="nb">to 5.</span></p><h3><span>Draw it</span> <span class="min">7 minutes</span></h3><p>Teams finish <span class="nb">task 5.</span> A drawing is done when another team could build from it.</p><div class="say loud"><b>Ask</b><p>What do I still have to ask you before I can build this?</p></div><div class="say"><b>Expect</b><p>A size, the spacer, or the place where the wires leave.</p></div><h3><span>Build X <span class="nb">and Y</span></span> <span class="min">21 minutes</span></h3><p>Show <span class="nb">slide 7.</span> One half of the team builds X and the other half builds Y, from the same drawing. The switch from <span class="nb">Day 2</span> may become one of them.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">What you see</th><th scope="col">Where to look</th></tr></thead><tbody><tr><td>No star at all</td><td>Tape lies between the wire and the foil. The gap is too high.</td></tr><tr><td>The star stays on</td><td>The foils or their tongues touch. The top is too heavy for the spacer.</td></tr><tr><td>One press counts twice</td><td>A wire is loose, or the foil has creases.</td></tr><tr><td>X moves the number <span class="nb">of Y</span></td><td>Two wires are swapped, or the two top foils touch.</td></tr></tbody></table></div><h3><span>On the wires</span> <span class="min">5 minutes</span></h3><p>Teams join the two lower tongues with a strip of foil, and tape the free ends of the first set to the tongues, after their drawing in <span class="nb">task 4.</span> For a foot under the table these wires are too short. Twist <span class="nb">1.5 meters</span> of thin insulated wire onto each free end, tape the joint, and tape the wire to the floor, so that nobody trips over it.</p><h3><span>Twenty presses</span> <span class="min">7 minutes</span></h3><p>Teams press Enter, so that the count starts at 0, and press each switch <span class="nb">20 times,</span> slowly.</p><div class="say loud"><b>Say</b><p>Twenty means twenty. A switch that says 19 or 23 isn’t done yet, however good it looks.</p></div><h3><span>Clear up</span> <span class="min">3 minutes</span></h3><p>Every switch gets the team’s name and a “1”.</p>
+    </section>
+    <section id="p-day-4-test-version-1" aria-labelledby="p-day-4-test-version-1-h">
+      <h3 id="p-day-4-test-version-1-h">Day 4: Test version 1 <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a number for every target, a tester’s words, and one change planned. You sign <span class="nb">task 6.</span></p><h3><span>A fair test</span> <span class="min">5 minutes</span></h3><p>Show <span class="nb">slide 8.</span> Tape your own switch to “2 ground” and “2X” of any team’s Raspberry Pi. The second set is free until <span class="nb">Day 5.</span> Roll the tennis ball over the switch ten times and read the count of 2X. It is the check for <span class="nb">player 6,</span> and the class sees how a check gives a number.</p><p>A tester comes from another team and stays with the same controller until <span class="nb">Day 7.</span> Nobody tests their own design, and one person compares all versions. The others have jobs: read the scale, count, or write.</p><div class="say loud"><b>Say</b><p>Testers, the switch is on trial, not you. You use a finger, a fist or a foot because the switch is made for it. You play nobody.</p></div><h3><span>The test</span> <span class="min">25 minutes</span></h3><p>Teams do <span class="nb">task 6:</span> the count, the push, their player’s own check, one warm-up and three runs of the course, and the tester’s words.</p><div class="say loud"><b>Say</b><p>The light steers by itself. X hops, and Y lights the lantern. X taps twelve times at the door, and a long press of Y is the pause. Nothing chases you.</p></div><div class="say"><b>Look for</b><p>“Good” as the tester’s words. Ask for the sentence that the tester said.</p></div><p>A clean run has 23 presses. Every press above that is one too many. It comes from a contact that trembled, from a brush, or from a press in vain.</p><h3><span>One change</span> <span class="min">11 minutes</span></h3><p>Each team says what it wants to be better. Then show <span class="nb">slide 9,</span> and teams write the line for <span class="nb">version 2</span> in <span class="nb">task 7.</span></p><div class="say loud"><b>Ask</b><p>You change the foam and the size, and it gets better. What did you learn?</p></div><div class="say"><b>Expect</b><p>That one of the two helped. Nobody knows which.</p></div><div class="say"><b>Look for</b><p>A change that comes from taste. Ask for the number or for the tester’s words behind it.</p></div><h3><span>Clear up</span> <span class="min">2 minutes</span></h3><p><span class="nb">Version 1</span> goes into the box as it is.</p>
+    </section>
+    <section id="p-day-5-build-version-2" aria-labelledby="p-day-5-build-version-2-h">
+      <h3 id="p-day-5-build-version-2-h">Day 5: Build version 2 <span class="min">45 minutes</span></h3>
+      <p>At the end of this day <span class="nb">version 2</span> is on the second set of wires and counts 20 out of 20. <span class="nb">Version 1</span> is as it was.</p><h3><span>Say it in one sentence</span> <span class="min">5 minutes</span></h3><p>Each team reads its line to the class: “We change ___, because ___, and we expect ___.”</p><h3><span>Build beside the old one</span> <span class="min">26 minutes</span></h3><p><span class="nb">Version 2</span> gets the wires “2 ground”, “2X” and “2Y”. <span class="nb">Version 1</span> stays whole and keeps its own.</p><div class="say loud"><b>Say</b><p>Don’t repair <span class="nb">version 1.</span> It plays again tomorrow.</p></div><div class="say"><b>Look for</b><p>Teams that improve three things while they are at it. Send them back to their line.</p></div><h3><span>Twenty presses</span> <span class="min">7 minutes</span></h3><p>The same count as on <span class="nb">Day 3,</span> now for 2X <span class="nb">and 2Y.</span></p><h3><span>At another table</span> <span class="min">5 minutes</span></h3><p>Half of each team visits another team, presses its switches, and asks one question. The others stay and answer.</p>
+    </section>
+    <section id="p-day-6-old-against-new" aria-labelledby="p-day-6-old-against-new-h">
+      <h3 id="p-day-6-old-against-new-h">Day 6: Old against new <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has round one of <span class="nb">task 8</span> and a plan for <span class="nb">version 3.</span></p><h3><span>Why the old one plays again</span> <span class="min">5 minutes</span></h3><p>Show <span class="nb">slide 10.</span></p><div class="say loud"><b>Ask</b><p>We have the numbers of <span class="nb">version 1</span> from <span class="nb">Day 4.</span> Why do we test it again?</p></div><div class="say"><b>Expect</b><p>The tester has practiced since then. Old numbers beside new ones make the new version look better than it is.</p></div><h3><span>Old, new, new, old</span> <span class="min">22 minutes</span></h3><p>Teams do round one. Both versions are on the wires, and both press X and Y, so a change of version is a change of place on the table. In the lab, layout A is the older version and layout B the newer one.</p><h3><span>Is that a difference?</span> <span class="min">7 minutes</span></h3><div class="say loud"><b>Ask</b><p>Which numbers of the two versions don’t overlap?</p></div><div class="say loud"><b>Say</b><p>Our rule is simple. If both runs of one version are better than both runs of the other one, we call it a difference. If they overlap, we write “no clear difference”. That is a result, and it earns full points.</p></div><p>The class’s example has both. For <span class="nb">player 6</span> the older version took 28 and 26 presses, and the newer one 23 and 24. That is a difference. The times were 62.7 and <span class="nb">62.8 seconds</span> against 62.7 and 63.1. That is none.</p><h3><span>Plan <span class="nb">version 3</span></span> <span class="min">7 minutes</span></h3><p>Teams write the last line of <span class="nb">task 7.</span> The better version stays whole. The other one may be taken apart now.</p><h3><span>Clear up</span> <span class="min">2 minutes</span></h3><p>The better version goes into the box with a star on it.</p>
+    </section>
+    <section id="p-day-7-version-3" aria-labelledby="p-day-7-version-3-h">
+      <h3 id="p-day-7-version-3-h">Day 7: Version 3 <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has round two of <span class="nb">task 8</span> and a data sheet. You sign <span class="nb">tasks 7</span> <span class="nb">to 9.</span></p><h3><span>Build and finish</span> <span class="min">19 minutes</span></h3><p><span class="nb">Version 3</span> gets the wires that are free. Then it gets a finish: tape over every edge of foil that a hand can reach, rounded corners, and something that shows X <span class="nb">from Y.</span></p><h3><span>Round two</span> <span class="min">17 minutes</span></h3><p>The better one of the first two versions is the old one now. The same tester plays, in the same order: old, new, new, old.</p><h3><span>The data sheet</span> <span class="min">5 minutes</span></h3><p>Teams fill in <span class="nb">task 9</span> for the version they choose.</p><h3><span>Clear up</span> <span class="min">2 minutes</span></h3><p>All versions stay until tomorrow.</p>
+    </section>
+    <section id="p-day-8-show-and-decide" aria-labelledby="p-day-8-show-and-decide-h">
+      <h3 id="p-day-8-show-and-decide-h">Day 8: Show and decide <span class="min">45 minutes</span></h3>
+      <p>At the end of this day everybody has seen all controllers, and each student has written <span class="nb">task 10</span> alone.</p><h3><span>Get ready</span> <span class="min">4 minutes</span></h3><p>Each team puts the version it chose on the table. Its data sheet stands beside it, folded back below the line “Made for”.</p><h3><span>Half show, half walk</span> <span class="min">20 minutes</span></h3><p>Half of the teams show for ten minutes and the others walk. Then they swap. Visitors press the switches, read the data sheet and guess the player.</p><div class="say loud"><b>Ask</b><p>Which player is this for? What tells you?</p></div><div class="say"><b>Look for</b><p>Visitors who guess from the picture on the front. Send them back to the push and the size.</p></div><h3><span>The board and the bet</span> <span class="min">7 minutes</span></h3><p>Each team writes its player and its push on the board, from the lightest to the hardest. Go back to the answers from <span class="nb">Day 1.</span></p><div class="say loud"><b>Ask</b><p>Who wanted the hard one?</p></div><div class="say"><b>Expect</b><p>A hand that brushes things by accident, and a foot.</p></div><p>Then count which version the teams chose, and put the numbers beside the bet.</p><div class="say loud"><b>Ask</b><p>Whose last version is not the best one? What would have happened if the older one had gone into the trash?</p></div><h3><span>Decide alone</span> <span class="min">10 minutes</span></h3><p>Show <span class="nb">slide 11</span> for a minute. In the example two versions meet the same number of targets, and the tester’s words decide. Then each student writes <span class="nb">task 10</span> alone.</p><h3><span>One last question</span> <span class="min">2 minutes</span></h3><p>Show <span class="nb">slide 12.</span> A finished design still has questions, and the player is the one who can answer them.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p><span class="nb">Days 1</span> to 6 are a whole project with two versions. <span class="nb">Tasks 9</span> and 10 become homework, and the line on changes in the rubric asks for one change in place of two.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“Lighter is better.” For whom? Send them back to the card, and to the hard switch that players buy.</li><li>“The newest version is the best.” It may be. The old one, on the same day, tells.</li><li>“We changed three things, and it got better.” Then nobody knows why, and <span class="nb">version 3</span> starts from a guess.</li><li>“Our tester liked it, so our player will.” The tester’s words tell what the switch asks for. The card tells whether the player can give it.</li><li>“Half a second faster is faster.” Compare all runs of both versions first.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English label a switch on the wall with words from the word list and “top”, “bottom”, “gap”, “foil”. Sentence starters: “The player says ___, so we ___.” “Version ___ closes at ___ grams, because ___.”</p><p>Students with an IEP or a 504 plan can get plates that are cut and have their foil on, speak the test record while a partner writes, and hand in <span class="nb">tasks 2,</span> 6 and 10 in place of all ten. Plates can be larger for everybody. A student who uses a switch or a controller of their own can plug it in and play the course with it. Whether they talk about it is their choice, and nobody is asked to speak for other players.</p><p>The course has to be seen. A student who doesn’t see it well can lead the push, the count and the build, where the hands tell most.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>Predict the push at the edge from the push in the middle. Take a stiff top on four equal pieces of foam. Three lengths decide. The finger presses <em>p</em> from the middle. Half the width of the landing is <em>c</em>. The foam sits <em>a</em> from the middle line.</p><p class="formula"><img class="eq" src="media/formula-1-dark.svg" width="201" height="61" alt="The push at the edge is the push in the middle, divided by the sum of 1 and p times c over a squared"></p><p>For the class’s switch, <em>p</em> is 5, <em>c</em> is 4 and <em>a</em> is <span class="nb">5.5 centimeters.</span></p><p class="formula"><img class="eq" src="media/formula-2-dark.svg" width="215" height="56" alt="1 divided by the sum of 1 and 5 times 4 over 5.5 squared is 0.60"></p><p>The edge should close under <span class="nb">60 percent</span> of the push in the middle. A landing <span class="nb">4 centimeters</span> wide makes it <span class="nb">75 percent,</span> so a smaller landing brings the edge closer to the middle. Measure both. Where cardboard bends, the numbers differ, and that is worth a sentence.</p>
+    </section>
+    <section id="p-with-one-raspberry-pi" aria-labelledby="p-with-one-raspberry-pi-h">
+      <h3 id="p-with-one-raspberry-pi-h">With one Raspberry Pi</h3>
+      <p>Make it the test bench at the front, with both sets of wires. Teams build and measure at their tables, where a multimeter that beeps shows when a switch closes. Then two teams at a time come to the bench, one on each set. Each version plays one run of the course in place of two or three.</p>
+    </section>
+    <section id="p-without-a-raspberry-pi" aria-labelledby="p-without-a-raspberry-pi-h">
+      <h3 id="p-without-a-raspberry-pi-h">Without a Raspberry Pi</h3>
+      <p>Cards, targets, building, the push and each player’s own check all work without one. A multimeter that beeps, or a coin cell with a small light, shows when a switch closes. A board that turns a closed contact into a key press can play the course, because the lab takes any key.</p>
+    </section>
+    <section id="p-getting-the-raspberry-pi-ready" aria-labelledby="p-getting-the-raspberry-pi-ready-h">
+      <h3 id="p-getting-the-raspberry-pi-ready-h">Getting the Raspberry Pi ready</h3>
+      <p>The lesson “A Button Made of Foil” has the same steps with a little more help.</p><ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give each Raspberry Pi a name of its own, such as <code>team1</code>, a user name, your Wi-Fi, and turn on SSH.</li><li>Connect the USB-C port to the computer with a cable that carries data, and give it two minutes.</li><li>Open a terminal on the computer. Log in, get the class files and set them up with the lines below. The names <code>pi</code> and <code>team1</code> stand for the ones you chose. No line that <code>check.py</code> prints may start with “NO”.</li><li>Pull the USB-C cable. Put the six wires on as in the picture, tape them down, and give each free end a flag of tape with its name. Plug the cable in again.</li><li>Log in, type <code>cd class</code> and start <code>python3 controller.py</code>. Open <code>http://team1.local</code> in the computer’s browser. The first time, the page shows an access code. Write it on a sticker for the board and click Open Page, because every other browser asks for it. PadForge then says “Team Controller” and “Connected”, and asks what games should see. Click Xbox. That is needed once.</li><li>Touch the free end “1 ground” to “1X”. The count of 1X goes up, and X lights up on PadForge’s page.</li><li>Before each class, log in to each Raspberry Pi again, start <code>controller.py</code> and leave its window open. Teams press only Enter, which sets all counts back <span class="nb">to 0.</span></li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>ssh pi@team1.local</b>
+</span><span><span class="you">$ </span><b>wget https://padforge.org/embedded/education/class.tar.gz</b>
+</span><span><span class="you">$ </span><b>tar xzf class.tar.gz</b>
+</span><span><span class="you">$ </span><b>cd class</b>
+</span><span><span class="you">$ </span><b>sudo sh setup.sh</b>
+</span><span><span class="you">$ </span><b>python3 check.py</b>
+</span></code></pre><p>The picture shows a 4 Model B or a 5 with its USB ports to the right. A 400, 500 or 500+ has its pins at the back, and there you turn the picture upside down. Pin 1 is at the top right then. Pins 1 and 40 are labeled.</p><figure><div class="scroll broad"><img src="media/pins.svg" width="600" height="260" alt="The 40 pins of a Raspberry Pi in two rows, with six wires. The first set is in the lower row: 1 ground on pin 9, 1X on pin 11 and 1Y on pin 13. The second set is in the upper row: 2X on pin 12, 2 ground on pin 14 and 2Y on pin 16. Pins 1, 2, 4 and 17 are crossed out because they carry power. On a 4 Model B and a 5, the USB ports are at the right." loading="lazy"></div><figcaption>Two sets of three wires. No power pin is beside any of them.</figcaption></figure><p>The program prints one line. This one says that 1X, 1Y and 2Y were pressed <span class="nb">20 times</span> each, and 2X <span class="nb">21 times.</span> The star shows that 2X is closed right now.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>python3 controller.py</b>
+</span><span>1X  20     1Y  20     2X  21*    2Y  20
+</span></code></pre><p>The computer and the Raspberry Pi have to be in the same network. Many school networks keep devices apart. A small router without internet does the job. The command <code>scp class.tar.gz pi@team1.local:</code> then brings the class files over from the computer.</p><p>The link to the course sets up everything. To do it by hand, open the lab, choose Layout, and give the actions their controls: Steer, “Steers by itself”. Jump, press X. Lantern, press Y, and turn on “Stays on until pressed again”. Tap fast, press X. Pause, press Y, and turn on “Only after a long press”. Then choose layout B and press “Copy of A”.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 11-18, 300 minutes, about 60 of them on a screen. Counts as Engineering or art.</p>
+    <p class="ls-gets"><a href="B13-the-controller-they-asked-for-home-guide.docx" download aria-label="Home guide, Word, 41 KB">Word<span>41 KB</span></a><a href="B13-the-controller-they-asked-for-home-guide.pdf" download aria-label="Home guide, PDF, 93 KB">PDF<span>93 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child builds a controller with two large switches for one player, tests it with you, and makes it better. It takes five days of an hour each, with two versions in place of three.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One Raspberry Pi with PadForge Embedded, a computer, and six jumper wires, female to male. You put the wires on. The steps are in the project plan under “Getting the Raspberry Pi ready”.</li><li>No Raspberry Pi? A multimeter that beeps shows when a switch closes. Only the course falls away.</li><li>Cardboard, kitchen foil, tape, scissors, a ruler, soft foam or a dish sponge, a few rubber bands, and a kitchen scale. Nickels can stand in for the scale.</li><li>The project packet, printed once. Your child is the whole team, and you are the tester.</li></ul>
+    </section>
+    <section id="h-day-1-whose-hand-is-it" aria-labelledby="h-day-1-whose-hand-is-it-h">
+      <h3 id="h-day-1-whose-hand-is-it-h">Day 1: Whose hand is it? <span class="min">60 minutes</span></h3>
+      <div class="say loud"><b>Ask</b><p>One switch closes under 4 nickels. Another one needs 89. People buy both. Who would want the hard one?</p></div><div class="say"><b>Expect</b><p>“Nobody”, at first. Write it down. On <span class="nb">Day 5</span> you come back to it.</p></div><p>Both of you press the scale to 20, 110 and <span class="nb">440 grams</span> with one finger. Then read the five cards together. Your child picks one of <span class="nb">players 7</span> to 10 and does <span class="nb">tasks 1</span> and 2. If your child writes “easy to press”, ask what the scale would show. Nobody acts out how the player lives. The card is enough.</p>
+    </section>
+    <section id="h-day-2-what-holds-it-open" aria-labelledby="h-day-2-what-holds-it-open-h">
+      <h3 id="h-day-2-what-holds-it-open-h">Day 2: What holds it open? <span class="min">60 minutes</span></h3>
+      <p>Start <code>controller.py</code>. Your child builds the switch of <span class="nb">task 3</span> and tries it with four pieces of foam, then with twice as much, then with rubber bands. A star behind 1X means that the switch is closed, and you read the scale. More foam needs more push, and the edge needs less than the middle, because the top tips. Then your child draws the circuit in <span class="nb">task 4.</span> Two switches need three wires, because both share the way to ground.</p>
+    </section>
+    <section id="h-day-3-build-version-1" aria-labelledby="h-day-3-build-version-1-h">
+      <h3 id="h-day-3-build-version-1-h">Day 3: Build version 1 <span class="min">60 minutes</span></h3>
+      <p>Your child draws the controller in <span class="nb">task 5,</span> builds X and Y, and tapes on the first set of wires. Each switch has to count 20 for 20 slow presses. If it doesn’t, the plan has a table under <span class="nb">Day 3</span> that says where to look.</p><div class="say loud"><b>Say</b><p>These wires carry 3.3 volts, and they can’t hurt you. Leave them on their pins. A wire on the wrong pin can break the Raspberry Pi.</p></div>
+    </section>
+    <section id="h-day-4-test-it-then-change-one-thing" aria-labelledby="h-day-4-test-it-then-change-one-thing-h">
+      <h3 id="h-day-4-test-it-then-change-one-thing-h">Day 4: Test it, then change one thing <span class="min">60 minutes</span></h3>
+      <p>You are the tester. Do the checks of <span class="nb">task 6</span> together, and say plainly what was easy and what was hard. You don’t have to be good at games, because nothing chases the light. Then your child writes one change into <span class="nb">task 7</span> and builds <span class="nb">version 2</span> beside <span class="nb">version 1,</span> on the second set of wires. A child who is stuck can try more or less foam, a larger top, or a frame around the switch that is as high as its top.</p><div class="say loud"><b>Ask</b><p>What if you change two things, and it gets better?</p></div><div class="say"><b>Expect</b><p>Then nobody knows which one helped.</p></div>
+    </section>
+    <section id="h-day-5-old-against-new" aria-labelledby="h-day-5-old-against-new-h">
+      <h3 id="h-day-5-old-against-new-h">Day 5: Old against new <span class="min">60 minutes</span></h3>
+      <p>You play four runs: old, new, new, old. The old version plays again because you have had practice since yesterday. Your child fills in round one of <span class="nb">task 8</span> and the data sheet, and writes <span class="nb">task 10.</span> Then go back to the first question. A hand that brushes things by accident wants the hard switch. Score the packet together with the rubric. One change in place of two earns all points for changes here. The answer key has a finished example with 36 of <span class="nb">40 points.</span></p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 8 to 10: One switch, one card, <span class="nb">Days 1</span> to 3. Your child measures with nickels and draws the switch.</li><li>Age 15 and up: All three versions, over eight days. Your child predicts the push at the edge with the formula in the plan and then measures it.</li><li>Two children: Each builds for another player, and they test for each other.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Your child turned a player’s words into targets that can be measured, drew and built a circuit with two switches, tested two versions in a fair order, and defended a choice with data. Keep the packet, the better version and a photo of both.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>Standards for Technological and Engineering Literacy</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw10"><span>Virginia</span></label>
+      <label><input type="radio" name="fw" id="fw11"><span>National Career Clusters Framework</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]),.ls-tables:has(#fw10:checked) [data-fw]:not([data-fw="10"]),.ls-tables:has(#fw11:checked) [data-fw]:not([data-fw="11"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, English language arts</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/ELA_Standards1.pdf#page=64"><span class="nb">WHST.6-8.1</span></a></td><td role="cell">Write an argument in a school subject, with claims, data and a conclusion</td><td role="cell">Part</td><td role="cell">Each student writes a claim with two numbers, a tester’s words and a weak spot. It is one paragraph with no written source.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="1">
+      <h3 id="g2">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=6">MP3</a></td><td role="cell">Build an argument from evidence, and weigh other people’s arguments</td><td role="cell">Part</td><td role="cell">Students defend their choice with measured numbers and a rule for what counts as a difference.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g3">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/ms-ets1-1-engineering-design"><span class="nb">MS-ETS1-1</span></a></td><td role="cell">State the goals and limits of a design problem exactly enough to succeed, with the science and the effects on people and nature in mind</td><td role="cell">Part</td><td role="cell">Teams turn the words on a card into four targets with a number and keep two rules for every version. Effects on nature are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/ms-ets1-2-engineering-design"><span class="nb">MS-ETS1-2</span></a></td><td role="cell">Judge rival designs with an orderly method against the goals and limits</td><td role="cell">Full</td><td role="cell">In task 8 the old and the new version play in turns on one day, and both are held against four targets and two rules.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/ms-ets1-4-engineering-design"><span class="nb">MS-ETS1-4</span></a></td><td role="cell">Build a model that gives test data, and use it to change and retest a design until it works best</td><td role="cell">Part</td><td role="cell">In tasks 6 to 8 teams get test data from a working controller, change one thing and test again. The model is the controller itself.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/dci-arrangement/ms-ets1-engineering-design">MS.ETS1.B</a></td><td role="cell">Know that designs are tested, judged by an orderly method, changed after the test, and sometimes combined</td><td role="cell">Part</td><td role="cell">Teams test each version, judge it by the same targets and change it after the test. Parts of two versions are not joined.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=12">SEP Constructing Explanations and Designing Solutions <span class="nb">(6-8)</span></a></td><td role="cell">Carry a design project through its cycle to a solution that meets set goals and limits</td><td role="cell">Full</td><td role="cell">Teams go from a card through three versions and choose the one that meets the most of their targets.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=13">SEP Engaging in Argument from Evidence <span class="nb">(6-8)</span></a></td><td role="cell">Argue from test data whether a device does what it has to do</td><td role="cell">Full</td><td role="cell">In task 10 each student argues from the test numbers which version does what the player asked for.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=7">SEP Planning and Carrying Out Investigations <span class="nb">(6-8)</span></a></td><td role="cell">Run an investigation, or improve its plan, so that the data can answer the question</td><td role="cell">Full</td><td role="cell">Teams run old, new, new, old with one tester, and explain why this order lets the numbers answer the question.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/hs-ets1-3-engineering-design"><span class="nb">HS-ETS1-3</span></a></td><td role="cell">Judge a solution to a hard real problem by ranked goals and trade-offs, such as cost, safety, reliability, looks and effects on society</td><td role="cell">Part</td><td role="cell">Students choose between versions by targets and a tester’s words, and name the weak spot of their choice. Cost, safety and effects on society are not weighed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=17"><span class="nb">2-AP-15</span></a></td><td role="cell">Ask teammates and users what they think and improve the solution with it</td><td role="cell">Part</td><td role="cell">Teams write down what a tester from another team says and use it for the next version. The player on the card is not asked.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=13"><span class="nb">2-CS-01</span></a></td><td role="cell">Suggest a better design for a device after studying how people use it</td><td role="cell">Full</td><td role="cell">Teams record pushes, presses and a tester’s words for each version and use them to improve the controller for the player on the card.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=13"><span class="nb">2-CS-02</span></a></td><td role="cell">Plan a project in which a device and a program gather data and pass it on</td><td role="cell">Part</td><td role="cell">Teams build switches whose presses a program counts and sends to the PC. The program is given.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g5">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=66"><span class="nb">MS-PRO-TR-19</span></a></td><td role="cell">Test a piece of technology step by step, improve it and record what changed</td><td role="cell">Full</td><td role="cell">Teams test each version with five checks, change one thing, and log the change, its reason and its result.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=66"><span class="nb">MS-PRO-TR-20</span></a></td><td role="cell">Use what users say to make technology easier to use and open to more people</td><td role="cell">Part</td><td role="cell">Teams change a version after the words of a tester from another team. The player on the card is not asked.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=91"><span class="nb">MS-SYS-IM-36</span></a></td><td role="cell">Work as a team to make a computing system suit people with different needs</td><td role="cell">Full</td><td role="cell">Teams improve a controller in three versions for a player whose needs the usual controller does not meet.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=67"><span class="nb">HS-PRO-TR-20</span></a></td><td role="cell">Improve technology with test results and comments from users</td><td role="cell">Full</td><td role="cell">Teams change their controller after its test and the tester’s own words, and then test it again beside the old one.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=148"><span class="nb">S1-PHY-HC-01</span></a></td><td role="cell">Build a circuit that gives a small device its power and its control</td><td role="cell">Part</td><td role="cell">Teams draw the circuit of two switches in task 4 and build it on a Raspberry Pi. It has no other kind of part.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=153"><span class="nb">S2-PHY-PP-08</span></a></td><td role="cell">Design, build and improve a device for people with different needs</td><td role="cell">Part</td><td role="cell">Teams design, build and improve a controller for the player on a card, in three versions. The program is given.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g6">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.4.a</a></td><td role="cell">Follow a planned design process to solve a real problem</td><td role="cell">Full</td><td role="cell">Teams go from what a player says to targets, a drawing, a test and two more versions, for a real problem of access.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.4.c</a></td><td role="cell">Build a trial version, test it and improve it in rounds</td><td role="cell">Full</td><td role="cell">Teams build a controller, test it on a set course and build it again, three versions in all.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.7.c</a></td><td role="cell">Do a fair share in a team where people have different roles</td><td role="cell">Full</td><td role="cell">Members build X or Y, read the scale, count, write, or test for another team.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g7">Standards for Technological and Engineering Literacy</h3>
+      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-2S</span></a></td><td role="cell">Give reasons for a design decision</td><td role="cell">Full</td><td role="cell">In task 10 each student defends one version with two numbers and the tester’s words.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7Q</span></a></td><td role="cell">Go through the whole design process</td><td role="cell">Full</td><td role="cell">Teams go from a card to targets, a drawing, three built versions, their tests and a show.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7R</span></a></td><td role="cell">Improve a design until it fits its criteria and limits</td><td role="cell">Full</td><td role="cell">Teams use pushes, presses and errors to bring their controller closer to its targets from one version to the next.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7S</span></a></td><td role="cell">Design around how people move, reach and sense</td><td role="cell">Full</td><td role="cell">The push, the size and the place of each switch follow from what one player says about a hand or a foot.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7U</span></a></td><td role="cell">Judge the strong and weak points of different designs</td><td role="cell">Full</td><td role="cell">Teams hold the old and the new version against the same targets and name the weak spot of the one they choose.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7Z</span></a></td><td role="cell">Design around the person who will use it</td><td role="cell">Part</td><td role="cell">Teams start from what one player says and judge each version by it. The words come from a card, so teams don’t gather them from the player.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g8">California: Next Generation Science Standards</h3>
+<p class="fine">2013, in force in 2026-27</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/pl/documents/preferredintegratedgr8.pdf"><span class="nb">MS-ETS1-2</span></a></td><td role="cell">Judge competing designs with a fair, organized method</td><td role="cell">Full</td><td role="cell">In task 8 the old and the new version play in turns on one day, and both are held against four targets and two rules.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g9">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">6-8.CS.1</span></a></td><td role="cell">Design changes to a device so that people can use it better</td><td role="cell">Full</td><td role="cell">Teams design two switches for what a player says, test them, and improve them twice.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g10">Florida: Computer Science</h3>
+<p class="fine">Florida’s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119789">SC.7.ET.3.1</a></td><td role="cell">Describe how adaptive technology helps people in daily life</td><td role="cell">Part</td><td role="cell">Teams build large switches for one player and explain how they help. The part met is one case, game controls.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g11">New York: Computer Science and Digital Fluency</h3>
+<p class="fine">December 2020, full implementation since September 2024</p>      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">7-8.IC.6</span></a></td><td role="cell">Judge how well a device suits the needs of its users</td><td role="cell">Full</td><td role="cell">Teams say what about the usual buttons doesn’t fit their player, and judge each of their versions by the player’s words.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g12">New York: P-12 Science</h3>
+<p class="fine">2016, in force in 2026-27</p>      <table role="table" aria-labelledby="g12">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/p-12-science-learning-standards.pdf"><span class="nb">MS-ETS1-2</span></a></td><td role="cell">Judge competing designs with a fair, organized method</td><td role="cell">Full</td><td role="cell">In task 8 the old and the new version play in turns on one day, and both are held against four targets and two rules.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g13">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g13">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112b.pdf#page=3">§112.26(b)(1)(E)</a></td><td role="cell">Collect data in SI units and in words as evidence</td><td role="cell">Full</td><td role="cell">Teams collect pushes in grams, times in seconds and the tester’s own words as evidence.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112b.pdf#page=3">§112.26(b)(2)(D)</a></td><td role="cell">Judge the design of experiments and of engineered solutions</td><td role="cell">Full</td><td role="cell">Teams say why the order old, new, new, old is fair, and judge each version by its targets.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112b.pdf#page=8">§112.27(b)(1)(E)</a></td><td role="cell">Collect data in SI units and in words as evidence</td><td role="cell">Full</td><td role="cell">Teams collect pushes in grams, times in seconds and the tester’s own words as evidence.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112b.pdf#page=8">§112.27(b)(2)(D)</a></td><td role="cell">Judge the design of experiments and of engineered solutions</td><td role="cell">Full</td><td role="cell">Teams say why the order old, new, new, old is fair, and judge each version by its targets.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112b.pdf#page=12">§112.28(b)(1)(E)</a></td><td role="cell">Collect data in SI units and in words as evidence</td><td role="cell">Full</td><td role="cell">Teams collect pushes in grams, times in seconds and the tester’s own words as evidence.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112b.pdf#page=12">§112.28(b)(2)(D)</a></td><td role="cell">Judge the design of experiments and of engineered solutions</td><td role="cell">Full</td><td role="cell">Teams say why the order old, new, new, old is fair, and judge each version by its targets.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=4">§127.391(d)(10)(B)</a></td><td role="cell">Set goals, objectives and requirements for an engineering problem</td><td role="cell">Full</td><td role="cell">Teams turn what a player says into four targets with a number.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=4">§127.391(d)(10)(F)</a></td><td role="cell">Test and judge proposed solutions with engineering methods</td><td role="cell">Full</td><td role="cell">Teams test each version with a scale, a count and a course, and judge it by its targets.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=49">§127.402(d)(12)(B)</a></td><td role="cell">Repeat steps of the design process to improve a solution</td><td role="cell">Full</td><td role="cell">Teams change one thing after a test and test again, twice.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=69">§127.696(d)(8)(I)</a></td><td role="cell">Build a first version, test it against what was asked and improve it</td><td role="cell">Full</td><td role="cell">Teams build a controller, test it against the targets of their player and refine it in two more versions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g14">Virginia: Standards of Learning, Computer Science</h3>
+<p class="fine">2024, in force in 2026-27</p>      <table role="table" aria-labelledby="g14">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://doe.virginia.gov/teaching-learning-assessment/instruction/computer-science">8.CSY.1</a></td><td role="cell">Suggest and design better devices for the needs of different users</td><td role="cell">Part</td><td role="cell">Teams design a controller around what one player says and improve it after each test. Each team works for one kind of user.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g15">Virginia: Standards of Learning, Science</h3>
+<p class="fine">2018, still in force. The 2025 addition covers eleven other high school courses</p>      <table role="table" aria-labelledby="g15">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/science/standards-of-learning">6.1</a></td><td role="cell">Ask, test, measure, explain and design the way scientists and engineers do</td><td role="cell">Part</td><td role="cell">Teams set targets, measure, test two versions in a fair order and improve the design with the data. Reading scientific texts is not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/science/standards-of-learning">PS.1</a></td><td role="cell">Ask, test, measure and explain the way scientists do, in physical science</td><td role="cell">Part</td><td role="cell">Teams measure a push in grams and newtons, repeat each measurement and improve a design with the data. Scientific theory is not covered.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g16">National Career Clusters Framework</h3>
+<p class="fine">Modernized framework, October 2024</p>      <table role="table" aria-labelledby="g16">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://careertech.org/wp-content/uploads/2024/10/Career-Ready-Practices.pdf">Career Ready Practice: Collaborate productively</a></td><td role="cell">Reach a goal in a team in which everyone counts</td><td role="cell">Part</td><td role="cell">Teams of three or four build one controller over eight days, share out the jobs and test the version of another team.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://careertech.org/career-clusters/advanced-manufacturing/">Advanced Manufacturing: Engineering</a></td><td role="cell">Field of work: designing products and making production better</td><td role="cell">Part</td><td role="cell">Teams set targets, draw a circuit, build two switches in three versions and defend one with measurements. They build by hand and not in production.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/embedded/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>The push of switches in the middle and at the edge, and what too much or too little of it does: <a href="https://acecentre.org.uk/blog/measuring-activation-forces-of-button-switches-to-support-clinical-practice">Ace Centre, 2025</a>, measured by an occupational therapist.</li><li>Sizes of switches: <a href="https://www.ablenetinc.com/content/html/Downloads/Switch_Downloads/ablenet_switch_grid.pdf">AbleNet, Switch Selection Guide</a>.</li><li>The cards follow stories of players that others have published. The words are ours and quote nobody. SpecialEffect, a charity in the United Kingdom, writes about <a href="https://www.specialeffect.org.uk/news/im-able-to-play-so-much-more">larger buttons for hands that press the wrong one</a> and <a href="https://www.specialeffect.org.uk/news/its-everything-that-i-want-to-do-but-cant-in-real-life">a low stick for an arm that shakes</a> for <span class="nb">player 6,</span> <a href="https://www.specialeffect.org.uk/news/light-touch-controller-gets-james-back-in-the-game">very light buttons</a> and <a href="https://www.specialeffect.org.uk/news/miros-dual-setup">two setups for fingers that tire</a> for <span class="nb">player 7,</span> <a href="https://www.specialeffect.org.uk/gameblast-news/its-cool-being-able-to-play-the-games-i-played-when-i-was-a-kid">three foot switches on a tray</a> and <a href="https://www.specialeffect.org.uk/news/bringing-thomass-accessible-gaming-dream-to-life">foot switches with large sticks</a> for <span class="nb">player 8,</span> and <a href="https://www.specialeffect.org.uk/news/sherees-chin-powered-gaming-boost">a controller for one hand</a> for <span class="nb">player 10.</span> <span class="nb">Player 9</span> follows an article on <a href="https://www.allaboutvision.com/medtech/low-vision-accessible-video-games/">games for people with low vision</a> in All About Vision.</li><li>Acting out a disability, two experiments: <a href="https://doi.org/10.1037/rep0000127">Nario-Redmond and others, 2017</a>. A review of 12 studies: <a href="https://doi.org/10.1371/journal.pone.0269357">Ma and Mak, 2022</a>.</li><li>Two builds of such a switch, one with rubber bands and one with foam: <a href="https://makeymakey.com/pages/stomp-switch-start-and-stop-timer">Makey Makey, stomp switch</a> and <a href="https://www.instructables.com/Pressure-Switch-for-Makey-Makey/">Instructables, pressure switch</a>.</li><li>A nickel weighs <span class="nb">5 grams</span> by law: <a href="https://www.law.cornell.edu/uscode/text/31/5112">31 U.S.C. 5112</a>. A tennis ball weighs 56.0 to <span class="nb">59.4 grams:</span> <a href="https://www.itftennis.com/media/2100/balls-ball-approval-tests.pdf">ITF, ball approval tests</a>.</li><li>First-year engineers do a project like this one: <a href="https://csed.engin.umich.edu/adaptive-gaming-in-engineering-100-a-sociotechnical-introduction-to-design/">University of Michigan, Engineering 100</a>.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>ISTE Standards © 2024 4.02, ISTE (International Society for Technology in Education), iste.org. All rights reserved.</p><p>International Technology and Engineering Educators Association. (2020). Standards for technological and engineering literacy: The role of technology and engineering in STEM education. www.iteea.org/STEL.aspx</p><p>Xbox is a trademark of Microsoft.</p><p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/embedded/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

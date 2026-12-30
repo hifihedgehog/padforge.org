@@ -1,0 +1,20 @@
+/* What the sampling lab needs beyond lab.css. */
+.choice.six .choice-row span { padding-inline: 5px; }
+.panel.tight { display: flex; flex-direction: column; gap: 6px; }
+.quick { flex-wrap: nowrap; }
+.quick button { flex: 1 1 0; min-width: 0; padding: 0 4px; }
+button.wide { width: 100%; margin-top: 2px; }
+.row.even { justify-content: space-between; }
+.chart.draws { cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+.chart.taps { cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+.list { flex: 1; min-height: 120px; overflow: auto; scrollbar-width: thin; }
+.numbers { gap: 4px; }
+.numbers > * { flex: 0 0 calc((100% - 16px) / 5); min-width: 0; padding: 3px 0; font-size: 14px; line-height: 1.3; }
+.list > .quiet { margin-top: 8px; }
+.stage .chart { margin: 6px 10px 8px; }
+.info { font-size: 14.5px; line-height: 1.35; }
+.sums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line-soft); border-top: 1px solid var(--line-soft); }
+.sums > div { padding: 11px 16px 13px; background: var(--field); }
+.sums span { display: block; font-size: 14px; color: var(--text-2); }
+.sums strong { font: 600 26px/1.2 var(--font-display); color: var(--text-1); font-variant-numeric: tabular-nums; }
+@media (max-width: 779px) { .sums { grid-template-columns: repeat(2, 1fr); } .sums strong { font-size: 21px; } }

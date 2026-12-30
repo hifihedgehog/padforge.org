@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Pendulum With Buttons | PadForge Education</title>
+<meta name="description" content="Hang a controller from two strings, let it time its own swing, and find out how strong gravity is in your room. A free project for grades 9-12: plan, slides, student packet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/pendulum-with-buttons/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/pendulum-with-buttons/">
+<meta property="og:title" content="A Pendulum With Buttons">
+<meta property="og:description" content="Hang a controller from two strings, let it time its own swing, and find out how strong gravity is in your room. A free project for grades 9-12: plan, slides, student packet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/pendulum-with-buttons/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A game controller hangs from a wooden rod by two thin threads. Clear copies of it show its swing to both sides.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "A Pendulum With Buttons",
+ "description": "Hang a controller from two strings, let it time its own swing, and find out how strong gravity is in your room.",
+ "url": "https://padforge.org/education/lessons/pendulum-with-buttons/",
+ "image": "https://padforge.org/education/lessons/pendulum-with-buttons/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Project",
+ "educationalLevel": "Grades 9-12",
+ "about": [
+  "Physics",
+  "Math"
+ ],
+ "timeRequired": "PT135M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A game controller hangs from a wooden rod by two thin threads. Clear copies of it show its swing to both sides." fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">A Pendulum With Buttons</h1>
+    <div class="ls-go">
+      <p class="t-lede">Hang a controller from two strings, let it time its own swing, and find out how strong gravity is in your room.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/tilt/#do=swing">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="P6-a-pendulum-with-buttons.zip" data-files="P6-a-pendulum-with-buttons-slides.pptx P6-a-pendulum-with-buttons-slides.pdf P6-a-pendulum-with-buttons-project-plan.docx P6-a-pendulum-with-buttons-project-plan.pdf P6-a-pendulum-with-buttons-project-packet.docx P6-a-pendulum-with-buttons-project-packet.pdf P6-a-pendulum-with-buttons-answer-keys.docx P6-a-pendulum-with-buttons-answer-keys.pdf P6-a-pendulum-with-buttons-home-guide.docx P6-a-pendulum-with-buttons-home-guide.pdf">Get everything<span class="ls-size">1.5 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>9-12</dd></div>
+    <div><dt>Subject</dt><dd>Physics, Math</dd></div>
+    <div><dt>Time</dt><dd>3 periods of 45 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>What each team needs, for teams of three or four</li><li>A computer, tablet or phone with a browser for each team</li><li>The project packet, one for each team, and its last page for each student</li></ul></dd></div>
+    <div class="ls-need"><dt>One team needs</dt><dd><ul><li>A PlayStation or Switch Pro controller with a computer, or a phone in a clear zip bag. With a stopwatch, anything small and heavy will do.</li><li>Two strings of <span class="nb">1.5 m,</span> two clips, and painter’s tape, which leaves no glue on a controller</li><li>A bar about <span class="nb">1 m</span> above the floor, such as a broomstick across two tables with books under its ends, or a rod on a lab stand</li><li>Two pillows or coats, because a wide swing covers <span class="nb">80 cm</span></li><li>A full half-liter bottle for the safety check</li><li>A meter stick or a tape measure with millimeters</li><li>A calculator or a spreadsheet</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Teams hang a controller or a phone from two strings above pillows and let it time its own swing. They test whether the size of the swing matters, time four strings, and find the strength of gravity from the slope of a line. Then they make their ruler wrong on purpose and watch the slope stay. On the last day each student writes one page with the number, how sure it is, and why.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="P6-a-pendulum-with-buttons-slides.pptx" download aria-label="Slides, PowerPoint, 0.2 MB">PowerPoint<span>0.2 MB</span></a><a href="P6-a-pendulum-with-buttons-slides.pdf" download aria-label="Slides, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Project plan</strong><span>Day by day</span></p>
+      <p class="ls-gets"><a href="P6-a-pendulum-with-buttons-project-plan.docx" download aria-label="Project plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="P6-a-pendulum-with-buttons-project-plan.pdf" download aria-label="Project plan, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>One for each team</span></p>
+      <p class="ls-gets"><a href="P6-a-pendulum-with-buttons-project-packet.docx" download aria-label="Project packet, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="P6-a-pendulum-with-buttons-project-packet.pdf" download aria-label="Project packet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="P6-a-pendulum-with-buttons-answer-keys.docx" download aria-label="Answer keys, Word, 63 KB">Word<span>63 KB</span></a><a href="P6-a-pendulum-with-buttons-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="P6-a-pendulum-with-buttons-home-guide.docx" download aria-label="Home guide, Word, 41 KB">Word<span>41 KB</span></a><a href="P6-a-pendulum-with-buttons-home-guide.pdf" download aria-label="Home guide, PDF, 84 KB">PDF<span>84 KB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="P6-a-pendulum-with-buttons-project-packet.docx" download aria-label="Project packet, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="P6-a-pendulum-with-buttons-project-packet.pdf" download aria-label="Project packet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="P6-a-pendulum-with-buttons-answer-keys.docx" download aria-label="Answer keys, Word, 63 KB">Word<span>63 KB</span></a><a href="P6-a-pendulum-with-buttons-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="P6-a-pendulum-with-buttons-home.zip" data-files="P6-a-pendulum-with-buttons-project-packet.docx P6-a-pendulum-with-buttons-project-packet.pdf P6-a-pendulum-with-buttons-answer-keys.docx P6-a-pendulum-with-buttons-answer-keys.pdf P6-a-pendulum-with-buttons-home-guide.docx P6-a-pendulum-with-buttons-home-guide.pdf" aria-label="Everything for home, ZIP, 0.6 MB">ZIP<span>0.6 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: A Pendulum With Buttons"><img src="media/slide-01.webp" width="560" height="315" alt="A Pendulum With Buttons A game controller hangs from a wooden rod by two thin threads. Clear copies of it show its swing to both sides. Hang a controller from two strings, let it time its own swing, and find out how strong gravity is in your room." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: How wrong will your g be?"><img src="media/slide-02.webp" width="560" height="315" alt="How wrong will your g be? A lot, a little, or not at all? Your ruler has lost its first 3 cm, and nobody notices." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: Build it"><img src="media/slide-03.webp" width="560" height="315" alt="Build it Three drawings. The back of a controller that hangs from a bar by two strings: each string goes around a grip, up the back past the trigger, and is taped down at the top edge. A phone lies in a clear bag that hangs by its two upper corners. From the side, a pendulum is pulled back: a small swing starts a fifth of the string’s length to the side, a wide swing starts half of it to the side. Pillows lie under all of them, two side by side under the wide swing. Two strings, tape over both knots, and pillows under the whole swing." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: Ten swings"><img src="media/slide-04.webp" width="560" height="315" alt="Ten swings Press Practice swing. Read “10 swings”, and work out T and g. Pull yours back by a fifth of its string, and let go. With a sensor: Use this device or Use a real controller, then Record 30 seconds. With a stopwatch, say “zero”, count 20 swings and take half the time. QR code that opens padforge.org/education/labs/tilt/#do=swing. padforge.org/education. /labs/tilt/#do=swing." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: Does the size of the swing matter?"><img src="media/slide-05.webp" width="560" height="315" alt="Does the size of the swing matter? First write your rule. Small: a fifth of the string to the side. Wide: half of the string to the side. The size matters if …. Then swing. Small, wide, small, wide, small, wide. Let the rule decide. “No clear difference” is an answer." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: Four strings"><img src="media/slide-06.webp" width="560" height="315" alt="Four strings As far apart as your bar allows. No string under 30 centimeters. The same small swing and the same two ruler places. The first string again at the end." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: Make it straight"><img src="media/slide-07.webp" width="560" height="315" alt="Make it straight Two graphs of the same four strings. In the left one T is drawn against L, and the points lie on a curve that gets flatter. In the right one T² is drawn against L, and the points lie on a straight line with the slope 4π²/g. The same four strings twice. The slope of the straight line is 4π²/g." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: Break your ruler"><img src="media/slide-08.webp" width="560" height="315" alt="Break your ruler Add 0.030 m to every length in task 5. Leave the times alone. Work out g again from one string, the longest and then . the shortest. Work out g again from the slope. Draw the new points into your graph." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: The line moves, its slope stays"><img src="media/slide-09.webp" width="560" height="315" alt="The line moves, its slope stays A graph of T² against L. Four points at 0.35, 0.50, 0.65 and 0.80 m have T² of 1.435, 2.048, 2.654 and 3.254 s² and lie on a straight line with the slope 4.04 s² per meter. With a ruler that has lost its first 3 cm every point moves 3 cm to the right. The new line has the same slope. Every length is 3 cm too long. The slope uses only differences, and they stay." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: How sure are you?"><img src="media/slide-10.webp" width="560" height="315" alt="How sure are you? A number line for g from 9.7 to 10.1. Three pairs of strings give 9.86, 9.92 and 10.00, which is 0.14 from end to end. The pair of strings 1 and 4 gives g, 9.92, and half of 0.14 is the ±, 0.07. The bar from 9.85 to 9.99 doesn’t reach 9.81, the value in books. Made-up numbers. g comes from strings 1 and 4, and ± is half of the distance." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: Before you write"><img src="media/slide-11.webp" width="560" height="315" alt="Before you write g = 9.45 ± 0.01 m/s², says a team that timed one string 100 times. What do you tell them?" loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: What counts on your page"><img src="media/slide-12.webp" width="560" height="315" alt="What counts on your page This counts. g with its ± and its unit. Why the center of mass doesn’t matter. What limits your number. This doesn’t. How close you come to 9.81. “Human error” without a number. More than one page." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Credits"><img src="media/slide-13.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/education. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: The formula, and that it leaves out the size of the swing: OpenStax, University Physics, Pendulums. The next term for larger swings: MIT OpenCourseWare 8.01, chapter 24, appendix A. Pendulums of the U.S. Coast Survey from 1872 until about 1960: NOAA, The Downs and Ups of Gravity Surveys. Gravity at the equator and at the poles: Moritz, Geodetic Reference System 1980. The clock in Cayenne: University of St Andrews, Jean Richer. The practice swing and the recordings come from the lab’s formula: strings that are 5 to 7 millimeters longer than the ruler says, some air, and a sensor that shakes a little." loading="lazy"></a></li>
+  </ol>
+</section>
+
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Project plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-build-a-clock">Day 1: Build a clock<span>45 min</span></a></li>
+      <li><a href="#p-day-2-four-strings-and-a-line">Day 2: Four strings and a line<span>45 min</span></a></li>
+      <li><a href="#p-day-3-how-sure-are-you">Day 3: How sure are you?<span>45 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-without-a-controller">Without a controller</a></li>
+      <li class="sub"><a href="#p-with-padforge-on-a-windows-pc">With PadForge on a Windows PC</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Time a pendulum over ten swings, and test whether the size of the swing changes the time.</li><li>Plan four string lengths, and find g from the slope of T² <span class="nb">against L.</span></li><li>Explain why a ruler that is wrong by the same amount every time leaves that slope alone.</li><li>Give g with an uncertainty, and defend it on one page.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Open the lab and press Practice swing. Ten swings take <span class="nb">18.04 seconds</span> there, and the packet starts from that number.</li><li>Build one pendulum yourself, as <span class="nb">slide 3</span> shows it. You will see how high the bar has to be, and the class has a model.</li><li>Pair the controllers with the computers by Bluetooth. A cable would hold the swing back. A phone needs only the lab’s address, and an iPhone asks for permission first.</li><li>Cut two strings of <span class="nb">1.5 m</span> for each team.</li><li>Print the packet, and its last page once for each student.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>period</dt><dd>The time of one swing, there and back. Its letter <span class="nb">is T.</span></dd></div><div><dt>center of mass</dt><dd>The point where a thing balances. The length of a pendulum goes down to it.</dd></div><div><dt>slope</dt><dd>How far a line climbs for each step to the right.</dd></div><div><dt>systematic error</dt><dd>An error that is the same every time. Repeating doesn’t shrink it.</dd></div><div><dt>random error</dt><dd>An error that is different every time. A mean shrinks it.</dd></div><div><dt>uncertainty</dt><dd>How far off a number may be. It stands behind the ±.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A pendulum is a clock that gravity runs. The time of one swing, there and back, depends on the length of the pendulum and on g, the strength of gravity:</p><p class="formula"><img class="eq" src="media/formula-1-dark.svg" width="114" height="51" alt="T equals 2 pi the square root of L over g"></p><p>Whoever measures L and T has g. A controller with a motion sensor is the weight and the clock in one. It feels itself turn, and the lab finds the peaks. For almost 90 years, until about 1960, surveyors measured gravity with pendulums at nearly 900 places in the United States.</p><p>One thing stands in the way. L goes down to the center of mass, and nobody can see where that is inside a controller. A team that measures down to the top edge of the controller stops a few centimeters short, and its g comes out near 9 in place of 9.8. Better timing changes nothing about that.</p><p>Four strings get around it. Square the formula, and T² against L is a straight line with the slope 4π²/g. A length that is wrong by the same amount every time moves the line sideways and leaves its slope alone.</p><figure><div class="scroll broad"><img src="media/shift.svg" width="600" height="272" alt="A graph of T² against L. Four points at 0.35, 0.50, 0.65 and 0.80 m have T² of 1.435, 2.048, 2.654 and 3.254 s² and lie on a straight line with the slope 4.04 s² per meter. With a ruler that has lost its first 3 cm every point moves 3 cm to the right. The new line has the same slope." loading="lazy"></div><figcaption>The same times with a good ruler and with one that is <span class="nb">3 cm</span> off every time. Both slopes give 9.77 for g.</figcaption></figure><p>So a team finds g without knowing where the center of mass is. On <span class="nb">Day 1</span> the class bets on a broken ruler. On <span class="nb">Day 3</span> each team finds the answer in its own numbers.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">You teach</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Physics or physical science</td><td>All nine tasks</td></tr><tr><td><span class="nb">Algebra 2</span></td><td><span class="nb">Tasks 4</span> to 9 with the practice recordings, in two days, for <span class="nb">24 points.</span> The line and its slope are the center.</td></tr><tr><td>AP® Physics 1 course</td><td>All nine tasks, and the first question under Stretch</td></tr></tbody></table></div>
+    </section>
+    <section id="p-day-1-build-a-clock" aria-labelledby="p-day-1-build-a-clock-h">
+      <h3 id="p-day-1-build-a-clock-h">Day 1: Build a clock <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a pendulum with a signed safety check, a first g from one string, and an answer to one question: does the size of the swing matter?</p><h3><span>A bet</span> <span class="min">5 minutes</span></h3><p>Show <span class="nb">slide 1</span> while teams sit down, then <span class="nb">slide 2.</span></p><div class="say loud"><b>Say</b><p>You are going to measure how strong gravity is in this room, with two strings, a ruler and a game controller. Now suppose your ruler has lost its first <span class="nb">3 centimeters,</span> and nobody notices.</p></div><div class="say loud"><b>Ask</b><p>How wrong will your g be? A lot, a little, or not at all?</p></div><div class="say"><b>Expect</b><p>Hardly anybody says “not at all”. Write the three counts on the board and leave them there until <span class="nb">Day 3.</span></p></div><h3><span>Build it</span> <span class="min">14 minutes</span></h3><p>Show <span class="nb">slide 3.</span> Teams do <span class="nb">task 1.</span> Each string goes around a grip, close to the body, so the weight pulls the loop tight. A phone goes into a clear zip bag, with a string around each upper corner. Go from team to team, try the bar and the knots yourself, and sign.</p><div class="say"><b>Look for</b><p>Strings around a stick, a button or a trigger. They belong around the grips.</p></div><div class="say"><b>Look for</b><p>A bar that can roll. Tape it down and put books on both ends.</p></div><div class="say loud"><b>Ask</b><p>Where does your ruler end? Could somebody else find that place again?</p></div><div class="say"><b>Expect</b><p>“At the controller.” Ask for the point. Any point is fine, as long as it is the same one every time.</p></div><h3><span>Ten swings</span> <span class="min">9 minutes</span></h3><p>Show <span class="nb">slide 4.</span> Teams start with the practice swing, work out T and g by hand, and compare with the lab’s 9.70. Then they time their own pendulum. A phone is connected with Use this device, a controller with Use a real controller, in Chrome or Edge. The pendulum has to swing across the bar, like a playground swing. Along the bar it doesn’t turn, and its sensor feels nothing.</p><div class="say"><b>Look for</b><p>A phone that is let go too late. After the tap on Record <span class="nb">30 seconds</span> it waits six seconds and then listens.</p></div><div class="say loud"><b>Ask</b><p>Your g is not 9.81. What could be wrong?</p></div><div class="say"><b>Expect</b><p>The timing, the air, the string. Somebody may say “the length”. Don’t settle it. It comes back tomorrow.</p></div><h3><span>Does the size matter?</span> <span class="min">12 minutes</span></h3><p>Show <span class="nb">slide 5.</span> Teams do <span class="nb">task 3:</span> first the rule, then six runs in turns.</p><div class="say loud"><b>Say</b><p>The rule comes first. Whoever makes the rule afterward is always right.</p></div><div class="say"><b>Expect</b><p>With a sensor, ten wide swings take about <span class="nb">0.2 seconds</span> longer than ten small ones. That is <span class="nb">1 percent.</span> The formula is meant for small swings. With a stopwatch the runs of one size may differ as much, and “no clear difference” is then the right answer.</p></div><h3><span>Before you go</span> <span class="min">3 minutes</span></h3><p>Each team says how wide it will swing tomorrow, and why. Leave the strings on the controller or the bag, and wind them around the bar. Sign <span class="nb">tasks 2</span> <span class="nb">and 3.</span></p>
+    </section>
+    <section id="p-day-2-four-strings-and-a-line" aria-labelledby="p-day-2-four-strings-and-a-line-h">
+      <h3 id="p-day-2-four-strings-and-a-line-h">Day 2: Four strings and a line <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a table with four strings, a line on a graph, and g from its slope.</p><h3><span>Plan</span> <span class="min">8 minutes</span></h3><p>Show <span class="nb">slide 6.</span> Teams do <span class="nb">task 4</span> and mark both strings with a pen at their four lengths. Then they hang the pendulum up at the longest one. Check the bar and the knots again.</p><div class="say loud"><b>Ask</b><p>What would 50, 51, 52 and <span class="nb">53 centimeters</span> tell you?</p></div><div class="say"><b>Expect</b><p>Nothing. A ruler beside a string is good to 1 or 2 millimeters, and that is a large part of <span class="nb">3 centimeters.</span> The lengths belong far apart.</p></div><p>No string is shorter than <span class="nb">30 centimeters,</span> because a controller isn’t a point. Its own size makes g up to half a percent too large when the shortest string has <span class="nb">35 centimeters,</span> and more below that. Small swings of <span class="nb">12 degrees</span> make g <span class="nb">0.4 percent</span> too small. The two nearly cancel, and both hide behind the error of the ruler.</p><h3><span>Four strings</span> <span class="min">17 minutes</span></h3><p>Teams do <span class="nb">task 5,</span> from the longest string to the shortest. At the end they time the first one again. With the marks a new length takes about a minute. One student lets go and catches, one runs the lab or the clock, one measures and writes.</p><div class="say"><b>Look for</b><p>Lengths copied from the plan. The mark helps to find the place. What counts is the length that hangs, measured to the millimeter.</p></div><div class="say loud"><b>Ask</b><p>Your last column changes with the string. Is gravity different on a long string?</p></div><div class="say"><b>Expect</b><p>No. So the lengths must be wrong, all of them the same way. That is enough for today.</p></div><p>A team without numbers of its own takes them from the recordings in <span class="nb">task 5.</span></p><h3><span>Make it straight</span> <span class="min">15 minutes</span></h3><p>Show <span class="nb">slide 7.</span> Teams do <span class="nb">task 6.</span></p><div class="say loud"><b>Say</b><p>T against L is a curve. Square the formula, and it becomes a line.</p></div><div class="say"><b>Look for</b><p>Lines that are forced through <span class="nb">(0, 0).</span> Ask what the string was measured to. A line through <span class="nb">(0, 0)</span> brings the mistake of a single string back in.</p></div><p>When a ruler is good to 1 or 2 millimeters, count on this:</p><div class="scroll"><table style="--n:3"><thead><tr><th scope="col">What keeps the time</th><th scope="col">g from the slope</th><th scope="col">± on <span class="nb">Day 3</span></th></tr></thead><tbody><tr><td>A motion sensor</td><td>9.6 to 10.0</td><td>about 0.06</td></tr><tr><td>A stopwatch, 20 swings</td><td>9.4 to 10.2</td><td>about 0.15</td></tr><tr><td>The practice recordings</td><td>9.77</td><td>0.05</td></tr></tbody></table></div><h3><span>Before you go</span> <span class="min">3 minutes</span></h3><p>Each team writes two numbers on the board: g from its longest string alone, and g from its slope. They stay there for <span class="nb">Day 3.</span> Sign <span class="nb">tasks 4</span> to 6. The pendulums can come down. <span class="nb">Day 3</span> needs only the tables.</p>
+    </section>
+    <section id="p-day-3-how-sure-are-you" aria-labelledby="p-day-3-how-sure-are-you-h">
+      <h3 id="p-day-3-how-sure-are-you-h">Day 3: How sure are you? <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has g with an uncertainty, and each student has written the report alone.</p><h3><span>Break your ruler</span> <span class="min">9 minutes</span></h3><p>Show <span class="nb">slide 8.</span> Teams do <span class="nb">task 7</span> with their own numbers. Then show <span class="nb">slide 9</span> and go back to the three counts from <span class="nb">Day 1.</span></p><div class="say loud"><b>Ask</b><p>Who was right?</p></div><div class="say"><b>Expect</b><p>All three. From the shortest practice string alone g is <span class="nb">9 percent</span> off, from the longest <span class="nb">4 percent,</span> and from the slope not at all.</p></div><div class="say loud"><b>Say</b><p>The slope uses only differences. An error that is the same every time isn’t in them.</p></div><div class="say loud"><b>Ask</b><p>Which mistake with a ruler would get through anyway?</p></div><div class="say"><b>Expect</b><p>A slip at one string, or a tape measure that has stretched.</p></div><h3><span>How sure?</span> <span class="min">10 minutes</span></h3><p>Show <span class="nb">slide 10.</span> Teams do <span class="nb">task 8.</span> One pair can work out the three slopes, the other pair the last table.</p><div class="say"><b>Look for</b><p>“Human error.” Ask which number it changes, and by how much.</p></div><h3><span>The class on one line</span> <span class="min">6 minutes</span></h3><p>Draw a number line from 8.5 to 10.5 on the board. Each team adds a dot for its g, a bar for its ±, and a cross for yesterday’s g from one string.</p><div class="say loud"><b>Ask</b><p>Which lie farther from 9.81, the dots or the crosses?</p></div><div class="say"><b>Expect</b><p>Most of the crosses. One string can’t tell that the ruler ended in the wrong place. With a stopwatch it may be close.</p></div><div class="say loud"><b>Ask</b><p>Whose bar reaches 9.81?</p></div><div class="say"><b>Expect</b><p>About six bars in ten do, when everybody works with care. The others had bad luck, and bad luck is no mistake.</p></div><p>Then show <span class="nb">slide 11,</span> and let two or three students answer.</p><div class="say"><b>Expect</b><p>Their ± says how steady the clock is. The length is still wrong, and 100 more runs won’t change that. A second string gets around it.</p></div><h3><span>One page</span> <span class="min">15 minutes</span></h3><p>Show <span class="nb">slide 12</span> and leave it up. Each student writes <span class="nb">task 9</span> alone.</p><h3><span>Hand in</span> <span class="min">3 minutes</span></h3><p>Collect the packets and the pages. Score with the rubric, which the teams have had since <span class="nb">Day 1.</span> Nobody gains or loses a point for the distance from 9.81.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Two days still make a whole project. Leave out <span class="nb">task 3,</span> plan the strings on <span class="nb">Day 1,</span> do <span class="nb">tasks 5</span> and 6 on <span class="nb">Day 2,</span> and give <span class="nb">tasks 7</span> to 9 as homework. That makes <span class="nb">32 points,</span> without the line on the size of the swing. In three days, a team that falls behind takes recordings 1 to 6 for <span class="nb">task 3</span> and saves eight minutes.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“One string, timed <span class="nb">100 times,</span> beats four strings.” Ask what the 100 runs do to the length.</li><li>“The line has to start at <span class="nb">(0, 0).”</span> It misses <span class="nb">(0, 0)</span> by as much as the ruler missed the center of mass, and to the left if the ruler ended too high.</li><li>“9.81 isn’t in our range, so we did it wrong.” Send them back to the last table of <span class="nb">task 8.</span> A team that says how far off it is, and what may cause it, has done the work.</li><li>“A heavier controller swings faster.” There is no mass in the formula. A phone and a controller give the same slope.</li></ul><p>A g that is far off tells what happened:</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">g comes out near</th><th scope="col">What happened</th></tr></thead><tbody><tr><td>39</td><td>They counted one way as a whole swing.</td></tr><tr><td>12</td><td>They said “one” when the clock started, so ten swings were nine.</td></tr><tr><td>980</td><td>They left L in centimeters.</td></tr><tr><td>9, or more than 10, from one string</td><td>The ruler ends above the center of mass, or below it. That is what the slope is for.</td></tr></tbody></table></div>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English get the six words on the wall beside a drawing of the pendulum. They tell a partner first and write afterward. Sentence starters: “The size matters if ___.” “The ruler was wrong by ___, and the slope ___, because ___.” “We know g to within ___, because ___.”</p><p>The team shares the packet, so a student with an IEP or a 504 plan can lead one part of it, such as the graph in <span class="nb">task 6,</span> and speak or type the report. A student who works alone can take the recordings and leave out <span class="nb">tasks 1</span> to 3, and the rest makes <span class="nb">24 points.</span> A spreadsheet does the squares and divisions and leaves the thinking. Somebody else can tie the knots and let go. The lab works with the keyboard alone, and its list of peaks is a table that a screen reader can read. A student who doesn’t see the graph works with the slope from the table, which is where g comes from.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>The formula is meant for small swings. The next term makes it <img class="tex" src="media/formula-2-dark.svg" width="172" height="25" alt="T equals 2 pi the square root of L divided by g (1 plus theta squared divided by 16)" style="vertical-align:-0.332em;width:10.14em">, with θ as the angle at the start, in radians. What does that do to g? Answer for the recordings: <span class="nb">12 degrees</span> is 0.209 radians, so every T is <span class="nb">0.27 percent</span> too long, and g rises from 9.77 to 9.82. The swing gets smaller with time, so the truth lies between the two.</p><p>A second one: at the equator g is <span class="nb">9.780 m/s²,</span> at the poles 9.832. Can your pendulum tell them apart? Answer: They differ by 0.05, half a percent of g, so a ± of 0.05 can’t. A pendulum clock could. About 350 years ago a clock from Paris lost <span class="nb">2 minutes</span> and <span class="nb">28 seconds</span> a day in Cayenne, close to the equator. It adds up a tiny difference in every swing, all day long.</p>
+    </section>
+    <section id="p-without-a-controller" aria-labelledby="p-without-a-controller-h">
+      <h3 id="p-without-a-controller-h">Without a controller</h3>
+      <p>A phone does the same. Without any sensor, hang something small and heavy, an Xbox controller too, and take a stopwatch. A class that can’t hang anything uses the lab’s practice swing and the recordings in <span class="nb">task 5,</span> and the answer key has their results to the last digit.</p>
+    </section>
+    <section id="p-with-padforge-on-a-windows-pc" aria-labelledby="p-with-padforge-on-a-windows-pc-h">
+      <h3 id="p-with-padforge-on-a-windows-pc-h">With PadForge on a Windows PC</h3>
+      <p>PadForge shows the swing while it happens. On the controller’s page, open Motion &amp; Touch. The Gyro card shows the turning rates in degrees per second, and one of them climbs and falls with your pendulum. Its highest value tells how wide the swing is: multiply it by T and divide by 2π. On the practice string, <span class="nb">41 degrees</span> per second means <span class="nb">12 degrees.</span> The <a href="https://padforge.org/education/setup/">setup page</a> says what gets installed and who has to approve it.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 14-18, 135 minutes, about 25 of them on a screen. Counts as Physics.</p>
+    <p class="ls-gets"><a href="P6-a-pendulum-with-buttons-home-guide.docx" download aria-label="Home guide, Word, 41 KB">Word<span>41 KB</span></a><a href="P6-a-pendulum-with-buttons-home-guide.pdf" download aria-label="Home guide, PDF, 84 KB">PDF<span>84 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child measures how strong gravity is at your home, with two strings, a ruler and something that swings, and says how sure the number is. Books call that number g and give it as about 9.8. It takes three days of <span class="nb">45 minutes,</span> and <span class="nb">Day 3</span> can wait a week.</p><p>If nothing can hang at your home, the lab’s practice swing and the recordings in <span class="nb">task 5</span> stand in for a pendulum, and the answer key has their results.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>Something small and heavy that may swing. A phone in a clear zip bag times itself, and so does a PlayStation or Switch Pro controller that is paired with a computer by Bluetooth. The computer needs Chrome or Edge. Anything else works with a stopwatch.</li><li>Two strings of <span class="nb">1.5 m,</span> two clips or clothespins, painter’s tape, two pillows, a full half-liter bottle, a calculator, and a ruler or tape measure with millimeters</li><li>A bar about <span class="nb">1 m</span> above the floor that holds still: a clothes rack, or a broomstick across the backs of two heavy chairs</li><li>The project packet, printed once. Where it says “your team”, that is your child and you. You let go and catch. Your child measures, times and writes.</li></ul>
+    </section>
+    <section id="h-day-1-build-a-clock" aria-labelledby="h-day-1-build-a-clock-h">
+      <h3 id="h-day-1-build-a-clock-h">Day 1: Build a clock <span class="min">45 minutes</span></h3>
+      <div class="say loud"><b>Ask</b><p>Suppose our ruler has lost its first <span class="nb">3 centimeters,</span> and we don’t notice. How wrong will our measurement of gravity be: a lot, a little, or not at all?</p></div><div class="say"><b>Expect</b><p>“A lot”, probably. Write it down. The answer comes on <span class="nb">Day 3.</span></p></div><p>Your child hangs up the controller or the bag as the picture in <span class="nb">task 1</span> shows it, and goes through the safety check. You sign it. Nobody’s face is where the pendulum swings to.</p><p>Then come <span class="nb">tasks 2</span> and 3. Open the lab and press Practice swing first. Its ten swings take <span class="nb">18.04 seconds,</span> and your child works out the first g from that. Then comes your own pendulum. On a phone press Use this device, on a computer Use a real controller. Allow it if the browser asks, and then press Record <span class="nb">30 seconds.</span> A phone waits six seconds before it listens. Pull the pendulum back so that it swings across the bar, like a playground swing. Let go, and stand at the side. With a stopwatch, say “zero” when you start it. That is where most mistakes come from.</p>
+    </section>
+    <section id="h-day-2-four-strings-and-a-line" aria-labelledby="h-day-2-four-strings-and-a-line-h">
+      <h3 id="h-day-2-four-strings-and-a-line-h">Day 2: Four strings and a line <span class="min">45 minutes</span></h3>
+      <p>Your child plans four lengths, marks the strings with a pen, and times ten swings with each <span class="nb">(tasks 4</span> and 5). Then the four points go into the graph in <span class="nb">task 6,</span> and the slope of the line gives g.</p><div class="say loud"><b>Ask</b><p>The last column of your table changes with the string. Is gravity different on a long string?</p></div><div class="say"><b>Expect</b><p>No. So the lengths must be wrong, all of them the same way. The ruler stops above or below the point where the controller balances, and nobody can see that point.</p></div><p>You can stop after this day. A graph and a g from its slope are a finished piece of work.</p>
+    </section>
+    <section id="h-day-3-how-sure-are-you" aria-labelledby="h-day-3-how-sure-are-you-h">
+      <h3 id="h-day-3-how-sure-are-you-h">Day 3: How sure are you? <span class="min">45 minutes</span></h3>
+      <p>In <span class="nb">task 7</span> your child makes every length <span class="nb">3 centimeters</span> too long on purpose. One string alone is then 4 to <span class="nb">9 percent</span> off, and the slope gives the same g. Go back to the bet. In <span class="nb">task 8</span> three pairs of strings say how far off g may be. With a sensor, 9.6 to 10.0 is a good result, and with a stopwatch 9.4 to 10.2.</p><p>Then your child writes the page in <span class="nb">task 9</span> alone. You play the reader who wasn’t there. Read it once and write one question under it, about something you can’t check from the page. Your child answers in a sentence or two. Score the packet together with the rubric. The answer key has a finished example with 36 of <span class="nb">40 points</span> and the reasons.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 11 to 13: <span class="nb">Days 1</span> and 2 without squares. Your child draws T against L and finds the string that swings there and back in one second. It is about <span class="nb">25 centimeters</span> long, down to the middle of the thing that swings.</li><li>Age 17 and up, or in a course with calculus: Correct T for the size of the swing. The project plan has the formula under Stretch.</li><li>Two children: One lets go and one times, and they trade after each string. Each writes a page of their own. Do both pages say the same g?</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Your child built a pendulum, timed it at four lengths, found the strength of gravity from the slope of a line, worked out how far off the result may be, and defended it on one page. Keep the packet with its graph, and the page.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>AP® Physics 1</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw10"><span>Virginia</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]),.ls-tables:has(#fw10:checked) [data-fw]:not([data-fw="10"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=6">MP3</a></td><td role="cell">Build an argument from evidence, and weigh other people’s arguments</td><td role="cell">Full</td><td role="cell">Each student defends a value of g on one page with numbers from the tables, and the class answers a team that claims ± 0.01 from one string timed 100 times.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=7">MP4</a></td><td role="cell">Describe a real situation with math, then check the model against reality and improve it</td><td role="cell">Part</td><td role="cell">Students use a formula as a model of their pendulum, test it with wide swings, and get around the one length that nobody can measure. The model itself is given.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=7">MP6</a></td><td role="cell">Say exactly what a number counts and what a word means, and calculate with care</td><td role="cell">Full</td><td role="cell">Students name two places for the ruler that anybody could find again, give the slope and g with their units, and give g with a ± from their own numbers.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=65"><span class="nb">A-CED.A.4</span></a></td><td role="cell">Solve a formula for the quantity that is wanted</td><td role="cell">Full</td><td role="cell">Students solve one formula, the period of a pendulum, for g before they use it.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=70"><span class="nb">F-BF.B.3</span></a></td><td role="cell">Explain how adding or multiplying by a constant, inside or outside a function, moves or stretches its graph, and find that constant from a graph</td><td role="cell">Part</td><td role="cell">Students add 3 cm to every length, draw the new points and explain why the line moves sideways and keeps its slope. The part met is a shift along the axis.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=69"><span class="nb">F-IF.B.6</span></a></td><td role="cell">Find a function’s average rate of change over an interval, say what it means, and estimate it from a graph</td><td role="cell">Part</td><td role="cell">Students find the slope of T² against L between three pairs of rows in their table and turn each slope into a g. They read no slope off the graph.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=77"><span class="nb">G-SRT.C.8</span></a></td><td role="cell">Find the missing sides and angles of right triangles in practical problems</td><td role="cell">Part</td><td role="cell">Students find the angle of a swing that starts a fifth or half of the string’s length to the side. They use the sine and not the Pythagorean theorem.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=60"><span class="nb">N-Q.A.1</span></a></td><td role="cell">Let the units steer a multistep problem, and choose sensible units, scales and origins for formulas and graphs</td><td role="cell">Part</td><td role="cell">Students carry meters and seconds through a formula to a slope in seconds squared per meter and a g in meters per second squared. The scales of the graph are given.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=60"><span class="nb">N-Q.A.3</span></a></td><td role="cell">Report a measured quantity only as exactly as the measuring allows</td><td role="cell">Part</td><td role="cell">Students give g with a ± from three slopes and work out how far their ruler and their clock can move it. How many decimals the tables take is given.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=81"><span class="nb">S-ID.B.6a</span></a></td><td role="cell">Fit a function to paired data and answer questions with it</td><td role="cell">Part</td><td role="cell">Students fit a line to four measured points and use its slope to find the strength of gravity. Quadratic and exponential functions are not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=81"><span class="nb">S-ID.B.6c</span></a></td><td role="cell">Fit a line when a scatter plot looks straight</td><td role="cell">Full</td><td role="cell">Students plot the squared times of four strings against their lengths, see a straight trend and draw the line that fits the points best.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=81"><span class="nb">S-ID.C.7</span></a></td><td role="cell">Say what the slope and the intercept of a fitted line mean for the data</td><td role="cell">Part</td><td role="cell">Students turn the slope into the strength of gravity and say what the place where the line meets the L axis tells about their ruler. They don’t interpret the constant term.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20G%20-%20Crosscutting%20Concepts%20FINAL%20edited%204.10.13.pdf#page=15">CCC Patterns <span class="nb">(9-12)</span></a></td><td role="cell">Back a claimed pattern with evidence that was observed</td><td role="cell">Part</td><td role="cell">Students see in their own table that g from a single string changes with the length, and conclude that the ruler is wrong and not gravity.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=9">SEP Analyzing and Interpreting Data <span class="nb">(9-12)</span></a></td><td role="cell">Answer a science or engineering question with statistics, such as a fitted function with its slope and intercept</td><td role="cell">Part</td><td role="cell">Students fit a line to four points, use its slope, and work out how far a ruler and a clock can move the result. They find no correlation coefficient.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=13">SEP Engaging in Argument from Evidence <span class="nb">(9-12)</span></a></td><td role="cell">State a claim about nature or a design and defend it with evidence</td><td role="cell">Full</td><td role="cell">Each student defends a value for the strength of gravity on one page, with numbers from the tables and the reason why nobody has to know the center of mass.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=7">SEP Planning and Carrying Out Investigations <span class="nb">(9-12)</span></a></td><td role="cell">Plan and run an investigation, and decide which data it needs, how many and how exact</td><td role="cell">Part</td><td role="cell">Teams choose four lengths and say why, write a rule before six runs with small and wide swings, and name what limits the result. Most of the method is given.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=10">SEP Using Mathematics and Computational Thinking <span class="nb">(9-12)</span></a></td><td role="cell">Describe and solve a science or engineering problem with algebra and functions</td><td role="cell">Full</td><td role="cell">Students solve the formula of a pendulum for g, get a straight line by squaring the times, and find the strength of gravity from its slope.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=83"><span class="nb">HS-SYS-HW-30</span></a></td><td role="cell">Use a device on a real task and show what it can and cannot do</td><td role="cell">Part</td><td role="cell">Students use a motion sensor as a clock and work out how far an error of 0.02 seconds moves their result. They do not choose the device.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g4">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.5.b</a></td><td role="cell">Gather data, study it with digital tools and show it in ways that help decide</td><td role="cell">Part</td><td role="cell">Students let a motion sensor time the swings, put the times into a table and a graph, and find g from them. They may do the sums by hand.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g5">AP® Physics 1: Algebra-Based</h3>
+<p class="fine">Effective Fall 2024, in force for 2026-27</p>      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf">Physics 1 7.2.A</a></td><td role="cell">Describe the frequency and period of simple harmonic motion</td><td role="cell">Part</td><td role="cell">Students use the formula for the period of a simple pendulum at small angles, test it with wide swings, and find g from T² against L. Springs and frequency are left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g6">California: Common Core, mathematics</h3>
+<p class="fine">2010, modified January 2013, in force in 2026-27</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf"><span class="nb">S-ID.6c</span></a></td><td role="cell">Fit a line to a scatter plot that looks straight</td><td role="cell">Full</td><td role="cell">Students plot the squared times of four strings against their lengths, see a straight trend and draw the line that fits the points best.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf"><span class="nb">S-ID.7</span></a></td><td role="cell">Explain what the slope and intercept of a fitted line mean</td><td role="cell">Part</td><td role="cell">Students turn the slope into the strength of gravity and say what the place where the line meets the L axis tells about their ruler. They don’t interpret the constant term.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g7">Florida: B.E.S.T. Mathematics</h3>
+<p class="fine">Florida’s B.E.S.T. Standards for Mathematics, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/15556">MA.912.AR.1.2</a></td><td role="cell">Solve an equation or a formula for the quantity that is wanted</td><td role="cell">Full</td><td role="cell">Students solve one formula, the period of a pendulum, for g before they use it.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/15752">MA.912.DP.2.4</a></td><td role="cell">Fit a line to data, interpret slope and intercept, and solve problems with the model</td><td role="cell">Part</td><td role="cell">Students fit a line to four points, say what its slope means for gravity and use it to find g. They interpret where it meets the L axis and not the y-intercept.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">Florida: NGSSS Science</h3>
+<p class="fine">Next Generation Sunshine State Standards for Science (2008, 2016 rule text), taught in 2026-27. The B.E.S.T. science standards approved in December 2026 enter classrooms from 2028-29, with full use in 2029-30.</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/1856">SC.912.N.1.1</a></td><td role="cell">Set a problem in a science, investigate it, measure with care, and explain and defend the result</td><td role="cell">Part</td><td role="cell">Students measure, graph and analyze the swing of a pendulum, give g with a ± and defend it on one page. The question and most of the method are given.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g9">New York: Next Generation Mathematics</h3>
+<p class="fine">2017, updated June 2019, in force in 2026-27</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/nys-next-generation-mathematics-p-12-standards.pdf"><span class="nb">AI-S.ID.6</span></a></td><td role="cell">Plot two-variable data, describe the relationship and fit a function</td><td role="cell">Part</td><td role="cell">Students plot the squared times of four strings against their lengths, see a straight trend, fit a line by eye and use its slope to find g. They use no regression.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/nys-next-generation-mathematics-p-12-standards.pdf"><span class="nb">AI-S.ID.7</span></a></td><td role="cell">Explain what the slope and intercept of a fitted line mean</td><td role="cell">Part</td><td role="cell">Students turn the slope into the strength of gravity and say what the place where the line meets the L axis tells about their ruler. They don’t interpret the constant term.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g10">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf#page=5">§111.39(c)(12)(E)</a></td><td role="cell">Solve a formula from math or science for one of its letters</td><td role="cell">Full</td><td role="cell">Students solve one formula, the period of a pendulum, for g before they use it.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=15">§112.45(c)(1)(B)</a></td><td role="cell">Plan and run investigations, and design solutions the way engineers do</td><td role="cell">Part</td><td role="cell">Teams choose four lengths and say why, and write a rule before they compare small and wide swings. Most of the method is given.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=15">§112.45(c)(1)(E)</a></td><td role="cell">Collect numbers in SI units, and observations in words, as evidence</td><td role="cell">Part</td><td role="cell">Students measure lengths in meters and times in seconds and use them as evidence for g. They collect no observations in words.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=15">§112.45(c)(1)(F)</a></td><td role="cell">Put data in order with tables, graphs, labeled drawings and formulas</td><td role="cell">Part</td><td role="cell">Students put their times into a table, plot T² against L, and mark in a drawing where their ruler starts and ends. They draw no bar charts.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=15">§112.45(c)(2)(B)</a></td><td role="cell">Look through data for statistical features, patterns, sources of error or limits</td><td role="cell">Full</td><td role="cell">Students find a line in their points, trace a changing g to a ruler that ends in the wrong place, and get a ± from three slopes.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=15">§112.45(c)(2)(C)</a></td><td role="cell">Use calculations to judge how quantities in the data relate</td><td role="cell">Full</td><td role="cell">Students turn the slope of T² against L into g and compare it with the g of each single string.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=15">§112.45(c)(3)(A)</a></td><td role="cell">Explain and propose solutions with data, models and scientific ideas behind them</td><td role="cell">Part</td><td role="cell">Students explain with their own numbers why a ruler that is always 3 cm off leaves the slope alone. They propose no solution.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=17">§112.45(c)(8)(A)</a></td><td role="cell">Study simple harmonic motion, such as pendulums and masses on springs, and how waves carry energy</td><td role="cell">Part</td><td role="cell">Students hang a pendulum, time it at four lengths and test whether the size of the swing changes the period. Springs and waves are not covered.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=65">§127.406(d)(11)(G)</a></td><td role="cell">Find random and systematic error in tests of a prototype and tell them apart</td><td role="cell">Part</td><td role="cell">Students make a ruler wrong on purpose to see a systematic error, and get the random part from three slopes. They test no prototype.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g11">Virginia: Standards of Learning, Mathematics</h3>
+<p class="fine">2023, fully in force since 2024-25</p>      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/standards-of-learning/2023-mathematics-sol">A2.ST.2</a></td><td role="cell">Collect two-variable data and find the curve that fits it</td><td role="cell">Part</td><td role="cell">Students plot four pairs of length and squared time and fit a line by eye, without regression.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g12">Virginia: Standards of Learning, Science</h3>
+<p class="fine">2018, still in force. The 2025 addition covers eleven other high school courses</p>      <table role="table" aria-labelledby="g12">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/science/standards-of-learning">PH.1</a></td><td role="cell">Investigate, analyze, model and explain the way physicists do</td><td role="cell">Part</td><td role="cell">Teams plan four lengths, measure, graph and interpret their data, and defend g with a ± in writing. Most of the method is given.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>The formula, and that it leaves out the size of the swing: <a href="https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums">OpenStax, University Physics, Pendulums</a>.</li><li>The next term for larger swings: <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter24.pdf">MIT OpenCourseWare 8.01, chapter 24, <span class="nb">appendix A</span></a>.</li><li>Pendulums of the U.S. Coast Survey from 1872 until about 1960: <a href="https://www.noaa.gov/heritage/resource-collections/downs-and-ups-of-gravity-surveys">NOAA, The Downs and Ups of Gravity Surveys</a>.</li><li>Gravity at the equator and at the poles: <a href="https://doi.org/10.1007/s001900050278">Moritz, Geodetic Reference System 1980</a>.</li><li>The clock in Cayenne: <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Richer.html">University of St Andrews, Jean Richer</a>.</li><li>The practice swing and the recordings come from the lab’s formula: strings that are 5 to 7 millimeters longer than the ruler says, some air, and a sensor that shakes a little.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>ISTE Standards © 2024 4.02, ISTE (International Society for Technology in Education), iste.org. All rights reserved.</p><p>Xbox and Windows are trademarks of Microsoft.</p><p>PlayStation is a trademark of Sony Interactive Entertainment.</p><p>Nintendo Switch is a trademark of Nintendo.</p><p>iPad and iPhone are trademarks of Apple Inc.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

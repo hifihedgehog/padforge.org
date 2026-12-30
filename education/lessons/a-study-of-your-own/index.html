@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Study of Your Own | PadForge Education</title>
+<meta name="description" content="Ask one question, get your plan signed, measure about ten people or twelve recordings, and say how sure you can be. A free project for grades 11-12, college: plan, slides, student packet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/a-study-of-your-own/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/a-study-of-your-own/">
+<meta property="og:title" content="A Study of Your Own">
+<meta property="og:description" content="Ask one question, get your plan signed, measure about ten people or twelve recordings, and say how sure you can be. A free project for grades 11-12, college: plan, slides, student packet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/a-study-of-your-own/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An open notebook with a scatterplot drawn by hand lies between a game controller and a computer mouse.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "A Study of Your Own",
+ "description": "Ask one question, get your plan signed, measure about ten people or twelve recordings, and say how sure you can be.",
+ "url": "https://padforge.org/education/lessons/a-study-of-your-own/",
+ "image": "https://padforge.org/education/lessons/a-study-of-your-own/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Project",
+ "educationalLevel": "Grades 11-12, college",
+ "about": [
+  "Statistics",
+  "Computer science"
+ ],
+ "timeRequired": "PT45M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="An open notebook with a scatterplot drawn by hand lies between a game controller and a computer mouse." fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">A Study of Your Own</h1>
+    <div class="ls-go">
+      <p class="t-lede">Ask one question, get your plan signed, measure about ten people or twelve recordings, and say how sure you can be.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/target/#do=plan">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="P8-a-study-of-your-own.zip" data-files="P8-a-study-of-your-own-slides.pptx P8-a-study-of-your-own-slides.pdf P8-a-study-of-your-own-project-plan.docx P8-a-study-of-your-own-project-plan.pdf P8-a-study-of-your-own-project-packet.docx P8-a-study-of-your-own-project-packet.pdf P8-a-study-of-your-own-answer-keys.docx P8-a-study-of-your-own-answer-keys.pdf P8-a-study-of-your-own-home-guide.docx P8-a-study-of-your-own-home-guide.pdf">Get everything<span class="ls-size">1.5 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>11-12, college</dd></div>
+    <div><dt>Subject</dt><dd>Statistics, Computer science</dd></div>
+    <div><dt>Time</dt><dd>Two weeks</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer, tablet or phone with a browser for every pair</li><li>Game controllers, if you have them</li><li>The project packet, one for each pair</li><li>A cup and twelve slips of paper for each pair</li><li>A calculator with statistics or a spreadsheet</li></ul></dd></div>
+    <div class="ls-need"><dt>One team needs</dt><dd><ul><li>One computer, tablet or phone with a browser. A game controller, if you have one</li><li>A cup and twelve slips of paper</li><li>A calculator with statistics or a spreadsheet</li><li>One project packet</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>A made-up ad says that 8 of 10 players are faster with controller B. The class votes on it, and then every pair plans a study of its own on pointing, on reaction or on a filter. The plan is signed before anybody is measured. About ten people do A and B in an order drawn by chance. Students find out how far their result can be trusted, write it up in 800 to 1,200 words, and learn on the last day what the ad left out.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="P8-a-study-of-your-own-slides.pptx" download aria-label="Slides, PowerPoint, 0.2 MB">PowerPoint<span>0.2 MB</span></a><a href="P8-a-study-of-your-own-slides.pdf" download aria-label="Slides, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Project plan</strong><span>Day by day</span></p>
+      <p class="ls-gets"><a href="P8-a-study-of-your-own-project-plan.docx" download aria-label="Project plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="P8-a-study-of-your-own-project-plan.pdf" download aria-label="Project plan, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>One for each team</span></p>
+      <p class="ls-gets"><a href="P8-a-study-of-your-own-project-packet.docx" download aria-label="Project packet, Word, 53 KB">Word<span>53 KB</span></a><a href="P8-a-study-of-your-own-project-packet.pdf" download aria-label="Project packet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="P8-a-study-of-your-own-answer-keys.docx" download aria-label="Answer keys, Word, 68 KB">Word<span>68 KB</span></a><a href="P8-a-study-of-your-own-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="P8-a-study-of-your-own-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="P8-a-study-of-your-own-home-guide.pdf" download aria-label="Home guide, PDF, 84 KB">PDF<span>84 KB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="P8-a-study-of-your-own-project-packet.docx" download aria-label="Project packet, Word, 53 KB">Word<span>53 KB</span></a><a href="P8-a-study-of-your-own-project-packet.pdf" download aria-label="Project packet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="P8-a-study-of-your-own-answer-keys.docx" download aria-label="Answer keys, Word, 68 KB">Word<span>68 KB</span></a><a href="P8-a-study-of-your-own-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="P8-a-study-of-your-own-home.zip" data-files="P8-a-study-of-your-own-project-packet.docx P8-a-study-of-your-own-project-packet.pdf P8-a-study-of-your-own-answer-keys.docx P8-a-study-of-your-own-answer-keys.pdf P8-a-study-of-your-own-home-guide.docx P8-a-study-of-your-own-home-guide.pdf" aria-label="Everything for home, ZIP, 0.6 MB">ZIP<span>0.6 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: A Study of Your Own"><img src="media/slide-01.webp" width="560" height="315" alt="A Study of Your Own An open notebook with a scatterplot drawn by hand lies between a game controller and a computer mouse. Ask one question, get your plan signed, measure about ten people or twelve recordings, and say how sure you can be." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: Would you buy controller B?"><img src="media/slide-02.webp" width="560" height="315" alt="Would you buy controller B? An ad we made up: 8 of 10 players are faster with B. On average it saves 12 milliseconds." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: One change, one number"><img src="media/slide-03.webp" width="560" height="315" alt="One change, one number We can’t test this here. Are gamers faster? Which stick feels better? Do music and the left hand slow us down? We can test this. Is the left hand slower than the right? Does the Fast stick save time? Does music slow a thumb down?" loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: Three labs, three numbers"><img src="media/slide-04.webp" width="560" height="315" alt="Three labs, three numbers Lab, What you can change, Your number, One person. Target, the stick or the device, mean time for one tap, 3 to 4 min. Reaction, the hand, or what goes on around it, median of ten tries, 3 min. Filter, the filter, noise left, or readings late, nobody." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: Be your own first person"><img src="media/slide-05.webp" width="560" height="315" alt="Be your own first person Do your whole test on one of you: first A, then B. Then do A again. How far apart are the two numbers for A? Write down what was unclear. QR code that opens padforge.org/education/labs/target/#do=plan. padforge.org/education. /labs/target/#do=plan." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: “We can’t tell” is a full answer"><img src="media/slide-06.webp" width="560" height="315" alt="“We can’t tell” is a full answer One change, one number, and a threshold with a reason. A plan that was signed before the first person. Everybody in the table, the odd ones too. What you found, and what your study can’t say." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: A plan that somebody signs"><img src="media/slide-07.webp" width="560" height="315" alt="A plan that somebody signs Everybody does A and B. Chance decides which comes first. The number of people has a reason with a number in it. Everybody hears two sentences and says yes. No names. Another pair follows your plan, word for word." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: How many people?"><img src="media/slide-08.webp" width="560" height="315" alt="How many people? How far a 95% interval reaches to each side of the mean, over the number of people, when the differences spread by 20 milliseconds. With 6 people 21 milliseconds, with 10 people 14, with 20 people 9, with 40 people 6. Four times the people make the interval about half as wide. Here the differences spread by 20 ms." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: Two sentences, then a yes"><img src="media/slide-09.webp" width="560" height="315" alt="Two sentences, then a yes Say both sentences. Wait for a yes. The person draws a slip. Odd starts with A, even with B. One warm-up. Then both tests. Write both numbers down at once, in the row of the slip. At the sign, travelers go to the next table." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: What does your interval say?"><img src="media/slide-10.webp" width="560" height="315" alt="What does your interval say? Four intervals beside a threshold of 17 milliseconds on both sides of 0. From 22 to 40: there is a difference, and it matters. From 3 to 13: there is a difference, too small to matter. From minus 6 to 8: too small to matter. From minus 1.5 to 25.5: we can’t tell yet, because it holds 0 and reaches past the threshold. The threshold is 17 ms here. The last line is the ad." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: A and B are the same controller"><img src="media/slide-11.webp" width="560" height="315" alt="A and B are the same controller A histogram of 1,000 tables of ten people. Each bar counts the tables by the mean of A minus B, from minus 26 to 26 milliseconds. The bars make a hill with its top near 0. In 76 of the 1,000 tables A and B are 12 milliseconds or more apart, one way or the other. The table of the ad stands at 12. One rule made 1,000 tables of ten people. In 76 of them A and B are 12 ms or more apart." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: Before you go"><img src="media/slide-12.webp" width="560" height="315" alt="Before you go A friend read your paper and says: “So it’s proven.” What do you answer?" loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Credits"><img src="media/slide-13.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/education. Windows is a trademark of Microsoft. Wii is a trademark of Nintendo. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: Mouse, stick and Wii Remote: Natapov, Castellucci and MacKenzie, 2009. The twelve controllers and the mean of all 146: Gamepadla, by John Punch, read on December 30, 2026. A tone comes 44 to 99 ms after the picture, in five programs in Chrome on Windows 10: Bridges and others, 2020. What a 95% interval for a mean says, with the formula: NIST, Engineering Statistics Handbook. Both filters: the lesson Smooth but Slow. The ad’s ten people, the 1,000 tables and the twelve recordings are made up by programs." loading="lazy"></a></li>
+  </ol>
+</section>
+
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Project plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-one-change-one-number">Day 1: One change, one number<span>45 min</span></a></li>
+      <li><a href="#p-day-2-a-plan-that-somebody-signs">Day 2: A plan that somebody signs<span>45 min</span></a></li>
+      <li><a href="#p-day-3-measure">Day 3: Measure<span>45 min</span></a></li>
+      <li><a href="#p-day-4-one-graph-one-interval">Day 4: One graph, one interval<span>45 min</span></a></li>
+      <li><a href="#p-day-5-what-it-cant-say">Day 5: What it can’t say<span>45 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-without-a-controller">Without a controller</a></li>
+      <li class="sub"><a href="#p-with-padforge-on-a-windows-pc">With PadForge on a Windows PC</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Turn a question into two treatments and one number, and write down before the test which difference would matter.</li><li>Plan matched pairs with an order by chance, a reason for the number of people, and consent.</li><li>Analyze matched pairs with a graph and a t interval or a t test, and check the conditions.</li><li>Write a paper that a reader without statistics understands, and say what the study can’t show.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Ask your school or college whether a class study with people needs a form, and what it asks for students <span class="nb">under 18.</span></li><li>Open the target lab, choose Plan and press Open beside Person. Make one run, so that you have seen the table Mean times.</li><li>Print the packet, one for each pair. The rubric is on its last page.</li><li>Read “The ad was true” under <span class="nb">Day 5</span> and tell nobody. The packet keeps the secret. <span class="nb">Slide 11</span> and the web page give it away.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>treatment</dt><dd>One of the two things you compare, A <span class="nb">or B.</span></dd></div><div><dt>matched pairs</dt><dd>Two numbers that belong together, because one person gave both.</dd></div><div><dt>threshold</dt><dd>The smallest difference that would change what somebody does.</dd></div><div><dt>confidence interval</dt><dd>The mean differences that fit your data. A 95% interval holds the true one in about 95 of 100 studies.</dd></div><div><dt>margin of error</dt><dd>How far the interval reaches to each side of your mean.</dd></div><div><dt>consent</dt><dd>A person’s yes, after hearing what will happen.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>Measuring ten people is easy. Saying what their numbers prove is hard, and that is what these two weeks are about.</p><p>Each pair compares two treatments, A and B. Every person does both, so everybody is compared only with themselves. That leaves one difference for each person, and those differences are the data.</p><figure><img src="media/ten.svg" width="600" height="360" alt="Ten people, each with two reaction times in milliseconds. Person 1: A 233, B 222. Person 2: A 261, B 287. Person 3: A 220, B 179. Person 4: A 221, B 202. Person 5: A 293, B 268. Person 6: A 190, B 196. Person 7: A 254, B 250. Person 8: A 249, B 243. Person 9: A 265, B 239. Person 10: A 271, B 251. B is faster for eight of them." loading="lazy"><figcaption>Ten made-up people. Eight of them are faster with controller B, and the mean difference is <span class="nb">12 milliseconds.</span></figcaption></figure><p>These ten people run through the project. On <span class="nb">Day 1</span> an ad quotes them and the class votes. On <span class="nb">Day 4</span> students work out that B could be <span class="nb">25.5 milliseconds</span> faster or 1.5 slower. On <span class="nb">Day 5</span> you tell them that A and B are the same controller. A program drew both columns by one rule, table after table, until B was 12 ahead. This was table 17. That is why every plan is signed before anybody is measured.</p><div class="scroll"><table style="--n:3"><thead><tr><th scope="col">Meeting</th><th scope="col">In class</th><th scope="col">Before the next one</th></tr></thead><tbody><tr><td><span class="nb">Day 1</span></td><td>A question, a trial, a guess</td><td><span class="nb">Part 1</span> of the paper</td></tr><tr><td><span class="nb">Day 2</span></td><td>The plan</td><td>You sign it. <span class="nb">Part 2</span> of the paper</td></tr><tr><td><span class="nb">Day 3</span></td><td>Seven people for each pair</td><td>Three to five more people</td></tr><tr><td><span class="nb">Day 4</span></td><td>A graph and an interval</td><td><span class="nb">Parts 3</span> and 4 as a draft</td></tr><tr><td><span class="nb">Day 5</span></td><td>Readers, limits, and the end of the ad</td><td>The finished paper</td></tr></tbody></table></div><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">You teach</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Introductory statistics</td><td>All five days. In college, <span class="nb">Days 3</span> and 5 can move to office hours.</td></tr><tr><td>AP® Statistics course</td><td>All five days. <span class="nb">Task 9</span> is a one-sample t interval or t test for a mean difference. The weeks after the exam in May are a good time.</td></tr><tr><td>Human-computer interaction</td><td>The target lab. <span class="nb">Part 4</span> of the paper also says what a designer could do with the result.</td></tr><tr><td>Signals, engineering</td><td>The filter lab. It needs no people, and the answer key has a full study with it.</td></tr></tbody></table></div><p>The days are written for <span class="nb">45 minutes.</span> With 60 or 75, the extra time goes to measuring on <span class="nb">Day 3</span> and to writing on <span class="nb">Days 4</span> and 5. A student can work alone too. On <span class="nb">Day 3</span> that student stays at the table and measures, and doesn’t travel.</p>
+    </section>
+    <section id="p-day-1-one-change-one-number" aria-labelledby="p-day-1-one-change-one-number-h">
+      <h3 id="p-day-1-one-change-one-number-h">Day 1: One change, one number <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each pair has a question, a trial on itself, a guess and a threshold in <span class="nb">tasks 1</span> <span class="nb">to 3.</span></p><h3><span>Would you buy it?</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 2.</span></p><div class="say loud"><b>Say</b><p>We made this ad up, and its ten people too. Treat it like any other ad.</p></div><div class="say loud"><b>Ask</b><p>Who buys B? Who says A and B are equally good? Who says we can’t tell?</p></div><div class="say"><b>Expect</b><p>Hands for all three. Write the counts on the board and take a picture of them. You vote again on <span class="nb">Day 4.</span></p></div><p>Somebody may ask how much faster each person was. The ad doesn’t say.</p><h3><span>One change, one number</span> <span class="min">8 minutes</span></h3><p>Show <span class="nb">slide 3,</span> then <span class="nb">slide 4</span> with the three labs.</p><div class="say loud"><b>Ask</b><p>Are gamers faster than other people? Why can’t we test that with A <span class="nb">and B?</span></p></div><div class="say"><b>Expect</b><p>Nobody can be a gamer for one test and stop for the next. What changes has to be something that the same person can do both ways.</p></div><h3><span>Your question</span> <span class="min">9 minutes</span></h3><p>Pairs open a lab, try it for two minutes and do <span class="nb">task 1.</span> The table in <span class="nb">task 2</span> says how each lab gives its numbers. In the target lab one ring is enough, so the lab’s own steps, which ask for several, don’t matter here.</p><div class="say"><b>Look for</b><p>Two changes in one question, such as the left hand with music. One of them has to go.</p></div><div class="say"><b>Look for</b><p>“Do we react faster to a tone than to a light?” A computer plays a tone 44 to <span class="nb">99 milliseconds</span> after it shows a picture, so the computer would decide the answer.</p></div><h3><span>Be your own first person</span> <span class="min">12 minutes</span></h3><p>Show <span class="nb">slide 5.</span> Each pair runs its whole test on one partner: A, then B, then A again. That is <span class="nb">task 2.</span> The labs forget everything when the page is loaded again, and that is how A starts afresh.</p><div class="say loud"><b>Ask</b><p>How far apart are your two numbers <span class="nb">for A?</span></p></div><div class="say"><b>Expect</b><p>They differ, and nothing was changed. That is chance, and a little practice. The same thing sits inside every comparison of A <span class="nb">with B.</span></p></div><h3><span>A guess and a threshold</span> <span class="min">8 minutes</span></h3><p>Pairs do <span class="nb">task 3.</span></p><div class="say loud"><b>Ask</b><p>What is the smallest difference that would change what somebody does?</p></div><div class="say"><b>Expect</b><p>“Any difference” comes first. For a reaction time, one picture on a screen with 60 pictures a second is a good answer. It lasts <span class="nb">17 milliseconds.</span></p></div><p>Show <span class="nb">slide 6</span> and read it aloud. The rubric pays for how a pair finds out, and never for what it finds.</p>
+    </section>
+    <section id="p-day-2-a-plan-that-somebody-signs" aria-labelledby="p-day-2-a-plan-that-somebody-signs-h">
+      <h3 id="p-day-2-a-plan-that-somebody-signs-h">Day 2: A plan that somebody signs <span class="min">45 minutes</span></h3>
+      <p>At the end of this day another pair has read every plan, and all plans are on your desk with <span class="nb">tasks 4</span> and 5. You sign them before <span class="nb">Day 3.</span></p><h3><span>Who starts with what?</span> <span class="min">8 minutes</span></h3><p>Show <span class="nb">slide 7.</span></p><div class="say loud"><b>Ask</b><p>Everybody does A first and then B, and B is faster. What else could be the reason?</p></div><div class="say"><b>Expect</b><p>Practice. When B comes, everybody has done A once. A tired thumb would do the opposite.</p></div><p>Pairs write the numbers 1 to 12 on slips. Odd numbers start with A, even numbers with B. The target lab follows the same rule: person 1 starts with the first device, person 2 with the second. So the number of the slip goes into Person, and the lab starts with the right one. The code word in Plan mixes only the rings and can stay empty.</p><h3><span>How many people?</span> <span class="min">10 minutes</span></h3><p>Show <span class="nb">slide 8.</span></p><div class="say loud"><b>Ask</b><p>Say your differences spread by <span class="nb">20 milliseconds.</span> How far does the interval reach with 10 people? <span class="nb">With 40?</span></p></div><div class="say"><b>Expect</b><p><span class="nb">0.72 × 20</span> is about 14 to each side. With 40 people it is <span class="nb">about 6.</span></p></div><p>Pairs fill in the form of <span class="nb">task 4.</span> Nobody knows the spread yet, so they guess it from the gap between their two numbers for A. The class gives each pair about seven people on <span class="nb">Day 3.</span> The others are friends and adults whom the pair measures before <span class="nb">Day 4.</span></p><div class="say"><b>Look for</b><p>“Ten, because it’s a round number.” Ask for a number from the table. A pair that can’t find enough people writes that its study may end with “We can’t tell”. That is a good plan.</p></div><h3><span>Two sentences</span> <span class="min">7 minutes</span></h3><p>Pairs write the two sentences of <span class="nb">task 5</span> and say them to a neighbor.</p><div class="say loud"><b>Say</b><p>Nobody has to take part, and nobody has to say why. Whoever says no writes down numbers for another pair.</p></div><p>Somebody will want to test energy drinks or a night without sleep. Say no. For this project nobody eats, drinks or takes anything, and nothing hurts or scares.</p><h3><span>Another pair reads it</span> <span class="min">15 minutes</span></h3><p>Two pairs swap packets. The readers run the test on themselves, word for word as it is written. Wherever they have to ask, a sentence is missing. Then they mark the five lines in <span class="nb">task 5.</span></p><div class="say loud"><b>Ask</b><p>What did you have to guess?</p></div><div class="say"><b>Expect</b><p>How many warm-ups there are, which hand, how far away the screen is, and when a run doesn’t count.</p></div><h3><span>Hand it in</span> <span class="min">3 minutes</span></h3><p>Collect the packets. After class you read the same five lines, which takes about two minutes for each plan. If all five are there, sign. If not, write down what is missing, and the pair repairs it before it measures.</p>
+    </section>
+    <section id="p-day-3-measure" aria-labelledby="p-day-3-measure-h">
+      <h3 id="p-day-3-measure-h">Day 3: Measure <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each pair has about seven people in the table of <span class="nb">task 6.</span></p><h3><span>Set up</span> <span class="min">5 minutes</span></h3><p>Give the plans back and show <span class="nb">slide 9.</span> Each pair has its lab open, the slips in a cup, and <span class="nb">task 6</span> on the table.</p><h3><span>Seven rounds</span> <span class="min">35 minutes</span></h3><p>One partner stays and runs the test. The other one goes to the next table and is the person there. Every five minutes you give a sign, and the travelers move on by one table. After four rounds the partners swap jobs, and the new travelers begin at the next table again. So each pair gets seven different people. That works with five pairs or more. Four pairs swap after three rounds, and each pair gets six people.</p><div class="say"><b>Look for</b><p>A test that starts without a yes, and names in the table.</p></div><div class="say"><b>Look for</b><p>“We’ll write it down later.” The labs forget everything when the page is closed or loaded again.</p></div><div class="say"><b>Look for</b><p>A traveler who ran this test on <span class="nb">Day 2.</span> That goes into the note beside the numbers.</p></div><div class="say loud"><b>Ask</b><p>That run went wrong. Does it count?</p></div><div class="say"><b>Expect</b><p>The answer is in <span class="nb">task 3,</span> and it was written before the test.</p></div><p>One rule holds for all three labs: write both numbers down, then load the page again for the next person. A pair with the filter lab needs no people. Its visitors check the numbers that the pair writes down.</p><h3><span>What is missing</span> <span class="min">3 minutes</span></h3><p>Pairs count their rows and plan whom else they measure before <span class="nb">Day 4,</span> with the same slips, the same two sentences and the same test.</p>
+    </section>
+    <section id="p-day-4-one-graph-one-interval" aria-labelledby="p-day-4-one-graph-one-interval-h">
+      <h3 id="p-day-4-one-graph-one-interval-h">Day 4: One graph, one interval <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each pair has a dot plot, an interval or a test with its conditions, and one plain sentence in <span class="nb">tasks 7</span> <span class="nb">to 9.</span></p><h3><span>The ten people of the ad</span> <span class="min">16 minutes</span></h3><p>Each partner does <span class="nb">task 7</span> on paper. Then they compare and fill in the packet. The answer key has every step.</p><div class="say loud"><b>Ask</b><p>Who buys B now?</p></div><div class="say"><b>Expect</b><p>The interval runs from −1.5 to 25.5. It holds 0, so B may be no better. It also holds 20, so B may be a lot better. We can’t tell. Write the new counts beside the old ones.</p></div><h3><span>What does an interval say?</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 10</span> and read the four lines from top to bottom.</p><div class="say loud"><b>Ask</b><p>The third interval and the fourth both hold 0. How do they differ?</p></div><div class="say"><b>Expect</b><p>The third is narrow. Whatever the difference is, it’s too small to matter. The fourth is wide and leaves everything open.</p></div><h3><span>Your own graph</span> <span class="min">9 minutes</span></h3><p>Pairs draw their dot plot in <span class="nb">task 8,</span> by hand.</p><div class="say"><b>Look for</b><p>Two rows of dots, one for A and one for B. The question is about the differences, so there is one dot for each person.</p></div><h3><span>Your own interval</span> <span class="min">9 minutes</span></h3><p>Pairs do <span class="nb">task 9.</span> A calculator or a spreadsheet does the sums.</p><div class="say"><b>Look for</b><p>A sample of 250 taps. Ten people with 25 taps each are ten people, and n <span class="nb">is 10.</span></p></div><div class="say loud"><b>Ask</b><p>For whom does your interval speak?</p></div><div class="say"><b>Expect</b><p>For people like the ones you tested. They volunteered, and nobody drew them, so they don’t stand for a town or a country.</p></div><h3><span>One sentence</span> <span class="min">3 minutes</span></h3><p>Each pair writes the last line of <span class="nb">task 9</span> without the words “mean”, “interval” and “significant”. Let two pairs read theirs aloud.</p>
+    </section>
+    <section id="p-day-5-what-it-cant-say" aria-labelledby="p-day-5-what-it-cant-say-h">
+      <h3 id="p-day-5-what-it-cant-say-h">Day 5: What it can’t say <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each pair knows what a reader understood, and the form in <span class="nb">task 10</span> holds three limits for <span class="nb">part 4.</span></p><h3><span>The ad was true</span> <span class="min">9 minutes</span></h3><p>Show <span class="nb">slide 2</span> once more and read out the counts of <span class="nb">Day 1</span> and <span class="nb">Day 4.</span> Then show <span class="nb">slide 11.</span></p><div class="say loud"><b>Say</b><p>Every number in the ad was right. A and B are the same controller. A program made the ten people up, and it drew both columns by one rule.</p></div><div class="say loud"><b>Ask</b><p>How can ten people be <span class="nb">12 milliseconds</span> faster with the same controller?</p></div><div class="say"><b>Expect</b><p>By chance. Your own two numbers for A on <span class="nb">Day 1</span> were apart too.</p></div><div class="say loud"><b>Say</b><p>The program drew table after table until B was 12 ahead. This was table 17. The ad kept quiet about the other 16. Your plan was signed before you measured, so you had one table and no choice.</p></div><p>The slide shows 1,000 such tables. In 76 of them A and B are 12 or more apart, one way or the other. A t test on the ad’s ten people gives <span class="nb">p = 0.075,</span> and it asks nearly the same thing: how often would chance alone put A and B at least this far apart?</p><h3><span>A reader who wasn’t there</span> <span class="min">13 minutes</span></h3><p>Pairs swap their drafts with somebody who was not a person in their study. The reader reads <span class="nb">parts 1</span> to 3, asks nothing, and writes in <span class="nb">task 10</span> what was found.</p><div class="say"><b>Look for</b><p>A reader who writes “no difference” where the pair means “we can’t tell”. Then the paper has to say it better.</p></div><h3><span>Three limits</span> <span class="min">10 minutes</span></h3><p>Pairs fill in the form of <span class="nb">task 10.</span> Then each partner starts a <span class="nb">part 4</span> alone.</p><div class="say loud"><b>Say</b><p>In 2009 fifteen people pointed with a mouse, a controller’s stick and a Wii Remote, each with all three. The mouse won. All fifteen used a mouse often, and only three used a controller often. The authors wrote that this may have helped the mouse. That limit belongs to their study and to no other.</p></div><div class="say"><b>Look for</b><p>“We needed more people.” That fits any study. Ask who was not among the people, and what the task left out.</p></div><h3><span>Back to your guess</span> <span class="min">4 minutes</span></h3><p>Pairs open <span class="nb">task 3,</span> read their guess, and write in the last line of the form what came out.</p><h3><span>One sentence each</span> <span class="min">7 minutes</span></h3><p>Every pair reads its sentence for a reader without statistics. With twelve pairs that is half a minute each. End with <span class="nb">slide 12.</span></p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Keep <span class="nb">Day 2</span> whole. A plan that is repaired after the numbers are in is no plan. With four meetings, measuring is homework. With three, <span class="nb">task 7</span> is homework too, and <span class="nb">Days 4</span> and 5 become one.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“Are gamers faster than other people?” Ask: “What can the same person do with it and without it?”</li><li>“We have 250 taps, so n is 250.” Ask how many people there were. n counts people.</li><li>“We found no difference, so A and B are the same.” Ask how wide the interval is. A narrow one says “too small to matter”, a wide one “we can’t tell”.</li><li><span class="nb">“p = 0.075</span> means a chance of <span class="nb">7.5 percent</span> that A and B are the same.” They are the same. p says how often chance alone would put them at least this far apart.</li><li>“She was slow, so we left her out.” Ask which rule takes her out, and when the pair wrote it.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English get the six words on the wall, each with the ad beside it: “treatment: controller A or controller B”, “matched pairs: person 1 has 233 and 222”, “threshold: <span class="nb">17 ms”.</span> Sentence starters: “We changed ___ and measured ___ in ___.” “We can’t tell, because ___.” “Our study says nothing about ___, because ___.”</p><p>Students with an IEP or a 504 plan, and college students with a letter of accommodation, can speak the paper and have it typed, or write <span class="nb">parts 3</span> and 4 only. In the target lab a mouse, a finger or keys can take the place of the stick. In the reaction lab the signal can be a light, a tone or a buzz.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>B was faster for 8 of 10 people. Forget how much faster. How often does a coin give 8 heads or more in ten flips? Answer: 56 of the 1,024 equally likely results do, or <span class="nb">5.5 percent.</span> Count 8 tails or more too, and it’s <span class="nb">10.9 percent.</span> A coin could have written the ad.</p><p>A second practice has real numbers. At Gamepadla, the website of John Punch, a machine presses a controller’s button and times how long the computer waits for the press. A program drew these twelve controllers by lot, once, from the 146 that have both numbers. A is Bluetooth and B is the cable, in ms.</p><div class="scroll wide" tabindex="0" role="region" aria-label="Table"><table style="--n:13"><thead><tr><th scope="col">Controller</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th></tr></thead><tbody><tr><td>A</td><td>12.2</td><td>24.7</td><td>6.0</td><td>5.6</td><td>24.9</td><td>9.0</td><td>25.0</td><td>14.1</td><td>12.9</td><td>22.6</td><td>7.3</td><td>25.2</td></tr><tr><td>B</td><td>2.5</td><td>5.2</td><td>2.4</td><td>2.3</td><td>8.0</td><td>6.1</td><td>3.7</td><td>8.2</td><td>11.4</td><td>4.0</td><td>2.5</td><td>25.3</td></tr></tbody></table></div><figure><div class="scroll broad"><img src="media/radio.svg" width="600" height="173" alt="A dot plot of twelve differences, Bluetooth minus cable, in milliseconds: −0.1, 1.5, 2.9, 3.3, 3.6, 4.8, 5.9, 9.7, 16.9, 18.6, 19.5, 21.3. The interval runs from 4.0 to 14.0 with the mean at 9.0. A dashed line at 11.1 is the mean of all 146." loading="lazy"></div><figcaption>The twelve differences, their interval, and the mean of all 146.</figcaption></figure><p>One controller gives both numbers of a pair, so n is 12. The mean difference is 9.0 and s is 7.9. The interval runs from 4.0 to 14.0, with <span class="nb">t = 3.96</span> and <span class="nb">p = 0.002.</span> Bluetooth is slower. With a threshold of <span class="nb">17 ms</span> that is too small to matter, and with a threshold of <span class="nb">3 ms</span> it matters. Twelve of 146 are fewer than <span class="nb">10 percent,</span> so that condition holds too.</p><p>Here the true mean can be looked up. For all 146 it is 11.1, and the interval holds it. Ask for whom the result speaks. The 146 are the controllers that somebody has tested, and nobody drew those. A pair that has lost its own numbers can write its paper about these twelve.</p>
+    </section>
+    <section id="p-without-a-controller" aria-labelledby="p-without-a-controller-h">
+      <h3 id="p-without-a-controller-h">Without a controller</h3>
+      <p>In the target lab a mouse against a trackpad or a finger is as good a question. The reaction lab takes the space bar or a tap. The filter lab needs neither a controller nor people.</p>
+    </section>
+    <section id="p-with-padforge-on-a-windows-pc" aria-labelledby="p-with-padforge-on-a-windows-pc-h">
+      <h3 id="p-with-padforge-on-a-windows-pc-h">With PadForge on a Windows PC</h3>
+      <p>PadForge puts a curve between the real stick and the lab, and that makes a good question: does the curve change the time for one tap? On the controller’s page, under Sticks &amp; Triggers, each stick has a Sensitivity preset: A is Linear, B another one. In the target lab, leave only Stick switched on. The browser now sees two controllers. Pick PadForge’s at the top of the lab. The <a href="https://padforge.org/education/setup/">setup page</a> says what gets installed and who has to approve it.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 16-18, 300 minutes, about 110 of them on a screen. Counts as Math.</p>
+    <p class="ls-gets"><a href="P8-a-study-of-your-own-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="P8-a-study-of-your-own-home-guide.pdf" download aria-label="Home guide, PDF, 84 KB">PDF<span>84 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child plans an experiment, measures, and writes a paper of 800 to 1,200 words. It takes two weeks. You have three small jobs: you sign the plan, you are the person who is tested, and you read the paper first. You don’t need to know statistics.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer, tablet or phone with a browser. A game controller, if you have one. The labs also take a mouse, a finger or a key.</li><li>The project packet, printed once. “A pair” is your child. “Another pair” and “your teacher” are you.</li><li>A cup with twelve slips of paper, and a calculator with statistics or a spreadsheet.</li></ul>
+    </section>
+    <section id="h-days-1-and-2-one-question" aria-labelledby="h-days-1-and-2-one-question-h">
+      <h3 id="h-days-1-and-2-one-question-h">Days 1 and 2: One question <span class="min">60 minutes</span></h3>
+      <div class="say loud"><b>Ask</b><p>A made-up ad says that 8 of 10 players are faster with controller B, and that it saves <span class="nb">12 milliseconds</span> on average. Would you buy it?</p></div><div class="say"><b>Expect</b><p>Any answer. Write it down. The question comes back on <span class="nb">Day 9.</span></p></div><p>Your child opens one of the three labs and does <span class="nb">tasks 1</span> to 3: one change, one number, a trial, a guess and a threshold. The packet has the addresses of the labs and questions to borrow. A good question is one whose answer neither of you knows.</p><p>A family is too small for ten people. So your child tests one person ten times, and that person is you. In the packet a round takes the place of a person. n is the number of rounds, and before each round you draw one of the slips from <span class="nb">task 4.</span> An odd number starts with A, an even one <span class="nb">with B.</span></p>
+    </section>
+    <section id="h-day-3-you-sign" aria-labelledby="h-day-3-you-sign-h">
+      <h3 id="h-day-3-you-sign-h">Day 3: You sign <span class="min">30 minutes</span></h3>
+      <p>Your child does <span class="nb">tasks 4</span> and 5 and says the two sentences to you. You may say no, and you may stop at any time. Then read the five lines in <span class="nb">task 5.</span> If all five are there, sign. If you have to ask what something means, a sentence is missing.</p>
+    </section>
+    <section id="h-days-4-to-8-ten-rounds" aria-labelledby="h-days-4-to-8-ten-rounds-h">
+      <h3 id="h-days-4-to-8-ten-rounds-h">Days 4 to 8: Ten rounds <span class="min">50 minutes</span></h3>
+      <p>Do two rounds a day, about ten minutes with a warm-up. Your child runs the test, reads both numbers off the screen and writes them into <span class="nb">task 6</span> at once. Then the page is loaded again for the next round.</p><p>If nobody has the time, your child can be the person. Or your child takes the filter lab: twelve words, two filters and 24 numbers, all in an hour.</p>
+    </section>
+    <section id="h-day-9-a-graph-and-an-interval" aria-labelledby="h-day-9-a-graph-and-an-interval-h">
+      <h3 id="h-day-9-a-graph-and-an-interval-h">Day 9: A graph and an interval <span class="min">60 minutes</span></h3>
+      <p>Your child does <span class="nb">task 7</span> with the ten people of the ad, and you compare it with the answer key. Then come <span class="nb">tasks 8</span> and 9 with the numbers of <span class="nb">task 6.</span> One condition in <span class="nb">task 9</span> is weak here, because the same person learns from round to round. Your child writes that down.</p><div class="say loud"><b>Ask</b><p>Would you buy controller B now?</p></div><div class="say"><b>Expect</b><p>We can’t tell. B could be <span class="nb">25.5 milliseconds</span> faster or 1.5 slower.</p></div>
+    </section>
+    <section id="h-day-10-the-paper" aria-labelledby="h-day-10-the-paper-h">
+      <h3 id="h-day-10-the-paper-h">Day 10: The paper <span class="min">100 minutes</span></h3>
+      <p>Your child writes the paper over a day or two. Read the draft and write in <span class="nb">task 10</span> what was found, in your own words. If that isn’t what your child meant, the paper gets clearer. One sentence belongs in <span class="nb">part 4:</span> the result is about one person and nobody else.</p><p>Then tell the end of the ad. A and B are the same controller. A program made the ten people up and drew both columns by one rule, again and again, until B was 12 ahead. That took 17 tables, and the ad kept quiet about 16 of them.</p><p>Score the work with the rubric on the last page. The answer key has a whole paper with 36 of <span class="nb">40 points</span> and the reason for each line.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 14 or 15: ten rounds, the dot plot and one sentence. Leave out the interval, and let 400 words be enough.</li><li>Age 18 and up: ten friends and relatives, all adults, take the place of the ten rounds.</li><li>Two children: each is the person in the other one’s study.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Your child planned an experiment with matched pairs and an order drawn by chance, asked for consent, collected data, analyzed them with a dot plot and a 95% t interval, and wrote a paper on the result and its limits. Keep the signed packet, the table and the paper.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>AP® Statistics</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>ABET EAC student outcomes</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>CS2023 (ACM, IEEE-CS, AAAI)</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw10"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw11"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw12"><span>Virginia</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]),.ls-tables:has(#fw10:checked) [data-fw]:not([data-fw="10"]),.ls-tables:has(#fw11:checked) [data-fw]:not([data-fw="11"]),.ls-tables:has(#fw12:checked) [data-fw]:not([data-fw="12"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, English language arts</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/ELA_Standards1.pdf#page=65"><span class="nb">WHST.11-12.2</span></a></td><td role="cell">Write a text that explains, such as the report of an experiment</td><td role="cell">Part</td><td role="cell">Students write up their experiment in four parts (task 10). Transitions and style are not taught.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/ELA_Standards1.pdf#page=66"><span class="nb">WHST.11-12.5</span></a></td><td role="cell">Improve a text by planning, revising and rewriting it for its reader</td><td role="cell">Full</td><td role="cell">A reader writes down what a draft says, and students repair the paper with it (task 10, Day 5).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="1">
+      <h3 id="g2">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=6">MP3</a></td><td role="cell">Build an argument from evidence, and weigh other people’s arguments</td><td role="cell">Full</td><td role="cell">Pairs say what another pair’s plan lacks (task 5) and what their own study can’t show (task 10).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=82"><span class="nb">S-IC.B.5</span></a></td><td role="cell">Compare two treatments with data from an experiment in which chance decides who gets which, and judge with a simulation whether luck could make the difference</td><td role="cell">Part</td><td role="cell">Students compare two treatments with data from their own experiment (tasks 4 to 9). The 1,000 simulated tables of Day 5 are shown to them on a slide, and they run none.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=82"><span class="nb">S-IC.B.6</span></a></td><td role="cell">Judge a report that rests on data</td><td role="cell">Full</td><td role="cell">Students judge an ad by eye (Day 1), by an interval (task 7) and by what it kept quiet (Day 5).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=81"><span class="nb">S-ID.A.1</span></a></td><td role="cell">Show one set of measurements as dots, bars or boxes along a number line</td><td role="cell">Part</td><td role="cell">Students draw a dot plot of their own differences by hand (task 8). Histograms and box plots are not drawn.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g3">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=9">SEP Analyzing and Interpreting Data <span class="nb">(9-12)</span></a></td><td role="cell">Answer a science or engineering question with statistics, such as a fitted function with its slope and intercept</td><td role="cell">Part</td><td role="cell">Students answer their question with a mean difference, its spread and a 95% interval or a t test (task 9). No function is fitted.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=7">SEP Planning and Carrying Out Investigations <span class="nb">(9-12)</span></a></td><td role="cell">Plan and run an investigation, and decide which data it needs, how many and how exact</td><td role="cell">Full</td><td role="cell">Pairs plan an experiment, choose the number of people with a table, repair the plan after another pair has run it, and then measure (tasks 1 to 6).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=28"><span class="nb">3B-DA-06</span></a></td><td role="cell">Choose how to gather data that can back up a claim</td><td role="cell">Full</td><td role="cell">Students choose a lab, a number, an order by chance and how many people to test (tasks 1 to 4).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g5">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=131"><span class="nb">S1-DSC-MI-07</span></a></td><td role="cell">Say what an analysis means for the question it began with</td><td role="cell">Full</td><td role="cell">Students turn an interval into an answer, for an ad and for their own question (tasks 7 and 9).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=133"><span class="nb">S1-DSC-PP-12</span></a></td><td role="cell">Gather, study and report data in a fair, open and private way</td><td role="cell">Full</td><td role="cell">Students get a yes first, write no names, and keep everybody in the table (tasks 5 and 6).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=133"><span class="nb">S1-DSC-PP-14</span></a></td><td role="cell">Write up an analysis so that different readers can follow it</td><td role="cell">Full</td><td role="cell">Students write a paper with four parts and test it on a reader who wasn’t there (task 10).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g6">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.5.b</a></td><td role="cell">Gather data, study it with digital tools and show it in ways that help decide</td><td role="cell">Full</td><td role="cell">Students collect data with a lab, work on them with a calculator or a spreadsheet, and decide with a graph and an interval (tasks 6 to 9).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g7">AP® Statistics</h3>
+<p class="fine">Effective Fall 2026</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">Statistics 1.5.A</a></td><td role="cell">Graph one quantity</td><td role="cell">Part</td><td role="cell">Students draw a dot plot of their own differences by hand, with a scale, a unit, 0 and their threshold (task 8). They make this one kind of graph.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">Statistics 1.6.A</a></td><td role="cell">Describe the shape, center and spread of a graph of one quantity</td><td role="cell">Part</td><td role="cell">Students say which way most dots lie, how far they spread and whether one stands alone (task 8). Shape comes up only as a condition (task 9).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">Statistics 1.10.A</a></td><td role="cell">Say what an investigative question has to contain</td><td role="cell">Part</td><td role="cell">Students ask one question with two treatments and one number (task 1) and name the mean they estimate (task 9). Hypotheses are given.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">Statistics 1.10.E</a></td><td role="cell">Say for whom the result of a study holds, and why</td><td role="cell">Full</td><td role="cell">Students say for whom their interval speaks (task 9) and who was not in the study (task 10). They hear why volunteers are no random sample.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">Statistics 1.13.A</a></td><td role="cell">Name what a well-designed experiment has</td><td role="cell">Part</td><td role="cell">Students plan two treatments, what stays the same, an order by chance and a sample size (tasks 1 and 4). Placebos and blinding are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">Statistics 4.2.B</a></td><td role="cell">Choose the right interval for a mean or a mean difference, and name what it estimates</td><td role="cell">Part</td><td role="cell">Students say which mean difference they estimate and for whom (task 9). The packet names the interval for them.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">Statistics 4.2.C</a></td><td role="cell">Check the conditions before you build an interval for a mean</td><td role="cell">Full</td><td role="cell">Students check three conditions for their own data: an order by chance, differences that don’t affect each other, no strong skew or outlier (task 9).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">Statistics 4.2.D</a></td><td role="cell">Work out a t interval for a mean or a mean difference</td><td role="cell">Full</td><td role="cell">Every student works out a 95% t interval for ten made-up differences (task 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">Statistics 4.2.E</a></td><td role="cell">Work out the standard error, the margin of error or the sample size for a t interval</td><td role="cell">Full</td><td role="cell">Students find s ÷ √n and the margin of error for ten differences (task 7), and use t* ÷ √n to see how far an interval will reach (task 4).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">Statistics 4.3.A</a></td><td role="cell">Say in context what an interval for a mean tells</td><td role="cell">Full</td><td role="cell">Students say which mean they estimate, for whom, and what the interval tells a reader (task 9).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">Statistics 4.3.B</a></td><td role="cell">Back a claim with an interval for a mean</td><td role="cell">Full</td><td role="cell">Students hold their interval against 0 and against the threshold they wrote down before the test, and find their claim in a table of rules (task 9).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">Statistics 4.3.C</a></td><td role="cell">Say how sample size and confidence level change the width of an interval</td><td role="cell">Part</td><td role="cell">Students see in a table how more people narrow an interval, and choose their number of people with it (task 4). The level stays at 95%.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g8">ABET EAC student outcomes</h3>
+<p class="fine">2026-2027</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2026-2027/">EAC Criterion 3 (3)</a></td><td role="cell">Explain work clearly to different listeners</td><td role="cell">Part</td><td role="cell">Students write one finding for two readers, with its interval and in a plain sentence, and test the paper on a reader who wasn’t there (tasks 9 and 10).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2026-2027/">EAC Criterion 3 (6)</a></td><td role="cell">Run experiments, read the data and draw conclusions</td><td role="cell">Full</td><td role="cell">Students plan and run an experiment, analyze it and draw a conclusion with limits (tasks 1 to 10).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g9">CS2023 (ACM, IEEE-CS, AAAI)</h3>
+<p class="fine">2023, body of knowledge</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">HCI-Evaluation</span></a></td><td role="cell">Test a design with people</td><td role="cell">Part</td><td role="cell">Pairs with the target lab test two devices with people (tasks 1 to 9). Interviews are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">MSF-Statistics</span></a></td><td role="cell">Describe data, estimate, fit lines and smooth</td><td role="cell">Part</td><td role="cell">Students work out a confidence interval or a test for a mean difference and check its conditions (task 9). Regression and smoothing are left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g10">California: Calculus and AP® Statistics standards</h3>
+<p class="fine">Kept in the 2013 mathematics standards, in force in 2026-27</p>      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf">AP Statistics 17.0</a></td><td role="cell">Work out a confidence interval, and the sample size for a margin of error you want</td><td role="cell">Part</td><td role="cell">Students work out a 95% t interval (tasks 7 and 9) and choose their number of people by its margin of error (task 4). Their people are no random sample.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g11">Florida: B.E.S.T. Mathematics</h3>
+<p class="fine">Florida’s B.E.S.T. Standards for Mathematics, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/15781">MA.912.DP.5.9</a></td><td role="cell">Compare two treatments with a randomized experiment</td><td role="cell">Full</td><td role="cell">Students compare A and B in their own experiment. Chance decides the order (tasks 4 to 9).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/15783">MA.912.DP.5.11</a></td><td role="cell">Judge a report that rests on data by its graphs, its arguments, its sample and its numbers</td><td role="cell">Part</td><td role="cell">Students judge an ad’s claim with a mean, a spread and an interval from its ten people (task 7). They read no graphs from the news.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g12">New York: Next Generation Mathematics</h3>
+<p class="fine">2017, updated June 2019, in force in 2026-27</p>      <table role="table" aria-labelledby="g12">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/nys-next-generation-mathematics-p-12-standards.pdf"><span class="nb">AII-S.IC.6a</span></a></td><td role="cell">Draw conclusions from summary numbers with statistics</td><td role="cell">Full</td><td role="cell">Students draw a conclusion from a mean, a spread and n, with a 95% interval (tasks 7 and 9).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/nys-next-generation-mathematics-p-12-standards.pdf"><span class="nb">AII-S.IC.6b</span></a></td><td role="cell">Question a claim in a text with the words of statistics</td><td role="cell">Full</td><td role="cell">Students answer an ad’s claim about 8 of 10 players with a mean, a spread and an interval (task 7), and learn on Day 5 what it kept quiet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g13">Texas: TEKS</h3>
+<p class="fine">2015 adoption, in effect for 2026-27</p>      <table role="table" aria-labelledby="g13">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf#page=29">§111.47(c)(2)(E)</a></td><td role="cell">Ask a question, gather the data it needs, analyze them and draw a conclusion</td><td role="cell">Full</td><td role="cell">Students ask a question of their own, decide which data it needs, gather and analyze them, and draw a conclusion with its limits (tasks 1 to 10).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf#page=29">§111.47(c)(2)(F)</a></td><td role="cell">Report the methods, the analysis and the conclusions of a data project</td><td role="cell">Full</td><td role="cell">Students report method, analysis and finding in a paper of 800 to 1,200 words (task 10).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf#page=30">§111.47(c)(6)(B)</a></td><td role="cell">Say how sample size, confidence level and spread change the margin of error</td><td role="cell">Part</td><td role="cell">Students use a table and a guess at the spread to say how far an interval reaches with more or fewer people (task 4). The level stays at 95%.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf#page=30">§111.47(c)(6)(E)</a></td><td role="cell">Say what a confidence interval tells about a population</td><td role="cell">Part</td><td role="cell">Students interpret the interval for an ad’s ten people and their own (tasks 7 and 9). Intervals from published reports are left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="12">
+      <h3 id="g14">Virginia: Standards of Learning, Mathematics</h3>
+<p class="fine">2023, fully in force since 2024-25</p>      <table role="table" aria-labelledby="g14">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/standards-of-learning/2023-mathematics-sol">PS.DC.3</a></td><td role="cell">Plan and run a well-designed experiment</td><td role="cell">Part</td><td role="cell">Students plan and run their own experiment with matched pairs and an order by chance (tasks 1 to 9). Blinding and other designs are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/standards-of-learning/2023-mathematics-sol">PS.IS.2</a></td><td role="cell">Decide about a population mean with a t interval or a t test</td><td role="cell">Part</td><td role="cell">Students check the conditions, work out a t interval for a mean difference and interpret it (tasks 7 and 9). Sampling distributions are not taught.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>Mouse, stick and Wii Remote: <a href="https://www.yorku.ca/mack/gi2009.html">Natapov, Castellucci and MacKenzie, 2009</a>.</li><li>The twelve controllers and the mean of all 146: <a href="https://gamepadla.com/">Gamepadla, by John Punch</a>, read on December 30, 2026.</li><li>A tone comes 44 to <span class="nb">99 ms</span> after the picture, in five programs in Chrome on Windows 10: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7512138">Bridges and others, 2020</a>.</li><li>What a 95% interval for a mean says, with the formula: <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm">NIST, Engineering Statistics Handbook</a>.</li><li>Both filters: the lesson <a href="https://padforge.org/education/lessons/smooth-but-slow/">Smooth but Slow</a>.</li><li>The ad’s ten people, the 1,000 tables and the twelve recordings are made up by programs.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>ISTE Standards © 2024 4.02, ISTE (International Society for Technology in Education), iste.org. All rights reserved.</p><p>ABET did not review these lessons.</p><p>Windows is a trademark of Microsoft.</p><p>Wii is a trademark of Nintendo.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

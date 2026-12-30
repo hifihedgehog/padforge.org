@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Button Made of Foil | PadForge Education</title>
+<meta name="description" content="Two pieces of foil, two wires and eleven lines of code make a button for a game controller. A free lesson for grades 6-8: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/foil-button/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/foil-button/">
+<meta property="og:title" content="A Button Made of Foil">
+<meta property="og:description" content="Two pieces of foil, two wires and eleven lines of code make a button for a game controller. A free lesson for grades 6-8: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/foil-button/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A game controller cut out of cardboard with pads of foil for buttons. The pad named A glows, and so does the A of the real controller beside it">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "A Button Made of Foil",
+ "description": "Two pieces of foil, two wires and eleven lines of code make a button for a game controller.",
+ "url": "https://padforge.org/education/lessons/foil-button/",
+ "image": "https://padforge.org/education/lessons/foil-button/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 6-8",
+ "about": [
+  "Computer science",
+  "Engineering",
+  "Science"
+ ],
+ "timeRequired": "PT90M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/embedded/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/embedded/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/embedded/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A game controller cut out of cardboard with pads of foil for buttons. The pad named A glows, and so does the A of the real controller beside it" fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/embedded/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">A Button Made of Foil</h1>
+    <div class="ls-go">
+      <p class="t-lede">Two pieces of foil, two wires and eleven lines of code make a button for a game controller.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/contact/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="B02-a-button-made-of-foil.zip" data-files="B02-a-button-made-of-foil-slides.pptx B02-a-button-made-of-foil-slides.pdf B02-a-button-made-of-foil-lesson-plan.docx B02-a-button-made-of-foil-lesson-plan.pdf B02-a-button-made-of-foil-student-sheet.docx B02-a-button-made-of-foil-student-sheet.pdf B02-a-button-made-of-foil-quiz.docx B02-a-button-made-of-foil-quiz.pdf B02-a-button-made-of-foil-answer-keys.docx B02-a-button-made-of-foil-answer-keys.pdf B02-a-button-made-of-foil-home-guide.docx B02-a-button-made-of-foil-home-guide.pdf">Get everything<span class="ls-size">1.9 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>6-8</dd></div>
+    <div><dt>Subject</dt><dd>Computer science, Engineering, Science</dd></div>
+    <div><dt>Time</dt><dd>2 periods of 45 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One Raspberry Pi with PadForge Embedded for each team of three or four (4 Model B, 400, 5, 500 or 500+)</li><li>One computer for each Raspberry Pi, with a terminal and a browser, connected to its USB-C port</li><li>The student sheet, one for each student</li></ul></dd></div>
+    <div class="ls-need"><dt>One team needs</dt><dd><ul><li>A strip of cardboard, 30 by <span class="nb">10 centimeters,</span> and two short strips to fold</li><li>Kitchen foil, tape, scissors and a ruler</li><li>Two jumper wires, female to male, about <span class="nb">20 centimeters</span> long</li><li>A coin, a bare metal paper clip, a pencil lead, paper and an eraser</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Teams tape two pieces of foil to cardboard and watch a number on the screen change from 1 to 0 when something closes the gap. They guess which things will do that, and test each one. On the second day they read an eleven-line program that turns the 0 into a press of the A button. They add a flap, change the program to another button, and find a fault that another team hid.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="B02-a-button-made-of-foil-slides.pptx" download aria-label="Slides, PowerPoint, 0.3 MB">PowerPoint<span>0.3 MB</span></a><a href="B02-a-button-made-of-foil-slides.pdf" download aria-label="Slides, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="B02-a-button-made-of-foil-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.2 MB">Word<span>0.2 MB</span></a><a href="B02-a-button-made-of-foil-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="B02-a-button-made-of-foil-student-sheet.docx" download aria-label="Student sheet, Word, 69 KB">Word<span>69 KB</span></a><a href="B02-a-button-made-of-foil-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="B02-a-button-made-of-foil-quiz.docx" download aria-label="Quiz, Word, 52 KB">Word<span>52 KB</span></a><a href="B02-a-button-made-of-foil-quiz.pdf" download aria-label="Quiz, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="B02-a-button-made-of-foil-answer-keys.docx" download aria-label="Answer keys, Word, 63 KB">Word<span>63 KB</span></a><a href="B02-a-button-made-of-foil-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="B02-a-button-made-of-foil-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B02-a-button-made-of-foil-home-guide.pdf" download aria-label="Home guide, PDF, 91 KB">PDF<span>91 KB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="B02-a-button-made-of-foil-student-sheet.docx" download aria-label="Student sheet, Word, 69 KB">Word<span>69 KB</span></a><a href="B02-a-button-made-of-foil-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="B02-a-button-made-of-foil-answer-keys.docx" download aria-label="Answer keys, Word, 63 KB">Word<span>63 KB</span></a><a href="B02-a-button-made-of-foil-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="B02-a-button-made-of-foil-quiz.docx" download aria-label="Quiz, Word, 52 KB">Word<span>52 KB</span></a><a href="B02-a-button-made-of-foil-quiz.pdf" download aria-label="Quiz, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="B02-a-button-made-of-foil-home.zip" data-files="B02-a-button-made-of-foil-student-sheet.docx B02-a-button-made-of-foil-student-sheet.pdf B02-a-button-made-of-foil-quiz.docx B02-a-button-made-of-foil-quiz.pdf B02-a-button-made-of-foil-answer-keys.docx B02-a-button-made-of-foil-answer-keys.pdf B02-a-button-made-of-foil-home-guide.docx B02-a-button-made-of-foil-home-guide.pdf" aria-label="Everything for home, ZIP, 0.7 MB">ZIP<span>0.7 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: A Button Made of Foil"><img src="media/slide-01.webp" width="560" height="315" alt="A Button Made of Foil A game controller cut out of cardboard with pads of foil for buttons. The pad named A glows, and so does the A of the real controller beside it. Two pieces of foil, two wires and eleven lines of code make a button for a game controller." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: How does a game know that you pressed?"><img src="media/slide-02.webp" width="560" height="315" alt="How does a game know that you pressed? Cardboard, foil and two wires. What tells the screen?" loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: Build the switch"><img src="media/slide-03.webp" width="560" height="315" alt="Build the switch Two pieces of foil that never touch. One wire on each. Metal on foil, tape on top. The foil switch from above. Cardboard, 15 by 10 centimeters, with two pieces of foil, 5 by 6 centimeters each, and a gap of 1 centimeter between them. A wire is taped to each piece. One leads to pin 9 and one to pin 11." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: Five steps to a switch"><img src="media/slide-04.webp" width="560" height="315" alt="Five steps to a switch Cut the cardboard, 30 by 10 centimeters. Fold it in the middle. Cut two pieces of foil, 5 by 6 centimeters. Tape them to one half, with a gap of 1 centimeter. Tape one wire to each piece. Metal touches foil. Leave the other wire ends where they are." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: Two wires, two pins"><img src="media/slide-05.webp" width="560" height="315" alt="Two wires, two pins The 40 pins of a Raspberry Pi in two rows. Pin 1 is at the left end of the lower row and pin 2 above it. On a 4 Model B and a 5, the USB ports are at the right end. One wire goes from pin 11, which is GPIO 17, to a piece of foil. The other goes from pin 9, which is ground, to a second piece of foil. Pins 1, 2, 4 and 17 are crossed out because they carry power. Pin 11 reads the foil. Pin 9 is ground." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: Ask the pin"><img src="media/slide-06.webp" width="560" height="315" alt="Ask the pin What watch.py prints: six ones while the gap is open, four zeros while foil lies across the gap, and three ones when it is open again. There are ten readings in a second, so the zeros lasted about 0.4 seconds. Lay foil across the gap and watch the row change." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: Guess first, then test"><img src="media/slide-07.webp" width="560" height="315" alt="Guess first, then test Write your guess: 1 or 0. Lay the thing across the gap and press it down. Read the number and write it down. Closed circuit or open one? Write that too. Do task 2 when your table is full." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: Zero or one?"><img src="media/slide-08.webp" width="560" height="315" alt="Zero or one? The pin read 0. Foil, coin, paper clip, pencil lead. These are conductors. The pin read 1. Paper, eraser, air. These are insulators." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: Follow the path with your finger"><img src="media/slide-09.webp" width="560" height="315" alt="Follow the path with your finger Two drawings of the same circuit. In both, 3.3 volts inside the Raspberry Pi go through a resistor to GPIO 17, and a wire leads on to a piece of foil. A second piece of foil is wired to ground. On the left there is a gap between the two pieces and the pin reads 1. On the right a third piece of foil bridges the gap, current runs around the loop to ground, and the pin reads 0. Open: no way around. Closed: around to ground." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: Words for today"><img src="media/slide-10.webp" width="560" height="315" alt="Words for today circuit. A path that electric current can follow all the way around. switch. A gap in a circuit that you can close and open again. conductor. A material that lets current through. insulator. A material that keeps current back." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: watch.py prints 1 1 0 0 0 1 1 1. What happened?"><img src="media/slide-11.webp" width="560" height="315" alt="watch.py prints 1 1 0 0 0 1 1 1. What happened? Three presses. One press, about 0.3 seconds long. One press, about 0.5 seconds long. Five presses, all of them short." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: watch.py prints 1 1 0 0 0 1 1 1. What happened?"><img src="media/slide-12.webp" width="560" height="315" alt="watch.py prints 1 1 0 0 0 1 1 1. What happened? Three presses. One press, about 0.3 seconds long  ✓. One press, about 0.5 seconds long. Five presses, all of them short. Three zeros in a row are one press of 0.3 seconds." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Day 2: make it a button"><img src="media/slide-13.webp" width="560" height="315" alt="Day 2: make it a button Foil under the flap closes . the gap. Press, and the 1 turns into a 0. The foil button from the side. The cardboard is folded at the left, so that one half is a flap over the two pieces of foil. A third piece of foil sits under the flap. Folded strips of cardboard at both ends hold the flap up. A press brings the foil under the flap down onto the two pieces, and the gap is closed." loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: Ten out of ten"><img src="media/slide-14.webp" width="560" height="315" alt="Ten out of ten Stop watch.py with Ctrl+C. Start python3 button.py. Press ten times and watch PadForge’s page. How often did A light up? Write it down. Not ten? Change one thing and test again." loading="lazy"></a></li>
+    <li><a href="slides/15.webp" data-slide aria-label="Open slide 15: Where does the 0 turn into an A?"><img src="media/slide-15.webp" width="560" height="315" alt="Where does the 0 turn into an A? Eleven lines of code do it." loading="lazy"></a></li>
+    <li><a href="slides/16.webp" data-slide aria-label="Open slide 16: The whole program"><img src="media/slide-16.webp" width="560" height="315" alt="The whole program from time import sleep. from pins import Button. from pad import Pad. foil = Button(17)          # GPIO 17 is pin 11. pad = Pad(&#34;Foil Pad&#34;)      # the name that PadForge shows. while True:.     if foil.is_pressed:.         pad.press(&#34;A&#34;).     else:.         pad.release(&#34;A&#34;).     sleep(0.01)            # look about 100 times a second." loading="lazy"></a></li>
+    <li><a href="slides/17.webp" data-slide aria-label="Open slide 17: Line 9 says B, line 11 still says A. What happens?"><img src="media/slide-17.webp" width="560" height="315" alt="Line 9 says B, line 11 still says A. What happens? B lights up while you press. B lights up and never goes dark. A and B light up together. Nothing lights up." loading="lazy"></a></li>
+    <li><a href="slides/18.webp" data-slide aria-label="Open slide 18: Line 9 says B, line 11 still says A. What happens?"><img src="media/slide-18.webp" width="560" height="315" alt="Line 9 says B, line 11 still says A. What happens? B lights up while you press. B lights up and never goes dark  ✓. A and B light up together. Nothing lights up. Line 11 lets go of A. Nothing ever lets go of B." loading="lazy"></a></li>
+    <li><a href="slides/19.webp" data-slide aria-label="Open slide 19: A press goes through six links"><img src="media/slide-19.webp" width="560" height="315" alt="A press goes through six links Six links from left to right: the foil closes the gap, the pin reads 0, the program presses A, PadForge plays the virtual controller, the USB cable carries it, and the game sees A. Under the second link stands watch.py, under the fourth the page of PadForge, and under the last the PC. These are the three places to look. One broken link is enough to stop it." loading="lazy"></a></li>
+    <li><a href="slides/20.webp" data-slide aria-label="Open slide 20: Break it, find it"><img src="media/slide-20.webp" width="560" height="315" alt="Break it, find it Swap places with another team. Break one link while they look away. Just one. Look at watch.py, then at the page, then at the PC. Stop at the first place that is wrong. Say which link it was, and how you know. QR code that opens padforge.org/education/labs/contact. padforge.org/education. /labs/contact." loading="lazy"></a></li>
+    <li><a href="slides/21.webp" data-slide aria-label="Open slide 21: Four buttons, five wires"><img src="media/slide-21.webp" width="560" height="315" alt="Four buttons, five wires A panel with four buttons. Four pieces of foil stand in a row, named A, B, X and Y. Each has a wire of its own, to pins 11, 13, 15 and 16. Under them lies one long strip of foil with a single wire to pin 9, which is ground. One strip of foil is ground for all four." loading="lazy"></a></li>
+    <li><a href="slides/22.webp" data-slide aria-label="Open slide 22: Before you go"><img src="media/slide-22.webp" width="560" height="315" alt="Before you go watch.py changes from 1 to 0, and the game sees nothing. Where do you look next, and why?" loading="lazy"></a></li>
+    <li><a href="slides/23.webp" data-slide aria-label="Open slide 23: Credits"><img src="media/slide-23.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/embedded/education. Raspberry Pi is a trademark of Raspberry Pi Ltd. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: The levels of 0.8 and 2.0 volts and the resistor of about 47,000 ohms: Raspberry Pi 4 Model B datasheet, table of DC characteristics. Which pins are ground, which carry power, and how the row lies on each board: Raspberry Pi documentation, GPIO. How a controller’s own buttons close a circuit: 8BitDo Ultimate button pads, a repair guide on iFixit. The resistance of skin: Worker Deaths by Electrocution, NIOSH publication 98-131. How PadForge greets a new controller: Your First Controller." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="B02" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-one-becomes-zero">Day 1: One becomes zero<span>45 min</span></a></li>
+      <li><a href="#p-day-2-zero-becomes-a">Day 2: Zero becomes A<span>45 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-with-one-raspberry-pi">With one Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-without-a-raspberry-pi">Without a Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-getting-the-raspberry-pi-ready">Getting the Raspberry Pi ready</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Build a switch from foil and tell from a 1 or a 0 whether its circuit is closed.</li><li>Predict which materials close a circuit, then test them.</li><li>Read a short program, say what it will do, and change it.</li><li>Find a fault by checking one link of the chain at a time.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Get each Raspberry Pi ready. The steps are under “Getting the Raspberry Pi ready” in the plan.</li><li>Switch the Raspberry Pi off. Push one wire onto pin 9 and one onto pin 11, and tape both down. The picture is at the end of the plan. Students hold only the free ends.</li><li>Build one foil button yourself and try it, on the Raspberry Pi and on the screen the class will see.</li><li>Print the sheet.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>circuit</dt><dd>A path that electric current can follow all the way around.</dd></div><div><dt>switch</dt><dd>A gap in a circuit that you can close and open again.</dd></div><div><dt>conductor</dt><dd>A material that lets current through.</dd></div><div><dt>insulator</dt><dd>A material that keeps current back.</dd></div><div><dt>pin</dt><dd>One of the metal posts on a Raspberry Pi where a wire goes on.</dd></div><div><dt>ground</dt><dd>The side of a circuit that counts as 0 volts. Current returns to it.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A switch is a gap in a circuit. Close the gap, and current can run all the way around. Open it, and nothing runs.</p><p>A Raspberry Pi can check such a gap. Inside its chip, a resistor leads from 3.3 volts to a pin. While the gap is open, the pin stays at 3.3 volts and a program reads 1. When foil bridges the gap, the pin is joined to ground, falls to almost 0 volts, and the program reads 0. So a press is a 0. That surprises most people the first time.</p><figure><div class="scroll broad"><img src="media/gap.svg" width="600" height="230" alt="Two drawings of the same circuit. In both, 3.3 volts inside the Raspberry Pi go through a resistor to GPIO 17, and a wire leads on to a piece of foil. A second piece of foil is wired to ground. On the left there is a gap between the two pieces and the pin reads 1. On the right a third piece of foil bridges the gap, current runs around the loop to ground, and the pin reads 0." loading="lazy"></div><figcaption>Open: the pin reads 1. Closed: current runs around to ground, and the pin <span class="nb">reads 0.</span></figcaption></figure><p>The rest is a program of eleven lines. It looks at the pin about <span class="nb">100 times</span> a second. When the pin reads 0 it says “A is down”, and otherwise it says “A is up”. PadForge takes that to the PC as the button of a game controller. Many controllers’ own buttons work the same way, with a pad of rubber that conducts in place of the foil.</p><p>The current is about 70 millionths of an ampere, far too small to feel. What can be harmed is the Raspberry Pi: a wire from a power pin to another pin can break it. That is why you put the two wires on, and why students leave them there.</p>
+    </section>
+    <section id="p-day-1-one-becomes-zero" aria-labelledby="p-day-1-one-becomes-zero-h">
+      <h3 id="p-day-1-one-becomes-zero-h">Day 1: One becomes zero <span class="min">45 minutes</span></h3>
+      <h3><span>Engage</span> <span class="min">6 minutes</span></h3><p>Have your own foil button wired and <code>button.py</code> running. Show PadForge’s page on the big screen, or the lab under Program. Press the cardboard, and A lights up.</p><div class="say loud"><b>Say</b><p>This is cardboard, kitchen foil and two wires. There is no battery in it and no chip.</p></div><div class="say loud"><b>Ask</b><p>How does the computer know that I pressed it?</p></div><div class="say"><b>Expect</b><p>“It feels the pressure” and “The foil sends a signal” are common. Write both on the board and leave them there. The tests will rule them out.</p></div><p>Let two students press. Then ask pairs to guess what would happen with paper in place of the foil.</p><h3><span>Explore</span> <span class="min">25 minutes</span></h3><p>One student builds, one sits at the computer, and one writes. They swap when the tests begin.</p><figure><img src="media/above.svg" width="470" height="372" alt="The foil switch from above. Cardboard, 15 by 10 centimeters, with two pieces of foil, 5 by 6 centimeters each, and a gap of 1 centimeter between them. A wire is taped to each piece. One leads to pin 9 and one to pin 11." loading="lazy"><figcaption>The metal end of each wire lies right on the foil, under the tape.</figcaption></figure><ol><li>Teams cut the strip of cardboard, fold it in the middle and lay it open. They tape two pieces of foil to one half, with a gap of <span class="nb">1 centimeter,</span> and one wire to each piece.</li><li>At the computer they start <code>watch.py</code>. It prints what the pin reads, ten times a second.</li><li>They lay a strip of foil across the gap, and the row changes from 1 to 0. Now the switch works.</li><li>They do <span class="nb">task 1:</span> guess, test, write. When the table is full they do <span class="nb">task 2.</span></li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>python3 watch.py</b>
+</span><span>1 1 1 1 1 1 0 0 0 0 1 1 1
+</span></code></pre><div class="say"><b>Look for</b><p>Tape between the wire’s metal and the foil. The metal has to touch.</p></div><div class="say"><b>Look for</b><p>Foil that reaches across the gap. Then the pin reads 0 all the time.</p></div><div class="say"><b>Look for</b><p>Teams that write the guess after the test. A wrong guess costs nothing.</p></div><div class="say"><b>Look for</b><p>Teams that are done early. Their next test is a finger, first dry and then wet. What it does stands under “Stretch”.</p></div><h3><span>Explain</span> <span class="min">12 minutes</span></h3><p>Show the open circuit. Let a student follow the path with a finger: 3.3 volts, resistor, pin, wire, foil, gap.</p><div class="say loud"><b>Ask</b><p>Where does the path end?</p></div><div class="say"><b>Expect</b><p>At the gap. There is no way around, so no current runs. The pin stays at 3.3 volts and <span class="nb">reads 1.</span></p></div><p>Lay the foil across. The finger now gets all the way to ground.</p><div class="say loud"><b>Say</b><p>The pin is joined to ground. It falls to almost 0 volts and reads 0. In this circuit, a press is <span class="nb">a 0.</span></p></div><p>Collect the results in two columns on the board, conductors and insulators. Go back to the first two guesses. Did pressing hard on the paper change the number? Does foil do anything without the wires? Students cross out what the tests ruled out, and do <span class="nb">task 3.</span></p>
+    </section>
+    <section id="p-day-2-zero-becomes-a" aria-labelledby="p-day-2-zero-becomes-a-h">
+      <h3 id="p-day-2-zero-becomes-a-h">Day 2: Zero becomes A <span class="min">45 minutes</span></h3>
+      <h3><span>Explore</span> <span class="min">10 minutes</span></h3><p>Teams get their switch back and make a button of it.</p><figure><img src="media/flap.svg" width="500" height="330" alt="The foil button from the side. The cardboard is folded at the left, so that one half is a flap over the two pieces of foil. A third piece of foil sits under the flap. Folded strips of cardboard at both ends hold the flap up. A press brings the foil under the flap down onto the two pieces, and the gap is closed." loading="lazy"><figcaption>A press brings the third piece of foil down across the gap.</figcaption></figure><ol><li>They stop <code>watch.py</code> with Ctrl+C, because only one program at a time can use the pin. Then they start <code>button.py</code>.</li><li>They tape a piece of foil under the flap, 9 by <span class="nb">5 centimeters,</span> and set a folded strip of cardboard under each end of it.</li><li>They press ten times and watch the controller on PadForge’s page. That is <span class="nb">task 4.</span></li></ol><div class="say"><b>Look for</b><p>Teams that change three things at once. Ask which of the three helped.</p></div><div class="say"><b>Look for</b><p>A count above ten. It is right. A contact that trembles closes twice in one press, and both count.</p></div><h3><span>Explain</span> <span class="min">8 minutes</span></h3><p>Show <code>button.py</code>. Eleven students read one line each.</p><pre class="code num" tabindex="0" role="region" aria-label="Code, marked: line 8, 9, 10, 11"><code><span>from time import sleep
+</span><span>from pins import Button
+</span><span>from pad import Pad
+</span><span>
+</span><span>foil = Button(17)          # GPIO 17 is pin 11
+</span><span>pad = Pad("Foil Pad")      # the name that PadForge shows
+</span><span>while True:
+</span><mark>    if foil.is_pressed:
+</mark><mark>        pad.press("A")
+</mark><mark>    else:
+</mark><mark>        pad.release("A")
+</mark><span>    sleep(0.01)            # look about 100 times a second
+</span></code></pre><div class="say loud"><b>Ask</b><p>The pin reads 0 when the foil is closed. Where is that 0 in this program?</p></div><div class="say"><b>Expect</b><p>It isn’t there. The file <code>pins.py</code> hides it: <code>is_pressed</code> is true when the pin reads 0. Somebody wrote that once, so that this program reads almost like a sentence.</p></div><div class="say loud"><b>Ask</b><p>What is <span class="nb">line 12</span> for?</p></div><div class="say"><b>Expect</b><p>It waits a hundredth of a second before the next look. Without it, the program would keep the Raspberry Pi busy for nothing.</p></div><p>Students do <span class="nb">task 5.</span></p><h3><span>Elaborate</span> <span class="min">17 minutes</span></h3><ol><li><em>Change it <span class="nb">(5 minutes).</span></em> Students do <span class="nb">task 6,</span> and the foil becomes B. To change a line they open the program with <code>nano button.py</code>. Ctrl+O and Enter saves, and Ctrl+X leaves.</li><li><em>Break it, find it <span class="nb">(12 minutes).</span></em> Two teams swap places, and both work at the same time. They take <span class="nb">3 minutes</span> to break one link of the other team’s button and 5 to go back and find what is wrong with their own, with <span class="nb">task 7.</span> The last <span class="nb">4 minutes</span> are for the repair and for telling each other what gave it away.</li></ol><p>Good ways to break a link without breaking anything:</p><div class="scroll wide" tabindex="0" role="region" aria-label="Table"><table style="--n:4"><thead><tr><th scope="col">Broken link</th><th scope="col">What the other team did</th><th scope="col">watch.py</th><th scope="col">PadForge’s page</th></tr></thead><tbody><tr><td>Foil</td><td>slid a piece of paper under one wire’s metal end</td><td>stays <span class="nb">at 1</span></td><td>A stays dark</td></tr><tr><td>Foil</td><td>laid a thin strip of foil across the gap</td><td>stays <span class="nb">at 0</span></td><td>A stays lit</td></tr><tr><td>Program</td><td>wrote <code>Button(27)</code> in <span class="nb">line 5</span></td><td>changes <span class="nb">to 0</span></td><td>A stays dark</td></tr><tr><td>Program</td><td>wrote <code>release</code> in <span class="nb">line 9</span></td><td>changes <span class="nb">to 0</span></td><td>A stays dark</td></tr><tr><td>PadForge</td><td>turned the virtual controller off on its page</td><td>changes <span class="nb">to 0</span></td><td>the controller is off</td></tr></tbody></table></div><div class="say"><b>Look for</b><p>Teams that start in the middle. Ask what they know for sure, and which place shows it.</p></div><h3><span>Evaluate</span> <span class="min">8 minutes</span></h3><p>Students do <span class="nb">task 8</span> alone. Then each team says in one sentence which link was broken and what gave it away.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>On <span class="nb">day 1,</span> test five things in place of seven. On <span class="nb">day 2,</span> leave the flap out and let students press a strip of foil down by hand. Keep the search for the fault. Students need that habit in every later lesson.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“Open means it works.” An open door lets you through. An open switch lets nothing through. Ask for the path.</li><li>“1 means pressed.” Let them say the number out loud while they press.</li><li>“One wire is enough.” Take one off and watch. Current needs a way back.</li><li>“The foil sends the signal.” The foil only closes the gap. The 3.3 volts come from the Raspberry Pi.</li><li>“The program waits for a press.” It doesn’t wait. It looks again about <span class="nb">100 times</span> a second, and most of the time it finds <span class="nb">a 1.</span></li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English work with four words first: open, closed, press, let go. Each one has a movement of the hand. Before they write, they tell a partner: “When the gap is ___, the pin reads ___, because ___.”</p><p>Students with an IEP or a 504 plan can test four things in place of seven, speak or type their answers, and use the lab, where everything works with the keyboard. A team can make its button in any size. Two pieces of foil of 10 by <span class="nb">10 centimeters,</span> on a larger piece of cardboard with a wide flap, can be pressed with a fist, an elbow or a foot.</p><p>Students who don’t see the screen well can turn on the sound in the lab. It plays a low note for 0 and a high note <span class="nb">for 1.</span></p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>Build a panel with four buttons and run <code>panel.py</code>. How many wires does it take? Five: one for each button and one that they share, which is ground. A panel with ten buttons takes eleven. The last slide before the exit question shows the panel.</p><p>A second question: does a finger close the gap? Skin has up to 100,000 ohms when it is dry and about 1,000 when it is wet. With a dry finger the pin can stay above 2.2 volts and reads 1. With a wet one it falls below 0.1 volts and reads 0. This is safe with the Raspberry Pi’s 3.3 volts, and never with anything that plugs into a wall.</p>
+    </section>
+    <section id="p-with-one-raspberry-pi" aria-labelledby="p-with-one-raspberry-pi-h">
+      <h3 id="p-with-one-raspberry-pi-h">With one Raspberry Pi</h3>
+      <p>Keep it at the front, with its page on the big screen. Teams build at their tables and do <span class="nb">task 1</span> in the lab. Then each team brings its switch, tapes it to the two wires and shows one test. On <span class="nb">day 2</span> the class reads the program together, one student types the change, and the search for the fault runs in the lab.</p>
+    </section>
+    <section id="p-without-a-raspberry-pi" aria-labelledby="p-without-a-raspberry-pi-h">
+      <h3 id="p-without-a-raspberry-pi-h">Without a Raspberry Pi</h3>
+      <p>The lab has the whole lesson: things to lay across a gap, the same eleven lines to run and change, and a chain with a hidden fault. Students can still build the switch. A multimeter that beeps when its two tips are joined tests it as well as <code>watch.py</code> does.</p>
+    </section>
+    <section id="p-getting-the-raspberry-pi-ready" aria-labelledby="p-getting-the-raspberry-pi-ready-h">
+      <h3 id="p-getting-the-raspberry-pi-ready-h">Getting the Raspberry Pi ready</h3>
+      <p>This takes a while the first time and almost nothing after that. The lesson “The Card Decides” shows the class what the card does.</p><ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give the Raspberry Pi a name, such as <code>foil1</code>, a user name, your Wi-Fi, and turn on SSH.</li><li>Connect the USB-C port to the computer with a cable that carries data, and give it two minutes.</li><li>Open a terminal on the computer. Log in, get the class files and set them up with the lines below. The names <code>pi</code> and <code>foil1</code> stand for the ones you chose. No line that <code>check.py</code> prints may start with “NO”. If one does, it says what to do.</li><li>Switch it off, put the two wires on as in the picture below, and switch it on again. Start <code>python3 button.py</code> in the folder <code>class</code>.</li><li>Open <code>http://foil1.local</code> in the computer’s browser. The first time, the page shows an access code. Write it on a sticker for the board and click Open Page, because every other browser asks for it. PadForge then says “Foil Pad” and “Connected”, and asks what games should see. Click Xbox. That is needed once. The computer now has an Xbox controller, and your foil is its A button.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>ssh pi@foil1.local</b>
+</span><span><span class="you">$ </span><b>wget https://padforge.org/embedded/education/class.tar.gz</b>
+</span><span><span class="you">$ </span><b>tar xzf class.tar.gz</b>
+</span><span><span class="you">$ </span><b>cd class</b>
+</span><span><span class="you">$ </span><b>sudo sh setup.sh</b>
+</span><span><span class="you">$ </span><b>python3 check.py</b>
+</span></code></pre><p>The computer and the Raspberry Pi have to be in the same network. Many school networks keep devices apart. A small router without internet does the job. The command <code>scp class.tar.gz pi@foil1.local:</code> then brings the class files over from the computer.</p><p>The picture shows a 4 Model B or a 5 with its USB ports to the right. A 400, 500 or 500+ has its pins at the back, and there you turn the picture upside down. Pin 1 is at the top right then. Pins 1 and 40 are labeled.</p><figure><div class="scroll broad"><img src="media/pins.svg" width="600" height="234" alt="The 40 pins of a Raspberry Pi in two rows. Pin 1 is at the left end of the lower row and pin 2 above it. On a 4 Model B and a 5, the USB ports are at the right end. One wire goes from pin 11, which is GPIO 17, to a piece of foil. The other goes from pin 9, which is ground, to a second piece of foil. Pins 1, 2, 4 and 17 are crossed out because they carry power." loading="lazy"></div><figcaption>Pin 9 is ground and pin 11 is GPIO 17. Pins 1, 2, 4 and 17 carry power, and no wire goes there.</figcaption></figure>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 11-14, 60 minutes, about 20 of them on a screen. Counts as Computer science.</p>
+    <p class="ls-gets"><a href="B02-a-button-made-of-foil-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B02-a-button-made-of-foil-home-guide.pdf" download aria-label="Home guide, PDF, 91 KB">PDF<span>91 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>You and your child tape two pieces of foil to cardboard and turn them into a button of a game controller. At the end your child can tell you how a game knows that somebody pressed.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One Raspberry Pi with PadForge Embedded, a USB-C cable that carries data, and a computer. Plan an hour for the first setup. The steps are in the lesson plan under “Getting the Raspberry Pi ready”.</li><li>No Raspberry Pi? The lab in the browser has the whole lesson. Your child can still build the switch.</li><li>Two jumper wires, female to male. Kitchen foil, cardboard, tape, scissors and a ruler.</li><li>A coin, a bare metal paper clip, a pencil lead, paper and an eraser.</li><li>The student sheet for your child and the answer key for you.</li></ul>
+    </section>
+    <section id="h-put-the-wires-on" aria-labelledby="h-put-the-wires-on-h">
+      <h3 id="h-put-the-wires-on-h">Put the wires on <span class="min">5 minutes</span></h3>
+      <p>This part is yours. The low voltage on these pins can’t hurt your child, but a wire on the wrong pin can break the Raspberry Pi.</p><ol><li>Pull the USB-C cable, so that the Raspberry Pi is off.</li><li>Push one wire onto pin 9 and one onto pin 11, as in the picture in the lesson plan. Pins 1, 2, 4 and 17 carry power, and no wire goes there.</li><li>Tape both wires down and plug the cable in again. From now on your child touches only the free ends.</li></ol><div class="say loud"><b>Say</b><p>This is safe because it runs on 3.3 volts. Never do it with the wires of anything that plugs into a wall.</p></div>
+    </section>
+    <section id="h-build-and-test" aria-labelledby="h-build-and-test-h">
+      <h3 id="h-build-and-test-h">Build and test <span class="min">20 minutes</span></h3>
+      <p>Your child builds alone. You sit at the computer and start <code>watch.py</code>.</p><ol><li>Fold a strip of cardboard, 30 by <span class="nb">10 centimeters,</span> in the middle. Tape two pieces of foil, 5 by <span class="nb">6 centimeters,</span> to one half, with a gap of <span class="nb">1 centimeter.</span></li><li>Tape one wire to each piece. The metal end lies right on the foil.</li><li>Lay a strip of foil across the gap. The row on the screen changes from 1 <span class="nb">to 0.</span></li><li>Do <span class="nb">task 1.</span> Your child says a guess, you write it down, and then your child tests.</li></ol><div class="say loud"><b>Ask</b><p>Where does the path end when nothing lies across the gap?</p></div><div class="say"><b>Expect</b><p>At the gap. No current gets around, and the pin reads 1. With foil it gets around to ground, and the pin reads 0. In this circuit, a press is <span class="nb">a 0.</span></p></div>
+    </section>
+    <section id="h-make-it-a-button" aria-labelledby="h-make-it-a-button-h">
+      <h3 id="h-make-it-a-button-h">Make it a button <span class="min">20 minutes</span></h3>
+      <ol><li>Stop <code>watch.py</code> with Ctrl+C and start <code>button.py</code>.</li><li>Tape a piece of foil, 9 by <span class="nb">5 centimeters,</span> under the flap. A folded strip of cardboard under each end brings the flap up again.</li><li>Do <span class="nb">task 4:</span> press ten times and count how often the button on the screen lights up.</li><li>Read the program aloud, one line each. Then your child does <span class="nb">tasks 5</span> and 6 and turns the foil <span class="nb">into B.</span></li></ol>
+    </section>
+    <section id="h-find-the-fault" aria-labelledby="h-find-the-fault-h">
+      <h3 id="h-find-the-fault-h">Find the fault <span class="min">10 minutes</span></h3>
+      <p>Your child looks away. Break one link: slide paper under the metal end of one wire, lay a thin strip of foil across the gap, or write <code>Button(27)</code> in <span class="nb">line 5</span> of the program. Your child finds it with <span class="nb">task 7.</span> Then your child breaks one, and you look for it.</p>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">5 minutes</span></h3>
+      <p>Your child does <span class="nb">task 8</span> alone and tells you which links still work, and how they know.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 8 to 10: Stop after the tests of <span class="nb">task 1</span> and sort the things into two piles. Turn on the sound in the lab: a low note is a 0 and a high note is <span class="nb">a 1.</span></li><li>Age 15 and up: Build the panel with four buttons and run <code>panel.py</code>. Ask first how many wires ten buttons would take. It is eleven, because they share one ground.</li><li>Two children: One builds, one reads the numbers. They swap when the flap goes on.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Built a switch, tested which materials conduct, read and changed a short Python program, and found a fault by checking one link at a time. Keep the student sheet and a photo of the button.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>Virginia</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20G%20-%20Crosscutting%20Concepts%20FINAL%20edited%204.10.13.pdf#page=17">CCC Structure and Function <span class="nb">(6-8)</span></a></td><td role="cell">Shape a thing and choose its material so that it does its job</td><td role="cell">Full</td><td role="cell">Students use foil because it conducts, and fold cardboard into a flap that closes the gap under a finger and opens it again.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/ms-ets1-4-engineering-design"><span class="nb">MS-ETS1-4</span></a></td><td role="cell">Build a model that gives test data, and use it to change and retest a design until it works best</td><td role="cell">Part</td><td role="cell">Students count how many of ten presses arrive and use the count to improve the button, which is tested itself instead of a model.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=7">SEP Planning and Carrying Out Investigations <span class="nb">(6-8)</span></a></td><td role="cell">Run an investigation, or improve its plan, so that the data can answer the question</td><td role="cell">Full</td><td role="cell">Students lay a coin, paper, a pencil lead and other things across the gap, record what the pin reads, and sort conductors from insulators by the data.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=13"><span class="nb">2-CS-02</span></a></td><td role="cell">Plan a project in which a device and a program gather data and pass it on</td><td role="cell">Part</td><td role="cell">Students join a foil switch that they build to a program that sends each press to the PC, with the wiring and the program given to them.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=14"><span class="nb">2-CS-03</span></a></td><td role="cell">Find a fault in a device step by step, then repair it</td><td role="cell">Full</td><td role="cell">Students look at three places in a fixed order to find the link that another team broke in their button, and then they repair it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g3">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=63"><span class="nb">MS-PRO-RD-17</span></a></td><td role="cell">Say what the loops, the choices, the variables and the procedures do in a piece of code</td><td role="cell">Part</td><td role="cell">Students say what the loop, the if, the variables and the calls do in a short program, and they do not look inside the procedures.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=66"><span class="nb">MS-PRO-TR-19</span></a></td><td role="cell">Test a piece of technology step by step, improve it and record what changed</td><td role="cell">Part</td><td role="cell">Students press ten times, change one thing, press ten times again and write down each change, without a review of code.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">6-8.CS.3</span></a></td><td role="cell">Follow a fixed order to find and repair faults in hardware and software</td><td role="cell">Full</td><td role="cell">Students check the pin, the page and the PC in that order to find a fault in the foil or in the program, and repair it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">Florida: Computer Science</h3>
+<p class="fine">Florida’s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119772">SC.7.PE.3.6</a></td><td role="cell">Read a program step by step and say what it will do</td><td role="cell">Full</td><td role="cell">Students read a program line by line, write down what it will do with one line changed, and run it to check.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">New York: Computer Science and Digital Fluency</h3>
+<p class="fine">December 2020, full implementation since September 2024</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">7-8.NSD.3</span></a></td><td role="cell">Find and repair faults in a device with a checklist or a fixed method</td><td role="cell">Full</td><td role="cell">Students work through a list of three places to find what another team did to their button, and repair it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">Texas: TEKS</h3>
+<p class="fine">2022 adoption, taught since 2024-25</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=8">§126.19(c)(2)(C)</a></td><td role="cell">Change a program that was written before and make it better</td><td role="cell">Part</td><td role="cell">Students change two lines of a program that is given to them and run it, which gives another button rather than a better program.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">Virginia: Standards of Learning, Science</h3>
+<p class="fine">2018, still in force. The 2025 addition covers eleven other high school courses</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/science/standards-of-learning">PS.9</a></td><td role="cell">Know how charge, conductors, circuits and magnets work</td><td role="cell">Part</td><td role="cell">Students find out which materials close a circuit and which keep it open, and they do not get to static charge or magnets.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/embedded/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>The levels of 0.8 and 2.0 volts and the resistor of about 47,000 ohms: <a href="https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf">Raspberry Pi 4 Model B datasheet</a>, table of DC characteristics.</li><li>Which pins are ground, which carry power, and how the row lies on each board: <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi documentation, GPIO</a>.</li><li>How a controller’s own buttons close a circuit: <a href="https://www.ifixit.com/Guide/8bitdo-ultimate-wireless-button-conductive-pad-replacement/215553">8BitDo Ultimate button pads</a>, a repair guide on iFixit.</li><li>The resistance of skin: <a href="https://webarchive.library.unt.edu/eot2008/20090116090514/http:/www.cdc.gov/niosh/docs/98-131/overview.html">Worker Deaths by Electrocution</a>, NIOSH publication 98-131.</li><li>How PadForge greets a new controller: <a href="https://padforge.org/docs/embedded/start/first-controller/">Your First Controller</a>.</li></ul>
+    <div class="ls-notes"><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>Xbox is a trademark of Microsoft.</p><p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/embedded/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

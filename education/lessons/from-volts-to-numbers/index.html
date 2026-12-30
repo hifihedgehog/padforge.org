@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From Volts to Numbers | PadForge Education</title>
+<meta name="description" content="A thumbstick gives a voltage, a chip turns it into a number, and your function turns the number into a move. A free lesson for grades 9-12: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/from-volts-to-numbers/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/from-volts-to-numbers/">
+<meta property="og:title" content="From Volts to Numbers">
+<meta property="og:description" content="A thumbstick gives a voltage, a chip turns it into a number, and your function turns the number into a move. A free lesson for grades 9-12: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/from-volts-to-numbers/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A smooth steel ramp beside a staircase with fourteen steps. A glowing orange ball lies on one of the upper steps, a little lower than the ramp beside it. A thumbstick stands at the foot">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=20f82317">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "From Volts to Numbers",
+ "description": "A thumbstick gives a voltage, a chip turns it into a number, and your function turns the number into a move.",
+ "url": "https://padforge.org/education/lessons/from-volts-to-numbers/",
+ "image": "https://padforge.org/education/lessons/from-volts-to-numbers/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 9-12",
+ "about": [
+  "Engineering",
+  "Physics",
+  "Mathematics",
+  "Computer science"
+ ],
+ "timeRequired": "PT90M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/embedded/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/embedded/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/embedded/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A smooth steel ramp beside a staircase with fourteen steps. A glowing orange ball lies on one of the upper steps, a little lower than the ramp beside it. A thumbstick stands at the foot" fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/embedded/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">From Volts to Numbers</h1>
+    <div class="ls-go">
+      <p class="t-lede">A thumbstick gives a voltage, a chip turns it into a number, and your function turns the number into a move.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/volts/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="B05-from-volts-to-numbers.zip" data-files="B05-from-volts-to-numbers-slides.pptx B05-from-volts-to-numbers-slides.pdf B05-from-volts-to-numbers-lesson-plan.docx B05-from-volts-to-numbers-lesson-plan.pdf B05-from-volts-to-numbers-student-sheet.docx B05-from-volts-to-numbers-student-sheet.pdf B05-from-volts-to-numbers-quiz.docx B05-from-volts-to-numbers-quiz.pdf B05-from-volts-to-numbers-answer-keys.docx B05-from-volts-to-numbers-answer-keys.pdf B05-from-volts-to-numbers-home-guide.docx B05-from-volts-to-numbers-home-guide.pdf">Get everything<span class="ls-size">2.2 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>9-12</dd></div>
+    <div><dt>Subject</dt><dd>Engineering, Physics, Mathematics, Computer science</dd></div>
+    <div><dt>Time</dt><dd>2 periods of 45 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One Raspberry Pi with PadForge Embedded for each team of three or four (4 Model B, 400, 5, 500 or 500+)</li><li>One computer with a terminal and a browser for each Raspberry Pi, connected to its USB-C port</li><li>The student sheet, one for each student</li></ul></dd></div>
+    <div class="ls-need"><dt>One team needs</dt><dd><ul><li>A breadboard with two long rails along its edge</li><li>The converter chip MCP3008, in the long shape with 16 legs that fits a breadboard</li><li>A thumbstick with pins that runs on 3.3 volts, such as the KY-023 or the 2-Axis Joystick from Parallax</li><li>Ten jumper wires female to male and ten male to male, about <span class="nb">20 centimeters</span> long</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Teams wire a thumbstick and a converter chip to a Raspberry Pi, measure the stick at three places, and watch the chip find a number with ten questions. On the second day a player runs although nobody touches the stick. They draw two lines through their three measured points and write the function that makes the stick right. Then each team hides a fault in its program, and another team finds it from what the player does.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="B05-from-volts-to-numbers-slides.pptx" download aria-label="Slides, PowerPoint, 0.4 MB">PowerPoint<span>0.4 MB</span></a><a href="B05-from-volts-to-numbers-slides.pdf" download aria-label="Slides, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="B05-from-volts-to-numbers-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.2 MB">Word<span>0.2 MB</span></a><a href="B05-from-volts-to-numbers-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="B05-from-volts-to-numbers-student-sheet.docx" download aria-label="Student sheet, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="B05-from-volts-to-numbers-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="B05-from-volts-to-numbers-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="B05-from-volts-to-numbers-quiz.pdf" download aria-label="Quiz, PDF, 93 KB">PDF<span>93 KB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="B05-from-volts-to-numbers-answer-keys.docx" download aria-label="Answer keys, Word, 65 KB">Word<span>65 KB</span></a><a href="B05-from-volts-to-numbers-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="B05-from-volts-to-numbers-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B05-from-volts-to-numbers-home-guide.pdf" download aria-label="Home guide, PDF, 92 KB">PDF<span>92 KB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="B05-from-volts-to-numbers-student-sheet.docx" download aria-label="Student sheet, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="B05-from-volts-to-numbers-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="B05-from-volts-to-numbers-answer-keys.docx" download aria-label="Answer keys, Word, 65 KB">Word<span>65 KB</span></a><a href="B05-from-volts-to-numbers-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="B05-from-volts-to-numbers-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="B05-from-volts-to-numbers-quiz.pdf" download aria-label="Quiz, PDF, 93 KB">PDF<span>93 KB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="B05-from-volts-to-numbers-home.zip" data-files="B05-from-volts-to-numbers-student-sheet.docx B05-from-volts-to-numbers-student-sheet.pdf B05-from-volts-to-numbers-quiz.docx B05-from-volts-to-numbers-quiz.pdf B05-from-volts-to-numbers-answer-keys.docx B05-from-volts-to-numbers-answer-keys.pdf B05-from-volts-to-numbers-home-guide.docx B05-from-volts-to-numbers-home-guide.pdf" aria-label="Everything for home, ZIP, 0.8 MB">ZIP<span>0.8 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: From Volts to Numbers"><img src="media/slide-01.webp" width="560" height="315" alt="From Volts to Numbers A smooth steel ramp beside a staircase with fourteen steps. A glowing orange ball lies on one of the upper steps, a little lower than the ramp beside it. A thumbstick stands at the foot. A thumbstick gives a voltage, a chip turns it into a number, and your function turns the number into a move." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: Where is my thumb?"><img src="media/slide-02.webp" width="560" height="315" alt="Where is my thumb? Look only at the numbers, and show it with your own." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: From a thumb to a game"><img src="media/slide-03.webp" width="560" height="315" alt="From a thumb to a game Five boxes with arrows between them: the thumb gives a place, the track 0 to 3.3 volts, the chip 0 to 1,023, the program minus 1 to 1, the game a move. Today we go as far as the chip." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: Wire it while the cable is out"><img src="media/slide-04.webp" width="560" height="315" alt="Wire it while the cable is out Pull the cable to the computer out. One reads a letter, one sets the wire, one ticks it off. Set the ten wires from A to J. Show an adult A, B, G and H. Only then does the cable go in." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: Six wires leave the Raspberry Pi"><img src="media/slide-05.webp" width="560" height="315" alt="Six wires leave the Raspberry Pi The 40 pins of a Raspberry Pi. Six of them have a letter: pin 17 is A, pin 25 is B, pin 23 is C, pin 21 is D, pin 19 is E and pin 24 is F. Pins 1, 2 and 4 are crossed out. On a 4 Model B and a 5, the USB ports are at the right end. A carries power, and B is ground. No wire goes to pins 1, 2 and 4." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: The same letters on the breadboard"><img src="media/slide-06.webp" width="560" height="315" alt="The same letters on the breadboard A breadboard with two long rails, 3.3 volts with the letters A and G and ground with the letters B and H. The chip has C at its pin 13, D at 12, E at 11, F at 10, I at 1 and J at 2. Four short wires join its pins 16 and 15 to the 3.3-volt rail and its pins 14 and 9 to ground. The stick’s board has G at its power pin, H at ground, I at left and right, and J at up and down. Power is A and G. Ground is B and H." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: Guess, then measure"><img src="media/slide-07.webp" width="560" height="315" alt="Guess, then measure Type cd class and then python3 volts.py. Write down three guesses in volts. Measure the left end, the rest and the right end. Which counts never come? Is the rest halfway between the ends?" loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: The contact cuts the track in two"><img src="media/slide-08.webp" width="560" height="315" alt="The contact cuts the track in two A long bar is the track. It has 10,000 ohms from end to end. Its left end is wired to ground, 0 volts, and its right end to 3.3 volts. A contact touches it a little left of the middle. The part to the left of the contact has 4,700 ohms, the part to the right 5,300. The contact gives 1.55 volts. Each part gets its share of the 3.3 volts." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: 2,500 of 10,000 ohms lie to the left. How many volts?"><img src="media/slide-09.webp" width="560" height="315" alt="2,500 of 10,000 ohms lie to the left. How many volts? 0.25 volts. 0.825 volts. 1.65 volts. 2.475 volts." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: 2,500 of 10,000 ohms lie to the left. How many volts?"><img src="media/slide-10.webp" width="560" height="315" alt="2,500 of 10,000 ohms lie to the left. How many volts? 0.25 volts. 0.825 volts  ✓. 1.65 volts. 2.475 volts. A quarter of the ohms gets a quarter of 3.3 volts." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: One count is a whole step"><img src="media/slide-11.webp" width="560" height="315" alt="One count is a whole step A staircase. The voltage goes to the right from 1.547 to 1.566 volts, and the count goes up by one every 3.2 thousandths of a volt: 480, 481, 482, 483, 484, 485. The step of 482 is marked. It reaches from 1.553 to 1.557 volts. 1,024 steps for 3.3 volts. Each is 3.2 thousandths of a volt high." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: Let the chip ask its ten questions"><img src="media/slide-12.webp" width="560" height="315" alt="Let the chip ask its ten questions Hold the stick still and run python3 bits.py. Write each 1 and each 0 into task 3. Add up what every 1 is worth. Press Enter and compare." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Each answer halves what is left"><img src="media/slide-13.webp" width="560" height="315" alt="Each answer halves what is left Five questions, one under the other, each with a bar. 1.650 volts or more? The answer is 0, and the left half of the bar is left over. It becomes the whole of the next bar. 0.825 volts or more? 1. 1.237? 1. 1.444? 1. 1.547? 1. After each answer half of the bar is left. Five more questions follow. Ten questions with two answers each make 1,024 steps." loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: Words for day 1"><img src="media/slide-14.webp" width="560" height="315" alt="Words for day 1 voltage divider. Two parts of a track that share a voltage. converter. A chip that turns a voltage into a number. sample. One reading of something that keeps changing. bit. One answer of yes or no, written as 1 or 0." loading="lazy"></a></li>
+    <li><a href="slides/15.webp" data-slide aria-label="Open slide 15: The contact gives 0.825 volts. What does the chip count?"><img src="media/slide-15.webp" width="560" height="315" alt="The contact gives 0.825 volts. What does the chip count? 256. 512. 768. 825." loading="lazy"></a></li>
+    <li><a href="slides/16.webp" data-slide aria-label="Open slide 16: The contact gives 0.825 volts. What does the chip count?"><img src="media/slide-16.webp" width="560" height="315" alt="The contact gives 0.825 volts. What does the chip count? 256  ✓. 512. 768. 825. A quarter of the volts makes a quarter of 1,024." loading="lazy"></a></li>
+    <li><a href="slides/17.webp" data-slide aria-label="Open slide 17: Day 2: Nobody touches it. Why does the player run?"><img src="media/slide-17.webp" width="560" height="315" alt="Day 2: Nobody touches it. Why does the player run? Is it the stick, the wires, the chip or the program?" loading="lazy"></a></li>
+    <li><a href="slides/18.webp" data-slide aria-label="Open slide 18: This is the part that decides"><img src="media/slide-18.webp" width="560" height="315" alt="This is the part that decides def position(count):.     &#34;&#34;&#34;Turns a count into a position, -1 to 1.&#34;&#34;&#34;.     return count / 1023." loading="lazy"></a></li>
+    <li><a href="slides/19.webp" data-slide aria-label="Open slide 19: Three points, two lines"><img src="media/slide-19.webp" width="560" height="315" alt="Three points, two lines Look up your three counts in task 1. Mark them in task 4: left end −1, rest 0, right end 1. Join them with two lines. Take away a number, so that rest gives 0. Divide by a number, so that the end gives 1." loading="lazy"></a></li>
+    <li><a href="slides/20.webp" data-slide aria-label="Open slide 20: Put it into the program"><img src="media/slide-20.webp" width="560" height="315" alt="Put it into the program Type nano stick.py and change the function. Save with Ctrl+O and Enter. Close with Ctrl+X. Run python3 stick.py and read . three positions. Open the lab and push the stick to the . right end. Go slowly to the left end, and then let go. QR code that opens padforge.org/education/labs/volts/#do=test. padforge.org/education. /labs/volts/#do=test." loading="lazy"></a></li>
+    <li><a href="slides/21.webp" data-slide aria-label="Open slide 21: The program as it came, and two lines"><img src="media/slide-21.webp" width="560" height="315" alt="The program as it came, and two lines A graph of the position over the count. Three rings stand at 164 and minus 1, at 482 and 0, and at 873 and 1. One blue line joins the first two rings, a flatter one joins the last two. A dashed line shows the program as it came. It starts at 0 and 0, ends at 1,023 and 1, and passes 0.47 at the count 482. A straight line goes through two points. Three points need two lines." loading="lazy"></a></li>
+    <li><a href="slides/22.webp" data-slide aria-label="Open slide 22: Two words for a line"><img src="media/slide-22.webp" width="560" height="315" alt="Two words for a line slope. How far a line climbs for one step to the right. intercept. The value of a line where the count is 0." loading="lazy"></a></li>
+    <li><a href="slides/23.webp" data-slide aria-label="Open slide 23: Rest 520, right end 900. What do you divide by on the right?"><img src="media/slide-23.webp" width="560" height="315" alt="Rest 520, right end 900. What do you divide by on the right? 380. 520. 900. 1,023." loading="lazy"></a></li>
+    <li><a href="slides/24.webp" data-slide aria-label="Open slide 24: Rest 520, right end 900. What do you divide by on the right?"><img src="media/slide-24.webp" width="560" height="315" alt="Rest 520, right end 900. What do you divide by on the right? 380  ✓. 520. 900. 1,023. From 520 to 900 the count goes up by 380." loading="lazy"></a></li>
+    <li><a href="slides/25.webp" data-slide aria-label="Open slide 25: Break it, find it"><img src="media/slide-25.webp" width="560" height="315" alt="Break it, find it Change one number of your program by 50 . to 100. Start it and cover the terminal with the browser. Swap seats with another team. Push the stick to both ends, and then let go. Which number is wrong? Too large or . too small? QR code that opens padforge.org/education/labs/volts/#do=test. padforge.org/education. /labs/volts/#do=test." loading="lazy"></a></li>
+    <li><a href="slides/26.webp" data-slide aria-label="Open slide 26: What the player tells you"><img src="media/slide-26.webp" width="560" height="315" alt="What the player tells you The player, The wrong number. runs to the right at rest, taken away: too small. runs to the left at rest, taken away: too large. never gets to full speed, divisor: too large. is at full speed too early, divisor: too small." loading="lazy"></a></li>
+    <li><a href="slides/27.webp" data-slide aria-label="Open slide 27: Real controllers do the same"><img src="media/slide-27.webp" width="560" height="315" alt="Real controllers do the same A Switch Pro Controller stores three numbers for each axis. The rest, the way above it and the way below. SDL, a library in many games, draws two lines from them." loading="lazy"></a></li>
+    <li><a href="slides/28.webp" data-slide aria-label="Open slide 28: Before you go"><img src="media/slide-28.webp" width="560" height="315" alt="Before you go A stick counts 100, 500 and 1,000. Its program takes away 512 and divides by 512. What goes wrong?" loading="lazy"></a></li>
+    <li><a href="slides/29.webp" data-slide aria-label="Open slide 29: Credits"><img src="media/slide-29.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/embedded/education. Nintendo Switch is a trademark of Nintendo. Raspberry Pi is a trademark of Raspberry Pi Ltd. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: The chip’s steps, its sample and its ten questions: MCP3008, Microchip, data sheet DS20001295E. What the pins stand: Raspberry Pi 4 datasheet. Why a Raspberry Pi needs such a chip, Adafruit. Three stored numbers and two lines: the source of SDL, the functions LoadStickCalibration and ApplyStickCalibration. Why a browser hides a stick that was never close to 0: the source of Chromium. Two thumbsticks: KY-023, Joy-IT. 2-Axis Joystick, Parallax. The same in PadForge: Stick deadzones." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="B05" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-a-place-becomes-a-number">Day 1: A place becomes a number<span>45 min</span></a></li>
+      <li><a href="#p-day-2-the-number-becomes-a-move">Day 2: The number becomes a move<span>45 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-with-one-raspberry-pi">With one Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-without-a-raspberry-pi">Without a Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-getting-the-raspberry-pi-ready">Getting the Raspberry Pi ready</a></li>
+      <li class="sub"><a href="#p-wiring">Wiring</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Work out the voltage of a divider, and check it with a measurement.</li><li>Say how a chip turns a voltage into a number with ten questions.</li><li>Write the function that turns a count into a position, from three measured points.</li><li>Find the fault in a stick’s program from what the player does.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Get each Raspberry Pi ready. The steps are under “Getting the Raspberry Pi ready” in the plan.</li><li>Put the chip and its four short wires on each breadboard. The steps and the picture are under “Wiring”.</li><li>Wire one set completely, run <code>volts.py</code> and lean the stick. This set is yours for the opening.</li><li>Print the sheet.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>voltage divider</dt><dd>Two parts of a track that share a voltage. Each part gets the share that it has of the ohms.</dd></div><div><dt>converter</dt><dd>A chip that turns a voltage into a number.</dd></div><div><dt>sample</dt><dd>One reading of something that keeps changing.</dd></div><div><dt>bit</dt><dd>One answer of yes or no, written as 1 <span class="nb">or 0.</span></dd></div><div><dt>slope</dt><dd>How far a line climbs for one step to the right.</dd></div><div><dt>intercept</dt><dd>The value of a line where the count <span class="nb">is 0.</span></dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>Under a thumbstick lies a curved track that lets a little current through. One end is wired to ground and the other to 3.3 volts. The stick slides a contact along the track. The farther to the right the contact stands, the higher its voltage. That is a voltage divider.</p><p>The pins of a Raspberry Pi know only 0 and 1. They can’t tell 1.55 volts from 1.65. A small chip, the MCP3008, sits in between. It asks ten questions with yes or no, and each one halves what is left. Ten answers make a number from 0 to 1,023.</p><figure><div class="scroll broad"><img src="media/way.svg" width="600" height="67" alt="Five boxes with arrows between them: the thumb gives a place, the track 0 to 3.3 volts, the chip 0 to 1,023, the program minus 1 to 1, the game a move." loading="lazy"></div><figcaption>From a thumb to a game. <span class="nb">Day 1</span> goes as far as the chip. On <span class="nb">day 2</span> students write the program.</figcaption></figure><p>That number is no move yet. A game wants 0 while nobody touches the stick, −1 at the left end and 1 at the right end. The stick in the lab says 482, 164 and 873. Yours will say something else. Your students measure these three numbers and turn them into a function with two lines.</p><p>Nobody can feel this circuit. It runs on 3.3 volts, and a third of a thousandth of an ampere flows through the track. What can break is the Raspberry Pi or the chip, because some of the wires carry power. That is why the cable to the computer is out while anybody touches a wire, and why you compare four wires with the picture before it goes in.</p>
+    </section>
+    <section id="p-day-1-a-place-becomes-a-number" aria-labelledby="p-day-1-a-place-becomes-a-number-h">
+      <h3 id="p-day-1-a-place-becomes-a-number-h">Day 1: A place becomes a number <span class="min">45 minutes</span></h3>
+      <h3><span>Engage</span> <span class="min">5 minutes</span></h3><p>Stand a book in front of your stick, so that nobody can see it. Start <code>volts.py</code> on the big screen. It prints five lines a second.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>cd class</b>
+</span><span><span class="you">$ </span><b>python3 volts.py</b>
+</span><span>
+</span><span>x  482 = 1.55 V     y  505 = 1.63 V
+</span><span>x  560 = 1.80 V     y  505 = 1.63 V
+</span><span>x  655 = 2.11 V     y  504 = 1.62 V
+</span></code></pre><div class="say loud"><b>Say</b><p>Hold up your own thumb and move it the way mine moves. You may look only at the numbers.</p></div><p>Lean the stick a little to the right, then to the left. After a few moves most of the class knows which number belongs to left and right. Then let go.</p><div class="say loud"><b>Ask</b><p>Nobody touches the stick now. The numbers go from 0 to 1,023. Is this one the middle?</p></div><div class="say"><b>Expect</b><p>Close to it. Write your number on the board. It makes trouble on <span class="nb">day 2.</span></p></div><h3><span>Explore</span> <span class="min">20 minutes</span></h3><p>Teams wire from the picture in <span class="nb">task 1.</span> One student reads a letter aloud, one sets the wire, and one ticks it off. They swap after four wires. The cable to the computer stays out.</p><ol><li>Teams set the ten wires from A <span class="nb">to J.</span></li><li>You compare A, B, G and H with the picture. Then the cable goes in, and the Raspberry Pi starts. That takes about half a minute.</li><li>One student logs in and starts <code>volts.py</code>. The team writes down three guesses in volts, for the left end, at rest and for the right end. Then it measures.</li><li>They answer the two questions under the table.</li></ol><div class="say"><b>Look for</b><p>A chip that gets warm. Pull the cable out at once. A and B are swapped, or the chip lies the wrong way around.</p></div><div class="say"><b>Look for</b><p>Numbers that can’t be right. The table under “Wiring” says which wire to look at.</p></div><div class="say loud"><b>Ask</b><p>Half of 3.3 volts is 1.65. Does your stick rest there?</p></div><div class="say"><b>Expect</b><p>Close to it. The contact rests near the middle of the track. Nobody built it to a hundredth of a volt.</p></div><h3><span>Explain</span> <span class="min">8 minutes</span></h3><p>Show the track as a straight bar.</p><figure><div class="scroll broad"><img src="media/divider.svg" width="600" height="209" alt="A long bar is the track. It has 10,000 ohms from end to end. Its left end is wired to ground, 0 volts, and its right end to 3.3 volts. A contact touches it a little left of the middle. The part to the left of the contact has 4,700 ohms, the part to the right 5,300. The contact gives 1.55 volts." loading="lazy"></div><figcaption>The contact cuts the track into two parts.</figcaption></figure><p>The same current flows through both parts. Each part gets its share of the 3.3 volts, and the share is the one that it has of the ohms. The contact gives the voltage of the left part.</p><p class="formula"><img class="eq" src="media/formula-1-dark.svg" width="142" height="42" alt="The voltage is 3.3 times the ohms to the left, divided by the ohms of the whole track."></p><div class="say loud"><b>Ask</b><p>2,500 of the 10,000 ohms lie to the left of the contact. How many volts does it give?</p></div><div class="say"><b>Expect</b><p>0.825 volts, a quarter of 3.3.</p></div><div class="say loud"><b>Ask</b><p>How much current flows through the track?</p></div><div class="say"><b>Expect</b><p><span class="nb">3.3 ÷ 10,000</span> is 0.00033 amperes, about a third of a milliampere. It is the same wherever the contact stands.</p></div><p>Now the chip. It cuts the 3.3 volts into 1,024 steps. One step is 3.2 thousandths of a volt high.</p><figure><div class="scroll broad"><img src="media/step.svg" width="600" height="187" alt="A staircase. The voltage goes to the right from 1.547 to 1.566 volts, and the count goes up by one every 3.2 thousandths of a volt: 480, 481, 482, 483, 484, 485. The step of 482 is marked. It reaches from 1.553 to 1.557 volts." loading="lazy"></div><figcaption>Every voltage from 1.553 to 1.557 gives the count 482.</figcaption></figure><div class="say loud"><b>Ask</b><p>Why 1,024? Why no round number such as 1,000?</p></div><div class="say"><b>Expect</b><p>Let them guess. The next seven minutes show it.</p></div><h3><span>Elaborate</span> <span class="min">7 minutes</span></h3><p>Each team runs <code>bits.py</code>, holds the stick still and writes the ten answers into <span class="nb">task 3.</span></p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>python3 bits.py</b>
+</span><span>Hold the stick still and press Enter.
+</span><span>1.650 volts or more?   0   worth 512
+</span><span>0.825 volts or more?   1   worth 256
+</span><span>1.237 volts or more?   1   worth 128
+</span></code></pre><p>The chip takes a sample. It holds the voltage for a moment and asks its questions about that. Teams add up what every 1 is worth. Then they press Enter, and the program prints the count.</p><figure><div class="scroll broad"><img src="media/asks.svg" width="600" height="225" alt="Five questions, one under the other, each with a bar. 1.650 volts or more? The answer is 0, and the left half of the bar is left over. It becomes the whole of the next bar. 0.825 volts or more? 1. 1.237? 1. 1.444? 1. 1.547? 1. After each answer half of the bar is left. Five more questions follow." loading="lazy"></div><figcaption>Each answer throws away half of what is left.</figcaption></figure><div class="say loud"><b>Ask</b><p>Where do the 1,024 steps come from?</p></div><div class="say"><b>Expect</b><p>Each question has two answers. Two times two times two, ten times over, makes 1,024.</p></div><div class="say"><b>Look for</b><p>A sum that is wrong. Let the team read its ten boxes aloud.</p></div><h3><span>Evaluate</span> <span class="min">3 minutes</span></h3><p>Ask for a show of fingers. The contact gives 0.825 volts. Does the chip count 256, 512, 768 or 825? It counts 256. A quarter of the volts makes a quarter of the counts.</p><p>Teams type <code>sudo poweroff</code>, wait until the Raspberry Pi is off, and pull the cable out. The wires stay on until <span class="nb">day 2,</span> with the team’s name on the breadboard.</p>
+    </section>
+    <section id="p-day-2-the-number-becomes-a-move" aria-labelledby="p-day-2-the-number-becomes-a-move-h">
+      <h3 id="p-day-2-the-number-becomes-a-move-h">Day 2: The number becomes a move <span class="min">45 minutes</span></h3>
+      <h3><span>Engage</span> <span class="min">4 minutes</span></h3><p>Start <code>stick.py</code> on the big screen and let go of the stick.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>python3 stick.py</b>
+</span><span>count  482   position  0.47
+</span></code></pre><p>Then open the lab and choose Test. Its player does what such a stick says. It runs to the right, and nobody touches anything.</p><div class="say loud"><b>Ask</b><p>What is broken here: the stick, the wires, the chip or the program?</p></div><div class="say"><b>Expect</b><p>Votes for all four. The stick gives the number from the board. The wires and the chip do what they did on <span class="nb">day 1.</span> Look at the program.</p></div><pre class="code num" tabindex="0" role="region" aria-label="Code, marked: line 3"><code><span>def position(count):
+</span><span>    """Turns a count into a position, -1 to 1."""
+</span><mark>    return count / 1023
+</mark></code></pre><p>It makes 0.47 out of 482. At the left end it still gives 0.16. This player can never run to the left.</p><h3><span>Explore</span> <span class="min">16 minutes</span></h3><ol><li>Teams look up the three counts of <span class="nb">task 1</span> and mark three points in the graph of <span class="nb">task 4:</span> −1 at the left end, 0 at rest and 1 at the right end. They join them with two lines.</li><li>They fill in the program on the sheet. What do you take away from the count, so that rest gives 0? What do you divide by, so that the right end <span class="nb">gives 1?</span></li><li>They open the program with <code>nano stick.py</code> and change <code>position</code>. Ctrl+O and Enter save it, and Ctrl+X closes it. Then they start it and read the three positions in the terminal.</li><li>They open the lab in the computer’s browser and choose Test. They push their stick to the right end, then slowly to the left end, and let go.</li></ol><div class="say"><b>Look for</b><p>Teams that still divide by 1,023. With the numbers of the lab’s stick the right end gives 0.38 then. Ask what has to come out there.</p></div><div class="say"><b>Look for</b><p>Teams with one divisor for both sides. One end is right then, and the other is wrong.</p></div><div class="say"><b>Look for</b><p>A player that doesn’t follow a team’s stick. A browser hides a stick that was never close to 0. The terminal shows the position, and it is wrong at rest.</p></div><h3><span>Explain</span> <span class="min">9 minutes</span></h3><p>Put the graph of one team on the board, or take the stick in the lab.</p><figure><div class="scroll broad"><img src="media/lines.svg" width="600" height="268" alt="A graph of the position over the count. Three rings stand at 164 and minus 1, at 482 and 0, and at 873 and 1. One blue line joins the first two rings, a flatter one joins the last two. A dashed line shows the program as it came. It starts at 0 and 0, ends at 1,023 and 1, and passes 0.47 at the count 482." loading="lazy"></div><figcaption>The dashed line is the program as it came. It misses all three points.</figcaption></figure><p>A straight line goes through any two points. Three points need two lines, unless the rest lies exactly halfway between the ends.</p><div class="say loud"><b>Ask</b><p>How steep is the line on the right?</p></div><div class="say"><b>Expect</b><p>It climbs from 0 to 1 while the count goes up by 391. That is <span class="nb">1 ÷ 391,</span> about 0.00256 for each count. The line on the left climbs 1 in 318 counts, about 0.00314 for each.</p></div><p>In algebra the line on the right is y = mx + b, with a slope of 0.00256 and an intercept of −1.233. The program says (count − 482) ÷ 391. Both are the same line. In the program’s form everybody can see what was measured.</p><div class="say loud"><b>Ask</b><p>Where would this stick have to rest, so that one line is enough?</p></div><div class="say"><b>Expect</b><p>At 518.5, halfway between 164 and 873.</p></div><p>Real controllers need the same three numbers. A Nintendo Switch Pro Controller stores them for each axis: the rest, how far the stick goes above it, and how far below. SDL, a library in many games, draws two lines from them. In PadForge, Calibrate Center under Sticks &amp; Triggers sets the rest, and the range rows set the ends.</p><h3><span>Elaborate</span> <span class="min">9 minutes</span></h3><p>Break it, find it. Each team changes one number of its program by 50 to 100, saves it and starts it. The number for the rest stands in three places, and it changes in all three. Then the team covers the terminal with the browser. Another team sits down, pushes the stick to both ends in the lab’s Test, lets go, and fills in <span class="nb">task 5.</span></p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">What the player does</th><th scope="col">What is wrong</th></tr></thead><tbody><tr><td>It runs to the right while nobody touches the stick</td><td>The number that is taken away is too small</td></tr><tr><td>It runs to the left while nobody touches the stick</td><td>The number that is taken away is too large</td></tr><tr><td>It never gets to full speed to the right</td><td>The divisor for the right is too large</td></tr><tr><td>It is at full speed before the stick is at its right end</td><td>The divisor for the right is too small</td></tr></tbody></table></div><p>On the left it is the same with the other divisor.</p><div class="say"><b>Look for</b><p>Teams that begin with the ends. A wrong rest makes the ends wrong too, so they have to look at the rest before anything else.</p></div><div class="say loud"><b>Ask</b><p>Which of these faults would a player notice last?</p></div><div class="say"><b>Expect</b><p>A divisor that is too small. Everything works, and only the last part of the stick’s way does nothing.</p></div><h3><span>Evaluate</span> <span class="min">5 minutes</span></h3><p>Students do <span class="nb">task 6</span> alone. Then go back to the vote from the start of the hour. The program was wrong, because it didn’t know the stick. Two sticks from one bag can have different numbers, so somebody has to measure each one.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Wire the breadboards yourself before class. That gives you ten minutes back on <span class="nb">day 1,</span> and students can still trace each wire with a finger. On <span class="nb">day 2,</span> leave out slope and intercept, and go from the three counts to the program. Keep “Break it, find it”. It shows you who has understood the function.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“At rest it has to say 512.” The contact rests near the middle and seldom on it.</li><li>“The count is the voltage.” 482 is a share: 482 of 1,024 steps. It takes the 3.3 volts to turn it into 1.55 volts.</li><li>“A position of −1 needs a negative voltage.” The voltage stays between 0 and 3.3. The minus sign comes from the program, when it takes the rest away.</li><li>“1,023 and 1,024 are the same.” The counts go from 0 to 1,023, and that makes 1,024 of them.</li><li>“The stick is broken.” It gives the same number each time. The program has to know that number.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English get three sentences to finish: “The contact gives ___ volts, because ___ of the track lie to its left.” “We take away ___, because the stick says that at rest.” “We divide by ___, because ___.” They say each one to a partner before they write.</p><p>For students who are new to functions, begin with a table. How many counts above the rest are you: 0, 100, 200 or 391? What should the position be? With 391 the answers are 0, 0.26, 0.51 and 1. The rule is there before anybody writes a formula. In the lab every number can be read, typed and set with the keyboard. Students with an IEP or a 504 plan can use the lab’s graph in place of a drawing.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>Make the stick work up and down as well. One function does both directions when it gets the three numbers along with the count.</p><pre class="code num" tabindex="0" role="region" aria-label="Code"><code><span>def position(count, low, rest, high):
+</span><span>    if count &gt;= rest:
+</span><span>        return (count - rest) / (high - rest)
+</span><span>    return (count - rest) / (rest - low)
+</span></code></pre><p>Add <code>y = MCP3008(1)</code>, measure its three numbers, and hand both positions to <code>pad.stick</code>. If up and down are swapped, put a minus sign in front of the second one.</p><p>The supply sags from 3.3 to 3.2 volts. What happens to the count? Nothing. The contact’s voltage falls by the same share as the 3.3 volts that the chip compares it with. For the same reason a track with 5,000 ohms gives the same counts as one with 10,000.</p><p>SDL doesn’t trust the ends that a Switch controller has stored. It starts with <span class="nb">70 percent</span> of them and makes them wider each time somebody pushes the stick farther. What does a player gain by that, and what does it cost in the first seconds?</p>
+    </section>
+    <section id="p-with-one-raspberry-pi" aria-labelledby="p-with-one-raspberry-pi-h">
+      <h3 id="p-with-one-raspberry-pi-h">With one Raspberry Pi</h3>
+      <p>Wire it at the front, with its terminal on the big screen. Teams take turns at the stick, and the class measures the three counts together. In the lab each team types them where it says Stick, in the order left end, rest, right end. It writes the function under Line and checks it under Test. For “Break it, find it” two teams swap seats in front of the lab. At the end one team’s function goes into the real program.</p>
+    </section>
+    <section id="p-without-a-raspberry-pi" aria-labelledby="p-without-a-raspberry-pi-h">
+      <h3 id="p-without-a-raspberry-pi-h">Without a Raspberry Pi</h3>
+      <p>The lab has the whole lesson. Volts shows the track with its ohms and its voltage. Questions takes the place of <code>bits.py</code>. Line has the program and its graph, and Test has the player. Give each team a word of its own, and each has another stick.</p>
+    </section>
+    <section id="p-getting-the-raspberry-pi-ready" aria-labelledby="p-getting-the-raspberry-pi-ready-h">
+      <h3 id="p-getting-the-raspberry-pi-ready-h">Getting the Raspberry Pi ready</h3>
+      <ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give the Raspberry Pi a name, such as <code>volt1</code>, a user name, your Wi-Fi, and turn on SSH.</li><li>Connect the USB-C port to the computer with a cable that carries data, and give it two minutes.</li><li>Open a terminal on the computer. Log in, get the class files and set them up with the lines below. The names <code>pi</code> and <code>volt1</code> stand for the ones you chose. No line that <code>check.py</code> prints may start with “NO”. If one does, it says what to do.</li><li>Start <code>python3 stick.py</code> and open <code>http://volt1.local</code> in the computer’s browser. The first time, the page shows an access code. Write it on a sticker for the board and click Open Page, because every other browser asks for it. PadForge then says “Volt Stick” and “Connected”, and asks what games should see. Click Xbox. That is needed once.</li><li>Type <code>sudo poweroff</code>, wait until the Raspberry Pi is off, and pull the cable out. The pins with power carry it until then.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>ssh pi@volt1.local</b>
+</span><span><span class="you">$ </span><b>wget https://padforge.org/embedded/education/class.tar.gz</b>
+</span><span><span class="you">$ </span><b>tar xzf class.tar.gz</b>
+</span><span><span class="you">$ </span><b>cd class</b>
+</span><span><span class="you">$ </span><b>sudo sh setup.sh</b>
+</span><span><span class="you">$ </span><b>python3 check.py</b>
+</span></code></pre><p>The computer and the Raspberry Pi need the same network. If your school’s network keeps devices apart, use a small router. Without internet, <code>scp class.tar.gz pi@volt1.local:</code> brings the class files over.</p>
+    </section>
+    <section id="p-wiring" aria-labelledby="p-wiring-h">
+      <h3 id="p-wiring-h">Wiring</h3>
+      <p>Push the chip across the groove of the breadboard, with its notch to the left. Set four short wires: its pins 16 and 15 to the 3.3-volt rail, 14 and 9 to the ground rail. Students set the ten wires with letters.</p><p>The picture shows a 4 Model B or a 5 with its USB ports to the right. A 400, 500 or 500+ has its pins at the back, and there you turn the picture upside down. Pin 1 is at the top right then. Pins 1 and 40 are labeled.</p><figure><div class="scroll broad"><img src="media/wiring.svg" width="600" height="328" alt="Above: The 40 pins of a Raspberry Pi. Six of them have a letter: pin 17 is A, pin 25 is B, pin 23 is C, pin 21 is D, pin 19 is E and pin 24 is F. Pins 1, 2 and 4 are crossed out. On a 4 Model B and a 5, the USB ports are at the right end. Below: A breadboard with two long rails, 3.3 volts with the letters A and G and ground with the letters B and H. The chip has C at its pin 13, D at 12, E at 11, F at 10, I at 1 and J at 2. Four short wires join its pins 16 and 15 to the 3.3-volt rail and its pins 14 and 9 to ground. The stick&#x27;s board has G at its power pin, H at ground, I at left and right, and J at up and down." loading="lazy"></div><figcaption>Pin 17 gives 3.3 volts, and pin 25 is ground. Pins 2 and 4 carry 5 volts, which breaks the Raspberry Pi.</figcaption></figure><p>The pins of the KY-023 are named GND, +5V, VRx, VRy and SW. Parallax’s board has GND, L/R, L/R+, U/D and U/D+. Every pin with a plus sign goes to 3.3 volts. SW is a button and stays free.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">What <code>volts.py</code> prints</th><th scope="col">Where to look</th></tr></thead><tbody><tr><td>Both numbers stay <span class="nb">at 0</span></td><td>Wire G, then C, D, E <span class="nb">and F</span></td></tr><tr><td>Both numbers stay at 1,023</td><td><span class="nb">Wire H</span></td></tr><tr><td>One number jumps while nobody moves</td><td>Wire I for x, wire J for y</td></tr><tr><td>x changes when you push up</td><td>I and J are swapped, or the board lies on its side</td></tr><tr><td>The right end gives the smaller number</td><td>Turn the stick’s board around</td></tr><tr><td>“Another program is using” a pin</td><td>End the other program with Ctrl+C</td></tr></tbody></table></div>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 14-18, 90 minutes, about 45 of them on a screen. Counts as Engineering or algebra.</p>
+    <p class="ls-gets"><a href="B05-from-volts-to-numbers-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B05-from-volts-to-numbers-home-guide.pdf" download aria-label="Home guide, PDF, 92 KB">PDF<span>92 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child builds what lies between a thumb and a game: a track that gives a voltage, a chip that turns it into a number, and a function that turns the number into a move.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One Raspberry Pi with PadForge Embedded, a USB-C cable that carries data, and any computer with a terminal and a browser. Plan an hour for the first setup. The steps are in the lesson plan under “Getting the Raspberry Pi ready”.</li><li>A breadboard, the chip MCP3008, a thumbstick with pins, and 20 jumper wires, ten of them female to male.</li><li>No Raspberry Pi? The lab in the browser has the whole lesson.</li><li>The student sheet for your child and the answer key for you.</li></ul><p>One rule holds for both of you: the cable to the computer is out while anybody touches a wire. The low voltage can’t hurt your child, but a wire in the wrong place can break the Raspberry Pi or the chip. If the chip gets warm, pull the cable out at once.</p>
+    </section>
+    <section id="h-wire-it" aria-labelledby="h-wire-it-h">
+      <h3 id="h-wire-it-h">Wire it <span class="min">25 minutes</span></h3>
+      <ol><li>Push the chip across the groove of the breadboard, with its notch to the left. Set four short wires: its pins 16 and 15 to the 3.3-volt rail, 14 and 9 to the ground rail.</li><li>Your child reads each letter from A to J aloud and sets the wire. You tick it off.</li><li>You compare A, B, G and H with the picture once more. Then the cable goes in.</li></ol>
+    </section>
+    <section id="h-read-the-stick" aria-labelledby="h-read-the-stick-h">
+      <h3 id="h-read-the-stick-h">Read the stick <span class="min">20 minutes</span></h3>
+      <ol><li>Your child guesses three voltages, measures them with <code>python3 volts.py</code> and fills in <span class="nb">task 1.</span> Then comes <span class="nb">task 2,</span> on paper.</li><li>Run <code>python3 bits.py</code> for <span class="nb">task 3.</span></li></ol><div class="say loud"><b>Ask</b><p>I think of a number from 0 to 1,023. How many questions with yes or no do you need to find it?</p></div><div class="say"><b>Expect</b><p>Ten, if each question halves what is left. Play it once. The chip plays the same game.</p></div>
+    </section>
+    <section id="h-write-the-function" aria-labelledby="h-write-the-function-h">
+      <h3 id="h-write-the-function-h">Write the function <span class="min">25 minutes</span></h3>
+      <ol><li>Your child marks three points in <span class="nb">task 4,</span> draws two lines and fills in the program.</li><li>Then <code>nano stick.py</code>. Ctrl+O and Enter save it, and Ctrl+X closes it. Start it with <code>python3 stick.py</code>.</li></ol><div class="say loud"><b>Ask</b><p>What has to come out while nobody touches the stick?</p></div>
+    </section>
+    <section id="h-test-it" aria-labelledby="h-test-it-h">
+      <h3 id="h-test-it-h">Test it <span class="min">15 minutes</span></h3>
+      <ol><li>Open the lab and choose Test. Push the stick to the right end, then slowly to the left end, and let go. Does the player stand still?</li><li>Now you are the other team. One of you changes a number by 50 to 100 in secret, and the other one finds it from what the player does. That is <span class="nb">task 5.</span> Then swap.</li></ol>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">5 minutes</span></h3>
+      <p>Your child does <span class="nb">task 6</span> alone. Listen for two things: the rest is taken away, and each side has a divisor of its own.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 11 to 13: Do <span class="nb">tasks 1</span> and 3, and play the game with ten questions. The program can wait.</li><li>Age 16 and up: Do the three parts under “Stretch” in the plan.</li><li>Two children: One measures left and right, the other up and down. Whose rest is closer to the middle?</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Built a voltage divider with a converter chip, measured it at three places, and wrote a function in two linear parts that turns its count into a position. Keep the student sheet and the file <code>stick.py</code>.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>AP® Computer Science Principles</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>AP® Physics 2</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>Virginia</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>National Career Clusters Framework</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=70"><span class="nb">F-BF.A.1a</span></a></td><td role="cell">Turn a situation into a formula, a recursive rule or a list of steps to calculate</td><td role="cell">Full</td><td role="cell">Students turn the count at rest and the count at the end of the travel into a formula for the stick’s position.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=71"><span class="nb">F-LE.A.2</span></a></td><td role="cell">Write a linear or an exponential function from two points, a graph or a description</td><td role="cell">Part</td><td role="cell">Students find the slope and the intercept of a line from two pairs of numbers, and build no exponential function.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/dci-arrangement/hs-ps4-waves-and-their-applications-technologies-information-transfer">HS.PS4.A</a></td><td role="cell">Know how frequency, wavelength and speed of a wave are related, and that information can be stored and sent as digits</td><td role="cell">Part</td><td role="cell">Students turn a voltage into one of 1,024 numbers that a program can keep, and waves play no part.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=10">SEP Using Mathematics and Computational Thinking <span class="nb">(9-12)</span></a></td><td role="cell">Describe and solve a science or engineering problem with algebra and functions</td><td role="cell">Full</td><td role="cell">Students describe the stick’s position as a linear function of the converter’s count and use it to make the stick reach both ends.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=27"><span class="nb">3B-CS-02</span></a></td><td role="cell">Show how parts such as pins and gates take signals in, work on them and send them out</td><td role="cell">Part</td><td role="cell">Students explain how a voltage divider, a converter chip and the pins of the Raspberry Pi bring a stick’s position into a program, for input alone.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=148"><span class="nb">S1-PHY-HC-01</span></a></td><td role="cell">Build a circuit that gives a small device its power and its control</td><td role="cell">Part</td><td role="cell">Students wire a thumbstick and a converter chip on a breadboard and check the voltages, for input alone and with nothing to switch on.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=148"><span class="nb">S1-PHY-IO-02</span></a></td><td role="cell">Join sensors, motors and other parts to a small computer so that they work together</td><td role="cell">Part</td><td role="cell">Students connect a thumbstick through a converter chip and bring its position to the PC, without a motor or a light.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">AP® Computer Science Principles</h3>
+<p class="fine">Effective Fall 2023, in force for 2026-27</p>      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">DAT-1.A</span></a></td><td role="cell">Say how bits stand for numbers, letters, colors and measured values</td><td role="cell">Part</td><td role="cell">Students take ten bits out of the chip one at a time and read them as a number, and no letters or colors.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">AP® Physics 2: Algebra-Based</h3>
+<p class="fine">Effective Fall 2024, in force for 2026-27</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-physics-2-course-and-exam-description.pdf">Physics 2 11.5.C</a></td><td role="cell">Say how meters measure current and voltage in a circuit</td><td role="cell">Part</td><td role="cell">Students measure the voltage of a divider at three positions, with a meter or with the converter, and they measure no current.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=17">§112.45(c)(6)(E)</a></td><td role="cell">Work out current, voltage, resistance and power in circuits with Ohm’s law</td><td role="cell">Part</td><td role="cell">Students work out the voltage of a divider at three positions of the stick, without parallel circuits and without power.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=69">§127.696(d)(10)(C)</a></td><td role="cell">Give raw sensor numbers clear names and functions in a program</td><td role="cell">Full</td><td role="cell">Students set up a function that turns the raw count of the converter into a position that the rest of the program uses.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">Virginia: Standards of Learning, Science</h3>
+<p class="fine">2018, still in force. The 2025 addition covers eleven other high school courses</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/science/standards-of-learning">PH.8</a></td><td role="cell">Explore how circuits carry energy, with Ohm’s law and measurements</td><td role="cell">Part</td><td role="cell">Students predict and measure the voltages of one divider, and the energy and the power in the circuit are left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g9">National Career Clusters Framework</h3>
+<p class="fine">Modernized framework, October 2024</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://careertech.org/career-clusters/advanced-manufacturing/">Advanced Manufacturing: Engineering</a></td><td role="cell">Field of work: designing products and making production better</td><td role="cell">Part</td><td role="cell">Students wire a converter chip, work out a thumbstick’s position from three measured points and find the fault in a program.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/embedded/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>The chip’s steps, its sample and its ten questions: <a href="https://www.microchip.com/en-us/product/MCP3008">MCP3008</a>, Microchip, data sheet DS20001295E.</li><li>What the pins stand: <a href="https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf">Raspberry Pi 4 datasheet</a>. <a href="https://learn.adafruit.com/mcp3008-spi-adc">Why a Raspberry Pi needs such a chip</a>, Adafruit.</li><li>Three stored numbers and two lines: <a href="https://github.com/libsdl-org/SDL/blob/main/src/joystick/hidapi/SDL_hidapi_switch.c">the source of SDL</a>, the functions LoadStickCalibration and ApplyStickCalibration.</li><li>Why a browser hides a stick that was never close to 0: <a href="https://github.com/chromium/chromium/blob/main/device/gamepad/gamepad_pad_state_provider.cc">the source of Chromium</a>.</li><li>Two thumbsticks: <a href="https://joy-it.net/en/products/COM-KY023JM">KY-023</a>, Joy-IT. <a href="https://www.parallax.com/products/2-axis-joystick">2-Axis Joystick</a>, Parallax.</li><li>The same in PadForge: <a href="https://padforge.org/docs/embedded/features/stick-deadzones/">Stick deadzones</a>.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>Xbox is a trademark of Microsoft.</p><p>Nintendo Switch is a trademark of Nintendo.</p><p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/embedded/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>
