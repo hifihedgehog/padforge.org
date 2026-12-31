@@ -869,6 +869,8 @@ a.pf-switch__part:hover { color: var(--pf-text-1); }
 .md-typeset .pf-table th:last-child,
 .md-typeset .pf-table td:last-child { padding-right: 0.3rem; }
 .md-typeset .pf-table th { padding-top: 0.3rem; padding-bottom: 0.45rem; border-bottom-color: var(--pf-line); font-size: 0.65rem; font-weight: 600; color: var(--pf-text-2); white-space: nowrap; }
+/* Firefox sizes a column by the breaks a long name in code allows, and with nowrap it then does not take them. */
+.md-typeset .pf-table th:has(wbr) { white-space: normal; }
 .md-typeset .pf-table tbody tr:last-child td { border-bottom-color: transparent; }
 .md-typeset .pf-table td > :last-child { margin-bottom: 0; }
 .md-typeset .pf-table td[align=center], .md-typeset .pf-table th[align=center], .md-typeset .pf-table [style*="center"] { text-align: center; }
@@ -1250,7 +1252,27 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
   .md-content > .md-content__inner:first-child, .md-content__inner { padding-top: 0; }
   .md-code__nav, .md-typeset :is(.pf-contents, .pf-next, .pf-hero__picture, .md-button) { display: none; }
   .md-typeset :is(h1, h2, h3, h4, h5, h6, hr) { break-after: avoid; }
+  /* Safari and Firefox do nothing with break-after. There a heading keeps an empty box below its words for the first piece of
+     what follows, and that piece stands in the box. A program's height shows in the number of its colored words. */
+  @supports (-moz-appearance: none) or (font: -apple-system-body) {
+    .md-typeset :is(h2, h3, h4) { --keep: 100px; break-inside: avoid; }
+    .md-typeset :is(h2, h3, h4)::after { content: ""; display: block; height: var(--keep); margin-bottom: calc(-1 * var(--keep)); }
+    .md-typeset :is(h2, h3, h4):has(+ :is(.pf-table-frame, .highlight)) { --keep: 130px; }
+    .md-typeset :is(h2, h3, h4):has(+ :is(h3, h4, .pf-cards)) { --keep: 200px; }
+    .md-typeset :is(h2, h3, h4):has(+ :is(.pf-figure, .pf-tree)) { --keep: 370px; }
+    .md-typeset :is(h2, h3, h4):has(+ .tabbed-set) { --keep: 460px; }
+    .md-typeset :is(h2, h3, h4):has(+ .tabbed-set .tabbed-block:first-child code > :nth-child(150)) { --keep: 530px; }
+    .md-typeset :is(h2, h3, h4):has(+ .pf-flow) { --keep: 760px; }
+    .md-typeset :is(h2, h3, h4):has(+ .highlight code > :nth-child(40)) { --keep: 200px; }
+    .md-typeset :is(h2, h3, h4):has(+ .highlight code > :nth-child(90)) { --keep: 360px; }
+    .md-typeset :is(h2, h3, h4):has(+ .highlight code > :nth-child(150)) { --keep: 520px; }
+  }
   .md-typeset :is(pre, .pf-table tr, .pf-tree, .pf-flow, .admonition, .pf-cards li, .pf-figure, .pf-facts, li) { break-inside: avoid; }
+  /* The tabs one after another, each under its name. The theme stacks them as flex items, and there Firefox puts one over the next. */
+  .md-typeset .tabbed-labels { display: none; }
+  .md-typeset :is(.tabbed-set, .tabbed-content) { display: block; }
+  .md-typeset .tabbed-block { break-inside: avoid; }
+  .md-typeset .tabbed-block::before { content: attr(data-tab); display: block; margin: 1.2em 0 0; font-size: 0.7rem; font-weight: 600; color: var(--pf-text-2); }
   .pf-more { -webkit-mask-image: none; mask-image: none; }
   .md-typeset pre, .md-typeset .pf-table-frame { overflow: visible; }
   .md-typeset .pf-table-frame { max-width: none; }

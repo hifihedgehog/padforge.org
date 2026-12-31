@@ -1840,7 +1840,8 @@
     .hi-hands, .hi-progs { padding-top: 3mm; }
     .hi-hands .hi-side, .hi-progs .hi-side { display: block; break-inside: avoid; } .hi-side i { display: none; }
     .hi-hands .hi-side::after, .hi-progs .hi-side::after, .hi-ch-head::after { content: ""; display: block; height: 74mm; margin-bottom: -74mm; break-inside: avoid; }   /* a heading goes to the next page when no row fits below it */
-    .hi-ch-head::after { height: 98mm; margin-bottom: -98mm; }
+    .hi-hands .hi-side::after { height: 100mm; margin-bottom: -100mm; }
+    .hi-ch-head::after { height: 114mm; margin-bottom: -114mm; }
     .edu .hi-hands ol, .edu .hi-progs ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm 6mm; margin-top: 2mm; }
     .tl { break-inside: avoid; } .tl h5 { font-size: 10.5pt; margin-top: 0.5mm; break-after: auto; } .tl-year { font-size: 14pt; } .tl-prog .tl-year { font-size: 9pt; }
     .tl-pic { height: 26mm; padding: 1mm; margin-bottom: 1.5mm; border-radius: 0; background: none; } .tl-bare .tl-say { padding-top: 1.5mm; border-top: 1px solid #999; }
@@ -3013,4 +3014,15 @@
     .ep-plane svg text { fill: #333; }
     .lc-say, .et-say { position: static; margin-top: 0; padding: 2mm 0 0; background: none; }
     .ew-paper { height: auto; overflow: visible; box-shadow: none; border: 1px solid #999; }
+}
+@media print {
+    /* The room a heading keeps below itself in Safari and Firefox (assets/site.css) is as high as the first piece after it. */
+    .faq h2, .el-five > h2, .al-grade, #cf-h, #ms-h, #gw-h, .be-term h3 { --keep: 205px; }
+    #rm-h, .be-group h3 { --keep: 260px; }
+    .as-part, .xf-h, #hc-h { --keep: 310px; }
+    #es-h, #et-h, #hn-h, #rq-h { --keep: 360px; }
+    #er-h { --keep: 590px; }
+    .pj > h2 { --keep: 710px; }
+    /* Firefox does not lengthen a grid when its last group moves to the next sheet, and what follows is printed over that group. */
+    @supports (-moz-appearance: none) or (font: -apple-system-body) { .ms-cols { display: block; } }
 }

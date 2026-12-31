@@ -1077,6 +1077,7 @@ dialog { color: var(--text-sub); }
         --edge: #c4ccd6; --edge-top: #c4ccd6; --line: #c4ccd6; --line-soft: #dde2e8;
         --text-1: #0a0e15; --text-sub: #1a222e; --text-2: #2c3644; --text-3: #4b5768;
         --gutter: 0px;
+        color-scheme: light;      /* or the browser fills the margin of the sheet with its dark ground */
     }
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .home main { margin-top: 0; }
@@ -1104,4 +1105,17 @@ dialog { color: var(--text-sub); }
     .learn img { width: 110mm; margin: 4mm 0 0; }
     .swap, .pi-art, .tile, .rail figure, .get-pair article, .numbers dl > div, figure, tr, h1, h2, h3 { break-inside: avoid; }
     h2, h3 { break-after: avoid; }
+    .fold { break-inside: avoid; }
+    /* Safari and Firefox do nothing with break-after. There a heading keeps an empty box below its words for the first piece
+       of what follows, and that piece stands in the box. The box is as high as the piece. */
+    @supports (-moz-appearance: none) or (font: -apple-system-body) {
+        body:not(.ls) :is(h2:not(.swap-h), h3:is(.fit-h, .xf-h, .as-part), :is(.ms-cols, .be-group, .be-term, .su-list, .hb-list) h3)::after { content: ""; display: block; height: var(--keep, 105px); margin-bottom: calc(-1 * var(--keep, 105px)); }
+        :is(li, div):has(> h3:first-child + p:last-child) { break-inside: avoid; }
+        .faq, .press :is(.pr-head, .pr-tables) { display: block; }      /* Firefox moves a row of a grid as a whole */
+        .faq > h2 { margin-bottom: 8mm; }
+        .chapters h2 { --keep: 720px; }
+        .steps h2 { --keep: 800px; }
+        .fit-h, .sp-h, .pr-head h2 { --keep: 170px; }
+        .pr-films > .wrap > h2 { --keep: 300px; }
+    }
 }

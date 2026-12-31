@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=51184ca8cf">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=bdb39a499e">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -4846,15 +4846,15 @@
 <p>A script asks for <strong>Send Inputs</strong> unless it connects first with another level. It can also ask to drive only the devices it adds, and its question card then says <strong>It asks to drive only its own devices.</strong></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"/><input id="__tabbed_1_2" name="__tabbed_1" type="radio"/><input id="__tabbed_1_3" name="__tabbed_1" type="radio"/><div class="tabbed-labels"><label for="__tabbed_1_1">AutoHotkey</label><label for="__tabbed_1_2">Python</label><label for="__tabbed_1_3">PowerShell</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="AutoHotkey">
 <div class="language-autohotkey highlight"><pre><span></span><code><span class="n">PadForge</span><span class="o">.</span><span class="n">Connect</span><span class="p">(</span><span class="s">"Steer Assist"</span><span class="p">,</span> <span class="s">"send-inputs"</span><span class="p">,</span> <span class="p">,</span> <span class="s">"own"</span><span class="p">)</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="Python">
 <div class="language-python highlight"><pre><span></span><code><span class="n">padforge</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"Steer Assist"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"send-inputs"</span><span class="p">,</span> <span class="n">reach</span><span class="o">=</span><span class="s2">"own"</span><span class="p">)</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="PowerShell">
 <div class="language-powershell highlight"><pre><span></span><code><span class="nb">Connect-PadForge</span> <span class="s1">'Steer Assist'</span> <span class="n">-Level</span> <span class="nb">send-inputs</span> <span class="n">-Reach</span> <span class="n">own</span>
 </code></pre></div>
 </div>
@@ -4866,15 +4866,15 @@
 <p>A device is found by its script ID, its type (<code>gamepad</code>, <code>keyboard</code>, <code>mouse</code>, <code>wheel</code>, <code>joystick</code>, <code>program</code> and so on) or a part of its name:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"/><input id="__tabbed_2_2" name="__tabbed_2" type="radio"/><input id="__tabbed_2_3" name="__tabbed_2" type="radio"/><div class="tabbed-labels"><label for="__tabbed_2_1">AutoHotkey</label><label for="__tabbed_2_2">Python</label><label for="__tabbed_2_3">PowerShell</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="AutoHotkey">
 <div class="language-autohotkey highlight"><pre><span></span><code><span class="n">pad</span> <span class="o">:=</span> <span class="n">PadForge</span><span class="o">.</span><span class="n">Device</span><span class="p">(</span><span class="s">"gamepad"</span><span class="p">)</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="Python">
 <div class="language-python highlight"><pre><span></span><code><span class="n">pad</span> <span class="o">=</span> <span class="n">padforge</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"gamepad"</span><span class="p">)</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="PowerShell">
 <div class="language-powershell highlight"><pre><span></span><code><span class="nv">$pad</span> <span class="p">=</span> <span class="nb">Get-PadForgeDevice</span> <span class="n">gamepad</span>
 </code></pre></div>
 </div>
@@ -5038,7 +5038,7 @@
 <h3 id="tap-and-turbo">Tap and turbo<a class="headerlink" href="#tap-and-turbo" title="Permanent link">¶</a></h3>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"/><input id="__tabbed_3_2" name="__tabbed_3" type="radio"/><input id="__tabbed_3_3" name="__tabbed_3" type="radio"/><div class="tabbed-labels"><label for="__tabbed_3_1">AutoHotkey</label><label for="__tabbed_3_2">Python</label><label for="__tabbed_3_3">PowerShell</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="AutoHotkey">
 <div class="language-autohotkey highlight"><pre><span></span><code><span class="c1">; Tap and turbo: A taps B for the game, and while X is held the game sees</span>
 <span class="c1">; Y pressed and let go ten times a second. Needs Send Inputs.</span>
 <span class="n">#Requires</span> <span class="n">AutoHotkey</span> <span class="n">v2</span><span class="o">.</span><span class="mi">0</span>
@@ -5057,7 +5057,7 @@
 <span class="n">Persistent</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="Python">
 <div class="language-python highlight"><pre><span></span><code><span class="c1"># Tap and turbo: A taps B for the game, and while X is held the game sees</span>
 <span class="c1"># Y pressed and let go ten times a second. Needs Send Inputs.</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
@@ -5087,7 +5087,7 @@
 <span class="n">padforge</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="PowerShell">
 <div class="language-powershell highlight"><pre><span></span><code><span class="c"># Tap and turbo: A taps B for the game, and while X is held the game sees</span>
 <span class="c"># Y pressed and let go ten times a second. Needs Send Inputs.</span>
 <span class="nb">Import-Module</span> <span class="n">PadForge</span>
@@ -5112,7 +5112,7 @@
 <h3 id="a-combo-on-one-button">A combo on one button<a class="headerlink" href="#a-combo-on-one-button" title="Permanent link">¶</a></h3>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"/><input id="__tabbed_4_2" name="__tabbed_4" type="radio"/><input id="__tabbed_4_3" name="__tabbed_4" type="radio"/><div class="tabbed-labels"><label for="__tabbed_4_1">AutoHotkey</label><label for="__tabbed_4_2">Python</label><label for="__tabbed_4_3">PowerShell</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="AutoHotkey">
 <div class="language-autohotkey highlight"><pre><span></span><code><span class="c1">; A combo on one button: Back plays A, B, then X, each held 50 ms, timed on</span>
 <span class="c1">; PadForge's own clock. Needs Send Inputs.</span>
 <span class="n">#Requires</span> <span class="n">AutoHotkey</span> <span class="n">v2</span><span class="o">.</span><span class="mi">0</span>
@@ -5129,7 +5129,7 @@
 <span class="n">Persistent</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="Python">
 <div class="language-python highlight"><pre><span></span><code><span class="c1"># A combo on one button: Back plays A, B, then X, each held 50 ms, timed on</span>
 <span class="c1"># PadForge's own clock. Needs Send Inputs.</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">padforge</span>
@@ -5145,7 +5145,7 @@
 <span class="n">padforge</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="PowerShell">
 <div class="language-powershell highlight"><pre><span></span><code><span class="c"># A combo on one button: Back plays A, B, then X, each held 50 ms, timed on</span>
 <span class="c"># PadForge's own clock. Needs Send Inputs.</span>
 <span class="nb">Import-Module</span> <span class="n">PadForge</span>
@@ -5166,7 +5166,7 @@
 <h3 id="a-stick-as-keys">A stick as keys<a class="headerlink" href="#a-stick-as-keys" title="Permanent link">¶</a></h3>
 <div class="tabbed-set tabbed-alternate" data-tabs="5:3"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio"/><input id="__tabbed_5_2" name="__tabbed_5" type="radio"/><input id="__tabbed_5_3" name="__tabbed_5" type="radio"/><div class="tabbed-labels"><label for="__tabbed_5_1">AutoHotkey</label><label for="__tabbed_5_2">Python</label><label for="__tabbed_5_3">PowerShell</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="AutoHotkey">
 <div class="language-autohotkey highlight"><pre><span></span><code><span class="c1">; The left stick as W, A, S and D, for a game that takes only keys. Each</span>
 <span class="c1">; direction is held down while the stick is past 50% that way. Needs Read.</span>
 <span class="n">#Requires</span> <span class="n">AutoHotkey</span> <span class="n">v2</span><span class="o">.</span><span class="mi">0</span>
@@ -5187,7 +5187,7 @@
 <span class="n">Persistent</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="Python">
 <div class="language-python highlight"><pre><span></span><code><span class="c1"># The left stick as the D-pad, for a game that reads only the D-pad. Each</span>
 <span class="c1"># direction is held while the stick is past 50% that way. The AutoHotkey</span>
 <span class="c1"># example presses W, A, S and D. Python has no built-in for keys, so this</span>
@@ -5226,7 +5226,7 @@
 <span class="n">padforge</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="PowerShell">
 <div class="language-powershell highlight"><pre><span></span><code><span class="c"># The left stick as W, A, S and D, for a game that takes only keys. Each</span>
 <span class="c"># direction holds a button of a controller of the script's own while the</span>
 <span class="c"># stick is past 50% that way: PowerShell has no command of its own that</span>
@@ -5255,7 +5255,7 @@
 <h3 id="a-stick-as-the-mouse">A stick as the mouse<a class="headerlink" href="#a-stick-as-the-mouse" title="Permanent link">¶</a></h3>
 <div class="tabbed-set tabbed-alternate" data-tabs="6:3"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio"/><input id="__tabbed_6_2" name="__tabbed_6" type="radio"/><input id="__tabbed_6_3" name="__tabbed_6" type="radio"/><div class="tabbed-labels"><label for="__tabbed_6_1">AutoHotkey</label><label for="__tabbed_6_2">Python</label><label for="__tabbed_6_3">PowerShell</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="AutoHotkey">
 <div class="language-autohotkey highlight"><pre><span></span><code><span class="c1">; The right stick moves the mouse, faster the further it goes, and the</span>
 <span class="c1">; right shoulder clicks. A read of the stick costs nothing: the library</span>
 <span class="c1">; keeps the pad's whole state. Needs Send Inputs, since the shoulder is</span>
@@ -5278,7 +5278,7 @@
 <span class="n">Persistent</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="Python">
 <div class="language-python highlight"><pre><span></span><code><span class="c1"># The right stick aims, faster the further it goes, and the right shoulder</span>
 <span class="c1"># fires. The AutoHotkey example moves the mouse and clicks. Python has no</span>
 <span class="c1"># built-in for that, so this one drives a controller of the script's own:</span>
@@ -5310,7 +5310,7 @@
     <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.01</span><span class="p">)</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="PowerShell">
 <div class="language-powershell highlight"><pre><span></span><code><span class="c"># The right stick aims, faster the further it goes, and the right shoulder</span>
 <span class="c"># fires. PowerShell has no command of its own that moves the mouse, so this</span>
 <span class="c"># script drives a controller of its own instead: map its Aim X and Aim Y to</span>
@@ -5341,7 +5341,7 @@
 <h3 id="events-and-a-value-for-a-macro">Events and a value for a macro<a class="headerlink" href="#events-and-a-value-for-a-macro" title="Permanent link">¶</a></h3>
 <div class="tabbed-set tabbed-alternate" data-tabs="7:3"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio"/><input id="__tabbed_7_2" name="__tabbed_7" type="radio"/><input id="__tabbed_7_3" name="__tabbed_7" type="radio"/><div class="tabbed-labels"><label for="__tabbed_7_1">AutoHotkey</label><label for="__tabbed_7_2">Python</label><label for="__tabbed_7_3">PowerShell</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="AutoHotkey">
 <div class="language-autohotkey highlight"><pre><span></span><code><span class="c1">; What happens in PadForge, and a value for a macro: a device that comes</span>
 <span class="c1">; or goes and a profile that changes show in a tooltip, and the left</span>
 <span class="c1">; trigger's pull is handed to Custom Expression triggers as "pull".</span>
@@ -5359,7 +5359,7 @@
 <span class="n">Persistent</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="Python">
 <div class="language-python highlight"><pre><span></span><code><span class="c1"># What happens in PadForge, and a value for a macro: a device that comes</span>
 <span class="c1"># or goes and a profile that changes are printed, and the left trigger's</span>
 <span class="c1"># pull is handed to Custom Expression triggers as "pull". Needs Read, and</span>
@@ -5381,7 +5381,7 @@
 <span class="n">padforge</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="PowerShell">
 <div class="language-powershell highlight"><pre><span></span><code><span class="c"># What happens in PadForge, and a value for a macro: a device that comes</span>
 <span class="c"># or goes and a profile that changes show on the console, and the left</span>
 <span class="c"># trigger's pull is handed to Custom Expression triggers as "pull".</span>
@@ -5403,7 +5403,7 @@
 <h3 id="a-controller-of-its-own">A controller of its own<a class="headerlink" href="#a-controller-of-its-own" title="Permanent link">¶</a></h3>
 <div class="tabbed-set tabbed-alternate" data-tabs="8:3"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio"/><input id="__tabbed_8_2" name="__tabbed_8" type="radio"/><input id="__tabbed_8_3" name="__tabbed_8" type="radio"/><div class="tabbed-labels"><label for="__tabbed_8_1">AutoHotkey</label><label for="__tabbed_8_2">Python</label><label for="__tabbed_8_3">PowerShell</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="AutoHotkey">
 <div class="language-autohotkey highlight"><pre><span></span><code><span class="c1">; A controller of the script's own: a wheel that a pad's shoulders turn and</span>
 <span class="c1">; its triggers drive, with a battery, motion and a touchpad, which hears the</span>
 <span class="c1">; game's rumble. Map it on PadForge's Devices page like any other. Needs</span>
@@ -5430,7 +5430,7 @@
 <span class="n">Persistent</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="Python">
 <div class="language-python highlight"><pre><span></span><code><span class="c1"># A controller of the script's own: a wheel that a pad's shoulders turn and</span>
 <span class="c1"># its triggers drive, with a battery, motion and a touchpad, which hears the</span>
 <span class="c1"># game's rumble. Map it on PadForge's Devices page like any other. Needs</span>
@@ -5471,7 +5471,7 @@
 <span class="n">padforge</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
 </code></pre></div>
 </div>
-<div class="tabbed-block">
+<div class="tabbed-block" data-tab="PowerShell">
 <div class="language-powershell highlight"><pre><span></span><code><span class="c"># A controller of the script's own: a wheel that a pad's shoulders turn and</span>
 <span class="c"># its triggers drive, with a battery, motion and a touchpad, which hears the</span>
 <span class="c"># game's rumble. Map it on PadForge's Devices page like any other. Needs</span>

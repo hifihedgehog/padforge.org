@@ -30,6 +30,7 @@ on the way:
   diagrams       A mermaid block shows its drawing from tools/diagrams. One with
                  many parts in several groups would be too wide to read. It
                  becomes a map: a band for each group, a card for each part.
+  tabs           Each one carries its name, which stands above it on paper.
   trees          A tree or a file list written as text becomes a list that fits
                  any window, each note beside its name (docs_trees.py). Other
                  text drawings shrink to the room they have, then scroll.
@@ -357,6 +358,7 @@ def on_page_content(html, page, config, files):
     _quotes(soup)
     _contents(soup, page)
     _tables(soup)
+    _tabs(soup)
     _long_names(soup)
     _long_labels(page)
     html = MARKED.sub("", soup.decode(formatter="minimal"))
@@ -641,6 +643,12 @@ def _tables(soup):
             table["style"] = ";".join('--c%d:"%s"' % (at + 1, heads[at].replace("\\", "\\\\").replace('"', '\\"')) for at in named)
             table["data-long"] = " ".join(str(at + 1) for at in long)
         table.wrap(soup.new_tag("div", attrs={"class": "pf-table-frame"}))
+
+
+def _tabs(soup):
+    for tabs in soup.select(".tabbed-set"):
+        for label, block in zip(tabs.select(".tabbed-labels > label"), tabs.select(".tabbed-content > .tabbed-block")):
+            block["data-tab"] = _text(label)
 
 
 # From this length on a name in code may break, behind a point, a slash or a
