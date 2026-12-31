@@ -221,6 +221,7 @@
 .ls-end > div { max-width: 46rem; }
 .ls-end h3 { margin-top: 30px !important; }
 .ls-notes { margin-top: 30px !important; }
+main { overflow-wrap: break-word; }      /* a long name in code breaks before it leaves a phone's screen */
 main :is(p, li, dd, td) a:not(.btn) { overflow-wrap: anywhere; }
 .ls-notes p { font-size: 14px; line-height: 1.55; color: var(--text-2); overflow-wrap: anywhere; }
 .ls-notes p + p { margin-top: 8px; }
@@ -273,6 +274,9 @@ main :is(p, li, dd, td) a:not(.btn) { overflow-wrap: anywhere; }
 }
 @media (max-width: 420px) {
     .ls-head .actions .btn { flex: 1 1 100%; }
+}
+@media (max-width: 360px) {
+    .ls-facts { column-gap: 16px; }
 }
 @media (forced-colors: active) {
     .ls-pick input:checked + span { outline: 2px solid; }
