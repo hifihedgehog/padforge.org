@@ -1,0 +1,157 @@
+/* What the price lab has beyond lab.css: tags of paper, bars with a ruler, and two boxes seen from above. */
+
+.price-word { min-height: 72px; flex-wrap: nowrap; }
+.price-word p { margin: 0; }
+.price-word .quiet { font-size: 14.5px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.price-word > div:last-child:empty { display: none; }
+
+/* A paper tag. Its hole is at the left, or at the right with .flip. */
+.price-tag { --cut: 13px; position: absolute; z-index: 3; display: grid; align-content: center; min-height: 48px; padding: 4px 16px 5px 27px; background: #f6ecd6; color: #2b2013; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); white-space: nowrap; pointer-events: none; }
+.price-tag::before { content: ""; position: absolute; left: 9px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--field); box-shadow: 0 0 0 2px #c9a55f; }
+.price-tag.flip { padding: 4px 27px 5px 16px; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%); }
+.price-tag.flip::before { left: auto; right: 9px; }
+.price-tag b { font: 700 23px/1.1 var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.price-tag span { font-size: 13px; font-weight: 600; line-height: 1.25; color: #6b5636; }
+.price-tag.now { box-shadow: inset 0 -5px 0 var(--ember); }
+.price-tag.old { box-shadow: inset 0 -5px 0 #2f7fae; }
+:root[data-look="light"] .price-tag { background: #f3e5c5; }
+.price-thread { position: absolute; z-index: 2; height: 0; border-top: 2px solid #c9a55f; transform-origin: 0 0; pointer-events: none; }
+
+.price-panel { display: grid; gap: 9px; }
+.price-panel > button { justify-self: start; }
+.price-panel .slider.slim { --name: 4.6em; }
+.price-list legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.price-list .choice-row { flex-direction: column; }
+.price-list .choice-row span { text-align: left; padding-block: 6px; }
+.price-note { line-height: 1.4; }
+
+/* Percent. */
+.price-bars { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 66px 26px 12px 74px; }
+.price-area { position: relative; flex: 1; min-height: 0; border-bottom: 2px solid var(--axis); }
+.price-bar { position: absolute; bottom: 0; width: 34%; display: flex; flex-direction: column; justify-content: flex-end; transition: height .35s var(--ease); }
+.price-bar.old { left: 8%; }
+.price-bar.now { left: 56%; }
+.price-bar > div { min-height: 0; overflow: hidden; }
+.price-bar .gone { flex: 1 1 0; display: grid; place-items: center; border-radius: 10px 10px 0 0; box-shadow: inset 0 0 0 2px var(--tone); background: repeating-linear-gradient(-45deg, var(--wash) 0 7px, transparent 7px 14px); }
+.price-bar .left { flex: 0 0 100%; background: var(--tone); border-radius: 10px 10px 0 0; }
+.price-bar .gone:not([hidden]) + .left { border-radius: 0; }
+.price-bar.old { --tone: var(--cold); --wash: color-mix(in srgb, var(--cold) 34%, transparent); }
+.price-bar.now { --tone: var(--ember); --wash: color-mix(in srgb, var(--ember) 40%, transparent); }
+.price-bar .gone span:not(:empty) { padding: 3px 13px; border-radius: 999px; background: var(--field); color: var(--text-1); font-size: 21px; font-weight: 700; white-space: nowrap; }
+.price-level { position: absolute; left: -6px; right: 10%; height: 0; border-top: 2.5px dashed var(--ember); z-index: 2; transition: bottom .35s var(--ease); pointer-events: none; }
+.price-level::before { content: ""; position: absolute; left: -10px; top: -8.5px; border: 7px solid transparent; border-right: 0; border-left: 11px solid var(--ember); }
+.price-area .price-tag { margin-bottom: 14px; transition: bottom .35s var(--ease); }
+.price-area .price-tag.old { left: calc(8% + 12px); }
+.price-area .price-tag.now { left: calc(56% + 12px); }
+.price-ruler { position: absolute; left: -14px; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--axis); }
+.price-ruler span { position: absolute; right: 100%; padding-right: 13px; transform: translateY(50%); font-size: 13.5px; font-weight: 500; line-height: 1; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price-ruler span::after { content: ""; position: absolute; right: 1px; top: 50%; width: 8px; border-top: 2px solid var(--axis); }
+.price-ruler .whole { font-size: 15.5px; font-weight: 700; color: var(--cold-text); }
+.price-ruler .whole::after { width: 11px; border-top: 3px solid var(--cold); }
+.price-lip { position: absolute; left: 56%; width: 34%; height: 46px; min-height: 0; margin-bottom: -23px; padding: 0; border-radius: 12px; background: transparent; cursor: ns-resize; touch-action: none; z-index: 4; transition: bottom .35s var(--ease); }
+.price-lip::after { content: ""; position: absolute; left: 50%; top: 50%; width: 58px; height: 16px; margin: -8px 0 0 -29px; border-radius: 9px; background: radial-gradient(circle, var(--ember-ink) 0 2px, transparent 2.6px) center / 11px 100% repeat-x, var(--ember-lift); background-size: 11px 100%, auto; box-shadow: 0 0 0 3px var(--field); }
+.price-lip:hover { background: transparent; }
+.price-lip:hover::after { transform: scale(1.1); }
+.price-bars.held :is(.price-bar, .price-level, .price-lip, .price-tag) { transition: none; }
+.price-feet { position: relative; height: 32px; }
+.price-feet span { position: absolute; top: 6px; width: 34%; text-align: center; font-size: 17px; font-weight: 700; color: var(--text-1); font-variant-numeric: tabular-nums; }
+.price-feet span:first-child { left: 8%; }
+.price-feet span:last-child { left: 56%; }
+.price-two { display: flex; align-items: center; gap: 8px; }
+.price-two label { display: flex; flex: 1 1 0; min-width: 0; align-items: center; gap: 6px; font-size: 14px; color: var(--text-2); }
+.price-two .field { flex: 1; width: 100%; min-width: 0; }
+.price-answer { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+.price-way { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; }
+.price-way legend { float: left; margin: 0; font-size: 15px; color: var(--text-sub); }
+.price-ask { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.price-ask .field { width: 5em; min-height: 38px; font-size: 17px; }
+.price-ask .field[aria-invalid], .price-own .field[aria-invalid] { border-color: var(--ember); box-shadow: 0 0 0 1px var(--ember); }
+.price-ask button { min-height: 38px; white-space: nowrap; }
+.price-ask button.small { padding: 0 11px; }
+.price-ask button.ember { margin-left: auto; }
+
+/* Worth and Years: a graph with tags. */
+.price-field { position: relative; flex: 1; min-width: 0; min-height: 0; }
+.stage .price-field .chart { position: absolute; inset: 12px 12px 8px 14px; height: auto; }
+.price-over { position: absolute; inset: 12px 12px 8px 14px; pointer-events: none; }
+.price-ring { position: absolute; z-index: 5; width: 36px; height: 36px; min-height: 0; padding: 0; transform: translate(-50%, -50%); border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 4px var(--text-1), 0 0 0 2px var(--field); pointer-events: auto; cursor: ns-resize; touch-action: none; }
+.price-ring:hover { background: color-mix(in srgb, var(--text-1) 18%, transparent); }
+.price-ring span { position: absolute; top: calc(100% + 5px); right: -8px; padding: 2px 9px; border-radius: 9px; background: var(--text-1); color: var(--field); font-size: 14px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+.price-tag.small { --cut: 8px; min-height: 28px; padding: 1px 9px 3px; clip-path: none; border-radius: 6px; }
+.price-tag.small::before { display: none; }
+.price-tag.small b { font-size: 16px; }
+.price-tag.small.now { box-shadow: inset 0 -4px 0 var(--ember); }
+.price-tag.small.old { box-shadow: inset 0 -4px 0 #2f7fae; }
+.price-card { min-height: 104px; font-size: 14.5px; line-height: 1.4; }
+.price-card b { color: var(--text-1); font-size: 16px; }
+.price-own p { margin-bottom: 5px; font-size: 14px; color: var(--text-2); }
+.price-own div { display: flex; align-items: center; gap: 7px; font-size: 14px; }
+.price-own .field { flex: 1 1 60px; width: 60px; min-width: 0; min-height: 36px; }
+.price-own .field::placeholder { color: var(--text-3); font-weight: 400; opacity: 1; }
+.price-own button { min-height: 36px; padding: 0 13px; font-size: 14px; white-space: nowrap; }
+.price-shelf .readings-head { flex-wrap: nowrap; }
+.price-shelf h2 { white-space: nowrap; }
+.price-shelf .choice-row span { padding: 4px 9px; font-size: 13px; }
+.price-shelf td:nth-child(2), .price-shelf th:nth-child(2) { text-align: left; }
+.price-shelf :is(td, th):first-child { text-align: left; padding-left: 4px; }
+.price-shelf td { padding: 0 6px; height: 32px; }
+.price-shelf tr { position: relative; }
+.price-shelf td button { min-height: 0; padding: 0; background: none; color: var(--text-1); font-size: 15px; font-weight: 600; text-align: left; line-height: 1.2; }
+.price-shelf td button::after { content: ""; position: absolute; inset: 0; }
+.price-shelf td button:focus-visible { outline: 0; }
+.price-shelf td button:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 6px; }
+.price-shelf tbody tr:hover { background: var(--raised); }
+.price-shelf tr.on { background: var(--ember-wash); }
+.price-shelf td button[aria-pressed="true"]:not(.tick) { background: none; color: var(--ember-text); }
+.price-found :is(th, td) { padding-inline: 5px; }
+.price-found :is(th, td):first-child { text-align: left; padding-left: 0; white-space: nowrap; }
+
+/* Boxes: open cartons from above. The four flaps are the four borders. */
+.price-pair { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 16px 20px 18px; }
+.price-side { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; min-height: 0; }
+.price-carton { flex: 1; min-height: 0; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; border: 17px solid; border-color: #cfa06a #b98750 #a8763f #c0905a; border-radius: 5px; background: #553d22; box-shadow: 0 8px 26px rgba(0, 0, 0, .28), inset 0 10px 24px rgba(0, 0, 0, .45); }
+.price-side .price-tag { position: relative; flex: none; }
+.price-thing { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 3px; min-width: 0; min-height: 0; padding: 7px 6px 4px; border-radius: 13px; background: rgba(255, 244, 222, .1); color: #fff6e6; font-size: 14px; font-weight: 600; line-height: 1.25; text-align: center; }
+button.price-thing:hover { background: rgba(255, 244, 222, .24); }
+.price-thing.a-console { grid-column: 1 / -1; }
+/* The shadow hangs on the place and not on the picture: a turned pad throws the shadow of its own outline, and all shadows fall the same way. --across and
+   --down are the width and the height that a turned picture takes, for a picture that is 1 wide. */
+.price-pic { container-type: size; display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .4)) drop-shadow(0 7px 7px rgba(0, 0, 0, .46)); }
+.price-pic img { width: min(95cqw / var(--across), 95cqh / var(--down)); height: auto; transform: rotate(var(--turn)); }
+.price-drawn { display: contents; }
+.price-drawn svg { display: block; width: 100%; height: 100%; max-width: 230px; max-height: 118px; }
+.price-thing.found { box-shadow: inset 0 0 0 3.5px #ff6b2c; }
+.price-thing.added { box-shadow: inset 0 0 0 2.5px #63d297; }
+.price-thing em { position: absolute; top: 7px; right: 7px; padding: 1px 8px; border-radius: 7px; background: #f6ecd6; color: #2b2013; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+.price-thing.empty { place-content: center; grid-template-rows: auto; background: rgba(0, 0, 0, .22); box-shadow: none; border: 3px dashed #ff9c70; }
+.price-thing.empty b { font-size: 15.5px; }
+.price-thing.empty:hover { background: rgba(255, 107, 44, .3); }
+.price-thing.blank { background: none; }
+.price-carton :focus-visible { outline: 3px solid #fff6e6; outline-offset: 2px; }
+
+@media (min-width: 780px) and (max-width: 1179px) { .stats .stat { padding-inline: 8px; } }
+@media (min-width: 1700px) {
+    .price-tag b { font-size: 29px; } .price-tag span { font-size: 15px; } .price-tag { min-height: 58px; } .price-tag.small b { font-size: 20px; }
+    .price-word { min-height: 88px; font-size: 22px; } .price-word .quiet { font-size: 17px; } .price-ruler span { font-size: 16px; } .price-ruler .whole { font-size: 18px; } .price-bars { padding: 90px 40px 16px 96px; } .price-feet span { font-size: 20px; } .price-drawn svg { max-width: 320px; max-height: 190px; } .price-thing { font-size: 17px; }
+}
+@media (max-width: 779px) {
+    .price-word { min-height: 88px; flex-wrap: wrap; }
+    .price-bars { flex: none; height: 400px; padding: 62px 10px 10px 70px; }
+    .price-bar .gone span:not(:empty) { padding: 2px 9px; font-size: 17px; }
+    .price-bar, .price-lip, .price-feet span { width: 40%; }
+    .price-bar.old, .price-feet span:first-child { left: 3%; }
+    .price-bar.now, .price-lip, .price-feet span:last-child { left: 55%; }
+    .price-area .price-tag.old { left: 3%; }
+    .price-area .price-tag.now { left: 55%; }
+    .price-tag { padding-right: 10px; }
+    .price-tag.flip { padding-left: 10px; }
+    .price-tag b { font-size: 19px; }
+    .stage .price-field { flex: none; height: 390px; }
+    .stage .price-field .chart, .price-over { inset: 8px 6px 4px 6px; height: auto; }
+    .price-tag.small { padding: 0 6px 3px; } .price-tag.small b { font-size: 13px; }
+    .price-pair { flex: none; height: auto; gap: 10px; padding: 12px 10px 14px; }
+    .price-carton { flex: none; height: 370px; padding: 6px; gap: 6px; border-width: 11px; }
+    .price-thing { font-size: 12.5px; padding: 5px 3px 3px; }
+}
+@media print { .price-thing { color: #2b2013; } }                              /* the brown of the box stays off the paper, so the words can't be cream */
+@media (forced-colors: active) { .price-tag, .price-thing, .price-ring, .price-lip { border: 1px solid ButtonText; } .price-bar .left { background: Highlight; forced-color-adjust: none; } }

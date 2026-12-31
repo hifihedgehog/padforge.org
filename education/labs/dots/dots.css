@@ -1,0 +1,95 @@
+/* The two dots lab: several drawings on one stage. The camera's picture is the largest, the rooms and the graph stand around it. */
+
+.dots-tabs .choice-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.dots-tabs .choice-row span { padding-inline: 4px; }
+.dots-scene { flex: 1; min-height: 0; display: grid; gap: 8px 18px; padding: 10px 16px 14px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto minmax(0, 1fr); }
+.dots-view { display: flex; flex-direction: column; min-width: 0; min-height: 0; margin: 0; }
+.dots-view figcaption { flex: none; padding-bottom: 5px; font-size: 13.5px; font-weight: 600; line-height: 1.3; color: var(--text-2); }
+.dots-pic { position: relative; flex: 1; min-height: 0; border-radius: 12px; }
+.dots-pic canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.dots-pic.live { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; } .dots-pic.live:active { cursor: grabbing; }
+.dots-pic:focus-visible { outline-offset: 2px; }
+.dots-view.above, .dots-view.behind { grid-row: 1 / -1; }
+.dots-view.eye .dots-pic { flex: none; aspect-ratio: 4 / 3; }
+.dots-far { --eye: 82%; } .dots-far .eye { width: var(--eye); }
+.dots-chart canvas { cursor: default; }
+
+.dots-sum { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 4px 22px; margin: 0; font-size: 21px; font-weight: 600; line-height: 1.3; color: var(--text-1); font-variant-numeric: tabular-nums; }
+.dots-sum b { color: var(--cold-text); }
+
+.dots-belief .table { font-size: 15px; } .dots-belief .table :is(th, td) { padding: 4px 6px; white-space: nowrap; } .dots-belief .table th:first-child { text-align: left; color: var(--text-2); font-weight: 600; } .dots-belief thead th { font-size: 13px; color: var(--text-2); }
+.dots-belief p { margin-top: 5px; font-size: 13.5px; line-height: 1.35; }
+.dots-yes { color: var(--good) !important; font-weight: 600; } .dots-no { color: var(--ember-text) !important; font-weight: 600; }
+
+/* Aim and Photos: the large picture is as large as the stage allows. What belongs to it stands below it, and on a wide stage beside it.
+   .dots-scene is the measure (cqw, cqh) and .dots-fit lies in it. --cap: the line of words over a drawing. --least: how narrow a small drawing may get. */
+.dots-aim .tv .dots-pic { flex: none; aspect-ratio: 100 / 81; cursor: crosshair; } .dots-photo .photo .dots-pic { flex: none; aspect-ratio: 4 / 3; cursor: crosshair; } .dots-photo .loupe .dots-pic { flex: none; aspect-ratio: 1; }
+.dots-how { justify-content: center; } .dots-how b { flex-basis: 100%; text-align: center; font-size: 1.24em; }
+/* a bar for each number that was written down, as long as its share of the largest one. --long: how wide the longest text behind a bar is, --line: the same with the distance before it, both in em and measured by the lab */
+.dots-bars { --words: calc(3.7em + 21px + 1em * var(--long, 7)); display: flex; flex-direction: column; justify-content: center; font-size: 13.5px; font-variant-numeric: tabular-nums; overflow: hidden; }
+.dots-bars div { display: flex; align-items: center; gap: 10px; min-height: 0; line-height: 1.25; }
+.dots-bars span { flex: none; width: 3.7em; white-space: nowrap; color: var(--text-2); font-weight: 600; } .dots-bars i { flex: none; width: calc((100% - var(--words)) * var(--share)); height: 11px; min-width: 2px; border-radius: 3px; background: var(--cold); -webkit-print-color-adjust: exact; print-color-adjust: exact; } .dots-bars b { color: var(--cold-text); white-space: nowrap; } .dots-bars small { font-size: inherit; font-weight: 500; color: var(--text-1); }
+
+.dots-fit { display: contents; }
+@media (min-width: 780px), print {
+    .dots-aim, .dots-photo { display: block; container-type: size; }
+    .dots-fit { --cap: 23px; height: 100%; display: grid; gap: 8px 18px; justify-content: center; align-content: center; }
+    .dots-fit figcaption { white-space: nowrap; font-size: min(13.5px, 3.05cqw); } .dots-fit .tv { grid-area: tv; width: var(--tv); } .dots-fit .eye { grid-area: eye; width: var(--cam); } .dots-fit .dots-how { grid-area: how; justify-self: center; width: 100cqw; font-size: var(--type); }
+    .dots-fit .photo { grid-area: photo; width: var(--photo); } .dots-fit .la { grid-area: a; width: var(--piece); } .dots-fit .lb { grid-area: b; width: var(--piece); } .dots-fit .dots-bars { grid-area: bars; height: var(--rows); }
+
+    /* a wide stage: beside it */
+    .dots-aim .dots-fit { --least: max(min(200px, 36cqw), 24cqw); --type: clamp(17px, 3.25cqw, 27px); --tv: min(100cqw - 18px - var(--least), (100cqh - var(--cap) - 8px - 3.1 * var(--type)) / .81); --cam: min(100cqw - 18px - var(--tv), .6 * var(--tv)); grid-template: "tv eye" auto "how how" auto / var(--tv) var(--cam); }
+    .dots-photo .dots-fit { --least: max(min(150px, 32cqw), 21cqw); --rows: 102px; --photo: min((100cqh - var(--cap) - 8px - var(--rows)) * 4 / 3, 100cqw - 18px - var(--least)); --piece: min((100cqh - 2 * var(--cap) - 8px) / 2, 100cqw - 18px - var(--photo)); grid-template: "photo a" calc(var(--cap) + var(--piece)) "photo b" calc(.75 * var(--photo) - var(--piece) - 8px) "bars b" var(--rows) / var(--photo) var(--piece); }
+    @container (max-height: 400px) { .dots-fit { align-content: start; } }
+
+    /* a very wide one: the numbers and the bars stand beside it too */
+    @container (min-aspect-ratio: 17 / 10) and (min-width: 1200px) {
+        .dots-aim .dots-fit { --tv: calc((100cqh - var(--cap)) / .81); --type: clamp(17px, var(--cam) / 16.5, 34px); grid-template: "tv eye" auto "tv how" minmax(0, 1fr) / var(--tv) var(--cam); }
+        .dots-fit .dots-how { flex-flow: column; align-items: flex-start; place-self: start stretch; width: auto; padding-top: 10px; } .dots-fit .dots-how b { flex-basis: auto; text-align: left; }
+        .dots-photo .dots-fit { --photo: min((100cqh - var(--cap)) * 4 / 3, 100cqw - 398px); --piece: min((100cqh - 2 * var(--cap) - 16px - var(--rows)) / 2, 100cqw - 18px - var(--photo)); grid-template: "photo a" auto "photo b" auto "photo bars" minmax(0, 1fr) / var(--photo) minmax(0, max(var(--piece), 460px)); }
+    }
+
+    /* a high stage: below it */
+    @container (max-aspect-ratio: 6 / 5) and ((min-height: 530px) or ((min-height: 440px) and (min-width: 500px))) {
+        .dots-aim .dots-fit { --tv: min(100cqw, (100cqh - 2 * var(--cap) - 8px - .75 * var(--least)) / .81); --cam: min((100cqh - 2 * var(--cap) - 8px - .81 * var(--tv)) * 4 / 3, 46cqw); justify-content: start; margin-left: calc((100cqw - var(--tv)) / 2); grid-template: "tv tv" auto "eye how" auto / var(--cam) calc((100cqw + var(--tv)) / 2 - var(--cam) - 18px); }
+        .dots-aim .dots-fit.alone { --cam: min((100cqh - 2 * var(--cap) - 8px - .81 * var(--tv)) * 4 / 3, 80cqw); grid-template: "tv" auto "eye" auto / var(--tv); } .dots-fit.alone .eye { justify-self: center; }
+        .dots-fit .dots-how { flex-flow: column; align-items: flex-start; justify-self: stretch; width: auto; } .dots-fit .dots-how b { flex-basis: auto; text-align: left; }
+    }
+    @container (max-aspect-ratio: 6 / 5) and (min-height: 530px) {
+        .dots-photo .dots-fit { --least: max(min(150px, (100cqh - 230px) / 2.5), 19cqw); --photo: min(100cqw, (100cqh - 2 * var(--cap) - 8px - var(--least)) * 4 / 3); --piece: min(100cqh - 2 * var(--cap) - 8px - .75 * var(--photo), (var(--photo) - 235px) / 2); grid-template: "photo photo photo" auto "a b bars" minmax(0, 1fr) / var(--piece) var(--piece) calc(var(--photo) - 2 * var(--piece) - 36px); }
+        .dots-fit .dots-bars { height: auto; justify-content: flex-start; gap: 0; font-size: min(clamp(13.5px, 2.1cqw, 17px), (var(--photo) - 2 * var(--piece) - 46px) / var(--line, 14)); }
+        .dots-fit .dots-bars div { flex: 0 0 calc(100% / 6); display: grid; grid-template-columns: max-content 1fr; align-content: center; gap: 2px 8px; } .dots-fit .dots-bars span { width: auto; } .dots-fit .dots-bars i { grid-area: 2 / 1 / 3 / 3; width: calc(100% * var(--share)); height: min(12px, (100cqh - var(--cap) - 8px - .75 * var(--photo)) / 6 - 1.25em - 5px); }
+    }
+    /* a tablet held upright: the bars get the full width under the two pieces */
+    @container (max-aspect-ratio: 18 / 25) and (min-height: 560px) {
+        .dots-photo .dots-fit { --photo: 100cqw; --piece: min(50cqw - 9px, 100cqh - 2 * var(--cap) - 16px - 75cqw - var(--rows)); grid-template: "photo photo" auto "a b" auto "bars bars" auto / var(--piece) var(--piece); } .dots-fit .photo { justify-self: center; }
+        .dots-fit .dots-bars { height: var(--rows); font-size: 13.5px; } .dots-fit .dots-bars div { flex: 0 1 auto; display: flex; gap: 10px; } .dots-fit .dots-bars span { width: 3.7em; } .dots-fit .dots-bars i { width: calc((100% - var(--words)) * var(--share)); height: 11px; }
+    }
+}
+/* on paper held sideways the stage stays on one page */
+@media print and (orientation: landscape) { .stage { max-height: 150mm; } .stage:has(.dots-fit) { aspect-ratio: auto; height: 150mm; } .dots-belief .table { font-size: 13px; } }
+.dots-pick .choice-row span { padding-inline: 3px; }
+.dots-file { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; } .dots-file label:last-child { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; }
+.dots-open { position: relative; display: inline-flex; align-items: center; min-height: 38px; padding: 0 15px; border-radius: 999px; background: var(--raised); color: var(--text-1); font-size: 14.5px; font-weight: 600; cursor: pointer; } .dots-open:hover { background: var(--lift); } .dots-open:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.hand .panel > * + * { margin-top: 10px; } .hand .panel .slider + .slider { margin-top: 0; }
+.dots-steps { margin-top: 8px; justify-content: space-between; } .row.tight button.dots-meter { padding-inline: 0; flex: 1; } .dots-steps + .row { margin-top: 9px; }
+.dots-pairs .stat-value { font-size: 19px; line-height: 1.6; } .dots-pairs .stat { padding-inline: 11px; }
+.hand .slider.slim { --name: 7.1em; } .hand .slider.slim .slider-field input { width: 4em; padding-inline: 6px; }
+.hand .stat-name { letter-spacing: -.01em; }
+.dots-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .dots-ask > label { flex: 1; font-size: 15px; font-weight: 600; color: var(--text-1); } .dots-ask button.ember { min-height: 36px; } .dots-side { flex-basis: 100%; }
+.notes .readings :is(th, td) { padding-block: 3px; } .notes .readings { padding-block: 9px; } .notes .readings-head { margin-bottom: 2px; }
+.dots-work p { margin-top: 5px; font-size: 14.5px; line-height: 1.4; } .dots-work > * + * { margin-top: 8px; }
+
+@media (min-width: 780px) and (max-width: 1179px) { .dots-pairs .stat { padding-inline: 8px; } }
+/* a tablet, held upright or sideways: the narrowest stages with two pictures side by side */
+@media (min-width: 780px) and (max-width: 900px), (min-width: 1180px) and (max-width: 1259px) { .dots-scene { gap: 8px 12px; padding-inline: 12px; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } .dots-belief .table { font-size: 14px; } .dots-belief .table :is(th, td) { padding-inline: 4px; } }
+@media (min-width: 1700px) { .hand .slider.slim { --name: 8.2em; } .hand .slider.slim .slider-field input { width: 4.2em; } .dots-pairs .stat-value { font-size: 23px; } .dots-sum { font-size: 27px; } .dots-view figcaption { font-size: 15px; } .dots-fit { --cap: 25px; } .dots-photo .dots-fit { --rows: 170px; } .dots-belief .table { font-size: 18px; } .dots-belief p { font-size: 15px; } .dots-bars { font-size: 17px; gap: 7px; } .dots-bars i { height: 16px; } }
+@media screen and (max-width: 779px) {
+    .dots-bars { gap: 4px; font-size: 15px; }
+    .dots-scene, .dots-aim, .dots-photo { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 10px 12px 14px; }
+    .dots-view.above, .dots-view.behind { grid-row: auto; } .dots-scene .eye { order: -1; width: auto; } .dots-aim .tv { order: -2; grid-row: auto; }
+    .dots-view.above .dots-pic { flex: none; height: 380px; } .dots-view.side .dots-pic { flex: none; height: 170px; } .dots-view.behind .dots-pic { flex: none; height: 300px; } .dots-view.graph .dots-pic { flex: none; height: 240px; }
+    .dots-photo { grid-template-columns: 1fr 1fr; } .dots-photo .photo { grid-area: 1 / 1 / 2 / 3; } .dots-photo .la { grid-area: 2 / 1; } .dots-photo .lb { grid-area: 2 / 2; } .dots-bars { grid-area: 3 / 1 / 4 / 3; }
+    .dots-sum { font-size: 18px; } .dots-how b { font-size: 20px; } .dots-belief .table { font-size: 14.5px; } .dots-belief .table :is(th, td) { padding-inline: 4px; white-space: normal; }
+}

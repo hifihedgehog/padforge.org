@@ -87,8 +87,6 @@ Pick the microphone or the controller on the Devices page. Under **Test Inputs**
 
 ---
 
----
-
 ## Related pages
 
 - [Macros](../guides/macros.md): what a phrase can start.

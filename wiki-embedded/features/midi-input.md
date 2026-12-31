@@ -67,8 +67,6 @@ PadForge knows the instrument again after a restart and in another USB port, and
 
 ---
 
----
-
 ## Related pages
 
 - [Button and Axis Mappings](mappings.md): what a key or a knob can drive.

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Two texts meet at a device. The unit file bell.service says who the program is: User=bell. The udev rule says whose the device is: KERNEL==&quot;gpiochip0&quot;, GROUP=&quot;bell&quot;, MODE=&quot;0660&quot;. Linux compares them each time the program opens the device. Only root can write either text.</title>
+<rect x="1" y="40" width="408" height="122" rx="8" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<rect x="451" y="40" width="408" height="122" rx="8" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<rect x="236" y="200" width="388" height="76" rx="10" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="205" y1="166" x2="286.31" y2="193.7" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M296 197L286.62 188.29L283.25 198.17Z" fill="#eef2f7" stroke="none"/>
+<line x1="655" y1="166" x2="573.69" y2="193.7" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M564 197L576.75 198.17L573.38 188.29Z" fill="#eef2f7" stroke="none"/>
+<text x="205" y="23.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Who is the program?</text>
+<text x="205" y="23.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Who is the program?</text>
+<text font-family="Consolas, Menlo, monospace" x="18" y="70.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">bell.service</text>
+<text font-family="Consolas, Menlo, monospace" x="18" y="125.81" text-anchor="start" font-size="22" font-weight="700" xml:space="preserve" fill="#ff6b2c">User=bell</text>
+<text x="655" y="23.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Whose is the device?</text>
+<text x="655" y="23.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Whose is the device?</text>
+<text font-family="Consolas, Menlo, monospace" x="468" y="70.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">99-door-bell.rules</text>
+<text font-family="Consolas, Menlo, monospace" x="468" y="111.81" text-anchor="start" font-size="22" font-weight="700" xml:space="preserve" fill="#ff6b2c">GROUP=&quot;bell&quot;</text>
+<text font-family="Consolas, Menlo, monospace" x="468" y="145.81" text-anchor="start" font-size="22" font-weight="700" xml:space="preserve" fill="#ff6b2c">MODE=&quot;0660&quot;</text>
+<text x="430" y="232.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Linux compares the two names</text>
+<text x="430" y="260.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">each time the bell opens the device</text>
+<text x="430" y="311.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Only root can write these two files. That is why each change takes sudo.</text>
+<text x="430" y="311.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Only root can write these two files. That is why each change takes sudo.</text>
+</svg>

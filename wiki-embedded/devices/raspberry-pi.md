@@ -103,8 +103,6 @@ On [a system of your own](../start/installation.md#raspberry-pi-os-or-debian) th
 
 ---
 
----
-
 ## Related pages
 
 - [Installation](../start/installation.md): write the card and connect the Pi.

@@ -59,8 +59,6 @@ On a PlayStation or Nintendo virtual controller, PadForge adds the headphones to
 
 ---
 
----
-
 ## Related pages
 
 - [Gyro](../guides/gyro.md): calibration, curves, engage buttons and the sources in full

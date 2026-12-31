@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 372" width="820" height="372" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>The price of one game set in the catalogs of 1988 to 1991. The tag says $99.99 three times and then $99.95, a flat line. In the money of 2025 the price falls from $272 to $260, $246 and $236.</title>
+<line x1="62" y1="334" x2="800" y2="334" stroke="#5b687c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="62" y1="242.12" x2="800" y2="242.12" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="62" y1="150.25" x2="800" y2="150.25" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="62" y1="58.38" x2="800" y2="58.38" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="145.03" y1="334" x2="145.03" y2="339" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="329.53" y1="334" x2="329.53" y2="339" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="514.03" y1="334" x2="514.03" y2="339" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="698.53" y1="334" x2="698.53" y2="339" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<path d="M145.03 242.13L329.53 242.13L514.03 242.13L698.53 242.17" fill="none" stroke="#7cc7ea" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 7"/>
+<path d="M145.03 84.03L329.53 95.52L514.03 107.74L698.53 116.97" fill="none" stroke="#ff6b2c" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="138.03" y="235.13" width="14" height="14" rx="0" fill="#7cc7ea" stroke="#0a0e15" stroke-width="2"/>
+<circle cx="145.03" cy="84.03" r="10" fill="#0a0e15"/>
+<circle cx="145.03" cy="84.03" r="8" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="322.53" y="235.13" width="14" height="14" rx="0" fill="#7cc7ea" stroke="#0a0e15" stroke-width="2"/>
+<circle cx="329.53" cy="95.52" r="10" fill="#0a0e15"/>
+<circle cx="329.53" cy="95.52" r="8" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="507.03" y="235.13" width="14" height="14" rx="0" fill="#7cc7ea" stroke="#0a0e15" stroke-width="2"/>
+<circle cx="514.03" cy="107.74" r="10" fill="#0a0e15"/>
+<circle cx="514.03" cy="107.74" r="8" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="691.53" y="235.17" width="14" height="14" rx="0" fill="#7cc7ea" stroke="#0a0e15" stroke-width="2"/>
+<circle cx="698.53" cy="116.97" r="10" fill="#0a0e15"/>
+<circle cx="698.53" cy="116.97" r="8" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<text x="52" y="341.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">$0</text>
+<text x="52" y="249.22" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">$100</text>
+<text x="52" y="157.35" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">$200</text>
+<text x="52" y="65.47" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">$300</text>
+<text x="145.03" y="361.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">1988</text>
+<text x="329.53" y="361.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">1989</text>
+<text x="514.03" y="361.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">1990</text>
+<text x="698.53" y="361.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">1991</text>
+<text x="22" y="23.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">Dollars</text>
+<text x="145.03" y="274.23" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">$99.99</text>
+<text x="145.03" y="274.23" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">$99.99</text>
+<text x="145.03" y="65.13" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">$272</text>
+<text x="145.03" y="65.13" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">$272</text>
+<text x="329.53" y="274.23" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">$99.99</text>
+<text x="329.53" y="274.23" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">$99.99</text>
+<text x="329.53" y="76.62" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">$260</text>
+<text x="329.53" y="76.62" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">$260</text>
+<text x="514.03" y="274.23" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">$99.99</text>
+<text x="514.03" y="274.23" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">$99.99</text>
+<text x="514.03" y="88.84" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">$246</text>
+<text x="514.03" y="88.84" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">$246</text>
+<text x="698.53" y="274.27" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">$99.95</text>
+<text x="698.53" y="274.27" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">$99.95</text>
+<text x="698.53" y="98.07" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">$236</text>
+<text x="698.53" y="98.07" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">$236</text>
+<text x="421.78" y="146.66" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Counted in the money of 2025</text>
+<text x="421.78" y="146.66" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">Counted in the money of 2025</text>
+<text x="421.78" y="225.22" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">What the tag said</text>
+<text x="421.78" y="225.22" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">What the tag said</text>
+</svg>

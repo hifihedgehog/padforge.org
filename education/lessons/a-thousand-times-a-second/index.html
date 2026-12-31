@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Thousand Times a Second | PadForge Education</title>
+<meta name="description" content="Ask to be woken every millisecond, and you are woken late every time. How late? A free lesson for college: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/a-thousand-times-a-second/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/a-thousand-times-a-second/">
+<meta property="og:title" content="A Thousand Times a Second">
+<meta property="og:description" content="Ask to be woken every millisecond, and you are woken late every time. How late? A free lesson for college: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/a-thousand-times-a-second/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hundreds of thin steel pins stand on a dark metal bar. They form a steep hill with a long, low tail to the right. Far beyond the tail, after an empty stretch, a single pin glows orange">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=7ec259d0">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "A Thousand Times a Second",
+ "description": "Ask to be woken every millisecond, and you are woken late every time. How late?",
+ "url": "https://padforge.org/education/lessons/a-thousand-times-a-second/",
+ "image": "https://padforge.org/education/lessons/a-thousand-times-a-second/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades College",
+ "about": [
+  "Computer science",
+  "Computer engineering"
+ ],
+ "timeRequired": "PT75M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/embedded/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/embedded/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/embedded/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="Hundreds of thin steel pins stand on a dark metal bar. They form a steep hill with a long, low tail to the right. Far beyond the tail, after an empty stretch, a single pin glows orange" fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/embedded/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">A Thousand Times a Second</h1>
+    <div class="ls-go">
+      <p class="t-lede">Ask to be woken every millisecond, and you are woken late every time. How late?</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/late/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="B10-a-thousand-times-a-second.zip" data-files="B10-a-thousand-times-a-second-slides.pptx B10-a-thousand-times-a-second-slides.pdf B10-a-thousand-times-a-second-lesson-plan.docx B10-a-thousand-times-a-second-lesson-plan.pdf B10-a-thousand-times-a-second-student-sheet.docx B10-a-thousand-times-a-second-student-sheet.pdf B10-a-thousand-times-a-second-quiz.docx B10-a-thousand-times-a-second-quiz.pdf B10-a-thousand-times-a-second-answer-keys.docx B10-a-thousand-times-a-second-answer-keys.pdf B10-a-thousand-times-a-second-home-guide.docx B10-a-thousand-times-a-second-home-guide.pdf">Get everything<span class="ls-size">1.9 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>For</dt><dd>College</dd></div>
+    <div><dt>Subject</dt><dd>Computer science, Computer engineering</dd></div>
+    <div><dt>Time</dt><dd>75 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One Raspberry Pi with PadForge Embedded for each team of three or four (4 Model B, 400, 5, 500 or 500+), with its power supply. Nobody needs a game controller.</li><li>One computer with a terminal and a browser for each team, in the same network</li><li>The student sheet, one for each student</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Teams ask Linux to wake a program every millisecond and write down how late it comes, <span class="nb">10,000 times.</span> They repair a loop that loses a second in ten, and they compare an idle computer with a busy one, with and without real-time priority. Then they give their loop a rule from a real product, for the passes that come too late. At the end they take a company’s promise apart.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="B10-a-thousand-times-a-second-slides.pptx" download aria-label="Slides, PowerPoint, 0.3 MB">PowerPoint<span>0.3 MB</span></a><a href="B10-a-thousand-times-a-second-slides.pdf" download aria-label="Slides, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="B10-a-thousand-times-a-second-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.2 MB">Word<span>0.2 MB</span></a><a href="B10-a-thousand-times-a-second-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="B10-a-thousand-times-a-second-student-sheet.docx" download aria-label="Student sheet, Word, 39 KB">Word<span>39 KB</span></a><a href="B10-a-thousand-times-a-second-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="B10-a-thousand-times-a-second-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="B10-a-thousand-times-a-second-quiz.pdf" download aria-label="Quiz, PDF, 94 KB">PDF<span>94 KB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="B10-a-thousand-times-a-second-answer-keys.docx" download aria-label="Answer keys, Word, 61 KB">Word<span>61 KB</span></a><a href="B10-a-thousand-times-a-second-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="B10-a-thousand-times-a-second-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B10-a-thousand-times-a-second-home-guide.pdf" download aria-label="Home guide, PDF, 89 KB">PDF<span>89 KB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="B10-a-thousand-times-a-second-student-sheet.docx" download aria-label="Student sheet, Word, 39 KB">Word<span>39 KB</span></a><a href="B10-a-thousand-times-a-second-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="B10-a-thousand-times-a-second-answer-keys.docx" download aria-label="Answer keys, Word, 61 KB">Word<span>61 KB</span></a><a href="B10-a-thousand-times-a-second-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="B10-a-thousand-times-a-second-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="B10-a-thousand-times-a-second-quiz.pdf" download aria-label="Quiz, PDF, 94 KB">PDF<span>94 KB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="B10-a-thousand-times-a-second-home.zip" data-files="B10-a-thousand-times-a-second-student-sheet.docx B10-a-thousand-times-a-second-student-sheet.pdf B10-a-thousand-times-a-second-quiz.docx B10-a-thousand-times-a-second-quiz.pdf B10-a-thousand-times-a-second-answer-keys.docx B10-a-thousand-times-a-second-answer-keys.pdf B10-a-thousand-times-a-second-home-guide.docx B10-a-thousand-times-a-second-home-guide.pdf" aria-label="Everything for home, ZIP, 0.6 MB">ZIP<span>0.6 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: A Thousand Times a Second"><img src="media/slide-01.webp" width="560" height="315" alt="A Thousand Times a Second Hundreds of thin steel pins stand on a dark metal bar. They form a steep hill with a long, low tail to the right. Far beyond the tail, after an empty stretch, a single pin glows orange. Ask to be woken every millisecond, and you are woken late every time. How late?" loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: How long does this program take?"><img src="media/slide-02.webp" width="560" height="315" alt="How long does this program take? import time. start = time.monotonic(). for _ in range(1000):.     time.sleep(0.001). print(f&#34;{time.monotonic() - start:.3f} seconds&#34;)." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: A thousand sleeps of one millisecond. How long?"><img src="media/slide-03.webp" width="560" height="315" alt="A thousand sleeps of one millisecond. How long? less than a second. exactly one second. more than a second." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: Which line loses time?"><img src="media/slide-04.webp" width="560" height="315" alt="Which line loses time? Type cd class and then cc -O2 -o late late.c. Type ./late &gt; idle.txt. How long do 10,000 . wake-ups take? Open late.c with nano late.c. Find the line that loses time. Change it, compile again and run it again. Then do task 1." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: Here is the loop"><img src="media/slide-05.webp" width="560" height="315" alt="Here is the loop     long long start = now(), due = start;.     for (int i = 0; i &lt; n; i++) {.         due = now() + STEP;       // when to wake up next.         sleep_until(due);.         late[i] = now() - due;.     }." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: One line passes its lateness on"><img src="media/slide-06.webp" width="560" height="315" alt="One line passes its lateness on Twelve wake-ups of two loops on a line of 13 milliseconds. With due = now() + STEP each one comes a little later behind its mark than the one before, and wake-up 12 comes after the mark of wake-up 13. With due += STEP every wake-up stands right behind its own mark. The twelfth wake-up of the first loop comes after the mark of the thirteenth." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: Four runs"><img src="media/slide-07.webp" width="560" height="315" alt="Four runs $ ./late &gt; idle.txt. $ sudo chrt -f 50 ./late &gt; idle-rt.txt. $ python3 busy.py ./late &gt; busy.txt. $ python3 busy.py sudo chrt -f 50 ./late &gt; busy-rt.txt. $ python3 hist.py idle.txt idle-rt.txt busy.txt busy-rt.txt." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: 40,000 wake-ups"><img src="media/slide-08.webp" width="560" height="315" alt="40,000 wake-ups Four runs of 10,000 wake-ups, sorted into classes that double in width, in microseconds. Idle: 9,861 between 64 and 128, none over 1,024. Idle with real-time priority: 6,237 between 16 and 32 and 3,581 between 32 and 64. Busy: 6,340 between 32 and 64, but also 65, 133, 191, 171 and 6 in the five classes over 1,024. Busy with real-time priority: 7,100 between 8 and 16, and only two over 1,024. The middle moves a little. The tail is what changes." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: What is in the middle"><img src="media/slide-09.webp" width="560" height="315" alt="What is in the middle The middles of the four runs, taken apart. Idle: 50 microseconds for the timer, 19 for waking up and 10 to start make 79, and 81 were measured. Idle with real-time priority: 19 and 10 make 29. Busy: 50 and 10 make 60, and 62 were measured. Busy with real-time priority: 10 to start. Real-time priority takes away the 50 microseconds of the timer." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: What makes the tail"><img src="media/slide-10.webp" width="560" height="315" alt="What makes the tail One processor over 16 milliseconds, with four other programs that take turns of 4 milliseconds. An ordinary program is due at 5 milliseconds, in the middle of B’s turn. It waits for 3 milliseconds, until B’s turn is over, and runs at 8. A program with real-time priority, due at the same time, interrupts B and runs at once. An ordinary program waits until the turn is over." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: The worst one had a history"><img src="media/slide-11.webp" width="560" height="315" alt="The worst one had a history Wake-ups done over 121 milliseconds. The plan is a straight line, one a millisecond. The program falls behind it in 30 steps. Each step is 4 milliseconds long. The worst wake-up, number 70, comes 19.451 milliseconds after it was due. Thirty waits in a row, 4 milliseconds each. It never caught up in between." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: Words for today"><img src="media/slide-12.webp" width="560" height="315" alt="Words for today lateness. The time from the moment a program asked for to the moment it ran. tail. The few largest values of a distribution, far away from the rest. turn. How long a program may keep the processor while others wait. real-time priority. A rank above every ordinary program." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Two wake-ups came together. The first was 6 ms late. And the second?"><img src="media/slide-13.webp" width="560" height="315" alt="Two wake-ups came together. The first was 6 ms late. And the second? about 5 ms late. about 6 ms late. about 7 ms late. on time." loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: Two wake-ups came together. The first was 6 ms late. And the second?"><img src="media/slide-14.webp" width="560" height="315" alt="Two wake-ups came together. The first was 6 ms late. And the second? about 5 ms late  ✓. about 6 ms late. about 7 ms late. on time. It was due one millisecond later and came at the same moment." loading="lazy"></a></li>
+    <li><a href="slides/15.webp" data-slide aria-label="Open slide 15: Why not every program?"><img src="media/slide-15.webp" width="560" height="315" alt="Why not every program? If everybody goes first, nobody does. A real-time program that never sleeps takes 95 percent. All the others share what is left." loading="lazy"></a></li>
+    <li><a href="slides/16.webp" data-slide aria-label="Open slide 16: Late. What now?"><img src="media/slide-16.webp" width="560" height="315" alt="Late. What now? Two loops that come back 5.4 milliseconds late, when six passes are due. The first one runs all six at once and goes on with the old plan at 6, 7, 8 and 9 milliseconds. The second one runs two, drops four, and goes on with a new plan at 6.4, 7.4, 8.4 and 9.4. Weather reports or letters? Only the newest one counts, or all of them do." loading="lazy"></a></li>
+    <li><a href="slides/17.webp" data-slide aria-label="Open slide 17: Give your loop this rule"><img src="media/slide-17.webp" width="560" height="315" alt="Give your loop this rule         due += STEP;.         if (now() - due &gt; 4 * STEP)   // too far behind.             due = now();              // a new plan.         sleep_until(due);." loading="lazy"></a></li>
+    <li><a href="slides/18.webp" data-slide aria-label="Open slide 18: A machine that times a button"><img src="media/slide-18.webp" width="560" height="315" alt="A machine that times a button One touch sends two messages to a program on a PC. The message of the switch is short, and the clock starts when the program sees it. The message of the button goes through the controller and its cable. The clock stops when the program looks and sees it, and this can be a little late. The number is the time from the start of the clock to its stop. One touch sends two messages. The clock runs from one to the other." loading="lazy"></a></li>
+    <li><a href="slides/19.webp" data-slide aria-label="Open slide 19: How its program stays on time"><img src="media/slide-19.webp" width="560" height="315" alt="How its program stays on time What it does, Kept out of the number. asks Windows for a high priority, the turns of other programs. doesn’t sleep while the clock runs, late timers and waking up. times 1,000 answers of its board, the time that a message takes. presses hundreds of times, cuts off 2 percent at each end, the few moments when it was late anyway." loading="lazy"></a></li>
+    <li><a href="slides/20.webp" data-slide aria-label="Open slide 20: A press takes 17 ms. The switch’s message comes 10 ms late. The number?"><img src="media/slide-20.webp" width="560" height="315" alt="A press takes 17 ms. The switch’s message comes 10 ms late. The number? 27 ms. 17 ms. 10 ms. 7 ms." loading="lazy"></a></li>
+    <li><a href="slides/21.webp" data-slide aria-label="Open slide 21: Before you go"><img src="media/slide-21.webp" width="560" height="315" alt="Before you go “None of 10,000 passes was late. Our box is never late.” What is missing?" loading="lazy"></a></li>
+    <li><a href="slides/22.webp" data-slide aria-label="Open slide 22: Credits"><img src="media/slide-22.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/embedded/education. Windows is a trademark of Microsoft. Raspberry Pi is a trademark of Raspberry Pi Ltd. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: That Linux may wake a program up to 50 microseconds late, and that this doesn’t hold for real-time programs: the manual page PR_SET_TIMERSLACK. That a sleep never ends early, and that a plan with fixed times doesn’t drift: the manual page clock_nanosleep. Real-time priority, the 5 percent for the others, and the groups of a login: the manual page sched. How Linux decides who comes next: EEVDF Scheduler in the documentation of the Linux kernel. PadForge’s rule for late passes: Input Path. Its 187 microseconds: Services and Rights. Both are in the documentation of PadForge Embedded. The machine that times a button, and the 237 controllers: Gamepadla, by John Punch, read on December 30, 2026. What its program does, and the warning about the USB chip: Prometheus 82, as of December 26, 2026. How that chip collects small messages: ftdi_sio.h in Linux. All runs: our own, on December 30, 2026, on a laptop with Debian 13 and Linux 6.18 in a virtual machine, on four of its processors. A Raspberry Pi gives other numbers." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="B10" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-engage">Engage<span>7 min</span></a></li>
+      <li><a href="#p-explore">Explore<span>25 min</span></a></li>
+      <li><a href="#p-explain">Explain<span>16 min</span></a></li>
+      <li><a href="#p-elaborate">Elaborate<span>18 min</span></a></li>
+      <li><a href="#p-evaluate">Evaluate<span>7 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-with-one-raspberry-pi">With one Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-without-a-raspberry-pi">Without a Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-getting-the-raspberry-pi-ready">Getting the Raspberry Pi ready</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Repair a loop that falls behind its plan, and say where the time went.</li><li>Measure how late 10,000 wake-ups come, and compare four runs by their middle, their tail and their worst value.</li><li>Explain what a wake-up waits for, and which part of it real-time priority takes away.</li><li>Decide what a program does with a pass that comes late, and judge a promise about time.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Get each Raspberry Pi ready. The steps are under “Getting the Raspberry Pi ready” in the plan.</li><li>Do the four runs once yourself. They take a minute, and you know then what your own numbers look like.</li><li>Print the sheet.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>lateness</dt><dd>The time from the moment a program asked for to the moment it ran.</dd></div><div><dt>tail</dt><dd>The few largest values of a distribution, far away from the rest.</dd></div><div><dt>scheduler</dt><dd>The part of the system that decides which program runs next.</dd></div><div><dt>turn</dt><dd>How long a program may keep the processor while others wait. Textbooks call it a time slice.</dd></div><div><dt>real-time priority</dt><dd>A rank above every ordinary program. When such a program wants the processor, it gets it at once.</dd></div><div><dt>deadline</dt><dd>The moment by which a piece of work has to be done.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>Ask Linux to wake your program every millisecond, and it comes late every time. On our computer it was 60 microseconds one time, 90 the next, and once it was 19,451. A promise about time on a shared computer has no single number. It has a distribution, with a middle and a tail.</p><figure><div class="scroll broad"><img src="media/four.svg" width="600" height="260" alt="Four runs of 10,000 wake-ups, sorted into classes that double in width, in microseconds. Idle: 9,861 between 64 and 128, none over 1,024. Idle with real-time priority: 6,237 between 16 and 32 and 3,581 between 32 and 64. Busy: 6,340 between 32 and 64, but also 65, 133, 191, 171 and 6 in the five classes over 1,024. Busy with real-time priority: 7,100 between 8 and 16, and only two over 1,024." loading="lazy"></div><figcaption>Four runs of one program, 10,000 wake-ups each. Each class is twice as wide as the one before it.</figcaption></figure><p>The middle and the tail have different causes. Linux may let the timer of an ordinary program run up to 50 microseconds late, because that saves power, and a processor that was asleep has to wake up first. That makes the middle. The tail comes from other programs. While one of them has its turn, yours waits. Real-time priority takes away the 50 microseconds and nearly all of the waiting.</p><p>Every program that has to be on time lives with this. PadForge is one of them. Its loop reads the controllers up to <span class="nb">1,000 times</span> a second, and it has a rule for the passes that come too late. At the end, students give their own program the same rule.</p>
+    </section>
+    <section id="p-engage" aria-labelledby="p-engage-h">
+      <h3 id="p-engage-h">Engage <span class="min">7 minutes</span></h3>
+      <p>Show <span class="nb">slide 2.</span> The program sleeps for one millisecond, a thousand times. Students vote on <span class="nb">slide 3</span> how long that takes. Then run it on a Raspberry Pi.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>python3 nap.py</b>
+</span><span>1.100 seconds
+</span></code></pre><div class="say loud"><b>Ask</b><p>Where did the tenth of a second go?</p></div><div class="say"><b>Expect</b><p>“The loop takes time, too.” Counting to 1,000 takes Python less than a thousandth of a second. Let students divide: <span class="nb">0.1 seconds</span> in 1,000 rounds are 100 microseconds in each. Every single sleep was too long.</p></div><div class="say loud"><b>Say</b><p>A sleep of one millisecond makes one promise: you won’t be woken earlier. It says nothing about how much later.</p></div>
+    </section>
+    <section id="p-explore" aria-labelledby="p-explore-h">
+      <h3 id="p-explore-h">Explore <span class="min">25 minutes</span></h3>
+      <p>The program <code>late.c</code> does what a program for controllers has to do. It asks to be woken every millisecond. Each time it writes down how late it was.</p><ol><li>The loop, <span class="nb">10 minutes.</span> Teams compile the program and run it. 10,000 wake-ups should take <span class="nb">10 seconds,</span> but they take longer. One line of the loop is to blame. Teams find it, change it, compile again and run it again. That is <span class="nb">task 1.</span></li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>cd class</b>
+</span><span><span class="you">$ </span><b>cc -O2 -o late late.c</b>
+</span><span><span class="you">$ </span><b>./late &gt; idle.txt</b>
+</span><span>10000 wake-ups in 10.966 seconds
+</span></code></pre><ol start="2"><li>Four runs, <span class="nb">15 minutes.</span> Now teams run the good loop on an idle and on a busy computer, once as an ordinary program and once with real-time priority. <code>busy.py</code> starts four programs for each processor that do nothing but keep it busy. <code>chrt -f 50</code> gives a program real-time priority 50. That is <span class="nb">task 2.</span></li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>./late &gt; idle.txt</b>
+</span><span><span class="you">$ </span><b>sudo chrt -f 50 ./late &gt; idle-rt.txt</b>
+</span><span><span class="you">$ </span><b>python3 busy.py ./late &gt; busy.txt</b>
+</span><span><span class="you">$ </span><b>python3 busy.py sudo chrt -f 50 ./late &gt; busy-rt.txt</b>
+</span><span><span class="you">$ </span><b>python3 hist.py idle.txt idle-rt.txt busy.txt busy-rt.txt</b>
+</span></code></pre><p>PadForge runs on the Raspberry Pi all this time. It belongs to the computer that you measure.</p><div class="say"><b>Look for</b><p>A smaller <code>STEP</code> in place of a better line. With the right number the run takes <span class="nb">10 seconds,</span> on this computer and in this run. The next run is late by another amount.</p></div><div class="say"><b>Look for</b><p>A run that is over at once. The line says <code>due = start + STEP;</code>, so every due time but the first has passed already.</p></div><div class="say"><b>Look for</b><p>A change in nano without a new <code>cc</code>. The old program runs again.</p></div>
+    </section>
+    <section id="p-explain" aria-labelledby="p-explain-h">
+      <h3 id="p-explain-h">Explain <span class="min">16 minutes</span></h3>
+      <p>Teams fill in the table of <span class="nb">task 3</span> before you explain anything. They subtract their middles, two at a time. Then show <span class="nb">slide 9.</span></p><figure><div class="scroll broad"><img src="media/parts.svg" width="600" height="172" alt="The middles of the four runs, taken apart. Idle: 50 microseconds for the timer, 19 for waking up and 10 to start make 79, and 81 were measured. Idle with real-time priority: 19 and 10 make 29. Busy: 50 and 10 make 60, and 62 were measured. Busy with real-time priority: 10 to start." loading="lazy"></div><figcaption>What is in the four middles, in microseconds. The numbers at the right were measured.</figcaption></figure><div class="say loud"><b>Ask</b><p>What does real-time priority change when nobody else wants the processor?</p></div><div class="say"><b>Expect</b><p>About 50 microseconds. Linux may wake an ordinary program that much too late on purpose. Several timers can end together then, and the processor sleeps longer. A real-time program doesn’t get this extra time.</p></div><div class="say loud"><b>Ask</b><p>Why can the middle be better on the busy computer?</p></div><div class="say"><b>Expect</b><p>A processor with nothing to do goes to sleep, and it takes a moment to wake up. A busy one is awake. On your Raspberry Pi the difference may be smaller than ours.</p></div><p>Then comes the tail. One processor runs one program at a time. Linux lets the others take turns of a few milliseconds.</p><figure><div class="scroll broad"><img src="media/turns.svg" width="600" height="187" alt="One processor over 16 milliseconds, with four other programs that take turns of 4 milliseconds. An ordinary program is due at 5 milliseconds, in the middle of B&#x27;s turn. It waits for 3 milliseconds, until B&#x27;s turn is over, and runs at 8. A program with real-time priority, due at the same time, interrupts B and runs at once." loading="lazy"></div><figcaption>The ordinary program waits until the turn is over. The real-time program doesn’t.</figcaption></figure><div class="say loud"><b>Ask</b><p><code>hist.py</code> prints seven numbers from the worst one on. Why does each of them fall by about 1,000?</p></div><div class="say"><b>Expect</b><p>These wake-ups came at the same moment, one right after another. Each was due a millisecond later than the one before it, so it is late by a millisecond less.</p></div><p>Now students do <span class="nb">task 4.</span> It holds a surprise. Our worst wake-up was <span class="nb">19 milliseconds</span> late, although the program had been away for only 4. It had fallen behind before, again and again.</p><figure><div class="scroll broad"><img src="media/pile.svg" width="600" height="278" alt="Wake-ups done over 121 milliseconds. The plan is a straight line, one a millisecond. The program falls behind it in 30 steps. Each step is 4 milliseconds long. The worst wake-up, number 70, comes 19.451 milliseconds after it was due." loading="lazy"></div><figcaption>The stretch around our worst wake-up. The program lost the processor <span class="nb">30 times</span> in a row.</figcaption></figure><div class="say loud"><b>Ask</b><p>Why doesn’t Linux give real-time priority to every program?</p></div><div class="say"><b>Expect</b><p>If everybody goes first, nobody does. And a real-time program that never sleeps leaves only <span class="nb">5 percent</span> of the processor to all the others together. That is why it takes <code>sudo</code>.</p></div>
+    </section>
+    <section id="p-elaborate" aria-labelledby="p-elaborate-h">
+      <h3 id="p-elaborate-h">Elaborate <span class="min">18 minutes</span></h3>
+      <p>PadForge runs a loop like this one, with real-time priority 10. With two controllers, a pass takes 187 microseconds on a Raspberry Pi 400. So a pass may start up to 813 microseconds late and is still over before the next one is due.</p><div class="say loud"><b>Ask</b><p>What should the loop do when it is <span class="nb">19 milliseconds</span> behind?</p></div><div class="say"><b>Expect</b><p>Some teams want to make up for all 19 passes. Others want to forget them. Ask the next question before they agree.</p></div><div class="say loud"><b>Ask</b><p>You come home after a week. Do you read the weather reports that you missed? And the letters?</p></div><div class="say"><b>Expect</b><p>Only today’s weather report counts, but every letter does. The position of a stick is a weather report. A game wants to know where the stick is now.</p></div><figure><div class="scroll broad"><img src="media/two-ways.svg" width="600" height="188" alt="Two loops that come back 5.4 milliseconds late, when six passes are due. The first one runs all six at once and goes on with the old plan at 6, 7, 8 and 9 milliseconds. The second one runs two, drops four, and goes on with a new plan at 6.4, 7.4, 8.4 and 9.4." loading="lazy"></div><figcaption>Two ways to go on after a pass that came <span class="nb">5.4 milliseconds</span> late.</figcaption></figure><p>PadForge does both. It makes up for a few passes. When it is more than four behind, it drops what it missed and starts a new plan. Teams give their loop this rule. It takes two lines.</p><pre class="code num" tabindex="0" role="region" aria-label="Code, marked: line 32, 33" style="counter-reset:l 30"><code><span>        due += STEP;
+</span><mark>        if (now() - due &gt; 4 * STEP)   // too far behind
+</mark><mark>            due = now();              // a new plan
+</mark><span>        sleep_until(due);
+</span></code></pre><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>cc -O2 -o late late.c</b>
+</span><span><span class="you">$ </span><b>python3 busy.py ./late &gt; drop.txt</b>
+</span><span>10000 wake-ups in 10.131 seconds
+</span><span><span class="you">$ </span><b>python3 hist.py busy.txt drop.txt</b>
+</span></code></pre><p>That is <span class="nb">task 5.</span> In our run, <span class="nb">99.9 percent</span> of the wake-ups came within <span class="nb">6 milliseconds</span> then, where it had been 14. The price stands in the first line. The run took <span class="nb">131 milliseconds</span> longer, because about 131 passes were dropped.</p><div class="say"><b>Look for</b><p>“Dropping is better, because the numbers are.” Ask about a program that records sound. Each pass that it drops leaves a gap.</p></div><p>The last program has to be on time because it measures. For the website Gamepadla, John Punch built a machine that times the buttons of controllers. A rod pushes a small switch against the button. The message of the switch starts a clock on a PC, and the press stops it. By cable, more than half of 237 controllers needed less than <span class="nb">5 milliseconds.</span> Show <span class="nb">slide 18.</span></p><figure><div class="scroll broad"><img src="media/clock.svg" width="600" height="172" alt="One touch sends two messages to a program on a PC. The message of the switch is short, and the clock starts when the program sees it. The message of the button goes through the controller and its cable. The clock stops when the program looks and sees it, and this can be a little late. The number is the time from the start of the clock to its stop." loading="lazy"></div><figcaption>One touch sends two messages. The clock runs from one to the other.</figcaption></figure><div class="say loud"><b>Ask</b><p>This PC is late at times, too. How can its program keep that out of the number?</p></div><div class="say"><b>Expect</b><p>Teams know most of it by now: a high priority, no sleep while the clock runs, many presses. <span class="nb">Slide 19</span> shows what the program does.</p></div><div class="say loud"><b>Ask</b><p>It cuts off the slowest <span class="nb">2 percent.</span> What can that hide?</p></div><div class="say"><b>Expect</b><p>The late moments of the PC, and also a controller that is late once in a hundred. Whoever cuts off a tail has to say so. This program prints it under its results.</p></div><p>Then students vote on <span class="nb">slide 20.</span> When the message of the switch is held up, the clock starts too late, and the controller looks faster than it is. The README of the machine warns of a USB chip that can hold a small message back for up to <span class="nb">16 milliseconds.</span></p><div class="say loud"><b>Ask</b><p>PadForge looks at the controllers <span class="nb">1,000 times</span> a second. How long does a press wait for the next look?</p></div><div class="say"><b>Expect</b><p>Half a millisecond on average. In September 2026 John Punch timed PadForge 4.5.3 for Windows. A button took <span class="nb">0.57 milliseconds</span> without it and 1.22 with it. Half a millisecond fits into the 0.65 between them.</p></div>
+    </section>
+    <section id="p-evaluate" aria-labelledby="p-evaluate-h">
+      <h3 id="p-evaluate-h">Evaluate <span class="min">7 minutes</span></h3>
+      <p>Students do <span class="nb">task 6</span> alone. A company promises that its box is never late. Listen for two questions that the company doesn’t answer: what else was running, and how long did it measure?</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Leave out the two new lines in Elaborate. Show <span class="nb">slides 16</span> and 17, and let teams do <span class="nb">task 5</span> with our numbers. <span class="nb">Slides 18</span> to 20 can open your next class. Keep the four runs. Without numbers of their own, students believe the first one they read.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“The computer is too slow.” A round needs a few microseconds. The program is late because it waits.</li><li>“Real-time means fast.” It means that the program goes first. Its work takes as long as before.</li><li>“With real-time priority it is safe.” A machine that can hurt somebody must never be late, and no measurement promises that. Engineers take a system whose deadlines can be proved.</li><li>“The worst of 10,000 is the worst there is.” Let a team do the busy run twice. The middle hardly changes, and the worst value does.</li><li><span class="nb">“99.9 percent</span> is as good as always.” At 1,000 passes a second, that is one late pass every second.</li><li><span class="nb">“19 milliseconds</span> late means that the program was away for <span class="nb">19 milliseconds.”</span> <span class="nb">Task 4</span> shows five wake-ups for which that is wrong.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English get three sentences to finish: “The middle tells me ___.” “The program is late because ___.” “With real-time priority, ___.” They say each one to a partner before they write.</p><p>Students with an IEP, a 504 plan or another accommodation can take our four runs from the lab, under Runs. Their numbers stand in a table there, and a screen reader can read it aloud. The commands can be copied from this lesson’s page. The lab works with the keyboard alone.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>The first question is about luck. A run of 10,000 wake-ups had none that was late. How often can it still happen? Suppose that 3 in 10,000 are late, at random. Then the chance to see none of them is 0.9997 to the power of 10,000, about <span class="nb">5 percent.</span> So a clean run only says that fewer than about 3 in 10,000 are late, and that can still be 1,080 an hour. Late ones come in groups, too, so the run says even less.</p><p>The second question is about the loop. Why does it fall behind again before it has caught up? When it is late, it calls <code>sleep_until</code> with a time that has passed. Such a sleep is over at once, but asking for it can cost the program its place. Put <code>if (now() &lt; due)</code> in front of the call, and look at the numbers from the worst one on. In our runs, the program caught up after every single wait then. PadForge’s loop doesn’t sleep either while it makes up for passes.</p><p>The third one is a riddle. Log in a second time and start the load there, with <code>python3 busy.py sleep 60</code>. Then run <code>./late</code> in the first window. On our Debian 13, the late wake-ups were gone. Linux shares the processor between the logins first, and only then between the programs of a login.</p>
+    </section>
+    <section id="p-with-one-raspberry-pi" aria-labelledby="p-with-one-raspberry-pi-h">
+      <h3 id="p-with-one-raspberry-pi-h">With one Raspberry Pi</h3>
+      <p>It stays at the front, with its terminal on the big screen. Teams find the line in the lab under Loop. One of them types it into <code>late.c</code>, and the class guesses each of the four runs before it starts. Then somebody copies the lines that begin with “For the lab” into the lab, under Your runs. The table shows them as bars.</p>
+    </section>
+    <section id="p-without-a-raspberry-pi" aria-labelledby="p-without-a-raspberry-pi-h">
+      <h3 id="p-without-a-raspberry-pi-h">Without a Raspberry Pi</h3>
+      <p>The lab has the loop with three lines to choose from, our four runs and one processor with its turns. For <span class="nb">task 5,</span> use our numbers from the answer key. <code>nap.py</code> runs on any computer with Python 3. On our Windows PC it took <span class="nb">1.56 seconds.</span> <code>late.c</code>, <code>busy.py</code> and <code>hist.py</code> run on any computer with Linux and a C compiler. Ours ran in a virtual machine.</p>
+    </section>
+    <section id="p-getting-the-raspberry-pi-ready" aria-labelledby="p-getting-the-raspberry-pi-ready-h">
+      <h3 id="p-getting-the-raspberry-pi-ready-h">Getting the Raspberry Pi ready</h3>
+      <p>This takes a while the first time and almost nothing after that.</p><ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give the Raspberry Pi a name, such as <code>late1</code>, a user name, your Wi-Fi, and turn on SSH.</li><li>Connect the power supply and give it two minutes. No cable to a PC is needed.</li><li>Open a terminal on your computer, log in and get the class files with the lines below. The names <code>pi</code> and <code>late1</code> stand for the ones you chose.</li><li>Compile the program and wake it <span class="nb">100 times.</span> If the last line answers with a time, everything is ready.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>ssh pi@late1.local</b>
+</span><span><span class="you">$ </span><b>wget https://padforge.org/embedded/education/class.tar.gz</b>
+</span><span><span class="you">$ </span><b>tar xzf class.tar.gz</b>
+</span><span><span class="you">$ </span><b>cd class</b>
+</span><span><span class="you">$ </span><b>cc -O2 -o late late.c</b>
+</span><span><span class="you">$ </span><b>./late 100 &gt; test.txt</b>
+</span><span>100 wake-ups in 0.110 seconds
+</span></code></pre><p>The computer and the Raspberry Pi have to be in the same network. Many school networks keep devices apart. A small router without internet does the job. The command <code>scp class.tar.gz pi@late1.local:</code> then brings the class files over from your computer.</p><p>A real-time program that never sleeps keeps a processor for itself until somebody stops it. The Raspberry Pi has four, so everything else goes on. If a changed <code>late</code> doesn’t end, Ctrl+C stops it. From a second window, <code>sudo pkill late</code> does.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 16-19, 70 minutes, about 45 of them on a screen. Counts as Computer science.</p>
+    <p class="ls-gets"><a href="B10-a-thousand-times-a-second-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B10-a-thousand-times-a-second-home-guide.pdf" download aria-label="Home guide, PDF, 89 KB">PDF<span>89 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child finds out why a computer that promises to do something every millisecond is late each time, and what a good program does about it. It helps if your child has written a loop before.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer with a browser. The lab has our four runs.</li><li>A clock that shows seconds. The one in a phone will do.</li><li>The student sheet for your child, and the answer key for you.</li><li>If you like, a Raspberry Pi with PadForge Embedded, or another computer with Linux. With it, your child measures the four runs at home. The steps are in the lesson plan under “Getting the Raspberry Pi ready”.</li></ul>
+    </section>
+    <section id="h-clap-once-a-second" aria-labelledby="h-clap-once-a-second-h">
+      <h3 id="h-clap-once-a-second-h">Clap once a second <span class="min">10 minutes</span></h3>
+      <ol><li>Your child looks away from the clock and claps <span class="nb">31 times,</span> once a second, always counting from the last clap. Look at the clock at the first clap and at the last one. There should be <span class="nb">30 seconds</span> between them.</li><li>Now your child sees the clock and claps <span class="nb">31 times</span> with its seconds.</li><li>Compare the two times.</li></ol><div class="say loud"><b>Ask</b><p>Each clap was a little off, both times. Why did only the first try end at the wrong moment?</p></div><div class="say"><b>Expect</b><p>Without a clock, each clap starts from the one before it, so every mistake stays in. With the clock, each clap starts from the plan.</p></div>
+    </section>
+    <section id="h-one-line-of-a-loop" aria-labelledby="h-one-line-of-a-loop-h">
+      <h3 id="h-one-line-of-a-loop-h">One line of a loop <span class="min">15 minutes</span></h3>
+      <p>Open the lab. It begins with Loop. Your child runs each of the three lines, says first what it will do, and does <span class="nb">task 1</span> with the lab’s numbers.</p><div class="say loud"><b>Ask</b><p>Which line is the clapping without a clock?</p></div><div class="say"><b>Expect</b><p><code>due = now() + STEP;</code>. It counts from the moment at which the program ran.</p></div>
+    </section>
+    <section id="h-four-runs" aria-labelledby="h-four-runs-h">
+      <h3 id="h-four-runs-h">Four runs <span class="min">20 minutes</span></h3>
+      <p>Under Runs, your child looks at all four and does <span class="nb">task 2.</span> Under Why, one processor and its turns help with <span class="nb">task 3.</span> For <span class="nb">task 4,</span> the button “Look at the worst one” under Runs shows a picture.</p><div class="say loud"><b>Ask</b><p>An idle computer and an ordinary program, or a busy one and real-time priority. Which is better?</p></div><div class="say"><b>Expect</b><p>It depends on the number that you ask for. The busy one has the best middle of all four, 10 microseconds. Its worst wake-up is three times as late as that of the idle one.</p></div>
+    </section>
+    <section id="h-late-and-now" aria-labelledby="h-late-and-now-h">
+      <h3 id="h-late-and-now-h">Late, and now? <span class="min">15 minutes</span></h3>
+      <div class="say loud"><b>Ask</b><p>We come home after a week. Do you read the weather reports that we missed? And the letters?</p></div><div class="say"><b>Expect</b><p>Only today’s weather report counts, but every letter does.</p></div><p>Then your child does <span class="nb">task 5.</span> Read out both rows of the table from the answer key first, or let your child change the program and measure.</p>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">10 minutes</span></h3>
+      <p>Your child does <span class="nb">task 6</span> alone. Listen for two questions to the company: what else was running, and how long did you measure?</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 13 to 15: Clap, run the three lines in the lab, and find the run with the best middle and the one with the shortest tail.</li><li>After a first college course: Do the first question under “Stretch” in the plan.</li><li>Two children: One chooses a run in the lab and reads out its middle and its worst value. The other one says which run it is, and why.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Measured how late a computer wakes a program, compared four distributions by their middle, tail and worst value, explained the differences from the way in which Linux shares a processor, and weighed two rules for late work. Keep the student sheet.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>ABET CAC student outcomes</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>ABET EAC student outcomes</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>CS2023 (ACM, IEEE-CS, AAAI)</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=81"><span class="nb">S-ID.A.3</span></a></td><td role="cell">Say what differences between graphs of data mean, with an eye on values far from the rest</td><td role="cell">Full</td><td role="cell">Students compare four runs of 10,000 wake-ups by their middle, their tail and their worst value, and explain what each difference comes from.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">ABET CAC student outcomes</h3>
+<p class="fine">2026-2027</p>      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-computing-programs-2026-2027/">CAC Criterion 3 (1)</a></td><td role="cell">Study a hard computing problem and use what the field knows to find solutions</td><td role="cell">Part</td><td role="cell">Students ask why a program wakes up late and use what is known about scheduling to improve it, for one small problem.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">ABET EAC student outcomes</h3>
+<p class="fine">2026-2027</p>      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2026-2027/">EAC Criterion 3 (6)</a></td><td role="cell">Run experiments, read the data and draw conclusions</td><td role="cell">Part</td><td role="cell">Students run four conditions, compare the tables of lateness and conclude what priority changes, with a procedure that is given to them.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g4">CS2023 (ACM, IEEE-CS, AAAI)</h3>
+<p class="fine">2023, body of knowledge</p>      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">MSF-Statistics</span></a></td><td role="cell">Describe data, estimate, fit lines and smooth</td><td role="cell">Part</td><td role="cell">Students compare four sets of lateness by classes, middle and tail, without estimates or regression.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">OS-Real-time</span></a></td><td role="cell">How a system meets its deadlines, and what happens when it misses one</td><td role="cell">Part</td><td role="cell">Students measure how late a program is for a deadline of one millisecond and choose what it does with a missed one, and leave out proofs that a deadline holds.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">OS-Scheduling</span></a></td><td role="cell">How the system decides which program runs next</td><td role="cell">Part</td><td role="cell">Students give a program real-time priority and measure what changes under load, without comparing other ways to schedule.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">SF-Evaluation</span></a></td><td role="cell">How to measure how well a computer does its work</td><td role="cell">Part</td><td role="cell">Students measure lateness on an idle and on a busy computer and compare the four runs, without standard benchmarks.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">SPD-Embedded</span></a></td><td role="cell">How programs work on small computers that are built into things</td><td role="cell">Part</td><td role="cell">Students measure how much the wake-ups of a program on a small board vary, and leave out interrupts and memory limits.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/embedded/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>That Linux may wake a program up to 50 microseconds late, and that this doesn’t hold for real-time programs: the manual page <a href="https://man7.org/linux/man-pages/man2/PR_SET_TIMERSLACK.2const.html">PR_SET_TIMERSLACK</a>.</li><li>That a sleep never ends early, and that a plan with fixed times doesn’t drift: the manual page <a href="https://man7.org/linux/man-pages/man2/clock_nanosleep.2.html">clock_nanosleep</a>.</li><li>Real-time priority, the <span class="nb">5 percent</span> for the others, and the groups of a login: the manual page <a href="https://man7.org/linux/man-pages/man7/sched.7.html">sched</a>.</li><li>How Linux decides who comes next: <a href="https://docs.kernel.org/scheduler/sched-eevdf.html">EEVDF Scheduler</a> in the documentation of the Linux kernel.</li><li>PadForge’s rule for late passes: <a href="https://padforge.org/docs/embedded/reference/input-path/">Input Path</a>. Its 187 microseconds: <a href="https://padforge.org/docs/embedded/reference/services-and-rights/">Services and Rights</a>. Both are in the documentation of PadForge Embedded.</li><li>The machine that times a button, and the 237 controllers: <a href="https://gamepadla.com/">Gamepadla, by John Punch</a>, read on December 30, 2026. What its program does, and the warning about the USB chip: <a href="https://github.com/cakama3a/Prometheus82"><span class="nb">Prometheus 82</span></a>, as of December 26, 2026. How that chip collects small messages: <a href="https://github.com/torvalds/linux/blob/v6.18/drivers/usb/serial/ftdi_sio.h">ftdi_sio.h</a> in Linux.</li><li>All runs: our own, on December 30, 2026, on a laptop with Debian 13 and Linux 6.18 in a virtual machine, on four of its processors. A Raspberry Pi gives other numbers.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>ABET did not review these lessons.</p><p>Windows is a trademark of Microsoft.</p><p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/embedded/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

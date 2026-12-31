@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 372" width="430" height="372" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A place on the floor, seen from above. A piece of tape marks the middle, and two shoes stand on it. The four arrows are one step to the left, to the right, to the front and to the back. An arm's length away the next place begins.</title>
+<rect x="12" y="42" width="288" height="288" rx="20" fill="#121925" stroke="#5b687c" stroke-width="2.5" stroke-dasharray="8 7"/>
+<rect x="124" y="154" width="64" height="64" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<path transform="translate(142.0 186.0) scale(1.05 1.05)" d="M-8 -20C-7 -27 6 -28 9 -19C11 -11 6 -4 6 4C6 11 8 15 5 20C2 25 -5 25 -7 20C-9 14 -5 10 -6 3C-7 -5 -10 -11 -8 -20Z" fill="#eef2f7"/>
+<path transform="translate(170.0 186.0) scale(-1.05 1.05)" d="M-8 -20C-7 -27 6 -28 9 -19C11 -11 6 -4 6 4C6 11 8 15 5 20C2 25 -5 25 -7 20C-9 14 -5 10 -6 3C-7 -5 -10 -11 -8 -20Z" fill="#eef2f7"/>
+<g transform="translate(156.0 88.0) rotate(0) scale(1.0)"><path d="M0 -26L26 2L13 2L13 26L-13 26L-13 2L-26 2Z" fill="#0a0e15" stroke="#eef2f7" stroke-width="3.0" stroke-linejoin="round"/></g>
+<g transform="translate(254.0 186.0) rotate(90) scale(1.0)"><path d="M0 -26L26 2L13 2L13 26L-13 26L-13 2L-26 2Z" fill="#0a0e15" stroke="#eef2f7" stroke-width="3.0" stroke-linejoin="round"/></g>
+<g transform="translate(156.0 284.0) rotate(180) scale(1.0)"><path d="M0 -26L26 2L13 2L13 26L-13 26L-13 2L-26 2Z" fill="#0a0e15" stroke="#eef2f7" stroke-width="3.0" stroke-linejoin="round"/></g>
+<g transform="translate(58.0 186.0) rotate(270) scale(1.0)"><path d="M0 -26L26 2L13 2L13 26L-13 26L-13 2L-26 2Z" fill="#0a0e15" stroke="#eef2f7" stroke-width="3.0" stroke-linejoin="round"/></g>
+<path d="M424 42C404 42 392 54 392 74V298C392 318 404 330 424 330" fill="none" stroke="#5b687c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 7"/>
+<line x1="330" y1="186" x2="316.24" y2="186" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M306 186L317.69 191.22L317.69 180.78Z" fill="#eef2f7" stroke="none"/>
+<line x1="362" y1="186" x2="375.76" y2="186" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M386 186L374.31 180.78L374.31 191.22Z" fill="#eef2f7" stroke="none"/>
+<text x="156" y="27.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">front</text>
+<text x="156" y="27.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">front</text>
+<text x="156" y="361.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">back</text>
+<text x="156" y="361.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">back</text>
+<text x="346" y="147.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">an arm’s</text>
+<text x="346" y="147.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">an arm’s</text>
+<text x="346" y="169.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">length</text>
+<text x="346" y="169.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">length</text>
+<text x="213" y="253.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">one step</text>
+</svg>

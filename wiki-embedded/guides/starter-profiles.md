@@ -173,8 +173,6 @@ They also know no single game. The keys are common ones for the genre, so compar
 
 ---
 
----
-
 ## Related pages
 
 - [Import a Steam config](steam-workshop-import.md): profiles that somebody has published for one game.

@@ -1,0 +1,162 @@
+/* What the sockets lab has beyond lab.css: the back of the box with cables, action cards, and the wall of years. */
+
+:root { --tone-0: #ff6b2c; --tone-1: #7cc7ea; --tone-2: #63d297; --tone-3: #c9a8ff; --tone-4: #f2c552; }
+:root[data-look="light"] { --tone-0: #cf4a10; --tone-1: #1e6e9f; --tone-2: #1a7a45; --tone-3: #6b46c1; --tone-4: #8a6200; }
+.sockets-word { min-height: 72px; flex-wrap: nowrap; }
+.sockets-word p { margin: 0; }
+.sockets-word .quiet { font-size: 14.5px; line-height: 1.35; }
+.sockets-word > div:last-child:empty { display: none; }
+.sockets-word button { white-space: nowrap; }
+
+/* The front of the box and an ordinary controller. */
+.sockets-top { flex: 1 1 150px; min-height: 0; display: grid; grid-template-columns: 1.24fr 1fr; gap: 12px; align-items: center; padding: 8px 22px 0; }
+.sockets-top figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.sockets-top figcaption { font-size: 13.5px; color: var(--text-2); text-align: center; line-height: 1.3; }
+.sockets-top .pad { width: 212px; }
+.sockets-face { position: relative; width: 100%; max-width: min(318px, 46vh); }
+.sockets-face img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .3)); }
+.sockets-face button { position: absolute; top: 49.95%; width: 34.8%; aspect-ratio: 1; min-height: 0; padding: 0; transform: translate(-50%, -50%); border-radius: 50%; background: transparent; touch-action: none; }
+.sockets-face button:hover { background: transparent; box-shadow: inset 0 0 0 3px var(--cold); }
+.sockets-face button.on { background: color-mix(in srgb, #ff6b2c 62%, transparent); box-shadow: inset 0 0 0 3px #ff6b2c; }
+
+/* The bench: the back, the cables, the table. */
+.sockets-bench { position: relative; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(2px, 1.6vh, 22px); padding: 0 16px 10px; }
+.sockets-row { position: relative; display: grid; gap: 6px; }
+.sockets-half { position: relative; --h: 60px; padding-top: 36px; }
+.sockets-back { position: relative; height: var(--h); overflow: hidden; }
+.sockets-back img { position: absolute; top: 0; max-width: none; height: 100%; }
+.sockets-hole { position: absolute; top: 0; bottom: 0; min-height: 0; padding: 0; transform: translateX(-50%); border-radius: 9px; background: transparent; color: var(--text-2); }
+.sockets-hole:hover { background: color-mix(in srgb, var(--cold) 20%, transparent); color: var(--text-1); }
+.sockets-hole span { position: absolute; left: 50%; top: 1px; transform: translateX(-50%); padding: 0 3px; border-radius: 5px; font-size: 13px; font-weight: 700; line-height: 16px; white-space: nowrap; }
+.sockets-hole:nth-of-type(even) span { top: 18px; }
+.sockets-hole i { position: absolute; left: 50%; bottom: calc(var(--h) * .454); width: calc(var(--h) * .27); aspect-ratio: 1; min-width: 15px; transform: translate(-50%, 50%); border-radius: 50%; }
+.taking .sockets-hole:not(.no) i { box-shadow: 0 0 0 3px var(--ember); }
+.taking .sockets-hole.near i { box-shadow: 0 0 0 5px var(--ember), 0 0 0 9px color-mix(in srgb, var(--ember) 40%, transparent); }
+.taking .sockets-hole.no { opacity: .35; }
+.sockets-hole.asked span { color: var(--field); background: var(--text-1); }
+.sockets-hole.full span { color: var(--field); background: var(--tone); }
+.sockets-hole.on span { outline: 3px solid var(--ember); outline-offset: 1px; }
+.sockets-hole.on i { box-shadow: 0 0 0 calc(2px + 5px * var(--v, 1)) var(--ember), 0 0 calc(22px * var(--v, 1)) 6px color-mix(in srgb, var(--ember) 60%, transparent); }
+.sockets-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.sockets-wires path { fill: none; stroke: var(--tone); stroke-width: 5; stroke-linecap: round; }
+.sockets-plug { position: absolute; left: -15px; top: -10px; z-index: 4; width: 30px; height: 46px; min-height: 0; padding: 0; background: transparent; cursor: grab; touch-action: none; }
+.sockets-plug:hover, .sockets-plug[aria-pressed="true"]:not(.tick) { background: transparent; }
+.sockets-plug::before { content: ""; position: absolute; left: 12px; top: 0; width: 6px; height: 15px; border-radius: 3px 3px 0 0; background: linear-gradient(90deg, #8a97a9, #f2f5f9 45%, #8a97a9); }
+.sockets-plug::after { content: ""; position: absolute; left: 7.5px; top: 12px; width: 15px; height: 30px; border-radius: 5px 5px 7px 7px; background: var(--tone); box-shadow: 0 0 0 1.5px var(--field), inset 4px 0 0 rgba(255, 255, 255, .22); }
+.sockets-plug.in::before { opacity: 0; }
+.sockets-plug:hover::after, .sockets-plug.held::after { box-shadow: 0 0 0 3px var(--text-1); }
+.sockets-plug.held { z-index: 6; }
+.sockets-plug:focus-visible { outline-offset: 1px; border-radius: 9px; }
+.sockets-table { position: relative; display: flex; justify-content: space-around; align-items: flex-end; gap: 6px; }
+.sockets-item { position: relative; flex: 0 1 150px; min-width: 0; display: flex; flex-direction: column; align-items: center; padding-top: 46px; }
+.sockets-art { position: relative; z-index: 2; display: block; width: 100%; max-width: 142px; min-height: 0; padding: 0; border-radius: 16px; background: transparent; }
+button.sockets-art { cursor: pointer; touch-action: none; }
+button.sockets-art:hover { background: color-mix(in srgb, var(--text-1) 6%, transparent); }
+.sockets-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sockets-art .moves, .sockets-art .spring { transition: transform .07s; }
+.sockets-art .one { fill: var(--one, #8a97a9); } .sockets-art .two { fill: var(--two, #8a97a9); }
+.sockets-art .air { stroke: var(--text-3); } .sockets-art .air.on { stroke: var(--ember); stroke-width: 7; }
+.sockets-names { display: flex; justify-content: center; align-items: flex-start; gap: 2px 7px; min-height: 34px; align-content: flex-start; font-size: 14px; line-height: 1.3; text-align: center; }
+.sockets-names b { color: var(--text-1); font-weight: 600; }
+.sockets-names span:empty { display: none; }
+.sockets-names span { flex: none; padding: 0 6px; border-radius: 6px; background: var(--tone); color: var(--field); font-size: 12.5px; font-weight: 700; line-height: 18px; }
+.sockets-names b { white-space: nowrap; }
+.sockets-names button { display: flex; align-items: center; gap: 6px; padding: 0 11px; touch-action: none; }
+.sockets-item.on .sockets-names b { color: var(--ember-text); }
+
+/* Players: what the game asks for, and the parts of one player. */
+.sockets-acts { list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 7px; padding: 12px 14px 6px; }
+.sockets-act { position: relative; display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 78px; padding: 7px 4px; border-radius: 13px; border: 2px dashed var(--line); text-align: center; line-height: 1.25; }
+.sockets-act b { color: var(--text-1); font-size: 16px; font-weight: 650; }
+.sockets-act span { font-size: 13px; color: var(--text-2); }
+.sockets-act em { font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--text-3); }
+.sockets-act.in { border: 2px solid var(--good); background: color-mix(in srgb, var(--good) 11%, transparent); }
+.sockets-act.in em { color: var(--good); }
+.sockets-act.in em::before { content: "\2713\00a0"; }
+.sockets-act.other { border-style: solid; border-color: var(--cold); background: color-mix(in srgb, var(--cold) 12%, transparent); }
+.sockets-act.other em { color: var(--cold-text); }
+.sockets-act.on { box-shadow: 0 0 0 4px var(--ember); }
+.sockets-field { flex: 1; min-height: 0; display: flex; }
+.sockets-field .sockets-bench { flex: 1; min-width: 0; justify-content: space-evenly; }
+.sockets-field .sockets-names:not(.sockets-both) { flex-direction: column; align-items: center; min-height: 42px; } .sockets-field .sockets-names b { white-space: normal; }
+.sockets-field .bareback .sockets-names { min-height: 22px; } .sockets-field .cut .sockets-names:not(.sockets-both) { min-height: 60px; } .sockets-field .cut.bareback .sockets-names:not(.sockets-both) { min-height: 40px; }
+.sockets-row.plain { justify-items: center; }
+.sockets-own { width: min(276px, 38vh); max-width: 100%; }
+.sockets-table .sockets-own { margin: 20px 0 12px; }
+.cut .sockets-own { width: 236px; }
+.sockets-item.wide { flex: 0 1 250px; }
+.sockets-item.wide .sockets-face { max-width: 250px; }
+.sockets-item.wide .sockets-names { padding-top: 4px; }
+.sockets-panel { display: grid; gap: 8px; }
+.sockets-panel h2 { font-size: 16px; }
+.sockets-about { font-size: 14.5px; line-height: 1.42; min-height: 4.3em; }
+.sockets-about b { color: var(--text-1); }
+.sockets-changes .choice-row { flex-direction: column; }
+.sockets-changes .choice-row span { text-align: left; padding-block: 5px; }
+.sockets-list { display: grid; gap: 6px; }
+.sockets-list label { display: grid; grid-template-columns: 6.6em 1fr; align-items: center; font-size: 14.5px; color: var(--text-sub); }
+.sockets-list select, .sockets-layout select { width: 100%; min-width: 0; min-height: 34px; padding-right: 4px; font-size: 14px; text-align: left; }
+.sockets-panel option, .sockets-layout option { background: var(--card); color: var(--text-1); }
+.sockets-layout :is(th, td), .sockets-prices :is(th, td) { text-align: left; }
+.sockets-layout thead th { padding: 0 6px 3px 0; }
+.sockets-layout tbody :is(th, td) { padding: 1px 6px 1px 0; height: 29px; font-size: 14.5px; line-height: 1.2; }
+.sockets-layout select { min-height: 26px; padding-left: 5px; }
+.sockets-layout tbody th { color: var(--text-1); font-weight: 600; }
+.sockets-prices tbody :is(th, td) { padding: 6px 8px 6px 0; height: auto; vertical-align: top; font-size: 13.5px; line-height: 1.35; white-space: normal; }
+
+/* Years. */
+.sockets-wall { container-type: inline-size; flex: 1 1 260px; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px; padding: 12px 14px 8px; }
+.sockets-card { position: relative; min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 6px; padding: 8px 11px 8px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-soft); text-align: left; line-height: 1.2; }
+.sockets-card[aria-pressed="true"]:not(.tick) { background: var(--card); color: var(--text-1); box-shadow: inset 0 0 0 3px var(--ember); }
+.sockets-card:hover { background: var(--raised); }
+.sockets-card b { font: 700 19px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.sockets-card .pic { grid-column: 1 / -1; grid-row: 2; min-width: 0; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; }
+.sockets-card .pic img { width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .35)); }
+.sockets-card .pic svg { display: block; width: 100%; height: 100%; min-height: 0; }
+.sockets-card .name { grid-column: 1 / -1; grid-row: 3; font-size: 14.5px; font-weight: 600; }
+.sockets-card small { grid-column: 1 / -1; grid-row: 4; font-size: 12.5px; font-weight: 400; color: var(--text-2); }
+.sockets-card .asks { display: none; }
+.sockets-card .marks { grid-column: 2; grid-row: 1; display: flex; gap: 2px; }
+.sockets-card.letter { background: transparent; box-shadow: inset 0 0 0 2px var(--line); }
+.sockets-card.letter[aria-pressed="true"]:not(.tick) { background: transparent; box-shadow: inset 0 0 0 3px var(--ember); }
+.sockets-sign { width: 19px; height: 19px; flex: none; fill: none; stroke: var(--text-3); stroke-width: 1.4; opacity: .65; }
+.sockets-sign .line { fill: none; stroke: var(--card); }
+.sockets-sign.yes { fill: var(--good); stroke: var(--good); opacity: 1; }
+.sockets-sign.both { fill: color-mix(in srgb, var(--good) 35%, transparent); stroke: var(--good); opacity: 1; }
+.sockets-sign.no { opacity: .45; stroke-dasharray: 2 2; }
+@container (min-width: 440px) and (max-width: 600px) { .sockets-card .marks { grid-column: 1 / -1; grid-row: 5; margin-top: 4px; } .sockets-card { padding-inline: 9px; } }
+.sockets-info { flex: none; padding: 9px 20px 13px; border-top: 1px solid var(--line-soft); }
+.sockets-info h2 { font-size: 17px; margin-bottom: 5px; }
+.sockets-info dl { display: grid; grid-template-columns: 7.4em 1fr; gap: 3px 10px; margin: 0; font-size: 14.5px; line-height: 1.36; }
+.sockets-info dt { color: var(--text-2); }
+.sockets-info dd { margin: 0; color: var(--text-1); }
+.sockets-ways { flex-direction: column; }
+.sockets-ways span { justify-content: flex-start; min-height: 36px; font-size: 14.5px; }
+.sockets-ways .sockets-sign { stroke: currentColor; opacity: 1; }
+.sockets-result { list-style: none; display: grid; gap: 7px; font-size: 14px; line-height: 1.38; }
+.sockets-result li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
+.sockets-result b { color: var(--text-1); }
+.sockets-result .yes .sockets-sign { fill: var(--good); stroke: var(--good); opacity: 1; }
+.sockets-result .both .sockets-sign { fill: color-mix(in srgb, var(--good) 35%, transparent); stroke: var(--good); opacity: 1; }
+.sockets-panel .toggle { justify-self: start; }
+
+@media (min-width: 1700px) {
+    .sockets-word { min-height: 88px; font-size: 22px; } .sockets-word .quiet { font-size: 17px; }
+    .sockets-top { padding: 18px 50px 0; } .sockets-top .pad { width: 420px; } .sockets-face { max-width: 610px; } .sockets-top figcaption { font-size: 16px; }
+    .sockets-bench { padding: 0 30px 20px; } .sockets-half { padding-top: 48px; } .sockets-hole span { font-size: 17px; line-height: 21px; } .sockets-hole:nth-of-type(even) span { top: 24px; }
+    .sockets-item { flex-basis: 220px; } .sockets-art { max-width: 230px; } .sockets-names { font-size: 17px; min-height: 48px; } .sockets-names span { font-size: 15px; line-height: 22px; }
+    .sockets-act { min-height: 108px; } .sockets-act b { font-size: 21px; } .sockets-act span { font-size: 16px; } .sockets-act em { font-size: 17px; } .sockets-own { width: 460px; } .sockets-item.wide { flex-basis: 400px; } .sockets-item.wide .sockets-face { max-width: 400px; }
+    .sockets-card { padding: 14px 18px; } .sockets-card b { font-size: 27px; } .sockets-card .name { font-size: 18px; } .sockets-sign { width: 26px; height: 26px; }
+    .sockets-card .asks { grid-column: 1 / -1; grid-row: 5; display: block; margin-top: 7px; font-size: 16px; font-weight: 400; line-height: 1.35; color: var(--text-sub); } .sockets-card small { font-size: 15px; }
+    .sockets-info { padding: 14px 28px 20px; } .sockets-info h2 { font-size: 22px; } .sockets-info dl { font-size: 18px; } .sockets-about, .sockets-list label { font-size: 16.5px; }
+}
+@media (max-width: 1179px) { .sockets-top .pad { width: 196px; } }
+@media (max-width: 779px) {
+    .sockets-word { min-height: 92px; flex-wrap: wrap; }
+    .sockets-top { flex: none; padding: 10px 12px 14px; grid-template-columns: 1.15fr 1fr; gap: 8px; } .sockets-top .pad { width: 150px; } .sockets-top figcaption { font-size: 12.5px; }
+    .sockets-bench { padding: 4px 10px 12px; } .sockets-row { gap: 8px; }
+    .sockets-table { flex-wrap: wrap; justify-content: center; gap: 0 10px; } .sockets-item { flex: 0 0 128px; } .sockets-field .sockets-item { flex-basis: 106px; } .sockets-field .sockets-item.wide { flex-basis: 240px; padding-top: 14px; } .sockets-names { flex-wrap: wrap; }
+    .sockets-acts { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px 10px 8px; } .sockets-about { min-height: 0; } .sockets-own { width: 270px; } .sockets-row.plain { padding: 8px 0; }
+    .sockets-wall { flex: none; grid-template-columns: 1fr 1fr; grid-auto-rows: 118px; padding: 10px; } .sockets-info { padding: 10px 14px 14px; } .sockets-info dl { grid-template-columns: 1fr; gap: 0; } .sockets-info dd { margin-bottom: 6px; }
+}
+@media (forced-colors: active) { .sockets-plug::after, .sockets-hole i, .sockets-act, .sockets-card { border: 1px solid ButtonText; } .sockets-wires path { stroke: ButtonText; } }

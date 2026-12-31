@@ -265,8 +265,6 @@ Map them to a stick to look around, to **Mouse X** and **Mouse Y** of a Keyboard
 
 ---
 
----
-
 ## Related pages
 
 - [Pair over Bluetooth](../guides/bluetooth.md): every kind of controller, and how to remove a pairing.

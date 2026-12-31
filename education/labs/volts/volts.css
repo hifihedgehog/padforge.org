@@ -59,9 +59,9 @@
 .answers .quiz { margin-top: 8px; padding: 7px 0 0; border-top: 1px solid var(--line-soft); }
 .stats.four { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
 .program h2 { margin-bottom: 8px; }
-.code { padding: 10px 11px; border-radius: 12px; background: #05080c; color: #c6d0de; font: 12.5px/2.1 var(--mono); white-space: pre; overflow-x: auto; }
+.code { padding: 10px 5px 10px 9px; border-radius: 12px; background: #05080c; color: #c6d0de; font: 12.5px/2.1 var(--mono); white-space: pre; overflow-x: auto; }
 .code b { font-weight: 400; color: #ffffff; }
-.code input { width: 5ch; height: 24px; padding: 0 3px; border: 1px solid #5d6b81; border-radius: 6px; background: #18212e; color: #ffffff; font: 700 12.5px var(--mono); text-align: center; }
+.code input { width: 5ch; height: 24px; margin: 0; padding: 0 2px; border: 1px solid #5d6b81; border-radius: 6px; background: #18212e; color: #ffffff; font: 700 12.5px var(--mono); text-align: center; }
 .code input:hover { border-color: #c6d0de; }
 .code input[aria-invalid] { border-color: var(--ember); box-shadow: 0 0 0 1px var(--ember); }
 .program p { margin-top: 7px; font-size: 13.5px; line-height: 1.35; } .program p:empty { display: none; }

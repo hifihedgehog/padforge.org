@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 246" width="860" height="246" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>One touch sends two messages to a program on a PC. The message of the switch is short, and the clock starts when the program sees it. The message of the button goes through the controller and its cable. The clock stops when the program looks and sees it, and this can be a little late. The number is the time from the start of the clock to its stop.</title>
+<line x1="128" y1="24" x2="128" y2="162" stroke="#eef2f7" stroke-width="3" stroke-linecap="round"/>
+<rect x="130" y="34" width="124" height="44" rx="6" fill="#17303f" stroke="#7cc7ea" stroke-width="2.5"/>
+<rect x="130" y="112" width="510" height="44" rx="6" fill="#263142" stroke="#eef2f7" stroke-width="2.5"/>
+<rect x="644" y="112" width="124" height="44" rx="6" fill="#0a0e15" stroke="#eef2f7" stroke-width="2" stroke-dasharray="5 6"/>
+<line x1="256" y1="30" x2="256" y2="206" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="770" y1="106" x2="770" y2="206" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="260" y1="192" x2="752.64" y2="192" stroke="#ff6b2c" stroke-width="4.5" stroke-linecap="butt"/>
+<path d="M766 192L750.75 185.19L750.75 198.81Z" fill="#ff6b2c" stroke="none"/>
+<text x="128" y="17.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">touch</text>
+<text x="128" y="17.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">touch</text>
+<text x="4" y="63.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The switch</text>
+<text x="4" y="63.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The switch</text>
+<text x="192" y="63.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">its message</text>
+<text x="4" y="141.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The button</text>
+<text x="4" y="141.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">The button</text>
+<text x="449" y="141.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">the controller and its cable</text>
+<text x="706" y="141.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">a late look</text>
+<text x="268" y="63.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The clock starts.</text>
+<text x="268" y="63.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">The clock starts.</text>
+<text x="770" y="97.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">The clock stops.</text>
+<text x="770" y="97.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">The clock stops.</text>
+<text x="513" y="227.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">this is the number</text>
+<text x="513" y="227.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">this is the number</text>
+</svg>

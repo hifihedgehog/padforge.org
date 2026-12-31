@@ -1,0 +1,88 @@
+/* The arcade lab: a wall of lamps for two players, their two small panels, and a count in every switch.
+   Player 1 is a ring and player 2 a diamond, so the two differ without their colors as well. */
+
+.arc-word { min-height: 60px; flex-wrap: nowrap; }
+.arc-clock { flex: none; font-variant-numeric: tabular-nums; }
+.body { flex: 1; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.arc-sign { flex: none; display: inline-block; width: 15px; height: 15px; border: 3px solid var(--ember); border-radius: 50%; }
+.arc-sign.s2 { width: 12px; height: 12px; margin: 0 2px; border-color: var(--cold); border-radius: 1px; transform: rotate(45deg); }
+
+/* ---- the wall ---- */
+
+.arc-time { flex: none; height: 6px; background: var(--line-soft); }
+.arc-time i { display: block; height: 100%; background: var(--ember); transform-origin: 0 50%; }
+.arc-wall { position: relative; flex: 1; min-height: 0; }
+.arc-wall canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.arc-wall:focus-visible, .arc-two:focus-visible { outline-offset: -5px; border-radius: 20px; }
+.arc-card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 92%; padding: 20px 34px 24px; border-radius: 26px; background: var(--card); box-shadow: 0 0 0 1.5px var(--line), 0 14px 44px rgba(0, 0, 0, .45); text-align: center; pointer-events: none; }
+.arc-card strong { display: block; font: 600 clamp(34px, 5vw, 62px)/1.1 var(--font-display); letter-spacing: -.02em; color: var(--text-1); white-space: nowrap; }
+.arc-card span { display: block; margin-top: 6px; font: 600 clamp(20px, 2.2vw, 28px)/1.2 var(--font-display); color: var(--ember-text); }
+.arc-card span:empty { display: none; }
+
+/* ---- the middle column ---- */
+
+.arc-tabs .choice-row span { padding-inline: 6px; }
+.arc-go { display: flex; gap: 8px; }
+.arc-go button { flex: 1 1 auto; min-height: 38px; padding-inline: 10px; font-size: 14.5px; white-space: nowrap; }
+.arc-hands { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.arc-player { padding: 10px 8px 9px; text-align: center; user-select: none; -webkit-user-select: none; }
+.arc-player h2 { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; }
+.arc-cross { display: grid; justify-content: center; grid-template: repeat(3, 40px) / repeat(3, 40px); gap: 3px; margin: 8px 0 6px; touch-action: none; }
+.arc-player p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; line-height: 1.3; }
+.up { grid-area: 1 / 2; } .left { grid-area: 2 / 1; } .a { grid-area: 2 / 2; } .right { grid-area: 2 / 3; } .down { grid-area: 3 / 2; }
+.arc-key { position: relative; min-height: 0; padding: 0; border-radius: 12px; background: var(--raised); font-size: 17px; font-weight: 700; touch-action: none; transition: none; }
+.arc-key.a { border-radius: 50%; box-shadow: inset 0 0 0 2px var(--text-3); }
+.arc-key:not(.a)::before { content: ""; position: absolute; left: 50%; top: 50%; margin: -5px 0 0 -8px; border: solid transparent; border-width: 0 8px 10px; border-bottom-color: var(--text-1); }
+.arc-key.down::before { transform: rotate(180deg); } .arc-key.left::before { transform: rotate(-90deg); } .arc-key.right::before { transform: rotate(90deg); }
+.arc-key.on { background: var(--ember); color: var(--ember-ink); box-shadow: inset 0 0 0 3px var(--ember-ink); } .arc-key.on::before { border-bottom-color: var(--ember-ink) !important; }
+.arc-player:nth-child(2) .arc-key.on { background: var(--cold); }
+.arc-pair { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; min-height: 32px; } .arc-pair + .arc-pair { margin-top: -5px; }
+.arc-pair .toggle { min-height: 32px; font-size: 14.5px; gap: 8px; white-space: nowrap; }
+.arc-rules { padding: 9px 14px 10px; } .arc-rules p { font-size: 14px; line-height: 1.3; } .arc-rules p + p { margin-top: 5px; }
+.arc-hint { line-height: 1.4; }
+
+/* The copy of the table holds the game and the time of day too. */
+.arc-play .readings :is(th, td):nth-last-child(-n+2) { display: none; }
+.notes .readings :is(th, td) { padding-inline: 5px; }
+
+/* ---- every switch with its count ---- */
+
+.arc-two { flex: 1; min-height: 0; display: grid; grid-template-columns: auto auto auto; align-items: center; justify-content: space-evenly; padding: 0 12px; }
+.arc-side h2 { display: flex; align-items: center; justify-content: center; gap: .5em; margin-bottom: 14px; font-size: 19px; } .arc-side .arc-sign { width: .8em; height: .8em; border-width: .16em; } .arc-side .arc-sign.s2 { width: .62em; height: .62em; }
+.arc-field { display: grid; grid-template: repeat(3, var(--cell)) / repeat(3, var(--cell)); gap: 6px; }
+/* Seven of them stand side by side, so in a window under 1,336 px they get smaller with the stage. */
+.arc-two { --cell: min(80px, (100vw - 776px) / 7); }
+.arc-mid { width: var(--cell); height: var(--cell); margin-top: 36px; }
+.arc-switch { display: grid; align-content: center; height: 100%; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); text-align: center; }
+.arc-switch.a, .arc-switch.start { border-radius: 50%; }
+.arc-switch span { font-size: 13.5px; line-height: 1.2; color: var(--text-2); }
+.arc-switch b { font: 600 25px/1.1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--text-3); }
+.arc-switch.some b { color: var(--text-1); } .arc-switch.some { box-shadow: inset 0 0 0 1.5px var(--text-3); }
+.arc-switch.on { background: var(--ember); box-shadow: inset 0 0 0 5px var(--ember), inset 0 0 0 7px var(--ember-ink); } .arc-switch.on :is(span, b) { color: var(--ember-ink); }
+.arc-side:last-child .arc-switch.on { background: var(--cold); box-shadow: inset 0 0 0 5px var(--cold), inset 0 0 0 7px var(--ember-ink); }
+.arc-other { flex: none; padding: 0 18px 16px; text-align: center; }
+
+/* ---- the hall: the wall alone on the whole screen ---- */
+
+.stage:fullscreen { border-radius: 0; background: var(--field); }
+.stage:fullscreen .arc-word { min-height: 9vh; padding: 0 3vw; font-size: 4.4vh; }
+.stage:fullscreen .arc-time { height: 1.2vh; }
+.stage:fullscreen .arc-card { padding: 4vh 6vw 5vh; } .stage:fullscreen .arc-card strong { font-size: 11vh; } .stage:fullscreen .arc-card span { font-size: 5.4vh; margin-top: 1vh; }
+.stage:fullscreen .arc-two { --cell: min(13vw, 21vh); } .stage:fullscreen .arc-switch b { font-size: 7vh; } .stage:fullscreen .arc-switch span { font-size: 2.8vh; } .stage:fullscreen .arc-side h2 { font-size: 4vh; margin-bottom: 2.5vh; } .stage:fullscreen .arc-other { font-size: 2.6vh; padding-bottom: 3vh; } .stage:fullscreen .arc-mid { margin-top: 7vh; }
+
+@media (max-width: 1179px) { .arc-two { --cell: min(72px, (100vw - 438px) / 7); } }
+@media (max-width: 779px) {
+    .stage { scroll-margin-top: 68px; }
+    .body { flex: none; } .arc-word { min-height: 52px; }
+    .arc-wall { flex: none; height: clamp(236px, 69vw, 520px); }
+    .arc-card { padding: 12px 24px 15px; }
+    .arc-cross { grid-template: repeat(3, 48px) / repeat(3, 48px); }
+    .arc-two { --cell: min(52px, 13.6vw); grid-template-columns: auto auto; gap: 14px 12px; padding: 16px 6px 12px; } .arc-field { gap: 4px; }
+    .arc-mid { grid-area: 2 / 1 / 3 / 3; justify-self: center; margin: 0; } .arc-side h2 { font-size: 16px; margin-bottom: 9px; } .arc-switch { border-radius: 11px; } .arc-switch b { font-size: 18px; } .arc-switch span { font-size: 12px; }
+}
+@media (min-width: 1700px) {
+    .arc-word { font-size: 24px; min-height: 76px; padding-inline: 24px; } .arc-time { height: 9px; }
+    .arc-cross { grid-template: repeat(3, 54px) / repeat(3, 54px); } .arc-player h2 { font-size: 17px; } .arc-player p { font-size: 15px; } .arc-rules p, .arc-pair .toggle { font-size: 16px; }
+    .arc-two { --cell: 122px; } .arc-field { gap: 9px; } .arc-switch b { font-size: 42px; } .arc-switch span { font-size: 18px; } .arc-side h2 { font-size: 26px; margin-bottom: 20px; } .arc-mid { margin-top: 52px; } .arc-other { font-size: 18px; }
+}
+@media (forced-colors: active) { .arc-key.on, .arc-switch.on, .arc-time i { background: Highlight; color: HighlightText; } .arc-switch { border: 1px solid CanvasText; } .arc-switch.on :is(span, b) { color: HighlightText; } }

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 372" width="820" height="372" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A graph of hertz against the number of the key, from 69 to 81. The curve goes through 440 hertz at key 69, 622.25 at key 75 and 880 at key 81. A dashed straight line joins the points of 69 and 81. At key 75 it is at 660, and that is the guess.</title>
+<defs><clipPath id="p"><rect x="72" y="36" width="728" height="278"/></clipPath></defs>
+<line x1="76" y1="289.23" x2="796" y2="289.23" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="76" y1="232.12" x2="796" y2="232.12" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="76" y1="175" x2="796" y2="175" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="76" y1="117.88" x2="796" y2="117.88" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="76" y1="60.77" x2="796" y2="60.77" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="76" y1="310" x2="796" y2="310" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="76" y1="40" x2="76" y2="310" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="107.76" y1="310" x2="107.76" y2="315" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="160.71" y1="310" x2="160.71" y2="315" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="213.65" y1="310" x2="213.65" y2="315" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="266.59" y1="310" x2="266.59" y2="315" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="319.53" y1="310" x2="319.53" y2="315" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="372.47" y1="310" x2="372.47" y2="315" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="425.41" y1="310" x2="425.41" y2="315" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="478.35" y1="310" x2="478.35" y2="315" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="531.29" y1="310" x2="531.29" y2="315" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="584.24" y1="310" x2="584.24" y2="315" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="637.18" y1="310" x2="637.18" y2="315" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="690.12" y1="310" x2="690.12" y2="315" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="743.06" y1="310" x2="743.06" y2="315" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="107.76" y1="289.23" x2="743.06" y2="60.77" stroke="#7cc7ea" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 7"/>
+<path d="M107.76 289.23L114.38 287.58L121 285.91L127.62 284.23L134.24 282.54L140.85 280.83L147.47 279.12L154.09 277.39L160.71 275.65L167.32 273.89L173.94 272.13L180.56 270.35L187.18 268.55L193.79 266.75L200.41 264.93L207.03 263.1L213.65 261.25L220.26 259.39L226.88 257.52L233.5 255.64L240.12 253.74L246.74 251.83L253.35 249.9L259.97 247.96L266.59 246L273.21 244.04L279.82 242.05L286.44 240.06L293.06 238.04L299.68 236.02L306.29 233.98L312.91 231.92L319.53 229.85L326.15 227.76L332.76 225.66L339.38 223.55L346 221.41L352.62 219.27L359.24 217.1L365.85 214.93L372.47 212.73L379.09 210.52L385.71 208.3L392.32 206.05L398.94 203.8L405.56 201.52L412.18 199.23L418.79 196.92L425.41 194.6L432.03 192.26L438.65 189.9L445.26 187.52L451.88 185.13L458.5 182.72L465.12 180.29L471.74 177.85L478.35 175.39L484.97 172.91L491.59 170.41L498.21 167.89L504.82 165.36L511.44 162.8L518.06 160.23L524.68 157.64L531.29 155.03L537.91 152.4L544.53 149.76L551.15 147.09L557.76 144.41L564.38 141.7L571 138.98L577.62 136.23L584.24 133.47L590.85 130.68L597.47 127.88L604.09 125.05L610.71 122.21L617.32 119.34L623.94 116.46L630.56 113.55L637.18 110.62L643.79 107.67L650.41 104.7L657.03 101.71L663.65 98.69L670.26 95.66L676.88 92.6L683.5 89.52L690.12 86.41L696.74 83.29L703.35 80.14L709.97 76.97L716.59 73.78L723.21 70.56L729.82 67.32L736.44 64.06L743.06 60.77" fill="none" stroke="#ff6b2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="425.41" y1="310" x2="425.41" y2="175" stroke="#a9b4c4" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 6"/>
+<circle cx="107.76" cy="289.23" r="10" fill="#0a0e15"/>
+<circle cx="107.76" cy="289.23" r="8" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="743.06" cy="60.77" r="10" fill="#0a0e15"/>
+<circle cx="743.06" cy="60.77" r="8" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="425.41" cy="175" r="10" fill="#0a0e15"/>
+<circle cx="425.41" cy="175" r="8" fill="#0a0e15" stroke="#7cc7ea" stroke-width="2.5"/>
+<circle cx="425.41" cy="194.6" r="10" fill="#0a0e15"/>
+<circle cx="425.41" cy="194.6" r="8" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<text x="107.76" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">69</text>
+<text x="160.71" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">70</text>
+<text x="213.65" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">71</text>
+<text x="266.59" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">72</text>
+<text x="319.53" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">73</text>
+<text x="372.47" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">74</text>
+<text x="425.41" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">75</text>
+<text x="478.35" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">76</text>
+<text x="531.29" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">77</text>
+<text x="584.24" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">78</text>
+<text x="637.18" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">79</text>
+<text x="690.12" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">80</text>
+<text x="743.06" y="336.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">81</text>
+<text x="66" y="296.33" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">440</text>
+<text x="66" y="239.22" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">550</text>
+<text x="66" y="182.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">660</text>
+<text x="66" y="124.98" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">770</text>
+<text x="66" y="67.87" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">880</text>
+<text x="436" y="362.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Number of the key</text>
+<text x="66" y="25.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">Hertz</text>
+<text x="123.76" y="304.33" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">440</text>
+<text x="123.76" y="304.33" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">440</text>
+<text x="725.06" y="55.87" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">880, twice as many</text>
+<text x="725.06" y="55.87" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">880, twice as many</text>
+<text x="407.41" y="168.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the guess, 660</text>
+<text x="407.41" y="168.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">the guess, 660</text>
+<text x="443.41" y="217.7" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">key 75 has 622.25</text>
+<text x="443.41" y="217.7" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">key 75 has 622.25</text>
+</svg>

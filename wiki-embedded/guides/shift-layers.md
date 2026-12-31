@@ -206,8 +206,6 @@ Which layer is on is never saved. After a restart and after a profile switch, ev
 
 ---
 
----
-
 ## Related pages
 
 - [Button and Axis Mappings](../features/mappings.md): the rows that a layer holds.

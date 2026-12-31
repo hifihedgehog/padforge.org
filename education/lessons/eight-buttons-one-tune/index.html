@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eight Buttons, One Tune | PadForge Education</title>
+<meta name="description" content="A controller becomes an instrument. Each button gets a number, and the right numbers make a scale. A free lesson for grades 6-8: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/eight-buttons-one-tune/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/eight-buttons-one-tune/">
+<meta property="og:title" content="Eight Buttons, One Tune">
+<meta property="og:description" content="A controller becomes an instrument. Each button gets a number, and the right numbers make a scale. A free lesson for grades 6-8: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/eight-buttons-one-tune/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eight steel bars side by side on two rails, from long to short. Each has a round white button near its front end, and the fifth one is pressed and glows orange">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=7ec259d0">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Eight Buttons, One Tune",
+ "description": "A controller becomes an instrument. Each button gets a number, and the right numbers make a scale.",
+ "url": "https://padforge.org/education/lessons/eight-buttons-one-tune/",
+ "image": "https://padforge.org/education/lessons/eight-buttons-one-tune/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 6-8",
+ "about": [
+  "Music",
+  "Computer science",
+  "Math"
+ ],
+ "timeRequired": "PT50M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/embedded/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/embedded/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/embedded/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="Eight steel bars side by side on two rails, from long to short. Each has a round white button near its front end, and the fifth one is pressed and glows orange" fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/embedded/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">Eight Buttons, One Tune</h1>
+    <div class="ls-go">
+      <p class="t-lede">A controller becomes an instrument. Each button gets a number, and the right numbers make a scale.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/tune/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="B03-eight-buttons-one-tune.zip" data-files="B03-eight-buttons-one-tune-slides.pptx B03-eight-buttons-one-tune-slides.pdf B03-eight-buttons-one-tune-lesson-plan.docx B03-eight-buttons-one-tune-lesson-plan.pdf B03-eight-buttons-one-tune-student-sheet.docx B03-eight-buttons-one-tune-student-sheet.pdf B03-eight-buttons-one-tune-quiz.docx B03-eight-buttons-one-tune-quiz.pdf B03-eight-buttons-one-tune-answer-keys.docx B03-eight-buttons-one-tune-answer-keys.pdf B03-eight-buttons-one-tune-home-guide.docx B03-eight-buttons-one-tune-home-guide.pdf">Get everything<span class="ls-size">1.7 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>6-8</dd></div>
+    <div><dt>Subject</dt><dd>Music, Computer science, Math</dd></div>
+    <div><dt>Time</dt><dd>50 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One Raspberry Pi with PadForge Embedded for each team of three or four (4 Model B, 400, 5, 500 or 500+)</li><li>One Windows 11 PC for each Raspberry Pi, with a USB-C port, a loudspeaker, and Chrome or Edge</li><li>One more computer with the big screen at the front</li><li>The student sheet, one for each student</li></ul></dd></div>
+    <div class="ls-need"><dt>One team needs</dt><dd><ul><li>One USB-C cable that carries data</li><li>One game controller with its USB cable, of any make</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Students hear eight buttons that play eight notes in a row, and that is no tune. They find out by ear which notes a scale leaves out, write the scale as numbers and discover its pattern of steps. Then each team gives the eight buttons of a game controller the right notes, writes a short tune in numbers, and plays the tune of another team.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="B03-eight-buttons-one-tune-slides.pptx" download aria-label="Slides, PowerPoint, 0.3 MB">PowerPoint<span>0.3 MB</span></a><a href="B03-eight-buttons-one-tune-slides.pdf" download aria-label="Slides, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="B03-eight-buttons-one-tune-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.2 MB">Word<span>0.2 MB</span></a><a href="B03-eight-buttons-one-tune-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="B03-eight-buttons-one-tune-student-sheet.docx" download aria-label="Student sheet, Word, 88 KB">Word<span>88 KB</span></a><a href="B03-eight-buttons-one-tune-student-sheet.pdf" download aria-label="Student sheet, PDF, 93 KB">PDF<span>93 KB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="B03-eight-buttons-one-tune-quiz.docx" download aria-label="Quiz, Word, 46 KB">Word<span>46 KB</span></a><a href="B03-eight-buttons-one-tune-quiz.pdf" download aria-label="Quiz, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="B03-eight-buttons-one-tune-answer-keys.docx" download aria-label="Answer keys, Word, 56 KB">Word<span>56 KB</span></a><a href="B03-eight-buttons-one-tune-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="B03-eight-buttons-one-tune-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B03-eight-buttons-one-tune-home-guide.pdf" download aria-label="Home guide, PDF, 83 KB">PDF<span>83 KB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="B03-eight-buttons-one-tune-student-sheet.docx" download aria-label="Student sheet, Word, 88 KB">Word<span>88 KB</span></a><a href="B03-eight-buttons-one-tune-student-sheet.pdf" download aria-label="Student sheet, PDF, 93 KB">PDF<span>93 KB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="B03-eight-buttons-one-tune-answer-keys.docx" download aria-label="Answer keys, Word, 56 KB">Word<span>56 KB</span></a><a href="B03-eight-buttons-one-tune-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="B03-eight-buttons-one-tune-quiz.docx" download aria-label="Quiz, Word, 46 KB">Word<span>46 KB</span></a><a href="B03-eight-buttons-one-tune-quiz.pdf" download aria-label="Quiz, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="B03-eight-buttons-one-tune-home.zip" data-files="B03-eight-buttons-one-tune-student-sheet.docx B03-eight-buttons-one-tune-student-sheet.pdf B03-eight-buttons-one-tune-quiz.docx B03-eight-buttons-one-tune-quiz.pdf B03-eight-buttons-one-tune-answer-keys.docx B03-eight-buttons-one-tune-answer-keys.pdf B03-eight-buttons-one-tune-home-guide.docx B03-eight-buttons-one-tune-home-guide.pdf" aria-label="Everything for home, ZIP, 0.6 MB">ZIP<span>0.6 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: Eight Buttons, One Tune"><img src="media/slide-01.webp" width="560" height="315" alt="Eight Buttons, One Tune Eight steel bars side by side on two rails, from long to short. Each has a round white button near its front end, and the fifth one is pressed and glows orange. A controller becomes an instrument. Each button gets a number, and the right numbers make a scale." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: How does a computer know which note to play?"><img src="media/slide-02.webp" width="560" height="315" alt="How does a computer know which note to play? Hold one button down. Watch what comes, and when." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: What goes through the cable?"><img src="media/slide-03.webp" width="560" height="315" alt="What goes through the cable? The sound of the note. Numbers. A recording of the note." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: One press, six numbers"><img src="media/slide-04.webp" width="560" height="315" alt="One press, six numbers A game controller is connected to a Raspberry Pi with PadForge, and the Raspberry Pi to a PC with a loudspeaker. When A goes down, three numbers go to the PC: 144, a note starts, 60, which note, and 127, how hard. When A comes up, three more go: 128, the note ends, 60 and 0. Three numbers start the note, and three more end it." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: Find the scale"><img src="media/slide-05.webp" width="560" height="315" alt="Find the scale Click Play my eight. Then click Listen to a scale. Move one button at a time until yours sounds the same. Write the eight numbers and the steps between them. Set First bar to 55. Count the steps, and build it again. QR code that opens padforge.org/education/labs/tune. padforge.org/education. /labs/tune." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: Other numbers, the same steps"><img src="media/slide-06.webp" width="560" height="315" alt="Other numbers, the same steps Two rows of thirteen boxes. The upper row has the notes 60 to 72, the lower one 55 to 67. In both rows the boxes 1, 3, 5, 6, 8, 10, 12 and 13 are marked. They are 60, 62, 64, 65, 67, 69, 71, 72 and 55, 57, 59, 60, 62, 64, 66, 67. Arcs from one marked box to the next say plus 2, plus 2, plus 1, plus 2, plus 2, plus 2, plus 1. The first note is your choice. The steps make it a scale." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: Count the waves"><img src="media/slide-07.webp" width="560" height="315" alt="Count the waves Three waves, one below the other, drawn for the same short time. Note 57 has 220 hertz and makes 2 waves. Note 69 has 440 hertz and makes 4 waves. Note 81 has 880 hertz and makes 8 waves. What do twelve more do to the hertz?" loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: Words for today"><img src="media/slide-08.webp" width="560" height="315" alt="Words for today note number. The number of a note. Middle C is 60. scale. Notes in order, with a pattern of steps between them. octave. Twelve half steps. Twice the hertz. MIDI. The language of music machines. It sends numbers and no sound." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: Note 69 has 440 hertz. Which one has 880?"><img src="media/slide-09.webp" width="560" height="315" alt="Note 69 has 440 hertz. Which one has 880? Note 77. Note 81. Note 138." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: Note 69 has 440 hertz. Which one has 880?"><img src="media/slide-10.webp" width="560" height="315" alt="Note 69 has 440 hertz. Which one has 880? Note 77. Note 81  ✓. Note 138. Twelve more doubles the hertz, and 69 + 12 = 81." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: Build your instrument"><img src="media/slide-11.webp" width="560" height="315" alt="Build your instrument Find key 60 on your sheet. Click it on PadForge’s page, and press A. Click the next key of your scale, and press the next button. Go on until Start has a note. Then play all eight. Write the names of the buttons on the piano of task 3." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: What do your eight keys have in common?"><img src="media/slide-12.webp" width="560" height="315" alt="What do your eight keys have in common? The keys of a piano from note 60 to note 72. The eight buttons stand on the white keys: A on 60, B on 62, X on 64, Y on 65, the left shoulder button on 67, the right one on 69, Back on 71 and Start on 72. The black keys 61, 63, 66, 68 and 70 have no button. The black keys are the numbers that this scale leaves out." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Fifteen presses. Who knows the tune?"><img src="media/slide-13.webp" width="560" height="315" alt="Fifteen presses. Who knows the tune? A tune of fifteen notes as blocks, from left to right. The higher a note, the higher its block. The numbers are 64 64 65 67 67 65 64 62 60 60 62 64 64 62 62, and the last note is twice as long. At the left stand the buttons that play them: A for 60, B for 62, X for 64, Y for 65 and LB for 67. At the left are the buttons that play it." loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: Write a tune in numbers"><img src="media/slide-14.webp" width="560" height="315" alt="Write a tune in numbers Choose Write in the lab, and play. It writes your numbers down. Keep 8 to 16 numbers. Copy them onto your sheet. Trade sheets with another team. Choose Play. Type their numbers, click Use it, and play." loading="lazy"></a></li>
+    <li><a href="slides/15.webp" data-slide aria-label="Open slide 15: Before you go"><img src="media/slide-15.webp" width="560" height="315" alt="Before you go Your scale starts at 65. Which seven numbers come next?" loading="lazy"></a></li>
+    <li><a href="slides/16.webp" data-slide aria-label="Open slide 16: Credits"><img src="media/slide-16.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/embedded/education. Raspberry Pi is a trademark of Raspberry Pi Ltd. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: What PadForge sends, and the settings of the card MIDI Output: Virtual Controllers. The three numbers of a note: MIDI Association, summary of messages. The language of 1983: MIDI Association, MIDI history, chapter 6. Middle C is note 60: MIDI Association, octave and note numbers. Note 69 has 440 hertz, and twelve more doubles them: Joe Wolfe, University of New South Wales. The first night of the Ninth Symphony, May 7, 1824: WETA, Washington. Why the browser asks before it opens MIDI devices: Chrome for Developers." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="B03" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-engage">Engage<span>5 min</span></a></li>
+      <li><a href="#p-explore">Explore<span>12 min</span></a></li>
+      <li><a href="#p-explain">Explain<span>8 min</span></a></li>
+      <li><a href="#p-elaborate">Elaborate<span>18 min</span></a></li>
+      <li><a href="#p-evaluate">Evaluate<span>5 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-with-one-raspberry-pi">With one Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-without-a-raspberry-pi">Without a Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-getting-the-raspberry-pis-ready">Getting the Raspberry Pis ready</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Write a note as a number, and tell what one more and twelve more do.</li><li>Find the pattern of steps in a scale, and build the scale from any note.</li><li>Set up eight buttons of a game controller so that they play a scale.</li><li>Write a short tune as numbers that another team can play.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Set up each team’s Raspberry Pi and PC. That takes about three minutes for each. The steps are under “Getting the Raspberry Pis ready” in the plan.</li><li>Open the lab at the front, choose Cable, and plug a controller into that computer. The keys 1 to 8 play as well.</li><li>Try the sound. Eight teams at once are loud, so start low.</li><li>Print the sheet.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>note number</dt><dd>The number of a note. Middle C is 60, and one more is a half step higher.</dd></div><div><dt>half step</dt><dd>The smallest step on a piano, from one key to the very next, black or white.</dd></div><div><dt>scale</dt><dd>Notes in order from low to high, with a pattern of steps between them.</dd></div><div><dt>octave</dt><dd>Twelve half steps. The upper note has twice the hertz of the lower one.</dd></div><div><dt>hertz</dt><dd>How many times something vibrates in one second. More hertz sound higher.</dd></div><div><dt>MIDI</dt><dd>The language of music machines since 1983. It sends numbers and no sound.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>Plug a music keyboard into a computer and play a note. No sound goes through the cable. Three numbers do: a note starts, which note, how hard. The computer makes the sound. When the key comes up, three more numbers end the note. Music machines have shared this language since 1983. It is called MIDI.</p><figure><div class="scroll broad"><img src="media/cable.svg" width="600" height="169" alt="A game controller is connected to a Raspberry Pi with PadForge, and the Raspberry Pi to a PC with a loudspeaker. When A goes down, three numbers go to the PC: 144, a note starts, 60, which note, and 127, how hard. When A comes up, three more go: 128, the note ends, 60 and 0." loading="lazy"></div><figcaption>One press of A, as PadForge sends it. Nothing else goes through the cable while the note sounds.</figcaption></figure><p>A game controller can speak it too. PadForge on a Raspberry Pi gives each button a note. As it comes, eight buttons play the notes 60 to 67. That is no tune yet, because all the steps are equal. A scale, the do re mi that many songs are made of, leaves some numbers out. Its steps are 2, 2, 1, 2, 2, 2, 1, and they are the same from any first note.</p><p>One more is a half step higher. Twelve more is an octave higher: the same note again, with twice the hertz. Note 69 has <span class="nb">440 hertz,</span> and note 81 has 880. Students find the pattern by ear, give eight buttons the right numbers, and write a tune as a list of numbers. Another team plays it from the paper.</p>
+    </section>
+    <section id="p-engage" aria-labelledby="p-engage-h">
+      <h3 id="p-engage-h">Engage <span class="min">5 minutes</span></h3>
+      <p>The big screen shows the lab with the part Cable. One student takes the controller at the front, holds A down for a while and lets go.</p><div class="say loud"><b>Ask</b><p>What went through the cable?</p></div><div class="say"><b>Expect</b><p>“The sound” comes first. Then somebody reads the screen: three numbers when A goes down, three when it comes up, and nothing in between.</p></div><p>Turn off Sound in the lab and let the student press A again. The numbers still come. So the computer makes the sound, and the button only tells it what to do. With the controller in its own port, the lab makes these numbers itself, exactly as PadForge sends them. At the tables they will come through the cable.</p><p>Turn the sound on again. The student plays all eight buttons in a row: A, B, X, Y, the left and the right shoulder button, Back and Start.</p><div class="say loud"><b>Ask</b><p>Could a song be made of these eight notes? Which ones would you leave out?</p></div><div class="say"><b>Look for</b><p>Nobody needs the answer yet. Let two or three students guess.</p></div>
+    </section>
+    <section id="p-explore" aria-labelledby="p-explore-h">
+      <h3 id="p-explore-h">Explore <span class="min">12 minutes</span></h3>
+      <p>Each team opens the lab on its PC. It shows thirteen steel bars with their numbers, and eight of them carry a button. One student moves the buttons, one writes, and everybody listens.</p><ol><li>They click Play my eight, and then Listen to a scale. Let them hum along: do, re, mi, fa, so, la, ti, do.</li><li>They move one button to another bar and listen again. After each Play my eight, the lab says how many of their notes are in the scale.</li><li>When all eight fit, they write the numbers and the steps in <span class="nb">task 1.</span></li><li>They set First bar to 55 and build the scale once more. This time they count the steps first, and only then they listen.</li></ol><div class="say"><b>Look for</b><p>Teams that move buttons by chance. Ask them to hum the next note, and then to look for its bar.</p></div><div class="say"><b>Look for</b><p>Teams that are stuck at six or seven of eight. Send them to the fourth and the eighth note. There the step is only one.</p></div><div class="say loud"><b>Ask</b><p>Where are the small steps?</p></div><div class="say"><b>Expect</b><p>From the third note to the fourth, and from the seventh to the eighth. All the others are two.</p></div>
+    </section>
+    <section id="p-explain" aria-labelledby="p-explain-h">
+      <h3 id="p-explain-h">Explain <span class="min">8 minutes</span></h3>
+      <p>Write two rows of numbers on the board, the scale from 60 and the scale from 55. The class reads out the steps.</p><figure><div class="scroll broad"><img src="media/scale.svg" width="600" height="144" alt="Two rows of thirteen boxes. The upper row has the notes 60 to 72, the lower one 55 to 67. In both rows the boxes 1, 3, 5, 6, 8, 10, 12 and 13 are marked. They are 60, 62, 64, 65, 67, 69, 71, 72 and 55, 57, 59, 60, 62, 64, 66, 67. Arcs from one marked box to the next say plus 2, plus 2, plus 1, plus 2, plus 2, plus 2, plus 1." loading="lazy"></div><figcaption>Other numbers, the same steps.</figcaption></figure><div class="say loud"><b>Say</b><p>The first note is your choice. The steps make it a scale.</p></div><p>The smallest step, from one number to the next, is a <em>half step</em>. Add up all the steps of the scale: 2 + 2 + 1 + 2 + 2 + 2 + 1 = 12. Twelve half steps are an <em>octave</em>. The last note sounds like the first one, only higher.</p><p>Now turn on Show hertz. Note 60 has <span class="nb">261.6 hertz,</span> and note 72 has 523.3.</p><div class="say loud"><b>Ask</b><p>What do twelve more do to the hertz?</p></div><div class="say"><b>Expect</b><p>They double them. Check it with the other row: 55 has <span class="nb">196 hertz,</span> and 67 has 392.</p></div><p>The ratio is 2 to 1, wherever you start. By agreement note 69 has <span class="nb">440 hertz.</span> So note 81 has 880, and note 57 has 220. Everybody does <span class="nb">task 2.</span></p><figure><div class="scroll broad"><img src="media/octave.svg" width="600" height="227" alt="Three waves, one below the other, drawn for the same short time. Note 57 has 220 hertz and makes 2 waves. Note 69 has 440 hertz and makes 4 waves. Note 81 has 880 hertz and makes 8 waves." loading="lazy"></div><figcaption>The same short time, three notes. Twelve more makes twice as many waves.</figcaption></figure><p>This pattern of steps is called the major scale. Music around the world uses many others.</p>
+    </section>
+    <section id="p-elaborate" aria-labelledby="p-elaborate-h">
+      <h3 id="p-elaborate-h">Elaborate <span class="min">18 minutes</span></h3>
+      <ol><li><em>Build the instrument <span class="nb">(7 minutes).</span></em> Teams go to PadForge’s page. It shows the keys of a piano, and the piano of <span class="nb">task 3</span> has their numbers. They click key 60, the page says “Listening for Note 60”, and they press A. They go on until all eight buttons play the scale. The lab is open in the other tab and sounds with every press. At the end they write the buttons on the piano of <span class="nb">task 3.</span></li><li><em>Write a tune <span class="nb">(5 minutes).</span></em> In the lab’s part Write, everything they play is written down as a number. Their tune has 8 to 16 notes. They copy the numbers into <span class="nb">task 4.</span></li><li><em>Play another team’s tune <span class="nb">(6 minutes).</span></em> Teams trade their sheets. They type the numbers into the lab’s part Play, click Use it, and play. Then the writers come over and listen.</li></ol><figure><div class="scroll broad"><img src="media/piano.svg" width="600" height="193" alt="The keys of a piano from note 60 to note 72. The eight buttons stand on the white keys: A on 60, B on 62, X on 64, Y on 65, the left shoulder button on 67, the right one on 69, Back on 71 and Start on 72. The black keys 61, 63, 66, 68 and 70 have no button." loading="lazy"></div><figcaption>The eight keys of the scale from 60. The team may also put its buttons in another order.</figcaption></figure><div class="say loud"><b>Ask</b><p>What do your eight keys have in common?</p></div><div class="say"><b>Expect</b><p>All of them are white. The black keys are the numbers that this scale leaves out.</p></div><p>Teams that are done early play the mystery tune. They click Mystery tune in the part Play, and its numbers appear. It is the melody of Beethoven’s “Ode to Joy”, from his Ninth Symphony of 1824.</p><div class="say loud"><b>Ask</b><p>What did your numbers not tell the other team?</p></div><div class="say"><b>Expect</b><p>How fast to play, how loud, and which notes are a little longer or shorter. In the cable, the time isn’t in the numbers either. It is the moment when they arrive.</p></div>
+    </section>
+    <section id="p-evaluate" aria-labelledby="p-evaluate-h">
+      <h3 id="p-evaluate-h">Evaluate <span class="min">5 minutes</span></h3>
+      <p>Students do <span class="nb">task 5</span> alone and without the lab. Then set First bar to 65 on the big screen and put the buttons where the class says. Click Play my eight. Everybody can hear whether the numbers are right.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Build the scale from 55 together at the board. Leave out PadForge’s page at the tables, and build the instrument once at the front, one key by each team. The teams write and play their tunes with the lab’s own buttons.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“The sound goes through the cable.” Turn Sound off in the lab and press a button. The numbers still come, and nobody hears a thing.</li><li>“All steps of a scale are equal.” That is how the buttons play as they come. Click Eight in a row and let them hear it once more.</li><li>“An octave has eight half steps.” It has eight notes and twelve half steps. Count the steps between the bars, and not the buttons.</li><li>“Twice the number has twice the hertz.” Twelve more has twice the hertz. Note 120 is five octaves above note 60 and has <span class="nb">32 times</span> its hertz.</li><li>“144 is how loud the note is.” It says that a note starts. How hard comes third, from 1 to 127.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Everything that the lab plays can also be seen. The bar lights up, the steps stand between the buttons, and a sentence says how many notes fit. So students who are deaf or hard of hearing find the scale by its numbers. With Show hertz they see that the last note has twice the hertz of the first.</p><p>Students who learn English work with four words first: higher, lower, step, same. They tell a partner before they write: “From ___ to ___ is ___ half steps.”</p><p>Students with an IEP or a 504 plan can type or say their numbers, and do only the first row of <span class="nb">task 1.</span> The lab plays from one finger on the screen and from the keys 1 to 8. On PadForge’s page, one student clicks the key and a partner presses the button. For students who can’t bear the noise, turn Sound off or offer headphones and a quiet place.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>Other steps make another mood. Try 2, 1, 2, 2, 1, 2, 2 from note 60. The notes are 60, 62, 63, 65, 67, 68, 70 and 72. Which three have changed? They are 63, 68 and 70, and each is one less than before. How does the scale sound now? This one is called a minor scale.</p><p>For <span class="nb">grades 9</span> to 12: each half step multiplies the hertz by the same number. Twelve of them double the hertz, so this number is the twelfth root of 2, about 1.0595. For any note n the hertz are:</p><p class="formula"><img class="eq" src="media/formula-1-dark.svg" width="149" height="25" alt="440 times 2 to the power (n minus 69) divided by 12"></p><p>What does the formula give for note 60? It gives 261.6, as in the lab. And for note 64? 329.6.</p>
+    </section>
+    <section id="p-with-one-raspberry-pi" aria-labelledby="p-with-one-raspberry-pi-h">
+      <h3 id="p-with-one-raspberry-pi-h">With one Raspberry Pi</h3>
+      <p>Put it at the front with its PC. The teams work in the lab, with a controller in their own PC or with the keys 1 to 8. While they look for the scale, one team after another comes to the front, clicks one key and presses its button. After eight turns the class has an instrument. At the end, each team’s tune is played on it.</p>
+    </section>
+    <section id="p-without-a-raspberry-pi" aria-labelledby="p-without-a-raspberry-pi-h">
+      <h3 id="p-without-a-raspberry-pi-h">Without a Raspberry Pi</h3>
+      <p>The lab is an instrument of its own. It plays from the keys 1 to 8, from a finger on the screen, and from a game controller in the computer’s USB port. Teams give the eight buttons their notes in the part Scale, and the buttons keep them in the other parts. All five tasks stay as they are.</p><p>PadForge on a Windows PC can send notes as well. What Windows needs for it is on the page <a href="https://padforge.org/docs/features/virtual-controllers/">Virtual Controllers</a>.</p>
+    </section>
+    <section id="p-getting-the-raspberry-pis-ready" aria-labelledby="p-getting-the-raspberry-pis-ready-h">
+      <h3 id="p-getting-the-raspberry-pis-ready-h">Getting the Raspberry Pis ready</h3>
+      <p>The lesson <a href="https://padforge.org/education/lessons/the-card-decides/">The Card Decides</a> tells how to write the cards, name each Raspberry Pi and open its page. For this lesson, do four more steps at each team’s PC:</p><ol><li>Plug the team’s controller into the Raspberry Pi and open its page. If Home still shows a controller from another lesson, click the X on its card. Then click the types beside “More types” and choose MIDI.</li><li>Scroll down to the card MIDI Output and click More. Type 13 into Note Count and press Enter. Now the piano goes from note 60 to <span class="nb">note 72.</span></li><li>Click List, then the three dots at the right, then Clear All. The page asks once more. After that no button plays a note. Click Picture, and the piano is back.</li><li>Open the lab in a second tab, choose Write, and click Listen to it. The browser asks whether the page may use your MIDI devices. Allow it. The lab says “Listening to PadForge MIDI 1.”</li></ol><p>If the lab can’t open MIDI devices, close other music programs first. A setting of your school may also forbid it. Then the teams write and play their tunes with the lab’s own buttons.</p><p>For the front you can take one more Raspberry Pi. Do only <span class="nb">steps 1</span> and 4 there, and choose Cable. Its buttons then play the notes as they come, 60 <span class="nb">to 67.</span></p><p>The sound needs only the USB cable. PadForge’s page needs the PC and the Raspberry Pi in the same network, as in the other lessons. Load the lab while the PC has internet. After that it works without.</p><p>Between two classes, do <span class="nb">step 3</span> again on each page. MIDI and the thirteen keys stay. Leave each controller at its Raspberry Pi, because the page keeps the notes for each one.</p><p>A PlayStation controller has other names for the eight buttons: Cross, Circle, Square, Triangle, L1, R1, Create or Share, and Options. On a Nintendo controller they are B, A, Y, X, L, R, minus and plus.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 11-14, 50 minutes, about 35 of them on a screen. Counts as Music.</p>
+    <p class="ls-gets"><a href="B03-eight-buttons-one-tune-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B03-eight-buttons-one-tune-home-guide.pdf" download aria-label="Home guide, PDF, 83 KB">PDF<span>83 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>You and your child find out which notes make a scale, write them as numbers, and invent a tune that somebody else can play from the paper. A computer or a phone is enough. With a Raspberry Pi, a game controller becomes the instrument.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>A computer, tablet or phone with sound and the <a href="https://padforge.org/education/labs/tune/">Tune lab</a>.</li><li>The student sheet for your child and the answer key for you.</li><li>If you have them: a Raspberry Pi with the card from the lesson “The Card Decides”, its USB cable, a Windows 11 PC with Chrome or Edge, and a game controller.</li></ul>
+    </section>
+    <section id="h-listen" aria-labelledby="h-listen-h">
+      <h3 id="h-listen-h">Listen <span class="min">8 minutes</span></h3>
+      <p>Click Play my eight, and then Listen to a scale. Play both once more.</p><div class="say loud"><b>Ask</b><p>Which one could be the start of a song?</p></div><div class="say"><b>Expect</b><p>The scale. The first eight climb in small steps that are all equal.</p></div><p>Now choose the part Cable, hold down a bar and let go. Three numbers come at the start of the note and three at its end. The first says whether a note starts, the second which note it is, and the third how hard it was struck. Music machines send these numbers through their cables, and the computer makes the sound.</p>
+    </section>
+    <section id="h-find-the-scale" aria-labelledby="h-find-the-scale-h">
+      <h3 id="h-find-the-scale-h">Find the scale <span class="min">12 minutes</span></h3>
+      <ol><li>In the part Scale, your child moves one button at a time until the eight notes sound like the scale. The lab says how many of them fit.</li><li>Your child writes the numbers and the steps in <span class="nb">task 1.</span> The steps are 2, 2, 1, 2, 2, <span class="nb">2, 1.</span></li><li>Set First bar to 55. Your child builds the scale again with the same steps. Then turn on Show hertz for <span class="nb">task 2.</span></li></ol><div class="say loud"><b>Ask</b><p>What do twelve more do?</p></div><div class="say"><b>Expect</b><p>The same note comes again, only higher. It has twice the hertz.</p></div>
+    </section>
+    <section id="h-build-the-instrument" aria-labelledby="h-build-the-instrument-h">
+      <h3 id="h-build-the-instrument-h">Build the instrument <span class="min">12 minutes</span></h3>
+      <p>Without a Raspberry Pi, set First bar back to 60 and choose the part Play. The keys 1 to 8, a finger, or a game controller in the computer’s USB port play the eight buttons. Click Mystery tune and play it from its numbers. It is Beethoven’s “Ode to Joy”.</p><p>With a Raspberry Pi, do the four steps under “Getting the Raspberry Pis ready” in the lesson plan first. That takes you about five minutes. Then your child clicks a key of the piano on PadForge’s page and presses the button that should play it, eight times. Both ways, your child writes the buttons on the piano of <span class="nb">task 3.</span> All eight keys are white.</p>
+    </section>
+    <section id="h-write-a-tune" aria-labelledby="h-write-a-tune-h">
+      <h3 id="h-write-a-tune-h">Write a tune <span class="min">12 minutes</span></h3>
+      <p>Your child plays in the part Write until 8 to 16 numbers make a tune, and copies them into <span class="nb">task 4.</span> Take the sheet, choose Play, type the numbers and play the tune yourself. You will want to know more: how fast, how loud, which note is longer. That is what the numbers leave out.</p>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">6 minutes</span></h3>
+      <p>Your child does <span class="nb">task 5</span> without the lab: a scale that starts at 65. The answer is 65, 67, 69, 70, 72, 74, 76, 77. Set First bar to 65 and listen to it together.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 8 to 10: Find the scale from 60 and stop there. Then play the mystery tune with Show the next bar.</li><li>Age 15 and up: Take 69 from the number of a note and divide by 12. Raise 2 to that power, and multiply by 440. That gives the hertz. Your child works it out for note 60 and checks it with Show hertz: 261.6.</li><li>Two children: One writes a tune, and the other plays it from the paper. Then they trade.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Found the steps of a major scale by ear, wrote them as numbers and used them to build the scale from three first notes, showed that an octave doubles the hertz, gave eight buttons their notes, and wrote a tune in numbers that somebody else played. Keep the student sheet.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>National Core Arts Standards</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>California</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=8">MP7</a></td><td role="cell">Look for a pattern or structure and put it to use</td><td role="cell">Part</td><td role="cell">Students look for the pattern in the steps of a scale and use it to set eight buttons, in one example.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=42">6.RP.A.1</a></td><td role="cell">Know what a ratio is and describe two amounts with one</td><td role="cell">Part</td><td role="cell">Students use one ratio, the 2 to 1 between the frequencies of two notes an octave apart.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=69"><span class="nb">F-IF.A.2</span></a></td><td role="cell">Read and write f(x), work out its value for an input and say what it means</td><td role="cell">Part</td><td role="cell">Students in grades 9 to 12 put note 60 into the formula for the frequency and get 261.6 hertz, without writing it as f(x).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=70"><span class="nb">F-LE.A.1c</span></a></td><td role="cell">Spot growth or decay by the same percent in every equal step</td><td role="cell">Part</td><td role="cell">Students in grades 9 to 12 see that every half step multiplies the frequency by the same number, for growth alone.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20G%20-%20Crosscutting%20Concepts%20FINAL%20edited%204.10.13.pdf#page=15">CCC Patterns <span class="nb">(6-8)</span></a></td><td role="cell">Learn from a pattern in numbers how something works</td><td role="cell">Full</td><td role="cell">Students find the pattern 2, 2, 1, 2, 2, 2, 1 in the steps between the notes of a scale and learn from it how a scale is built.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=10">SEP Using Mathematics and Computational Thinking <span class="nb">(6-8)</span></a></td><td role="cell">Use ratios, rates and simple algebra on questions of science and engineering</td><td role="cell">Full</td><td role="cell">Students work out the numbers for eight buttons that play a scale by adding half steps, and double a frequency to go up an octave.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=15"><span class="nb">2-DA-07</span></a></td><td role="cell">Write the same information in more than one code</td><td role="cell">Part</td><td role="cell">Students write the notes of a tune as numbers, with 60 for middle C, and stop before the bits behind each number.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g4">National Core Arts Standards, Music</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nationalartsstandards.org/sites/default/files/2021-11/Music%20at%20a%20Glance.pdf">MU:Cr2.1.6</a></td><td role="cell">Choose and arrange musical ideas of your own, and write or record them</td><td role="cell">Part</td><td role="cell">Students make up a short tune and write it as numbers that another team can play, without chords or a set form.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nationalartsstandards.org/sites/default/files/2021-11/Music%20at%20a%20Glance.pdf">MU:Cr2.1.7</a></td><td role="cell">Develop musical ideas of your own into songs and pieces, and write or record them</td><td role="cell">Part</td><td role="cell">Students make up a tune and write it as numbers for another team, without harmony or variations.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nationalartsstandards.org/sites/default/files/2021-11/Music%20at%20a%20Glance.pdf">MU:Cr2.1.8</a></td><td role="cell">Shape musical ideas of your own into longer pieces, and write or record them</td><td role="cell">Part</td><td role="cell">Students make up a tune and write it as numbers for another team, in a short form and without harmony.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g5">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">6-8.DA.7</span></a></td><td role="cell">Show the same data in more than one way</td><td role="cell">Part</td><td role="cell">Students write a tune as numbers, and another team turns the numbers back into sound, which makes two forms and no third.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/embedded/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>What PadForge sends, and the settings of the card MIDI Output: <a href="https://padforge.org/docs/embedded/features/virtual-controllers/#midi">Virtual Controllers</a>.</li><li>The three numbers of a note: <a href="https://midi.org/summary-of-midi-1-0-messages">MIDI Association, summary of messages</a>.</li><li>The language of 1983: <a href="https://midi.org/midi-history-chapter-6-midi-begins-1981-1983">MIDI Association, MIDI history, <span class="nb">chapter 6</span></a>.</li><li>Middle C is note 60: <a href="https://midi.org/community/midi-specifications/midi-octave-and-note-numbering-standard">MIDI Association, octave and note numbers</a>.</li><li>Note 69 has <span class="nb">440 hertz,</span> and twelve more doubles them: <a href="https://www.phys.unsw.edu.au/jw/notes.html">Joe Wolfe, University of New South Wales</a>.</li><li>The first night of the Ninth Symphony, May 7, 1824: <a href="https://weta.org/fm/classical-score/may-7-1824-200th-anniversary-premiere-beethovens-symphony-no-9">WETA, Washington</a>.</li><li>Why the browser asks before it opens MIDI devices: <a href="https://developer.chrome.com/blog/web-midi-permission-prompt">Chrome for Developers</a>.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>National Core Arts Standards © 2014 National Coalition for Arts Standards. Rights administered by Young Audiences, Inc. New York, NY. <a href="https://www.nationalartsstandards.org">nationalartsstandards.org</a></p><p>Windows is a trademark of Microsoft.</p><p>PlayStation is a trademark of Sony Interactive Entertainment.</p><p>Nintendo is a trademark of Nintendo.</p><p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/embedded/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

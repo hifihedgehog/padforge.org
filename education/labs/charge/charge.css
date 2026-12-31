@@ -1,0 +1,121 @@
+/* The charge lab: a stick with its resistor, the capacitor on the card, the time chart, two monitors and the eight questions.
+   Drawings are sized in --u, so that they grow as one piece. Orange is what is alive, blue is what a program has counted. */
+
+.charge-scene { flex: 1; min-height: 0; container-type: size; }
+.charge-in { --u: min(100cqw / 678, 100cqh / 495); height: 100%; display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
+.charge-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 8); padding: calc(var(--u) * 10) calc(var(--u) * 12) 0; }
+.charge-in svg { display: block; width: 100%; height: auto; overflow: visible; }
+.charge-in svg text { font-family: var(--font); font-weight: 600; }
+
+/* ---- the stick and the card. Hardware stays dark in both looks. ---- */
+
+.charge-stick { position: relative; flex: none; width: calc(var(--u) * 234); }
+.charge-grab { position: absolute; inset: 0; min-height: 0; padding: 0; border-radius: 16px; background: none; cursor: grab; touch-action: none; }
+.charge-grab:hover { background: none; }
+.charge-grab.held { cursor: grabbing; }
+.charge-box { fill: #1d2736; stroke: #3a4a63; stroke-width: 1.5; }
+.charge-white { fill: #eef2f7; } .charge-gray { fill: #a9b4c4; }
+.charge-track { fill: none; stroke: #55637a; stroke-width: 13; }
+.charge-used { fill: none; stroke: #ff6b2c; stroke-width: 13; }
+.charge-metal { fill: none; stroke: #aebac9; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.charge-metal.out { stroke: var(--axis); }
+.charge-ends { fill: none; stroke: var(--ember-text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.charge-card { flex: none; width: calc(var(--u) * 312); }
+.charge-card text { font-size: 14px; fill: var(--text-1); }
+.charge-card .soft { fill: var(--text-2); font-weight: 500; }
+.charge-card .bit { font-size: 34px; font-weight: 700; fill: #8693a6; }
+.charge-card .on .bit { fill: #ff8a57; }
+.charge-plate { fill: #c9d3df; stroke: none; }
+:root[data-look="light"] .charge-plate { fill: #44536b; }
+.charge-plus { fill: var(--ember); }
+.charge-minus { fill: none; stroke: var(--cold); stroke-width: 1.8; }
+.charge-off { opacity: .22; }
+
+.charge-photo-box { flex: none; width: calc(var(--u) * 96); align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 6px; text-align: center; font-size: max(12px, calc(var(--u) * 12)); line-height: 1.3; color: var(--text-2); }
+.charge-photo-box img { width: 100%; height: auto; max-height: calc(var(--u) * 150); object-fit: contain; }
+.charge-photo-box .museum-none { display: grid; place-items: center; min-height: calc(var(--u) * 128); padding: 8px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; color: var(--text-1); }
+
+/* ---- the time chart ---- */
+
+.charge-time { min-height: 0; }
+
+/* ---- the monitors ---- */
+
+.charge-side { flex: 1; min-width: 0; display: flex; gap: calc(var(--u) * 12); }
+.charge-tv { flex: 1; min-width: 0; text-align: center; }
+.charge-tv h3 { font-size: max(13.5px, calc(var(--u) * 15)); }
+.charge-tv p { font-size: max(12.5px, calc(var(--u) * 13)); line-height: 1.35; color: var(--text-2); }
+.charge-tv .screen { margin: calc(var(--u) * 5) 0 calc(var(--u) * 4); padding: calc(var(--u) * 6); border-radius: calc(var(--u) * 13); background: #2b384c; }
+.charge-tv .screen svg { border-radius: calc(var(--u) * 8); overflow: hidden; }
+.charge-tv .screen text { font-size: 12.5px; fill: #cfd7e3; }
+.charge-plane { transition: transform .12s linear; }
+.charge-sees { font-size: max(15px, calc(var(--u) * 17)); font-weight: 600; line-height: 1.3; color: var(--text-1); }
+.charge-sees b { color: var(--cold-text); }
+
+/* ---- three counts to save ---- */
+
+.charge-three { flex: 1; min-width: 0; display: grid; gap: calc(var(--u) * 7); align-content: center; }
+.charge-one { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: calc(var(--u) * 10); padding: calc(var(--u) * 7) calc(var(--u) * 8) calc(var(--u) * 7) calc(var(--u) * 13); border-radius: calc(var(--u) * 13); background: var(--card); box-shadow: inset 0 0 0 1px var(--line-soft); }
+.charge-one span { font-size: max(14px, calc(var(--u) * 15)); font-weight: 600; color: var(--text-2); }
+.charge-one b { font-size: calc(var(--u) * 25); line-height: 1; color: var(--cold-text); }
+.charge-one button { min-height: 34px; padding: 0 13px; font-size: 14px; }
+
+/* ---- eight questions ---- */
+
+.charge-hunt { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; padding: calc(var(--u) * 12) calc(var(--u) * 20) calc(var(--u) * 10); }
+.charge-row { display: grid; grid-template-columns: calc(var(--u) * 118) minmax(0, 1fr) calc(var(--u) * 76); align-items: center; gap: calc(var(--u) * 14); min-height: calc(var(--u) * 37); font-size: max(14px, calc(var(--u) * 17)); font-weight: 600; color: var(--text-1); }
+.charge-row.head { min-height: 0; font-size: max(12.5px, calc(var(--u) * 13.5)); font-weight: 500; color: var(--text-2); }
+.charge-row > :first-child { text-align: right; }
+.charge-bar { position: relative; height: calc(var(--u) * 22); border-radius: calc(var(--u) * 5); background: var(--line-soft); }
+.charge-row.free .charge-bar { background: none; box-shadow: inset 0 0 0 1px var(--line-soft); }
+.charge-bar i { position: absolute; top: 0; bottom: 0; border-radius: calc(var(--u) * 5); }
+.charge-bar .was { background: var(--segment); box-shadow: inset 0 0 0 1px var(--line); }
+.charge-bar .left { min-width: 4px; background: var(--cold); }
+.charge-bar .ask { width: 4px; margin-left: -2px; top: calc(var(--u) * -5); bottom: calc(var(--u) * -5); background: var(--ember); border-radius: 2px; }
+.charge-scale { position: relative; height: calc(var(--u) * 62); }
+.charge-scale > i { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 6); height: 2px; background: var(--axis); }
+.charge-scale span { position: absolute; bottom: calc(var(--u) * 10); transform: translateX(-50%); font-size: max(12px, calc(var(--u) * 13)); font-weight: 500; color: var(--text-2); }
+.charge-scale span::after { content: ""; position: absolute; left: 50%; bottom: calc(var(--u) * -8); height: calc(var(--u) * 8); border-left: 2px solid var(--axis); }
+.charge-scale .charge-flag { bottom: calc(var(--u) * 32); padding: 0 calc(var(--u) * 8); border-radius: calc(var(--u) * 7); background: var(--ember); color: var(--ember-ink); font-size: max(13px, calc(var(--u) * 16)); font-weight: 700; line-height: 1.5; }
+.charge-scale .charge-flag::after { left: 50%; bottom: calc(var(--u) * -26); height: calc(var(--u) * 26); border-left: 2px solid var(--ember); }
+.charge-true { position: absolute; z-index: 2; top: 0; bottom: 0; width: 0; margin-left: -1px; border-left: 2px solid var(--ember); pointer-events: none; }
+.charge-answer { display: flex; align-items: center; gap: calc(var(--u) * 9); }
+.charge-answer b { display: grid; place-items: center; width: calc(var(--u) * 27); height: calc(var(--u) * 27); border-radius: calc(var(--u) * 7); font-size: calc(var(--u) * 18); box-shadow: inset 0 0 0 1.5px var(--text-3); color: var(--text-1); }
+.charge-answer b.one { background: var(--cold); box-shadow: none; color: var(--ground); }
+.charge-sum { min-height: calc(var(--u) * 34); text-align: center; font-size: max(16px, calc(var(--u) * 21)); font-weight: 600; line-height: 1.35; color: var(--text-1); }
+.charge-sum b { color: var(--cold-text); }
+
+/* ---- the middle column and the notes ---- */
+
+.charge-tabs .choice-row span { padding-inline: 6px; }
+.charge-go { width: 100%; min-height: 52px; border-radius: 18px; font-size: 19px; }
+.charge-quick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 6px; }
+.charge-quick.three { grid-template-columns: repeat(3, 1fr); }
+.charge-quick button { min-height: 34px; padding: 0 4px; font-size: 14px; }
+.charge-quick.three button { padding: 0; font-size: 13.5px; white-space: nowrap; }
+.hand .panel > .quiet { line-height: 1.42; }
+.hand .panel > .toggle { display: flex; }
+.hand .panel > .slider + .slider { margin-top: 6px; }
+.charge-graph { flex: 1; display: flex; flex-direction: column; min-height: 196px; padding-bottom: 8px; }
+.charge-graph h2 { margin-bottom: 4px; }
+.charge-rule { margin-top: 8px; font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--text-1); white-space: pre; overflow-x: auto; scrollbar-width: thin; }
+.charge-rule b { color: var(--cold-text); font-weight: 600; }
+.charge-rule .now { color: var(--text-1); background: var(--ember-wash); box-shadow: 0 0 0 3px var(--ember-wash); border-radius: 3px; }
+.charge-rule .idle { color: var(--text-3); }
+
+@media (max-width: 779px) {
+    .charge-scene { container-type: inline-size; flex: none; }
+    .charge-in { --u: calc(100cqw / 372); height: auto; }
+    .charge-top { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+    .charge-stick { width: calc(var(--u) * 226); }
+    .charge-photo-box { order: 1; width: calc(var(--u) * 108); } .charge-card { order: 2; width: calc(var(--u) * 330); }
+    .charge-side { flex: 1 0 100%; flex-wrap: wrap; justify-content: center; }
+    .charge-tv { flex: 0 1 calc(50% - 8px); }
+    .charge-three { flex: 1 0 100%; }
+    .stage .charge-time { height: 292px; } .stage .charge-time.rulers { height: 330px; }
+    .charge-hunt { gap: 3px; padding-inline: 12px; }
+    .charge-stick .charge-metal.out { display: none; }
+    .charge-row { grid-template-columns: 95px minmax(0, 1fr) 62px; gap: 9px; min-height: 36px; font-size: 13.5px; }
+    .charge-sum { font-size: 16px; text-wrap: balance; }
+    .charge-graph .chart { flex: none; height: 210px; }
+}

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Press, Five Layers | PadForge Education</title>
+<meta name="description" content="The game asks for button A. It doesn’t have to know that the finger is on a guitar. A free lesson for grades 11-12, college: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/five-layers/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/five-layers/">
+<meta property="og:title" content="One Press, Five Layers">
+<meta property="og:description" content="The game asks for button A. It doesn’t have to know that the finger is on a guitar. A free lesson for grades 11-12, college: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/five-layers/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Five glass plates stand in a row. A beam of light runs from a controller’s button through all of them.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=7ec259d0">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "One Press, Five Layers",
+ "description": "The game asks for button A. It doesn’t have to know that the finger is on a guitar.",
+ "url": "https://padforge.org/education/lessons/five-layers/",
+ "image": "https://padforge.org/education/lessons/five-layers/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 11-12, college",
+ "about": [
+  "Computer science",
+  "Engineering"
+ ],
+ "timeRequired": "PT75M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="Five glass plates stand in a row. A beam of light runs from a controller’s button through all of them." fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a> <span aria-hidden="true">/</span> <a href="/education/history/">Look Back</a></p>
+    <h1 class="t-hero" id="ls-h">One Press, Five Layers</h1>
+    <div class="ls-go">
+      <p class="t-lede">The game asks for button A. It doesn’t have to know that the finger is on a guitar.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/layers/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="H15-one-press-five-layers.zip" data-files="H15-one-press-five-layers-slides.pptx H15-one-press-five-layers-slides.pdf H15-one-press-five-layers-lesson-plan.docx H15-one-press-five-layers-lesson-plan.pdf H15-one-press-five-layers-student-sheet.docx H15-one-press-five-layers-student-sheet.pdf H15-one-press-five-layers-quiz.docx H15-one-press-five-layers-quiz.pdf H15-one-press-five-layers-answer-keys.docx H15-one-press-five-layers-answer-keys.pdf H15-one-press-five-layers-home-guide.docx H15-one-press-five-layers-home-guide.pdf">Get everything<span class="ls-size">1.6 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>11-12, college</dd></div>
+    <div><dt>Subject</dt><dd>Computer science, Engineering</dd></div>
+    <div><dt>Time</dt><dd>75 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer, tablet or phone with a browser for every two students</li><li>The student sheet, one for each student</li><li>Seven sheets of paper for the cards of the five people</li><li>A game controller, if you have one</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Five students play one press, each with a card of their own, and the class votes on who needs a new card when one of the five is exchanged. In a lab students exchange every layer and find the rule, and they put a program between a foot pedal and a game. Then they add up where the time goes, and answer a classmate who would rather do without layers.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="H15-one-press-five-layers-slides.pptx" download aria-label="Slides, PowerPoint, 0.2 MB">PowerPoint<span>0.2 MB</span></a><a href="H15-one-press-five-layers-slides.pdf" download aria-label="Slides, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="H15-one-press-five-layers-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.2 MB">Word<span>0.2 MB</span></a><a href="H15-one-press-five-layers-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="H15-one-press-five-layers-student-sheet.docx" download aria-label="Student sheet, Word, 39 KB">Word<span>39 KB</span></a><a href="H15-one-press-five-layers-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="H15-one-press-five-layers-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="H15-one-press-five-layers-quiz.pdf" download aria-label="Quiz, PDF, 82 KB">PDF<span>82 KB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="H15-one-press-five-layers-answer-keys.docx" download aria-label="Answer keys, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="H15-one-press-five-layers-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="H15-one-press-five-layers-home-guide.docx" download aria-label="Home guide, Word, 75 KB">Word<span>75 KB</span></a><a href="H15-one-press-five-layers-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="H15-one-press-five-layers-student-sheet.docx" download aria-label="Student sheet, Word, 39 KB">Word<span>39 KB</span></a><a href="H15-one-press-five-layers-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="H15-one-press-five-layers-answer-keys.docx" download aria-label="Answer keys, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="H15-one-press-five-layers-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="H15-one-press-five-layers-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="H15-one-press-five-layers-quiz.pdf" download aria-label="Quiz, PDF, 82 KB">PDF<span>82 KB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="H15-one-press-five-layers-home.zip" data-files="H15-one-press-five-layers-student-sheet.docx H15-one-press-five-layers-student-sheet.pdf H15-one-press-five-layers-quiz.docx H15-one-press-five-layers-quiz.pdf H15-one-press-five-layers-answer-keys.docx H15-one-press-five-layers-answer-keys.pdf H15-one-press-five-layers-home-guide.docx H15-one-press-five-layers-home-guide.pdf" aria-label="Everything for home, ZIP, 0.7 MB">ZIP<span>0.7 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: One Press, Five Layers"><img src="media/slide-01.webp" width="560" height="315" alt="One Press, Five Layers Five glass plates stand in a row. A beam of light runs from a controller’s button through all of them. The game asks for button A. It doesn’t have to know that the finger is on a guitar." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: Which of these can press A?"><img src="media/slide-02.webp" width="560" height="315" alt="Which of these can press A? Controller, What the player touches, What the game hears. Game pad, the button A, A is down. Guitar, the green fret, A is down. Drum kit, the green drum, A is down. Dance mat, the field A, A is down." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: Five people play one press"><img src="media/slide-03.webp" width="560" height="315" alt="Five people play one press Who, You hear, You say. Switch, a clap, “click”. Report, “click”, “two eight”. Driver, “two eight”, “button one”. Interface, “button one”, “A”. Game, “A”, “jump”, with a hand up." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: The Report now says “zero one”. Who needs a new card?"><img src="media/slide-04.webp" width="560" height="315" alt="The Report now says “zero one”. Who needs a new card? Nobody. One of the other four. The three after it. All four." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: Follow one press"><img src="media/slide-05.webp" width="560" height="315" alt="Follow one press Press A. Then press Again, slowly. What does each plate say to the next one? What does each plate know and not hand on? Do task 1. Press B. How far does it get, and who stops it? QR code that opens padforge.org/education/labs/layers. padforge.org/education. /labs/layers." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: Exchange one layer"><img src="media/slide-06.webp" width="560" height="315" alt="Exchange one layer Choose a plate. Its new one keeps the promise, or works another way. Mark who has to be rewritten. Then press Test it. Fill the whole table, ten tests. Do task 2, and write the rule. QR code that opens padforge.org/education/labs/layers/#do=swap. padforge.org/education. /labs/layers/#do=swap." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: Put a program in between"><img src="media/slide-07.webp" width="560" height="315" alt="Put a program in between Press the foot pedal. How far does it get? Put a program in between, and let it count the pedal as A. Press again. Follow the light through . nine plates. What is the program to the pedal? What is it to the game? Do task 3. QR code that opens padforge.org/education/labs/layers/#do=between. padforge.org/education. /labs/layers/#do=between." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: The Report now says “zero one”. Who needs a new card?"><img src="media/slide-08.webp" width="560" height="315" alt="The Report now says “zero one”. Who needs a new card? Nobody. One of the other four  ✓. The three after it. All four. Only the Driver. It still says “button one”, so nobody after it hears a difference." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: Each plate keeps one promise"><img src="media/slide-09.webp" width="560" height="315" alt="Each plate keeps one promise Five plates, one over the other, and a line of light that runs up through all of them. When A is pressed, each plate says one thing to the plate above and keeps another to itself. Switch says: Pin 7 is at 0 volts. It keeps to itself: thumb or finger. Report says: Byte 5 is 28. It keeps to itself: volts and bounces. Driver says: Button 1 is down. It keeps to itself: byte and bit. Interface says: A is down. It keeps to itself: the button’s number. Game says: The ball jumps. It keeps to itself: which button it asked. Each one hands on a little less than it knows. That is abstraction." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: Words for today"><img src="media/slide-10.webp" width="560" height="315" alt="Words for today abstraction. You use a thing by what it does and leave out how it does it. interface. The calls that a system offers to programs. Here: is button A down? driver. A program in the operating system that speaks for one kind of device. procedure. Lines of a program under one name. Call the name, and they run." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: Each layer calls the one below"><img src="media/slide-11.webp" width="560" height="315" alt="Each layer calls the one below def button(n):      # the driver.     return report[5] &gt;&gt; (4 + n) &amp; 1. NUM = {&#34;X&#34;: 0, &#34;A&#34;: 1, &#34;B&#34;: 2, &#34;Y&#34;: 3}. def is_down(name):  # the interface.     return button(NUM[name]). if is_down(&#34;A&#34;):    # the game.     jump(). What does the game have to know about line 2?" loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: In 1977 nothing stood in between"><img src="media/slide-12.webp" width="560" height="315" alt="In 1977 nothing stood in between Five rows on a ruler from 1975 to 2030. The switch: Atari 2600 in 1977, IBM PC in 1981. The report describes itself since USB HID in 1996. The driver: Windows 3.1 in 1992. The interface: joyGetPos in 1992, DirectInput in 1997, XInput in 2005, the first draft of the Gamepad API in 2012, GameInput in 2021. Between switch and game stood no layer until 1992, then two, and three since 1996. Atari’s console of 1977 let a game read the switches itself." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Add up the waits"><img src="media/slide-13.webp" width="560" height="315" alt="Add up the waits Press once. At which marks does the orange path climb? Work out the longest wait and the average. Then press 100 times. Ask the controller every 1 ms. What does . that save? Go back to 4 ms and draw 120 pictures. What does that save? Do task 5. QR code that opens padforge.org/education/labs/layers/#do=time. padforge.org/education. /labs/layers/#do=time." loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: What do layers give, and what do they cost?"><img src="media/slide-14.webp" width="560" height="315" alt="What do layers give, and what do they cost? They give. Games work with pads that came later. One layer can be exchanged alone. An old promise keeps an old game running. They cost. A press waits at . every clock. What no promise names gets lost. A new promise makes work for the one above." loading="lazy"></a></li>
+    <li><a href="slides/15.webp" data-slide aria-label="Open slide 15: Before you go"><img src="media/slide-15.webp" width="560" height="315" alt="Before you go “Layers only cost time. My game reads the switch itself.” What do you answer?" loading="lazy"></a></li>
+    <li><a href="slides/16.webp" data-slide aria-label="Open slide 16: Credits"><img src="media/slide-16.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/education. Xbox and Windows are trademarks of Microsoft. PlayStation is a trademark of Sony Interactive Entertainment. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: What counts as A on a guitar, a drum kit and a dance mat: Microsoft, XInput and controller subtypes. 1977: Steve Wright, Stella Programmer’s Guide. 1981: IBM, Game Control Adapter. April 1992: Microsoft, Windows 3.1 Multimedia Programmer’s Guide, page 6-9. January 30, 1996, a device describes itself: USB-IF, HID 1.11, list of versions. August 4, 1997: Microsoft, DirectX 5. October 2005: Microsoft, controller for Windows. What XInput names and what it leaves out: Microsoft, XINPUT_GAMEPAD. It is still there: Microsoft, XInput versions. June 2021, one source for the date: Microsoft, game kit. 4 ms: the PlayStation 5 controller’s own description, the Xbox 360 controller’s, SDL on the PlayStation 4 controller, Chrome’s program. 15 ms: Linux driver of the Switch controllers. 1.6 ms: Jack Ganssle, A Guide to Debouncing. He pressed 18 kinds of switches 300 times each, and this is the average of 16 of them. Television: RTINGS, input lag. Programs and drivers in between: Steam Input, PadForge, HIDMaestro. Older drivers of this kind are vJoy (2010) and ViGEmBus (2017). Ours: the code on the plates, the report of the lab with A in byte 5, the foot pedal, and the driver counted as 0." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="H15" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-engage">Engage<span>9 min</span></a></li>
+      <li><a href="#p-explore">Explore<span>26 min</span></a></li>
+      <li><a href="#p-explain">Explain<span>16 min</span></a></li>
+      <li><a href="#p-elaborate">Elaborate<span>13 min</span></a></li>
+      <li><a href="#p-evaluate">Evaluate<span>9 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Follow one press through five layers, and say what each one hands on and what it keeps to itself.</li><li>Exchange one layer, and use the promises between the layers to say which others have to change.</li><li>Add up waits as ranges, and use the sum to decide which layer is worth making faster.</li><li>Explain where a program in between sits, and what layers give a game and cost it.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Write five cards after <span class="nb">slide 3,</span> one row on each. Write two more for the exchange, “click, then zero one” and “zero one, then button one”.</li><li>Open the lab and press A. Open Swap, exchange the report for one that works another way, and press Test it.</li><li>Open the draft of 2012 at its section 1. The link stands under Explain.</li><li>Print the student sheet, front and back.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>abstraction</dt><dd>You use a thing by what it does and leave out how it does it.</dd></div><div><dt>interface</dt><dd>The calls that a system offers to programs. Here: is button A down?</dd></div><div><dt>driver</dt><dd>A program in the operating system that speaks for one kind of device.</dd></div><div><dt>procedure</dt><dd>Lines of a program under one name. Call the name, and they run.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A music game asks Windows whether button A is down. The player’s finger is on the green fret of a plastic guitar. Windows says yes, and the game never had to learn what a guitar is.</p><p>Five layers make this work. A <strong>switch</strong> closes a contact. A chip in the controller writes the contact into a row of bytes, the <strong>report</strong>. A <strong>driver</strong> turns the bytes into numbered buttons. The <strong>interface</strong>, the calls that Windows or a browser offers to programs, gives them names. The <strong>game</strong> asks for a name. Each layer makes one small promise to the layer above it and keeps to itself how it holds that promise. This is abstraction.</p><p>So one layer can be exchanged alone. If the new one keeps the old promise, nobody notices. If it makes another promise, the next layer above has to be rewritten. That one still holds its own promise, so the change stops there.</p><p>Layers have a price. Three of them wait for a clock, and a press can lose up to <span class="nb">24.7 milliseconds</span> on its way. Two thirds of that wait belong to the game itself.</p><figure><img src="media/pile.svg" width="576" height="346" alt="Five plates, one over the other, and a line of light that runs up through all of them. When A is pressed, each plate says one thing to the plate above and keeps another to itself. Switch says: Pin 7 is at 0 volts. It keeps to itself: thumb or finger. Report says: Byte 5 is 28. It keeps to itself: volts and bounces. Driver says: Button 1 is down. It keeps to itself: byte and bit. Interface says: A is down. It keeps to itself: the button’s number. Game says: The ball jumps. It keeps to itself: which button it asked." loading="lazy"><figcaption>One press on its way up. 28 is a byte in hexadecimal, as in the lab.</figcaption></figure>
+    </section>
+    <section id="p-engage" aria-labelledby="p-engage-h">
+      <h3 id="p-engage-h">Engage <span class="min">9 minutes</span></h3>
+      <p>Leave <span class="nb">slide 1</span> up while students come in.</p><div class="say loud"><b>Ask</b><p>A game asks for button A. Which of these can press it: a game pad, a guitar for music games, a drum kit, a dance mat?</p></div><div class="say"><b>Expect</b><p>Most say the game pad. Show <span class="nb">slide 2.</span> In Microsoft’s list for Windows all four can, because each has one part that counts <span class="nb">as A.</span></p></div><p>Show <span class="nb">slide 3.</span> Five students stand in a row, from Switch to Game, each with one card. Nobody looks at another card. You clap once, and the word runs down the row until the Game raises a hand. Do it three times, a little faster each time. Then show <span class="nb">slide 4.</span></p><div class="say loud"><b>Ask</b><p>The second person goes home. The new one hears the same click and says “zero one” in place of “two eight”. How many of the other four need a new card?</p></div><div class="say"><b>Expect</b><p>Many hands go up for three or for all four. Write the votes on the board and don’t solve it yet.</p></div><div class="say loud"><b>Ask</b><p>In a real controller the whole row takes about a hundredth of a second. At which of the five does the press wait longest?</p></div><div class="say"><b>Expect</b><p>Many say the cable or the driver. Write that on the board, too.</p></div>
+    </section>
+    <section id="p-explore" aria-labelledby="p-explore-h">
+      <h3 id="p-explore-h">Explore <span class="min">26 minutes</span></h3>
+      <p>Show <span class="nb">slide 5.</span> Pairs open the lab and do <span class="nb">task 1,</span> seven minutes. They press A and watch the press again, slowly. Then they <span class="nb">press B.</span></p><div class="say loud"><b>Ask</b><p>B gets as far as the interface. Who stops it?</p></div><div class="say"><b>Expect</b><p>Nobody. The interface knows that B is down, and this game never asks <span class="nb">for B.</span></p></div><div class="say"><b>Look for</b><p>Pairs who can’t find what a plate keeps. What stands on it and no longer on the next one up?</p></div><p>Show <span class="nb">slide 6.</span> In the part Swap pairs do <span class="nb">task 2,</span> eleven minutes. For each exchange they mark who has to be rewritten, then press Test it.</p><div class="say loud"><b>Ask</b><p>Why does the change stop after one plate?</p></div><div class="say"><b>Expect</b><p>The plate above gets one new line. After that it says the same as before, so the next one hears no difference.</p></div><p>Quick pairs turn on “The report describes itself” and exchange the report again. Nobody has to be rewritten, because the driver now reads in the controller’s own description where A stands.</p><p>Show <span class="nb">slide 7.</span> In the part Between pairs do <span class="nb">task 3,</span> eight minutes. A foot pedal has one button, and no interface has a name for it. A program in between counts it <span class="nb">as A.</span></p><div class="say loud"><b>Ask</b><p>What is the program to the pedal, and what is it to the game?</p></div><div class="say"><b>Expect</b><p>To the pedal it is a game, because it asks. To the game it is a controller, because reports come from it.</p></div><p>Steam Input and PadForge are programs of this kind for a Windows PC. HIDMaestro is a driver that lets a program such as PadForge hand in reports as a controller of its own.</p><figure><img src="media/between.svg" width="576" height="362" alt="Two piles of plates side by side. On the left, from the bottom up, a real foot pedal: switch, report, driver, interface, and on top a program that counts the pedal as A. From the program the light crosses to the report of the right pile and climbs to driver, interface and game. Under that report is no switch, a driver stands in for it. The ball jumps." loading="lazy"><figcaption>Nine plates and no game rewritten.</figcaption></figure><p>A real controller can press in the part Press, too. Three plates show it: the interface, the game with a measured time, and the report of a PlayStation or Switch controller in Chrome or Edge on a computer.</p>
+    </section>
+    <section id="p-explain" aria-labelledby="p-explain-h">
+      <h3 id="p-explain-h">Explain <span class="min">16 minutes</span></h3>
+      <p>Show <span class="nb">slide 8</span> and play the exchange with the five students. The new Report says “zero one”, and the Driver has no answer. Give the Driver the new card and run the row again.</p><div class="say loud"><b>Ask</b><p>Interface and Game, what was different for you?</p></div><div class="say"><b>Expect</b><p>Nothing. The Driver still says “button one”.</p></div><p>Show <span class="nb">slide 9.</span> Each plate makes one promise. In textbooks that is a specification, and the word interface stands for the promises of any layer. Here it names one plate. Read the words on <span class="nb">slide 10</span> with the class.</p><div class="say loud"><b>Ask</b><p>Which plates belong to the operating system, and what does it manage there?</p></div><div class="say"><b>Expect</b><p>Driver and interface. It keeps a driver for each kind of device, and it lets every program ask in the same words. A game manages only itself.</p></div><p>Show <span class="nb">slide 11</span> and do <span class="nb">task 4,</span> five minutes. Each plate is a procedure that calls the one below it.</p><div class="say loud"><b>Ask</b><p>What does <span class="nb">line 8</span> have to know about <span class="nb">line 2?</span></p></div><div class="say"><b>Expect</b><p>Nothing, not even that it exists. It knows a name, what to hand in, and what comes back.</p></div><p>Show <span class="nb">slide 12.</span> Layers have birthdays, too. In the part Years pairs go from 1977 to 2021, three minutes.</p><div class="say loud"><b>Ask</b><p>What did a game have to know about a button in 1977, in 1997 and in 2005?</p></div><div class="say"><b>Expect</b><p>In 1977 the address of the port, and which bit is which switch. In 1997 a number, and the player had to say which button jumps. In 2005 its name.</p></div><p>Then read section 1 of the <a href="https://www.w3.org/TR/2012/WD-gamepad-20120529/">first draft of the Gamepad API, May 29, 2012</a>, two minutes. Before it, a gamepad had to look like a mouse or a keyboard to reach a web page. The editors, Scott Graham and Ted Mielczarek, write that this “would lose information and require additional software”.</p><div class="say loud"><b>Ask</b><p>What gets lost when a stick pretends to be four keys?</p></div><div class="say"><b>Expect</b><p>How far it leans, and every direction between the eight.</p></div>
+    </section>
+    <section id="p-elaborate" aria-labelledby="p-elaborate-h">
+      <h3 id="p-elaborate-h">Elaborate <span class="min">13 minutes</span></h3>
+      <p>Show <span class="nb">slide 13.</span> In the part Time pairs do <span class="nb">task 5,</span> eight minutes. Looking at fixed times is called polling.</p><div class="say loud"><b>Ask</b><p>A press comes just after a look. How long does it wait? And just before one?</p></div><div class="say"><b>Expect</b><p>The whole time until the next look, or not at all. So a wait is a range, and its average is half of the longest wait.</p></div><figure><img src="media/waits.svg" width="600" height="314" alt="Three bars on a ruler in milliseconds. Each one adds up the longest waits at report, interface and game. As it is: 4 plus 4 plus 16.7 is 24.7. With the controller asked every 1 millisecond: 1 plus 4 plus 16.7 is 21.7. With 120 pictures a second: 4 plus 4 plus 8.3 is 16.3. Marks show the averages, which are half as long: 12.3, 10.8 and 8.2." loading="lazy"><figcaption>The longest waits, added up, and what a faster clock saves.</figcaption></figure><p>Go back to the second vote. The longest wait is the game’s own clock, and neither the cable nor the driver comes near it.</p><p>Other controllers have other clocks. A PlayStation 4 or Xbox 360 controller on a cable is also asked every <span class="nb">4 ms,</span> a Switch Pro Controller every <span class="nb">15 ms</span> (good sources). For newer Xbox controllers we found no source that we trust, and for a program in between no published figure.</p><div class="scroll wide" tabindex="0" role="region" aria-label="Table"><table style="--n:3"><thead><tr><th scope="col">Layer</th><th scope="col">What the press waits for</th><th scope="col">How sure</th></tr></thead><tbody><tr><td>Switch</td><td>Nothing. Its contact bounces for <span class="nb">1.6 ms</span> on the average, not counted here.</td><td>One published test. We don’t know which controllers wait for the end.</td></tr><tr><td>Report</td><td>The PC’s next question, 0 to <span class="nb">4 ms</span></td><td>Sure for a PlayStation 5 controller on a cable</td></tr><tr><td>Driver</td><td>Nothing that we know of, counted <span class="nb">as 0</span></td><td>We found no figure.</td></tr><tr><td>Interface</td><td>The browser’s next look, 0 to <span class="nb">4 ms</span></td><td>Sure for Chrome</td></tr><tr><td>Game</td><td>The next picture, 0 to <span class="nb">16.7 ms</span></td><td>Sure at 60 pictures a second</td></tr></tbody></table></div><p>Then fill two columns on the board with the class, five minutes: what do layers give a game, and what do they cost? <span class="nb">Slide 14</span> has three answers for each. Windows still answers the question of 2005, so an old game runs on. But XInput has no place for motion or a touchpad, so a game that asks only XInput never hears of them.</p>
+    </section>
+    <section id="p-evaluate" aria-labelledby="p-evaluate-h">
+      <h3 id="p-evaluate-h">Evaluate <span class="min">9 minutes</span></h3>
+      <p>Show <span class="nb">slide 15.</span> Students do <span class="nb">task 6</span> alone and hand in the sheet. The key has a full answer, a half answer and their points. For another day there is a quiz of ten minutes with two forms.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Leave out the part Years and show <span class="nb">slide 12</span> in its place. <span class="nb">Task 3</span> can be homework, on a phone too.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“If one layer changes, everything above it changes.” Ask what the plate two steps up hears now.</li><li>“The driver takes the time.” Ask which of the clocks ticks slowest.</li><li>“On the average a press waits <span class="nb">24.7 ms.”</span> Ask how long a press waits that comes just before a look.</li><li>“The interface is the same as the driver.” Ask which of the two has to be new for a new controller.</li><li>“The program in between changes the game.” Ask which line of the game is different.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English hear and say one word each in the row. Two starters help: “The ___ has to be rewritten, because ___.” and “Nobody notices, because the ___ still promises ___.”</p><p>Students with an IEP or a 504 plan can have two rows of <span class="nb">task 1</span> filled in, and type <span class="nb">task 6</span> or say it to you. The five can sit as well as stand, and the Game may say “jump” in place of raising a hand. Every plate of the lab says in words what the light shows. The keyboard alone is enough: A presses, R shows the press slowly, T tests, P presses in Between and Time. With reduced motion set, the light stands still. The Light button at the top gives dark type on a light ground, and a screen reader finds every plate as text.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <ul><li>Suppose the program in between looks every <span class="nb">1 ms,</span> and its own controller is asked every <span class="nb">4 ms.</span> What is the longest wait now? 24.7 + 1 + 4 = <span class="nb">29.7 ms.</span> The two numbers are made up.</li><li>How often does a press come near the 24.7? Let the lab press <span class="nb">100 times.</span> By the count of volumes only 4 presses in 100 take more than <span class="nb">20.7 ms,</span> because all three waits have to be long at once.</li><li>The picture still has to get to the screen. One picture more is <span class="nb">16.7 ms,</span> and the center of a television adds at least <span class="nb">8.3 ms.</span> Which plate would you add to the pile, and what does it promise?</li></ul>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 16-19, 60 minutes, about 32 of them on a screen. Counts as Computer science.</p>
+    <p class="ls-gets"><a href="H15-one-press-five-layers-home-guide.docx" download aria-label="Home guide, Word, 75 KB">Word<span>75 KB</span></a><a href="H15-one-press-five-layers-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>A game asks one short question, “Is A down?”, and gets the right answer from a game pad, a guitar or a foot pedal. You and your child find out who does the work in between, and what it costs.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer, tablet or phone. A game controller helps, but the lab has one on the screen.</li><li>Seven slips of paper, a pencil, a coin.</li><li>The student sheet, and the answer key for you.</li></ul>
+    </section>
+    <section id="h-five-cards" aria-labelledby="h-five-cards-h">
+      <h3 id="h-five-cards-h">Five cards <span class="min">10 minutes</span></h3>
+      <p>Write five slips and lay them face down in a row: “coin: say click”, “click: say two eight”, “two eight: say button one”, “button one: say A”, “A: say jump”. They are the switch, the report, the driver, the interface and the game.</p><ol><li>Lay the coin on the first slip. Your child turns over one slip after the other, reads only that one, and does what it says.</li><li>Now lay a new second slip there: “click: say zero one”.</li></ol><div class="say loud"><b>Ask</b><p>How many of the other slips have to be rewritten?</p></div><div class="say"><b>Expect</b><p>Many people say three or four. Write the guess down, then play it. Only the next slip has to be new, “zero one: say button one”.</p></div>
+    </section>
+    <section id="h-press-and-swap" aria-labelledby="h-press-and-swap-h">
+      <h3 id="h-press-and-swap-h">Press and swap <span class="min">20 minutes</span></h3>
+      <p>Open the lab. Your child presses A, watches the press again slowly, and does <span class="nb">task 1.</span> In the part Swap your child exchanges every layer, says each time who has to be rewritten, tests it, and does <span class="nb">task 2.</span></p><div class="say loud"><b>Ask</b><p>Why does the change stop after one plate?</p></div><div class="say"><b>Expect</b><p>The next plate gets a new line and says the same as before, so nobody after it hears a difference.</p></div><p>This is a good place for a break.</p>
+    </section>
+    <section id="h-something-in-between" aria-labelledby="h-something-in-between-h">
+      <h3 id="h-something-in-between-h">Something in between <span class="min">10 minutes</span></h3>
+      <p>In the part Between your child puts a program between a foot pedal and a game, and does <span class="nb">task 3.</span></p><p>For <span class="nb">task 4</span> cover all but the last two lines of the program with your hand. Ask what those two still need to know. They need the name <code>is_down</code>, and nothing under your hand.</p><figure><img src="media/between.svg" width="576" height="362" alt="Two piles of plates side by side. On the left, from the bottom up, a real foot pedal: switch, report, driver, interface, and on top a program that counts the pedal as A. From the program the light crosses to the report of the right pile and climbs to driver, interface and game. Under that report is no switch, a driver stands in for it. The ball jumps." loading="lazy"></figure>
+    </section>
+    <section id="h-where-the-time-goes" aria-labelledby="h-where-the-time-goes-h">
+      <h3 id="h-where-the-time-goes-h">Where the time goes <span class="min">12 minutes</span></h3>
+      <p>In the part Time a press waits for three clocks. Do <span class="nb">task 5</span> together.</p><div class="say loud"><b>Ask</b><p>The controller is asked every <span class="nb">4 ms.</span> How long can a press wait there?</p></div><div class="say"><b>Expect</b><p>Anything from 0 to <span class="nb">4 ms,</span> and 2 on the average. The game looks only every <span class="nb">16.7 ms,</span> so the longest wait is there.</p></div>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">8 minutes</span></h3>
+      <p>Your child does <span class="nb">task 6</span> alone and reads it to you. A full answer has a number, one exchange and one promise.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 13 to 15: Play the cards, do the parts Press and Swap, and do <span class="nb">tasks 1</span> <span class="nb">and 2.</span></li><li>After a course in programming: Make <span class="nb">task 4</span> a program that runs, with report as a list of ten numbers.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Explained how five layers carry a press from a switch to a game, predicted which ones change when one is exchanged, added waits as ranges, and defended layers in writing with a number. Keep the student sheet.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>AP® Computer Science Principles</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CS2023 (ACM, IEEE-CS, AAAI)</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>New York</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=19"><span class="nb">3A-CS-01</span></a></td><td role="cell">Explain how everyday devices hide the way they work inside</td><td role="cell">Part</td><td role="cell">In task 1 students write what each layer between a game controller and a game keeps to itself. In task 6 they name a change that stops only a game without layers.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=19"><span class="nb">3A-CS-02</span></a></td><td role="cell">Compare the layers of program, system software and hardware, and how they work together</td><td role="cell">Full</td><td role="cell">In task 1 students write what each of five layers hands on and hides, and whether it belongs to the controller, the operating system or the game. In task 2 they say which layers a change reaches.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="1">
+      <h3 id="g2">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=82"><span class="nb">HS-SYS-HW-29</span></a></td><td role="cell">Tell an operating system from other software by what it manages</td><td role="cell">Part</td><td role="cell">In task 1 students mark which layers belong to the operating system. In the talk about it they say what the system manages there for every program, while a game manages only itself.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g3">AP® Computer Science Principles</h3>
+<p class="fine">Effective Fall 2023, in force for 2026-27</p>      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">AAP-3.B</span></a></td><td role="cell">Say how procedures keep a large program easy to manage</td><td role="cell">Part</td><td role="cell">In task 4 students name the one line that changes for a new controller, count how many of 300 games change, and write what a game has to know about the procedure is_down and what it may leave out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">CS2023 (ACM, IEEE-CS, AAAI)</h3>
+<p class="fine">2023, body of knowledge</p>      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">AR-IO</span></a></td><td role="cell">How a computer talks to its devices</td><td role="cell">Part</td><td role="cell">Students trace a press from a switch to a program (task 1) and add up what asking at fixed times costs at each step (task 5). They leave out interrupts and buses.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf#page=103"><span class="nb">9-12.CS.1</span></a></td><td role="cell">Describe how the inner workings of a system are hidden to make it easier to use</td><td role="cell">Part</td><td role="cell">In task 1 students write what each layer between a controller and a game keeps to itself. In task 3 they find that a player with a foot pedal needs no change in the game.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf#page=104"><span class="nb">9-12.CS.2</span></a></td><td role="cell">Compare the layers of program, system software and hardware, and how they work together</td><td role="cell">Full</td><td role="cell">In task 1 students write what each of five layers hands on and hides, and whether it belongs to the controller, the operating system or the game. In task 2 they say which layers a change reaches.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">New York: Computer Science and Digital Fluency</h3>
+<p class="fine">December 2020, full implementation since September 2024</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf#page=29"><span class="nb">9-12.NSD.2</span></a></td><td role="cell">Explain how program, system software and hardware work together</td><td role="cell">Full</td><td role="cell">In task 1 students write what hardware, system and game each do with one press and what they hand on. In task 6 they explain what the interface in between promises a game.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>What counts as A on a guitar, a drum kit and a dance mat: <a href="https://learn.microsoft.com/en-us/windows/win32/xinput/xinput-and-controller-subtypes">Microsoft, XInput and controller subtypes</a>.</li><li>1977: <a href="https://www.qotile.net/minidig/docs/stella.pdf">Steve Wright, Stella Programmer’s Guide</a>. 1981: <a href="https://www.minuszerodegrees.net/oa/OA%20-%20IBM%20Game%20Control%20Adapter.pdf">IBM, Game Control Adapter</a>. April 1992: <a href="https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/microsoft/windows_3.1/Microsoft_Windows_3.1_SDK_1992/PC30253-0492_Multimedia_Programmers_Guide_199204.pdf">Microsoft, Windows 3.1 Multimedia Programmer’s Guide, <span class="nb">page 6-9</span></a>.</li><li>January 30, 1996, a device describes itself: <a href="https://www.usb.org/sites/default/files/hid1_11.pdf">USB-IF, HID 1.11</a>, list of versions. August 4, 1997: <a href="https://news.microsoft.com/source/1997/08/04/microsoft-ships-directx-5-0/">Microsoft, <span class="nb">DirectX 5</span></a>.</li><li>October 2005: <a href="https://news.microsoft.com/source/2005/10/19/microsoft-announces-companys-first-cross-platform-gaming-controller/">Microsoft, controller for Windows</a>. What XInput names and what it leaves out: <a href="https://learn.microsoft.com/en-us/windows/win32/api/xinput/ns-xinput-xinput_gamepad">Microsoft, XINPUT_GAMEPAD</a>. It is still there: <a href="https://learn.microsoft.com/en-us/windows/win32/xinput/xinput-versions">Microsoft, XInput versions</a>.</li><li>June 2021, one source for the date: <a href="https://github.com/microsoft/GDK/releases/tag/June_2021">Microsoft, game kit</a>.</li><li><span class="nb">4 ms:</span> <a href="https://gist.github.com/dogtopus/894da226d73afb3bdd195df41b3a26aa">the PlayStation 5 controller’s own description</a>, <a href="https://gist.github.com/DJm00n/a6bbcb810879daa9354dee4a02a6b34e">the Xbox 360 controller’s</a>, <a href="https://wiki.libsdl.org/SDL3/SDL_HINT_JOYSTICK_HIDAPI_PS4_REPORT_INTERVAL">SDL on the PlayStation 4 controller</a>, <a href="https://chromium.googlesource.com/chromium/src/+/main/device/gamepad/">Chrome’s program</a>. <span class="nb">15 ms:</span> <a href="https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-nintendo.c">Linux driver of the Switch controllers</a>.</li><li><span class="nb">1.6 ms:</span> <a href="https://web.archive.org/web/20260816133253/https://www.ganssle.com/debouncing.htm">Jack Ganssle, A Guide to Debouncing</a>. He pressed 18 kinds of switches <span class="nb">300 times</span> each, and this is the average of 16 of them. Television: <a href="https://www.rtings.com/tv/tests/inputs/input-lag">RTINGS, input lag</a>.</li><li>Programs and drivers in between: <a href="https://partner.steamgames.com/doc/features/steam_controller">Steam Input</a>, <a href="https://github.com/hifihedgehog/PadForge">PadForge</a>, <a href="https://github.com/hifihedgehog/HIDMaestro">HIDMaestro</a>. Older drivers of this kind are <a href="https://sourceforge.net/projects/vjoystick/">vJoy</a> (2010) and <a href="https://github.com/nefarius/ViGEmBus">ViGEmBus</a> (2017).</li><li>Ours: the code on the plates, the report of the lab with A in byte 5, the foot pedal, and the driver counted <span class="nb">as 0.</span></li></ul>
+    <div class="ls-notes"><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>Xbox and Windows are trademarks of Microsoft.</p><p>PlayStation is a trademark of Sony Interactive Entertainment.</p><p>Nintendo Switch is a trademark of Nintendo.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 268" width="860" height="268" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>One processor over 16 milliseconds, with four other programs that take turns of 4 milliseconds. An ordinary program is due at 5 milliseconds, in the middle of B's turn. It waits for 3 milliseconds, until B's turn is over, and runs at 8. A program with real-time priority, due at the same time, interrupts B and runs at once.</title>
+<rect x="11" y="38" width="208" height="44" rx="6" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="221" y="38" width="208" height="44" rx="6" fill="#263142" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="431" y="38" width="208" height="44" rx="6" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="641" y="38" width="208" height="44" rx="6" fill="#263142" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="426" y="32" width="9" height="56" rx="3" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
+<line x1="272.5" y1="34" x2="272.5" y2="112" stroke="#7cc7ea" stroke-width="3" stroke-linecap="round"/>
+<line x1="275.5" y1="102" x2="417.76" y2="102" stroke="#eef2f7" stroke-width="3" stroke-linecap="butt"/>
+<path d="M428 102L416.31 96.78L416.31 107.22Z" fill="#eef2f7" stroke="none"/>
+<rect x="11" y="178" width="208" height="44" rx="6" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="221" y="178" width="208" height="44" rx="6" fill="#263142" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="431" y="178" width="208" height="44" rx="6" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="641" y="178" width="208" height="44" rx="6" fill="#263142" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="272.5" y="172" width="9" height="56" rx="3" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
+<line x1="272.5" y1="174" x2="272.5" y2="252" stroke="#7cc7ea" stroke-width="3" stroke-linecap="round"/>
+<text x="10" y="25.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">An ordinary program</text>
+<text x="10" y="25.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">An ordinary program</text>
+<text x="115" y="67.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#a9b4c4">A</text>
+<text x="377.5" y="67.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#a9b4c4">B</text>
+<text x="535" y="67.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#a9b4c4">C</text>
+<text x="745" y="67.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#a9b4c4">D</text>
+<text x="264.5" y="109.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">due</text>
+<text x="264.5" y="109.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">due</text>
+<text x="351.25" y="127.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">waits 3 ms</text>
+<text x="351.25" y="127.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">waits 3 ms</text>
+<text x="440" y="109.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">runs</text>
+<text x="440" y="109.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">runs</text>
+<text x="10" y="165.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">A program with real-time priority</text>
+<text x="10" y="165.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">A program with real-time priority</text>
+<text x="115" y="207.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#a9b4c4">A</text>
+<text x="377.5" y="207.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#a9b4c4">B</text>
+<text x="535" y="207.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#a9b4c4">C</text>
+<text x="745" y="207.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#a9b4c4">D</text>
+<text x="264.5" y="249.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">due</text>
+<text x="264.5" y="249.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">due</text>
+<text x="286.5" y="249.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">runs at once, and B goes on after it</text>
+<text x="286.5" y="249.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">runs at once, and B goes on after it</text>
+</svg>

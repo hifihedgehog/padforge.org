@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" width="460" height="380" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A motor seen from the end of its shaft. A half disc of metal sits on one side of the shaft and points up and to the right. A dot marks its center of mass, at the distance r from the shaft, and a dashed circle shows the path of that dot. An arrow from the shaft through the dot is the force on the case.</title>
+<path d="M20.00 208.00a152 152 0 1 0 304 0a152 152 0 1 0 -304 0Z" fill="#121925" stroke="#5b687c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M90.73 103.98A132 132 0 0 1 253.27 312.02Z" fill="#40200f" stroke="#a9b4c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M115.98 208.00a56.02253996834716 56.02253996834716 0 1 0 112.04507993669432 0a56.02253996834716 56.02253996834716 0 1 0 -112.04507993669432 0Z" fill="none" stroke="#7cc7ea" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<line x1="216.15" y1="173.51" x2="338" y2="236" stroke="#a9b4c4" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="110" y1="211" x2="172" y2="208" stroke="#a9b4c4" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="172" y1="208" x2="316.62" y2="95.01" stroke="#ff6b2c" stroke-width="6" stroke-linecap="butt"/>
+<path d="M329.6 84.87L309.61 89.83L319.95 103.07Z" fill="#ff6b2c" stroke="none"/>
+<circle cx="172" cy="208" r="11" fill="#eef2f7" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="216.15" cy="173.51" r="9" fill="#0a0e15"/>
+<circle cx="216.15" cy="173.51" r="7" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2.5"/>
+<text x="181.07" y="181.85" text-anchor="middle" font-size="20" font-weight="700" font-style="italic" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">r</text>
+<text x="181.07" y="181.85" text-anchor="middle" font-size="20" font-weight="700" font-style="italic" xml:space="preserve" fill="#eef2f7">r</text>
+<text x="341.6" y="67.97" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">force on the case</text>
+<text x="341.6" y="67.97" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">force on the case</text>
+<text x="343" y="243.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">center</text>
+<text x="343" y="243.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">center</text>
+<text x="343" y="267.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">of mass</text>
+<text x="343" y="267.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">of mass</text>
+<text x="104" y="219.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">shaft</text>
+<text x="104" y="219.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">shaft</text>
+</svg>

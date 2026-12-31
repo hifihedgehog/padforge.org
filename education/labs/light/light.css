@@ -94,4 +94,5 @@
     .room.checked { height: 600px; max-height: none; } .room.checked .halves { bottom: calc(100% - 150px); } .between { inset: 150px 0 0; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); } .between dl { padding: 14px 18px 0; font-size: 16px; } .between .sum strong { font-size: 20px; }
 }
 @media (min-width: 1700px) { .room .lamp { font-size: 19px; min-height: 52px; padding: 0 20px 0 17px; } .between dl { font-size: 21px; } .half dl { font-size: 26px; } .room.signal { --strip: 168px; } .strip button { font-size: 18px; } .strip button small { font-size: 16.5px; } }
+@media (max-width: 400px) { .strip button { font-size: 12px; letter-spacing: -.02em; } .strip button span { left: 0; } }
 @media (prefers-contrast: more) { .room .lamp { box-shadow: inset 0 0 0 2px #fff; } }

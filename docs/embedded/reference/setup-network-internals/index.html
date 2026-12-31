@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=51184ca8cf">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -619,6 +619,8 @@
     
       
         
+      
+    
       
     
       
@@ -1193,6 +1195,64 @@
   
   <span class="md-ellipsis">
     Remote Link
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_6" >
+      
+        <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    At school
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="At school">
+        <label class="md-nav__title" for="__nav_3_6">
+          <span class="md-nav__icon md-icon"></span>
+          At school
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/classroom/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PadForge Embedded in a classroom
   </span>
 
       </a>
@@ -4564,7 +4624,6 @@
 <h3 id="options-and-logs">Options and logs<a class="headerlink" href="#options-and-logs" title="Permanent link">¶</a></h3>
 <p>The helper is <code>tools/<wbr/>box-install/<wbr/>setup_<wbr/>helper.py</code>, installed as <code>/usr/<wbr/>lib/<wbr/>padforge-embedded/<wbr/>setup-helper</code>. <code>--retry</code> and <code>--lost</code> change the three and the two minutes, in seconds. <code>--open-now</code> opens the setup network at once, even while the Pi is on a Wi-Fi network. With a network cable it closes again at the next look. <code>--socket</code>, <code>--settings</code> and <code>--state-dir</code> move its files.</p>
 <p><code>sudo journalctl -u padforge-embedded-setup</code> shows each change of state, each join and each restart it asked for. <code>test_setup_helper.py</code> beside it tests the helper with a stand-in for NetworkManager. <code>setup-network-test.py</code> runs the real helper with the real <code>nft</code> and <code>dnsmasq</code> in network namespaces, and knocks on the open and closed ports.</p>
-<hr/>
 <hr/>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>

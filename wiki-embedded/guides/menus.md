@@ -270,8 +270,6 @@ Every setting of a menu has a reset button at the end of its row. **Reset Menu G
 
 ---
 
----
-
 ## Related pages
 
 - [Macros](macros.md): what a cell can run, and more triggers for it.

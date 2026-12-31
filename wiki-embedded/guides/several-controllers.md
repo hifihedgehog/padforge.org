@@ -141,8 +141,6 @@ With too little power the Pi gets slower, loses a controller or starts again. [U
 
 ---
 
----
-
 ## Related pages
 
 - [Controller Slots](../features/controller-slots.md): add, reorder, copy and turn off virtual controllers.

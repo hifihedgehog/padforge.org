@@ -328,8 +328,6 @@ A keyboard, a mouse or a touchpad is never offered. Assign it on **Devices**.
 
 ---
 
----
-
 ## Related pages
 
 - [Several controllers on one cable](../guides/several-controllers.md): what fits together, and which preset makes room.

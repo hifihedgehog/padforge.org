@@ -46,6 +46,10 @@ The Xbox consoles and the PlayStation 4 and 5 check that a controller is license
 
 [PadForge on the PC](https://padforge.org/docs/start/installation/), if you do not mind installing it there. It needs no other hardware, it can draw over a game on the PC's own screen, and it loads a profile together with its game. Take the Pi if you want nothing installed on the computer that runs the game, or if you want to play your PC on a TV. More: [Coming from PadForge on Windows](guides/from-windows.md).
 
+### Can I use it at school?
+
+Yes, in class too, and the software costs nothing there. In the [Raspberry Pi lessons](https://padforge.org/embedded/education/), students build game controllers of their own, and nothing gets installed on the PC. That page has the parts with their prices and the answers for a school's IT team. More: [PadForge Embedded in a classroom](guides/classroom.md).
+
 ---
 
 ## Playing
@@ -112,7 +116,7 @@ It does for a display at a Raspberry Pi 5, 500 or 500+. These boards decode HEVC
 
 ### Can I play from outside my home?
 
-It is made for one home network. 
+It is made for one home network.
 
 ---
 
@@ -188,8 +192,6 @@ Export each of your profiles, **Default** among them. Your settings, the paired 
 
 ---
 
----
-
 ## Related pages
 
 - [Installation](start/installation.md): the parts and the card, step by step.
@@ -198,4 +200,4 @@ Export each of your profiles, **Default** among them. Your settings, the paired 
 
 ---
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.1.*

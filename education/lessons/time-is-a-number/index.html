@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Time Is a Number | PadForge Education</title>
+<meta name="description" content="A PC of 1981 could not measure a joystick. It counted, and the count became a place. A free lesson for grades 9-12: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/time-is-a-number/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/time-is-a-number/">
+<meta property="og:title" content="Time Is a Number">
+<meta property="og:description" content="A PC of 1981 could not measure a joystick. It counted, and the count became a place. A free lesson for grades 9-12: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/time-is-a-number/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An old joystick for a PC. Beside it a line of light climbs to a mark above a row of counting steps.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=7ec259d0">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Time Is a Number",
+ "description": "A PC of 1981 could not measure a joystick. It counted, and the count became a place.",
+ "url": "https://padforge.org/education/lessons/time-is-a-number/",
+ "image": "https://padforge.org/education/lessons/time-is-a-number/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 9-12",
+ "about": [
+  "Math",
+  "Computer science"
+ ],
+ "timeRequired": "PT50M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="An old joystick for a PC. Beside it a line of light climbs to a mark above a row of counting steps." fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a> <span aria-hidden="true">/</span> <a href="/education/history/">Look Back</a></p>
+    <h1 class="t-hero" id="ls-h">Time Is a Number</h1>
+    <div class="ls-go">
+      <p class="t-lede">A PC of 1981 could not measure a joystick. It counted, and the count became a place.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/charge/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="H13-time-is-a-number.zip" data-files="H13-time-is-a-number-slides.pptx H13-time-is-a-number-slides.pdf H13-time-is-a-number-lesson-plan.docx H13-time-is-a-number-lesson-plan.pdf H13-time-is-a-number-student-sheet.docx H13-time-is-a-number-student-sheet.pdf H13-time-is-a-number-quiz.docx H13-time-is-a-number-quiz.pdf H13-time-is-a-number-answer-keys.docx H13-time-is-a-number-answer-keys.pdf H13-time-is-a-number-home-guide.docx H13-time-is-a-number-home-guide.pdf">Get everything<span class="ls-size">1.6 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>9-12</dd></div>
+    <div><dt>Subject</dt><dd>Math, Computer science</dd></div>
+    <div><dt>Time</dt><dd>50 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer, tablet or phone with a browser, and one calculator, for every two students</li><li>The student sheet, one for each student</li><li>A stopwatch for you</li><li>A game controller, if you have one. Its left stick leans the stick in the lab.</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Students count silently while the teacher’s hand is up, each at their own speed, and find one number that all of them can agree on. Then a lab shows how a PC of 1981 read a joystick in the same way. They find the line behind it, let a fast and a slow computer count the same stick, and teach a game what the counts mean.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="H13-time-is-a-number-slides.pptx" download aria-label="Slides, PowerPoint, 0.3 MB">PowerPoint<span>0.3 MB</span></a><a href="H13-time-is-a-number-slides.pdf" download aria-label="Slides, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="H13-time-is-a-number-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="H13-time-is-a-number-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="H13-time-is-a-number-student-sheet.docx" download aria-label="Student sheet, Word, 39 KB">Word<span>39 KB</span></a><a href="H13-time-is-a-number-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="H13-time-is-a-number-quiz.docx" download aria-label="Quiz, Word, 39 KB">Word<span>39 KB</span></a><a href="H13-time-is-a-number-quiz.pdf" download aria-label="Quiz, PDF, 83 KB">PDF<span>83 KB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="H13-time-is-a-number-answer-keys.docx" download aria-label="Answer keys, Word, 59 KB">Word<span>59 KB</span></a><a href="H13-time-is-a-number-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="H13-time-is-a-number-home-guide.docx" download aria-label="Home guide, Word, 52 KB">Word<span>52 KB</span></a><a href="H13-time-is-a-number-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="H13-time-is-a-number-student-sheet.docx" download aria-label="Student sheet, Word, 39 KB">Word<span>39 KB</span></a><a href="H13-time-is-a-number-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="H13-time-is-a-number-answer-keys.docx" download aria-label="Answer keys, Word, 59 KB">Word<span>59 KB</span></a><a href="H13-time-is-a-number-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="H13-time-is-a-number-quiz.docx" download aria-label="Quiz, Word, 39 KB">Word<span>39 KB</span></a><a href="H13-time-is-a-number-quiz.pdf" download aria-label="Quiz, PDF, 83 KB">PDF<span>83 KB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="H13-time-is-a-number-home.zip" data-files="H13-time-is-a-number-student-sheet.docx H13-time-is-a-number-student-sheet.pdf H13-time-is-a-number-quiz.docx H13-time-is-a-number-quiz.pdf H13-time-is-a-number-answer-keys.docx H13-time-is-a-number-answer-keys.pdf H13-time-is-a-number-home-guide.docx H13-time-is-a-number-home-guide.pdf" aria-label="Everything for home, ZIP, 0.6 MB">ZIP<span>0.6 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: Time Is a Number"><img src="media/slide-01.webp" width="560" height="315" alt="Time Is a Number An old joystick for a PC. Beside it a line of light climbs to a mark above a row of counting steps. A PC of 1981 could not measure a joystick. It counted, and the count became a place." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: How can a computer read what it can’t measure?"><img src="media/slide-02.webp" width="560" height="315" alt="How can a computer read what it can’t measure? A joystick for a PC of the 1980s, with two buttons, two ribbed wheels and a tall handle. Inside are two resistors, two buttons, and no chip. Its cable leads to a PC of 1981, which can count and can’t measure. The stick has no chip. The PC has nothing that measures. But it can count." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: Be the computer"><img src="media/slide-03.webp" width="560" height="315" alt="Be the computer “Go!” The hand goes up. Count silently, at your own steady speed. “Stop!” Write your count. That was the short time. The same again for the long time. Keep your speed. Once more, for a time that nobody tells you. Task 1: work out your share." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: Different counts, nearly the same share"><img src="media/slide-04.webp" width="560" height="315" alt="Different counts, nearly the same share Three people counted a short, a long and an unknown time. Ava counted 9, 29 and 21, and the share is 0.60. Ben counted 16, 46 and 35, and the share is 0.63. Cal counted 5, 14 and 10, and the share is 0.56. On a line from the short to the long time, all three dots stand near 0.6. Three people counted the same three times, each at their own speed." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: What does the clock say?"><img src="media/slide-05.webp" width="560" height="315" alt="What does the clock say? Lean the stick all the way left. Say a time, then press Read. Read at 25, 50, 75 and 100 kΩ, and fill the table in task 2. Find the rule. Then turn on Show the line and check it. Which place belongs to 684.2 µs? Work it out, then test it. QR code that opens padforge.org/education/labs/charge. padforge.org/education. /labs/charge." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: Two computers, one stick"><img src="media/slide-06.webp" width="560" height="315" alt="Two computers, one stick Say first: what will the plane on the fast computer do? Save the counts at 0, 50 and 100 kΩ. Lean slowly from left to right. Watch . both planes. Tasks 3 and 4: what happens, and why? QR code that opens padforge.org/education/labs/charge/#do=loops. padforge.org/education. /labs/charge/#do=loops." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: Equal steps of resistance, equal steps of time"><img src="media/slide-07.webp" width="560" height="315" alt="Equal steps of resistance, equal steps of time Five curves climb from empty to a mark. With 0 kilohms the capacitor is at the mark after 24.2 microseconds, with 25 kilohms after 299.2, with 50 after 574.2, with 75 after 849.2 and with 100 after 1,124.2. Each step adds 275 microseconds. Time = 24.2 + 11 × R, with R in kilohms and the time in microseconds." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: Words for today"><img src="media/slide-08.webp" width="560" height="315" alt="Words for today resistance. How strongly a part holds back the electric current. Its unit is the ohm. capacitor. A part that stores electric charge. A weaker current fills it more slowly. loop. Lines of a program that run again and again. One run through is a round. calibrate. Save the counts of known places, so that later counts get a meaning." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: The same rule on IBM’s sheets"><img src="media/slide-09.webp" width="560" height="315" alt="The same rule on IBM’s sheets A circuit and a rule after pages 5 and 9 of IBM’s sheets. 5 volts lead through the stick’s resistor of 0 to 100 kilohms and through a fixed resistor of 2.2 kilohms on the card to a capacitor of 0.01 microfarads and a timer. Under it the rule: time is 24.2 microseconds plus 0.011 times r. The 24.2 comes from the card, the 0.011 times r from the stick. “with a duration proportional to the resistive load” (IBM). Is that exact?" loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: The program counts until the card says stop"><img src="media/slide-10.webp" width="560" height="315" alt="The program counts until the card says stop tell the card to start its timers. count = 0. while the timer of the stick runs.     count = count + 1. place = 255 x (count - least) / (most - least). The count depends on the stick, and on the time of one round." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: A round takes 4 µs, a reading 574.2 µs. What is the count?"><img src="media/slide-11.webp" width="560" height="315" alt="A round takes 4 µs, a reading 574.2 µs. What is the count? 57. 143. 144. 2,297." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: A round takes 4 µs, a reading 574.2 µs. What is the count?"><img src="media/slide-12.webp" width="560" height="315" alt="A round takes 4 µs, a reading 574.2 µs. What is the count? 57. 143  ✓. 144. 2,297. 574.2 ÷ 4 = 143.55, and only a finished round counts." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Teach the game"><img src="media/slide-13.webp" width="560" height="315" alt="Teach the game Press Left corner and save the least. Press Right corner and save the most. Let go. The plane should be at 128. Where is it? Save the middle too, and choose Two lines. Choose the fast computer. What happens? Save three new counts. Do task 5. QR code that opens padforge.org/education/labs/charge/#do=calibrate. padforge.org/education. /labs/charge/. #do=calibrate." loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: Find one place out of 256"><img src="media/slide-14.webp" width="560" height="315" alt="Find one place out of 256 One of you thinks of a number from 0 to 255. The other one asks: is it at this number or higher? Count the questions. In the lab, let the console ask. What is left after each answer? Do task 6. QR code that opens padforge.org/education/labs/charge/#do=guess. padforge.org/education. /labs/charge/#do=guess." loading="lazy"></a></li>
+    <li><a href="slides/15.webp" data-slide aria-label="Open slide 15: Before you go"><img src="media/slide-15.webp" width="560" height="315" alt="Before you go A round takes 4 µs. The corners count 6 and 281. Now it counts 116. Which place from 0 to 255 is that?" loading="lazy"></a></li>
+    <li><a href="slides/16.webp" data-slide aria-label="Open slide 16: Credits"><img src="media/slide-16.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/education. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: The rule, the resistors of 0 to 100 kilohms in the stick, the 2.2 kilohms and 0.01 microfarads on the card (drawing on page 9): IBM, Game Control Adapter. The site belongs to a collector of IBM’s papers. The sheets don’t say why the number is 0.011. August 12, 1981: IBM. The counting loop, what the count depends on, and the three counts to save: Randall Hyde, The Art of Assembly Language, chapter 24. The two wheels of the joystick on slide 2, which follows photographs of one from about 1988: US patent 4,857,881, filed July 8, 1988. The console that compares: Vectrex service manual, page 9. The game “higher or lower” is our picture of what the manual calls successive approximation. How evenly people count: in a test with four adults each single count was off by 10 to 14 percent. J. H. Wearden, 1991, Learning and Motivation 22. Ours: the loops of 10, 2 and 4 microseconds, the stick that rests at 60 kΩ, and the counts of Ava, Ben and Cal. The spread of the shares comes from 28,000 people played by a computer. They count one to three times a second, each count is 12 percent off, the speed changes by 5 percent from round to round, and Go and Stop are caught within a tenth of a second." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="H13" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-engage">Engage<span>8 min</span></a></li>
+      <li><a href="#p-explore">Explore<span>13 min</span></a></li>
+      <li><a href="#p-explain">Explain<span>9 min</span></a></li>
+      <li><a href="#p-elaborate">Elaborate<span>13 min</span></a></li>
+      <li><a href="#p-evaluate">Evaluate<span>5 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Write the time of a reading as a linear function of the resistance, and say what its two numbers mean.</li><li>Find what a loop counts in a given time, and explain why a faster computer counts more for the same stick.</li><li>Turn a count into a place from 0 to 255 with calibration, on one line or on two.</li><li>Find a number from 0 to 255 with eight questions, and say why eight are enough.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Practice hand signs of 5, 15 and <span class="nb">11 seconds.</span> Don’t tell the class the times.</li><li>Draw a line from 0 to 1 on the board, with a mark at every tenth.</li><li>Open the lab, press 0 and then Read, and see <span class="nb">24.2 µs.</span></li><li>Open IBM’s sheets at <span class="nb">page 5,</span> or print that page. The link stands under Explain.</li><li>Print the student sheet, front and back.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>resistance</dt><dd>How strongly a part holds back the electric current. Its unit is the ohm.</dd></div><div><dt>capacitor</dt><dd>A part that stores electric charge. A weaker current fills it more slowly.</dd></div><div><dt>loop</dt><dd>Lines of a program that run again and again. One run through is a round.</dd></div><div><dt>calibrate</dt><dd>Save the counts of known places, so that later counts get a meaning.</dd></div><div><dt>microsecond</dt><dd>A millionth of a second, written µs.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>The PC that IBM announced in August 1981 had no part that measures how far a joystick leans. In the stick a contact slides along a resistor. The farther you lean, the more resistance stands in the way of the current. That current fills a capacitor, a small store for charge, on a card in the PC. More resistance means less current, so the capacitor takes longer to reach its mark. The card tells the program one thing: not yet, or full.</p><p>So the program counts. It goes around in a loop, adds 1 each time, and stops when the capacitor is full. Far to the right means a long time and a large count. IBM’s sheets give the time as a line: 24.2 microseconds, and 11 more for every kilohm.</p><figure><img src="media/rulers.svg" width="600" height="226" alt="A bar for 574.2 microseconds, and under it two rulers of the same length. The slow computer&#x27;s ruler has a mark for every 10 microseconds and reads 57. The fast computer&#x27;s ruler has a mark for every 2 microseconds and reads 287." loading="lazy"><figcaption>One stick, one time, two computers. A loop of 10 microseconds counts 57, a loop of 2 counts 287.</figcaption></figure><p>The time belongs to the stick. The count belongs to the stick and to the computer. A faster computer gets around more often in the same time, as a ruler with finer marks gives a larger number for the same table. So a careful game asked its player to push the stick into the corners and to let go. With the counts of known places it could turn every later count into a place, for example from 0 to 255. That is calibration, and the computer’s speed drops out of it.</p><p>Students meet this before they see a computer. They count at their own speed, their counts disagree, and one small formula makes them agree.</p>
+    </section>
+    <section id="p-engage" aria-labelledby="p-engage-h">
+      <h3 id="p-engage-h">Engage <span class="min">8 minutes</span></h3>
+      <p>Leave <span class="nb">slide 1</span> up while students come in. Then show <span class="nb">slide 2.</span></p><div class="say loud"><b>Say</b><p>This is a joystick for a PC of the 1980s. IBM’s drawing shows resistors and buttons in it, and no chip. The PC has nothing inside that could measure the stick. But it can count.</p></div><div class="say loud"><b>Ask</b><p>How could a computer that can count find out how far you lean?</p></div><div class="say"><b>Expect</b><p>Many say that the stick sends a number. Ask who makes that number, because the stick has no chip. Write two ideas on the board and leave them there.</p></div><p>Show <span class="nb">slide 3.</span> The class is the computer now. Say “Go!” and raise your hand. Everybody counts silently, at a steady speed of their own. Say “Stop!” and lower your hand. Everybody writes the count. Do it three times and keep the stopwatch hidden.</p><ol><li>The short time, <span class="nb">5 seconds.</span></li><li>The long time, <span class="nb">15 seconds.</span></li><li>The unknown time, <span class="nb">11 seconds.</span> Don’t say how long it was.</li></ol><p>Let five students read out their third count.</p><div class="say loud"><b>Ask</b><p>Your counts are far apart. Is there one number that all of you can still agree on?</p></div><div class="say"><b>Expect</b><p>Most say no. Count the hands for yes and for no, and write both on the board. The third counts run from about 12 to 32 when people count one to three times a second.</p></div><p>Students work out their share in <span class="nb">task 1</span> and put a cross for it on the line on the board. Then show <span class="nb">slide 4.</span></p><p><strong>What spread to expect.</strong> The true share is <span class="nb">(11 − 5)</span> ÷ <span class="nb">(15 − 5)</span> = 0.6. Nobody counts evenly, so the crosses form a heap around it. Four of five shares lie between 0.50 and 0.70. In a class of 28 about two are more than 0.15 away. The middle one of all 28 shares is the best answer: in 19 of 20 classes it lies between 0.56 and 0.64. Half a second too much on your stopwatch in the third round moves the whole heap by 0.05.</p>
+    </section>
+    <section id="p-explore" aria-labelledby="p-explore-h">
+      <h3 id="p-explore-h">Explore <span class="min">13 minutes</span></h3>
+      <p>Show <span class="nb">slide 5.</span> Pairs open the lab and do <span class="nb">task 2,</span> seven minutes. Before anybody presses Read, each student says which time belongs to 0 kΩ.</p><div class="say loud"><b>Ask</b><p>At the left end the stick’s resistance is 0. Why isn’t the <span class="nb">time 0?</span></p></div><div class="say"><b>Expect</b><p>Most guessed 0, and the lab says <span class="nb">24.2 µs.</span> A second resistor is always in the way, on the card. The switch “The card’s own resistor” takes it out, and then the line starts <span class="nb">at 0.</span></p></div><div class="say"><b>Look for</b><p>Pairs who write 275 into the rule. That is the step for 25 kΩ. Ask what one kilohm adds.</p></div><p>Show <span class="nb">slide 6.</span> Pairs go to the part Loops and do <span class="nb">tasks 3</span> and 4, six minutes. A small plane shows where a game believes the stick to be.</p><div class="say loud"><b>Ask</b><p>This game was written on the slow computer. What will its plane do on the fast one, when nobody touches the stick?</p></div><div class="say"><b>Expect</b><p>“It flies faster.” Let them look. The plane sits at the right edge, because 287 is larger than any count the game knows.</p></div><p>A pair with a real controller can lean its left stick. The A button saves.</p>
+    </section>
+    <section id="p-explain" aria-labelledby="p-explain-h">
+      <h3 id="p-explain-h">Explain <span class="min">9 minutes</span></h3>
+      <p>Show <span class="nb">slide 7.</span> The capacitor fills fast at first and then more slowly. More resistance stretches the whole curve in time, so the moment at the mark moves by the same step each time.</p><div class="say loud"><b>Ask</b><p>Which number in your rule is the slope, and which one is the start?</p></div><div class="say"><b>Expect</b><p><span class="nb">11 µs</span> for each kilohm is the slope. <span class="nb">24.2 µs</span> is the start, the time at 0 kΩ.</p></div><p>Read the words on <span class="nb">slide 8</span> with the class. Then show <span class="nb">slide 9</span> and open <a href="https://www.minuszerodegrees.net/oa/OA%20-%20IBM%20Game%20Control%20Adapter.pdf">IBM’s sheets on the card</a> for three minutes. Look at <span class="nb">page 5,</span> the ninth page of the file, and find the line that begins with “Time”. IBM writes r in ohms, so the slope is 0.011.</p><div class="say loud"><b>Ask</b><p>IBM says that the time is “proportional to the resistive load”. Test it with your table. Does twice the resistance take twice the time?</p></div><div class="say"><b>Expect</b><p>1,124.2 ÷ 574.2 = 1.96, so not quite. The 24.2 is in the way. The sentence is a little too simple, and the line below it is exact.</p></div><p>Without the internet, <span class="nb">slide 9</span> is enough.</p><p>Show <span class="nb">slide 10.</span> Let a student read the loop aloud, and go back to the vote on the board.</p><div class="say loud"><b>Ask</b><p>What does this program know about time?</p></div><div class="say"><b>Expect</b><p>Nothing. It knows how often it went around, as you did.</p></div><p>Let s be the time of one round, a the short time, b the long one and t the unknown one. Every count is a time divided by s, and in the share the s cancels:</p><p>(t/s − a/s) ÷ (b/s − a/s) = <span class="nb">(t − a)</span> ÷ <span class="nb">(b − a)</span></p><p>Close with <span class="nb">slides 11</span> and 12. Students show one to four fingers.</p>
+    </section>
+    <section id="p-elaborate" aria-labelledby="p-elaborate-h">
+      <h3 id="p-elaborate-h">Elaborate <span class="min">13 minutes</span></h3>
+      <p>Show <span class="nb">slide 13.</span> Pairs go to the part Calibrate, eight minutes. This stick is old, and its spring lets it rest at 60 kΩ. They save both corners, let go, and the plane stands at 153 instead of 128. Then they save the middle as well, choose Two lines, and do <span class="nb">task 5.</span> The answer key has a picture of both ways.</p><div class="say loud"><b>Ask</b><p>Why is one line not enough?</p></div><div class="say"><b>Expect</b><p>It knows the corners and guesses the middle. Where a stick comes to rest has to be measured.</p></div><p>The joystick on <span class="nb">slide 2</span> has another way, two ribbed wheels. Each one turns the body of a resistor while the stick stands still, until the resting stick gives the count that the game expects.</p><p>Show <span class="nb">slide 14</span> for the last five minutes.</p><div class="say loud"><b>Ask</b><p>I think of a whole number from 0 to 255. How many yes-or-no questions do you need to be sure of it?</p></div><div class="say"><b>Expect</b><p>Guesses run from 20 to 255. Write some down. Then let pairs play, and let the console ask in the part Guess of the lab.</p></div><figure><img src="media/eight.svg" width="600" height="330" alt="The stick is at place 181. Eight questions find it. At 128 or higher? Yes. 192? No. 160? Yes. 176? Yes. 184? No. 180? Yes. 182? No. 181? Yes. The places that are left are halved each time: 128, 64, 32, 16, 8, 4, 2, 1." loading="lazy"><figcaption>The stick is at 181. Each answer halves what is left, and the eight answers are 181 in binary.</figcaption></figure><p>A console of 1982, the Vectrex, reads its small stick with this game. It makes a voltage of its own, and a circuit says whether the stick’s voltage is higher or lower. Eight questions are enough wherever the stick stands, while the PC counts longer the farther it leans. Students do <span class="nb">task 6.</span> Whoever knows binary numbers can read the eight answers as one number.</p>
+    </section>
+    <section id="p-evaluate" aria-labelledby="p-evaluate-h">
+      <h3 id="p-evaluate-h">Evaluate <span class="min">5 minutes</span></h3>
+      <p>Show <span class="nb">slide 15.</span> Students do <span class="nb">task 7</span> alone and hand in the sheet. The share is 110 ÷ 275 = 0.4, and the place is 102. For another day there is a quiz of ten minutes with two forms.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Give <span class="nb">task 6</span> as homework. It needs no lab. If the counting at the start took too long, leave out the fast computer in the part Calibrate.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“At 0 ohms the time is 0.” Ask what else the current has to pass, and let them switch off the card’s own resistor.</li><li>“Twice the resistance takes twice the time.” Let them divide 1,124.2 by 574.2.</li><li>“The fast computer makes the stick faster.” Ask which number stayed the same, the time or the count.</li><li>They divide 116 by 281 in <span class="nb">task 7</span> and get 0.41. Ask which place a count of 6 would get then. It should <span class="nb">be 0.</span></li><li>“One of 256 places takes 128 questions.” Ask how many places are left after the first answer, and after the second.</li><li>“So faster computers broke the old games.” Some games had the player save the corners first. Ask what those games knew.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English see the word before they need it: your raised hand is the timer, their count is the program. Give them two starters: “My count is larger than yours because ___.” and “The share is the same because ___.”</p><p>Students with an IEP or a 504 plan can work with the counts of Ava and Ben on the sheet instead of their own, say their answers, or leave out <span class="nb">task 4.</span> Say “Go!” and “Stop!” aloud and show your hand each time, so that nobody needs both eyes and ears. The lab makes no sound. The keyboard alone is enough for it: the arrow keys lean the stick, R reads, S saves. With reduced motion set on the device, a reading is there at once. The Light button at the top gives dark type on a light ground.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <ul><li>While it counts, the program can do nothing else. A game reads the stick <span class="nb">60 times</span> a second, and the player holds it in the right corner. How much of each second is lost? <span class="nb">60 × 1.1242 ms</span> = <span class="nb">67.5 ms,</span> or <span class="nb">6.7 percent.</span></li><li>What is one count worth? On the slow computer 10 ÷ 11 = 0.91 kΩ, on the fast one 2 ÷ 11 = 0.18 kΩ. The faster computer sees steps five times as fine.</li><li>Where does 24.2 come from? The resistor on the card has 2,200 ohms, and 0.011 × <span class="nb">2,200 = 24.2.</span> So IBM’s rule is also 0.011 × <span class="nb">(r + 2,200):</span> the time is proportional to all the resistance on the way.</li></ul>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 14-18, 45 minutes, about 22 of them on a screen. Counts as Math.</p>
+    <p class="ls-gets"><a href="H13-time-is-a-number-home-guide.docx" download aria-label="Home guide, Word, 52 KB">Word<span>52 KB</span></a><a href="H13-time-is-a-number-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>A PC of 1981 had to find out how far a joystick leans, and it had nothing to measure with. So it counted. You and your child do the same with a raised hand, and a lab shows how the count becomes a place.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer, tablet or phone. A game controller helps, but the lab has a stick on the screen.</li><li>A stopwatch and a calculator.</li><li>The student sheet and a pencil, and the answer key for you.</li></ul>
+    </section>
+    <section id="h-be-the-computer" aria-labelledby="h-be-the-computer-h">
+      <h3 id="h-be-the-computer-h">Be the computer <span class="min">10 minutes</span></h3>
+      <p>You hold the watch, your child counts. Say “Go!” and raise your hand, say “Stop!” and lower it. Your child counts silently and writes the count in <span class="nb">task 1.</span></p><ol><li>The short time is <span class="nb">5 seconds,</span> the long time 15, the unknown time 11. Keep that to yourself.</li><li>Do all three again, and your child counts much faster. Now you have a slow and a fast computer.</li><li>Your child works out both shares.</li></ol><div class="say loud"><b>Ask</b><p>Is there one number on which the slow and the fast computer agree?</p></div><div class="say"><b>Expect</b><p>The share, near 0.6. Nobody counts evenly, so anything from 0.45 to 0.75 is normal. The speed is in every count, and the division takes it out.</p></div>
+    </section>
+    <section id="h-the-lab" aria-labelledby="h-the-lab-h">
+      <h3 id="h-the-lab-h">The lab <span class="min">17 minutes</span></h3>
+      <p>Open the lab. Your child does <span class="nb">task 2</span> in its part Time, and <span class="nb">tasks 3</span> and 4 in its part Loops.</p><div class="say loud"><b>Ask</b><p>At 0 kΩ the stick is out of the way. Why isn’t the <span class="nb">time 0?</span></p></div><div class="say"><b>Expect</b><p>The card in the PC has a resistor of its own. It adds 24.2 microseconds to every reading.</p></div><figure><img src="media/rulers.svg" width="600" height="226" alt="A bar for 574.2 microseconds, and under it two rulers of the same length. The slow computer&#x27;s ruler has a mark for every 10 microseconds and reads 57. The fast computer&#x27;s ruler has a mark for every 2 microseconds and reads 287." loading="lazy"></figure><div class="say loud"><b>Ask</b><p>What did the fast computer change, the time or the count?</p></div><div class="say"><b>Expect</b><p>The count. The time belongs to the stick.</p></div><p>This is a good place for a break.</p>
+    </section>
+    <section id="h-teach-the-game" aria-labelledby="h-teach-the-game-h">
+      <h3 id="h-teach-the-game-h">Teach the game <span class="min">9 minutes</span></h3>
+      <p>In the part Calibrate your child saves the counts of Left corner and Right corner, then presses Let go. The plane should stand at 128 and stands at 153, because this old stick rests at 60 kΩ. With the middle saved and Two lines chosen, it flies straight. Then do <span class="nb">task 5.</span></p>
+    </section>
+    <section id="h-higher-or-lower" aria-labelledby="h-higher-or-lower-h">
+      <h3 id="h-higher-or-lower-h">Higher or lower <span class="min">6 minutes</span></h3>
+      <p>Think of a whole number from 0 to 255. Your child asks “Is it 128 or higher?” and so on. Eight questions are enough, because each answer halves what is left. Then do <span class="nb">task 6.</span></p>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">3 minutes</span></h3>
+      <p>Your child does <span class="nb">task 7</span> alone and explains it to you. The share is 0.4, and the place is 102.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 12 or 13: Count and compare the shares, find the five times in the lab, play higher or lower, and do <span class="nb">tasks 1</span> <span class="nb">and 6.</span></li><li>After Algebra 2: Do the three questions under Stretch in the lesson plan.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Wrote a linear function from measured pairs and explained its slope and start, worked out what loops of different speed count in the same time, and calibrated readings with one and two lines. Keep the student sheet.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>Virginia</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=70"><span class="nb">F-BF.A.1a</span></a></td><td role="cell">Turn a situation into a formula, a recursive rule or a list of steps to calculate</td><td role="cell">Part</td><td role="cell">Students write the rule that turns a stick’s resistance into the time of a reading (task 2), and fill in the two lines that turn a count into a place (task 5).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=70"><span class="nb">F-LE.A.1b</span></a></td><td role="cell">Spot when one quantity changes by the same amount for every equal step of another</td><td role="cell">Full</td><td role="cell">Students measure five times, find that every 25 kilohms add 275 microseconds, and see from it that time grows by the same amount for each kilohm (task 2).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=71"><span class="nb">F-LE.B.5</span></a></td><td role="cell">Say what the numbers in a linear or exponential function mean in the real situation</td><td role="cell">Part</td><td role="cell">Students say what the 11 and the 24.2 in their rule mean for a joystick: what each kilohm adds, and the time that is there at 0 (task 2).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=10">SEP Using Mathematics and Computational Thinking <span class="nb">(9-12)</span></a></td><td role="cell">Describe and solve a science or engineering problem with algebra and functions</td><td role="cell">Full</td><td role="cell">Students use a straight-line rule to find what two computers count for the same joystick, and algebra to turn those counts into places (tasks 2 to 5).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=21"><span class="nb">3A-DA-09</span></a></td><td role="cell">Change numbers, letters or pictures from one bit form to another</td><td role="cell">Part</td><td role="cell">Students turn eight yes-or-no answers into a place from 0 to 255 by adding up what each yes is worth (task 6).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=83"><span class="nb">HS-SYS-HW-30</span></a></td><td role="cell">Use a device on a real task and show what it can and cannot do</td><td role="cell">Part</td><td role="cell">Students show why one joystick gives other counts on a faster computer (tasks 3 and 4), and mend it with three saved counts (task 5).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">California: Common Core, mathematics</h3>
+<p class="fine">2010, modified January 2013, in force in 2026-27</p>      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf#page=137"><span class="nb">F-LE.5</span></a></td><td role="cell">Say what the numbers in a linear or exponential function mean in the real situation</td><td role="cell">Part</td><td role="cell">Students say what the slope and the first number of their line mean for a joystick on an old PC (task 2).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">Florida: B.E.S.T. Mathematics</h3>
+<p class="fine">Florida’s B.E.S.T. Standards for Mathematics, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/15566">MA.912.AR.2.2</a></td><td role="cell">Write the equation of a line from a graph, a description or a table</td><td role="cell">Part</td><td role="cell">Students write the line between resistance and time from their table of five readings (task 2).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">New York: Next Generation Mathematics</h3>
+<p class="fine">2017, updated June 2019, in force in 2026-27</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/nys-next-generation-mathematics-p-12-standards.pdf#page=122"><span class="nb">AI-F.LE.5</span></a></td><td role="cell">Say what the numbers in a linear or exponential function mean in the real situation</td><td role="cell">Part</td><td role="cell">Students say what the slope and the first number of their line mean for a joystick on an old PC (task 2).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">Texas: TEKS</h3>
+<p class="fine">2012 adoption, in effect for 2026-27. The state plans to adopt a revision in June 2028.</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf#page=2">§111.39(c)(2)(C)</a></td><td role="cell">Write the equation of a line from a table, a graph or a description</td><td role="cell">Part</td><td role="cell">Students write the line between resistance and time from their table of five readings (task 2).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g9">Virginia: Standards of Learning, Mathematics</h3>
+<p class="fine">2023, fully in force since 2024-25</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/standards-of-learning/2023-mathematics-sol">A.F.1</a></td><td role="cell">Compare linear functions and use them to describe real situations</td><td role="cell">Part</td><td role="cell">Students describe how long an old joystick takes to read with a linear function, and find an input from an output (task 2).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>The rule, the resistors of 0 to 100 kilohms in the stick, the 2.2 kilohms and 0.01 microfarads on the card (drawing on <span class="nb">page 9):</span> <a href="https://www.minuszerodegrees.net/oa/OA%20-%20IBM%20Game%20Control%20Adapter.pdf">IBM, Game Control Adapter</a>. The site belongs to a collector of IBM’s papers. The sheets don’t say why the number is 0.011.</li><li>August 12, 1981: <a href="https://www.ibm.com/history/personal-computer">IBM</a>.</li><li>The counting loop, what the count depends on, and the three counts to save: <a href="https://shrek.unideb.hu/~gjhalasz/assembly/masm/Chapter_24/CH24-1.html">Randall Hyde, The Art of Assembly Language, <span class="nb">chapter 24</span></a>.</li><li>The two wheels of the joystick on <span class="nb">slide 2,</span> which follows photographs of one from about 1988: <a href="https://patents.google.com/patent/US4857881A/en">US patent 4,857,881</a>, filed July 8, 1988.</li><li>The console that compares: <a href="https://archive.org/details/JL10122">Vectrex service manual, <span class="nb">page 9</span></a>. The game “higher or lower” is our picture of what the manual calls successive approximation.</li><li>How evenly people count: in a test with four adults each single count was off by 10 to <span class="nb">14 percent.</span> <a href="https://www.keele.ac.uk/media/keeleuniversity/facnatsci/schpsych/weardenpublications/wearden1991.pdf">J. H. Wearden, 1991, Learning and <span class="nb">Motivation 22</span></a>.</li><li>Ours: the loops of 10, 2 and 4 microseconds, the stick that rests at 60 kΩ, and the counts of Ava, Ben and Cal. The spread of the shares comes from 28,000 people played by a computer. They count one to three times a second, each count is <span class="nb">12 percent</span> off, the speed changes by <span class="nb">5 percent</span> from round to round, and Go and Stop are caught within a tenth of a second.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

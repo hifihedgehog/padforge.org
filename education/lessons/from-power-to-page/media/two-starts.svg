@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 344" width="860" height="344" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>The same board started twice. With Wi-Fi alone, the network wait is over after 17.6 seconds and the page answers at 21.4. With a cable that gives no address, the wait lasts until 70.9, and the page answers at 19.8. If PadForge had waited for the network, the page would have come at 29.8 and at 81.6 seconds.</title>
+<line x1="8" y1="8" x2="8" y2="296" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="105" y1="8" x2="105" y2="296" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="202" y1="8" x2="202" y2="296" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="299" y1="8" x2="299" y2="296" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="396" y1="8" x2="396" y2="296" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="493" y1="8" x2="493" y2="296" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="590" y1="8" x2="590" y2="296" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="687" y1="8" x2="687" y2="296" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="784" y1="8" x2="784" y2="296" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="8" y1="296" x2="784" y2="296" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="8" y1="296" x2="8" y2="304" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="105" y1="296" x2="105" y2="304" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="202" y1="296" x2="202" y2="304" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="299" y1="296" x2="299" y2="304" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="396" y1="296" x2="396" y2="304" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="493" y1="296" x2="493" y2="304" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="590" y1="296" x2="590" y2="304" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="687" y1="296" x2="687" y2="304" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="784" y1="296" x2="784" y2="304" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<rect x="98.24" y="6" width="116.34" height="32" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="116.77" y="48" width="60.95" height="32" rx="6" fill="#17303f" stroke="#7cc7ea" stroke-width="2.5"/>
+<rect x="179.72" y="92" width="116.34" height="32" rx="6" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5" stroke-dasharray="7 6"/>
+<rect x="97.27" y="152" width="101.79" height="32" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="113.86" y="194" width="580.87" height="32" rx="6" fill="#17303f" stroke="#7cc7ea" stroke-width="2.5"/>
+<rect x="696.73" y="238" width="101.79" height="32" rx="6" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5" stroke-dasharray="7 6"/>
+<text x="8" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="8" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="105" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">10</text>
+<text x="105" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">10</text>
+<text x="202" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">20</text>
+<text x="202" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">20</text>
+<text x="299" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">30</text>
+<text x="299" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">30</text>
+<text x="396" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">40</text>
+<text x="396" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">40</text>
+<text x="493" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">50</text>
+<text x="493" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">50</text>
+<text x="590" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">60</text>
+<text x="590" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">60</text>
+<text x="687" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">70</text>
+<text x="687" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">70</text>
+<text x="784" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">80</text>
+<text x="784" y="327.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">80</text>
+<text x="804" y="327.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">s</text>
+<text x="804" y="327.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">s</text>
+<text x="318.4" y="29.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Wi-Fi alone</text>
+<text x="318.4" y="29.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Wi-Fi alone</text>
+<text x="156.41" y="30.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">PadForge</text>
+<text x="223.58" y="30.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">21.4</text>
+<text x="223.58" y="30.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">21.4</text>
+<text x="147.24" y="72.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">wait</text>
+<text x="186.72" y="72.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">17.6</text>
+<text x="186.72" y="72.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">17.6</text>
+<text x="305.06" y="116.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">29.8  if PadForge had waited for the network</text>
+<text x="305.06" y="116.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">29.8  if PadForge had waited for the network</text>
+<text x="318.4" y="175.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Wi-Fi, and a cable that gave no address</text>
+<text x="318.4" y="175.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Wi-Fi, and a cable that gave no address</text>
+<text x="148.16" y="176.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">PadForge</text>
+<text x="208.06" y="176.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">19.8</text>
+<text x="208.06" y="176.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">19.8</text>
+<text x="404.29" y="218.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">network wait</text>
+<text x="703.73" y="218.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">70.9</text>
+<text x="703.73" y="218.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">70.9</text>
+<text x="687.73" y="262.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">if PadForge had waited for the network:  81.6</text>
+<text x="687.73" y="262.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">if PadForge had waited for the network:  81.6</text>
+</svg>

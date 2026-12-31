@@ -311,8 +311,6 @@ PadForge lights more than a thousand keyboards, mice, headsets, mousepads, monit
 
 ---
 
----
-
 ## Related pages
 
 - [Your First Controller](../start/first-controller.md): from a controller at the Pi to a game.

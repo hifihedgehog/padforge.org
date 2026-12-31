@@ -84,8 +84,6 @@ A virtual controller with one of the two DualShock 3 presets has ten [pressure r
 
 ---
 
----
-
 ## Related pages
 
 - [Devices](../features/devices.md): the controller's row, its live inputs and its settings.

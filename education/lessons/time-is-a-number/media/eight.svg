@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" width="600" height="330" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>The stick is at place 181. Eight questions find it. At 128 or higher? Yes. 192? No. 160? Yes. 176? Yes. 184? No. 180? Yes. 182? No. 181? Yes. The places that are left are halved each time: 128, 64, 32, 16, 8, 4, 2, 1.</title>
+<rect x="96" y="30" width="356" height="26" rx="4" fill="#121925" stroke="none"/>
+<rect x="96" y="30" width="356" height="26" rx="3" fill="#0a0e15" stroke="#5b687c" stroke-width="1.2"/>
+<rect x="274" y="30" width="178" height="26" rx="3" fill="#7cc7ea" stroke="none"/>
+<line x1="274" y1="26" x2="274" y2="60" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="butt"/>
+<rect x="480" y="29" width="28" height="28" rx="6" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2"/>
+<rect x="96" y="67" width="356" height="26" rx="4" fill="#121925" stroke="none"/>
+<rect x="274" y="67" width="178" height="26" rx="3" fill="#0a0e15" stroke="#5b687c" stroke-width="1.2"/>
+<rect x="274" y="67" width="89" height="26" rx="3" fill="#7cc7ea" stroke="none"/>
+<line x1="363" y1="63" x2="363" y2="97" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="butt"/>
+<rect x="480" y="66" width="28" height="28" rx="6" fill="#0a0e15" stroke="#7cc7ea" stroke-width="2"/>
+<rect x="96" y="104" width="356" height="26" rx="4" fill="#121925" stroke="none"/>
+<rect x="274" y="104" width="89" height="26" rx="3" fill="#0a0e15" stroke="#5b687c" stroke-width="1.2"/>
+<rect x="318.5" y="104" width="44.5" height="26" rx="3" fill="#7cc7ea" stroke="none"/>
+<line x1="318.5" y1="100" x2="318.5" y2="134" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="butt"/>
+<rect x="480" y="103" width="28" height="28" rx="6" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2"/>
+<rect x="96" y="141" width="356" height="26" rx="4" fill="#121925" stroke="none"/>
+<rect x="318.5" y="141" width="44.5" height="26" rx="3" fill="#0a0e15" stroke="#5b687c" stroke-width="1.2"/>
+<rect x="340.75" y="141" width="22.25" height="26" rx="3" fill="#7cc7ea" stroke="none"/>
+<line x1="340.75" y1="137" x2="340.75" y2="171" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="butt"/>
+<rect x="480" y="140" width="28" height="28" rx="6" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2"/>
+<rect x="96" y="178" width="356" height="26" rx="4" fill="#121925" stroke="none"/>
+<rect x="340.75" y="178" width="22.25" height="26" rx="3" fill="#0a0e15" stroke="#5b687c" stroke-width="1.2"/>
+<rect x="340.75" y="178" width="11.12" height="26" rx="3" fill="#7cc7ea" stroke="none"/>
+<line x1="351.88" y1="174" x2="351.88" y2="208" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="butt"/>
+<rect x="480" y="177" width="28" height="28" rx="6" fill="#0a0e15" stroke="#7cc7ea" stroke-width="2"/>
+<rect x="96" y="215" width="356" height="26" rx="4" fill="#121925" stroke="none"/>
+<rect x="340.75" y="215" width="11.12" height="26" rx="3" fill="#0a0e15" stroke="#5b687c" stroke-width="1.2"/>
+<rect x="346.31" y="215" width="5.56" height="26" rx="3" fill="#7cc7ea" stroke="none"/>
+<line x1="346.31" y1="211" x2="346.31" y2="245" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="butt"/>
+<rect x="480" y="214" width="28" height="28" rx="6" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2"/>
+<rect x="96" y="252" width="356" height="26" rx="4" fill="#121925" stroke="none"/>
+<rect x="346.31" y="252" width="5.56" height="26" rx="3" fill="#0a0e15" stroke="#5b687c" stroke-width="1.2"/>
+<rect x="346.31" y="252" width="3" height="26" rx="3" fill="#7cc7ea" stroke="none"/>
+<line x1="349.09" y1="248" x2="349.09" y2="282" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="butt"/>
+<rect x="480" y="251" width="28" height="28" rx="6" fill="#0a0e15" stroke="#7cc7ea" stroke-width="2"/>
+<rect x="96" y="289" width="356" height="26" rx="4" fill="#121925" stroke="none"/>
+<rect x="346.31" y="289" width="3" height="26" rx="3" fill="#0a0e15" stroke="#5b687c" stroke-width="1.2"/>
+<rect x="347.7" y="289" width="3" height="26" rx="3" fill="#7cc7ea" stroke="none"/>
+<line x1="347.7" y1="285" x2="347.7" y2="319" stroke="#ff6b2c" stroke-width="3.5" stroke-linecap="butt"/>
+<rect x="480" y="288" width="28" height="28" rx="6" fill="#7cc7ea" stroke="#7cc7ea" stroke-width="2"/>
+<text x="48" y="20.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#a9b4c4">or higher?</text>
+<text x="274" y="20.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#a9b4c4">places that are left</text>
+<text x="530" y="20.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#a9b4c4">answer</text>
+<text x="76" y="50.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">128</text>
+<text x="494" y="50.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#0a0e15">1</text>
+<text x="522" y="50.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">yes</text>
+<text x="76" y="87.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">192</text>
+<text x="494" y="87.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="522" y="87.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">no</text>
+<text x="76" y="124.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">160</text>
+<text x="494" y="124.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#0a0e15">1</text>
+<text x="522" y="124.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">yes</text>
+<text x="76" y="161.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">176</text>
+<text x="494" y="161.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#0a0e15">1</text>
+<text x="522" y="161.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">yes</text>
+<text x="76" y="198.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">184</text>
+<text x="494" y="198.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="522" y="198.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">no</text>
+<text x="76" y="235.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">180</text>
+<text x="494" y="235.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#0a0e15">1</text>
+<text x="522" y="235.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">yes</text>
+<text x="76" y="272.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">182</text>
+<text x="494" y="272.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="522" y="272.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">no</text>
+<text x="76" y="309.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">181</text>
+<text x="494" y="309.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#0a0e15">1</text>
+<text x="522" y="309.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">yes</text>
+</svg>

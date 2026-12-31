@@ -157,8 +157,6 @@ sudo cat /var/lib/padforge-embedded-update/last-install.log
 
 ---
 
----
-
 ## Related pages
 
 - [Settings](settings.md): the other cards of the page.

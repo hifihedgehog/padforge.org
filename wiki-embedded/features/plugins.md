@@ -95,8 +95,6 @@ PadForge says why:
 
 ---
 
----
-
 ## Related pages
 
 - [Problem Recorder](problem-recorder.md): make the recording that Replay plays.

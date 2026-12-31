@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 372" width="420" height="372" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Two drawings after FIG. 1a and FIG. 3 of U.S. patent 6,424,333. Above, a small round motor with a shaft. On the shaft sits a weight in the shape of a slice of pie, and an arrow shows that it turns. Below, the same motor under a finger, held by a strap.</title>
+<path d="M 90.8 56.0 L 133.6 13.2 C 144.1 5.8 159.3 9.5 168.1 22.4 C 175.9 34.4 175.4 45.4 170.4 51.4 L 127.6 94.6 Z" fill="#121925" stroke="#eef2f7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 83.0 73.9 C 82.0 60.1 92.2 50.9 104.1 53.7 C 117.9 56.4 129.0 70.2 129.0 84.0 C 129.0 95.1 121.6 101.5 110.6 101.5 C 95.8 99.7 83.9 87.7 83.0 73.9 Z" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="105.96" y1="76.68" x2="83.88" y2="97.84" stroke="#eef2f7" stroke-width="5" stroke-linecap="round"/>
+<path d="M 71.0 95.1 C 75.6 88.6 80.2 86.8 86.2 84.0 C 91.2 83.1 94.5 85.9 95.8 91.4 L 102.3 119.9 L 92.2 129.1 Z" fill="#40200f" stroke="#ff6b2c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 50.8 124.5 L 69.2 95.1 C 73.8 89.6 83.0 89.6 86.6 96.9 L 92.2 129.1 C 80.2 136.5 62.7 134.6 50.8 124.5 Z" fill="#40200f" stroke="#ff6b2c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72.9 105.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="47.08" y1="131.88" x2="22.24" y2="155.8" stroke="#a9b4c4" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 5"/>
+<path d="M 5.7 152.1 C 14.0 141.1 31.4 147.5 33.3 163.2 C 33.7 167.8 32.4 171.4 30.1 175.1" fill="none" stroke="#eef2f7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M20.4 172.36L36.96 170.52L28.68 185.24Z" fill="#eef2f7" stroke="#eef2f7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="134" y1="48" x2="200" y2="48" stroke="#eef2f7" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="134" cy="48" r="6" fill="#0a0e15"/>
+<circle cx="134" cy="48" r="4" fill="#eef2f7" stroke="#eef2f7" stroke-width="2.5"/>
+<line x1="82.96" y1="119.92" x2="200" y2="119.92" stroke="#ff6b2c" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="82.96" cy="119.92" r="6" fill="#0a0e15"/>
+<circle cx="82.96" cy="119.92" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="12" y1="192" x2="408" y2="192" stroke="#5b687c" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M 98.4 212.4 C 73.9 213.5 46.7 215.1 27.7 223.3 C 13.5 232.6 10.8 254.3 20.1 273.9 C 26.6 285.9 38.6 289.7 77.2 294.0" fill="none" stroke="#eef2f7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 27.7 223.3 C 50.0 240.7 60.3 242.9 91.6 229.6" fill="none" stroke="#eef2f7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 138.7 209.7 C 171.8 204.3 209.9 199.9 233.0 207.0" fill="none" stroke="#eef2f7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 117.4 294.8 C 144.6 289.7 169.1 284.2 195.0 273.9 C 199.0 270.1 199.6 264.6 199.3 259.5 M 195.0 273.9 C 212.6 280.4 231.7 279.9 251.5 277.7" fill="none" stroke="#eef2f7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 35.8 294.0 C 22.2 301.6 21.7 349.5 33.7 357.9 L 169.4 363.4 L 169.4 299.7 Z" fill="#121925" stroke="#eef2f7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M158.0 331.6a11.4 31.8 0 1 0 22.8 0a11.4 31.8 0 1 0 -22.8 0Z" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 98.4 212.4 C 109.3 203.7 128.3 202.6 138.7 209.7 C 122.3 252.7 113.1 301.6 116.6 358.2 C 107.1 365.8 86.4 365.8 76.6 357.1 C 72.3 307.1 79.4 252.7 98.4 212.4 Z" fill="#40200f" stroke="#ff6b2c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="209.92" y1="222.76" x2="288" y2="222.76" stroke="#eef2f7" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="209.92" cy="222.76" r="6" fill="#0a0e15"/>
+<circle cx="209.92" cy="222.76" r="4" fill="#eef2f7" stroke="#eef2f7" stroke-width="2.5"/>
+<line x1="107.1" y1="258.66" x2="288" y2="258.66" stroke="#ff6b2c" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="107.1" cy="258.66" r="6" fill="#0a0e15"/>
+<circle cx="107.1" cy="258.66" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="141.92" y1="335.64" x2="288" y2="335.64" stroke="#eef2f7" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="141.92" cy="335.64" r="6" fill="#0a0e15"/>
+<circle cx="141.92" cy="335.64" r="4" fill="#eef2f7" stroke="#eef2f7" stroke-width="2.5"/>
+<text x="206" y="55.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">a small motor</text>
+<text x="206" y="55.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">a small motor</text>
+<text x="206" y="127.02" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">a weight</text>
+<text x="206" y="127.02" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">a weight</text>
+<text x="206" y="153.02" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">off its center</text>
+<text x="206" y="153.02" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">off its center</text>
+<text x="294" y="229.86" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">a finger</text>
+<text x="294" y="229.86" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">a finger</text>
+<text x="294" y="265.76" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">a strap</text>
+<text x="294" y="265.76" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">a strap</text>
+<text x="294" y="342.74" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the motor</text>
+<text x="294" y="342.74" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">the motor</text>
+</svg>

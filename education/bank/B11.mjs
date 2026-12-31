@@ -17,7 +17,7 @@ const WAYS = [["left", -1, 0, "right"], ["right", 1, 0, "left"], ["up", 0, -1, "
 const HELD = ["No button is down", "Button 1 is down", "Button 2 is down", "Both buttons are down"];
 
 // What four of the clauses say, for a number n.
-const SAYS = { 75: n => `Each number has ${n} bits`, 95: n => `There are ${n} numbers of this kind`, 25: n => `No number is larger than ${n}`, 29: n => `The buttons go up to button ${n}` };
+const SAYS = { 75: "bits for each", 95: "how many", 25: "largest number", 29: "last button" };
 
 // The first byte of a clause: two bits for the kind, two for the bytes that follow.
 const KIND = ["It does something", "It holds until it is changed", "It counts for the next input only"], FOLLOW = ["nothing follows", "one byte follows", "two bytes follow"];
@@ -75,7 +75,7 @@ export default {
         const neg = -r.int(2, 126), pos = r.int(10, 126), [x, y] = r.shuffle([neg, pos]), b = r.int(0, 3), line = row(b, x, y);
         return {
           ask: `A contract says: two buttons in the first byte, then X, then Y, both from ${r.n(-127)} to 127. The report ${q(line)} arrives. What are X and Y in decimal?`,
-          table: [["Field", "Number"], ["X", null], ["Y", null]],
+          table: [["Field", "X", "Y"], ["Number", null, null]],
           blanks: [{ answer: x }, { answer: y }],
           why: `${q(row(neg))} is ${low(neg)}. This contract has numbers below zero, so a byte above 127 stands for 256 less.`,
           work: [`$${low(neg)} - 256 = ${neg}$`],
@@ -90,7 +90,7 @@ export default {
         const b = r.int(129, 254);
         return {
           ask: `Two pads send the same byte for X: ${q(hex(b))}. Their contracts give X different ranges. Which number does the PC read from each pad?`,
-          table: [["The contract says", "The PC reads"], ["0 to 255", null], [`${r.n(-127)} to 127`, null]],
+          table: [["The contract says", "0 to 255", `${r.n(-127)} to 127`], ["The PC reads", null, null]],
           blanks: [{ answer: b }, { answer: b - 256 }],
           why: `Without numbers below zero the byte is ${b}. With them, a byte above 127 stands for 256 less.`,
           work: [`$${b} - 256 = ${b - 256}$`],
@@ -104,11 +104,11 @@ export default {
       make(r) {
         const n = r.int(2, 12), all = Object.keys(SAYS), code = r.pick(all), list = [code, ...all.filter(c => c !== code)];
         return {
-          ask: `The contract of a game controller holds the clause ${q(`${code} ${hex(n)}`)}. What does it say?`,
-          choices: list.map(c => SAYS[c](n)), right: 0,
-          slips: list.map(c => c === code ? null : `That would be the clause ${q(`${c} ${hex(n)}`)}.`),
-          why: `${q(code)} stands for ${{ 75: "the number of bits", 95: "how many numbers there are", 25: "the largest number", 29: "the last button" }[code]}.`,
-          again: [`Each number has ${n} bits`, `There are ${n} numbers of this kind`, `No number is larger than ${n}`, `The buttons go up to button ${n}`]["75 95 25 29".split(" ").indexOf(code)],
+          ask: `The contract of a game controller holds the clause ${q(`${code} ${hex(n)}`)}. What does its second byte give?`,
+          choices: list.map(c => SAYS[c]), right: 0,
+          slips: list.map(c => c === code ? null : `That follows ${q(c)}.`),
+          why: `${q(code)} stands for ${{ 75: "how many bits each number has", 95: "how many numbers there are", 25: "the largest number", 29: "the last button" }[code]}.`,
+          again: ["bits for each", "how many", "largest number", "last button"]["75 95 25 29".split(" ").indexOf(code)],
         };
       },
     },
@@ -131,8 +131,8 @@ export default {
       make(r) {
         const L = r.int(17, 126);
         return {
-          ask: `The stick of a pad goes from ${r.n(-L)} to ${L}. In its contract, ${q("15")} gives the smallest number and ${q("25")} the largest. Which byte stands behind each of them? Write two hexadecimal digits.`,
-          table: [["Clause", "Byte behind it"], [q("15"), null], [q("25"), null]],
+          ask: `A stick goes from ${r.n(-L)} to ${L}. In its contract, ${q("15")} gives the smallest number and ${q("25")} the largest. Which byte follows each of them? Write two hexadecimal digits.`,
+          table: [["Clause", q("15"), q("25")], ["The byte that follows", null, null]],
           blanks: [{ answer: hex(256 - L) }, { answer: hex(L) }],
           why: `A byte has no sign, so 256 is added to a number below zero. ${r.n(-L)} becomes ${256 - L}, and that is ${q(hex(256 - L))}.`,
           work: [`$256 - ${L} = ${256 - L}$`],
@@ -161,7 +161,7 @@ export default {
         const n = r.pick([2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14]), gap = -n & 7, w = r.pick([8, 16]), k = r.int(2, 4), all = n + gap + w * k;
         const code = `75 01 95 ${hex(n)} 81 02 95 ${hex(gap)} 81 03\n75 ${hex(w)} 95 ${hex(k)} 81 02`;
         return {
-          ask: `This is the part of a contract that has to do with length. ${q("75")} gives the bits of each number, ${q("95")} says how many numbers there are, and each ${q("81")} is an input. How many bits long is a report?`,
+          ask: `In this part of a contract ${q("75")} gives the bits of each number, ${q("95")} how many numbers there are, and each ${q("81")} is an input. How many bits long is a report?`,
           code, number: all, unit: "bits",
           slips: [[n + w * k, "The second input has bits too. They are empty, but they cross the cable."], [n + 8 * gap + w * k, `At the second ${q("81")} each number still has one bit. ${q("75 08")} comes later.`]].filter(([v], i, l) => v !== all && l.findIndex(s => s[0] === v) === i),
           why: `${q("75 01")} holds until the next ${q("75")}, so it counts for the first two inputs.`,
@@ -175,7 +175,7 @@ export default {
       make(r) {
         const neg = -r.int(2, 126), pos = r.int(2, 126), [x, y] = r.shuffle([neg, pos]), b = r.int(0, 3), out = row(b, x, y), lost = row(b, Math.abs(x), Math.abs(y));
         return {
-          ask: `A program calls ${q(`report(${b}, ${x}, ${y})`)}. Which three bytes go to the cable? Write them in hexadecimal.`,
+          ask: `Which three bytes does ${q(`report(${b}, ${x}, ${y})`)} give? Write them in hexadecimal.`,
           code: "def report(b, x, y):\n    return bytes([b, x % 256, y % 256])",
           text: out, same: [out.replace(/ /g, "")],
           slips: [[lost, `The sign got lost. ${r.n(neg)} becomes ${256 + neg}, which is ${q(row(neg))}.`]],
@@ -207,7 +207,7 @@ export default {
       make(r) {
         const m = r.int(2, 20), rate = r.pick([100, 125, 250, 500, 1000]);
         return {
-          ask: `Somebody plugs in a pad and plays for ${m} minutes. The pad sends ${r.n(rate)} reports a second. How often does the PC read the pad's contract in this time?`,
+          ask: `A pad is plugged in. For ${m} minutes it sends ${r.n(rate)} reports a second. How often does the PC read the pad's contract in this time?`,
           number: 1,
           slips: [[rate * m * 60, "So many reports arrive. The contract comes only once, when the pad is plugged in."], [m * 60, "The contract comes only once, when the pad is plugged in."]],
           why: "The PC reads the contract when the pad comes. After that it only cuts the reports the way the contract says.",
@@ -220,7 +220,7 @@ export default {
       make(r) {
         const no = r.sample(CHANGES.slice(0, 2), r.int(1, 2)), list = r.shuffle([...no, ...r.sample(CHANGES.slice(2), 4 - no.length)]);
         return {
-          ask: "A pad has two buttons and a stick. It stays as it is, and somebody changes its contract. Which of these changes does Windows 11 take without a complaint? Choose all.",
+          ask: "Somebody changes the contract of a pad with two buttons and a stick. Which changes does Windows 11 take without a complaint? Choose all.",
           choices: list.map(c => c[0]), rights: list.flatMap((c, i) => c[2] ? [i] : []),
           slips: list.map(c => c[2] ? null : c[3]),
           why: "Windows checks the grammar of a contract: whole bytes and an end. It can't check whether the contract is true.",
@@ -232,11 +232,11 @@ export default {
     {
       id: "at-rest", goal: 4, std: ["CAC Criterion 3 (2)", "HS-DAT-DC-22"], level: 3, points: 2, minutes: 2, family: "silent",
       make(r) {
-        const L = r.int(40, 127), sees = ["A stick that is pushed all the way left and up", "A stick in the middle", "A stick that is pushed all the way right and down", "No controller at all"];
+        const L = r.int(40, 127), sees = ["Top left", "In the middle", "Bottom right", "Nowhere"];
         return {
-          ask: `The stick of a pad sends numbers from ${r.n(-L)} to ${L}. The pad's contract says 0 to ${2 * L}, and Windows takes it. What does a game see when nobody touches the stick?`,
+          ask: `The stick of a pad sends numbers from ${r.n(-L)} to ${L}. The pad's contract says 0 to ${2 * L}, and Windows takes it. Where does a game see the stick when nobody touches it?`,
           choices: sees, right: 0,
-          slips: [null, `A stick at rest sends 0. Between 0 and ${2 * L} the middle is ${L}.`, "0 is the smallest number of this contract. For a pad that is the left and the upper edge.", "The grammar of this contract is right, so Windows lists the pad."],
+          slips: [null, `A stick at rest sends 0. Between 0 and ${2 * L} the middle is ${L}.`, "0 is the smallest number of this contract, and for a pad that is the left and the upper edge.", "The grammar of this contract is right, so Windows lists the pad."],
           why: `A stick at rest sends 0 for X and for Y. In a contract from 0 to ${2 * L} that is the smallest number.`,
           again: sees[[0, L, 2 * L].indexOf(low(0))],
         };
@@ -252,8 +252,8 @@ export default {
           [`Button ${n} does nothing.`, `The contract names only ${n - 1} buttons, so the bit of button ${n} counts as an empty one. Windows checks only the grammar, and the grammar is right. A test would press every button and look whether the PC shows each one.`, `Says that the contract leaves out button ${n}`],
         ][k];
         return {
-          ask: `A shop sells a pad. Windows lists it and says OK beside it. Then a player writes: "${line}" What can be wrong in the pad's contract? Why did Windows take it? Name a test that would have found the fault.`,
-          words, score: [[1, first], [1, "Says that Windows checks the grammar and not whether the contract is true"], [1, "Names a test that compares what the hand does with what the PC shows"]],
+          ask: `Windows lists a new pad and says OK beside it. A player writes: "${line}" What can be wrong in the contract? Why did Windows take it? Which test would have found it?`,
+          words, lines: 4, score: [[1, first], [1, "Says that Windows checks the grammar and not whether the contract is true"], [1, "Names a test that compares what the hand does with what the PC shows"]],
           why: "The pad works and the contract is well formed. They only don't agree, and nothing in the PC can see that.",
           few: "Three faults. One of them shows in four directions, and one with six buttons.",
           again: [[k === 0 ? [["left", "up"], ["right", "down"]].some(p => p.includes(way) && p.includes(turned)) : words.includes(k === 1 ? "begin at 0" : `only ${n - 1} buttons`), true]],

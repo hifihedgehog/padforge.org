@@ -370,6 +370,161 @@ if ($("beArt")) {
     only.addEventListener("click", () => { document.documentElement.classList.add("only-it"); addEventListener("afterprint", () => document.documentElement.classList.remove("only-it"), { once: true }); print(); });
 }
 
+/* ── The research desk ── */
+{
+    const box = $("rdPairs");
+    if (box) {
+        // One pair of papers at a time. The answer opens after the choice.
+        const SAY = { both: "Both can be right", one: "One is wrong", open: "These two can’t settle it" };
+        const list = all(".rd-pair", box), foot = $("rdFoot"), next = $("rdNext"), count = $("rdCount");
+        let at = 0, good = 0;
+        const go = (n, focus) => {
+            at = n; list.forEach((li, i) => show(li, i === at));
+            count.textContent = ""; show(foot, false);
+            const ask = list[at].querySelector(".rd-ask"), why = list[at].querySelector(".rd-why");
+            why.replaceChildren(); for (const b of ask.children) { b.disabled = false; b.className = ""; }
+            if (focus) ask.firstElementChild.focus({ preventScroll: true });
+        };
+        for (const li of list) {
+            const key = li.querySelector(".rd-key"), ask = document.createElement("div"), why = document.createElement("div");
+            ask.className = "rd-ask"; why.className = "rd-why"; why.setAttribute("role", "status");
+            for (const [k, words] of Object.entries(SAY)) {
+                const b = document.createElement("button"); b.type = "button"; b.textContent = words; b.value = k; ask.append(b);
+            }
+            ask.addEventListener("click", e => {
+                const b = e.target.closest("button"); if (!b) return;
+                const right = b.value === li.dataset.right; good += right;
+                for (const x of ask.children) { x.disabled = true; if (x.value === li.dataset.right) x.className = "good"; else if (x === b) x.className = "off"; }
+                why.replaceChildren(...[...key.querySelectorAll("div > p")].map(p => p.cloneNode(true)));
+                const last = at === list.length - 1;
+                count.textContent = last ? `You got ${good === list.length ? `all ${list.length}` : `${good} of ${list.length}`}.` : "";
+                next.textContent = last ? "Start again" : "Next two papers"; show(foot, true); next.focus({ preventScroll: true });
+            });
+            key.hidden = true; key.after(ask, why);
+        }
+        next.addEventListener("click", () => { const last = at === list.length - 1; if (last) good = 0; go(last ? 0 : at + 1, true); });
+        go(0);
+        // On paper all six stand with their answers.
+        addEventListener("beforeprint", () => { list.forEach(li => { show(li, true); li.querySelector(".rd-key").open = true; }); all(".rd-group, .rd-forms .fold").forEach(d => { d.dataset.was = d.open ? 1 : ""; d.open = true; }); });
+        addEventListener("afterprint", () => { list.forEach((li, i) => show(li, i === at)); all(".rd-group, .rd-forms .fold").forEach(d => d.open = !!d.dataset.was); });
+    }
+
+    const paper = $("rdPrint");
+    if (paper) {
+        show(paper.parentElement, true);
+        paper.addEventListener("click", () => { const c = document.documentElement.classList; c.add("only-desk"); addEventListener("afterprint", () => c.remove("only-desk"), { once: true }); print(); });
+    }
+
+    const form = $("rdForm");
+    if (form) {
+        const groups = all(".rd-group"), rows = all("#rdPlaces li"), hits = $("rdHits");
+        const texts = rows.map(r => flat(r.dataset.find)), first = groups.map(g => g.open);
+        const look = () => {
+            const want = terms(form.q.value), print = form.use.value === "print", on = want.length > 0 || print;
+            let n = 0;
+            rows.forEach((r, i) => { const yes = (!print || r.dataset.use !== "link") && want.every(w => holds(texts[i], w)); show(r, yes); n += yes; });
+            groups.forEach((g, i) => { const k = all("li", g).filter(r => !r.hidden).length; show(g, k > 0); g.open = on ? k > 0 : first[i]; g.querySelector("summary span").textContent = k; });
+            hits.textContent = !on ? "" : n ? `${n} ${n === 1 ? "place" : "places"}` : "No place has all of these words. Try one word less.";
+        };
+        form.addEventListener("submit", e => { e.preventDefault(); look(); });
+        form.addEventListener("input", look); show(form, true);
+        if (form.q.value || form.use.value) look();
+    }
+
+    const parts = $("rdParts"), forms = $("rdForms");
+    if (parts) {
+        parts.addEventListener("change", e => forms.dataset.show = e.target.value);
+        show(parts, true);
+        // A copy keeps the italics where the program that receives it can show them.
+        for (const row of all("dl > div", forms)) {
+            const b = document.createElement("button"), dd = row.querySelector("dd"); b.type = "button"; b.textContent = "Copy";
+            b.setAttribute("aria-label", `Copy the ${row.querySelector("dt").textContent} form`);
+            b.addEventListener("click", async () => {
+                const plain = dd.textContent, rich = dd.innerHTML.replace(/<\/?span[^>]*>|<wbr>/g, "");
+                try {
+                    if (window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({ "text/plain": new Blob([plain], { type: "text/plain" }), "text/html": new Blob([rich], { type: "text/html" }) })]);
+                    else await navigator.clipboard.writeText(plain);
+                    b.textContent = "Copied";
+                } catch { b.textContent = "Select it by hand"; }
+                setTimeout(() => b.textContent = "Copy", 1800);
+            });
+            const cell = document.createElement("dd"); cell.className = "rd-copy"; cell.append(b); row.append(cell);
+        }
+    }
+}
+
+/* ── The album ── */
+{
+    const wall = $("abWall");
+    if (wall) {
+        // A kind of number lights the controllers that send it and names the part.
+        const form = $("abKinds"), say = $("abSay"), items = all("li", wall), first = say.textContent;
+        const WORDS = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen"];
+        const pick = () => {
+            const on = form.querySelector("input:checked"), k = on.value; let n = 0;
+            if (k) wall.dataset.show = k; else delete wall.dataset.show;
+            for (const li of items) {
+                const yes = !!k && li.dataset.kinds.split(" ").includes(k); n += yes;
+                li.classList.toggle("on", yes); li.querySelector(".ab-part").textContent = yes ? li.dataset[k] : "";
+            }
+            const b = document.createElement("b"); b.textContent = on.dataset.say || "";
+            say.replaceChildren(...(k ? [b, ` ${WORDS[n]} of the sixteen send it.`] : [first]));
+        };
+        form.addEventListener("change", pick); show(form, true); pick();
+
+        const c = document.documentElement.classList;
+        const paper = (button, name) => { show(button.parentElement, true); button.addEventListener("click", () => { c.add(name); addEventListener("afterprint", () => c.remove(name), { once: true }); print(); }); };
+        paper($("abPrint"), "only-cards"); paper($("abMinePrint"), "only-mine"); paper($("abSigns"), "only-signs");
+
+        // Which one is talking? One round at a time, the lines come in one by one.
+        const box = $("abRounds"), list = all(".ab-round", box), foot = $("abFoot"), why = $("abWhy"), count = $("abCount"), next = $("abNext");
+        let at = 0, good = 0, timer = 0, seen = false;
+        const run = () => {
+            clearInterval(timer);
+            const rows = all("tbody tr", list[at]); if (!moves) return;
+            rows.forEach(r => { r.className = "wait"; }); let i = 0;
+            timer = setInterval(() => { rows[i].className = "new"; if (++i === rows.length) clearInterval(timer); }, 420);
+        };
+        const go = (n, focus) => {
+            at = n; list.forEach((li, i) => show(li, i === at)); show(foot, false);
+            const li = list[at]; li.querySelector("thead")?.remove(); for (const b of all("button", li)) { b.disabled = false; b.className = ""; }
+            if (seen) run(); if (focus) li.querySelector("button").focus({ preventScroll: true });
+        };
+        const answer = (li, b) => {
+            const right = b.parentElement.dataset.id === li.dataset.right; good += right;
+            for (const x of all("button", li)) { x.disabled = true; if (x.parentElement.dataset.id === li.dataset.right) x.className = "good"; else if (x === b) x.className = "off"; }
+            clearInterval(timer); all("tbody tr", li).forEach(r => { r.className = ""; });
+            const head = document.createElement("thead"), row = head.insertRow();
+            for (const h of li.dataset.heads.split("|")) { const th = document.createElement("th"); th.scope = "col"; th.textContent = h; row.append(th); }
+            li.querySelector("table").prepend(head);
+            why.replaceChildren(...li.querySelector(".ab-why div > p").cloneNode(true).childNodes);
+            const last = at === list.length - 1;
+            count.textContent = last ? `You got ${good === list.length ? `all ${list.length}` : `${good} of ${list.length}`}.` : `${at + 1} of ${list.length}`;
+            next.textContent = last ? "Start again" : "Next one"; show(foot, true); next.focus({ preventScroll: true });
+        };
+        why.setAttribute("role", "status");
+        for (const li of list) {
+            for (const o of all(".ab-pick li", li)) { const b = document.createElement("button"); b.type = "button"; b.append(...o.childNodes); o.append(b); b.addEventListener("click", () => answer(li, b)); }
+            show(li.querySelector(".ab-why"), false);
+        }
+        next.addEventListener("click", () => { const last = at === list.length - 1; if (last) good = 0; go(last ? 0 : at + 1, true); });
+        go(0);
+        // The first lines wait until somebody looks at them.
+        if (moves) all("tbody tr", list[0]).forEach(r => { r.className = "wait"; });
+        const eye = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { eye.disconnect(); seen = true; run(); } }, { threshold: 0.35 });
+        eye.observe(box);
+
+        // A card of one's own. The picture is only shown here, it goes nowhere.
+        const file = $("abFile"), img = $("abImg"), mine = $("abMine");
+        show(file.parentElement, true);
+        const grow = t => { t.style.height = "auto"; t.style.height = `${t.scrollHeight + 2}px`; };
+        if (!CSS.supports("field-sizing", "content")) for (const t of all("textarea", mine)) t.addEventListener("input", () => grow(t));
+        file.addEventListener("change", () => { const f = file.files[0]; if (img.src) URL.revokeObjectURL(img.src); if (f) { img.src = URL.createObjectURL(f); img.alt = "Your picture"; } else img.removeAttribute("src"); show(img, !!f); });
+        mine.addEventListener("reset", () => { if (img.src) URL.revokeObjectURL(img.src); img.removeAttribute("src"); show(img, false); });
+        mine.addEventListener("submit", e => e.preventDefault());
+    }
+}
+
 /* ── The timeline of controllers ── */
 if (document.querySelector(".tl")) {
     const root = document.querySelector(".hi-story"), stage = $("years"), range = $("hiRange"), ticks = $("hiTicks"), pic = $("hiPic"), year = $("hiYear");
@@ -742,6 +897,15 @@ if (document.querySelector(".fr-page")) {
         slide.addEventListener("input", () => { view.dataset.used = "yes"; slide.style.setProperty("--at", slide.value / last); go(+slide.value, 90); });
         parts.forEach((li, k) => { for (const [when, on] of [["pointerenter", true], ["pointerleave", false], ["focusin", true], ["focusout", false]]) li.addEventListener(when, () => { li.classList.toggle("on", on); lines[k].classList.toggle("on", on); }); });
         addEventListener("beforeprint", () => { if (pictures.length) { now = goal = last; draw(); mark(); } });
+    }
+
+    // The class ballot: a vote opens what the papers say, and a button prints the ballot alone.
+    if ($("soSheet")) {
+        const sheet = $("soSheet"), print1 = $("soPrint");
+        sheet.addEventListener("change", e => { e.target.closest("fieldset").querySelector("details").open = true; });
+        sheet.addEventListener("submit", e => e.preventDefault());
+        show(print1.parentElement, true);
+        print1.addEventListener("click", () => { const c = document.documentElement.classList; c.add("only-ballot"); addEventListener("afterprint", () => c.remove("only-ballot"), { once: true }); print(); });
     }
 }
 

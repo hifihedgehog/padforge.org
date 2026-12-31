@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 246" width="860" height="246" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>The middles of the four runs, taken apart. Idle: 50 microseconds for the timer, 19 for waking up and 10 to start make 79, and 81 were measured. Idle with real-time priority: 19 and 10 make 29. Busy: 50 and 10 make 60, and 62 were measured. Busy with real-time priority: 10 to start.</title>
+<rect x="172" y="34" width="310" height="42" rx="5" fill="#17303f" stroke="#eef2f7" stroke-width="2"/>
+<rect x="490" y="34" width="117.8" height="42" rx="5" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="615.8" y="34" width="62" height="42" rx="5" fill="#40200f" stroke="#eef2f7" stroke-width="2"/>
+<rect x="172" y="87" width="310" height="42" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.5" stroke-dasharray="5 6"/>
+<rect x="490" y="87" width="117.8" height="42" rx="5" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="615.8" y="87" width="62" height="42" rx="5" fill="#40200f" stroke="#eef2f7" stroke-width="2"/>
+<rect x="172" y="140" width="310" height="42" rx="5" fill="#17303f" stroke="#eef2f7" stroke-width="2"/>
+<rect x="490" y="140" width="117.8" height="42" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.5" stroke-dasharray="5 6"/>
+<rect x="615.8" y="140" width="62" height="42" rx="5" fill="#40200f" stroke="#eef2f7" stroke-width="2"/>
+<rect x="172" y="193" width="310" height="42" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.5" stroke-dasharray="5 6"/>
+<rect x="490" y="193" width="117.8" height="42" rx="5" fill="#0a0e15" stroke="#5b687c" stroke-width="1.5" stroke-dasharray="5 6"/>
+<rect x="615.8" y="193" width="62" height="42" rx="5" fill="#40200f" stroke="#eef2f7" stroke-width="2"/>
+<text x="327" y="21.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the timer may be late</text>
+<text x="327" y="21.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">the timer may be late</text>
+<text x="548.9" y="21.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">waking up</text>
+<text x="548.9" y="21.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">waking up</text>
+<text x="646.8" y="21.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">start</text>
+<text x="646.8" y="21.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">start</text>
+<text x="773.8" y="21.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">measured</text>
+<text x="773.8" y="21.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">measured</text>
+<text x="4" y="62.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Idle</text>
+<text x="4" y="62.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Idle</text>
+<text x="327" y="62.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">50</text>
+<text x="548.9" y="62.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">19</text>
+<text x="646.8" y="62.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">10</text>
+<text x="773.8" y="64.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">81</text>
+<text x="773.8" y="64.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#ff6b2c">81</text>
+<text x="4" y="115.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Idle, real-time</text>
+<text x="4" y="115.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Idle, real-time</text>
+<text x="548.9" y="115.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">19</text>
+<text x="646.8" y="115.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">10</text>
+<text x="773.8" y="117.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">29</text>
+<text x="773.8" y="117.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#ff6b2c">29</text>
+<text x="4" y="168.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Busy</text>
+<text x="4" y="168.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Busy</text>
+<text x="327" y="168.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">50</text>
+<text x="646.8" y="168.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">10</text>
+<text x="773.8" y="170.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">62</text>
+<text x="773.8" y="170.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#ff6b2c">62</text>
+<text x="4" y="221.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Busy, real-time</text>
+<text x="4" y="221.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Busy, real-time</text>
+<text x="646.8" y="221.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">10</text>
+<text x="773.8" y="223.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">10</text>
+<text x="773.8" y="223.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#ff6b2c">10</text>
+</svg>

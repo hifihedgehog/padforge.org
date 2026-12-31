@@ -270,8 +270,6 @@ The helper is `tools/box-install/setup_helper.py`, installed as `/usr/lib/padfor
 
 ---
 
----
-
 ## Related pages
 
 - [First Start](../start/first-start.md): the same steps for somebody with a new card.

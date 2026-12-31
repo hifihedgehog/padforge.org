@@ -285,8 +285,6 @@ Two more are in `tools/box-install`. `test_update_helper.py` cuts the part for t
 
 ---
 
----
-
 ## Related pages
 
 - [Installation](../start/installation.md): the card, and the commands for a system of your own.

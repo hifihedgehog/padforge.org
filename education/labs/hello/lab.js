@@ -110,7 +110,8 @@ function write() {
         const l = el("div", "place", board), box = el("span", "cells", l); l.style.setProperty("--size", f.size); l.dataset.at = f.at; l.dataset.size = f.size;
         for (let p = f.at; p < f.at + f.size; p++) {
             const i = inputs[p] = el("input", "", box); i.maxLength = 2; i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocapitalize", "characters"); i.setAttribute("aria-label", `Byte ${p}, ${f.name}${f.size === 2 ? p === f.at ? ", low byte" : ", high byte" : ""}`);
-            i.addEventListener("focus", () => i.select()); i.addEventListener("input", () => { const v = /^[0-9a-f]{2}$/i.test(i.value); i.toggleAttribute("aria-invalid", !v); if (v) { b[p] = parseInt(i.value, 16); save(); } });
+            i.addEventListener("focus", () => i.select()); i.addEventListener("mouseup", e => { e.preventDefault(); i.select(); });      // Safari drops the selection when the button comes up
+            i.addEventListener("input", () => { const v = /^[0-9a-f]{2}$/i.test(i.value); i.toggleAttribute("aria-invalid", !v); if (v) { b[p] = parseInt(i.value, 16); save(); } });
             i.addEventListener("blur", () => { i.value = M.hex(b[p]); i.removeAttribute("aria-invalid"); });
             i.addEventListener("paste", e => { const t = M.read(e.clipboardData.getData("text")); if (t && t.length > 1) { e.preventDefault(); t.slice(0, 18 - p).forEach((v, q) => { b[p + q] = v; }); put(); save(); } });
         }

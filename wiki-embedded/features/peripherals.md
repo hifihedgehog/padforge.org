@@ -239,8 +239,6 @@ Another PadForge can share a mouse with the Pi over [Remote Link](../guides/remo
 
 ---
 
----
-
 ## Related pages
 
 - [Lighting](lighting.md): every mode, key colors and light strips

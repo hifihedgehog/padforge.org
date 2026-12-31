@@ -124,8 +124,6 @@ When your computer shuts down, some USB-C ports cut the power, and the Pi goes o
 
 ---
 
----
-
 ## Related pages
 
 - [Your First Controller](first-controller.md): from a controller in the Pi to a game.

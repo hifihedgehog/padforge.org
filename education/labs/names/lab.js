@@ -121,7 +121,7 @@ function record(root) {
     const b = el("tbody", "", t), at = {}; for (const key of FIVE) { const r = el("tr", "", b); el("th", "", r, placeOf(key).short).scope = "row"; for (const k of FOUR) at[k + " " + key] = el("td", "", r); }
     ui.record = () => { for (const q in at) { at[q].textContent = q in S.seen ? S.seen[q] : "\u2013"; at[q].classList.toggle("now", S.last && q === S.last.pad + " " + S.last.key); } }; ui.record();
 }
-const digits = (root, name, v, fn) => { const i = el("input", "field", root); i.type = "text"; i.inputMode = "numeric"; i.autocomplete = "off"; i.maxLength = 2; i.setAttribute("aria-label", name); i.value = v ?? ""; i.addEventListener("input", () => fn(/^\d+$/.test(i.value.trim()) ? +i.value : NaN)); i.addEventListener("focus", () => i.select()); return i; };
+const digits = (root, name, v, fn) => { const i = el("input", "field", root); i.type = "text"; i.inputMode = "numeric"; i.autocomplete = "off"; i.maxLength = 2; i.setAttribute("aria-label", name); i.value = v ?? ""; i.addEventListener("input", () => fn(/^\d+$/.test(i.value.trim()) ? +i.value : NaN)); i.addEventListener("focus", () => i.select()); i.addEventListener("mouseup", e => { e.preventDefault(); i.select(); }); return i; };      // Safari drops the selection when the button comes up
 const five = k => FIVE.every(key => k + " " + key in S.seen);
 
 /* ---- Play: one rule for every controller ---- */

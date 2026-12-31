@@ -119,8 +119,6 @@ There is no uninstaller. Copy your card first if you may want the old system bac
 
 ---
 
----
-
 ## Related pages
 
 - [First Start](first-start.md): put the Pi on your Wi-Fi and open the page.

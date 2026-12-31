@@ -1,0 +1,55 @@
+/* The six ways lab: one drawing in space, or two beside each other, and under them the puck. */
+
+.fly-tabs .choice-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.fly-tabs .choice-row span { padding-inline: 3px; }
+.fly-scene { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.fly-order { grid-template-columns: 1fr 1fr; gap: 0 1px; background: var(--line-soft); }
+.fly-view { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; margin: 0; background: var(--field); }
+.fly-view figcaption:not(.vh) { flex: none; padding: 12px 16px 0; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--text-1); text-align: center; }
+.fly-end { flex: none; margin: 0; padding: 0 12px 14px; min-height: 40px; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--text-1); text-align: center; }
+.fly-pic { position: relative; flex: 1; min-height: 0; }
+.fly-pic canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.fly-pic.live { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; } .fly-pic.live:active { cursor: grabbing; }
+
+.fly-low { flex: none; display: flex; align-items: center; gap: 6px 18px; height: clamp(138px, 17.5vh, 190px); padding: 0 18px 0 8px; border-top: 1px solid var(--line-soft); }
+.fly-low .fly-view { background: none; } .fly-low .puck { flex: none; height: calc(100% - 10px); aspect-ratio: 8 / 7; }
+.fly-low .line { flex: 1; height: 100px; }
+.fly-says { flex: 1; padding-left: 8px; display: flex; flex-wrap: wrap; gap: 4px 30px; margin: 0; font-size: 16px; line-height: 1.4; color: var(--text-2); }
+.fly-num span { display: block; font-size: 13.5px; } .fly-num b { font-size: 25px; font-family: var(--font-display); letter-spacing: -.02em; color: var(--cold-text); font-variant-numeric: tabular-nums; }
+
+.fly-bars { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 7px 26px; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.fly-bar { display: grid; grid-template-columns: 2.6em minmax(30px, 1fr) 6.7em; align-items: center; gap: 9px; min-width: 0; }
+.fly-bar span { font-weight: 600; color: var(--text-1); } .fly-bar em { font-style: normal; font-weight: 600; color: var(--cold-text); white-space: nowrap; }
+.fly-bar i { position: relative; height: 12px; border-radius: 6px; background: var(--raised); overflow: hidden; } .fly-bar i::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--text-3); }
+.fly-bar b { position: absolute; top: 0; bottom: 0; left: calc(50% + 50% * min(0, var(--v, 0))); width: calc(50% * max(var(--v, 0), -1 * var(--v, 0))); background: var(--cold); }
+.fly-bar.none span, .fly-bar.none em { color: var(--text-3); font-weight: 500; }
+
+.hand .panel > * + * { margin-top: 10px; }
+.fly-first { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; } .fly-first > button { min-height: 38px; padding-inline: 13px; font-size: 14.5px; }
+.hand .chips { flex-wrap: nowrap; } .hand .chips span { padding-inline: 7px; gap: 6px; }
+.fly-levers { display: grid; gap: 5px; }
+.fly-lever { display: grid; grid-template-columns: 54px 1fr 1fr; gap: 6px; align-items: center; } .fly-lever > span { font-size: 15px; font-weight: 600; color: var(--text-1); }
+.fly-lever button { min-height: 33px; padding: 0 6px; font-size: 14.5px; touch-action: none; user-select: none; -webkit-user-select: none; } .fly-lever button.on { background: var(--ember); color: var(--ember-ink); }
+.fly-lever.off > span { color: var(--text-3); } .fly-lever button:disabled { opacity: .38; }
+.fly-lever[data-way="pitch"] { margin-top: 5px; }
+.fly-pick { display: grid; gap: 6px; } .fly-pick button { min-height: 35px; font-size: 15px; } .fly-pick button.no { box-shadow: inset 0 0 0 2px var(--ember); }
+.fly-words .stat-value { font-size: 21px; line-height: 1.35; }
+.fly-sensor p { font-size: 14px; line-height: 1.35; } .fly-sensor .row { margin-top: 8px; }
+
+.fly-select { display: grid; grid-template-columns: 54px 1fr; gap: 6px; align-items: center; font-size: 15px; font-weight: 600; } .fly-select select { min-height: 35px; padding: 0 10px; border: 0; border-radius: 10px; background: var(--raised); color: var(--text-1); font: 600 15px/1 var(--font); }
+.hand .slider.slim { --name: 4.4em; } .slider.off { opacity: .4; }
+.fly-chart { padding-block: 9px 8px; } .fly-chart-head { display: flex; justify-content: space-between; align-items: baseline; } .fly-chart table { width: 100%; margin-top: 2px; border-collapse: collapse; } .fly-chart :is(th, td) { padding: 1px; font-size: 13.5px; font-weight: 600; color: var(--text-2); } .fly-chart thead th { text-align: center; } .fly-chart tbody th { text-align: left; white-space: nowrap; color: var(--text-1); }
+.fly-chart td { width: 29px; height: 23px; text-align: center; } .fly-chart td button { position: relative; display: block; width: 27px; height: 21px; min-height: 0; padding: 0; margin: auto; border-radius: 7px; background: var(--raised); } .fly-chart td button.now { box-shadow: inset 0 0 0 2px var(--text-3); }
+.fly-chart td button:is(.same, .other)::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; transform: translate(-50%, -50%); border-radius: 50%; border: 2.5px solid var(--ember); } .fly-chart td button.same::after { background: var(--good); border-color: var(--good); }
+.fly-chart p { margin-top: 3px; font-size: 13px; line-height: 1.35; }
+.notes .readings :is(th, td) { padding: 3px 4px; }
+
+/* a tablet, held upright or sideways: the narrowest stages with the puck and its six bars side by side */
+@media (min-width: 780px) and (max-width: 959px), (min-width: 1180px) and (max-width: 1279px) { .fly-low { gap: 6px 12px; padding-right: 10px; } .fly-low:has(.fly-bars) .puck { height: 92px; } .fly-bars { font-size: 13px; gap: 7px 12px; } .fly-bar { grid-template-columns: 2.6em minmax(18px, 1fr) 6.3em; gap: 6px; } }
+@media (min-width: 1700px) { .fly-low .line { height: 130px; } .fly-says { font-size: 19px; } .fly-num b { font-size: 33px; } .fly-num span { font-size: 16px; } .fly-bars { font-size: 18px; gap: 12px 40px; } .fly-bar i { height: 16px; } .fly-lever button { min-height: 42px; font-size: 16px; } .fly-view figcaption:not(.vh) { font-size: 20px; } .fly-end { font-size: 18px; } .fly-chart :is(th, td) { font-size: 16px; } .fly-chart td { height: 36px; } .fly-chart td button { width: 36px; height: 33px; } }
+@media (max-width: 779px) {
+    .fly-scene .fly-pic { flex: none; height: 350px; } .fly-order .fly-pic { height: 190px; } .fly-view figcaption:not(.vh) { padding: 9px 6px 0; font-size: 14px; } .fly-end { padding-inline: 6px; font-size: 13.5px; min-height: 48px; }
+    .fly-low { height: auto; min-height: 104px; flex-wrap: wrap; padding: 6px 12px 10px; } .fly-low .puck { width: 144px; height: 132px; } .fly-low .puck:has(.live) { width: 220px; height: 176px; margin: auto; } .fly-low .line { flex: 1 1 200px; } .fly-says { font-size: 15px; gap: 4px 18px; flex: 1 1 180px; } .fly-num b { font-size: 21px; }
+    .fly-low:has(.fly-bars) .puck { display: none; } .fly-bars { gap: 7px 14px; font-size: 13px; } .fly-bar { grid-template-columns: 2.6em minmax(20px, 1fr); } .fly-bar em { grid-column: 1 / -1; margin-top: -6px; } .fly-bar.none em { display: none; }
+    .fly-lever button { min-height: 42px; } .fly-chart td button { width: 34px; height: 32px; } .fly-chart td { height: 35px; }
+}

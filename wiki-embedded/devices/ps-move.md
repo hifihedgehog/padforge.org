@@ -48,8 +48,6 @@ A Navigation controller that is paired with the PC gets to the Pi the same way, 
 
 ---
 
----
-
 ## Related pages
 
 - [Devices](../features/devices.md): the controller's row, its live inputs and its settings.

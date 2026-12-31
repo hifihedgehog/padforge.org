@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 372" width="820" height="372" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A chart with four bars, minutes of dancing a week. Without a coach: 149 in week 1 and 64 in week 10. With a coach in weeks 1 to 5: 184 in week 1 and 47 in week 10. A dashed line marks the 120 minutes that the children were asked for.</title>
+<line x1="60" y1="238" x2="812" y2="238" stroke="#263142" stroke-width="2" stroke-linecap="butt"/>
+<line x1="60" y1="172" x2="812" y2="172" stroke="#263142" stroke-width="2" stroke-linecap="butt"/>
+<line x1="60" y1="106" x2="812" y2="106" stroke="#263142" stroke-width="2" stroke-linecap="butt"/>
+<line x1="60" y1="40" x2="812" y2="40" stroke="#263142" stroke-width="2" stroke-linecap="butt"/>
+<path d="M112 304V112.3q0 -5 5 -5h90q5 0 5 5V304z" fill="#7cc7ea" stroke="none"/>
+<path d="M234 304V224.5q0 -5 5 -5h90q5 0 5 5V304z" fill="#7cc7ea" stroke="none"/>
+<path d="M474 304V66.1q0 -5 5 -5h90q5 0 5 5V304z" fill="#ff6b2c" stroke="none"/>
+<path d="M596 304V247.0q0 -5 5 -5h90q5 0 5 5V304z" fill="#ff6b2c" stroke="none"/>
+<line x1="60" y1="304" x2="812" y2="304" stroke="#eef2f7" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="60" y1="145.6" x2="812" y2="145.6" stroke="#eef2f7" stroke-width="2.5" stroke-linecap="butt" stroke-dasharray="9 6"/>
+<text x="50" y="311.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="50" y="311.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="50" y="245.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">50</text>
+<text x="50" y="245.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">50</text>
+<text x="50" y="179.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">100</text>
+<text x="50" y="179.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">100</text>
+<text x="50" y="113.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">150</text>
+<text x="50" y="113.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">150</text>
+<text x="50" y="47.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">200</text>
+<text x="50" y="47.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#a9b4c4">200</text>
+<text x="60" y="21.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">minutes a week</text>
+<text x="60" y="21.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">minutes a week</text>
+<text x="162" y="100.84" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">149</text>
+<text x="162" y="100.84" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">149</text>
+<text x="162" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">week 1</text>
+<text x="162" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">week 1</text>
+<text x="284" y="213.04" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">64</text>
+<text x="284" y="213.04" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">64</text>
+<text x="284" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">week 10</text>
+<text x="284" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">week 10</text>
+<text x="223" y="361.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">without a coach</text>
+<text x="223" y="361.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">without a coach</text>
+<text x="524" y="54.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">184</text>
+<text x="524" y="54.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">184</text>
+<text x="524" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">week 1</text>
+<text x="524" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">week 1</text>
+<text x="646" y="235.48" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">47</text>
+<text x="646" y="235.48" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">47</text>
+<text x="646" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">week 10</text>
+<text x="646" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">week 10</text>
+<text x="585" y="361.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">coach in weeks 1 to 5</text>
+<text x="585" y="361.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">coach in weeks 1 to 5</text>
+<text x="407" y="112.7" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">asked for:</text>
+<text x="407" y="112.7" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">asked for:</text>
+<text x="407" y="135.7" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">120</text>
+<text x="407" y="135.7" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">120</text>
+</svg>

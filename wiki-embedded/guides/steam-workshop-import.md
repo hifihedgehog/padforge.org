@@ -332,8 +332,6 @@ If most rows of a config are gray, look for another one. These are the usual rea
 
 ---
 
----
-
 ## Related pages
 
 - [Profiles](profiles.md): the cards, switching with a button, and copies of your profiles.

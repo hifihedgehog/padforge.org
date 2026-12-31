@@ -562,8 +562,6 @@ If a computer does not react to a controller, try DualSense (PS5) or DualShock 4
 
 ---
 
----
-
 ## Related pages
 
 - [Several controllers on one cable](../guides/several-controllers.md): which types stand beside each other.

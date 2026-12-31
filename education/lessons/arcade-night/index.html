@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arcade Night | PadForge Education</title>
+<meta name="description" content="Build an arcade panel for two players, write its manual, and open the doors to guests. It has to work without you. A free project for grades 9-12, college: plan, slides, student packet and answer key.">
+<link rel="canonical" href="https://padforge.org/education/lessons/arcade-night/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PadForge">
+<meta property="og:url" content="https://padforge.org/education/lessons/arcade-night/">
+<meta property="og:title" content="Arcade Night">
+<meta property="og:description" content="Build an arcade panel for two players, write its manual, and open the doors to guests. It has to work without you. A free project for grades 9-12, college: plan, slides, student packet and answer key.">
+<meta property="og:image" content="https://padforge.org/education/lessons/arcade-night/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dark arcade panel for two players. Each side has a stick with a ball top and eight round buttons, white on the left and blue on the right. One start button glows orange, and a bundle of colored wires runs out behind">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/education/lesson.css?v=7ec259d0">
+<script src="/education/lesson.js?v=fe362622" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Arcade Night",
+ "description": "Build an arcade panel for two players, write its manual, and open the doors to guests. It has to work without you.",
+ "url": "https://padforge.org/education/lessons/arcade-night/",
+ "image": "https://padforge.org/education/lessons/arcade-night/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Project",
+ "educationalLevel": "Grades 9-12, college",
+ "about": [
+  "Engineering",
+  "Computer technology"
+ ],
+ "timeRequired": "PT450M",
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/embedded/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="PadForge home"><img src="/assets/icon-64.png" width="28" height="28" alt=""></a>
+    <nav class="sh-switch" aria-label="Products">
+      <a href="/"><span class="sh-full">PadForge for </span>Windows</a>
+      <a href="/embedded/"><span class="sh-full">PadForge </span>Embedded</a>
+    </nav>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/embedded/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/PadForge/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/embedded/education/">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/PadForge">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A dark arcade panel for two players. Each side has a stick with a ball top and eight round buttons, white on the left and blue on the right. One start button glows orange, and a bundle of colored wires runs out behind" fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/embedded/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">Arcade Night</h1>
+    <div class="ls-go">
+      <p class="t-lede">Build an arcade panel for two players, write its manual, and open the doors to guests. It has to work without you.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/arcade/">Open the lab</a>
+        <a class="btn btn-steel" href="#files" data-zip="B14-arcade-night.zip" data-files="B14-arcade-night-slides.pptx B14-arcade-night-slides.pdf B14-arcade-night-project-plan.docx B14-arcade-night-project-plan.pdf B14-arcade-night-project-packet.docx B14-arcade-night-project-packet.pdf B14-arcade-night-answer-keys.docx B14-arcade-night-answer-keys.pdf B14-arcade-night-home-guide.docx B14-arcade-night-home-guide.pdf">Get everything<span class="ls-size">1.7 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>9-12, college</dd></div>
+    <div><dt>Subject</dt><dd>Engineering, Computer technology</dd></div>
+    <div><dt>Time</dt><dd>10 periods of 45 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One Raspberry Pi with PadForge Embedded for each team of four or five (4 Model B, 400, 5, 500 or 500+), with a USB-C cable that carries data</li><li>A computer with a browser for each team, and for the evening the largest screen you can get</li><li>Butcher paper for a layout in full size, 60 by <span class="nb">30 centimeters</span> for each team</li><li>Eleven colored dots for the keys of one of these computers</li><li>Tape for the cables on the floor</li><li>The project packet, one for each team, and its last page for each student</li></ul></dd></div>
+    <div class="ls-need"><dt>One team needs</dt><dd><ul><li>A panel, 60 by <span class="nb">30 centimeters.</span> That is a board up to 20 millimeters thick, or two sheets of stiff cardboard.</li><li>Eleven arcade buttons for holes of 30 millimeters, or cardboard lids with foil and foam</li><li>About <span class="nb">8 meters</span> of thin insulated wire, and 13 jumper wires, female to male</li><li>Tape, labels, a marker, scissors, and a multimeter if you have one</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Each team builds a panel with eleven switches for two players and makes four promises about it on the first day. It starts by itself. It explains itself. Every press counts once. Somebody else can repair it. The team tests each promise. Then guests come who have never seen the panel, the team keeps silent and writes a log, and a program on the Raspberry Pi counts every press. On the last day each student decides whether the panel could stay in the school library for a month without its builders.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="B14-arcade-night-slides.pptx" download aria-label="Slides, PowerPoint, 0.2 MB">PowerPoint<span>0.2 MB</span></a><a href="B14-arcade-night-slides.pdf" download aria-label="Slides, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Project plan</strong><span>Day by day</span></p>
+      <p class="ls-gets"><a href="B14-arcade-night-project-plan.docx" download aria-label="Project plan, Word, 0.2 MB">Word<span>0.2 MB</span></a><a href="B14-arcade-night-project-plan.pdf" download aria-label="Project plan, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>One for each team</span></p>
+      <p class="ls-gets"><a href="B14-arcade-night-project-packet.docx" download aria-label="Project packet, Word, 58 KB">Word<span>58 KB</span></a><a href="B14-arcade-night-project-packet.pdf" download aria-label="Project packet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="B14-arcade-night-answer-keys.docx" download aria-label="Answer keys, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="B14-arcade-night-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="B14-arcade-night-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B14-arcade-night-home-guide.pdf" download aria-label="Home guide, PDF, 92 KB">PDF<span>92 KB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="B14-arcade-night-project-packet.docx" download aria-label="Project packet, Word, 58 KB">Word<span>58 KB</span></a><a href="B14-arcade-night-project-packet.pdf" download aria-label="Project packet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="B14-arcade-night-answer-keys.docx" download aria-label="Answer keys, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="B14-arcade-night-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li hidden><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="#files" data-zip="B14-arcade-night-home.zip" data-files="B14-arcade-night-project-packet.docx B14-arcade-night-project-packet.pdf B14-arcade-night-answer-keys.docx B14-arcade-night-answer-keys.pdf B14-arcade-night-home-guide.docx B14-arcade-night-home-guide.pdf" aria-label="Everything for home, ZIP, 0.6 MB">ZIP<span>0.6 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.webp" data-slide aria-label="Open slide 1: Arcade Night"><img src="media/slide-01.webp" width="560" height="315" alt="Arcade Night A dark arcade panel for two players. Each side has a stick with a ball top and eight round buttons, white on the left and blue on the right. One start button glows orange, and a bundle of colored wires runs out behind. Build an arcade panel for two players, write its manual, and open the doors to guests. It has to work without you." loading="lazy"></a></li>
+    <li><a href="slides/02.webp" data-slide aria-label="Open slide 2: Does it work when you aren’t there?"><img src="media/slide-02.webp" width="560" height="315" alt="Does it work when you aren’t there? Two people walk up. For two minutes nobody helps them." loading="lazy"></a></li>
+    <li><a href="slides/03.webp" data-slide aria-label="Open slide 3: A new machine in 1972"><img src="media/slide-03.webp" width="560" height="315" alt="A new machine in 1972 It stands in a public place, and nobody has seen such a game. It shows its name and no instructions. It needs two players. Its makers sit nearby and watch." loading="lazy"></a></li>
+    <li><a href="slides/04.webp" data-slide aria-label="Open slide 4: Four promises"><img src="media/slide-04.webp" width="560" height="315" alt="Four promises It starts by itself. It explains itself. Every press counts once. Somebody else can repair it." loading="lazy"></a></li>
+    <li><a href="slides/05.webp" data-slide aria-label="Open slide 5: Who can reach your panel?"><img src="media/slide-05.webp" width="560" height="315" alt="Who can reach your panel? A guest in a wheelchair sits at a table, seen from the side. The guest’s knees are under the table, where 27 inches are free above the floor. A panel lies on the table. Its top may be 28 to 34 inches above the floor. The table is 29 inches high here, so 5 inches are left for the panel. Measure the table. Then you know how high your panel may be." loading="lazy"></a></li>
+    <li><a href="slides/06.webp" data-slide aria-label="Open slide 6: Where did it break?"><img src="media/slide-06.webp" width="560" height="315" alt="Where did it break? Player 1’s side as a circuit. Six switches stand in a row: Up, Down, Left, Right, A and Start. Each has a wire of its own to a pin: 11, 13, 29, 31, 33 and 35. The ground wire starts at pin 39 and goes from switch to switch. Up, Down and Left work. Right, A and Start are dead. Right, A and Start died at the same moment. The other three still work." loading="lazy"></a></li>
+    <li><a href="slides/07.webp" data-slide aria-label="Open slide 7: Two controllers on one cable"><img src="media/slide-07.webp" width="560" height="315" alt="Two controllers on one cable Run python3 arcade.py and open http://panel1.local. Home says “Arcade 1”. Click PlayStation. At the top of its page, set Preset to “DualSense (PS5)”. Click Add Controller. Leave “Arcade 2” picked. . Click PlayStation. Set the same preset. Home shows two cards." loading="lazy"></a></li>
+    <li><a href="slides/08.webp" data-slide aria-label="Open slide 8: Hand it to the system"><img src="media/slide-08.webp" width="560" height="315" alt="Hand it to the system [Service]. ExecStart=/usr/bin/python3 /opt/arcade/arcade.py. Restart=always. RestartSec=3. DynamicUser=yes. SupplementaryGroups=gpio input. StateDirectory=arcade. [Install]. WantedBy=multi-user.target." loading="lazy"></a></li>
+    <li><a href="slides/09.webp" data-slide aria-label="Open slide 9: Three counts of the same presses"><img src="media/slide-09.webp" width="560" height="315" alt="Three counts of the same presses The way of a press through four stations: your finger, the switch and its wire, the program arcade.py on the Raspberry Pi, and the lab in the browser. The finger counted 100 presses, the program 97 and the lab 97. Three presses were lost between the finger and the program, and none after it. Where two counts differ, a press was lost or doubled between them." loading="lazy"></a></li>
+    <li><a href="slides/10.webp" data-slide aria-label="Open slide 10: Strangers wanted"><img src="media/slide-10.webp" width="560" height="315" alt="Strangers wanted Take a stranger from a team with another game. Press New guests when the stranger stands at the panel. Your partner plays along and does only what the stranger says. Nobody else says a word. Stop after two minutes. You can use a stranger only once." loading="lazy"></a></li>
+    <li><a href="slides/11.webp" data-slide aria-label="Open slide 11: Doors open"><img src="media/slide-11.webp" width="560" height="315" alt="Doors open Press New guests when two people walk up. The key is N. Say nothing for the first minute. Something stops? Write the minute down, then repair it. Ask for no names and no ages. Take no pictures of guests." loading="lazy"></a></li>
+    <li><a href="slides/12.webp" data-slide aria-label="Open slide 12: Who is right?"><img src="media/slide-12.webp" width="560" height="315" alt="Who is right? Two hours of the example evening, one bar for each minute. In the top row are the presses of all switches. Below are those of player 2’s Left. It has none from minute 38 to 42. Below that, a line shows when the program ran. It has one gap, after minute 71. The last line shows when all was well after the log. It has three gaps, at minutes 38, 71 and 96. The program ran for 119 of 120 minutes. The log says that all was well for 113." loading="lazy"></a></li>
+    <li><a href="slides/13.webp" data-slide aria-label="Open slide 13: Before you go"><img src="media/slide-13.webp" width="560" height="315" alt="Before you go Who should press your panel next, and what would they find out?" loading="lazy"></a></li>
+    <li><a href="slides/14.webp" data-slide aria-label="Open slide 14: Credits"><img src="media/slide-14.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0.. padforge.org/embedded/education. PlayStation and DualSense are trademarks of Sony Interactive Entertainment. Raspberry Pi is a trademark of Raspberry Pi Ltd. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: The first evening of Pong, the argument about instructions, the three steps, the knobs: an interview with Allan Alcorn, who built it. Smithsonian, Video Game Pioneers Oral History Collection, March 16, 2018, printed pages 13 and 20. It is one maker’s memory. Tables for everybody: 2010 ADA Standards for Accessible Design, sections 305.3, 306.3 and 902.3. Three divided by the number of tries: J. A. Hanley and A. Lippman-Hand, If Nothing Goes Wrong, Is Everything All Right?, JAMA 249, 1983. Numbers from Gamepadla (gamepadla.com), read December 30, 2026: latency. Two controllers on one cable: the guide. The unit file: systemd.service. Adafruit’s prices on December 30, 2026: arcade buttons for holes of 30 millimeters, $2.25 each from ten on, and wires that slide onto them, $4.95 for ten pairs. Its arcade stick has four switches and costs $14.95." loading="lazy"></a></li>
+  </ol>
+</section>
+
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Project plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-two-strangers">Day 1: Two strangers<span>45 min</span></a></li>
+      <li><a href="#p-day-2-where-do-the-hands-go">Day 2: Where do the hands go?<span>45 min</span></a></li>
+      <li><a href="#p-day-3-build-the-panel">Day 3: Build the panel<span>45 min</span></a></li>
+      <li><a href="#p-day-4-the-chart-then-the-wires">Day 4: The chart, then the wires<span>45 min</span></a></li>
+      <li><a href="#p-day-5-two-players-one-cable">Day 5: Two players, one cable<span>45 min</span></a></li>
+      <li><a href="#p-day-6-it-starts-by-itself">Day 6: It starts by itself<span>45 min</span></a></li>
+      <li><a href="#p-day-7-a-hundred-presses">Day 7: A hundred presses<span>45 min</span></a></li>
+      <li><a href="#p-day-8-the-manual">Day 8: The manual<span>45 min</span></a></li>
+      <li><a href="#p-day-9-arcade-night">Day 9: Arcade Night<span>45 min</span></a></li>
+      <li><a href="#p-day-10-what-the-evening-said">Day 10: What the evening said<span>45 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-with-one-raspberry-pi">With one Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-without-a-raspberry-pi">Without a Raspberry Pi</a></li>
+      <li class="sub"><a href="#p-getting-the-raspberry-pi-ready">Getting the Raspberry Pi ready</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Plan a panel for two players, from the place of each hand to the pin of each wire.</li><li>Build a panel that starts by itself, and count its presses in three places until they agree.</li><li>Write a manual of one page and test it with people who have never seen the game.</li><li>Read the record of an evening and decide with numbers what has to change.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Get each Raspberry Pi ready. The steps are at the end of the plan. The teams put the wires on themselves on <span class="nb">Day 4.</span></li><li>Fix the evening now. It needs a room, a date, and a table and an outlet for each team. Or ask another class to be the guests for one period on <span class="nb">Day 9.</span></li><li>For wood, ask the school’s shop to help. One bit of 30 millimeters makes all the holes.</li><li>Put one dot on each of the keys W, A, S, D, F, the four arrows, Enter and Space of one team’s computer. Write nothing on them.</li><li>The lab has three games. Give each game to two teams and seat those two side by side, with their screens to the wall.</li><li>Print the packet, and its last page once for each student.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>panel</dt><dd>The board with the switches that two players share.</dd></div><div><dt>ground wire</dt><dd>The wire that goes from switch to switch and joins them all to ground.</dd></div><div><dt>service</dt><dd>A program that the system starts by itself, before anybody logs in.</dd></div><div><dt>stranger</dt><dd>Somebody who has never seen your game. You can use a stranger only once.</dd></div><div><dt>log</dt><dd>A list of what happened and when, written while it happens.</dd></div><div><dt>record</dt><dd>What the program on the Raspberry Pi notes by itself, one line a minute.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A panel works while its builders stand beside it. An evening with guests is something else. This is what two hours did to the panel in our example.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">One evening</th><th scope="col">On eleven switches</th></tr></thead><tbody><tr><td>Games</td><td>78</td></tr><tr><td>Presses in all</td><td>13,136</td></tr><tr><td>Presses on the busiest switch</td><td>1,634</td></tr><tr><td>Things that stopped</td><td>3</td></tr><tr><td>Minutes in which nobody could play as usual</td><td>7 of 120</td></tr></tbody></table></div><p>Each team builds an arcade panel for two players and makes four promises about it on <span class="nb">Day 1,</span> each with a number. It starts by itself. It explains itself. Every press counts once. Somebody else can repair it. <span class="nb">Days 2</span> to 8 find out whether the promises hold. On <span class="nb">Day 9</span> the guests do.</p><p>The panel has eleven switches: four directions and an A for each player, and one Start. A Raspberry Pi with PadForge Embedded makes two game controllers out of them, on one USB cable. The games run in the browser. There are three small ones, each for two players who help each other. The screen explains none of them, because that is the job of the team’s manual.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">You teach</th><th scope="col">Use</th></tr></thead><tbody><tr><td><span class="nb">Grades 9</span> <span class="nb">and 10</span></td><td>The wiring chart as it is printed, and the table on <span class="nb">Day 7</span> as a fact.</td></tr><tr><td><span class="nb">Grades 11</span> <span class="nb">and 12</span></td><td>The formula behind that table, from the stretch task. Teams choose their own order for the ground wire and defend it.</td></tr><tr><td>First-year college</td><td>The first stretch task as part of the packet. Layout and building are homework, so <span class="nb">Days 2</span> and 3 become one.</td></tr></tbody></table></div><p>Three lessons explain what is inside the panel. “A Button Made of Foil” has the switch and its pin, “One Press, Many Clicks” has the bounce, and “Not as Root” has the program that starts by itself. “None Out of Seventeen” shows what luck can do with a few numbers, as on <span class="nb">Day 8.</span> The project works without them. A class that knows them goes deeper.</p>
+    </section>
+    <section id="p-day-1-two-strangers" aria-labelledby="p-day-1-two-strangers-h">
+      <h3 id="p-day-1-two-strangers-h">Day 1: Two strangers <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a game, its roles, four promises with numbers, and a bet. You sign <span class="nb">tasks 1</span> <span class="nb">and 2.</span></p><h3><span>Two people walk up</span> <span class="min">10 minutes</span></h3><p>Show <span class="nb">slide 2.</span> Open the lab on the computer with the eleven dots, and turn its screen so that the class can’t see it. Ask for two volunteers, and press New guests.</p><div class="say loud"><b>Say</b><p>This is a game for two. That is all I will tell you. The others watch the two players and not the screen. For two minutes nobody helps them.</p></div><div class="say"><b>Look for</b><p>What they press first, what they say to each other, and where they look when nothing happens.</p></div><p>After two minutes read three numbers from the lab’s table: Start, lamp 1, and got it. Teams fill in <span class="nb">task 1.</span></p><div class="say loud"><b>Ask</b><p>What did they have to find out by themselves?</p></div><div class="say"><b>Expect</b><p>Which keys are mine? How does it start? What does my sign mean? What does the button do?</p></div><h3><span>A new machine in 1972</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 3.</span></p><div class="say loud"><b>Say</b><p>A small company had built a video game that nobody had ever seen. The makers put it in a public place, sat down nearby, and watched the first people walk up. The machine showed its name and no instructions, and it needed two players.</p></div><div class="say loud"><b>Ask</b><p>Later two of the makers argued. One said that a game has lost if people must read to play it. The other one wanted instructions on the machine. Who is right?</p></div><div class="say"><b>Expect</b><p>Both have a point. The machines that they sold carried three short steps.</p></div><div class="say loud"><b>Say</b><p>They learned one more thing from machines in use. The first knobs wore out in about three weeks, so they bought stronger ones.</p></div><p>The game was Pong. The story comes from an interview with one of its makers, which is in the Sources. The place was a tavern, and the text has some coarse words, so read it yourself and don’t hand it out.</p><h3><span>Four promises</span> <span class="min">10 minutes</span></h3><p>Show <span class="nb">slide 4.</span> Teams do <span class="nb">task 2.</span></p><div class="say loud"><b>Ask</b><p>“It starts fast” is no promise yet. What would a stopwatch have to show?</p></div><div class="say"><b>Expect</b><p>A number of seconds, and how many tries of how many.</p></div><div class="say loud"><b>Say</b><p>You may change a number until the day of its test. After that it stands.</p></div><h3><span>Games and roles</span> <span class="min">13 minutes</span></h3><p>Give out the games and the roles. The two volunteers join a team with Lamplighters, because they know it now. Each team opens its game, turns on Show the rules, and plays two rounds with the keys that the lab names.</p><div class="say loud"><b>Say</b><p>Tell nobody from another game how yours works. On <span class="nb">Day 8</span> you need people who don’t know.</p></div><h3><span>The bet</span> <span class="min">4 minutes</span></h3><div class="say loud"><b>Ask</b><p>What fails first on the evening? A switch, a wire, the program, or a person who doesn’t understand?</p></div><p>Each team circles its bet in <span class="nb">task 1.</span> Count hands and write the four numbers on the board. They stay there until <span class="nb">Day 10.</span></p>
+    </section>
+    <section id="p-day-2-where-do-the-hands-go" aria-labelledby="p-day-2-where-do-the-hands-go-h">
+      <h3 id="p-day-2-where-do-the-hands-go-h">Day 2: Where do the hands go? <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a layout in full size, and somebody from another team has put both hands on it. You sign <span class="nb">task 3.</span></p><h3><span>Point, don’t think</span> <span class="min">6 minutes</span></h3><p>Draw eleven circles on the board: two groups of five, and one alone between them. Write no words.</p><div class="say loud"><b>Ask</b><p>Where would you press to start? Point.</p></div><div class="say"><b>Expect</b><p>Most point to the circle that stands alone.</p></div><div class="say loud"><b>Say</b><p>Then Start belongs there. Nobody has to read what everybody expects.</p></div><h3><span>Measure people</span> <span class="min">10 minutes</span></h3><p>Show <span class="nb">slide 5.</span> Teams measure for the first half of <span class="nb">task 3:</span> two people side by side, a hand, and the table.</p><div class="say loud"><b>Ask</b><p>One guest sits in a wheelchair. What does your panel need?</p></div><div class="say"><b>Expect</b><p>Room for knees under the table, and a top that isn’t too high.</p></div><div class="say loud"><b>Say</b><p>The federal standard for tables gives the numbers. The top is 28 to <span class="nb">34 inches</span> above the floor, and the knees have room up to <span class="nb">27 inches.</span> Your panel stands on the table, so it adds its own height.</p></div><h3><span>Paper in full size</span> <span class="min">18 minutes</span></h3><p>Teams draw all eleven switches on the paper, 60 by <span class="nb">30 centimeters,</span> with circles as large as the real ones. Then they draw the small version in <span class="nb">task 3.</span></p><div class="say loud"><b>Ask</b><p>Somebody in your team wants a second button for each player. What does it cost?</p></div><div class="say"><b>Expect</b><p>A hole, a pin, two more pieces of wire, a label, a hundred presses on <span class="nb">Day 7,</span> and a line in the manual.</p></div><div class="say"><b>Look for</b><p>Elbows that meet in the middle, and a Start that a hand hits by accident.</p></div><h3><span>A stranger’s hands</span> <span class="min">7 minutes</span></h3><p>Somebody from another team puts both hands on the paper. The team asks two questions and says nothing else: Which side is yours? Where would you press to start? Then it moves one thing.</p><h3><span>Clear up</span> <span class="min">2 minutes</span></h3><p>The paper stays. Tomorrow it is the pattern for the holes.</p>
+    </section>
+    <section id="p-day-3-build-the-panel" aria-labelledby="p-day-3-build-the-panel-h">
+      <h3 id="p-day-3-build-the-panel-h">Day 3: Build the panel <span class="min">45 minutes</span></h3>
+      <p>At the end of this day eleven switches sit in the panel, and each one opens and closes.</p><h3><span>Two ways to build</span> <span class="min">6 minutes</span></h3><div class="scroll wide" tabindex="0" role="region" aria-label="Table"><table style="--n:3"><thead><tr><th scope="col"></th><th scope="col">A board and arcade buttons</th><th scope="col">Cardboard and foil</th></tr></thead><tbody><tr><td>Panel</td><td>wood, up to <span class="nb">20 mm</span> thick, or stiff cardboard</td><td>two sheets of cardboard</td></tr><tr><td>A switch</td><td>a button in a hole of <span class="nb">30 mm</span></td><td>a lid of 6 by <span class="nb">6 cm</span> with foil under it, on four pieces of foam</td></tr><tr><td>Ground</td><td>one wire from button to button</td><td>one sheet of foil for each player, under the lids</td></tr><tr><td>Price</td><td>about $25 for eleven buttons</td><td>foil, foam and tape</td></tr></tbody></table></div><p>An arcade stick fits in too. It is four switches in one housing, and it takes the pins of the four directions.</p><div class="say loud"><b>Say</b><p>Wear safety glasses at the drill. An adult who knows the drill stands beside it, and the board is clamped.</p></div><h3><span>Build</span> <span class="min">29 minutes</span></h3><p>Tape the paper on the board and mark the middle of each circle through it. Half of the team makes player 1’s side and the other half player 2’s. With wood, put four feet under the corners, so that there is room for wires. Six teams need 66 holes. If there is only one drill, have them made between <span class="nb">Days 2</span> and 3, or take cardboard.</p><div class="say"><b>Look for</b><p>A box that is closed on all sides. Somebody has to reach every switch from below on <span class="nb">Day 9,</span> with guests waiting.</p></div><div class="say"><b>Look for</b><p>A lid that touches its foil without a finger. It needs more foam, or a thinner landing.</p></div><h3><span>Every switch once</span> <span class="min">6 minutes</span></h3><p>Press each one and let it go. A multimeter that beeps shows that a switch closes. Without one, the stars of <span class="nb">Day 4</span> will show it. Teams put the signs of the game beside the two sides, the ring for <span class="nb">player 1</span> and the diamond for <span class="nb">player 2.</span></p><h3><span>Clear up</span> <span class="min">2 minutes</span></h3><p>With foil, make three spare lids tonight. They cost nothing now and a lot on the evening.</p>
+    </section>
+    <section id="p-day-4-the-chart-then-the-wires" aria-labelledby="p-day-4-the-chart-then-the-wires-h">
+      <h3 id="p-day-4-the-chart-then-the-wires-h">Day 4: The chart, then the wires <span class="min">45 minutes</span></h3>
+      <p>At the end of this day the wiring chart is complete, and eleven stars have shown on the screen. You sign <span class="nb">task 4.</span></p><h3><span>One wire breaks</span> <span class="min">7 minutes</span></h3><p>Show <span class="nb">slide 6.</span></p><div class="say loud"><b>Ask</b><p>Right, A and Start died at the same moment. The ground wire goes from switch to switch. Where did it break?</p></div><div class="say"><b>Expect</b><p>Between Left and Right. Everything behind the break has lost its way to ground.</p></div><div class="say loud"><b>Ask</b><p>What if Left alone is dead?</p></div><div class="say"><b>Expect</b><p>Then it is Left’s own wire, from the switch to its pin.</p></div><div class="say loud"><b>Say</b><p>The order of the ground wire belongs on the chart. Without it nobody finds the break.</p></div><h3><span>The chart</span> <span class="min">9 minutes</span></h3><p>Teams do <span class="nb">task 4</span> before anybody touches a wire. Each wire gets a color, and the ground wire gets its order. A sheet of foil has no order, so its team writes “foil” there.</p><h3><span>Thirteen wires</span> <span class="min">20 minutes</span></h3><p>Pull the USB-C cable out first. Each switch has two contacts. One goes to its own pin, and the other one joins the ground wire. Wires made for arcade buttons slide onto the contacts. Solder or tape holds any other wire.</p><p>Thirteen wires reach the Raspberry Pi: one from each of the eleven switches, and a ground wire from each side of the panel. Jumper wires are too short for this. Twist a longer wire onto each free end and tape the joint.</p><p>One person reads a line of the chart aloud, one puts the wire on, and one checks it with a finger. Then they change.</p><div class="say"><b>Look for</b><p>Bare wire that can touch its neighbor. Each joint gets tape of its own.</p></div><div class="say"><b>Look for</b><p>A wire on pin 1, 2, 4 or 17. These pins carry power, and it can break the board.</p></div><h3><span>Eleven stars</span> <span class="min">5 minutes</span></h3><p>Plug the cable in and wait half a minute. Log in with <code>ssh pi@panel1.local</code>, type <code>cd class</code> and start <code>python3 arcade.py</code>. A star means that the switch is closed. Teams press all eleven and tick them on the chart.</p><div class="say"><b>Look for</b><p>A button with a light and no star. It has two contacts more, for the light, and the wires sit on those.</p></div><h3><span>Clear up</span> <span class="min">2 minutes</span></h3><p>Tape the wires to the underside of the panel, so that nothing pulls on the pins.</p>
+    </section>
+    <section id="p-day-5-two-players-one-cable" aria-labelledby="p-day-5-two-players-one-cable-h">
+      <h3 id="p-day-5-two-players-one-cable-h">Day 5: Two players, one cable <span class="min">45 minutes</span></h3>
+      <p>At the end of this day two people play the team’s game on the team’s panel.</p><h3><span>One cable</span> <span class="min">5 minutes</span></h3><div class="say loud"><b>Ask</b><p>Both players’ switches go into one Raspberry Pi and out through one cable. How does the computer know who pressed?</p></div><div class="say"><b>Expect</b><p>Each player needs a controller of their own with a name of its own.</p></div><div class="say loud"><b>Say</b><p>The program makes two, Arcade 1 and Arcade 2. PadForge turns them into two controllers on the cable.</p></div><h3><span>Ask for two controllers</span> <span class="min">14 minutes</span></h3><p>Show <span class="nb">slide 7.</span> One person reads the steps and another one clicks. The details are at the end of the plan. It has to be done once, and PadForge keeps it.</p><div class="say"><b>Look for</b><p>Two different presets. Both controllers share one cable, so both need the same one.</p></div><h3><span>Check, then play</span> <span class="min">16 minutes</span></h3><p>Teams open the lab and choose Check the panel. They press each switch once. The same switch lights up on the page, and the line below says “No other button was pressed.” If the two players are the wrong way around, the button Swap puts them right. Then they play their own game.</p><div class="say"><b>Look for</b><p>A page that shows nothing. The browser sees a controller only after the first press on it.</p></div><h3><span>The repair list</span> <span class="min">6 minutes</span></h3><p>Each team writes down what isn’t right yet and puts a first name beside each line.</p><h3><span>Clear up</span> <span class="min">2 minutes</span></h3><p>Homework until <span class="nb">Day 8:</span> <span class="nb">version 1</span> of the manual, on one page, with at most three steps and one picture.</p>
+    </section>
+    <section id="p-day-6-it-starts-by-itself" aria-labelledby="p-day-6-it-starts-by-itself-h">
+      <h3 id="p-day-6-it-starts-by-itself-h">Day 6: It starts by itself <span class="min">45 minutes</span></h3>
+      <p>At the end of this day the panel comes up without a keyboard, three times of three. You sign <span class="nb">task 5.</span></p><h3><span>Six in the evening</span> <span class="min">4 minutes</span></h3><div class="say loud"><b>Ask</b><p>Somebody needs the outlet for a vacuum cleaner, pulls your plug, and puts it back. What does your panel do?</p></div><div class="say"><b>Expect</b><p>Nothing. Somebody has to log in and start the program.</p></div><h3><span>Give the order</span> <span class="min">12 minutes</span></h3><p>Show <span class="nb">slide 8.</span> It is the file that hands the program to the system.</p><div class="say loud"><b>Ask</b><p>Which line starts the program? Which one brings it back after a crash? Which one says when?</p></div><div class="say"><b>Expect</b><p>ExecStart, Restart=always, and WantedBy. The last one means with every start of the system.</p></div><p>Teams end the program with Ctrl+C and type <code>sudo sh arcade.sh on</code>. It says “The panel is active.”</p><div class="say"><b>Look for</b><p>“Another program is using GPIO 17.” The program still runs in another window. Ctrl+C ends it there.</p></div><h3><span>Pull the plug, three times</span> <span class="min">18 minutes</span></h3><p>Teams choose Check the panel in the lab and do the first half of <span class="nb">task 5.</span> They wait a full minute, pull the USB-C cable out of the Raspberry Pi, count to ten, put it back, and start the watch. Two people press A on both sides again and again. The watch stops when both have lit up on the page. Nobody touches a keyboard.</p><p>A Raspberry Pi 400 needs about half a minute for its start. The two controllers take a few seconds more.</p><div class="say"><b>Look for</b><p>Two sides that have traded places after a start. Swap puts them right, but a guest won’t know that. It belongs on the repair list.</p></div><h3><span>What it notes</span> <span class="min">7 minutes</span></h3><p>From now on the program writes one line a minute into a file. Teams look at it and finish <span class="nb">task 5.</span></p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>sudo cat /var/lib/arcade/minutes.csv</b>
+</span></code></pre><div class="say loud"><b>Ask</b><p>The first number of each line is the minute. Why does it go back <span class="nb">to 1?</span></p></div><div class="say"><b>Expect</b><p>The program was started again. That happened after each pull.</p></div><h3><span>Clear up</span> <span class="min">2 minutes</span></h3><p>The order stays. From today on the panel starts by itself.</p>
+    </section>
+    <section id="p-day-7-a-hundred-presses" aria-labelledby="p-day-7-a-hundred-presses-h">
+      <h3 id="p-day-7-a-hundred-presses-h">Day 7: A hundred presses <span class="min">45 minutes</span></h3>
+      <p>At the end of this day every switch has three counts that agree, and another team has found a fault with your chart alone. You sign <span class="nb">tasks 6</span> <span class="nb">and 7.</span></p><h3><span>None is not never</span> <span class="min">8 minutes</span></h3><div class="say loud"><b>Ask</b><p>You press a switch <span class="nb">100 times</span> and no press is lost. On the evening somebody presses it <span class="nb">1,600 times.</span> How many can be lost then?</p></div><div class="say"><b>Expect</b><p>“None.” Then somebody says “a few”.</p></div><div class="say loud"><b>Say</b><p>A switch that loses 3 of 100 presses gets through a test of 100 without any loss about once in 20 tries. Luck can hide that much.</p></div><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">Pressed, and none lost</th><th scope="col">Then the switch loses at most about</th></tr></thead><tbody><tr><td><span class="nb">100 times</span></td><td>3 of 100</td></tr><tr><td><span class="nb">400 times</span></td><td>3 of 400</td></tr><tr><td><span class="nb">1,100 times</span></td><td>3 of 1,100</td></tr></tbody></table></div><p>The rule is three divided by the number of tries. All eleven switches together make 1,100 presses. If they are all built in the same way, the third line holds for the panel.</p><p>People who test game controllers know this. On Gamepadla, the site of John Punch, a machine presses a button hundreds of times for one result.</p><h3><span>Three counts</span> <span class="min">17 minutes</span></h3><p>Show <span class="nb">slide 9.</span> Teams type <code>sudo systemctl stop arcade</code> and start <code>python3 arcade.py</code> by hand, because its window shows the counts. In the lab they choose Check the panel and press Zero the counts. Enter does the same in the program’s window. Then one person presses a switch <span class="nb">100 times</span> and counts aloud. Two people can work at once, one on each side, because each switch has a count of its own.</p><div class="say loud"><b>Ask</b><p>The finger says 100, the program says 97, and the page says 97. Where did three presses get lost?</p></div><div class="say"><b>Expect</b><p>Before the program. The contact or the wire is bad, and the cable to the computer is fine.</p></div><p>After a repair the switch gets a new hundred. At the end the teams type <code>sudo systemctl start arcade</code>.</p><h3><span>Break it, find it</span> <span class="min">16 minutes</span></h3><p>Teams do <span class="nb">task 7.</span> Each team breaks one thing on its own panel while the others look away. Then two people from another team find the fault with the chart alone. The builders say nothing and take the time.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">What the players notice</th><th scope="col">Where to look first</th></tr></thead><tbody><tr><td>One switch is dead</td><td>Its own wire, at the switch and at the pin</td></tr><tr><td>Several of one side are dead</td><td>The ground wire broke just before the dead one with the lowest number</td></tr><tr><td>One whole side is dead</td><td>Its ground wire, at the pin</td></tr><tr><td>A switch is always on</td><td>Its wire touches ground, or a lid is pressed flat</td></tr><tr><td>Two switches answer together</td><td>Their wires touch</td></tr><tr><td>The wrong button answers</td><td>Two wires are swapped</td></tr></tbody></table></div><div class="say"><b>Look for</b><p>Two people who start to pull wires at once. Send them back to the chart: What works? What doesn’t? What do the dead ones share?</p></div><h3><span>Clear up</span> <span class="min">2 minutes</span></h3><p>Each team puts its own fault right and presses all eleven once more.</p>
+    </section>
+    <section id="p-day-8-the-manual" aria-labelledby="p-day-8-the-manual-h">
+      <h3 id="p-day-8-the-manual-h">Day 8: The manual <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has two versions of its manual and the seconds of six strangers. You sign <span class="nb">task 8.</span></p><h3><span>The rules</span> <span class="min">5 minutes</span></h3><p>Show <span class="nb">slide 10.</span> In a class of 24 with six teams, each game has 16 people who don’t know it, and its two teams <span class="nb">need 12.</span></p><div class="say loud"><b>Ask</b><p>Why does the partner from your team do only what the stranger says?</p></div><div class="say"><b>Expect</b><p>Otherwise the partner explains the game by playing it.</p></div><h3><span><span class="nb">Version 1,</span> three strangers</span> <span class="min">13 minutes</span></h3><p>The manual hangs beside the panel. The clock runs from New guests on, so reading counts too. “Got it” is a lamp that nobody lights by luck. In Lamplighters it is the seventh lamp, because it needs both players at once.</p><div class="say"><b>Look for</b><p>Teams that help with a finger, a nod or a look. Then that stranger’s time doesn’t count.</p></div><h3><span>What did they do?</span> <span class="min">6 minutes</span></h3><p>Teams write what each stranger did that the manual didn’t expect. Each change in <span class="nb">version 2</span> needs one of these lines as its reason.</p><h3><span><span class="nb">Version 2,</span> three new strangers</span> <span class="min">13 minutes</span></h3><p>The same rules, with people who haven’t seen <span class="nb">version 1.</span></p><h3><span>Is that a difference?</span> <span class="min">4 minutes</span></h3><div class="say loud"><b>Ask</b><p><span class="nb">Version 1</span> took 48, 55 and <span class="nb">90 seconds.</span> <span class="nb">Version 2</span> took 30, 41 and 52. Is <span class="nb">version 2</span> better?</p></div><div class="say"><b>Expect</b><p>52 is more than 48. The numbers overlap.</p></div><div class="say loud"><b>Say</b><p>Our rule is simple. If all three of one version are faster than all three of the other one, we call it a difference. Luck alone puts all three of <span class="nb">version 2</span> first once in <span class="nb">20 times.</span> If they overlap, we write “no clear difference”, and that earns full points.</p></div><h3><span>Clear up</span> <span class="min">2 minutes</span></h3><p>The better version gets a clean copy for the evening.</p>
+    </section>
+    <section id="p-day-9-arcade-night" aria-labelledby="p-day-9-arcade-night-h">
+      <h3 id="p-day-9-arcade-night-h">Day 9: Arcade Night <span class="min">45 minutes</span></h3>
+      <p>The doors are open for an evening of two hours, or for one class period with another class. The minutes below are for one period. At the end of this day each team has its log and its record.</p><h3><span>Set up</span> <span class="min">8 minutes</span></h3><p>One table for each team, with chairs. Tape every cable to the floor. Set each computer so that it never goes to sleep, because the Raspberry Pi lives on its power. A sign at the door says: “Our panels count presses. They don’t know who you are.”</p><p>Teams open the lab, type <code>sudo sh arcade.sh new</code> in the terminal, and press Enter when the doors open. This empties the record. From now on the record and the log count the same minutes. Then they go back to the lab and press Wall only. The key N still means New guests there.</p><h3><span>Doors open</span> <span class="min">27 minutes</span></h3><p>Show <span class="nb">slide 11</span> to the hosts before the guests come in. Two hosts stay at each panel, and the others are guests at the other tables. Then they change.</p><div class="say loud"><b>Say</b><p>Say nothing for the first minute. If your guests are still lost then, help them, and write it into the log. That is a fault of the manual, and it is the best thing you’ll learn tonight.</p></div><p>Nobody writes down a guest’s name or age, and nobody takes pictures of guests.</p><h3><span>Save it</span> <span class="min">6 minutes</span></h3><p>Teams save two things: the lab’s table with Save as CSV, and the record of the Raspberry Pi in a file. The table is gone when the page closes.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>sudo cat /var/lib/arcade/minutes.csv &gt; evening.csv</b>
+</span></code></pre><h3><span>Clear up</span> <span class="min">2 minutes</span></h3><p>The panels stay whole. Tomorrow somebody will want to look at a wire.</p>
+    </section>
+    <section id="p-day-10-what-the-evening-said" aria-labelledby="p-day-10-what-the-evening-said-h">
+      <h3 id="p-day-10-what-the-evening-said-h">Day 10: What the evening said <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has its numbers, and each student has written <span class="nb">task 10</span> alone.</p><h3><span>Read the record</span> <span class="min">13 minutes</span></h3><p>The second number is how many minutes the doors were open.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>python3 evening.py evening.csv 120</b>
+</span></code></pre><p>Teams fill in <span class="nb">task 9.</span> Then each team writes four numbers on the board: presses in all, the busiest switch, minutes down, and the slowest pair of guests.</p><h3><span>Two answers</span> <span class="min">9 minutes</span></h3><p>Show <span class="nb">slide 12.</span></p><div class="say loud"><b>Ask</b><p>The program says it ran for 119 of <span class="nb">120 minutes.</span> The hosts’ log says that all was well for 113. Who is right?</p></div><div class="say"><b>Expect</b><p>Both. A program that runs can’t know that a wire is off.</p></div><div class="say loud"><b>Ask</b><p>Could you have seen it in the record?</p></div><div class="say"><b>Expect</b><p>Yes. Player 2’s Left has no presses for four minutes, while the other switches have theirs.</p></div><h3><span>The promises and the bet</span> <span class="min">7 minutes</span></h3><p>Go through the four promises. Each team says which one held and which one didn’t. Then put the bets beside what really failed first.</p><h3><span>Decide alone</span> <span class="min">12 minutes</span></h3><p>Each student writes <span class="nb">task 10.</span></p><div class="say loud"><b>Say</b><p>A yes and a no can both earn full points. The numbers carry it.</p></div><h3><span>One last question</span> <span class="min">2 minutes</span></h3><p>Show <span class="nb">slide 13.</span></p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Build one cardboard panel for each team before the project and leave out <span class="nb">Days 2</span> and 3. With another class as guests on <span class="nb">Day 9</span> that makes eight days. <span class="nb">Task 3</span> falls away, and the first line of the rubric counts the chart alone.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“It works.” With you beside it. Go and stand at the other end of the room.</li><li>“We only told them one thing.” Then you tested yourselves, and that stranger is used up.</li><li>“100 of 100, so it never fails.” It may still lose 3 of 100. The evening has more presses than your test.</li><li>“The program ran all evening, so all was fine.” Look for a switch that has none while others have some.</li><li>“More buttons make a better panel.” Each one costs a pin, wire, a label and a hundred presses.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English label the panel with words from the word list and “up”, “down”, “left”, “right”. A manual with three pictures and no sentence is a good manual, and strangers will tell whether it works. Sentence starters: “Our panel promises to ___ within ___.” “It stopped because ___, and we ___.”</p><p>Students with an IEP or a 504 plan can get a board with its holes made, speak the log while a partner writes, and give <span class="nb">task 10</span> by voice: a yes or a no, two numbers, and the first change. Every team has a role that needs no small wires. A student who doesn’t want to host guests can keep the log.</p><p>The games have to be seen. A student who doesn’t see them well can lead the layout, where hands decide, and the count of presses. Raised signs beside the buttons help everybody who looks at the screen.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>How much can luck hide? A switch loses the share <em>p</em> of its presses. This is the chance that a test of <em>n</em> presses shows no loss:</p><p class="formula"><img class="eq" src="media/formula-1-dark.svg" width="78" height="27" alt="1 minus p, to the power of n"></p><p>Find the <em>p</em> for which this chance is <span class="nb">5 percent</span> when <em>n</em> is 100. It is 0.0295, close to 3 divided by 100. How many presses without a loss does a team need to promise less than 1 lost press in 1,000?</p><p class="formula"><img class="eq" src="media/formula-2-dark.svg" width="198" height="55" alt="n is the natural logarithm of 0.05 divided by the natural logarithm of 0.999, which is about 2994"></p><p>A machine can press for you. The plans of the one that Gamepadla’s testers use are <a href="https://github.com/cakama3a/Prometheus82">online</a>. It is called Prometheus 82. A class may build one for noncommercial use and puts this notice on it: <code>Based on Prometheus 82 by John Punch (https://gamepadla.com)</code>. Look at the page before your students do.</p><p>How often is often enough? The panel’s program looks at each switch every <span class="nb">5 milliseconds.</span> On December 30, 2026, more than half of the 237 controllers with a cable on Gamepadla needed less than <span class="nb">5 milliseconds</span> for their whole way to the computer. Would a guest notice the difference? Change <code>LOOK</code> in <code>arcade.py</code>, and let strangers decide without knowing which one they have.</p>
+    </section>
+    <section id="p-with-one-raspberry-pi" aria-labelledby="p-with-one-raspberry-pi-h">
+      <h3 id="p-with-one-raspberry-pi-h">With one Raspberry Pi</h3>
+      <p>The class builds one panel, and each team takes a part: the layout, player 1’s side, player 2’s side, the program and the start, the manual, the evening. Each team hands in the tasks of its part and signs the wiring chart. For the manual, three teams write one for each of the three games. Everybody writes <span class="nb">task 10.</span></p>
+    </section>
+    <section id="p-without-a-raspberry-pi" aria-labelledby="p-without-a-raspberry-pi-h">
+      <h3 id="p-without-a-raspberry-pi-h">Without a Raspberry Pi</h3>
+      <p>Cut eleven holes into a sheet of cardboard and lay it over a computer’s keyboard, one hole for each key with a dot. The lab takes these keys. The layout, the manual, the strangers, the log and the decision stay as they are. The wiring chart lists keys in place of pins. For the first promise somebody who has never done it starts the lab with a card of your steps. The three counts become two, the finger and the page.</p>
+    </section>
+    <section id="p-getting-the-raspberry-pi-ready" aria-labelledby="p-getting-the-raspberry-pi-ready-h">
+      <h3 id="p-getting-the-raspberry-pi-ready-h">Getting the Raspberry Pi ready</h3>
+      <ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give each Raspberry Pi a name of its own, such as <code>panel1</code>, a user name, your Wi-Fi, and turn on SSH.</li><li>Connect the USB-C port to the computer with a cable that carries data, and give it two minutes.</li><li>Open a terminal on the computer. Log in, get the class files and set them up with the lines below. The names <code>pi</code> and <code>panel1</code> stand for the ones you chose. No line that <code>check.py</code> prints may start with “NO”. If one does, it says what to do.</li><li>Open <code>http://panel1.local</code> in the computer’s browser. The first time, the page shows an access code. Write it on a sticker for the board and click Open Page, because every other browser asks for it.</li><li>A Raspberry Pi from another lesson may have controllers in its sidebar already. Click the X on each of them. PadForge doesn’t ask first.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>ssh pi@panel1.local</b>
+</span><span><span class="you">$ </span><b>wget https://padforge.org/embedded/education/class.tar.gz</b>
+</span><span><span class="you">$ </span><b>tar xzf class.tar.gz</b>
+</span><span><span class="you">$ </span><b>cd class</b>
+</span><span><span class="you">$ </span><b>sudo sh setup.sh</b>
+</span><span><span class="you">$ </span><b>python3 check.py</b>
+</span></code></pre><p>The picture shows a 4 Model B or a 5 with its USB ports to the right. A 400, 500 or 500+ has its pins at the back, and there you turn the picture upside down. Pin 1 is at the top right then. Pins 1 and 40 are labeled.</p><figure><div class="scroll broad"><img src="media/pins.svg" width="600" height="271" alt="The 40 pins of a Raspberry Pi in two rows, with 13 wires. In the lower row player 1 has Up on pin 11, Down on 13, Left on 29, Right on 31, A on 33, Start on 35 and ground on 39. In the upper row player 2 has Up on pin 12, Down on 16, Left on 32, ground on 34, Right on 36 and A on 38. Pins 1, 2, 4 and 17 are crossed out because they carry power. On a 4 Model B and a 5, the USB ports are at the right." loading="lazy"></div><figcaption><span class="nb">Player 1</span> has the lower row and <span class="nb">player 2</span> the upper one. No power pin is beside any of these wires.</figcaption></figure><p>The two controllers of <span class="nb">Day 5,</span> click by click:</p><ol><li>Start <code>python3 arcade.py</code> and open PadForge’s page. Home says “Arcade 1”, “Connected”, and asks what games should see. Click PlayStation.</li><li>The new controller’s page opens. At its top set Preset to “DualSense (PS5)”. The preset with “Full” behind its name brings a sound card along, which a panel doesn’t need.</li><li>Click Add Controller in the sidebar. Beside Driven By, “Arcade 2” is picked already. Click PlayStation.</li><li>Set the same preset. While the two differ, one of them stays off the cable.</li><li>Home shows two cards. One says “Driven by Arcade 1” and the other one “Driven by Arcade 2”.</li></ol><p>The computer and the Raspberry Pi have to be in the same network for PadForge’s page. The game needs only the USB cable. Many school networks keep devices apart. A small router without internet does the job, and then <code>scp class.tar.gz pi@panel1.local:</code> brings the class files over from the computer. Load the lab while the computer has internet. After that it works without.</p><p>If Steam runs on the computer, close it. It can take controllers for itself.</p><p>After the project, <code>sudo sh arcade.sh off</code> takes the panel’s program off the Raspberry Pi. If you leave it there, it starts at every lesson and keeps the eleven pins. The command deletes the record too, so save it first, as on <span class="nb">Day 9.</span></p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 14-19, 300 minutes, about 90 of them on a screen. Counts as Engineering or computer science.</p>
+    <p class="ls-gets"><a href="B14-arcade-night-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="B14-arcade-night-home-guide.pdf" download aria-label="Home guide, PDF, 92 KB">PDF<span>92 KB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child builds an arcade panel for two players, writes its manual, and opens it for a family evening. It takes five days of an hour each. You are the first stranger, so don’t look at the game before <span class="nb">Day 1.</span></p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One Raspberry Pi with PadForge Embedded, a computer with a browser, and 13 jumper wires, female to male. The steps are in the project plan under “Getting the Raspberry Pi ready”.</li><li>No Raspberry Pi? A sheet of cardboard with eleven holes over the computer’s keyboard is a panel too. The plan says how.</li><li>Eleven arcade buttons and a board, or cardboard, kitchen foil, soft foam and tape. Eleven buttons cost about $25, and an adult drills the holes.</li><li>About <span class="nb">8 meters</span> of thin insulated wire, scissors, a marker, and the project packet, printed once.</li><li>Four people for <span class="nb">Day 5</span> who have never seen the game. Relatives and neighbors count.</li></ul>
+    </section>
+    <section id="h-day-1-two-strangers-four-promises" aria-labelledby="h-day-1-two-strangers-four-promises-h">
+      <h3 id="h-day-1-two-strangers-four-promises-h">Day 1: Two strangers, four promises <span class="min">60 minutes</span></h3>
+      <p>Your child opens the lab and puts dots on eleven keys: W, A, S, D, F, the four arrows, Enter and Space. You and somebody else sit down and play. If there are only two of you, turn on “Computer as <span class="nb">player 2”.</span> For two minutes your child says nothing and fills in <span class="nb">task 1.</span></p><div class="say loud"><b>Ask</b><p>What did I have to find out by myself?</p></div><div class="say"><b>Expect</b><p>Which keys are mine, how it starts, what the sign means, what the button does.</p></div><p>Then your child writes the four promises of <span class="nb">task 2</span> with a number in each, measures the family for <span class="nb">task 3,</span> and draws the panel in full size.</p>
+    </section>
+    <section id="h-day-2-build-it" aria-labelledby="h-day-2-build-it-h">
+      <h3 id="h-day-2-build-it-h">Day 2: Build it <span class="min">60 minutes</span></h3>
+      <p>Your child cuts or drills the panel and puts the eleven switches in. The underside stays open. Then the wiring chart in <span class="nb">task 4</span> gets its colors and the order of the ground wire. No wire goes on a pin today.</p>
+    </section>
+    <section id="h-day-3-wires-and-the-first-game" aria-labelledby="h-day-3-wires-and-the-first-game-h">
+      <h3 id="h-day-3-wires-and-the-first-game-h">Day 3: Wires and the first game <span class="min">60 minutes</span></h3>
+      <p>Pull the USB-C cable out before anybody touches a pin. Your child reads a line of the chart aloud and puts the wire on, and you check it with a finger.</p><div class="say loud"><b>Say</b><p>Pins 1, 2, 4 and 17 carry power. A wire on one of them can break the Raspberry Pi. The wires can’t hurt you.</p></div><p>After the eleven stars your child makes the two controllers in PadForge. The clicks are in the plan. Then you two play.</p>
+    </section>
+    <section id="h-day-4-on-its-own-a-hundred-times" aria-labelledby="h-day-4-on-its-own-a-hundred-times-h">
+      <h3 id="h-day-4-on-its-own-a-hundred-times-h">Day 4: On its own, a hundred times <span class="min">60 minutes</span></h3>
+      <p><code>sudo sh arcade.sh on</code> hands the program to the system. Pull the plug three times, a full minute apart, and take the seconds for <span class="nb">task 5.</span> Then press each switch <span class="nb">100 times</span> for <span class="nb">task 6,</span> and take turns. Break one thing while your child looks away, and let the chart find it for <span class="nb">task 7.</span></p><div class="say loud"><b>Ask</b><p>None of 100 presses was lost. Can one be lost tomorrow?</p></div><div class="say"><b>Expect</b><p>Yes. The switch may still lose up to about 3 of 100.</p></div>
+    </section>
+    <section id="h-day-5-the-family-arcade" aria-labelledby="h-day-5-the-family-arcade-h">
+      <h3 id="h-day-5-the-family-arcade-h">Day 5: The family arcade <span class="min">60 minutes</span></h3>
+      <p>Your child writes a manual with three steps and one picture. Two strangers try it, one after the other, while a partner does only what they say. Then your child changes what they stumbled over, and two new strangers try <span class="nb">version 2.</span> With two and two, luck alone makes the new one look better once in <span class="nb">6 times,</span> so say “it looks shorter”. Empty the record with <code>sudo sh arcade.sh new</code> and leave the panel on for the rest of the evening. Your child keeps the log, reads the record with the commands of <span class="nb">Days 9</span> and 10, and writes <span class="nb">task 10</span> alone. Score the packet together with the rubric. At home four strangers are enough.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 10 to 13: One player’s side with six switches, and you put the wires on. The lab’s switch “Computer as <span class="nb">player 2”</span> plays along.</li><li>Age 18 and up: The first stretch task, and a panel that stays on for a week. The record tells how it went.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Your child planned and wired a device with eleven switches, made a program start by itself, tested each switch with 100 presses, wrote and tested instructions with people who hadn’t seen them, and drew a conclusion from a record. Keep the packet, both manuals and the wiring chart.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>Standards for Technological and Engineering Literacy</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>ABET EAC student outcomes</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>CS2023 (ACM, IEEE-CS, AAAI)</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw10"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw11"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw12"><span>National Career Clusters Framework</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]),.ls-tables:has(#fw10:checked) [data-fw]:not([data-fw="10"]),.ls-tables:has(#fw11:checked) [data-fw]:not([data-fw="11"]),.ls-tables:has(#fw12:checked) [data-fw]:not([data-fw="12"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, English language arts</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/ELA_Standards1.pdf#page=64"><span class="nb">WHST.9-10.1</span></a></td><td role="cell">Argue for a claim in a school subject with data, and be fair to the other side</td><td role="cell">Part</td><td role="cell">Each student argues for a yes or a no with two numbers and says what the numbers can’t tell. The argument is one paragraph long.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/ELA_Standards1.pdf#page=66"><span class="nb">WHST.11-12.5</span></a></td><td role="cell">Improve a text by planning, revising and rewriting it for its reader</td><td role="cell">Full</td><td role="cell">Teams write a manual of one page, watch three strangers use it, and rewrite it for three new ones, with a reason for each change.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/hs-ets1-2-engineering-design"><span class="nb">HS-ETS1-2</span></a></td><td role="cell">Split a hard real problem into smaller ones that engineering can solve, and design the answer</td><td role="cell">Part</td><td role="cell">Teams split a panel for two players into layout, wiring, start and manual and solve each in turn, for a problem of modest size.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/hs-ets1-3-engineering-design"><span class="nb">HS-ETS1-3</span></a></td><td role="cell">Judge a solution to a hard real problem by ranked goals and trade-offs, such as cost, safety, reliability, looks and effects on society</td><td role="cell">Part</td><td role="cell">Teams judge their panel by how it held up in a stress test and one evening of use, without cost or effects on society.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=13">SEP Engaging in Argument from Evidence <span class="nb">(9-12)</span></a></td><td role="cell">State a claim about nature or a design and defend it with evidence</td><td role="cell">Full</td><td role="cell">Each student says yes or no to a month without the builders and defends it with two numbers from the tests or the evening.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=25"><span class="nb">3A-AP-22</span></a></td><td role="cell">Make a program or a device as a team with set roles and shared tools</td><td role="cell">Part</td><td role="cell">Team members take roles and build one arcade panel together, with a ready-made program and without a shared tool for it.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=20"><span class="nb">3A-CS-03</span></a></td><td role="cell">Write a guide that helps other people find and repair faults</td><td role="cell">Part</td><td role="cell">Teams write a chart and a repair card that lead somebody else to a fault, and test the chart on two people from another team. How to mend it is left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=52"><span class="nb">HS-ALG-IM-09</span></a></td><td role="cell">Design technology by starting from the people who will use it</td><td role="cell">Part</td><td role="cell">Teams place switches by measured hands and elbows and let somebody else point to Start. They don’t ask future users what they need.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=66"><span class="nb">HS-PRO-TR-19</span></a></td><td role="cell">Check whether technology does what its plan and its design values ask for</td><td role="cell">Part</td><td role="cell">Teams check their panel against four promises with numbers that they made on Day 1. They don’t rate its design values.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=67"><span class="nb">HS-PRO-TR-20</span></a></td><td role="cell">Improve technology with test results and comments from users</td><td role="cell">Full</td><td role="cell">Teams move a switch after a stranger’s hands, repair what the counts show, and rewrite the manual after three strangers.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=143"><span class="nb">S1-GMD-PX-06</span></a></td><td role="cell">Watch people use a game and turn what goes wrong into design changes</td><td role="cell">Part</td><td role="cell">Teams watch strangers meet a game and change the panel and its manual for what went wrong. The game itself stays as it is.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=148"><span class="nb">S1-PHY-HC-01</span></a></td><td role="cell">Build a circuit that gives a small device its power and its control</td><td role="cell">Part</td><td role="cell">Teams wire eleven switches from their own layout and repair what breaks, with switches as the only parts.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=148"><span class="nb">S1-PHY-IO-02</span></a></td><td role="cell">Join sensors, motors and other parts to a small computer so that they work together</td><td role="cell">Part</td><td role="cell">Teams connect eleven switches to one Raspberry Pi that passes them on to a computer, for input alone.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=152"><span class="nb">S2-PHY-PP-06</span></a></td><td role="cell">Run a team project on a device with a set way of planning</td><td role="cell">Part</td><td role="cell">Teams share roles and bring a panel through ten planned days to an open evening, without a named method of project management.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.4.c</a></td><td role="cell">Build a trial version, test it and improve it in rounds</td><td role="cell">Full</td><td role="cell">Teams build a panel, count its presses, repair it and count again, and their manual goes through two versions.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.5.b</a></td><td role="cell">Gather data, study it with digital tools and show it in ways that help decide</td><td role="cell">Part</td><td role="cell">A program records the evening, another one sums it up, and teams decide with its numbers what has to change. They draw no chart.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.6.d</a></td><td role="cell">Fit the message and its form to the people who will get it</td><td role="cell">Full</td><td role="cell">Teams write a manual for people who have never seen the game and a chart for whoever repairs the panel, and test both on such readers.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.7.c</a></td><td role="cell">Do a fair share in a team where people have different roles</td><td role="cell">Full</td><td role="cell">Each member takes a role, and together the team brings a panel from a plan to an open evening.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">Standards for Technological and Engineering Literacy</h3>
+      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7Z</span></a></td><td role="cell">Design around the person who will use it</td><td role="cell">Part</td><td role="cell">Teams start from hands, elbows and a guest in a wheelchair, and from where a stranger expects Start. They don’t ask the players for wishes.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-8P</span></a></td><td role="cell">Find what is wrong with a system, set it right and keep it safe</td><td role="cell">Part</td><td role="cell">Teams put their panel through a stress test and repair what fails, without a set check for safety.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-8Q</span></a></td><td role="cell">Use data to decide about a product or system</td><td role="cell">Part</td><td role="cell">Teams join the program’s record, the hosts’ log and the lab’s times and decide what to change first. One evening shows no trend.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">ABET EAC student outcomes</h3>
+<p class="fine">2026-2027</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2026-2027/">EAC Criterion 3 (2)</a></td><td role="cell">Design something that meets stated needs and weighs its wider effects</td><td role="cell">Part</td><td role="cell">Teams design a panel for the people who will play on it, and leave out health, environment and economics.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2026-2027/">EAC Criterion 3 (3)</a></td><td role="cell">Explain work clearly to different listeners</td><td role="cell">Part</td><td role="cell">Teams write for guests and for whoever repairs the panel, and each student writes a decision for a library. Each piece is one page or less.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2026-2027/">EAC Criterion 3 (5)</a></td><td role="cell">Work well in a team that plans and meets its goals</td><td role="cell">Part</td><td role="cell">Teams set roles and finish by a fixed evening, as practice on a small scale.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2026-2027/">EAC Criterion 3 (6)</a></td><td role="cell">Run experiments, read the data and draw conclusions</td><td role="cell">Part</td><td role="cell">Teams count presses, say what 100 clean ones prove, and judge the record of an evening, with procedures that are given to them.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">CS2023 (ACM, IEEE-CS, AAAI)</h3>
+<p class="fine">2023, body of knowledge</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">HCI-Evaluation</span></a></td><td role="cell">Test a design with people</td><td role="cell">Part</td><td role="cell">Teams time three strangers with each of two versions, keep silent, and write down what surprised them. The groups are small, and one simple rule compares them.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g9">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.CS.3</span></a></td><td role="cell">Write a guide that helps other people find and repair faults</td><td role="cell">Part</td><td role="cell">Teams write where to look first for six signs of trouble, and two people from another team find a real fault with the chart. The repair is left to the reader.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g10">Florida: Computer Science</h3>
+<p class="fine">Florida’s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/120001">SC.912.ET.1.2</a></td><td role="cell">Describe physical and cognitive challenges people meet when they learn to use an interface</td><td role="cell">Full</td><td role="cell">Students write down what two strangers have to find out at a new game, and measure hands, elbows and the table for the people at the panel.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g11">New York: Computer Science and Digital Fluency</h3>
+<p class="fine">December 2020, full implementation since September 2024</p>      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">9-12.CT.10</span></a></td><td role="cell">Make something with a computer as a team for certain users, and explain it in writing</td><td role="cell">Full</td><td role="cell">Teams build a panel for guests, and write a manual for the players and a wiring chart for whoever repairs it.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">9-12.IC.6</span></a></td><td role="cell">Make things with a computer that meet the needs of users with disabilities</td><td role="cell">Part</td><td role="cell">Teams measure the table and keep the panel below the height that the federal standard for tables allows. The game itself isn’t checked for access.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">9-12.NSD.3</span></a></td><td role="cell">Work out steps for finding and repairing faults that other people can follow</td><td role="cell">Part</td><td role="cell">Teams give each of six signs of trouble its first place to look, on a card at the panel for whoever stands there. The steps after the first one are left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g12">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g12">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=4">§127.391(d)(10)(B)</a></td><td role="cell">Set goals, objectives and requirements for an engineering problem</td><td role="cell">Full</td><td role="cell">Teams turn four wishes for a panel into promises, each with a number and a test.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=4">§127.391(d)(10)(F)</a></td><td role="cell">Test and judge proposed solutions with engineering methods</td><td role="cell">Full</td><td role="cell">Teams test starts, presses and faults and judge the panel by numbers that they wrote down before.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=49">§127.402(d)(12)(B)</a></td><td role="cell">Repeat steps of the design process to improve a solution</td><td role="cell">Full</td><td role="cell">Teams count, repair and count again, and the manual goes through two rounds.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=60">§127.690(d)(6)(F)</a></td><td role="cell">Improve a design in rounds with a set test procedure</td><td role="cell">Full</td><td role="cell">Both versions of the manual meet three new strangers under the same rules, and each repaired switch gets a new hundred presses.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=68">§127.696(d)(5)(E)</a></td><td role="cell">Let somebody new try a program together with its instructions</td><td role="cell">Full</td><td role="cell">Teams hand their panel and its manual of one page to guests who have never seen it, and report how the evening went.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=69">§127.696(d)(8)(I)</a></td><td role="cell">Build a first version, test it against what was asked and improve it</td><td role="cell">Full</td><td role="cell">Teams build a panel, test it against four promises with numbers, and repair or move what fails.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="12">
+      <h3 id="g13">National Career Clusters Framework</h3>
+<p class="fine">Modernized framework, October 2024</p>      <table role="table" aria-labelledby="g13">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://careertech.org/career-clusters/advanced-manufacturing/">Advanced Manufacturing: Engineering</a></td><td role="cell">Field of work: designing products and making production better</td><td role="cell">Part</td><td role="cell">Teams lay out, wire, test and repair a panel and decide with numbers what to improve. They build one panel and not a series.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://careertech.org/career-clusters/digital-technology/">Digital Technology: Information Technology (IT) Support &amp; Services</a></td><td role="cell">Field of work: setting up computers and helping people when something breaks</td><td role="cell">Part</td><td role="cell">Teams make a program start by itself, write a card for whoever has to help, and keep a log of each fault, for one device and one evening.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Give credit as “PadForge Education, padforge.org/embedded/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>The first evening of Pong, the argument about instructions, the three steps, the knobs: <a href="https://mads.si.edu/mads/id/NMAH-AC1498_Transcript_AllanAlcorn">an interview with Allan Alcorn</a>, who built it. Smithsonian, Video Game Pioneers Oral History Collection, March 16, 2018, printed <span class="nb">pages 13</span> and 20. It is one maker’s memory.</li><li>Tables for everybody: <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/">2010 ADA Standards for Accessible Design</a>, sections 305.3, 306.3 and 902.3.</li><li>Three divided by the number of tries: J. A. Hanley and A. Lippman-Hand, <a href="https://doi.org/10.1001/jama.1983.03330370053031">If Nothing Goes Wrong, Is Everything All Right?</a>, JAMA 249, 1983.</li><li>Numbers from Gamepadla (gamepadla.com), read December 30, 2026: <a href="https://gamepadla.com/latency/">latency</a>.</li><li>Two controllers on one cable: <a href="https://padforge.org/docs/embedded/guides/several-controllers/">the guide</a>.</li><li>The unit file: <a href="https://man7.org/linux/man-pages/man5/systemd.service.5.html">systemd.service</a>.</li><li>Adafruit’s prices on December 30, 2026: <a href="https://www.adafruit.com/product/3490">arcade buttons</a> for holes of 30 millimeters, $2.25 each from ten on, and <a href="https://www.adafruit.com/product/1152">wires that slide onto them</a>, $4.95 for ten pairs. Its <a href="https://www.adafruit.com/product/480">arcade stick</a> has four switches and costs $14.95.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>ISTE Standards © 2024 4.02, ISTE (International Society for Technology in Education), iste.org. All rights reserved.</p><p>International Technology and Engineering Educators Association. (2020). Standards for technological and engineering literacy: The role of technology and engineering in STEM education. www.iteea.org/STEL.aspx</p><p>ABET did not review these lessons.</p><p>PlayStation and DualSense are trademarks of Sony Interactive Entertainment.</p><p>Raspberry Pi is a trademark of Raspberry Pi Ltd.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Any input. Any controller.<br>Any screen.</p></div>
+      <div><h2>Products</h2><ul><li><a href="/">PadForge for Windows</a></li><li><a href="/embedded/">PadForge Embedded</a></li><li><a href="/specs.html">Specifications</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/embedded/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/embedded/">Embedded documentation</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/PadForge">GitHub</a></li><li><a href="https://github.com/hifihedgehog/PadForge/issues">Issues</a></li><li><a href="https://github.com/hifihedgehog/PadForge/discussions">Discussions</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li><li><a href="https://hidmaestro.org">HIDMaestro</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>PadForge™ is a trademark of hifihedgehog. U.S. trademark application pending. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

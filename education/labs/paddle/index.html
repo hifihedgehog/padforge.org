@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paddle lab | PadForge Education</title>
+<meta name="description" content="Turn a knob, aim a hit or move a paddle, and find out which control hits the most balls. A free lab in the browser. Works with a game controller or without one.">
+<link rel="canonical" href="https://padforge.org/education/labs/paddle/">
+<meta property="og:title" content="Paddle lab">
+<meta property="og:description" content="Turn a knob, aim a hit or move a paddle, and find out which control hits the most balls.">
+<meta property="og:url" content="https://padforge.org/education/labs/paddle/">
+<meta property="og:image" content="https://padforge.org/education/img/social.jpg">
+<meta name="theme-color" content="#0a0e15">
+<link rel="icon" type="image/png" href="/assets/icon-64.png">
+<link rel="stylesheet" href="../lib/lab.css">
+<link rel="stylesheet" href="paddle.css">
+<script type="module" src="lab.js"></script>
+</head>
+<body>
+<a class="skip" href="#bench">Skip to the lab</a>
+<header class="bar"><a class="home" href="/education/" aria-label="PadForge Education"><img src="/assets/icon-64.png" alt="" width="28" height="28"><span>PadForge Education</span></a><h1>Paddle lab</h1><div id="source"></div><div id="tools"></div></header>
+<noscript><p style="padding:20px">This lab is a program that runs in your browser. Turn on JavaScript for padforge.org to use it.</p></noscript>
+<main class="bench" id="bench">
+<section class="stage" id="stage" aria-label="The game"></section>
+<section class="hand" id="hand" aria-label="The control"></section>
+<section class="notes" id="notes" aria-label="Steps and hits"></section>
+</main>
+<div class="about" role="region" aria-label="About this lab"><section><h2>Lessons with this lab</h2><ul class="lessons"><li><a href="/education/lessons/one-knob-one-button/">One Knob, One Button<span>H02, Grades 3 to 5, engineering and social studies</span></a></li></ul></section><section><h2>What you are looking at</h2>
+<p>A control makes a number from 0 to 100. The game decides what the number does.</p>
+<p>In the game of 1958 the number is the angle of your hit. You see the court from the side, and you may hit the ball at any moment after it is over the net. In the game of 1972 the number is the place of your paddle. You see the field from above.</p>
+<p>A machine sends the balls. In every test it sends the same 20 balls in the same order, so you can change only the control and compare your hits.</p></section><section><h2>Which controller?</h2>
+<p>Press a button on it first, because browsers show a controller to a page only after that.</p>
+<ul>
+<li>Knob: push the left stick to its edge and turn it around. The knob follows and stays where you let go. A trigger turns it too.</li>
+<li>Two buttons: use up and down on the D-pad.</li>
+<li>Stick: lean the stick up or down.</li>
+<li>Hit: press A.</li>
+</ul></section><section><h2>Keys</h2>
+<p>The number keys turn the knob to ten places. <kbd>1</kbd> is 10, <kbd>5</kbd> is 50, and <kbd>0</kbd> is 100. <kbd>↑</kbd> and <kbd>↓</kbd> turn it a little. With two buttons or the stick, hold <kbd>↑</kbd> or <kbd>↓</kbd>. <kbd>Space</kbd> hits the ball, and <kbd>Esc</kbd> stops a test.</p></section><section><h2>Good to know</h2>
+<p>The two games are drawn our own way. The size of the court, the speeds and the balls are our numbers too. In 1958 two visitors of a laboratory played against each other on a small round screen. It showed no arrow. Turn ours off and play as they did.</p>
+<p>The two buttons move the number from 0 to 100 in 3 seconds, and a stick that leans all the way takes 2. A ball in the game of 1972 needs 1.5 seconds. You can change the speed of the buttons and of the stick.</p>
+<p>With One at a time, a ball waits until you are ready. The practice player is a small program with a hand that is not quite steady, and its hits are made up.</p></section></div>
+<footer class="foot"><p>No account, no name, no cookies, no ads and no analytics. What you measure stays in this page. Our web host, GitHub, logs IP addresses for security.</p><p>Free to use, copy and change in class under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Controller models by hado and 3doverstock. Names of controllers belong to their makers.</p></footer>
+</body>
+</html>

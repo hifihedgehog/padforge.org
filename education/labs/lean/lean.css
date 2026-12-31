@@ -1,0 +1,56 @@
+/* What the lean lab needs beside lab.css: three insides side by side, a strip of pairs, a small table. */
+.lean-ways { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lean-way { display: grid; grid-template-rows: auto minmax(0, 1fr) auto minmax(92px, 30%) auto; min-width: 0; min-height: 0; padding: 10px 10px 8px; }
+.lean-way + .lean-way { border-left: 1px solid var(--line-soft); }
+.lean-head { display: flex; align-items: center; gap: 9px; height: 58px; min-width: 0; }
+.lean-head h2 { font-size: 17px; }
+.lean-head p { font-size: 12.5px; line-height: 1.3; color: var(--text-2); }
+.lean-head > div { min-width: 0; }
+.lean-pic { flex: none; display: block; width: 62px; height: 54px; object-fit: contain; }
+.lean-pic.museum-none { border: 1.5px dashed var(--line); border-radius: 10px; font-size: 0; }
+.lean-inside, .lean-plot, .lean-wheel, .lean-track { position: relative; min-height: 0; min-width: 0; }
+.lean-inside canvas, .lean-plot canvas, .lean-wheel canvas, .lean-track canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lean-inside { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.lean-inside:active { cursor: grabbing; }
+.lean-signal { display: flex; justify-content: center; align-items: center; gap: 3px; height: 28px; margin: 2px 0 4px; overflow: hidden; font-size: 17px; font-weight: 600; color: var(--text-1); font-variant-numeric: tabular-nums; }
+.lean-pair { position: relative; flex: none; min-width: 24px; padding: 2px 1px; border-radius: 6px; background: var(--raised); color: var(--text-2); font: 600 13px/1.5 var(--mono); text-align: center; }
+.lean-pair.now { background: var(--ember); color: var(--ember-ink); }
+.lean-pair.jump { margin-left: 4px; }
+.lean-pair.jump::before { content: ""; position: absolute; left: -5px; top: -3px; bottom: -3px; width: 3px; border-radius: 2px; background: var(--text-1); }
+.lean-says { display: flex; align-items: baseline; justify-content: center; gap: 8px; color: var(--text-2); font-size: 14px; }
+.lean-says b { font: 600 30px/1.15 var(--font-display); letter-spacing: -.02em; color: var(--text-1); font-variant-numeric: tabular-nums; }
+.lean-says .lean-wrong { color: var(--ember-text); }
+.lean-not { font-weight: 600; color: var(--ember-text); }
+.lean-not:empty { display: none; }
+.lean-main { width: 100%; margin: 12px 0 0; min-height: 46px; }
+.lean-main + .quiet { margin-top: 6px; }
+
+.lean-big { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 18px 18px; }
+.lean-big .chart { flex: 1; }
+.lean-wheel, .lean-track { flex: 1; min-height: 200px; }
+.lean-strip { flex: none; list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-top: 12px; }
+.lean-strip li { padding: 9px 2px 7px; border-radius: 12px; background: var(--raised); text-align: center; }
+.lean-strip b { display: block; font: 600 21px/1.2 var(--mono); color: var(--text-1); }
+.lean-strip span { display: block; margin-top: 3px; font-size: 16px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.lean-strip .ok span { color: var(--cold-text); }
+.lean-strip .next { box-shadow: inset 0 0 0 2px var(--ember); }
+.lean-strip .here { background: var(--lift); }
+.lean-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.lean-two button { padding: 0 6px; font-size: 14px; min-height: 46px; }
+.lean-ask input { width: 3.8em; }
+.lean-ask small { color: var(--text-2); font-size: 15px; }
+.lean-table { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+.lean-table div { padding: 5px 2px; border-radius: 9px; background: var(--raised); text-align: center; }
+.lean-table span { display: block; font-size: 13px; color: var(--text-2); }
+.lean-table b { font-size: 17px; color: var(--text-1); }
+
+@media (max-width: 779px) {
+    .lean-ways { grid-template-columns: minmax(0, 1fr); }
+    .lean-way { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 34px minmax(0, 1fr) auto; column-gap: 8px; height: 246px; }
+    .lean-way + .lean-way { border-left: 0; border-top: 1px solid var(--line-soft); }
+    .lean-head { grid-column: 1 / -1; height: 52px; }
+    .lean-pair:nth-last-child(n + 6) { display: none; } .lean-pic { width: 50px; height: 42px; }
+    .lean-inside { grid-column: 1; grid-row: 2 / -1; } .lean-signal, .lean-plot, .lean-says { grid-column: 2; }
+    .lean-big { min-height: 380px; padding: 10px 12px 14px; } .lean-strip { gap: 3px; } .lean-strip b { font-size: 16px; }
+}
+@media (min-width: 1700px) { .lean-head h2 { font-size: 21px; } .lean-head p { font-size: 15px; } .lean-head { height: 84px; } .lean-pic { width: 92px; height: 80px; } .lean-says b { font-size: 40px; } .lean-signal { height: 36px; font-size: 21px; } .lean-pair { min-width: 34px; font-size: 18px; } }

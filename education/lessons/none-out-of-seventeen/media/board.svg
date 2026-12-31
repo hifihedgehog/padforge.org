@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 342" width="330" height="342" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A dot plot of 40 deals, eight teams with five each. 3 with 1, 1 with 2, 14 with 3, 5 with 4, 10 with 5, 5 with 6, 2 with 8. None has 0.</title>
+<defs><clipPath id="p"><rect x="30" y="8" width="270" height="272"/></clipPath></defs>
+<line x1="22" y1="276" x2="308" y2="276" stroke="#5b687c" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="34" y1="276" x2="34" y2="281" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="60.2" y1="276" x2="60.2" y2="281" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="86.4" y1="276" x2="86.4" y2="281" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="112.6" y1="276" x2="112.6" y2="281" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="138.8" y1="276" x2="138.8" y2="281" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="165" y1="276" x2="165" y2="281" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="191.2" y1="276" x2="191.2" y2="281" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="217.4" y1="276" x2="217.4" y2="281" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="243.6" y1="276" x2="243.6" y2="281" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="269.8" y1="276" x2="269.8" y2="281" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="296" y1="276" x2="296" y2="281" stroke="#5b687c" stroke-width="1.8" stroke-linecap="butt"/>
+<circle cx="60.2" cy="263.86" r="7.86" fill="#ff6b2c"/>
+<circle cx="60.2" cy="245.57" r="7.86" fill="#ff6b2c"/>
+<circle cx="60.2" cy="227.29" r="7.86" fill="#ff6b2c"/>
+<circle cx="86.4" cy="263.86" r="7.86" fill="#ff6b2c"/>
+<circle cx="112.6" cy="263.86" r="7.86" fill="#ff6b2c"/>
+<circle cx="112.6" cy="245.57" r="7.86" fill="#ff6b2c"/>
+<circle cx="112.6" cy="227.29" r="7.86" fill="#ff6b2c"/>
+<circle cx="112.6" cy="209" r="7.86" fill="#ff6b2c"/>
+<circle cx="112.6" cy="190.71" r="7.86" fill="#ff6b2c"/>
+<circle cx="112.6" cy="172.43" r="7.86" fill="#ff6b2c"/>
+<circle cx="112.6" cy="154.14" r="7.86" fill="#ff6b2c"/>
+<circle cx="112.6" cy="135.86" r="7.86" fill="#ff6b2c"/>
+<circle cx="112.6" cy="117.57" r="7.86" fill="#ff6b2c"/>
+<circle cx="112.6" cy="99.29" r="7.86" fill="#ff6b2c"/>
+<circle cx="112.6" cy="81" r="7.86" fill="#ff6b2c"/>
+<circle cx="112.6" cy="62.71" r="7.86" fill="#ff6b2c"/>
+<circle cx="112.6" cy="44.43" r="7.86" fill="#ff6b2c"/>
+<circle cx="112.6" cy="26.14" r="7.86" fill="#ff6b2c"/>
+<circle cx="138.8" cy="263.86" r="7.86" fill="#ff6b2c"/>
+<circle cx="138.8" cy="245.57" r="7.86" fill="#ff6b2c"/>
+<circle cx="138.8" cy="227.29" r="7.86" fill="#ff6b2c"/>
+<circle cx="138.8" cy="209" r="7.86" fill="#ff6b2c"/>
+<circle cx="138.8" cy="190.71" r="7.86" fill="#ff6b2c"/>
+<circle cx="165" cy="263.86" r="7.86" fill="#ff6b2c"/>
+<circle cx="165" cy="245.57" r="7.86" fill="#ff6b2c"/>
+<circle cx="165" cy="227.29" r="7.86" fill="#ff6b2c"/>
+<circle cx="165" cy="209" r="7.86" fill="#ff6b2c"/>
+<circle cx="165" cy="190.71" r="7.86" fill="#ff6b2c"/>
+<circle cx="165" cy="172.43" r="7.86" fill="#ff6b2c"/>
+<circle cx="165" cy="154.14" r="7.86" fill="#ff6b2c"/>
+<circle cx="165" cy="135.86" r="7.86" fill="#ff6b2c"/>
+<circle cx="165" cy="117.57" r="7.86" fill="#ff6b2c"/>
+<circle cx="165" cy="99.29" r="7.86" fill="#ff6b2c"/>
+<circle cx="191.2" cy="263.86" r="7.86" fill="#ff6b2c"/>
+<circle cx="191.2" cy="245.57" r="7.86" fill="#ff6b2c"/>
+<circle cx="191.2" cy="227.29" r="7.86" fill="#ff6b2c"/>
+<circle cx="191.2" cy="209" r="7.86" fill="#ff6b2c"/>
+<circle cx="191.2" cy="190.71" r="7.86" fill="#ff6b2c"/>
+<circle cx="243.6" cy="263.86" r="7.86" fill="#ff6b2c"/>
+<circle cx="243.6" cy="245.57" r="7.86" fill="#ff6b2c"/>
+<text x="34" y="302.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">0</text>
+<text x="60.2" y="302.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">1</text>
+<text x="86.4" y="302.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">2</text>
+<text x="112.6" y="302.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">3</text>
+<text x="138.8" y="302.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">4</text>
+<text x="165" y="302.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">5</text>
+<text x="191.2" y="302.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">6</text>
+<text x="217.4" y="302.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">7</text>
+<text x="243.6" y="302.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">8</text>
+<text x="269.8" y="302.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">9</text>
+<text x="296" y="302.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">10</text>
+<text x="165" y="330.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Marked beans among the 17</text>
+</svg>

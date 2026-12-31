@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 352" width="860" height="352" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Ten slow seconds put into the recorded start, worked out by the rule. Before: the page answers at 21.4, systemd is done at 17.6. Beside PadForge: slow.service is done at 19.2, the page still answers at 21.4. Before PadForge: PadForge begins at 19.2, and the page answers at 31.4.</title>
+<line x1="118" y1="6" x2="118" y2="300" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="196.4" y1="6" x2="196.4" y2="300" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="274.8" y1="6" x2="274.8" y2="300" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="353.2" y1="6" x2="353.2" y2="300" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="431.6" y1="6" x2="431.6" y2="300" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="510" y1="6" x2="510" y2="300" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="588.4" y1="6" x2="588.4" y2="300" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="666.8" y1="6" x2="666.8" y2="300" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="745.2" y1="6" x2="745.2" y2="300" stroke="#263142" stroke-width="1.25" stroke-linecap="round"/>
+<line x1="118" y1="300" x2="745.2" y2="300" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="118" y1="300" x2="118" y2="308" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="196.4" y1="300" x2="196.4" y2="308" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="274.8" y1="300" x2="274.8" y2="308" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="353.2" y1="300" x2="353.2" y2="308" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="431.6" y1="300" x2="431.6" y2="308" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="510" y1="300" x2="510" y2="308" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="588.4" y1="300" x2="588.4" y2="308" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="666.8" y1="300" x2="666.8" y2="308" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<line x1="745.2" y1="300" x2="745.2" y2="308" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
+<rect x="299.32" y="6" width="237.12" height="34" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="299.32" y="94" width="237.12" height="34" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="299.32" y="138" width="194" height="34" rx="6" fill="#17303f" stroke="#7cc7ea" stroke-width="2.5"/>
+<rect x="495.32" y="198" width="237.12" height="34" rx="6" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="299.32" y="242" width="194" height="34" rx="6" fill="#17303f" stroke="#7cc7ea" stroke-width="2.5"/>
+<path d="M493.32 259L508.32 259L508.32 235" fill="none" stroke="#eef2f7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="118" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">0</text>
+<text x="118" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="196.4" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">4</text>
+<text x="196.4" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">4</text>
+<text x="274.8" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">8</text>
+<text x="274.8" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">8</text>
+<text x="353.2" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">12</text>
+<text x="353.2" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">12</text>
+<text x="431.6" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">16</text>
+<text x="431.6" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">16</text>
+<text x="510" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">20</text>
+<text x="510" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">20</text>
+<text x="588.4" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">24</text>
+<text x="588.4" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">24</text>
+<text x="666.8" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">28</text>
+<text x="666.8" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">28</text>
+<text x="745.2" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">32</text>
+<text x="745.2" y="331.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">32</text>
+<text x="765.2" y="331.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">s</text>
+<text x="765.2" y="331.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#a9b4c4">s</text>
+<text x="0" y="31.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Before</text>
+<text x="0" y="31.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Before</text>
+<text x="417.88" y="31.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">PadForge</text>
+<text x="545.44" y="32.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">21.4</text>
+<text x="545.44" y="32.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" fill="#ff6b2c">21.4</text>
+<text x="0" y="119.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Beside it</text>
+<text x="0" y="119.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Beside it</text>
+<text x="417.88" y="119.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">PadForge</text>
+<text x="545.44" y="120.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">21.4</text>
+<text x="545.44" y="120.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" fill="#ff6b2c">21.4</text>
+<text x="396.32" y="163.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">slow.service</text>
+<text x="0" y="223.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">In its way</text>
+<text x="0" y="223.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">In its way</text>
+<text x="613.88" y="223.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">PadForge</text>
+<text x="741.44" y="224.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">31.4</text>
+<text x="741.44" y="224.52" text-anchor="start" font-size="24" font-weight="700" xml:space="preserve" fill="#ff6b2c">31.4</text>
+<text x="396.32" y="267.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">slow.service</text>
+</svg>

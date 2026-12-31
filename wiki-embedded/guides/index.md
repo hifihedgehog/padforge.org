@@ -90,6 +90,17 @@
 
 </div>
 
+<div class="pf-index" markdown>
+
+## At school
+
+- **[PadForge Embedded in a classroom](classroom.md)**
+  What each Raspberry Pi lesson uses, one Pi or six, and a fresh start for the next class.
+- **[Raspberry Pi lessons](https://padforge.org/embedded/education/)**
+  Free lessons in which students build a game controller, from grade 6 to college.
+
+</div>
+
 ---
 
-*Last updated for PadForge Embedded 7.0.0.*
+*Last updated for PadForge Embedded 7.1.1.*

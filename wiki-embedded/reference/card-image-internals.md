@@ -252,7 +252,7 @@ Without a name from Imager, every card would call itself `padforge-embedded`, an
 The bootloader is not on the card. It lies in a memory chip on the board, together with its settings. Two services can replace it:
 
 - `rpi-eeprom-update.service` replaces a bootloader that Raspberry Pi counts as too old.
-- `padforge-embedded-bootloader.service` turns off network install, which loads a system over a network cable. With it on, the bootloader starts the USB ports and looks for a keyboard at each start. On a Raspberry Pi 400 with a controller in a port that took about a minute. The service does this once for a card, so a change you make later stays.
+- `padforge-embedded-bootloader.service` turns off network install, which loads a system over a network cable. With it on, the bootloader starts the USB ports and looks for a keyboard at each start. On a Raspberry Pi 400 with a controller in a port that took about a minute. The setting goes into the newest bootloader that the card has, so the board gets that one too, unless network install is off already. The service does this once for a card, so a change you make later stays.
 
 Neither writes the chip itself. They lay the new image on the first partition, and `recovery.bin` beside it writes the chip at the next start. On a Raspberry Pi 5 Raspberry Pi's tools would write it at once, and a cable pulled in that moment could leave a board that does not start any more. `RPI_EEPROM_IMMEDIATE_UPDATE=0` stops them from doing so. `recovery.bin` runs at every start until it is done, so a cut there does no harm.
 
@@ -333,8 +333,6 @@ The first partition has no journal. After the first start little is written ther
 
 ---
 
----
-
 ## Related pages
 
 - [Installer Internals](installer-internals.md): what `install.sh` puts into the image.
@@ -345,4 +343,4 @@ The first partition has no journal. After the first start little is written ther
 
 ---
 
-*Last updated for PadForge Embedded 7.1.0.*
+*Last updated for PadForge Embedded 7.1.1.*

@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=5f1327ed99">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=51184ca8cf">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -619,6 +619,8 @@
     
       
         
+      
+    
       
     
       
@@ -1193,6 +1195,64 @@
   
   <span class="md-ellipsis">
     Remote Link
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_6" >
+      
+        <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    At school
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="At school">
+        <label class="md-nav__title" for="__nav_3_6">
+          <span class="md-nav__icon md-icon"></span>
+          At school
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/classroom/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PadForge Embedded in a classroom
   </span>
 
       </a>
@@ -4606,7 +4666,7 @@
 <p>The bootloader is not on the card. It lies in a memory chip on the board, together with its settings. Two services can replace it:</p>
 <ul>
 <li><code>rpi-eeprom-update.<wbr/>service</code> replaces a bootloader that Raspberry Pi counts as too old.</li>
-<li><code>padforge-embedded-bootloader.<wbr/>service</code> turns off network install, which loads a system over a network cable. With it on, the bootloader starts the USB ports and looks for a keyboard at each start. On a Raspberry Pi 400 with a controller in a port that took about a minute. The service does this once for a card, so a change you make later stays.</li>
+<li><code>padforge-embedded-bootloader.<wbr/>service</code> turns off network install, which loads a system over a network cable. With it on, the bootloader starts the USB ports and looks for a keyboard at each start. On a Raspberry Pi 400 with a controller in a port that took about a minute. The setting goes into the newest bootloader that the card has, so the board gets that one too, unless network install is off already. The service does this once for a card, so a change you make later stays.</li>
 </ul>
 <p>Neither writes the chip itself. They lay the new image on the first partition, and <code>recovery.bin</code> beside it writes the chip at the next start. On a Raspberry Pi 5 Raspberry Pi’s tools would write it at once, and a cable pulled in that moment could leave a board that does not start any more. <code>RPI_<wbr/>EEPROM_<wbr/>IMMEDIATE_<wbr/>UPDATE=0</code> stops them from doing so. <code>recovery.bin</code> runs at every start until it is done, so a cut there does no harm.</p>
 <p>The boot order stays as it is, and so does a bootloader with <code>FREEZE_VERSION=1</code> in its settings.</p>
@@ -4727,7 +4787,6 @@
 </tbody>
 </table></div>
 <hr/>
-<hr/>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../installer-internals/">Installer Internals</a>: what <code>install.sh</code> puts into the image.</li>
@@ -4756,7 +4815,7 @@
   </nav>
 
 
-  <p class="pf-updated">Last updated for PadForge Embedded 7.1.0</p>
+  <p class="pf-updated">Last updated for PadForge Embedded 7.1.1</p>
 
                 
               </article>

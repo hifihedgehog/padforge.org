@@ -324,8 +324,6 @@ The names belong to the model. Every keyboard of that model on the Pi takes them
 
 ---
 
----
-
 ## Related pages
 
 - [Mice, Keyboards and Vendor Rows](peripherals.md): which devices PadForge lights, and how

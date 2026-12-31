@@ -154,8 +154,6 @@ On Windows, PadForge hears everything the PC plays. The Pi hears only what the c
 
 ---
 
----
-
 ## Related pages
 
 - [The page](../features/the-page.md): signing in, several browsers, a phone or a tablet.

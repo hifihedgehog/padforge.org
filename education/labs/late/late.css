@@ -1,0 +1,78 @@
+/* The late lab: the loop with its first milliseconds, the cloud of a run, one processor, and a table with bars. */
+
+.word { min-height: 70px; flex-wrap: nowrap; }
+.body { flex: 1; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.key { font-size: 14px; line-height: 1.45; }
+.stats.four { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+
+/* ---- the loop ---- */
+
+.code { flex: none; margin: 14px 14px 0; padding: 11px 18px; border-radius: 14px; background: #05080c; color: #c6d0de; font: 500 14px/1.5 var(--mono); overflow-x: auto; }
+.code mark { background: var(--ember); color: var(--ember-ink); border-radius: 5px; padding: 2px 7px; margin-left: -7px; font-weight: 600; }
+.first { position: relative; flex: none; height: 92px; margin: 12px 14px 2px; }
+.first canvas, .cloud canvas, .one canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.body > .chart { margin: 0 8px 8px; }
+
+.lines .choice-row { flex-direction: column; gap: 3px; }
+.lines .choice-row span { text-align: left; font: 600 14px/1.4 var(--mono); padding: 8px 12px; }
+.lines .row { margin-top: 10px; }
+.lines .row button { flex: 1; }
+
+/* ---- the runs, and one processor ---- */
+
+.cloud, .one { position: relative; flex: 1; min-height: 0; margin: 12px 14px 8px; user-select: none; -webkit-user-select: none; }
+.cloud { cursor: ns-resize; }
+.one { cursor: ew-resize; touch-action: pan-y; }
+.pair-of { display: grid; gap: 10px; }
+.readings .at { color: var(--ember-text); }
+.notes .readings table { font-size: 14px; }
+.notes .readings :is(th, td) { padding-inline: 4px; }
+.notes .readings :is(th, td):first-child { padding-left: 0; text-align: left; }
+
+.parts { display: grid; gap: 1px; overflow: hidden; border-radius: 18px; background: var(--line-soft); box-shadow: var(--shade); }
+.parts-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; padding: 4px 14px; background: var(--card); font-size: 14px; color: var(--text-2); }
+.parts-row b { font-size: 16px; font-weight: 600; color: var(--text-1); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.parts-row.none b { color: var(--text-3); font-weight: 500; }
+.parts-row.sum { min-height: 44px; font-weight: 600; color: var(--text-1); }
+.parts-row.sum b { font: 600 24px/1.1 var(--font-display); color: var(--ember-text); }
+.parts.off, .all .slider { opacity: .45; }
+
+/* ---- a class's own runs ---- */
+
+.sample { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; min-width: 0; padding: 16px; }
+.sample pre { margin: 0; padding: 18px 20px; border-radius: 14px; background: #05080c; color: #c6d0de; font: 14.5px/1.7 var(--mono); overflow-x: auto; }
+.sample mark { background: var(--ember); color: var(--ember-ink); border-radius: 4px; padding: 2px 5px; margin-left: -5px; }
+.sample p { font-size: 15px; color: var(--text-2); text-align: center; }
+.paste label { display: block; font-size: 14.5px; line-height: 1.35; }
+.paste textarea { font-size: 12.5px; }
+
+.bars { flex: 1; display: flex; min-height: 0; padding: 12px 16px 14px; }
+.bars table { width: 100%; height: 100%; border-collapse: separate; border-spacing: 6px 2px; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.bars th { font-size: 14px; font-weight: 600; color: var(--text-2); text-align: left; white-space: nowrap; }
+.bars thead th { height: 26px; font-size: 15px; color: var(--text-1); }
+.bars th:first-child { width: 124px; }
+.bars td { position: relative; padding: 0 8px; border-radius: 6px; background: var(--card); overflow: hidden; }
+.bars td i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--cold); opacity: .5; }
+.bars .over td i { background: var(--ember); opacity: .8; }
+.bars td span { position: relative; font-size: 14.5px; font-weight: 600; color: var(--text-1); }
+.bars td .nil { font-weight: 400; color: var(--text-3); }
+
+@media (max-width: 779px) {
+    .word { min-height: 96px; font-size: 16.5px; }
+    .code { margin: 10px 10px 0; padding: 11px 13px; font-size: 12.5px; }
+    .first { height: 92px; margin: 12px 10px 2px; }
+    .cloud { flex: none; height: 400px; margin: 10px 10px 8px; }
+    .one { flex: none; height: 430px; margin: 10px 10px 8px; }
+    .sample pre { padding: 14px; font-size: 11.5px; }
+    .bars { flex: none; height: 430px; padding: 8px; }
+    .bars table { border-spacing: 3px 2px; }
+    .bars th { font-size: 11.5px; } .bars thead th { font-size: 12px; } .bars th:first-child { width: 92px; }
+    .bars td { padding: 0 4px; } .bars td span { font-size: 12px; }
+}
+@media (min-width: 1700px) {
+    .code { font-size: 19px; } .first { height: 150px; } .lines .choice-row span { font-size: 16px; }
+    .bars th { font-size: 18px; } .bars thead th { font-size: 20px; } .bars th:first-child { width: 170px; } .bars td span { font-size: 19px; }
+    .sample pre { font-size: 19px; } .parts-row { min-height: 42px; font-size: 16px; } .parts-row b { font-size: 19px; } .parts-row.sum b { font-size: 30px; } .notes .readings table { font-size: 16px; }
+}
+
+.about ul + p { margin-top: 14px; }

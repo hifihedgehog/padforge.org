@@ -92,8 +92,6 @@ You can close the browser now. The Pi goes on without it, and it brings the cont
 
 ---
 
----
-
 ## Related pages
 
 - [Home](../features/home.md): what the page shows once you have a virtual controller.

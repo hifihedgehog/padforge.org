@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 314" width="600" height="314" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Three bars on a ruler in milliseconds. Each one adds up the longest waits at report, interface and game. As it is: 4 plus 4 plus 16.7 is 24.7. With the controller asked every 1 millisecond: 1 plus 4 plus 16.7 is 21.7. With 120 pictures a second: 4 plus 4 plus 8.3 is 16.3. Marks show the averages, which are half as long: 12.3, 10.8 and 8.2.</title>
+<line x1="166" y1="30" x2="166" y2="258" stroke="#263142" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="242" y1="30" x2="242" y2="258" stroke="#263142" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="318" y1="30" x2="318" y2="258" stroke="#263142" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="394" y1="30" x2="394" y2="258" stroke="#263142" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="470" y1="30" x2="470" y2="258" stroke="#263142" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="546" y1="30" x2="546" y2="258" stroke="#263142" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="166" y="28" width="60.8" height="40" rx="0" fill="#17303f" stroke="#eef2f7" stroke-width="1.5"/>
+<rect x="226.8" y="28" width="60.8" height="40" rx="0" fill="#121925" stroke="#eef2f7" stroke-width="1.5"/>
+<rect x="287.6" y="28" width="253.33" height="40" rx="0" fill="#ff6b2c" stroke="#eef2f7" stroke-width="1.5"/>
+<path d="M353.5 71l7 11h-14z" fill="#eef2f7" stroke="none"/>
+<rect x="166" y="108" width="15.2" height="40" rx="0" fill="#17303f" stroke="#eef2f7" stroke-width="1.5"/>
+<rect x="181.2" y="108" width="60.8" height="40" rx="0" fill="#121925" stroke="#eef2f7" stroke-width="1.5"/>
+<rect x="242" y="108" width="253.33" height="40" rx="0" fill="#ff6b2c" stroke="#eef2f7" stroke-width="1.5"/>
+<path d="M330.7 151l7 11h-14z" fill="#eef2f7" stroke="none"/>
+<rect x="166" y="188" width="60.8" height="40" rx="0" fill="#17303f" stroke="#eef2f7" stroke-width="1.5"/>
+<rect x="226.8" y="188" width="60.8" height="40" rx="0" fill="#121925" stroke="#eef2f7" stroke-width="1.5"/>
+<rect x="287.6" y="188" width="126.67" height="40" rx="0" fill="#ff6b2c" stroke="#eef2f7" stroke-width="1.5"/>
+<path d="M290.1 231l7 11h-14z" fill="#eef2f7" stroke="none"/>
+<text x="166" y="282.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">0</text>
+<text x="242" y="282.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">5</text>
+<text x="318" y="282.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">10</text>
+<text x="394" y="282.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">15</text>
+<text x="470" y="282.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">20</text>
+<text x="546" y="282.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">25</text>
+<text x="546" y="306.39" text-anchor="end" font-size="18" xml:space="preserve" fill="#a9b4c4">milliseconds after the press, at most</text>
+<text x="156" y="54.74" text-anchor="end" font-size="19" font-weight="700" xml:space="preserve" fill="#eef2f7">as it is</text>
+<text x="196.4" y="55.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">4</text>
+<text x="192.4" y="18.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">report</text>
+<text x="257.2" y="55.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">4</text>
+<text x="263.2" y="18.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">interface</text>
+<text x="414.27" y="55.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#160a03">16.7</text>
+<text x="414.27" y="18.39" text-anchor="middle" font-size="18" xml:space="preserve" fill="#eef2f7">game</text>
+<text x="548.93" y="55.81" text-anchor="start" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">24.7</text>
+<text x="366.47" y="87.39" text-anchor="start" font-size="18" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">12.3 on the average</text>
+<text x="366.47" y="87.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">12.3 on the average</text>
+<text x="156" y="123.75" text-anchor="end" font-size="19" font-weight="700" xml:space="preserve" fill="#eef2f7">controller asked</text>
+<text x="156" y="146.75" text-anchor="end" font-size="19" font-weight="700" xml:space="preserve" fill="#eef2f7">every 1 ms</text>
+<text x="211.6" y="135.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">4</text>
+<text x="368.67" y="135.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#160a03">16.7</text>
+<text x="503.33" y="135.81" text-anchor="start" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">21.7</text>
+<text x="343.67" y="167.39" text-anchor="start" font-size="18" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">10.8 on the average</text>
+<text x="343.67" y="167.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">10.8 on the average</text>
+<text x="156" y="203.75" text-anchor="end" font-size="19" font-weight="700" xml:space="preserve" fill="#eef2f7">120 pictures</text>
+<text x="156" y="226.75" text-anchor="end" font-size="19" font-weight="700" xml:space="preserve" fill="#eef2f7">a second</text>
+<text x="196.4" y="215.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">4</text>
+<text x="257.2" y="215.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">4</text>
+<text x="350.93" y="215.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#160a03">8.3</text>
+<text x="422.27" y="215.81" text-anchor="start" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">16.3</text>
+<text x="303.13" y="247.39" text-anchor="start" font-size="18" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">8.2 on the average</text>
+<text x="303.13" y="247.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">8.2 on the average</text>
+</svg>

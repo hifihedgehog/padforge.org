@@ -169,7 +169,7 @@ export default {
     {
       id: "which-claims", family: "claims", goal: 3, std: ["RH.6-8.1"], level: 3, points: 2, minutes: 2,
       make(r) {
-        const [cross, screen] = r.pick([[true, false], [true, false], [false, true], [false, false]]), shape = cross ? "a cross with four arms" : r.pick(["a round key", "a square key", "a star-shaped key"]), thing = screen ? r.pick(["A pocket game with a screen", "A small game for the hand, with a screen,"]) : r.pick(["A pad for a game console, without a screen,", "A remote for a toy car, without a screen,"]);
+        const [cross, screen] = r.pick([[true, false], [true, false], [false, true], [false, false]]), shape = cross ? "a cross with four arms" : r.pick(["a round key", "a square key", "a six-sided key"]), thing = screen ? r.pick(["A pocket game with a screen", "A small game for the hand, with a screen,"]) : r.pick(["A pad for a game console, without a screen,", "A remote for a toy car, without a screen,"]);
         const rights = cross ? [0, 1] : [1, 2], names = ["Claim 1", "Claim 8", "Claim 9"];
         return {
           ask: `${thing} has ${shape} on a support, over a soft layer with contacts. Which claims ${cross ? "describe it" : "ask for something it lacks"}? Choose all.`,

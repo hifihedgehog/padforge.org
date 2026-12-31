@@ -1,0 +1,50 @@
+/* The note lab: a picture above, a keyboard with 25 keys below. The sizes of the keyboard are parts of its own width. */
+
+.note-scene { flex: 1; min-height: 0; padding: 6px 16px 16px; }
+.note-in { height: 100%; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.note-pic { flex: 1; min-height: 0; display: flex; }
+.note-pic.two { gap: 8px; }
+.note-keys { flex: none; display: flex; height: clamp(150px, 36%, 300px); padding: 0 1px; border-radius: 0 0 14px 14px; touch-action: manipulation; user-select: none; -webkit-user-select: none; container-type: size; }
+.note-half { --w: calc(100% / var(--white)); flex: var(--white) 0 0; position: relative; min-width: 0; }
+.note-key { position: absolute; top: 0; bottom: 0; left: calc(var(--w) * var(--at)); width: var(--w); min-height: 0; padding: 0 0 8px; display: flex; align-items: flex-end; justify-content: center; border-radius: 0 0 9px 9px; background: linear-gradient(#e9ecf2, #fbfcfd 78%, #dfe3ea); color: #1a2433; font-size: clamp(14px, 2.35cqw, 22px); font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px #8a94a5, inset 0 -5px 0 #c3cad5; transition: none; }
+.note-key:hover { background: linear-gradient(#dfe5ee, #eef2f7 78%, #d2d8e2); }
+.note-key.black { z-index: 1; top: 0; bottom: 38%; left: calc(var(--w) * var(--at) - var(--w) * .31); width: calc(var(--w) * .62); padding-bottom: 7px; border-radius: 0 0 6px 6px; background: linear-gradient(#0d1118, #29313e 82%, #11161e); color: #eef2f7; font-size: clamp(12.5px, 2.1cqw, 19px); box-shadow: inset 0 0 0 1px #000, inset 0 -5px 0 #3b4557, 0 2px 4px rgba(0, 0, 0, .45); }
+.note-key.black:hover { background: linear-gradient(#1c2432, #3b475a 82%, #1c2432); }
+.note-key.mark span { box-shadow: 0 -.42em 0 -.1em transparent; position: relative; }
+.note-key.mark span::before { content: ""; position: absolute; left: 50%; bottom: 1.35em; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #1e86c4; }
+.note-key.black.mark span::before { background: #7cc7ea; }
+.note-key.on, .note-key.on:hover { background: linear-gradient(#ff8450, #ff6b2c 78%, #e85f25); color: #160a03; box-shadow: inset 0 0 0 1px #a83a0a, 0 0 16px rgba(255, 107, 44, .55); }
+.note-key.on { z-index: 2; } .note-key:not(.black).on { z-index: 0; }
+.note-key:focus-visible { outline: 3px solid var(--focus); outline-offset: -4px; z-index: 3; } .note-key:not(.black):focus-visible { z-index: 0; }
+
+/* ---- the middle column ---- */
+
+.note-tabs .choice-row span { padding-inline: 5px; }
+.note-go { display: flex; flex-wrap: wrap; gap: 8px; }
+.note-go button { flex: 1 1 auto; padding-inline: 14px; }
+.note-cable { display: grid; gap: 6px; }
+.note-cable .bytes, .note-mean { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; text-align: center; }
+.note-mean { font-size: 13px; line-height: 1.2; }
+.note-old { margin: 0; text-align: center; }
+.note-old img { display: block; width: 100%; height: auto; max-height: 92px; object-fit: contain; }
+.note-old .museum-none { display: grid; place-items: center; min-height: 52px; padding: 8px 16px; border: 1.5px dashed var(--text-3); border-radius: 14px; font-size: 14px; color: var(--text-2); }
+.note-old figcaption { margin-top: 4px; font-size: 13px; line-height: 1.3; }
+.note-rule { padding: 6px 4px 2px; text-align: center; font: 600 21px/1.6 var(--font-display); color: var(--text-1); white-space: nowrap; }
+.note-rule b { color: var(--ember-text); font-weight: 700; }
+.note-rule sup { font-size: .78em; line-height: 0; vertical-align: .62em; margin-left: 1px; }
+.note-parts { padding: 7px 14px; } .note-parts .slider { --name: 6.6em; } .note-parts .slider .slider-field input { width: 4.7em; }
+.note-own { display: grid; gap: 6px; } .note-own label { font-size: 15px; color: var(--text-sub); }
+.note-own .field { width: 100%; min-height: 36px; text-align: left; letter-spacing: .02em; }
+.note-sound { padding: 5px 14px 6px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 14px; }
+.note-sound .slider { --name: 3.4em; } .note-sound .slider-field { display: none; }
+.note-close :is(th, td) { padding-inline: 4px; } .note-close table { font-size: 14px; }
+
+@media (max-width: 779px) {
+    .note-scene { flex: none; padding: 4px 10px 12px; }
+    .note-in { height: auto; }
+    .note-pic { flex: none; height: 250px; } .note-pic > .chart { height: 100%; flex: 1; }
+    .note-pic.two { height: 420px; flex-direction: column; } .note-pic.two > .chart { height: 0; }
+    .note-keys { height: auto; flex-direction: column-reverse; gap: 10px; container-type: inline-size; }
+    .note-half { flex: none; height: 116px; width: 100%; } .note-half:first-child { width: calc(100% * 7 / 8); }
+    .note-key { font-size: 17px; } .note-key.black { font-size: 15px; }
+}

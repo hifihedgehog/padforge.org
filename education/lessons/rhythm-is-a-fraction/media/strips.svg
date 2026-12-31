@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 372" width="820" height="372" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Four strips of paper of the same length. The upper one is whole, 1 bar. The second one is folded once and has 2 parts, each 1/2. The third one is folded twice and has 4 parts, each 1/4. The fourth one is folded three times and has 8 parts, each 1/8. Two eighths are as long as one quarter, and four eighths are as long as one half.</title>
+<rect x="164" y="4" width="648" height="80" rx="2" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<rect x="164" y="96" width="324" height="80" rx="2" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<line x1="316.33" y1="136" x2="335.67" y2="136" stroke="#eef2f7" stroke-width="2" stroke-linecap="butt"/>
+<rect x="488" y="96" width="324" height="80" rx="2" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<line x1="640.33" y1="136" x2="659.67" y2="136" stroke="#eef2f7" stroke-width="2" stroke-linecap="butt"/>
+<rect x="164" y="188" width="162" height="80" rx="2" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<line x1="235.33" y1="228" x2="254.67" y2="228" stroke="#eef2f7" stroke-width="2" stroke-linecap="butt"/>
+<rect x="326" y="188" width="162" height="80" rx="2" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<line x1="397.33" y1="228" x2="416.67" y2="228" stroke="#eef2f7" stroke-width="2" stroke-linecap="butt"/>
+<rect x="488" y="188" width="162" height="80" rx="2" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<line x1="559.33" y1="228" x2="578.67" y2="228" stroke="#eef2f7" stroke-width="2" stroke-linecap="butt"/>
+<rect x="650" y="188" width="162" height="80" rx="2" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<line x1="721.33" y1="228" x2="740.67" y2="228" stroke="#eef2f7" stroke-width="2" stroke-linecap="butt"/>
+<rect x="164" y="280" width="81" height="80" rx="2" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<line x1="194.83" y1="320" x2="214.17" y2="320" stroke="#eef2f7" stroke-width="2" stroke-linecap="butt"/>
+<rect x="245" y="280" width="81" height="80" rx="2" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<line x1="275.83" y1="320" x2="295.17" y2="320" stroke="#eef2f7" stroke-width="2" stroke-linecap="butt"/>
+<rect x="326" y="280" width="81" height="80" rx="2" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<line x1="356.83" y1="320" x2="376.17" y2="320" stroke="#eef2f7" stroke-width="2" stroke-linecap="butt"/>
+<rect x="407" y="280" width="81" height="80" rx="2" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<line x1="437.83" y1="320" x2="457.17" y2="320" stroke="#eef2f7" stroke-width="2" stroke-linecap="butt"/>
+<rect x="488" y="280" width="81" height="80" rx="2" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<line x1="518.83" y1="320" x2="538.17" y2="320" stroke="#eef2f7" stroke-width="2" stroke-linecap="butt"/>
+<rect x="569" y="280" width="81" height="80" rx="2" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<line x1="599.83" y1="320" x2="619.17" y2="320" stroke="#eef2f7" stroke-width="2" stroke-linecap="butt"/>
+<rect x="650" y="280" width="81" height="80" rx="2" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<line x1="680.83" y1="320" x2="700.17" y2="320" stroke="#eef2f7" stroke-width="2" stroke-linecap="butt"/>
+<rect x="731" y="280" width="81" height="80" rx="2" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<line x1="761.83" y1="320" x2="781.17" y2="320" stroke="#eef2f7" stroke-width="2" stroke-linecap="butt"/>
+<text x="146" y="52.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1 bar</text>
+<text x="146" y="52.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1 bar</text>
+<text x="488" y="53.8" text-anchor="middle" font-size="27.6" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="146" y="144.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">folded once</text>
+<text x="146" y="144.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">folded once</text>
+<text x="326" y="129.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="326" y="160.36" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">2</text>
+<text x="650" y="129.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="650" y="160.36" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">2</text>
+<text x="146" y="236.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">folded twice</text>
+<text x="146" y="236.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">folded twice</text>
+<text x="245" y="221.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="245" y="252.36" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">4</text>
+<text x="407" y="221.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="407" y="252.36" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">4</text>
+<text x="569" y="221.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="569" y="252.36" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">4</text>
+<text x="731" y="221.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="731" y="252.36" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">4</text>
+<text x="146" y="328.1" text-anchor="end" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">folded 3 times</text>
+<text x="146" y="328.1" text-anchor="end" font-size="20" xml:space="preserve" fill="#eef2f7">folded 3 times</text>
+<text x="204.5" y="313.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="204.5" y="344.36" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">8</text>
+<text x="285.5" y="313.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="285.5" y="344.36" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">8</text>
+<text x="366.5" y="313.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="366.5" y="344.36" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">8</text>
+<text x="447.5" y="313.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="447.5" y="344.36" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">8</text>
+<text x="528.5" y="313.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="528.5" y="344.36" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">8</text>
+<text x="609.5" y="313.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="609.5" y="344.36" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">8</text>
+<text x="690.5" y="313.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="690.5" y="344.36" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">8</text>
+<text x="771.5" y="313.64" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="771.5" y="344.36" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">8</text>
+</svg>

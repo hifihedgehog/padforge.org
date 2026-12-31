@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 452" width="400" height="452" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Four pictures of the camera, each with two hollow dots before and two full dots after a move. Aim left: the dots go right. Aim up: the dots go down. Twist right: the right dot rises and the left one sinks. Step back: the dots move closer together.</title>
+<rect x="2" y="34" width="186" height="139.5" rx="8" fill="#121925" stroke="#5b687c" stroke-width="2.5"/>
+<line x1="48.5" y1="36" x2="48.5" y2="171.5" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="4" y1="68.88" x2="186" y2="68.88" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="95" y1="36" x2="95" y2="171.5" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="4" y1="103.75" x2="186" y2="103.75" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="141.5" y1="36" x2="141.5" y2="171.5" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="4" y1="138.62" x2="186" y2="138.62" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="50.72" y1="79.7" x2="129.13" y2="79.7" stroke="#7cc7ea" stroke-width="3" stroke-linecap="butt"/>
+<path d="M139.37 79.7L127.68 74.49L127.68 84.92Z" fill="#7cc7ea" stroke="none"/>
+<circle cx="29.37" cy="103.7" r="8" fill="#0a0e15"/>
+<circle cx="29.37" cy="103.7" r="6" fill="#0a0e15" stroke="#a9b4c4" stroke-width="2.5"/>
+<circle cx="72.07" cy="103.7" r="8" fill="#0a0e15"/>
+<circle cx="72.07" cy="103.7" r="6" fill="#0a0e15" stroke="#a9b4c4" stroke-width="2.5"/>
+<circle cx="118.02" cy="103.7" r="9" fill="#0a0e15"/>
+<circle cx="118.02" cy="103.7" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="160.72" cy="103.7" r="9" fill="#0a0e15"/>
+<circle cx="160.72" cy="103.7" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="212" y="34" width="186" height="139.5" rx="8" fill="#121925" stroke="#5b687c" stroke-width="2.5"/>
+<line x1="258.5" y1="36" x2="258.5" y2="171.5" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="214" y1="68.88" x2="396" y2="68.88" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="305" y1="36" x2="305" y2="171.5" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="214" y1="103.75" x2="396" y2="103.75" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="351.5" y1="36" x2="351.5" y2="171.5" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="214" y1="138.62" x2="396" y2="138.62" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="305.05" y1="76.24" x2="305.05" y2="120.93" stroke="#7cc7ea" stroke-width="3" stroke-linecap="butt"/>
+<path d="M305.05 131.17L310.26 119.49L299.83 119.49Z" fill="#7cc7ea" stroke="none"/>
+<circle cx="284.11" cy="76.24" r="8" fill="#0a0e15"/>
+<circle cx="284.11" cy="76.24" r="6" fill="#0a0e15" stroke="#a9b4c4" stroke-width="2.5"/>
+<circle cx="325.98" cy="76.24" r="8" fill="#0a0e15"/>
+<circle cx="325.98" cy="76.24" r="6" fill="#0a0e15" stroke="#a9b4c4" stroke-width="2.5"/>
+<circle cx="284.11" cy="131.17" r="9" fill="#0a0e15"/>
+<circle cx="284.11" cy="131.17" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="325.98" cy="131.17" r="9" fill="#0a0e15"/>
+<circle cx="325.98" cy="131.17" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="2" y="266" width="186" height="139.5" rx="8" fill="#121925" stroke="#5b687c" stroke-width="2.5"/>
+<line x1="48.5" y1="268" x2="48.5" y2="403.5" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="4" y1="300.88" x2="186" y2="300.88" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="95" y1="268" x2="95" y2="403.5" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="4" y1="335.75" x2="186" y2="335.75" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="141.5" y1="268" x2="141.5" y2="403.5" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="4" y1="370.62" x2="186" y2="370.62" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<path d="M141.2 335.7A46.2 46.2 0 0 0 135.0 312.6" fill="none" stroke="#7cc7ea" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M130.4 306.0L141.9 311.5L131.4 319.0Z" fill="#7cc7ea" stroke="none"/>
+<circle cx="68.88" cy="335.7" r="8" fill="#0a0e15"/>
+<circle cx="68.88" cy="335.7" r="6" fill="#0a0e15" stroke="#a9b4c4" stroke-width="2.5"/>
+<circle cx="121.21" cy="335.7" r="8" fill="#0a0e15"/>
+<circle cx="121.21" cy="335.7" r="6" fill="#0a0e15" stroke="#a9b4c4" stroke-width="2.5"/>
+<circle cx="74.43" cy="351.81" r="9" fill="#0a0e15"/>
+<circle cx="74.43" cy="351.81" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="115.66" cy="319.6" r="9" fill="#0a0e15"/>
+<circle cx="115.66" cy="319.6" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="212" y="266" width="186" height="139.5" rx="8" fill="#121925" stroke="#5b687c" stroke-width="2.5"/>
+<line x1="258.5" y1="268" x2="258.5" y2="403.5" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="214" y1="300.88" x2="396" y2="300.88" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="305" y1="268" x2="305" y2="403.5" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="214" y1="335.75" x2="396" y2="335.75" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="351.5" y1="268" x2="351.5" y2="403.5" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="214" y1="370.62" x2="396" y2="370.62" stroke="#263142" stroke-width="1" stroke-linecap="round"/>
+<line x1="270.16" y1="313.7" x2="284.99" y2="313.7" stroke="#7cc7ea" stroke-width="3" stroke-linecap="butt"/>
+<path d="M295.23 313.7L283.55 308.49L283.55 318.92Z" fill="#7cc7ea" stroke="none"/>
+<line x1="339.93" y1="313.7" x2="325.1" y2="313.7" stroke="#7cc7ea" stroke-width="3" stroke-linecap="butt"/>
+<path d="M314.86 313.7L326.54 318.92L326.54 308.49Z" fill="#7cc7ea" stroke="none"/>
+<circle cx="270.16" cy="335.7" r="8" fill="#0a0e15"/>
+<circle cx="270.16" cy="335.7" r="6" fill="#0a0e15" stroke="#a9b4c4" stroke-width="2.5"/>
+<circle cx="339.93" cy="335.7" r="8" fill="#0a0e15"/>
+<circle cx="339.93" cy="335.7" r="6" fill="#0a0e15" stroke="#a9b4c4" stroke-width="2.5"/>
+<circle cx="295.23" cy="335.7" r="9" fill="#0a0e15"/>
+<circle cx="295.23" cy="335.7" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="314.86" cy="335.7" r="9" fill="#0a0e15"/>
+<circle cx="314.86" cy="335.7" r="7" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<text x="95" y="21.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Aim left</text>
+<text x="95" y="202.6" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">dots go right</text>
+<text x="305" y="21.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Aim up</text>
+<text x="305" y="202.6" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">dots go down</text>
+<text x="95" y="253.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Twist right</text>
+<text x="95" y="434.6" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">right dot rises</text>
+<text x="305" y="253.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Step back</text>
+<text x="305" y="434.6" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">dots move closer</text>
+</svg>

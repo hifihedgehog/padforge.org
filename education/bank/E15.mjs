@@ -218,7 +218,7 @@ export default {
         for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (a + b * bits(d, m) > t) lo = m; else hi = m; }
         return {
           ask: `For a ${name}, ${line(a, b)}, in ms, with $ID = \\log_2(\\frac{D}{W} + 1)$. A button is ${text(d, Number.isInteger(d) ? 0 : 1)} units away. One tap should take ${ms(t)}. How wide must it be?`,
-          number: w, unit: w === 1 ? "unit" : "units",
+          number: w, unit: "units",
           slips: [[d / 2 ** id, "The + 1 was left out."], [d / id, "D was divided by ID. First turn the logarithm around: D ÷ W + 1 is 2 to the power ID."], [k, "This is D ÷ W. Divide the distance by it."], [id, "This is the ID that the line allows."]],
           why: "The line gives the ID, the ID gives D ÷ W + 1, and the distance gives the width.",
           work: [`$ID = \\frac{${text(t, 0)} - ${a}}{${b}} = ${id}$`, `$\\frac{D}{W} + 1 = 2^${id} = ${k + 1}$`, `$W = \\frac{${text(d, Number.isInteger(d) ? 0 : 1)}}{${k}} = ${text(w, Number.isInteger(w) ? 0 : 1)}$`],

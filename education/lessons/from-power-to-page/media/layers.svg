@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 372" width="860" height="372" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Four layers like stairs. The bootloader lies in a chip on the board and loads kernel8.img. The kernel lies on the first part of the card and starts /sbin/init. systemd lies on the second part of the card and starts what the unit files name. PadForge lies there, too, and opens port 8088. A line of light climbs from the plug over all of them to the page.</title>
+<rect x="2" y="262" width="212" height="104" rx="3" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<rect x="216" y="200" width="212" height="166" rx="3" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="430" y="138" width="212" height="228" rx="3" fill="#121925" stroke="#eef2f7" stroke-width="2"/>
+<rect x="644" y="76" width="212" height="290" rx="3" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<path d="M2 366L2 262L216 262L216 200L430 200L430 138L644 138L644 76L856 76" fill="none" stroke="#ff6b2c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="852" cy="76" r="11" fill="#0a0e15"/>
+<circle cx="852" cy="76" r="9" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<text x="109" y="302.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">Bootloader</text>
+<text x="109" y="330.75" text-anchor="middle" font-size="19" xml:space="preserve" fill="#a9b4c4">a chip on the board</text>
+<text x="109" y="247.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">loads kernel8.img</text>
+<text x="109" y="247.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">loads kernel8.img</text>
+<text x="323" y="240.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">Kernel</text>
+<text x="323" y="268.75" text-anchor="middle" font-size="19" xml:space="preserve" fill="#a9b4c4">part 1 of the card</text>
+<text x="323" y="185.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">starts /sbin/init</text>
+<text x="323" y="185.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">starts /sbin/init</text>
+<text x="537" y="178.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">systemd</text>
+<text x="537" y="206.75" text-anchor="middle" font-size="19" xml:space="preserve" fill="#a9b4c4">part 2 of the card</text>
+<text x="537" y="99.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">starts what the</text>
+<text x="537" y="99.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">starts what the</text>
+<text x="537" y="123.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">unit files name</text>
+<text x="537" y="123.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">unit files name</text>
+<text x="751" y="116.52" text-anchor="middle" font-size="24" font-weight="700" xml:space="preserve" fill="#eef2f7">PadForge</text>
+<text x="751" y="144.75" text-anchor="middle" font-size="19" xml:space="preserve" fill="#a9b4c4">part 2 of the card</text>
+<text x="751" y="61.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">opens port 8088</text>
+<text x="751" y="61.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">opens port 8088</text>
+<text x="854" y="29.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the page</text>
+<text x="854" y="29.1" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">the page</text>
+</svg>

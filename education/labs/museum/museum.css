@@ -1,0 +1,150 @@
+/* What the museum lab has beside lab.css: a lit case for the controllers, parts that move, pictures on a string, and large type for
+   children who hardly read. */
+
+:root { --case-1: #aab1bb; --case-2: #717985; --print: #eceef1; --hand-ink: var(--text-1); --hand-skin: #1c2636; --hand-tint: #2b384c; --hand-dark: #a9b4c4; --hand-rule: #8693a6; --hand-cuff: #24506a; }
+:root[data-look="light"] { --case-1: #c3cad3; --case-2: #98a1ad; --print: #ffffff; --hand-skin: #ffffff; --hand-tint: #e9ecf2; --hand-dark: #44536b; --hand-rule: #8a94a6; --hand-cuff: #cfe3f0; }
+
+.stage .word { min-height: 90px; padding: 12px 14px 12px 22px; font-size: 27px; flex-wrap: nowrap; }          /* always two lines tall, so the picture stays where it is */
+.word .museum-voice, .museum-steps-head .small { flex: none; min-height: 46px; padding: 0 16px 0 12px; font-size: 16px; }
+.word .museum-voice { display: inline-flex; align-items: center; gap: 7px; }
+.word .museum-voice[hidden] { display: none; }
+.museum-voice svg { width: 26px; height: 24px; }
+.museum-steps-head { display: flex; align-items: center; justify-content: space-between; min-height: 34px; }
+.museum-steps-head .small { min-height: 38px; padding: 0 14px; font-size: 14.5px; }
+.tasks li { font-size: 18px; gap: 12px; }
+.tasks ol { gap: 11px; margin-top: 10px; }
+
+/* ---- a controller and its parts ---- */
+
+.museum-room { position: relative; flex: 1; min-height: 0; background: radial-gradient(95% 88% at 50% 44%, var(--case-1), var(--case-2)); user-select: none; -webkit-user-select: none; }
+.museum-fit { container-type: size; display: grid; place-items: center; width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.museum-thing { position: relative; width: min(100cqw, 100cqh * var(--wide)); aspect-ratio: var(--wide); }
+.museum-thing img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.museum-thing svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.museum-bit { position: absolute; background-repeat: no-repeat; opacity: 0; pointer-events: none; transition: opacity .09s; }
+.museum-bit.on { opacity: 1; }
+.museum-ring { visibility: hidden; }
+.museum-ring.on { visibility: visible; }
+.museum-ring path { fill: none; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.museum-ring .under { stroke: #14202f; stroke-width: 10px; }
+.museum-ring .over { stroke: #ff7a3d; stroke-width: 5.5px; }
+.museum-four .museum-ring .under { stroke-width: 7px; } .museum-four .museum-ring .over { stroke-width: 4px; }
+.museum-spot { position: absolute; width: 9%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: rgba(255, 122, 61, .5); box-shadow: 0 0 0 4px #ff7a3d, 0 0 0 6px #14202f; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.museum-spot.on { opacity: 1; }
+
+.museum-big { position: absolute; inset: 0; padding: 26px 34px; touch-action: none; cursor: pointer; }
+.museum-part, .museum-part:hover { position: absolute; min-height: 0; padding: 0; border-radius: 14px; background: none; pointer-events: none; }
+.museum-part:focus-visible { outline: 3px solid #ffffff; outline-offset: 5px; box-shadow: 0 0 0 9px #14202f; }
+.museum-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 7px 18px 9px; background: rgba(10, 14, 21, .82); color: #eef2f7; font-size: 17px; font-weight: 600; text-align: center; }
+.museum-name[hidden] { display: none; }
+.museum-named .museum-big { bottom: 44px; }
+
+/* ---- the hand that shows the move, and the four to choose from ---- */
+
+.hand { margin: -5px; padding: 5px; }                                       /* room for the rings around the buttons */
+.hand .choice-row span { display: grid; place-items: center; min-height: 58px; padding: 4px 6px; font-size: 18px; }
+.museum-copy { flex: 1 1 0; min-height: 176px; max-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 10px 14px 12px; text-align: center; }
+.museum-copy p { color: var(--text-1); font-size: 18px; font-weight: 600; line-height: 1.25; }
+.museum-move { flex: 1 1 0; min-height: 0; width: 100%; max-height: 240px; display: block; overflow: visible; }
+.museum-move path, .museum-move line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.museum-move .si { stroke: var(--hand-ink); } .museum-move .sg { stroke: var(--hand-skin); } .museum-move .sd { stroke: var(--hand-dark); } .museum-move .sr { stroke: var(--hand-rule); } .museum-move .se { stroke: var(--ember); }
+.museum-move .fg { fill: var(--hand-skin); } .museum-move .ft { fill: var(--hand-tint); } .museum-move .fd { fill: var(--hand-dark); } .museum-move .fc { fill: var(--hand-cuff); } .museum-move .fe { fill: var(--ember); }
+.museum-move.go g:not(.way) { animation: .75s ease-in-out 6 alternate both; }
+.museum-move.go .grip { animation-name: museum-grip; transform-origin: 112px 0; }
+.museum-move.go .mark { animation-name: museum-mark; }
+.museum-move.go .finger { animation-name: museum-finger; } .museum-move.go .cap { animation-name: museum-cap; transform-origin: 0 180px; }
+.museum-move.go .stick { animation-name: museum-stick; transform-origin: 104px 158px; }
+.museum-move.go .thumb { animation-name: museum-thumb; }
+.museum-move.go .tip { animation-name: museum-tip; }
+.museum-move.go .card { animation-name: museum-card; }
+@keyframes museum-grip { from { transform: scaleX(1); } to { transform: scaleX(.8); } }
+@keyframes museum-mark { from { transform: translateX(-24px); } to { transform: translateX(24px); } }
+@keyframes museum-finger { from { transform: translateY(-22px); } to { transform: translateY(12px); } }
+@keyframes museum-cap { from { transform: scaleY(1); } 55% { transform: scaleY(1); } to { transform: scaleY(.64); } }
+@keyframes museum-stick { from { transform: rotate(-30deg); } to { transform: rotate(0deg); } }
+@keyframes museum-thumb { from { transform: translate(-7px, -2px); } to { transform: translate(8px, 0); } }
+@keyframes museum-tip { from { transform: translateX(-40px); } to { transform: translateX(46px); } }
+
+@keyframes museum-card { from { transform: translateY(14px); } to { transform: translateY(-2px); } }
+
+.museum-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.museum-picks button { position: relative; min-height: 116px; padding: 10px; border-radius: 20px; background: linear-gradient(var(--case-1), var(--case-2)); }
+.museum-picks button:hover { box-shadow: 0 0 0 3px var(--text-3); }
+.museum-picks button[aria-pressed="true"]:not(.tick) { background: linear-gradient(var(--case-1), var(--case-2)); box-shadow: 0 0 0 5px var(--ember); }
+.museum-picks .museum-fit, .museum-card .museum-fit { position: absolute; inset: 10px; width: auto; height: auto; }
+.museum-ok { position: absolute; right: 7px; bottom: 7px; width: 34px; height: 34px; border-radius: 50%; background: #1a7a45; box-shadow: 0 0 0 3px #ffffff; opacity: 0; transform: scale(.4); transition: opacity .15s, transform .2s var(--ease); pointer-events: none; }
+.museum-ok::after { content: ""; position: absolute; left: 9px; top: 9px; width: 15px; height: 8px; border: solid #ffffff; border-width: 0 0 4px 4px; transform: rotate(-45deg); }
+.ok > .museum-ok { opacity: 1; transform: none; }
+
+/* ---- pictures on a string ---- */
+
+/* --rope is the height of the string at both walls, --sag how far it hangs down in the middle, --string its height at the place --at (0 to 3).
+   A pin holds the string in its upper third, and a picture begins just under the string. */
+.museum-line { position: absolute; inset: 0; container-type: size; touch-action: none; --col: 25cqw; --card: min(22.6cqw, 40cqh); --pin: clamp(24px, var(--card) * .18, 44px); --sag: 2cqh; --rope: calc(27cqh - var(--card) * .5 - var(--pin) * .26 - var(--sag) * .6875); }
+.museum-rope { position: absolute; left: 0; top: var(--rope); width: 100%; height: var(--sag); overflow: visible; pointer-events: none; filter: drop-shadow(0 5px 2px rgba(20, 32, 47, .45)); }
+.museum-rope path { fill: none; stroke: #f4ead6; stroke-width: 5px; vector-effect: non-scaling-stroke; }
+.museum-place, .museum-pin, .museum-card { --string: calc(var(--rope) + var(--sag) * (var(--at) + .5) * (3.5 - var(--at)) / 4); }
+.museum-place { position: absolute; left: calc(var(--col) * (var(--at) + .5)); top: calc(var(--string) + var(--pin) * .26 + 2px); width: calc(var(--card) - 4px); height: calc(var(--card) - 4px); transform: translateX(-50%); border-radius: 13px; border: 3px dashed #243142; opacity: .75; }
+.museum-pin { position: absolute; z-index: 2; left: calc(var(--col) * (var(--at) + .5)); top: calc(var(--string) - var(--pin) * .32); width: calc(var(--pin) * .42); height: var(--pin); transform: translateX(-50%); border-radius: 4px; background: linear-gradient(#7d5d2b, #7d5d2b) 50% 62% / 100% 2.5px no-repeat, #d9b77c; box-shadow: inset 0 0 0 1.5px #7d5d2b, 0 2px 4px rgba(10, 14, 21, .3); pointer-events: none; }
+.museum-way { position: absolute; left: 4cqw; right: 4cqw; top: 51.5cqh; transform: translateY(-50%); display: flex; align-items: center; gap: 14px; color: #14202f; font-size: 22px; font-weight: 700; pointer-events: none; }
+.museum-way i { flex: 1; height: 5px; border-radius: 3px; background: #14202f; position: relative; }
+.museum-way i::after { content: ""; position: absolute; right: -4px; top: 50%; border: solid transparent; border-width: 10px 0 10px 18px; border-left-color: #14202f; transform: translateY(-50%); }
+.museum-card { position: relative; min-height: 0; padding: 0; border-radius: 14px; background: linear-gradient(var(--case-1), var(--case-2)); box-shadow: inset 0 0 0 7px var(--print), 0 3px 10px rgba(10, 14, 21, .35); }
+.museum-card:hover { background: linear-gradient(var(--case-1), var(--case-2)); }
+.museum-card:focus-visible { outline: 4px solid #ffffff; outline-offset: 2px; box-shadow: inset 0 0 0 7px var(--print), 0 0 0 9px #14202f; }
+.museum-line .museum-card { position: absolute; left: 0; top: 0; width: var(--card); height: var(--card); transform: translate(calc(var(--col) * (var(--at) + .5) - 50%), calc(78cqh - 50%)); transition: transform .28s var(--ease); cursor: grab; touch-action: none; }
+.museum-line .museum-card.hung { transform: translate(calc(var(--col) * (var(--at) + .5) - 50%), calc(var(--string) + var(--pin) * .26)); }
+.museum-line .museum-card.held { transition: none; z-index: 5; cursor: grabbing; transform: translate(calc(var(--px) * 1px - 50%), calc(var(--py) * 1px - 50%)) rotate(-3deg); }
+.museum-card .museum-fit { inset: 15px; }
+.museum-year { position: absolute; left: 7px; right: 7px; bottom: 7px; padding: 2px 4px; background: rgba(10, 14, 21, .82); color: #eef2f7; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.museum-year[hidden] { display: none; }
+
+/* ---- find ---- */
+
+.museum-four { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; padding: 16px; }
+.museum-four .museum-card .museum-fit { inset: 20px 26px; }
+.museum-four .museum-ok { width: 46px; height: 46px; right: 12px; bottom: 12px; }
+.museum-four .museum-ok::after { left: 12px; top: 13px; width: 21px; height: 11px; border-width: 0 0 5px 5px; }
+.museum-four .museum-card[aria-pressed="true"] { background: linear-gradient(var(--case-1), var(--case-2)); }
+.museum-chart { flex: 1 1 0; display: grid; grid-auto-rows: 1fr; gap: 10px; max-height: 430px; }
+.museum-chart button { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 12px; min-height: 76px; padding: 7px 14px 7px 9px; border-radius: 20px; font-size: 21px; text-align: left; background: var(--raised); color: var(--text-1); }
+.museum-chart button:hover { background: var(--lift); }
+.museum-chart button[aria-pressed="true"]:not(.tick) { background: var(--raised); color: var(--text-1); box-shadow: 0 0 0 5px var(--ember); }
+.museum-close { position: relative; width: 100%; max-height: 100%; overflow: hidden; border-radius: 12px; background: linear-gradient(var(--case-1), var(--case-2)); }
+.museum-boxes { display: flex; gap: 5px; }
+.museum-boxes i { width: 25px; height: 25px; border-radius: 6px; box-shadow: inset 0 0 0 2.5px var(--text-3); transition: background-color .15s; }
+.museum-boxes i.on { background: var(--ember); box-shadow: inset 0 0 0 2.5px var(--ember); }
+
+.museum-actions { display: grid; gap: 10px; }
+.museum-actions button { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 92px; padding: 10px 16px; border-radius: 20px; font-size: 22px; }
+.museum-actions button + button { min-height: 66px; font-size: 19px; }
+.museum-hint { position: relative; }
+.museum-hint::after { content: ""; position: absolute; inset: -1px; border-radius: 21px; box-shadow: 0 0 0 4px var(--text-1); pointer-events: none; animation: museum-hint 1.7s var(--ease) infinite; }
+@keyframes museum-hint { from { transform: scale(1.1); opacity: 0; } 40% { opacity: 1; } to { transform: scale(1); opacity: .35; } }
+
+.museum-teacher .toggle { font-size: 16px; }
+.museum-teacher h2 { margin-bottom: 4px; }
+.museum-teacher ol { list-style: none; margin-top: 8px; padding: 0; display: grid; gap: 5px; }
+.museum-teacher li { display: grid; grid-template-columns: 48px 1fr; gap: 6px; font-size: 15px; line-height: 1.3; color: var(--text-1); }
+.museum-teacher li b { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 779px) {
+    .stage .word { font-size: 21px; min-height: 76px; padding: 10px 10px 10px 16px; }
+    .word .museum-voice { gap: 0; width: 52px; padding: 0 12px; font-size: 0; }          /* the picture alone, so the line has room */
+    .stage .museum-room { flex: none; aspect-ratio: 1.04; }
+    .museum-big { padding: 18px; }
+    .museum-copy { flex: none; height: 208px; }
+    .museum-chart { flex: none; }
+    .museum-four { gap: 9px; padding: 10px; } .museum-four .museum-card .museum-fit { inset: 14px; }
+    .museum-way { font-size: 18px; }
+    .museum-line .museum-card .museum-fit { inset: 10px; } .museum-line .museum-card { box-shadow: inset 0 0 0 5px var(--print), 0 3px 10px rgba(10, 14, 21, .35); }
+    .museum-year { left: 5px; right: 5px; bottom: 5px; font-size: 14px; }
+}
+@media (min-width: 1700px) {
+    .stage .word { font-size: 34px; min-height: 112px; } .hand .choice-row span { min-height: 66px; font-size: 20px; } .tasks li { font-size: 20px; }
+    .museum-copy { max-height: 420px; } .museum-move { max-height: 340px; } .museum-copy p { font-size: 21px; } .museum-picks button { min-height: 150px; } .museum-chart { max-height: 560px; } .museum-chart button { font-size: 24px; } .museum-way { font-size: 28px; } .museum-year { font-size: 20px; }
+    .museum-actions button { min-height: 118px; font-size: 25px; } .museum-actions button + button { min-height: 80px; font-size: 21px; } .museum-name { font-size: 20px; }
+}
+/* A browser leaves backgrounds out on paper. These ones are part of the picture: without them a knob, a stick and a check mark are white holes. */
+@media print { .museum-bit, .museum-spot, .museum-ok, .museum-pin, .museum-way i, .museum-year, .museum-name { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+@media (prefers-reduced-motion: reduce) { .museum-move.go g { animation: none !important; } .museum-hint::after { animation: none; opacity: 1; } .museum-line .museum-card, .museum-ok, .museum-bit { transition: none; } }

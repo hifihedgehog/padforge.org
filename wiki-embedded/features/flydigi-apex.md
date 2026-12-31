@@ -157,8 +157,6 @@ The window says what went wrong and what to do. These messages can need more:
 
 ---
 
----
-
 ## Related pages
 
 - [Adaptive Triggers](adaptive-triggers.md): the effects and their settings

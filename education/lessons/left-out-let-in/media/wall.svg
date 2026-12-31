@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A table of seven controllers and four ways to work them. 1977, joystick: two hands yes, one hand no, an arm or a foot no, mouth or breath no. Who had to ask: nobody. 1981, mouth stick: two hands no, one hand no, an arm or a foot no, mouth or breath yes. Who had to ask: a family. 1982, five buttons: two hands yes, one hand yes, an arm or a foot yes, mouth or breath yes. Who had to ask: nobody. 1983, pencil: two hands no, one hand no, an arm or a foot no, mouth or breath yes. Who had to ask: nobody. 1989, hands free: two hands no, one hand no, an arm or a foot no, mouth or breath yes. Who had to ask: a mother. 2018, 19 sockets: two hands yes, one hand yes, an arm or a foot yes, mouth or breath yes. Who had to ask: nobody. 2023, round plate: two hands yes, one hand yes, an arm or a foot one can argue, mouth or breath one can argue. Who had to ask: nobody.</title>
+<rect x="172" y="2" width="92.5" height="300" rx="8" fill="#121925" stroke="none"/>
+<rect x="357" y="2" width="92.5" height="300" rx="8" fill="#121925" stroke="none"/>
+<rect x="542" y="2" width="92.5" height="300" rx="8" fill="#121925" stroke="none"/>
+<rect x="727" y="2" width="92.5" height="300" rx="8" fill="#121925" stroke="none"/>
+<line x1="0" y1="92" x2="820" y2="92" stroke="#5b687c" stroke-width="1.4" stroke-linecap="butt"/>
+<circle cx="218.25" cy="112.5" r="12" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="310.75" cy="112.5" r="9" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="403.25" cy="112.5" r="12" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="495.75" cy="112.5" r="9" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="588.25" cy="112.5" r="9" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="680.75" cy="112.5" r="12" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="773.25" cy="112.5" r="12" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="0" y1="133" x2="820" y2="133" stroke="#5b687c" stroke-width="1.4" stroke-linecap="butt"/>
+<circle cx="218.25" cy="153.5" r="9" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="310.75" cy="153.5" r="9" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="403.25" cy="153.5" r="12" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="495.75" cy="153.5" r="9" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="588.25" cy="153.5" r="9" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="680.75" cy="153.5" r="12" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="773.25" cy="153.5" r="12" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="0" y1="174" x2="820" y2="174" stroke="#5b687c" stroke-width="1.4" stroke-linecap="butt"/>
+<circle cx="218.25" cy="194.5" r="9" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="310.75" cy="194.5" r="9" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="403.25" cy="194.5" r="12" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="495.75" cy="194.5" r="9" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="588.25" cy="194.5" r="9" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="680.75" cy="194.5" r="12" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="773.25" cy="194.5" r="12" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<path d="M773.25 182.5A12 12 0 0 0 773.25 206.5Z" fill="#ff6b2c" stroke="none"/>
+<line x1="0" y1="215" x2="820" y2="215" stroke="#5b687c" stroke-width="1.4" stroke-linecap="butt"/>
+<circle cx="218.25" cy="235.5" r="9" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="310.75" cy="235.5" r="12" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="403.25" cy="235.5" r="12" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="495.75" cy="235.5" r="12" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="588.25" cy="235.5" r="12" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="680.75" cy="235.5" r="12" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="773.25" cy="235.5" r="12" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<path d="M773.25 223.5A12 12 0 0 0 773.25 247.5Z" fill="#ff6b2c" stroke="none"/>
+<line x1="0" y1="256" x2="820" y2="256" stroke="#eef2f7" stroke-width="2" stroke-linecap="butt"/>
+<circle cx="20" cy="324" r="12" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="111.1234375" cy="324" r="9" fill="none" stroke="#a9b4c4" stroke-width="2" stroke-dasharray="3 4"/>
+<circle cx="193.3703125" cy="324" r="12" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<path d="M193.3703125 312A12 12 0 0 0 193.3703125 336Z" fill="#ff6b2c" stroke="none"/>
+<text x="218.25" y="27.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">1977</text>
+<text x="218.25" y="54.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Joystick</text>
+<text x="310.75" y="27.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">1981</text>
+<text x="310.75" y="54.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Mouth</text>
+<text x="310.75" y="77.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">stick</text>
+<text x="403.25" y="27.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">1982</text>
+<text x="403.25" y="54.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Five</text>
+<text x="403.25" y="77.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">buttons</text>
+<text x="495.75" y="27.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">1983</text>
+<text x="495.75" y="54.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Pencil</text>
+<text x="588.25" y="27.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">1989</text>
+<text x="588.25" y="54.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Hands</text>
+<text x="588.25" y="77.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">free</text>
+<text x="680.75" y="27.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">2018</text>
+<text x="680.75" y="54.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">19</text>
+<text x="680.75" y="77.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">sockets</text>
+<text x="773.25" y="27.81" text-anchor="middle" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">2023</text>
+<text x="773.25" y="54.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">Round</text>
+<text x="773.25" y="77.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">plate</text>
+<text x="0" y="119.6" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Two hands</text>
+<text x="0" y="160.6" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">One hand</text>
+<text x="0" y="201.6" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">An arm or a foot</text>
+<text x="0" y="242.6" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Mouth or breath</text>
+<text x="0" y="287.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Who had to ask?</text>
+<text x="218.25" y="287.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">nobody</text>
+<text x="310.75" y="287.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">a family</text>
+<text x="403.25" y="287.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">nobody</text>
+<text x="495.75" y="287.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">nobody</text>
+<text x="588.25" y="287.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">a mother</text>
+<text x="680.75" y="287.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">nobody</text>
+<text x="773.25" y="287.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#a9b4c4">nobody</text>
+<text x="42" y="331.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">yes</text>
+<text x="133.12" y="331.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">no</text>
+<text x="215.37" y="331.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">one can argue about it</text>
+</svg>

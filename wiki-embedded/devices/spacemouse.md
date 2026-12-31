@@ -64,8 +64,6 @@ Older pucks with a serial plug, such as the Magellan and the first Spaceballs, n
 
 ---
 
----
-
 ## Related pages
 
 - [Mappings](../features/mappings.md): choose the axes and invert one.

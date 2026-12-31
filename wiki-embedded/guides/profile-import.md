@@ -257,8 +257,6 @@ The preview gives each reason in full. The table has those that leave something 
 
 ---
 
----
-
 ## Related pages
 
 - [Profiles](profiles.md): the cards, switching with a button, and files of PadForge's own.

@@ -140,8 +140,6 @@ Reports are public, so read the recording before you attach it, and turn off a p
 
 ---
 
----
-
 ## Related pages
 
 - [Troubleshooting](../troubleshooting.md): faults by what you see, and where a report goes.

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 346" width="576" height="346" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Five plates, one over the other, and a line of light that runs up through all of them. When A is pressed, each plate says one thing to the plate above and keeps another to itself. Switch says: Pin 7 is at 0 volts. It keeps to itself: thumb or finger. Report says: Byte 5 is 28. It keeps to itself: volts and bounces. Driver says: Button 1 is down. It keeps to itself: byte and bit. Interface says: A is down. It keeps to itself: the button’s number. Game says: The ball jumps. It keeps to itself: which button it asked.</title>
+<rect x="1" y="28" width="574" height="56" rx="12" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="1" y="92" width="574" height="56" rx="12" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="1" y="156" width="574" height="56" rx="12" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="1" y="220" width="574" height="56" rx="12" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="1" y="284" width="574" height="56" rx="12" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<line x1="28" y1="312" x2="28" y2="56" stroke="#ff6b2c" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="28" cy="56" r="12" fill="#0a0e15"/>
+<circle cx="28" cy="56" r="10" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="28" cy="56" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="28" cy="120" r="12" fill="#0a0e15"/>
+<circle cx="28" cy="120" r="10" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="28" cy="120" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="28" cy="184" r="12" fill="#0a0e15"/>
+<circle cx="28" cy="184" r="10" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="28" cy="184" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="28" cy="248" r="12" fill="#0a0e15"/>
+<circle cx="28" cy="248" r="10" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="28" cy="248" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="28" cy="312" r="12" fill="#0a0e15"/>
+<circle cx="28" cy="312" r="10" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="28" cy="312" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<text x="170" y="18.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">says to the next one</text>
+<text x="384" y="18.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">keeps to itself</text>
+<text x="54" y="63.81" text-anchor="start" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">Game</text>
+<text x="170" y="63.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">The ball jumps.</text>
+<text x="384" y="62.74" text-anchor="start" font-size="19" xml:space="preserve" fill="#a9b4c4">which button it asked</text>
+<text x="54" y="127.81" text-anchor="start" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">Interface</text>
+<text x="170" y="127.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">A is down.</text>
+<text x="384" y="126.75" text-anchor="start" font-size="19" xml:space="preserve" fill="#a9b4c4">the button’s number</text>
+<text x="54" y="191.81" text-anchor="start" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">Driver</text>
+<text x="170" y="191.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">Button 1 is down.</text>
+<text x="384" y="190.75" text-anchor="start" font-size="19" xml:space="preserve" fill="#a9b4c4">byte and bit</text>
+<text x="54" y="255.81" text-anchor="start" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">Report</text>
+<text x="170" y="255.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">Byte 5 is 28.</text>
+<text x="384" y="254.75" text-anchor="start" font-size="19" xml:space="preserve" fill="#a9b4c4">volts and bounces</text>
+<text x="54" y="319.81" text-anchor="start" font-size="22" font-weight="700" xml:space="preserve" fill="#eef2f7">Switch</text>
+<text x="170" y="319.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">Pin 7 is at 0 volts.</text>
+<text x="384" y="318.75" text-anchor="start" font-size="19" xml:space="preserve" fill="#a9b4c4">thumb or finger</text>
+</svg>

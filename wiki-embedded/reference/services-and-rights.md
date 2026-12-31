@@ -289,8 +289,6 @@ An update writes the units again, so a change in one of these files is lost. `su
 
 ---
 
----
-
 ## Related pages
 
 - [Architecture Overview](architecture-overview.md): the programs behind these units and how they fit together.

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 362" width="576" height="362" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Two piles of plates side by side. On the left, from the bottom up, a real foot pedal: switch, report, driver, interface, and on top a program that counts the pedal as A. From the program the light crosses to the report of the right pile and climbs to driver, interface and game. Under that report is no switch, a driver stands in for it. The ball jumps.</title>
+<rect x="1" y="28" width="262" height="59" rx="12" fill="#121925" stroke="#ff6b2c" stroke-width="3"/>
+<rect x="313" y="28" width="262" height="59" rx="12" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="1" y="95" width="262" height="59" rx="12" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="313" y="95" width="262" height="59" rx="12" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="1" y="162" width="262" height="59" rx="12" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="313" y="162" width="262" height="59" rx="12" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="1" y="229" width="262" height="59" rx="12" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="313" y="229" width="262" height="59" rx="12" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="1" y="296" width="262" height="59" rx="12" fill="#121925" stroke="#5b687c" stroke-width="1.5"/>
+<rect x="313" y="296" width="262" height="59" rx="12" fill="none" stroke="#5b687c" stroke-width="1.5" stroke-dasharray="7 6"/>
+<path d="M237 325.5L237 57.5L288 57.5L288 258.5L339 258.5L339 57.5" fill="none" stroke="#ff6b2c" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="237" cy="57.5" r="12" fill="#0a0e15"/>
+<circle cx="237" cy="57.5" r="10" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="237" cy="57.5" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="339" cy="57.5" r="12" fill="#0a0e15"/>
+<circle cx="339" cy="57.5" r="10" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="339" cy="57.5" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="237" cy="124.5" r="12" fill="#0a0e15"/>
+<circle cx="237" cy="124.5" r="10" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="237" cy="124.5" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="339" cy="124.5" r="12" fill="#0a0e15"/>
+<circle cx="339" cy="124.5" r="10" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="339" cy="124.5" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="237" cy="191.5" r="12" fill="#0a0e15"/>
+<circle cx="237" cy="191.5" r="10" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="237" cy="191.5" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="339" cy="191.5" r="12" fill="#0a0e15"/>
+<circle cx="339" cy="191.5" r="10" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="339" cy="191.5" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="237" cy="258.5" r="12" fill="#0a0e15"/>
+<circle cx="237" cy="258.5" r="10" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="237" cy="258.5" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="339" cy="258.5" r="12" fill="#0a0e15"/>
+<circle cx="339" cy="258.5" r="10" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="339" cy="258.5" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="237" cy="325.5" r="12" fill="#0a0e15"/>
+<circle cx="237" cy="325.5" r="10" fill="#0a0e15" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="237" cy="325.5" r="4" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<text x="16" y="18.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">a real foot pedal</text>
+<text x="570" y="18.39" text-anchor="end" font-size="18" xml:space="preserve" fill="#a9b4c4">the controller that the game sees</text>
+<text x="16" y="54.45" text-anchor="start" font-size="21" font-weight="700" xml:space="preserve" fill="#eef2f7">Program</text>
+<text x="16" y="77.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">counts the pedal as A</text>
+<text x="366" y="54.45" text-anchor="start" font-size="21" font-weight="700" xml:space="preserve" fill="#eef2f7">Game</text>
+<text x="366" y="77.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">the ball jumps</text>
+<text x="16" y="121.45" text-anchor="start" font-size="21" font-weight="700" xml:space="preserve" fill="#eef2f7">Interface</text>
+<text x="16" y="144.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">a button without a name</text>
+<text x="366" y="121.45" text-anchor="start" font-size="21" font-weight="700" xml:space="preserve" fill="#eef2f7">Interface</text>
+<text x="366" y="144.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">A is down</text>
+<text x="16" y="188.46" text-anchor="start" font-size="21" font-weight="700" xml:space="preserve" fill="#eef2f7">Driver</text>
+<text x="16" y="211.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">button 0 is down</text>
+<text x="366" y="188.46" text-anchor="start" font-size="21" font-weight="700" xml:space="preserve" fill="#eef2f7">Driver</text>
+<text x="366" y="211.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">button 1 is down</text>
+<text x="16" y="255.46" text-anchor="start" font-size="21" font-weight="700" xml:space="preserve" fill="#eef2f7">Report</text>
+<text x="16" y="278.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">byte 0 is 01</text>
+<text x="366" y="255.46" text-anchor="start" font-size="21" font-weight="700" xml:space="preserve" fill="#eef2f7">Report</text>
+<text x="366" y="278.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">byte 5 is 28</text>
+<text x="16" y="322.45" text-anchor="start" font-size="21" font-weight="700" xml:space="preserve" fill="#eef2f7">Switch</text>
+<text x="16" y="345.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">pin 7 is at 0 volts</text>
+<text x="366" y="322.45" text-anchor="start" font-size="21" xml:space="preserve" fill="#a9b4c4">No switch</text>
+<text x="366" y="345.39" text-anchor="start" font-size="18" xml:space="preserve" fill="#a9b4c4">a driver stands in for it</text>
+</svg>

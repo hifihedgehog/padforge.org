@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 244" width="384" height="244" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A camera seen from above. Its view opens like a triangle. From 1 meter it takes in 1.4 meters of the wall, from 2 meters 2.8 meters. The two dots stay 20 cm apart on both walls.</title>
+<path d="M138 220L14.8 44.0L261.2 44.0Z" fill="#17303f" stroke="none"/>
+<path d="M138 220L76.4 132.0L199.6 132.0Z" fill="#40200f" stroke="none"/>
+<line x1="138" y1="220" x2="14.8" y2="44" stroke="#7cc7ea" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="138" y1="220" x2="261.2" y2="44" stroke="#7cc7ea" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="76.4" y1="132" x2="199.6" y2="132" stroke="#eef2f7" stroke-width="5" stroke-linecap="butt"/>
+<circle cx="129.2" cy="132" r="8" fill="#0a0e15"/>
+<circle cx="129.2" cy="132" r="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="146.8" cy="132" r="8" fill="#0a0e15"/>
+<circle cx="146.8" cy="132" r="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<line x1="14.8" y1="44" x2="261.2" y2="44" stroke="#eef2f7" stroke-width="5" stroke-linecap="butt"/>
+<circle cx="129.2" cy="44" r="8" fill="#0a0e15"/>
+<circle cx="129.2" cy="44" r="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<circle cx="146.8" cy="44" r="8" fill="#0a0e15"/>
+<circle cx="146.8" cy="44" r="6" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2.5"/>
+<rect x="121" y="217" width="34" height="12" rx="4" fill="#0a0e15" stroke="#eef2f7" stroke-width="2"/>
+<text x="138" y="117.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">1.4 m</text>
+<text x="138" y="117.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1.4 m</text>
+<text x="211.6" y="139.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">1 m away</text>
+<text x="138" y="29.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">2.8 m</text>
+<text x="138" y="29.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">2.8 m</text>
+<text x="273.2" y="51.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">2 m away</text>
+<text x="166" y="231.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">camera, from above</text>
+</svg>

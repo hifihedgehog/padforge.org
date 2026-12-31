@@ -493,8 +493,6 @@ A device that you unplug or turn off goes to the fold **Not Connected** within a
 
 ---
 
----
-
 ## Related pages
 
 - [Pair over Bluetooth](../guides/bluetooth.md): what to press on each controller.

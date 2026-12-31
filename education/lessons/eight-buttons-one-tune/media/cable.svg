@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 242" width="860" height="242" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A game controller is connected to a Raspberry Pi with PadForge, and the Raspberry Pi to a PC with a loudspeaker. When A goes down, three numbers go to the PC: 144, a note starts, 60, which note, and 127, how hard. When A comes up, three more go: 128, the note ends, 60 and 0.</title>
+<rect x="4" y="62" width="140" height="120" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<path d="M60 92H88C96 92 101 108 101 115C101 122 92 121 87 111H61C56 121 47 122 47 115C47 108 52 92 60 92Z" fill="none" stroke="#eef2f7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="61" cy="102" r="3.5" fill="#eef2f7" stroke="#eef2f7" stroke-width="2.5"/>
+<circle cx="87" cy="102" r="3.5" fill="#eef2f7" stroke="#eef2f7" stroke-width="2.5"/>
+<line x1="148" y1="122" x2="171.68" y2="122" stroke="#eef2f7" stroke-width="4" stroke-linecap="butt"/>
+<path d="M184 122L169.94 115.72L169.94 128.28Z" fill="#eef2f7" stroke="none"/>
+<rect x="188" y="24" width="152" height="196" rx="10" fill="#121925" stroke="#eef2f7" stroke-width="2.5"/>
+<rect x="704" y="24" width="152" height="196" rx="10" fill="#0a0e15" stroke="#eef2f7" stroke-width="2.5"/>
+<path d="M756 70H767L781 58V98L767 86H756Z" fill="none" stroke="#eef2f7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M790 69C795 74 795 82 790 87" fill="none" stroke="#eef2f7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M798 62C807 71 807 85 798 94" fill="none" stroke="#eef2f7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="344" y1="56" x2="366" y2="56" stroke="#ff6b2c" stroke-width="4" stroke-linecap="round"/>
+<rect x="368" y="33" width="92" height="46" rx="8" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="462" y1="56" x2="470" y2="56" stroke="#ff6b2c" stroke-width="4" stroke-linecap="round"/>
+<rect x="472" y="33" width="92" height="46" rx="8" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="566" y1="56" x2="574" y2="56" stroke="#ff6b2c" stroke-width="4" stroke-linecap="round"/>
+<rect x="576" y="33" width="92" height="46" rx="8" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="670" y1="56" x2="688.68" y2="56" stroke="#ff6b2c" stroke-width="4" stroke-linecap="butt"/>
+<path d="M701 56L686.94 49.72L686.94 62.28Z" fill="#ff6b2c" stroke="none"/>
+<line x1="344" y1="174" x2="366" y2="174" stroke="#ff6b2c" stroke-width="4" stroke-linecap="round"/>
+<rect x="368" y="151" width="92" height="46" rx="8" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="462" y1="174" x2="470" y2="174" stroke="#ff6b2c" stroke-width="4" stroke-linecap="round"/>
+<rect x="472" y="151" width="92" height="46" rx="8" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="566" y1="174" x2="574" y2="174" stroke="#ff6b2c" stroke-width="4" stroke-linecap="round"/>
+<rect x="576" y="151" width="92" height="46" rx="8" fill="#40200f" stroke="#ff6b2c" stroke-width="3"/>
+<line x1="670" y1="174" x2="688.68" y2="174" stroke="#ff6b2c" stroke-width="4" stroke-linecap="butt"/>
+<path d="M701 174L686.94 167.72L686.94 180.28Z" fill="#ff6b2c" stroke="none"/>
+<text x="74" y="157.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">controller</text>
+<text x="264" y="111.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Raspberry Pi</text>
+<text x="264" y="141.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">with PadForge</text>
+<text x="780" y="135.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">PC</text>
+<text x="780" y="165.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">makes the</text>
+<text x="780" y="189.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">sound</text>
+<text x="414" y="65.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#ff6b2c">144</text>
+<text x="414" y="103.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">starts</text>
+<text x="414" y="103.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">starts</text>
+<text x="518" y="65.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#ff6b2c">60</text>
+<text x="518" y="103.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">which note</text>
+<text x="518" y="103.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">which note</text>
+<text x="622" y="65.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#ff6b2c">127</text>
+<text x="622" y="103.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">how hard</text>
+<text x="622" y="103.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">how hard</text>
+<text x="518" y="23.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">A goes down</text>
+<text x="518" y="23.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">A goes down</text>
+<text x="414" y="183.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#ff6b2c">128</text>
+<text x="414" y="221.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">ends</text>
+<text x="414" y="221.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">ends</text>
+<text x="518" y="183.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#ff6b2c">60</text>
+<text x="518" y="221.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">which note</text>
+<text x="518" y="221.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">which note</text>
+<text x="622" y="183.23" text-anchor="middle" font-size="26" font-weight="700" xml:space="preserve" fill="#ff6b2c">0</text>
+<text x="518" y="141.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">A comes up</text>
+<text x="518" y="141.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">A comes up</text>
+</svg>

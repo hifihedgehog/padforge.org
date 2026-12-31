@@ -75,8 +75,6 @@ Taps come across [Remote Link](../guides/remote-link.md#nfc-tag-taps).
 
 ---
 
----
-
 ## Related pages
 
 - [Button and Axis Mappings](mappings.md): what a tag can press.

@@ -171,8 +171,6 @@ More is in [Troubleshooting](../troubleshooting.md).
 
 ---
 
----
-
 ## Related pages
 
 - [Devices](../features/devices.md): the list, assigning a controller, idle disconnect.

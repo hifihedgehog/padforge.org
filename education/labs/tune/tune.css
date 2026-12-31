@@ -1,0 +1,111 @@
+/* The tune lab: 13 steel bars from long to short, round places for a controller's buttons, a tune as a picture, and the three
+   numbers of a message. On a phone the bars lie one under the other. */
+
+.word { min-height: 64px; flex-wrap: nowrap; }
+.body { flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; padding: 14px 14px 8px; }
+
+/* ---- the bars ---- */
+
+.tune-bars { flex: 1; display: flex; flex-direction: column; min-height: 0; user-select: none; -webkit-user-select: none; }
+.tune-bars.low { flex: none; height: 224px; }
+.tune-row { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); align-items: end; }
+.tune-row::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#39455a, #2a3446); clip-path: polygon(0 20.4%, 100% 43.1%, 100% 47.1%, 0 24.4%, 0 75.6%, 100% 82.2%, 100% 86.2%, 0 79.6%); }
+.tune-cell { position: relative; height: calc(100% * var(--long)); }
+.tune-bar { position: absolute; inset: 0 4px; min-height: 0; padding: 0; border-radius: 6px; background: linear-gradient(100deg, #333e50, #435064 45%, #2f3949); color: #dbe2ec; box-shadow: inset 0 0 0 1px #4d5a70, inset 0 -5px 0 #232c3a, 0 3px 7px rgba(0, 0, 0, .4); transition: none; }
+.tune-bar:hover { background: linear-gradient(100deg, #3c485c, #4e5c72 45%, #384356); }
+.tune-bar::before, .tune-bar::after { content: ""; position: absolute; left: 50%; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #8c97a8 45%, #2c3543); }
+.tune-bar::before { top: 22.4%; } .tune-bar::after { top: 77.6%; }
+.tune-bar b { position: absolute; left: 0; right: 0; top: 31%; font: 600 clamp(15px, 1.55vw, 21px)/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.tune-bar small { position: absolute; left: -4px; right: -4px; top: calc(31% + 27px); font: 500 12.5px/1.2 var(--font); font-variant-numeric: tabular-nums; }
+.has .tune-bar { background: linear-gradient(100deg, #a9b4c4, #eaeef4 42%, #b7c1cf); color: #17202e; box-shadow: inset 0 0 0 1px #f3f6fa, inset 0 -5px 0 #8590a1, 0 3px 7px rgba(0, 0, 0, .45); }
+.has .tune-bar:hover { background: linear-gradient(100deg, #b9c3d1, #f6f8fb 42%, #c6cfda); }
+/* The bar that comes next: a blue tint, and a mark that points at it. */
+.tune-cell.next:not(.on) .tune-bar { background: linear-gradient(100deg, #6db9dc, #bfe6f7 42%, #7cc4e4); color: #0c1a24; box-shadow: inset 0 0 0 1px #d9f2fc, inset 0 -5px 0 #3f87a8, 0 3px 7px rgba(0, 0, 0, .45); }
+.tune-cell.next::before { content: ""; position: absolute; z-index: 1; left: 50%; top: -13px; margin-left: -9px; border: solid transparent; border-width: 11px 9px 0; border-top-color: var(--cold); }
+.tune-cell.on .tune-bar { background: linear-gradient(100deg, #e9612a, #ff8a57 42%, #ee6a30); color: #160a03; box-shadow: inset 0 0 0 1px #ffb492, inset 0 -5px 0 #a83a0a, 0 0 20px rgba(255, 107, 44, .5); }
+.tune-bar:focus-visible, .tune-round:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } .tune-cell:focus-within { z-index: 2; }
+
+/* The round place near the front end of a bar, and the button in it. */
+.tune-round { position: absolute; left: 50%; bottom: 13px; width: min(38px, 100% - 10px); aspect-ratio: 1; min-height: 0; padding: 0; transform: translateX(-50%); display: grid; place-items: center; border-radius: 50%; font: 700 13px/1 var(--font); color: #17202e; background: rgba(8, 12, 18, .4); box-shadow: inset 0 0 0 2px #7f8ca0; transition: none; }
+button.tune-round:hover { background: rgba(8, 12, 18, .15); }
+.tune-cell.has .tune-round, .tune-cell.has .tune-round:hover { background: radial-gradient(circle at 40% 32%, #fff, #e3e8ef 60%, #c4ccd8); color: #17202e; box-shadow: 0 0 0 3px #3a4557, 0 2px 5px 2px rgba(0, 0, 0, .35); }
+.tune-cell.has.on .tune-round { background: radial-gradient(circle at 40% 32%, #ffc2a5, #ff7a3f 60%, #e85f25); }
+.low .tune-round { bottom: 11px; width: min(32px, 100% - 14px); font-size: 11.5px; }
+.low .tune-cell:not(.has) .tune-round, .bare .tune-round { display: none; }
+.low .tune-bar b { top: 30%; } .low .tune-bar small { top: calc(30% + 23px); font-size: 11.5px; }
+.low .tune-bar::before { top: 17%; } .low .tune-bar::after { display: none; }
+.low .tune-row::before { clip-path: polygon(0 15%, 100% 39.5%, 100% 45.5%, 0 21%, 0 75.6%, 100% 82.2%, 100% 88.2%, 0 81.6%); }
+
+/* From each button to the next one: how many half steps. */
+.tune-steps { flex: none; height: 44px; padding-top: 7px; display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); }
+.tune-step { grid-row: 1; grid-column: var(--a) / var(--b); height: 14px; margin: 0 2px; border: solid var(--cold); border-width: 0 2px 2px; border-radius: 0 0 11px 11px; }
+.tune-step span { display: block; margin: 15px -8px 0; text-align: center; font: 600 16px/1.2 var(--font-display); color: var(--cold-text); }
+.low .tune-steps { display: none; }
+
+/* ---- a tune as a picture ---- */
+
+.tune-roll { flex: 1; position: relative; min-height: 0; border-radius: 12px; background: repeating-linear-gradient(to top, transparent 0 calc(100% / var(--rows) - 1px), var(--line-soft) calc(100% / var(--rows) - 1px) calc(100% / var(--rows))); }
+.tune-roll span { position: absolute; left: calc(100% * var(--at)); bottom: calc(100% * var(--up)); width: calc(100% * var(--len) - 3px); height: max(20px, calc(100% / var(--rows))); display: grid; align-items: center; padding: 0 0 1px 5px; border-radius: 6px; background: var(--segment); color: var(--text-1); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+.tune-roll span:nth-child(n+17), .tune-roll:has(span:nth-child(17)) span { padding-left: 1px; font-size: 13px; }
+.tune-roll span.now { background: var(--ember); color: var(--ember-ink); }
+.tune-roll span.done { background: none; box-shadow: inset 0 0 0 1.5px var(--text-3); color: var(--text-2); }
+.tune-roll p { position: absolute; inset: 0; display: grid; place-items: center; font-size: 16px; color: var(--text-2); }
+
+/* ---- the three numbers, and the cable ---- */
+
+.tune-three { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tune-three div { padding: 6px 10px 9px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); text-align: center; }
+.tune-three b { display: block; font: 600 46px/1.1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--text-1); }
+.tune-three span { font-size: 15px; color: var(--text-2); }
+.tune-three.on div { box-shadow: inset 0 0 0 2px var(--ember); } .tune-three.on b { color: var(--ember-text); }
+.tune-from { flex: none; margin-top: -4px; text-align: center; }
+.tune-wire { position: relative; flex: 1; min-height: 84px; }
+.tune-wire canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ---- the middle column and the notes ---- */
+
+.tune-tabs .choice-row span { padding-inline: 6px; }
+.tune-go { display: flex; flex-wrap: wrap; gap: 8px; }
+.tune-go button { flex: 1 1 auto; min-height: 38px; padding-inline: 13px; } .tune-go button.small { min-height: 34px; }
+.tune-go.four { display: grid; grid-template-columns: 1fr 1fr; }
+.tune-pair { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tune-pi { padding-block: 9px 10px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; } .tune-pi h2 { font-size: 15px; } .tune-pi p { grid-column: 1 / -1; line-height: 1.35; }
+.tune-sound { padding: 4px 14px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 14px; }
+.tune-sound .slider { --name: 3.4em; } .tune-sound .slider-field { display: none; }
+.tune-own { padding-block: 10px 11px; } .tune-own label { font-size: 15px; color: var(--text-sub); } .tune-own textarea { margin: 4px 0 6px; font-size: 14.5px; } .tune-own p { line-height: 1.3; } .tune-own .tune-pair button { flex: none; }
+.hand > .slider.slim { --name: 3.6em; } .hand > .slider.slim .slider-field { white-space: nowrap; } .hand > .slider.slim .slider-field input { width: 3.2em; }
+.tune-own .row button { flex: 1; min-height: 34px; }
+.notes .readings :is(th, td) { padding-inline: 6px; }
+
+:root[data-look="light"] .tune-roll span:not(.now):not(.done) { background: #cfd7e4; }
+:root[data-look="light"] .tune-row::before { background: linear-gradient(#6d7a8e, #4c586b); }
+:root[data-look="light"] .tune-cell:not(.has):not(.on) .tune-bar { background: linear-gradient(100deg, #76849a, #8a97ab 45%, #6f7d92); color: #0d131d; box-shadow: inset 0 0 0 1px #9ba7b8, inset 0 -5px 0 #59667a; }
+:root[data-look="light"] .tune-cell:not(.has) .tune-round { background: rgba(255, 255, 255, .25); box-shadow: inset 0 0 0 2px #e4e9f0; }
+:root[data-look="light"] .tune-cell.has:not(.on) .tune-bar { box-shadow: inset 0 0 0 1px #8590a1, inset 0 -5px 0 #8590a1, 0 2px 5px rgba(26, 36, 51, .25); }
+
+@media (max-width: 779px) {
+    .stage { scroll-margin-top: 68px; }
+    .word { min-height: 72px; }
+    .body { flex: none; padding: 10px 10px 14px; }
+    /* One bar under the other, their front ends on the left. The steps stand beside them. */
+    .tune-bars, .tune-bars.low { flex: none; height: 507px; flex-direction: row-reverse; }
+    .tune-bars.low { height: 416px; }
+    .tune-row { grid-template: repeat(13, minmax(0, 1fr)) / 1fr; align-items: stretch; }
+    .tune-row::before, .low .tune-row::before { background: linear-gradient(90deg, #2a3446, #39455a); clip-path: polygon(22.4% 0, 15.8% 100%, 19.8% 100%, 26.4% 0, 75.6% 0, 52.9% 100%, 56.9% 100%, 79.6% 0); }
+    .tune-cell { height: auto; width: calc(100% * var(--long)); }
+    .tune-bar { inset: 3px 0; box-shadow: inset 0 0 0 1px #4d5a70, inset 0 -3px 0 #232c3a; }
+    .tune-bar::before, .low .tune-bar::before { top: 50%; left: 22.4%; } .tune-bar::after, .low .tune-bar::after { display: block; top: 50%; left: 77.6%; }
+    .tune-bar b, .low .tune-bar b { top: 50%; left: 34%; right: auto; transform: translateY(-50%); font-size: 18px; } .tune-bar small, .low .tune-bar small { top: 50%; left: 50%; right: auto; transform: translateY(-50%); font-size: 14px; }
+    .tune-round, .low .tune-round { left: 7px; bottom: auto; top: 50%; width: 32px; transform: translateY(-50%); font-size: 11.5px; } .low .tune-round { width: 26px; font-size: 10.5px; }
+    .tune-cell.next::before { left: auto; right: -14px; top: 50%; margin: -9px 0 0; border-width: 9px 11px 9px 0; border-color: transparent var(--cold) transparent transparent; }
+    .tune-steps { height: auto; width: 40px; padding: 0 5px 0 0; grid-template: repeat(26, minmax(0, 1fr)) / 1fr; }
+    .tune-step { grid-column: 1; grid-row: var(--a) / var(--b); height: auto; width: 12px; margin: 2px 0; justify-self: end; border-width: 2px 0 2px 2px; border-radius: 11px 0 0 11px; position: relative; }
+    .tune-step span { position: absolute; margin: 0; right: 15px; top: 50%; transform: translateY(-50%); font-size: 14px; }
+    .tune-roll { flex: none; height: 210px; } .tune-roll span { font-size: 13px; padding-left: 3px; } .tune-roll:has(span:nth-child(17)) span { font-size: 11px; padding-left: 0; justify-content: center; }
+    .tune-three b { font-size: 34px; } .tune-three span { font-size: 13px; line-height: 1.2; display: block; } .tune-wire { flex: none; height: 96px; }
+}
+@media (min-width: 1700px) {
+    .tune-bars.low { height: 380px; } .tune-round { width: 52px; font-size: 17px; } .low .tune-round { width: 46px; font-size: 16px; } .tune-bar small, .low .tune-bar small { font-size: 16px; top: calc(31% + 36px); } .tune-bar b { font-size: 27px; } .low .tune-bar::after { display: block; }
+    .tune-steps { height: 54px; } .tune-step span { font-size: 20px; } .tune-roll span { font-size: 19px; } .tune-three b { font-size: 76px; } .tune-three span, .tune-from { font-size: 19px; }
+}
+@media (forced-colors: active) { .tune-cell.next::before { border-top-color: Highlight; } .tune-cell.has .tune-round { background: Highlight; color: HighlightText; } .tune-cell.on .tune-bar, .tune-roll span.now { background: Highlight; color: HighlightText; } .tune-roll span { border: 1px solid CanvasText; } }

@@ -277,8 +277,6 @@ A [shared profile](../guides/profiles.md) carries the packages its macros use. I
 
 ---
 
----
-
 ## Related pages
 
 - [Macros](../guides/macros.md): the **Play Sound** step and what starts it.
