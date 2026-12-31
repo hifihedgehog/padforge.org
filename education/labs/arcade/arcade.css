@@ -15,8 +15,8 @@
 .arc-wall canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .arc-wall:focus-visible, .arc-two:focus-visible { outline-offset: -5px; border-radius: 20px; }
 .arc-card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 92%; padding: 20px 34px 24px; border-radius: 26px; background: var(--card); box-shadow: 0 0 0 1.5px var(--line), 0 14px 44px rgba(0, 0, 0, .45); text-align: center; pointer-events: none; }
-.arc-card strong { display: block; font: 600 clamp(34px, 5vw, 62px)/1.1 var(--font-display); letter-spacing: -.02em; color: var(--text-1); white-space: nowrap; }
-.arc-card span { display: block; margin-top: 6px; font: 600 clamp(20px, 2.2vw, 28px)/1.2 var(--font-display); color: var(--ember-text); }
+.arc-card strong { display: block; font: 600 clamp(34px, calc(5 * var(--vw)), 62px)/1.1 var(--font-display); letter-spacing: -.02em; color: var(--text-1); white-space: nowrap; }
+.arc-card span { display: block; margin-top: 6px; font: 600 clamp(20px, calc(2.2 * var(--vw)), 28px)/1.2 var(--font-display); color: var(--ember-text); }
 .arc-card span:empty { display: none; }
 
 /* ---- the middle column ---- */
@@ -51,7 +51,7 @@
 .arc-side h2 { display: flex; align-items: center; justify-content: center; gap: .5em; margin-bottom: 14px; font-size: 19px; } .arc-side .arc-sign { width: .8em; height: .8em; border-width: .16em; } .arc-side .arc-sign.s2 { width: .62em; height: .62em; }
 .arc-field { display: grid; grid-template: repeat(3, var(--cell)) / repeat(3, var(--cell)); gap: 6px; }
 /* Seven of them stand side by side, so in a window under 1,336 px they get smaller with the stage. */
-.arc-two { --cell: min(80px, (100vw - 776px) / 7); }
+.arc-two { --cell: min(80px, (calc(100 * var(--vw)) - 776px) / 7); }
 .arc-mid { width: var(--cell); height: var(--cell); margin-top: 36px; }
 .arc-switch { display: grid; align-content: center; height: 100%; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); text-align: center; }
 .arc-switch.a, .arc-switch.start { border-radius: 50%; }
@@ -65,19 +65,19 @@
 /* ---- the hall: the wall alone on the whole screen ---- */
 
 .stage:fullscreen { border-radius: 0; background: var(--field); }
-.stage:fullscreen .arc-word { min-height: 9vh; padding: 0 3vw; font-size: 4.4vh; }
-.stage:fullscreen .arc-time { height: 1.2vh; }
-.stage:fullscreen .arc-card { padding: 4vh 6vw 5vh; } .stage:fullscreen .arc-card strong { font-size: 11vh; } .stage:fullscreen .arc-card span { font-size: 5.4vh; margin-top: 1vh; }
-.stage:fullscreen .arc-two { --cell: min(13vw, 21vh); } .stage:fullscreen .arc-switch b { font-size: 7vh; } .stage:fullscreen .arc-switch span { font-size: 2.8vh; } .stage:fullscreen .arc-side h2 { font-size: 4vh; margin-bottom: 2.5vh; } .stage:fullscreen .arc-other { font-size: 2.6vh; padding-bottom: 3vh; } .stage:fullscreen .arc-mid { margin-top: 7vh; }
+.stage:fullscreen .arc-word { min-height: calc(9 * var(--lvh)); padding: 0 calc(3 * var(--vw)); font-size: calc(4.4 * var(--lvh)); }
+.stage:fullscreen .arc-time { height: calc(1.2 * var(--lvh)); }
+.stage:fullscreen .arc-card { padding: calc(4 * var(--lvh)) calc(6 * var(--vw)) calc(5 * var(--lvh)); } .stage:fullscreen .arc-card strong { font-size: calc(11 * var(--lvh)); } .stage:fullscreen .arc-card span { font-size: calc(5.4 * var(--lvh)); margin-top: calc(1 * var(--lvh)); }
+.stage:fullscreen .arc-two { --cell: min(calc(13 * var(--vw)), calc(21 * var(--lvh))); } .stage:fullscreen .arc-switch b { font-size: calc(7 * var(--lvh)); } .stage:fullscreen .arc-switch span { font-size: calc(2.8 * var(--lvh)); } .stage:fullscreen .arc-side h2 { font-size: calc(4 * var(--lvh)); margin-bottom: calc(2.5 * var(--lvh)); } .stage:fullscreen .arc-other { font-size: calc(2.6 * var(--lvh)); padding-bottom: calc(3 * var(--lvh)); } .stage:fullscreen .arc-mid { margin-top: calc(7 * var(--lvh)); }
 
-@media (max-width: 1179px) { .arc-two { --cell: min(72px, (100vw - 438px) / 7); } }
+@media (max-width: 1179px) { .arc-two { --cell: min(72px, (calc(100 * var(--vw)) - 438px) / 7); } }
 @media (max-width: 779px) {
     .stage { scroll-margin-top: 68px; }
     .body { flex: none; } .arc-word { min-height: 52px; }
-    .arc-wall { flex: none; height: clamp(236px, 69vw, 520px); }
+    .arc-wall { flex: none; height: clamp(236px, calc(69 * var(--vw)), 520px); }
     .arc-card { padding: 12px 24px 15px; }
     .arc-cross { grid-template: repeat(3, 48px) / repeat(3, 48px); }
-    .arc-two { --cell: min(52px, 13.6vw); grid-template-columns: auto auto; gap: 14px 12px; padding: 16px 6px 12px; } .arc-field { gap: 4px; }
+    .arc-two { --cell: min(52px, calc(13.6 * var(--vw))); grid-template-columns: auto auto; gap: 14px 12px; padding: 16px 6px 12px; } .arc-field { gap: 4px; }
     .arc-mid { grid-area: 2 / 1 / 3 / 3; justify-self: center; margin: 0; } .arc-side h2 { font-size: 16px; margin-bottom: 9px; } .arc-switch { border-radius: 11px; } .arc-switch b { font-size: 18px; } .arc-switch span { font-size: 12px; }
 }
 @media (min-width: 1700px) {

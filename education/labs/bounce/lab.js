@@ -5,14 +5,14 @@ import { Controls } from "../lib/input.js";
 import { Chart } from "../lib/chart.js";
 import { Readings } from "../lib/readings.js";
 import { $, el, setup, keep, stat, choice, chips, slider, button, tasks, top, say, fmt } from "../lib/ui.js";
-import { calm, colors, sharpCanvas } from "../lib/look.js";
+import { calm, colors, screenIs, sharpCanvas } from "../lib/look.js";
 import { tone } from "../lib/sound.js";
 import * as M from "./model.js";
 import { scene, height, OPEN } from "./art.js";
 
 const controls = new Controls(); top(controls);
 
-const stage = $("#stage"), hand = $("#hand"), notes = $("#notes"), small = matchMedia("(max-width: 779px)"), FACE = ["a", "b", "x", "y"], ms = (v, d = 2) => `${fmt(v, d)} ms`, COUNT = ["never", "once", "twice", "three times", "four times", "five times", "six times", "seven times", "eight times", "nine times", "ten times"], times = n => COUNT[n] || `${n} times`;
+const stage = $("#stage"), hand = $("#hand"), notes = $("#notes"), small = screenIs("(max-width: 779px)"), FACE = ["a", "b", "x", "y"], ms = (v, d = 2) => `${fmt(v, d)} ms`, COUNT = ["never", "once", "twice", "three times", "four times", "five times", "six times", "seven times", "eight times", "nine times", "ten times"], times = n => COUNT[n] || `${n} times`;
 let leave = [], hold = setup.hold === "1", sound = setup.sound === "1", sw = M.kind(setup.switch), word = (setup.word || M.WORD).slice(0, 20), wait = Math.max(0.1, Math.min(100, +setup.wait || 1));
 const hear = (what, fn) => leave.push(controls.on(what, fn));
 

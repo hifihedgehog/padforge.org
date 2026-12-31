@@ -5,7 +5,7 @@ import { Controls } from "../lib/input.js";
 import { by, picture, tall } from "../lib/museum.js";
 import { Chart } from "../lib/chart.js";
 import { Readings } from "../lib/readings.js";
-import { $, el, setup, keep, stat, choice, toggle, slider, button, tasks, top, say, fmt } from "../lib/ui.js";
+import { $, el, setup, keep, stat, choice, toggle, slider, button, tasks, top, say, fmt, big, commas } from "../lib/ui.js";
 import { INDEX, FIRST, LAST, SETS, ALONE, PAIRS, LINES, BOXES, price, lacks, worth, change, tag, about, percent, readMoney, judge, judgeWorth } from "./model.js";
 import { drawing } from "./things.js";
 
@@ -25,7 +25,7 @@ const S = {
 if (S.pair) [S.old, S.now] = S.swap ? [S.pair.now, S.pair.old] : [S.pair.old, S.pair.now]; else [S.old, S.now] = [money(setup.a, 0.01, 1e5) || 100, money(setup.b, 0, 1e5) ?? 80];
 { const p = money(setup.p, 0.01, 1e5); if (p) S.own = { id: "own", name: "Your own price", price: p, year: year(setup.y, 2000) }; }
 const taken = () => S.own || price(S.id); S.to = year(setup.to, taken().year);
-const calc = v => String(+v.toFixed(3)).replace("-", "\u2212");
+const calc = v => commas(String(+v.toFixed(3)).replace("-", "\u2212"));
 
 function build(doing) {
     for (const f of leave) f(); leave = [];
@@ -90,13 +90,13 @@ function percents() {
         oldBar.style.height = h(old); newBar.style.height = h(now); left.style.flexBasis = Math.min(1, now / old) * 100 + "%"; gone.hidden = up || still; rest.style.flexBasis = Math.min(1, old / Math.max(now, 1e-9)) * 100 + "%"; more.hidden = !up || still; level.style.bottom = h(now); lip.style.bottom = h(now); oldTag.root.style.bottom = h(old); newTag.root.style.bottom = h(now);
         goneText.textContent = right ? `${Math.round(-p)}% gone` : ""; moreText.textContent = right ? percent(p) : ""; oldTag.set(unit(old)); newTag.set(unit(now)); foot[0].textContent = a; foot[1].textContent = b;
         // The ruler: steps of ten percent, or wider ones where the new price is many times the old one.
-        const all = scale / old * 100, step = [10, 20, 25, 50, 100, 200, 500, 1000, 5000, 1e5].find(s => all / s <= 13) || 1e6; ruler.replaceChildren(); for (let k = 0; k <= all + 1e-6; k += step) { const t = el("span", k === 100 ? "whole" : "", ruler, k + "%"); t.style.bottom = h(k * old / 100); } if (100 % step) { const t = el("span", "whole", ruler, "100%"); t.style.bottom = h(old); }
+        const all = scale / old * 100, step = [10, 20, 25, 50, 100, 200, 500, 1000, 5000, 1e5].find(s => all / s <= 13) || 1e6; ruler.replaceChildren(); for (let k = 0; k <= all + 1e-6; k += step) { const t = el("span", k === 100 ? "whole" : "", ruler, commas(k) + "%"); t.style.bottom = h(k * old / 100); } if (100 % step) { const t = el("span", "whole", ruler, "100%"); t.style.bottom = h(old); }
         lip.setAttribute("aria-valuemax", Math.round(scale)); lip.setAttribute("aria-valuenow", now); lip.setAttribute("aria-valuetext", `${unit(now)}, the old one is ${unit(old)}`); show(); help.disabled = how;
         const it = S.pair?.index ? "number" : "price", story = S.pair ? S.pair.index ? `The price index was ${unit(old)} in ${a} and ${unit(now)} in ${b}.` : `${S.pair.name} cost ${unit(old)} in ${a} and ${unit(now)} in ${b}.` : `The old price is ${unit(old)}, the new one ${unit(now)}.`;
         const line = `${calc(now)} \u2212 ${calc(old)} = ${calc(now - old)}, and ${calc(now - old)} \u00f7 ${calc(old)} = ${calc((now - old) / old)}. That is ${percent(p)}.`;
         const why = last && !right && {
             none: ["Type a number.", ""], side: ["Up or down? Choose that first.", ""], way: ["The number fits. Look again which way it went.", ""], near: ["Near. Round only at the end.", ""],
-            left: up ? [`The new ${it} is ${fmt(last.v, 0)}% of the old one.`, "The old one alone is 100%. How much was added?"] : [`${fmt(last.v, 0)}% is how much is left.`, `The old ${it} was 100%. How much is gone?`],
+            left: up ? [`The new ${it} is ${big(last.v, 0)}% of the old one.`, "The old one alone is 100%. How much was added?"] : [`${big(last.v, 0)}% is how much is left.`, `The old ${it} was 100%. How much is gone?`],
             base: ["That is a part of the new " + it + ".", `The old ${it} is the 100%, so divide by the old one.`], dollars: [`That is the change in ${S.pair?.index ? "points" : "dollars"}.`, `Which part of the old ${it} is it?`],
             part: ["That is the part as a decimal.", "Percent means out of a hundred."], no: ["Not yet.", `Take the change, divide it by the old ${it}, and write that as a percent.`],
         }[last.said];
@@ -118,7 +118,7 @@ function percents() {
 
 class Field {
     constructor(root, label, place) {
-        this.root = el("div", "price-field", root); this.chart = new Chart(el("div", "", this.root), { x: { min: 1974, max: 2027, step: 10, digits: 0 }, y: { min: 0, max: 400, step: 100 }, label });
+        this.root = el("div", "price-field", root); this.chart = new Chart(el("div", "", this.root), { x: { min: 1974, max: 2027, step: 10, digits: 0, plain: true }, y: { min: 0, max: 400, step: 100 }, label });
         this.over = el("div", "price-over", this.root); this.place = place; new ResizeObserver(() => this.later()).observe(this.root);
     }
     X(v) { const f = this.chart.frame, a = this.chart.x; return f.l + (v - a.min) / (a.max - a.min) * f.w; }
@@ -175,7 +175,7 @@ function worths() {
         a.set(tag(p.price), p.year); a.root.hidden = same; if (a.thread) a.thread.hidden = same; b.set(same ? tag(p.price) : know ? about(v) : "$ ?", S.to);
         card.replaceChildren(); el("b", "", card, `${p.name}, ${p.year}: ${tag(p.price)}`); if (S.own) el("p", "", card, "What lay in the box? Write it down with the price."); else { el("p", "", card, `In the box: ${p.in}.`); el("p", "quiet", card, `${p.store} catalog, page ${p.page}.${p.note ? " " + p.note : ""}`); }
         form.root.hidden = !S.ask || same; help.disabled = how; ring.hidden = S.to === LAST && S.guess === null; const g = S.guess ?? p.price; ringText.textContent = S.guess === null ? "Your guess" : about(g); ring.setAttribute("aria-valuenow", g.toFixed(0)); ring.setAttribute("aria-valuetext", about(g)); ring.setAttribute("aria-valuemax", Math.round(high())); ring.classList.toggle("set", S.guess !== null);
-        const sum = `${calc(p.price)} \u00d7 ${INDEX[S.to]} \u00f7 ${INDEX[p.year]} = ${(Math.round(v * 100) / 100).toFixed(2)}`, guessed = S.to === LAST && S.guess !== null ? `Your guess was ${about(S.guess)}. ` : "";
+        const sum = `${calc(p.price)} \u00d7 ${INDEX[S.to]} \u00f7 ${INDEX[p.year]} = ${big(Math.round(v * 100) / 100)}`, guessed = S.to === LAST && S.guess !== null ? `Your guess was ${about(S.guess)}. ` : "";
         const no = { none: ["Type your result as a number.", "Dollars, without words."], turned: ["You went the other way.", "The index of the year you go to stands on top."], points: ["You added the points of the index.", "The index counts in parts: multiply by the new one, divide by the old one."], one: ["You used one index. It takes two.", `Multiply by the index of ${S.to} and divide by that of ${p.year}.`], near: ["Near. Round only at the end.", "A factor that is rounded too early moves the result."], no: ["Not yet.", `Old price \u00d7 index of ${S.to} \u00f7 index of ${p.year}.`] }[last];
         if (same) ui.tell(`What was ${tag(p.price)} of ${p.year} worth in other years?`, S.guess === null ? `Set your guess for ${LAST}, then drag the year.` : "Drag the year, on the graph or with the slider.");
         else if (know) ui.tell(`Things that cost ${tag(p.price)} in ${p.year} cost ${about(v)} in ${S.to}, on average.`, guessed + sum);

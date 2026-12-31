@@ -27,7 +27,7 @@ hush();
 /* The parts every activity has: a line of words, the board, the controller, numbers, steps. */
 const wide = new ResizeObserver(list => { for (const e of list) e.target.style.setProperty("--u", e.contentRect.width / 100 + "px"); });
 function build({ pad = true, sticks = ["l", "r"], buttons = null, to = controls } = {}) {
-    for (const f of leave) f(); leave = []; wire.lean = [0, 1, 0]; hush();
+    for (const f of leave) f(); leave = []; wire.lean = [0, 1, 0]; hush(); document.body.classList.remove("wire-sheet");
     for (const r of [stage, hand, notes]) { r.replaceChildren(); r.classList.remove("wire-small", "wire-talks"); }
     const line = el("div", "word", stage), text = el("span", "", line), side = el("div", "wire-side", line), board = el("div", "wire-board", stage); text.setAttribute("aria-live", "polite");
     choice(el("div", "wire-tabs", hand), "What to do", [["watch", "Watch"], ["name", "Name"], ["number", "Number"], ["check", "Check"], ["manual", "Manual"]], doing, go).root.querySelector("legend").className = "vh";
@@ -309,7 +309,7 @@ function manual() { if (setup.key) theKey(); else if (setup.part === "test") rea
 function parts(ui) { choice(ui.panel, "The task", [["table", "Your table"], ["test", "Readers' test"]], setup.part === "test" ? "test" : "table", v => { keep({ part: v === "test" ? v : null }); go("manual"); }).root.querySelector("legend").className = "vh"; }
 
 function paper() {
-    const ui = build({ pad: false }), rows = unpackRows(setup.rows).map(tableRow), page = el("div", "wire-page", ui.board); ui.stats.remove(); parts(ui); page.tabIndex = 0; page.setAttribute("role", "region"); page.setAttribute("aria-label", "Your table");
+    const ui = build({ pad: false }), rows = unpackRows(setup.rows).map(tableRow), page = el("div", "wire-page", ui.board); document.body.classList.add("wire-sheet"); ui.stats.remove(); parts(ui); page.tabIndex = 0; page.setAttribute("role", "region"); page.setAttribute("aria-label", "Your table");
     el("h2", "", page, title()); el("p", "wire-only-print", page, "Written by __________________________   Version ______   Date ______________"); el("p", "quiet", page, "20 bytes in each report. The first one is byte 0, and bit 0 is the bit worth 1.");
     if (rows.length) pageTable(page, rows); else el("p", "wire-wait", page, "No rows yet. Write them under Name, and they stand here as a page to print. The table on your student sheet does the same job.");
     ui.tell(rows.length ? `${rows.length} ${rows.length === 1 ? "row" : "rows"}. Would a stranger understand them?` : "Your table stands here when you have named something."); if (rows.length) button(ui.panel, "Print this table", () => print(), "ember wide");
@@ -347,7 +347,7 @@ function readers() {
 
 /* For teachers, behind key=1 in the address: the finished format, and the five reports of the test with what they say. */
 function theKey() {
-    const ui = build({ pad: false }), form = format(word(setup.code)), page = el("div", "wire-page", ui.board); ui.stats.remove(); page.tabIndex = 0; page.setAttribute("role", "region"); page.setAttribute("aria-label", "The key"); ui.tell("For teachers: the key"); button(ui.panel, "Print the key", () => print(), "ember wide"); codeForm(ui.panel, "manual"); button(ui.panel, "Close the key", () => { keep({ key: null }); go("manual"); });
+    const ui = build({ pad: false }), form = format(word(setup.code)), page = el("div", "wire-page", ui.board); document.body.classList.add("wire-sheet"); ui.stats.remove(); page.tabIndex = 0; page.setAttribute("role", "region"); page.setAttribute("aria-label", "The key"); ui.tell("For teachers: the key"); button(ui.panel, "Print the key", () => print(), "ember wide"); codeForm(ui.panel, "manual"); button(ui.panel, "Close the key", () => { keep({ key: null }); go("manual"); });
     el("h2", "", page, title()); el("p", "quiet", page, "For teachers. The first byte is byte 0. Bit 0 is the bit worth 1."); pageTable(page, form.rows.map(r => ({ tByte: places(r.byte, r.bits), tBits: bitsOf(r.bit, r.bits), tName: r.name, tRead: howText(r), tValues: valueText(r), tWith: r.with.length ? linkText(r) : "" }))); el("h2", "", page, "The five reports of the readers' test");
     const t = el("table", "", page), h = el("tr", "", el("thead", "", t)), b = el("tbody", "", t); for (const c of ["Report", "Bytes", "The player did"]) el("th", "", h, c).scope = "col"; captures(word(setup.code), Math.max(1, Math.round(+setup.round) || 1)).forEach((q, k) => { const r = el("tr", "", b); el("td", "", r, String(k + 1)); el("td", "m", r, [...q.bytes].map(v => hex(v)).join(" ")); el("td", "", r, q.text); });
     ui.steps.className = "panel"; el("h2", "", ui.steps, "One word, one report"); el("p", "quiet", ui.steps, "Everybody who types this code word gets this report. Another word gives another one, and its key stands here."); ui.table.remove();

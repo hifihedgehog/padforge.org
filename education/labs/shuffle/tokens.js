@@ -39,11 +39,11 @@ export function layout(w, h, rest, tray) {
 }
 
 export class Tokens {
-    #ask; #at = []; #run = null; #size = ""; #pic = []; #frame = 0; #late = 0;
+    #ask; #at = []; #run = null; #size = ""; #pic = []; #frame = 0;
 
     constructor(root, t) {
         Object.assign(this, { root, t, order: [], words: [["", ""], ["", ""]] }); root.classList.add("shuffle-tokens"); root.setAttribute("role", "img");
-        this.paper = document.createElement("canvas"); this.paper.className = "shuffle-onpaper"; this.paper.setAttribute("aria-hidden", "true"); this.#ask = sharpCanvas(root, (g, w, h) => this.#draw(g, w, h)); root.append(this.paper); this.off = onLook(() => { this.#pic = []; }); this.real();
+        this.#ask = sharpCanvas(root, (g, w, h) => this.#draw(g, w, h)); this.off = onLook(() => { this.#pic = []; }); this.real();
     }
 
     get busy() { return !!this.#run; }
@@ -65,7 +65,7 @@ export class Tokens {
         to.forEach((id, i) => { this.#run.slot[id] = i; }); this.order = to; cancelAnimationFrame(this.#frame); const step = () => { if (!this.#run) return; this.#ask(); this.#frame = requestAnimationFrame(step); }; step();
     }
     finish() { const r = this.#run; if (!r) return; this.#run = null; this.#lie(); this.#ask(); r.done?.(); }
-    remove() { this.#run = null; cancelAnimationFrame(this.#frame); clearTimeout(this.#late); this.off(); }
+    remove() { this.#run = null; cancelAnimationFrame(this.#frame); this.off(); }
 
     /* Where everything lies in a box: a line of words, the rows, a line of words, the tray. */
     #places(w, h) {
@@ -82,19 +82,12 @@ export class Tokens {
         g.textBaseline = "middle"; g.textAlign = "left"; this.words.forEach(([a, b], i) => { const [x, y] = lines[i]; g.font = `400 14.5px ${FONT}`; g.fillStyle = c.soft; g.fillText(a, x, y); const wide = g.measureText(a + " ").width; g.font = `600 14.5px ${FONT}`; g.fillStyle = c.ink; g.fillText(b, x + wide, y); });
     }
 
-    /* The same picture for a printer: black words on white, and only the style sheet decides which of the two is seen. A page is laid out anew for
-       paper, and a canvas that is drawn then still has the colors of the screen. */
-    #print() {
-        const { out, s, w, h } = this.box, c = this.paper, g = c.getContext("2d"); c.width = 2 * w; c.height = 2 * h; g.scale(2, 2); this.#ground(g, { tray: "#ffffff", edge: "#8693a6", soft: "#333333", ink: "#000000" });
-        const pic = [false, true].map(q => sprite(s * 0.33, q, 2, false)), half = pic[0].width / 4; this.order.forEach((id, i) => g.drawImage(pic[+(id < this.t.marked)], out[i][0] - half, out[i][1] - half, 2 * half, 2 * half));
-    }
-
     #draw(g, w, h) {
         const k = devicePixelRatio || 1, id = `${w} ${h} ${k} ${look()}`; if (id !== this.#size) { this.#size = id; this.box = this.#places(w, h); this.#pic = []; if (!this.#run) this.#lie(); }
         const { out, s } = this.box, r = s * 0.33, { t, order } = this, run = this.#run, dark = look() !== "light", all = colors(); if (!this.#pic.length) this.#pic = [false, true].map(q => sprite(r, q, k, dark));
         this.#ground(g, { tray: dark ? "#121925" : "#f3f4f7", edge: all.line2, soft: all.text2, ink: all.text });
         const now = run ? Math.min(1, (performance.now() - run.from) / run.ms) : 1, half = this.#pic[0].width / k / 2, put = (id, x, y, big = 1) => { const q = half * big; g.drawImage(this.#pic[+(id < t.marked)], x - q, y - q, 2 * q, 2 * q); this.#at[id] = [x, y]; };
-        if (!run) { for (let i = order.length - 1; i >= 0; i--) put(order[i], ...out[i]); clearTimeout(this.#late); this.#late = setTimeout(() => this.#print(), 120); return; }
+        if (!run) { for (let i = order.length - 1; i >= 0; i--) put(order[i], ...out[i]); return; }
         const spin = 2.2 * ease(Math.min(1, now / (GATHER + MIX)));
         for (let i = order.length - 1; i >= 0; i--) {
             const id = order[i], [cx, cy, a, dx, dy] = run.heap[id], hx = cx + Math.cos(a + spin) * dx, hy = cy + Math.sin(a + spin) * dy, old = run.old[id] || out[i];

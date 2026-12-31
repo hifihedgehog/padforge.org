@@ -22,7 +22,7 @@
 <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
 <link rel="stylesheet" href="/assets/shell.css?v=7">
 <link rel="stylesheet" href="/assets/site.css?v=7">
-<link rel="stylesheet" href="/education/lesson.css?v=ebdc6024">
+<link rel="stylesheet" href="/education/lesson.css?v=ee7e0538">
 <script src="/education/lesson.js?v=160a26f5" defer></script>
 <script type="application/ld+json">
 {
@@ -232,14 +232,14 @@
     </section>
     <section id="p-explore" aria-labelledby="p-explore-h">
       <h3 id="p-explore-h">Explore <span class="min">24 minutes</span></h3>
-      <ol><li>Is it the right file? <span class="nb">9 minutes.</span> The card was written from one large file, the image. A small file names the image and its hash, and a list on the web has the hash of the small file. Teams check the small file against the list. Then they change one character in a copy, guess how many digits of the hash stay the same, and count. That is <span class="nb">task 1.</span></li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>cd class</b>
+      <ol><li>Is it the right file? <span class="nb">9 minutes.</span> The card was written from one large file, the image. A small file names the image and its hash, and a list on the web has the hash of the small file. Teams check the small file against the list. Then they change one character in a copy, guess how many digits of the hash stay the same, and count. That is <span class="nb">task 1.</span></li></ol><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>cd class</b>
 </span><span><span class="you">$ </span><b>sha256sum padforge-embedded.rpi-imager-manifest</b>
 </span><span><span class="you">$ </span><b>grep manifest SHA256SUMS</b>
 </span><span><span class="you">$ </span><b>cp padforge-embedded.rpi-imager-manifest copy</b>
 </span><span><span class="you">$ </span><b>nano copy</b>
 </span><span><span class="you">$ </span><b>python3 same.py padforge-embedded.rpi-imager-manifest copy</b>
-</span></code></pre><div class="say loud"><b>Ask</b><p>The two lines agree. How many digits have you compared?</p></div><div class="say"><b>Expect</b><p>Most teams look at the first few and the last few. This command compares all 64 and prints <code>OK</code>:</p></div><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>sha256sum --check --ignore-missing SHA256SUMS</b>
-</span></code></pre><ol start="2"><li>What happened in this half minute? <span class="nb">15 minutes.</span> Teams look up where each layer lies. That is <span class="nb">task 2.</span> Then they print the record of the last start and draw it on the line of <span class="nb">task 3.</span> Meanwhile, do the same at the front, and write the times next to the one from the stopwatch.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>python3 start.py</b>
+</span></code></pre><div class="say loud"><b>Ask</b><p>The two lines agree. How many digits have you compared?</p></div><div class="say"><b>Expect</b><p>Most teams look at the first few and the last few. This command compares all 64 and prints <code>OK</code>:</p></div><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>sha256sum --check --ignore-missing SHA256SUMS</b>
+</span></code></pre><ol start="2"><li>What happened in this half minute? <span class="nb">15 minutes.</span> Teams look up where each layer lies. That is <span class="nb">task 2.</span> Then they print the record of the last start and draw it on the line of <span class="nb">task 3.</span> Meanwhile, do the same at the front, and write the times next to the one from the stopwatch.</li></ol><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>python3 start.py</b>
 </span><span><span class="you">$ </span><b>systemd-analyze blame | head -3</b>
 </span><span><span class="you">$ </span><b>systemd-analyze critical-chain padforge-embedded.service</b>
 </span></code></pre><div class="say"><b>Look for</b><p>A dash in the table of <code>start.py</code>. This step isn’t done yet. Let the team print the table again after a few seconds.</p></div><div class="say"><b>Look for</b><p>“The network wait takes longest, so that’s what we wait for.” Ask where it stands in the chain of the page. It isn’t there.</p></div>
@@ -250,11 +250,11 @@
     </section>
     <section id="p-elaborate" aria-labelledby="p-elaborate-h">
       <h3 id="p-elaborate-h">Elaborate <span class="min">22 minutes</span></h3>
-      <p>Now teams put ten slow seconds into the start. <code>slow.service</code> is a service that does nothing but wait. Each time, everybody first writes down what will move, and to which time. Then the team restarts, reloads the page until it opens, logs in again and prints the table. That is <span class="nb">task 4.</span></p><p>The first change starts the slow service beside PadForge. <span class="nb">8 minutes.</span></p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>sudo cp slow.service /etc/systemd/system/</b>
+      <p>Now teams put ten slow seconds into the start. <code>slow.service</code> is a service that does nothing but wait. Each time, everybody first writes down what will move, and to which time. Then the team restarts, reloads the page until it opens, logs in again and prints the table. That is <span class="nb">task 4.</span></p><p>The first change starts the slow service beside PadForge. <span class="nb">8 minutes.</span></p><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>sudo cp slow.service /etc/systemd/system/</b>
 </span><span><span class="you">$ </span><b>sudo systemctl enable slow</b>
 </span><span><span class="you">$ </span><b>sudo systemctl reboot</b>
-</span></code></pre><p>The second change puts it in PadForge’s way. <span class="nb">10 minutes.</span> This command opens an editor:</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>sudo systemctl edit padforge-embedded</b>
-</span></code></pre><p>Teams type two lines below the first two lines with <code>#</code>. Ctrl+O and Enter save them, and Ctrl+X closes the editor. Then the team restarts again.</p><pre class="code num" tabindex="0" role="region" aria-label="Code"><code><span>[Unit]
+</span></code></pre><p>The second change puts it in PadForge’s way. <span class="nb">10 minutes.</span> This command opens an editor:</p><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>sudo systemctl edit padforge-embedded</b>
+</span></code></pre><p>Teams type two lines below the first two lines with <code>#</code>. Ctrl+O and Enter save them, and Ctrl+X closes the editor. Then the team restarts again.</p><pre class="code num" tabindex="0" role="group" aria-label="Code"><code><span>[Unit]
 </span><span>After=slow.service
 </span></code></pre><p>Compare for the last <span class="nb">4 minutes.</span> The table of each team differs by a second or two from start to start. Ten seconds stand out.</p><figure><div class="scroll broad"><img src="media/changes.svg" width="600" height="246" alt="Ten slow seconds put into the recorded start, worked out by the rule. Before: the page answers at 21.4, systemd is done at 17.6. Beside PadForge: slow.service is done at 19.2, the page still answers at 21.4. Before PadForge: PadForge begins at 19.2, and the page answers at 31.4." loading="lazy"></div><figcaption>What the rule says for the start above: ten seconds beside the chain, and ten seconds in it.</figcaption></figure><div class="say"><b>Look for</b><p>A page that answers as early as before after the second change. The two lines stand too far down. The editor throws away what stands below its second comment, and it says so there.</p></div><div class="say"><b>Look for</b><p>Teams that wonder why <code>systemd is done</code> moved by less than ten seconds after the first change. The network wait ran at the same time, so the slow service had some slack.</p></div><p>At the end, <code>sudo sh unslow.sh</code> takes both changes off again.</p>
     </section>
@@ -276,7 +276,7 @@
     </section>
     <section id="p-stretch" aria-labelledby="p-stretch-h">
       <h3 id="p-stretch-h">Stretch</h3>
-      <p>The first question is what the network wait would cost on your own network. Open the editor with <code>sudo systemctl edit padforge-embedded</code> again and type three lines. <code>Wants=</code> asks for the wait, and <code>After=</code> makes PadForge wait for its end. Work out the new time from your table first. Then restart. <code>sudo systemctl revert padforge-embedded</code> takes the lines off again.</p><pre class="code num" tabindex="0" role="region" aria-label="Code"><code><span>[Unit]
+      <p>The first question is what the network wait would cost on your own network. Open the editor with <code>sudo systemctl edit padforge-embedded</code> again and type three lines. <code>Wants=</code> asks for the wait, and <code>After=</code> makes PadForge wait for its end. Work out the new time from your table first. Then restart. <code>sudo systemctl revert padforge-embedded</code> takes the lines off again.</p><pre class="code num" tabindex="0" role="group" aria-label="Code"><code><span>[Unit]
 </span><span>Wants=network-online.target
 </span><span>After=network-online.target
 </span></code></pre><p>The second one is who asks for the network wait at all. <code>systemctl list-dependencies --reverse network-online.target</code> names one service, <code>rpi-preseed-runcmd-late</code>. It runs commands that somebody may have stored on a new card, and it does that once. At every later start it is skipped, and the system still waits. Does this wait cost you anything? It moves <code>systemd is done</code>, and it doesn’t move the page.</p><p>The third one is a picture of the whole start. <code>systemd-analyze plot &gt; start.svg</code> draws it. Bring the file to your computer with <code>scp pi@start1.local:class/start.svg .</code> and open it in a browser. Find the chain of the page in it.</p>
@@ -287,7 +287,7 @@
     </section>
     <section id="p-without-a-raspberry-pi" aria-labelledby="p-without-a-raspberry-pi-h">
       <h3 id="p-without-a-raspberry-pi-h">Without a Raspberry Pi</h3>
-      <p>For <span class="nb">tasks 2</span> and 3, hand out the outputs from the answer key. For <span class="nb">task 4,</span> use another computer on which you may use <code>sudo</code>, with Linux, systemd and Python 3, or a virtual machine. We took Debian 13. There, <code>page.service</code> takes PadForge’s place. It needs five seconds to get ready, and its page opens on that computer alone, at <code>http://127.0.0.1:8090</code>.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>sudo mkdir -p /opt/page</b>
+      <p>For <span class="nb">tasks 2</span> and 3, hand out the outputs from the answer key. For <span class="nb">task 4,</span> use another computer on which you may use <code>sudo</code>, with Linux, systemd and Python 3, or a virtual machine. We took Debian 13. There, <code>page.service</code> takes PadForge’s place. It needs five seconds to get ready, and its page opens on that computer alone, at <code>http://127.0.0.1:8090</code>.</p><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>sudo mkdir -p /opt/page</b>
 </span><span><span class="you">$ </span><b>sudo cp page.py /opt/page</b>
 </span><span><span class="you">$ </span><b>sudo cp page.service /etc/systemd/system</b>
 </span><span><span class="you">$ </span><b>sudo systemctl enable page</b>
@@ -297,13 +297,13 @@
     </section>
     <section id="p-getting-the-raspberry-pi-ready" aria-labelledby="p-getting-the-raspberry-pi-ready-h">
       <h3 id="p-getting-the-raspberry-pi-ready-h">Getting the Raspberry Pi ready</h3>
-      <ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give the Raspberry Pi a name, such as <code>start1</code>, the user name <code>pi</code>, your Wi-Fi, and turn on SSH.</li><li>Connect the power supply and give it two minutes. No cable to a PC is needed.</li><li>Open a terminal on your computer, log in and get the class files with the lines below. <code>release.sh</code> fetches the small file and the list from the place where they were released. The last line restarts the Raspberry Pi, because a first start has more to do than later ones.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>ssh pi@start1.local</b>
+      <ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give the Raspberry Pi a name, such as <code>start1</code>, the user name <code>pi</code>, your Wi-Fi, and turn on SSH.</li><li>Connect the power supply and give it two minutes. No cable to a PC is needed.</li><li>Open a terminal on your computer, log in and get the class files with the lines below. <code>release.sh</code> fetches the small file and the list from the place where they were released. The last line restarts the Raspberry Pi, because a first start has more to do than later ones.</li></ol><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>ssh pi@start1.local</b>
 </span><span><span class="you">$ </span><b>wget https://padforge.org/embedded/education/class.tar.gz</b>
 </span><span><span class="you">$ </span><b>tar xzf class.tar.gz</b>
 </span><span><span class="you">$ </span><b>cd class</b>
 </span><span><span class="you">$ </span><b>sh release.sh</b>
 </span><span><span class="you">$ </span><b>sudo systemctl reboot</b>
-</span></code></pre><p>The address for the browser is <code>http://start1.local</code>. Nobody needs the access code in this lesson. The page that asks for it is the page that we wait for.</p><p>The computer and the Raspberry Pi have to be in the same network. Many school networks keep devices apart. A small router without internet does the job. Then unpack <code>class.tar.gz</code> on your computer, and put the two small files from the <a href="https://github.com/hifihedgehog/PadForge-Embedded/releases/tag/v7.1.1">release</a> into the folder <code>class</code>. This line brings it over:</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>scp -r class pi@start1.local:</b>
+</span></code></pre><p>The address for the browser is <code>http://start1.local</code>. Nobody needs the access code in this lesson. The page that asks for it is the page that we wait for.</p><p>The computer and the Raspberry Pi have to be in the same network. Many school networks keep devices apart. A small router without internet does the job. Then unpack <code>class.tar.gz</code> on your computer, and put the two small files from the <a href="https://github.com/hifihedgehog/PadForge-Embedded/releases/tag/v7.1.1">release</a> into the folder <code>class</code>. This line brings it over:</p><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>scp -r class pi@start1.local:</b>
 </span></code></pre>
     </section>
   </div>
@@ -345,6 +345,32 @@
       <h3 id="h-for-your-records-h">For your records</h3>
       <p>Checked a file with SHA-256, read the record of a computer’s start, found the critical chain in two plans, and explained a real outage with it. Keep the student sheet.</p>
     </section>
+  </div>
+</section>
+
+<section class="wrap ls-on" aria-labelledby="next-h" id="next">
+  <h2 class="ls-h2" id="next-h">Go on from here</h2>
+  <div class="ls-unit">
+    <div class="ls-unit-say">
+      <div><h3 id="next-1">Unit: What a Computer Believes</h3><p>First college courses</p></div>
+      <p class="ls-gets"><a href="/education/exams/#exam=U11">Unit exam<span>55 points, 75 min</span></a></p>
+    </div>
+    <ol class="ls-path" style="--n: 6" aria-labelledby="next-1">
+      <li><a href="/education/lessons/who-are-you/"><picture><source type="image/avif" srcset="/education/img/tiles/who-are-you-480.avif 480w, /education/img/tiles/who-are-you-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/who-are-you.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Who Are You?</strong><span>Grades 10 to 12 and college</span></a></li>
+      <li><a href="/education/lessons/not-as-root/"><picture><source type="image/avif" srcset="/education/img/tiles/not-as-root-480.avif 480w, /education/img/tiles/not-as-root-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/not-as-root.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Not as Root</strong><span>Grades 11 to 12 and college</span></a></li>
+      <li><a href="/education/lessons/a-thousand-times-a-second/"><picture><source type="image/avif" srcset="/education/img/tiles/a-thousand-times-a-second-480.avif 480w, /education/img/tiles/a-thousand-times-a-second-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/a-thousand-times-a-second.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>A Thousand Times a Second</strong><span>College</span></a></li>
+      <li><a href="/education/lessons/every-byte-yours/"><picture><source type="image/avif" srcset="/education/img/tiles/every-byte-yours-480.avif 480w, /education/img/tiles/every-byte-yours-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/every-byte-yours.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Every Byte Yours</strong><span>College</span></a></li>
+      <li class="ls-here"><p aria-current="page"><picture><source type="image/avif" srcset="/education/img/tiles/from-power-to-page-480.avif 480w, /education/img/tiles/from-power-to-page-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/from-power-to-page.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>From Power to Page</strong><span>This lesson</span></p></li>
+      <li><a href="/education/lessons/arcade-night/"><picture><source type="image/avif" srcset="/education/img/tiles/arcade-night-480.avif 480w, /education/img/tiles/arcade-night-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/arcade-night.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Arcade Night</strong><span>Project, grades 9 to 12 and college</span></a></li>
+    </ol>
+  </div>
+  <div class="ls-unit">
+    <h3 id="next-more">The same idea elsewhere</h3>
+    <ul class="ls-also" aria-labelledby="next-more">
+      <li><a href="/education/lessons/the-card-decides/"><picture><source type="image/avif" srcset="/education/img/tiles/the-card-decides-480.avif 480w, /education/img/tiles/the-card-decides-900.avif 900w" sizes="(max-width: 700px) 132px, 180px"><img src="/education/img/tiles/the-card-decides.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><span class="ls-also-say"><strong>The Card Decides</strong><span>An easier start: a computer with its card and without it.</span><small>Grades 6 to 8</small></span></a></li>
+      <li><a href="/education/lessons/name-address-port/"><picture><source type="image/avif" srcset="/education/img/tiles/name-address-port-480.avif 480w, /education/img/tiles/name-address-port-900.avif 900w" sizes="(max-width: 700px) 132px, 180px"><img src="/education/img/tiles/name-address-port.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><span class="ls-also-say"><strong>Name, Address, Port</strong><span>How a browser finds the page, step by step.</span><small>Grades 9 to 12</small></span></a></li>
+      <li><a href="/education/lessons/five-layers/"><picture><source type="image/avif" srcset="/education/img/tiles/five-layers-480.avif 480w, /education/img/tiles/five-layers-900.avif 900w" sizes="(max-width: 700px) 132px, 180px"><img src="/education/img/tiles/five-layers.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><span class="ls-also-say"><strong>One Press, Five Layers</strong><span>What a press goes through on its way from the finger to the game.</span><small>Grades 11 to 12 and college</small></span></a></li>
+    </ul>
   </div>
 </section>
 

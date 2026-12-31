@@ -6,7 +6,7 @@ import { Pad } from "../lib/pad.js";
 import { Chart } from "../lib/chart.js";
 import { Readings } from "../lib/readings.js";
 import { colors, sharpCanvas } from "../lib/look.js";
-import { $, el, setup, keep, stat, choice, chips, slider, button, tasks, top, say, fmt } from "../lib/ui.js";
+import { $, el, setup, keep, stat, choice, chips, slider, button, tasks, top, say, fmt, commas } from "../lib/ui.js";
 import { Field, disc, mark } from "./field.js";
 import * as m from "./model.js";
 
@@ -16,7 +16,7 @@ top(controls);
 const stage = $("#stage"), hand = $("#hand"), notes = $("#notes"), TABS = [["measure", "Measure"], ["results", "Results"], ["example", "Example"], ["plan", "Plan"]];
 let leave = [];                                                 // what the running activity wants undone when another one starts
 const hear = (what, fn) => leave.push(controls.on(what, fn)), listen = (what, fn, o) => { addEventListener(what, fn, o); leave.push(() => removeEventListener(what, fn, o)); };
-const name = k => m.DEVICES[k].name, ms = v => `${Math.round(v)} ms`, low = t => /^[A-Z][A-Z]/.test(t) ? t : t[0].toLowerCase() + t.slice(1), Up = t => t[0].toUpperCase() + t.slice(1);
+const name = k => m.DEVICES[k].name, ms = v => `${commas(Math.round(v))} ms`, low = t => /^[A-Z][A-Z]/.test(t) ? t : t[0].toLowerCase() + t.slice(1), Up = t => t[0].toUpperCase() + t.slice(1);
 
 /* The parts every activity has: a line of words with room for a button, the drawing, numbers, settings, steps, a table. */
 function build(pad) {

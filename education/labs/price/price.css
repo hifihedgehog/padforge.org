@@ -153,5 +153,5 @@ button.price-thing:hover { background: rgba(255, 244, 222, .24); }
     .price-carton { flex: none; height: 370px; padding: 6px; gap: 6px; border-width: 11px; }
     .price-thing { font-size: 12.5px; padding: 5px 3px 3px; }
 }
-@media print { .price-thing { color: #2b2013; } }                              /* the brown of the box stays off the paper, so the words can't be cream */
+@media print { .price-carton { -webkit-print-color-adjust: economy; print-color-adjust: economy; } .price-thing { color: #2b2013; } }          /* the brown of the box stays off the paper, so the words can't be cream */
 @media (forced-colors: active) { .price-tag, .price-thing, .price-ring, .price-lip { border: 1px solid ButtonText; } .price-bar .left { background: Highlight; forced-color-adjust: none; } }

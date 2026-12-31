@@ -1,6 +1,7 @@
 /* The tree lab: twelve controllers, twelve traits, and the tree that needs the fewest changes. Four things to do: a tree of
    four that draws itself from a table, the three rows of a team, the tree of all twelve, and the same tree on a ruler of years. */
 
+import { screenIs } from "../lib/look.js";
 import { Controls } from "../lib/input.js";
 import { picture } from "../lib/museum.js";
 import { Readings } from "../lib/readings.js";
@@ -25,7 +26,7 @@ function build(kind) {
 
 /* The controller that is looked at, large, from the front and from the side. On a phone it stands over the tree. */
 function looking() {
-    const box = el("section", "see"), pics = el("div", "see-pics", box), h = el("h2", "", box), p = el("p", "quiet", box), mq = matchMedia("(max-width: 779px)"), put = () => mq.matches ? stage.insertBefore(box, stage.children[1]) : hand.append(box); let now;
+    const box = el("section", "see"), pics = el("div", "see-pics", box), h = el("h2", "", box), p = el("p", "quiet", box), mq = screenIs("(max-width: 779px)"), put = () => mq.matches ? stage.insertBefore(box, stage.children[1]) : hand.append(box); let now;
     put(); mq.addEventListener("change", put); leave.push(() => mq.removeEventListener("change", put));
     return id => { if (id === now) return; now = id; pics.replaceChildren(picture(id, { view: "front", alt: `${The(id)} from the front` }), picture(id, { alt: `${The(id)} from the side` })); h.textContent = BY[id].name; p.textContent = `${BY[id].maker}. ${BY[id].sold}.`; };
 }

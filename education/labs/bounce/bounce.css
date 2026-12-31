@@ -107,3 +107,5 @@
 }
 
 .about ul + p { margin-top: 14px; }
+
+@media print { .sample pre { -webkit-print-color-adjust: economy; print-color-adjust: economy; } .sample mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

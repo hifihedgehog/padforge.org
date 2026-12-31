@@ -146,5 +146,5 @@
     .museum-actions button { min-height: 118px; font-size: 25px; } .museum-actions button + button { min-height: 80px; font-size: 21px; } .museum-name { font-size: 20px; }
 }
 /* A browser leaves backgrounds out on paper. These ones are part of the picture: without them a knob, a stick and a check mark are white holes. */
-@media print { .museum-bit, .museum-spot, .museum-ok, .museum-pin, .museum-way i, .museum-year, .museum-name { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+@media print { .museum-room { -webkit-print-color-adjust: economy; print-color-adjust: economy; } .museum-bit, .museum-spot, .museum-ok, .museum-pin, .museum-way i, .museum-year, .museum-name { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 @media (prefers-reduced-motion: reduce) { .museum-move.go g { animation: none !important; } .museum-hint::after { animation: none; opacity: 1; } .museum-line .museum-card, .museum-ok, .museum-bit { transition: none; } }

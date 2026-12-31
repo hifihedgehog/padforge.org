@@ -1,6 +1,7 @@
 /* The foil lab: a switch is a gap in a circuit. Three things to do with it: lay things across the gap and read the pin,
    run and change the program that turns a 0 into a press, and find the broken link in the chain from the foil to the game. */
 
+import { screenIs } from "../lib/look.js";
 import { Controls } from "../lib/input.js";
 import { Pad } from "../lib/pad.js";
 import { Readings } from "../lib/readings.js";
@@ -12,7 +13,7 @@ import { svg, shape, defs } from "./art.js";
 const controls = new Controls();
 top(controls); defs();
 
-const stage = $("#stage"), hand = $("#hand"), notes = $("#notes"), small = matchMedia("(max-width: 779px)"), FOIL = ["a", "b", "x", "y"], big = s => s[0].toUpperCase() + s.slice(1);
+const stage = $("#stage"), hand = $("#hand"), notes = $("#notes"), small = screenIs("(max-width: 779px)"), FOIL = ["a", "b", "x", "y"], big = s => s[0].toUpperCase() + s.slice(1);
 let leave = [], hold = setup.hold === "1", sound = setup.sound === "1";
 const steps = (root, list) => { const one = tasks(root, list); return () => { for (const _ of list) one(); }; };
 const hear = (what, fn) => leave.push(controls.on(what, fn));

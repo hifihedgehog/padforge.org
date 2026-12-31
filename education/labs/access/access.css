@@ -113,7 +113,7 @@ button.access-key:hover { background: none; }
 
 dialog.access-code { max-width: 420px; padding: 20px; border: 0; border-radius: 22px; background: var(--card); color: var(--text-sub); text-align: center; }
 dialog.access-code::backdrop { background: rgba(4, 7, 11, .7); }
-dialog.access-code canvas { display: block; width: min(320px, 72vw); height: auto; margin: 12px auto; border-radius: 12px; image-rendering: pixelated; }
+dialog.access-code canvas { display: block; width: min(320px, calc(72 * var(--vw))); height: auto; margin: 12px auto; border-radius: 12px; image-rendering: pixelated; }
 dialog.access-code p { font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
 dialog.access-code .row { justify-content: center; margin-top: 12px; }
 
@@ -138,14 +138,14 @@ dialog.access-code .row { justify-content: center; margin-top: 12px; }
     .access-on .stage, .access-on .hand { height: auto; min-height: 0; max-height: none; }
     .access-on .hand { gap: 0; overflow: visible; justify-content: center; }
     .access-on .access-game { flex: 1; height: auto; }
-    .access-on .pad { width: min(100%, 52vh); margin: -3vh auto; }
+    .access-on .pad { width: min(100%, calc(52 * var(--lvh))); margin: calc(-3 * var(--lvh)) auto; }
     .access-on .word { height: 52px; min-height: 0; padding: 0 14px; font-size: 15px; line-height: 1.3; }
     .access-on .access-clock { position: absolute; z-index: 1; left: 14px; top: 60px; font-size: 14px; }
     .access-on .access-stop { display: block; position: absolute; z-index: 1; right: 8px; top: 58px; min-height: 36px; padding: 0 14px; }
 }
 @media (max-height: 559px) and (orientation: landscape) {
-    .access-on .bench { grid-template: "stage hand" minmax(0, 1fr) / minmax(0, 1fr) min(300px, 44vw); }
-    .access-on .pad { width: min(100%, 78vh); margin-block: -4.5vh; }
+    .access-on .bench { grid-template: "stage hand" minmax(0, 1fr) / minmax(0, 1fr) min(300px, calc(44 * var(--vw))); }
+    .access-on .pad { width: min(100%, calc(78 * var(--lvh))); margin-block: calc(-4.5 * var(--lvh)); }
 }
 @media (min-width: 1700px) { .access-card .access-says { font-size: 27px; } .access-card .access-facts { font-size: 17.5px; } .access-name { font-size: 20px; } .access-chip { font-size: 16px; } .access-help { font-size: 14px; } .access-asks li { font-size: 16.5px; } .access-run .table th, .access-run .table td { font-size: 16.5px; padding: 7px 5px; } .access-points table { font-size: 17px; } .access-controls { font-size: 16px; } }
 @media (forced-colors: active) { button.access-tile[aria-current="true"] { outline: 3px solid Highlight; } .access-chip.down { outline: 2px solid Highlight; } }

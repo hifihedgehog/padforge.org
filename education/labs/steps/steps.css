@@ -114,9 +114,9 @@
 .steps-large .hand, .steps-large .notes, .steps-large .about, .steps-large .foot { display: none; }
 .steps-large .bench { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage"; height: calc(100dvh - var(--bar)); max-height: none; padding: 10px; }
 .steps-large .stage { height: auto; max-height: none; }
-.steps-large .steps-side b { font-size: min(calc(var(--u) * 84), 7.2vw); }
+.steps-large .steps-side b { font-size: min(calc(var(--u) * 84), calc(7.2 * var(--vw))); }
 .steps-large .steps-side span { font-size: max(15px, calc(var(--u) * 20)); }
-.steps-large .word { justify-content: center; font-size: clamp(20px, 3.2vw, 44px); text-align: center; }
+.steps-large .word { justify-content: center; font-size: clamp(20px, calc(3.2 * var(--vw)), 44px); text-align: center; }
 .steps-large .steps-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; padding: 8px 16px 12px; }
 .steps-foot legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .steps-foot .ember { min-width: 170px; } .steps-foot .choice-row span { min-width: 58px; }

@@ -35,7 +35,7 @@ function build() {
     for (const f of leave) f(); leave = []; act = null;
     for (const r of [stage, hand, notes]) r.replaceChildren();
     const line = el("div", "word", stage); line.setAttribute("aria-live", "polite"); choice(el("div", "", hand), "What to do", TABS, doing, go).root.querySelector("legend").className = "vh";
-    const paper = el("p", "shuffle-paper"); line.after(paper); const print = () => { paper.textContent = `Code word: ${word}. ${doing === "own" ? "" : "Numbers from Gamepadla (gamepadla.com), read December 30, 2026."}`; }; print();      // stands only on paper
+    const paper = el("p", "shuffle-paper"); notes.prepend(paper); const print = () => { paper.textContent = `Code word: ${word}. ${doing === "own" ? "" : "Numbers from Gamepadla (gamepadla.com), read December 30, 2026."}`; }; print();      // stands only on paper
     return { line, stats: el("div", "stats", hand), panel: el("div", "panel shuffle-panel", hand), steps: el("div", "", notes), table: el("div", "", notes), tell(text, kind = "") { line.className = "word " + kind; if (line.textContent !== text) line.replaceChildren(el("span", "", null, text)); } };
 }
 const name = (s, text) => { const n = s.root.querySelector(".stat-name"); if (n.textContent !== text) n.textContent = text; };

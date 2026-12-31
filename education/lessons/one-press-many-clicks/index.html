@@ -22,7 +22,7 @@
 <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
 <link rel="stylesheet" href="/assets/shell.css?v=7">
 <link rel="stylesheet" href="/assets/site.css?v=7">
-<link rel="stylesheet" href="/education/lesson.css?v=ebdc6024">
+<link rel="stylesheet" href="/education/lesson.css?v=ee7e0538">
 <script src="/education/lesson.js?v=160a26f5" defer></script>
 <script type="application/ld+json">
 {
@@ -234,11 +234,11 @@
     </section>
     <section id="p-day-1-count-a-press" aria-labelledby="p-day-1-count-a-press-h">
       <h3 id="p-day-1-count-a-press-h">Day 1: Count a press <span class="min">45 minutes</span></h3>
-      <h3><span>Engage</span> <span class="min">6 minutes</span></h3><p>Start the program <code>count.py</code> on the big screen. Press your switch ten times, slowly, and let the class count aloud.</p><div class="say loud"><b>Say</b><p>Count along. One. Two. Three.</p></div><p>The class says ten. The screen says something else. For switch B in the lab it <span class="nb">says 53.</span></p><div class="say loud"><b>Ask</b><p>Who is wrong here: the program, the wire, the switch or my finger?</p></div><div class="say"><b>Expect</b><p>Votes for all four. Count the hands and write the numbers on the board. You will need them again at the end of the hour.</p></div><p>Now show the lines that count.</p><pre class="code num" tabindex="0" role="region" aria-label="Code, marked: line 3"><code><span>for when, pressed in switch.changes():
+      <h3><span>Engage</span> <span class="min">6 minutes</span></h3><p>Start the program <code>count.py</code> on the big screen. Press your switch ten times, slowly, and let the class count aloud.</p><div class="say loud"><b>Say</b><p>Count along. One. Two. Three.</p></div><p>The class says ten. The screen says something else. For switch B in the lab it <span class="nb">says 53.</span></p><div class="say loud"><b>Ask</b><p>Who is wrong here: the program, the wire, the switch or my finger?</p></div><div class="say"><b>Expect</b><p>Votes for all four. Count the hands and write the numbers on the board. You will need them again at the end of the hour.</p></div><p>Now show the lines that count.</p><pre class="code num" tabindex="0" role="group" aria-label="Code, marked: line 3"><code><span>for when, pressed in switch.changes():
 </span><span>    if pressed:
 </span><mark>        count = count + 1
 </mark><span>        print("presses:", count)
-</span></code></pre><p>Read them aloud with the class. The program adds 1 each time the pin goes to 0. It does what it says.</p><h3><span>Explore</span> <span class="min">17 minutes</span></h3><p>Each team measures its own switch. One student presses, one reads aloud, and one writes. They swap after ten presses.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>cd class</b>
+</span></code></pre><p>Read them aloud with the class. The program adds 1 each time the pin goes to 0. It does what it says.</p><h3><span>Explore</span> <span class="min">17 minutes</span></h3><p>Each team measures its own switch. One student presses, one reads aloud, and one writes. They swap after ten presses.</p><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>cd class</b>
 </span><span><span class="you">$ </span><b>python3 bounce.py</b>
 </span><span>
 </span><span>Press and let go, 20 times.
@@ -249,7 +249,7 @@
     </section>
     <section id="p-day-2-choose-a-wait" aria-labelledby="p-day-2-choose-a-wait-h">
       <h3 id="p-day-2-choose-a-wait-h">Day 2: Choose a wait <span class="min">45 minutes</span></h3>
-      <h3><span>Engage</span> <span class="min">5 minutes</span></h3><div class="say loud"><b>Say</b><p>Look at your longest bounce from yesterday. You will press twenty more times now. Will one of them be longer?</p></div><p>Hands up for yes, then for no. Write both numbers on the board. Ask one student from each side for a reason.</p><h3><span>Explore</span> <span class="min">14 minutes</span></h3><p>Each team measures three things.</p><ol><li><code>python3 bounce.py</code> once more, twenty presses. <span class="nb">Task 4</span> asks for the longest one. Each team puts a mark on the board, under “longer” or “not longer”.</li><li><code>python3 tap.py</code> for ten taps as quick as they can. It prints the shortest press and the shortest pause between two presses.</li><li><code>python3 steady.py 0.1</code>, then with 1, 10 and 100. It waits until the pin has been quiet for that many milliseconds, and counts then. Students press twenty times with each, ten of them quickly.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>python3 steady.py 10</b>
+      <h3><span>Engage</span> <span class="min">5 minutes</span></h3><div class="say loud"><b>Say</b><p>Look at your longest bounce from yesterday. You will press twenty more times now. Will one of them be longer?</p></div><p>Hands up for yes, then for no. Write both numbers on the board. Ask one student from each side for a reason.</p><h3><span>Explore</span> <span class="min">14 minutes</span></h3><p>Each team measures three things.</p><ol><li><code>python3 bounce.py</code> once more, twenty presses. <span class="nb">Task 4</span> asks for the longest one. Each team puts a mark on the board, under “longer” or “not longer”.</li><li><code>python3 tap.py</code> for ten taps as quick as they can. It prints the shortest press and the shortest pause between two presses.</li><li><code>python3 steady.py 0.1</code>, then with 1, 10 and 100. It waits until the pin has been quiet for that many milliseconds, and counts then. Students press twenty times with each, ten of them quickly.</li></ol><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>python3 steady.py 10</b>
 </span><span>
 </span><span>changes to 0:    4     presses:    1
 </span><span>changes to 0:    6     presses:    1
@@ -282,7 +282,7 @@
     </section>
     <section id="p-getting-the-raspberry-pi-ready" aria-labelledby="p-getting-the-raspberry-pi-ready-h">
       <h3 id="p-getting-the-raspberry-pi-ready-h">Getting the Raspberry Pi ready</h3>
-      <ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give the Raspberry Pi a name, such as <code>bounce1</code>, a user name, your Wi-Fi, and turn on SSH.</li><li>Connect the USB-C port to the computer with a cable that carries data, and give it two minutes.</li><li>Open a terminal on the computer. Log in, get the class files and set them up with the lines below. The names <code>pi</code> and <code>bounce1</code> stand for the ones you chose. No line that <code>check.py</code> prints may start with “NO”. If one does, it says what to do.</li><li>Switch it off with <code>sudo poweroff</code>, put the two wires on as in the picture below, and switch it on again. Start <code>python3 count.py</code> in the folder <code>class</code> and press the switch.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>ssh pi@bounce1.local</b>
+      <ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give the Raspberry Pi a name, such as <code>bounce1</code>, a user name, your Wi-Fi, and turn on SSH.</li><li>Connect the USB-C port to the computer with a cable that carries data, and give it two minutes.</li><li>Open a terminal on the computer. Log in, get the class files and set them up with the lines below. The names <code>pi</code> and <code>bounce1</code> stand for the ones you chose. No line that <code>check.py</code> prints may start with “NO”. If one does, it says what to do.</li><li>Switch it off with <code>sudo poweroff</code>, put the two wires on as in the picture below, and switch it on again. Start <code>python3 count.py</code> in the folder <code>class</code> and press the switch.</li></ol><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>ssh pi@bounce1.local</b>
 </span><span><span class="you">$ </span><b>wget https://padforge.org/embedded/education/class.tar.gz</b>
 </span><span><span class="you">$ </span><b>tar xzf class.tar.gz</b>
 </span><span><span class="you">$ </span><b>cd class</b>
@@ -333,6 +333,31 @@
       <h3 id="h-for-your-records-h">For your records</h3>
       <p>Measured contact bounce with time stamps, drew a histogram, and chose a waiting time from measured limits. Keep the student sheet and the last line that <code>bounce.py</code> printed.</p>
     </section>
+  </div>
+</section>
+
+<section class="wrap ls-on" aria-labelledby="next-h" id="next">
+  <h2 class="ls-h2" id="next-h">Go on from here</h2>
+  <div class="ls-unit">
+    <div class="ls-unit-say">
+      <div><h3 id="next-1">Unit: Signals and Addresses</h3><p>High school computer science and engineering</p></div>
+      <p class="ls-gets"><a href="/education/exams/#exam=U10">Unit exam<span>44 points, 50 min</span></a></p>
+    </div>
+    <ol class="ls-path" style="--n: 5" aria-labelledby="next-1">
+      <li class="ls-here"><p aria-current="page"><picture><source type="image/avif" srcset="/education/img/tiles/one-press-many-clicks-480.avif 480w, /education/img/tiles/one-press-many-clicks-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/one-press-many-clicks.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>One Press, Many Clicks</strong><span>This lesson</span></p></li>
+      <li><a href="/education/lessons/from-volts-to-numbers/"><picture><source type="image/avif" srcset="/education/img/tiles/from-volts-to-numbers-480.avif 480w, /education/img/tiles/from-volts-to-numbers-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/from-volts-to-numbers.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>From Volts to Numbers</strong><span>Grades 9 to 12</span></a></li>
+      <li><a href="/education/lessons/name-address-port/"><picture><source type="image/avif" srcset="/education/img/tiles/name-address-port-480.avif 480w, /education/img/tiles/name-address-port-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/name-address-port.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Name, Address, Port</strong><span>Grades 9 to 12</span></a></li>
+      <li><a href="/education/lessons/six-digits/"><picture><source type="image/avif" srcset="/education/img/tiles/six-digits-480.avif 480w, /education/img/tiles/six-digits-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/six-digits.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Six Digits</strong><span>Grades 10 to 12 and college</span></a></li>
+      <li><a href="/education/lessons/arcade-night/"><picture><source type="image/avif" srcset="/education/img/tiles/arcade-night-480.avif 480w, /education/img/tiles/arcade-night-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/arcade-night.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Arcade Night</strong><span>Project, grades 9 to 12 and college</span></a></li>
+    </ol>
+  </div>
+  <div class="ls-unit">
+    <h3 id="next-more">The same idea elsewhere</h3>
+    <ul class="ls-also" aria-labelledby="next-more">
+      <li><a href="/education/lessons/eight-buttons-one-wire/"><picture><source type="image/avif" srcset="/education/img/tiles/eight-buttons-one-wire-480.avif 480w, /education/img/tiles/eight-buttons-one-wire-900.avif 900w" sizes="(max-width: 700px) 132px, 180px"><img src="/education/img/tiles/eight-buttons-one-wire.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><span class="ls-also-say"><strong>Eight Buttons, One Wire</strong><span>How a game pad of 1985 sends its buttons, one after the other.</span><small>Grades 6 to 12</small></span></a></li>
+      <li><a href="/education/lessons/caught-in-between/"><picture><source type="image/avif" srcset="/education/img/tiles/caught-in-between-480.avif 480w, /education/img/tiles/caught-in-between-900.avif 900w" sizes="(max-width: 700px) 132px, 180px"><img src="/education/img/tiles/caught-in-between.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><span class="ls-also-say"><strong>Caught in Between</strong><span>What a computer misses when it looks now and then.</span><small>Grades 9 to 12</small></span></a></li>
+      <li><a href="https://hidmaestro.org/education/lessons/how-long-is-a-millisecond/"><picture><source type="image/avif" srcset="/education/img/tiles/how-long-is-a-millisecond-480.avif 480w, /education/img/tiles/how-long-is-a-millisecond-900.avif 900w" sizes="(max-width: 700px) 132px, 180px"><img src="/education/img/tiles/how-long-is-a-millisecond.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><span class="ls-also-say"><strong>How Long Is a Millisecond?</strong><span>Another histogram of times, from a program that waits.</span><small>Grades 11 to 12 and college</small></span></a></li>
+    </ul>
   </div>
 </section>
 

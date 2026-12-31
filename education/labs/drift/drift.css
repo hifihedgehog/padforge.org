@@ -35,6 +35,9 @@
 .tight th, .tight td { padding: 5px 3px !important; }
 .tight tbody th { white-space: nowrap; }
 .notes[data-do="compare"] td:first-child { text-align: left; }
+/* Beside a name such as DualSense 2, a narrow table keeps the three numbers of the student sheet. x and y are in the copy and in the file. */
+.readings tbody th { white-space: nowrap; }
+@media (min-width: 1180px) and (max-width: 1699px) { .drift-long :is(th, td):nth-child(2), .drift-long :is(th, td):nth-child(3) { display: none; } }
 .tight .readings + button { align-self: flex-start; margin: 8px 0 0 12px; }
 
 @media (max-width: 1179px) { .notes .tight { display: block; } }

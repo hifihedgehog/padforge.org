@@ -31,7 +31,7 @@
 .dots-bars span { flex: none; width: 3.7em; white-space: nowrap; color: var(--text-2); font-weight: 600; } .dots-bars i { flex: none; width: calc((100% - var(--words)) * var(--share)); height: 11px; min-width: 2px; border-radius: 3px; background: var(--cold); -webkit-print-color-adjust: exact; print-color-adjust: exact; } .dots-bars b { color: var(--cold-text); white-space: nowrap; } .dots-bars small { font-size: inherit; font-weight: 500; color: var(--text-1); }
 
 .dots-fit { display: contents; }
-@media (min-width: 780px), print {
+@media (min-width: 780px) {
     .dots-aim, .dots-photo { display: block; container-type: size; }
     .dots-fit { --cap: 23px; height: 100%; display: grid; gap: 8px 18px; justify-content: center; align-content: center; }
     .dots-fit figcaption { white-space: nowrap; font-size: min(13.5px, 3.05cqw); } .dots-fit .tv { grid-area: tv; width: var(--tv); } .dots-fit .eye { grid-area: eye; width: var(--cam); } .dots-fit .dots-how { grid-area: how; justify-self: center; width: 100cqw; font-size: var(--type); }
@@ -67,7 +67,7 @@
     }
 }
 /* on paper held sideways the stage stays on one page */
-@media print and (orientation: landscape) { .stage { max-height: 150mm; } .stage:has(.dots-fit) { aspect-ratio: auto; height: 150mm; } .dots-belief .table { font-size: 13px; } }
+@media print and (orientation: landscape) { .dots-belief .table { font-size: 13px; } }
 .dots-pick .choice-row span { padding-inline: 3px; }
 .dots-file { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; } .dots-file label:last-child { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; }
 .dots-open { position: relative; display: inline-flex; align-items: center; min-height: 38px; padding: 0 15px; border-radius: 999px; background: var(--raised); color: var(--text-1); font-size: 14.5px; font-weight: 600; cursor: pointer; } .dots-open:hover { background: var(--lift); } .dots-open:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
@@ -85,7 +85,7 @@
 /* a tablet, held upright or sideways: the narrowest stages with two pictures side by side */
 @media (min-width: 780px) and (max-width: 900px), (min-width: 1180px) and (max-width: 1259px) { .dots-scene { gap: 8px 12px; padding-inline: 12px; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } .dots-belief .table { font-size: 14px; } .dots-belief .table :is(th, td) { padding-inline: 4px; } }
 @media (min-width: 1700px) { .hand .slider.slim { --name: 8.2em; } .hand .slider.slim .slider-field input { width: 4.2em; } .dots-pairs .stat-value { font-size: 23px; } .dots-sum { font-size: 27px; } .dots-view figcaption { font-size: 15px; } .dots-fit { --cap: 25px; } .dots-photo .dots-fit { --rows: 170px; } .dots-belief .table { font-size: 18px; } .dots-belief p { font-size: 15px; } .dots-bars { font-size: 17px; gap: 7px; } .dots-bars i { height: 16px; } }
-@media screen and (max-width: 779px) {
+@media (max-width: 779px) {
     .dots-bars { gap: 4px; font-size: 15px; }
     .dots-scene, .dots-aim, .dots-photo { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 10px 12px 14px; }
     .dots-view.above, .dots-view.behind { grid-row: auto; } .dots-scene .eye { order: -1; width: auto; } .dots-aim .tv { order: -2; grid-row: auto; }

@@ -49,7 +49,7 @@ button.wide { width: 100%; min-height: 46px; font-size: 17px; }
 .group.small i, .group.small .sign { min-width: 0; width: clamp(8.5px, 1.52cqw, 17px); font-size: clamp(12px, 2cqw, 21px); line-height: 1.7; }
 .group.small:not(.by3) i:nth-child(5n):not(:last-child) { margin-right: 4px; }
 .group.by3 :is(i, .sign):nth-child(3n):not(:last-child) { margin-right: 5px; }
-.big .tape-run { flex-wrap: wrap; row-gap: 18px; min-height: clamp(130px, 26cqw, 230px); max-height: 46vh; overflow-y: auto; } .big .group:not(.small) i { font-size: clamp(22px, 4.4cqw, 38px); }
+.big .tape-run { flex-wrap: wrap; row-gap: 18px; min-height: clamp(130px, 26cqw, 230px); max-height: calc(46 * var(--lvh)); overflow-y: auto; } .big .group:not(.small) i { font-size: clamp(22px, 4.4cqw, 38px); }
 .group.open { padding-right: 46px; }
 .group.open > b { color: var(--paper-soft); }
 .group.bad > b { color: var(--paper-a); text-decoration: line-through; text-decoration-thickness: 3px; }

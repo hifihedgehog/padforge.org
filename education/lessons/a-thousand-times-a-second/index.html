@@ -22,7 +22,7 @@
 <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
 <link rel="stylesheet" href="/assets/shell.css?v=7">
 <link rel="stylesheet" href="/assets/site.css?v=7">
-<link rel="stylesheet" href="/education/lesson.css?v=ebdc6024">
+<link rel="stylesheet" href="/education/lesson.css?v=ee7e0538">
 <script src="/education/lesson.js?v=160a26f5" defer></script>
 <script type="application/ld+json">
 {
@@ -230,17 +230,17 @@
     </section>
     <section id="p-engage" aria-labelledby="p-engage-h">
       <h3 id="p-engage-h">Engage <span class="min">7 minutes</span></h3>
-      <p>Show <span class="nb">slide 2.</span> The program sleeps for one millisecond, a thousand times. Students vote on <span class="nb">slide 3</span> how long that takes. Then run it on a Raspberry Pi.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>python3 nap.py</b>
+      <p>Show <span class="nb">slide 2.</span> The program sleeps for one millisecond, a thousand times. Students vote on <span class="nb">slide 3</span> how long that takes. Then run it on a Raspberry Pi.</p><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>python3 nap.py</b>
 </span><span>1.100 seconds
 </span></code></pre><div class="say loud"><b>Ask</b><p>Where did the tenth of a second go?</p></div><div class="say"><b>Expect</b><p>“The loop takes time, too.” Counting to 1,000 takes Python less than a thousandth of a second. Let students divide: <span class="nb">0.1 seconds</span> in 1,000 rounds are 100 microseconds in each. Every single sleep was too long.</p></div><div class="say loud"><b>Say</b><p>A sleep of one millisecond makes one promise: you won’t be woken earlier. It says nothing about how much later.</p></div>
     </section>
     <section id="p-explore" aria-labelledby="p-explore-h">
       <h3 id="p-explore-h">Explore <span class="min">25 minutes</span></h3>
-      <p>The program <code>late.c</code> does what a program for controllers has to do. It asks to be woken every millisecond. Each time it writes down how late it was.</p><ol><li>The loop, <span class="nb">10 minutes.</span> Teams compile the program and run it. 10,000 wake-ups should take <span class="nb">10 seconds,</span> but they take longer. One line of the loop is to blame. Teams find it, change it, compile again and run it again. That is <span class="nb">task 1.</span></li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>cd class</b>
+      <p>The program <code>late.c</code> does what a program for controllers has to do. It asks to be woken every millisecond. Each time it writes down how late it was.</p><ol><li>The loop, <span class="nb">10 minutes.</span> Teams compile the program and run it. 10,000 wake-ups should take <span class="nb">10 seconds,</span> but they take longer. One line of the loop is to blame. Teams find it, change it, compile again and run it again. That is <span class="nb">task 1.</span></li></ol><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>cd class</b>
 </span><span><span class="you">$ </span><b>cc -O2 -o late late.c</b>
 </span><span><span class="you">$ </span><b>./late &gt; idle.txt</b>
 </span><span>10000 wake-ups in 10.966 seconds
-</span></code></pre><ol start="2"><li>Four runs, <span class="nb">15 minutes.</span> Now teams run the good loop on an idle and on a busy computer, once as an ordinary program and once with real-time priority. <code>busy.py</code> starts four programs for each processor that do nothing but keep it busy. <code>chrt -f 50</code> gives a program real-time priority 50. That is <span class="nb">task 2.</span></li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>./late &gt; idle.txt</b>
+</span></code></pre><ol start="2"><li>Four runs, <span class="nb">15 minutes.</span> Now teams run the good loop on an idle and on a busy computer, once as an ordinary program and once with real-time priority. <code>busy.py</code> starts four programs for each processor that do nothing but keep it busy. <code>chrt -f 50</code> gives a program real-time priority 50. That is <span class="nb">task 2.</span></li></ol><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>./late &gt; idle.txt</b>
 </span><span><span class="you">$ </span><b>sudo chrt -f 50 ./late &gt; idle-rt.txt</b>
 </span><span><span class="you">$ </span><b>python3 busy.py ./late &gt; busy.txt</b>
 </span><span><span class="you">$ </span><b>python3 busy.py sudo chrt -f 50 ./late &gt; busy-rt.txt</b>
@@ -253,11 +253,11 @@
     </section>
     <section id="p-elaborate" aria-labelledby="p-elaborate-h">
       <h3 id="p-elaborate-h">Elaborate <span class="min">18 minutes</span></h3>
-      <p>PadForge runs a loop like this one, with real-time priority 10. With two controllers, a pass takes 187 microseconds on a Raspberry Pi 400. So a pass may start up to 813 microseconds late and is still over before the next one is due.</p><div class="say loud"><b>Ask</b><p>What should the loop do when it is <span class="nb">19 milliseconds</span> behind?</p></div><div class="say"><b>Expect</b><p>Some teams want to make up for all 19 passes. Others want to forget them. Ask the next question before they agree.</p></div><div class="say loud"><b>Ask</b><p>You come home after a week. Do you read the weather reports that you missed? And the letters?</p></div><div class="say"><b>Expect</b><p>Only today’s weather report counts, but every letter does. The position of a stick is a weather report. A game wants to know where the stick is now.</p></div><figure><div class="scroll broad"><img src="media/two-ways.svg" width="600" height="188" alt="Two loops that come back 5.4 milliseconds late, when six passes are due. The first one runs all six at once and goes on with the old plan at 6, 7, 8 and 9 milliseconds. The second one runs two, drops four, and goes on with a new plan at 6.4, 7.4, 8.4 and 9.4." loading="lazy"></div><figcaption>Two ways to go on after a pass that came <span class="nb">5.4 milliseconds</span> late.</figcaption></figure><p>PadForge does both. It makes up for a few passes. When it is more than four behind, it drops what it missed and starts a new plan. Teams give their loop this rule. It takes two lines.</p><pre class="code num" tabindex="0" role="region" aria-label="Code, marked: line 32, 33" style="counter-reset:l 30"><code><span>        due += STEP;
+      <p>PadForge runs a loop like this one, with real-time priority 10. With two controllers, a pass takes 187 microseconds on a Raspberry Pi 400. So a pass may start up to 813 microseconds late and is still over before the next one is due.</p><div class="say loud"><b>Ask</b><p>What should the loop do when it is <span class="nb">19 milliseconds</span> behind?</p></div><div class="say"><b>Expect</b><p>Some teams want to make up for all 19 passes. Others want to forget them. Ask the next question before they agree.</p></div><div class="say loud"><b>Ask</b><p>You come home after a week. Do you read the weather reports that you missed? And the letters?</p></div><div class="say"><b>Expect</b><p>Only today’s weather report counts, but every letter does. The position of a stick is a weather report. A game wants to know where the stick is now.</p></div><figure><div class="scroll broad"><img src="media/two-ways.svg" width="600" height="188" alt="Two loops that come back 5.4 milliseconds late, when six passes are due. The first one runs all six at once and goes on with the old plan at 6, 7, 8 and 9 milliseconds. The second one runs two, drops four, and goes on with a new plan at 6.4, 7.4, 8.4 and 9.4." loading="lazy"></div><figcaption>Two ways to go on after a pass that came <span class="nb">5.4 milliseconds</span> late.</figcaption></figure><p>PadForge does both. It makes up for a few passes. When it is more than four behind, it drops what it missed and starts a new plan. Teams give their loop this rule. It takes two lines.</p><pre class="code num" tabindex="0" role="group" aria-label="Code, marked: line 32, 33" style="counter-reset:l 30"><code><span>        due += STEP;
 </span><mark>        if (now() - due &gt; 4 * STEP)   // too far behind
 </mark><mark>            due = now();              // a new plan
 </mark><span>        sleep_until(due);
-</span></code></pre><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>cc -O2 -o late late.c</b>
+</span></code></pre><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>cc -O2 -o late late.c</b>
 </span><span><span class="you">$ </span><b>python3 busy.py ./late &gt; drop.txt</b>
 </span><span>10000 wake-ups in 10.131 seconds
 </span><span><span class="you">$ </span><b>python3 hist.py busy.txt drop.txt</b>
@@ -293,7 +293,7 @@
     </section>
     <section id="p-getting-the-raspberry-pi-ready" aria-labelledby="p-getting-the-raspberry-pi-ready-h">
       <h3 id="p-getting-the-raspberry-pi-ready-h">Getting the Raspberry Pi ready</h3>
-      <p>This takes a while the first time and almost nothing after that.</p><ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give the Raspberry Pi a name, such as <code>late1</code>, a user name, your Wi-Fi, and turn on SSH.</li><li>Connect the power supply and give it two minutes. No cable to a PC is needed.</li><li>Open a terminal on your computer, log in and get the class files with the lines below. The names <code>pi</code> and <code>late1</code> stand for the ones you chose.</li><li>Compile the program and wake it <span class="nb">100 times.</span> If the last line answers with a time, everything is ready.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">$ </span><b>ssh pi@late1.local</b>
+      <p>This takes a while the first time and almost nothing after that.</p><ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give the Raspberry Pi a name, such as <code>late1</code>, a user name, your Wi-Fi, and turn on SSH.</li><li>Connect the power supply and give it two minutes. No cable to a PC is needed.</li><li>Open a terminal on your computer, log in and get the class files with the lines below. The names <code>pi</code> and <code>late1</code> stand for the ones you chose.</li><li>Compile the program and wake it <span class="nb">100 times.</span> If the last line answers with a time, everything is ready.</li></ol><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">$ </span><b>ssh pi@late1.local</b>
 </span><span><span class="you">$ </span><b>wget https://padforge.org/embedded/education/class.tar.gz</b>
 </span><span><span class="you">$ </span><b>tar xzf class.tar.gz</b>
 </span><span><span class="you">$ </span><b>cd class</b>
@@ -345,6 +345,32 @@
       <h3 id="h-for-your-records-h">For your records</h3>
       <p>Measured how late a computer wakes a program, compared four distributions by their middle, tail and worst value, explained the differences from the way in which Linux shares a processor, and weighed two rules for late work. Keep the student sheet.</p>
     </section>
+  </div>
+</section>
+
+<section class="wrap ls-on" aria-labelledby="next-h" id="next">
+  <h2 class="ls-h2" id="next-h">Go on from here</h2>
+  <div class="ls-unit">
+    <div class="ls-unit-say">
+      <div><h3 id="next-1">Unit: What a Computer Believes</h3><p>First college courses</p></div>
+      <p class="ls-gets"><a href="/education/exams/#exam=U11">Unit exam<span>55 points, 75 min</span></a></p>
+    </div>
+    <ol class="ls-path" style="--n: 6" aria-labelledby="next-1">
+      <li><a href="/education/lessons/who-are-you/"><picture><source type="image/avif" srcset="/education/img/tiles/who-are-you-480.avif 480w, /education/img/tiles/who-are-you-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/who-are-you.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Who Are You?</strong><span>Grades 10 to 12 and college</span></a></li>
+      <li><a href="/education/lessons/not-as-root/"><picture><source type="image/avif" srcset="/education/img/tiles/not-as-root-480.avif 480w, /education/img/tiles/not-as-root-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/not-as-root.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Not as Root</strong><span>Grades 11 to 12 and college</span></a></li>
+      <li class="ls-here"><p aria-current="page"><picture><source type="image/avif" srcset="/education/img/tiles/a-thousand-times-a-second-480.avif 480w, /education/img/tiles/a-thousand-times-a-second-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/a-thousand-times-a-second.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>A Thousand Times a Second</strong><span>This lesson</span></p></li>
+      <li><a href="/education/lessons/every-byte-yours/"><picture><source type="image/avif" srcset="/education/img/tiles/every-byte-yours-480.avif 480w, /education/img/tiles/every-byte-yours-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/every-byte-yours.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Every Byte Yours</strong><span>College</span></a></li>
+      <li><a href="/education/lessons/from-power-to-page/"><picture><source type="image/avif" srcset="/education/img/tiles/from-power-to-page-480.avif 480w, /education/img/tiles/from-power-to-page-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/from-power-to-page.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>From Power to Page</strong><span>Grades 11 to 12 and college</span></a></li>
+      <li><a href="/education/lessons/arcade-night/"><picture><source type="image/avif" srcset="/education/img/tiles/arcade-night-480.avif 480w, /education/img/tiles/arcade-night-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/arcade-night.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Arcade Night</strong><span>Project, grades 9 to 12 and college</span></a></li>
+    </ol>
+  </div>
+  <div class="ls-unit">
+    <h3 id="next-more">The same idea elsewhere</h3>
+    <ul class="ls-also" aria-labelledby="next-more">
+      <li><a href="https://hidmaestro.org/education/lessons/keep-the-beat/"><picture><source type="image/avif" srcset="/education/img/tiles/keep-the-beat-480.avif 480w, /education/img/tiles/keep-the-beat-900.avif 900w" sizes="(max-width: 700px) 132px, 180px"><img src="/education/img/tiles/keep-the-beat.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><span class="ls-also-say"><strong>Keep the Beat</strong><span>An easier start: a loop that falls behind, and a clock that repairs it.</span><small>Grades 6 to 9</small></span></a></li>
+      <li><a href="https://hidmaestro.org/education/lessons/how-long-is-a-millisecond/"><picture><source type="image/avif" srcset="/education/img/tiles/how-long-is-a-millisecond-480.avif 480w, /education/img/tiles/how-long-is-a-millisecond-900.avif 900w" sizes="(max-width: 700px) 132px, 180px"><img src="/education/img/tiles/how-long-is-a-millisecond.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><span class="ls-also-say"><strong>How Long Is a Millisecond?</strong><span>The same question for a program on Windows.</span><small>Grades 11 to 12 and college</small></span></a></li>
+      <li><a href="/education/lessons/five-layers/"><picture><source type="image/avif" srcset="/education/img/tiles/five-layers-480.avif 480w, /education/img/tiles/five-layers-900.avif 900w" sizes="(max-width: 700px) 132px, 180px"><img src="/education/img/tiles/five-layers.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><span class="ls-also-say"><strong>One Press, Five Layers</strong><span>Where such a delay counts on the way from the finger to the game.</span><small>Grades 11 to 12 and college</small></span></a></li>
+    </ul>
   </div>
 </section>
 

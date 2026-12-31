@@ -15,7 +15,7 @@
 .tune-bar:hover { background: linear-gradient(100deg, #3c485c, #4e5c72 45%, #384356); }
 .tune-bar::before, .tune-bar::after { content: ""; position: absolute; left: 50%; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #8c97a8 45%, #2c3543); }
 .tune-bar::before { top: 22.4%; } .tune-bar::after { top: 77.6%; }
-.tune-bar b { position: absolute; left: 0; right: 0; top: 31%; font: 600 clamp(15px, 1.55vw, 21px)/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.tune-bar b { position: absolute; left: 0; right: 0; top: 31%; font: 600 clamp(15px, calc(1.55 * var(--vw)), 21px)/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
 .tune-bar small { position: absolute; left: -4px; right: -4px; top: calc(31% + 27px); font: 500 12.5px/1.2 var(--font); font-variant-numeric: tabular-nums; }
 .has .tune-bar { background: linear-gradient(100deg, #a9b4c4, #eaeef4 42%, #b7c1cf); color: #17202e; box-shadow: inset 0 0 0 1px #f3f6fa, inset 0 -5px 0 #8590a1, 0 3px 7px rgba(0, 0, 0, .45); }
 .has .tune-bar:hover { background: linear-gradient(100deg, #b9c3d1, #f6f8fb 42%, #c6cfda); }

@@ -22,7 +22,7 @@
 <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
 <link rel="stylesheet" href="/assets/shell.css?v=7">
 <link rel="stylesheet" href="/assets/site.css?v=7">
-<link rel="stylesheet" href="/education/lesson.css?v=ebdc6024">
+<link rel="stylesheet" href="/education/lesson.css?v=ee7e0538">
 <script src="/education/lesson.js?v=160a26f5" defer></script>
 <script type="application/ld+json">
 {
@@ -229,7 +229,7 @@
     </section>
     <section id="p-explore" aria-labelledby="p-explore-h">
       <h3 id="p-explore-h">Explore <span class="min">14 minutes</span></h3>
-      <p>Pairs open a terminal: press the Windows key, type <code>cmd</code> and press Enter. One types and one writes, and they swap after the third question.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">&gt; </span><b>ping -4 -n 1 hello1.local</b>
+      <p>Pairs open a terminal: press the Windows key, type <code>cmd</code> and press Enter. One types and one writes, and they swap after the third question.</p><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">&gt; </span><b>ping -4 -n 1 hello1.local</b>
 </span><span><span class="you">&gt; </span><b>ping -n 1 10.42.0.47</b>
 </span><span><span class="you">&gt; </span><b>curl.exe -I http://hello1.local</b>
 </span><span><span class="you">&gt; </span><b>curl.exe -I http://hello1.local:8088</b>
@@ -243,7 +243,7 @@
     </section>
     <section id="p-elaborate" aria-labelledby="p-elaborate-h">
       <h3 id="p-elaborate-h">Elaborate <span class="min">16 minutes</span></h3>
-      <h3><span>Break it and find it</span> <span class="min">7 minutes</span></h3><p>In your own window, which nobody else can see, run <code>sudo python3 fault.py</code>. It breaks one of five steps by chance and doesn’t say which. Pairs test, write the answers into <span class="nb">task 3</span> and name the step: name, machine, guard, program or code. After three minutes ask for verdicts. Then <code>sudo python3 fault.py fix</code> repairs it and says which one it was. Do a second round.</p><div class="say loud"><b>Say</b><p>Don’t guess. Show me the answer that proves it.</p></div><div class="say"><b>Look for</b><p>Pairs that test everything from the top. Ask which single question tells the most. It is the one to port 8088.</p></div><div class="say"><b>Look for</b><p>“Code”. In that round nothing is broken. PadForge answers 401, and all it wants is its code.</p></div><h3><span>A chart for somebody else</span> <span class="min">5 minutes</span></h3><p>In <span class="nb">task 4,</span> pairs draw a chart on a blank sheet, for a person who never had this lesson. It begins with one question. Each answer leads to the next question or to the step that broke. When they are done, two pairs swap charts and play one round: PadForge has stopped. Does the chart find it?</p><h3><span>How long does a code hold?</span> <span class="min">4 minutes</span></h3><p>PadForge’s page wants a code of eight digits. Ask with a wrong one on the big screen:</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">&gt; </span><b>curl.exe -I "http://hello1.local:8088/?code=00000000"</b>
+      <h3><span>Break it and find it</span> <span class="min">7 minutes</span></h3><p>In your own window, which nobody else can see, run <code>sudo python3 fault.py</code>. It breaks one of five steps by chance and doesn’t say which. Pairs test, write the answers into <span class="nb">task 3</span> and name the step: name, machine, guard, program or code. After three minutes ask for verdicts. Then <code>sudo python3 fault.py fix</code> repairs it and says which one it was. Do a second round.</p><div class="say loud"><b>Say</b><p>Don’t guess. Show me the answer that proves it.</p></div><div class="say"><b>Look for</b><p>Pairs that test everything from the top. Ask which single question tells the most. It is the one to port 8088.</p></div><div class="say"><b>Look for</b><p>“Code”. In that round nothing is broken. PadForge answers 401, and all it wants is its code.</p></div><h3><span>A chart for somebody else</span> <span class="min">5 minutes</span></h3><p>In <span class="nb">task 4,</span> pairs draw a chart on a blank sheet, for a person who never had this lesson. It begins with one question. Each answer leads to the next question or to the step that broke. When they are done, two pairs swap charts and play one round: PadForge has stopped. Does the chart find it?</p><h3><span>How long does a code hold?</span> <span class="min">4 minutes</span></h3><p>PadForge’s page wants a code of eight digits. Ask with a wrong one on the big screen:</p><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">&gt; </span><b>curl.exe -I "http://hello1.local:8088/?code=00000000"</b>
 </span></code></pre><p>Press the arrow up and Enter, again and again. The first 20 answers say 401. The next one says 429, “Too Many Requests”. Until the first wrong try is a minute old, PadForge takes no code at all, not even the right one.</p><div class="say loud"><b>Say</b><p>This is our own Raspberry Pi. To try codes on somebody else’s machine is an attack.</p></div><p>Students work out <span class="nb">task 5.</span></p>
     </section>
     <section id="p-evaluate" aria-labelledby="p-evaluate-h">
@@ -280,7 +280,7 @@
     </section>
     <section id="p-getting-the-raspberry-pi-ready" aria-labelledby="p-getting-the-raspberry-pi-ready-h">
       <h3 id="p-getting-the-raspberry-pi-ready-h">Getting the Raspberry Pi ready</h3>
-      <p>This takes a while the first time and almost nothing after that.</p><ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give the Raspberry Pi a name, such as <code>hello1</code>, a user name, your Wi-Fi, and turn on SSH.</li><li>Connect its power supply and give it two minutes. A controller isn’t needed.</li><li>Open <code>http://hello1.local</code> on your PC. PadForge shows its access code. Write it down and type it. Until you have done that, the page shows the code to everybody.</li><li>Find the address with the first line below, open the page by its address as well, and type the code there too.</li><li>Log in and get the class files. Use the address, because the name is one of the things that will break. The name <code>pi</code> stands for the one you chose.</li></ol><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">&gt; </span><b>ping -4 -n 1 hello1.local</b>
+      <p>This takes a while the first time and almost nothing after that.</p><ol><li>Write the card. Follow <a href="https://padforge.org/docs/embedded/start/installation/">Installation</a>. In Raspberry Pi Imager give the Raspberry Pi a name, such as <code>hello1</code>, a user name, your Wi-Fi, and turn on SSH.</li><li>Connect its power supply and give it two minutes. A controller isn’t needed.</li><li>Open <code>http://hello1.local</code> on your PC. PadForge shows its access code. Write it down and type it. Until you have done that, the page shows the code to everybody.</li><li>Find the address with the first line below, open the page by its address as well, and type the code there too.</li><li>Log in and get the class files. Use the address, because the name is one of the things that will break. The name <code>pi</code> stands for the one you chose.</li></ol><pre class="code term" tabindex="0" role="group" aria-label="A terminal"><code><span><span class="you">&gt; </span><b>ping -4 -n 1 hello1.local</b>
 </span><span><span class="you">&gt; </span><b>ssh pi@10.42.0.47</b>
 </span><span><span class="you">$ </span><b>wget https://padforge.org/embedded/education/class.tar.gz</b>
 </span><span><span class="you">$ </span><b>tar xzf class.tar.gz</b>
@@ -331,6 +331,31 @@
       <h3 id="h-for-your-records-h">For your records</h3>
       <p>Tested a network connection step by step, read status codes and error messages, found hidden faults, drew a chart for finding them, and worked out how long a code holds out against guessing. Keep the student sheet with the map and the chart.</p>
     </section>
+  </div>
+</section>
+
+<section class="wrap ls-on" aria-labelledby="next-h" id="next">
+  <h2 class="ls-h2" id="next-h">Go on from here</h2>
+  <div class="ls-unit">
+    <div class="ls-unit-say">
+      <div><h3 id="next-1">Unit: Signals and Addresses</h3><p>High school computer science and engineering</p></div>
+      <p class="ls-gets"><a href="/education/exams/#exam=U10">Unit exam<span>44 points, 50 min</span></a></p>
+    </div>
+    <ol class="ls-path" style="--n: 5" aria-labelledby="next-1">
+      <li><a href="/education/lessons/one-press-many-clicks/"><picture><source type="image/avif" srcset="/education/img/tiles/one-press-many-clicks-480.avif 480w, /education/img/tiles/one-press-many-clicks-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/one-press-many-clicks.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>One Press, Many Clicks</strong><span>Grades 9 to 12</span></a></li>
+      <li><a href="/education/lessons/from-volts-to-numbers/"><picture><source type="image/avif" srcset="/education/img/tiles/from-volts-to-numbers-480.avif 480w, /education/img/tiles/from-volts-to-numbers-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/from-volts-to-numbers.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>From Volts to Numbers</strong><span>Grades 9 to 12</span></a></li>
+      <li class="ls-here"><p aria-current="page"><picture><source type="image/avif" srcset="/education/img/tiles/name-address-port-480.avif 480w, /education/img/tiles/name-address-port-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/name-address-port.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Name, Address, Port</strong><span>This lesson</span></p></li>
+      <li><a href="/education/lessons/six-digits/"><picture><source type="image/avif" srcset="/education/img/tiles/six-digits-480.avif 480w, /education/img/tiles/six-digits-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/six-digits.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Six Digits</strong><span>Grades 10 to 12 and college</span></a></li>
+      <li><a href="/education/lessons/arcade-night/"><picture><source type="image/avif" srcset="/education/img/tiles/arcade-night-480.avif 480w, /education/img/tiles/arcade-night-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/arcade-night.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Arcade Night</strong><span>Project, grades 9 to 12 and college</span></a></li>
+    </ol>
+  </div>
+  <div class="ls-unit">
+    <h3 id="next-more">The same idea elsewhere</h3>
+    <ul class="ls-also" aria-labelledby="next-more">
+      <li><a href="https://hidmaestro.org/education/lessons/the-game-talks-back/"><picture><source type="image/avif" srcset="/education/img/tiles/the-game-talks-back-480.avif 480w, /education/img/tiles/the-game-talks-back-900.avif 900w" sizes="(max-width: 700px) 132px, 180px"><img src="/education/img/tiles/the-game-talks-back.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><span class="ls-also-say"><strong>The Game Talks Back</strong><span>Two programs that talk, and code that waits for a message.</span><small>Grades 9 to 12 and college</small></span></a></li>
+      <li><a href="/education/lessons/five-layers/"><picture><source type="image/avif" srcset="/education/img/tiles/five-layers-480.avif 480w, /education/img/tiles/five-layers-900.avif 900w" sizes="(max-width: 700px) 132px, 180px"><img src="/education/img/tiles/five-layers.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><span class="ls-also-say"><strong>One Press, Five Layers</strong><span>Another chain of layers, from the finger to the game.</span><small>Grades 11 to 12 and college</small></span></a></li>
+      <li><a href="/education/lessons/from-power-to-page/"><picture><source type="image/avif" srcset="/education/img/tiles/from-power-to-page-480.avif 480w, /education/img/tiles/from-power-to-page-900.avif 900w" sizes="(max-width: 700px) 132px, 180px"><img src="/education/img/tiles/from-power-to-page.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><span class="ls-also-say"><strong>From Power to Page</strong><span>What has to start before a page can answer.</span><small>Grades 11 to 12 and college</small></span></a></li>
+    </ul>
   </div>
 </section>
 

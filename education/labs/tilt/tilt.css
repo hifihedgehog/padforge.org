@@ -38,7 +38,7 @@
 .readings td:last-child button { min-width: 26px; }
 
 @media (max-width: 779px) {
-    .stage > .scene { flex: none; height: min(76vw, 420px); }
+    .stage > .scene { flex: none; height: min(calc(76 * var(--vw)), 420px); }
     .split, .split.slim, .split.half { grid-template-columns: minmax(0, 1fr); flex: none; }
     .split .scene { height: 300px; }
     .split .chart { flex: none; height: 290px; margin: 0 8px 8px 4px; }

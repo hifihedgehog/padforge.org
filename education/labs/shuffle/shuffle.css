@@ -62,16 +62,14 @@
     .shuffle-key { margin-left: 0; flex-basis: 100%; }
     .shuffle-word input, .shuffle-own .field { font-size: 16px; }
 }
-.shuffle-paper, .shuffle-tokens canvas.shuffle-onpaper { display: none; }
+.shuffle-paper { display: none; }
 /* On paper: the words, the picture and the counts, on one page. */
 @media print {
-    .stage { height: 118mm; }
-    .shuffle-paper { display: block; padding: 6px 18px; font-size: 13px; }
-    .shuffle-tokens canvas { display: none; }
-    .shuffle-tokens canvas.shuffle-onpaper { display: block; object-fit: contain; }
+    .stage { zoom: calc(var(--paper-tall, 1) * .74); }
+    .shuffle-paper { display: block; font-size: 13px; }
     .shuffle-row button, .grab, .tasks, .about, .readings-bar, .readings.shuffle-long, .foot p:first-child { display: none; }
     .notes, .readings { display: block; }
-    .readings { width: 60%; break-inside: avoid; }
+    .notes > .readings { width: 60%; break-inside: avoid; }
     .readings-scroll { max-height: none; overflow: visible; }
     .readings table { font-size: 13px; line-height: 1.25; }
     .readings :is(th, td) { padding-block: 1.5px; }

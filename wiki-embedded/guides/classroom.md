@@ -4,7 +4,7 @@
 
 In the [Raspberry Pi lessons](https://padforge.org/embedded/education/), students build game controllers: a button made of foil, a thumbstick on a breadboard, an arcade panel for two players. Their programs run on the Pi and make a controller there. PadForge reads it like any other one, and the PC gets an Xbox or a PlayStation controller over the cable. Nothing gets installed on the PC.
 
-That page has the lessons with their papers, the parts with their prices, a picture of the pins, and the answers for a school's IT team.
+That page has the lessons with their papers, the parts with their prices, a picture of the pins, and the answers for a school's IT team. The papers of all lessons also come in [ZIP files](https://padforge.org/education/lessons/#download), one for each group of grades.
 
 ---
 
@@ -83,6 +83,7 @@ Raspberry Pi Imager can write a card that puts the factory settings back. Pick y
 
 - [Raspberry Pi lessons](https://padforge.org/embedded/education/): the lessons, the parts, the pins, and the list for the IT team.
 - [Lessons in math, science and more](https://padforge.org/education/): for every grade, with a controller and a browser.
+- [Course guide](https://padforge.org/education/files/course-guide.pdf) (PDF, 20 pages): every lesson by course and grade, with plans for a week, a quarter and a semester.
 - [Several controllers on one cable](several-controllers.md): two to seven players, and which presets make room.
 - [Another network, a lost code](moving-and-recovery.md): when a Pi comes to another room.
 - [PadForge in a classroom](https://padforge.org/docs/guides/classroom/): PadForge on a Windows PC in class.

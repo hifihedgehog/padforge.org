@@ -112,3 +112,6 @@ span.beat-block { pointer-events: none; }
     .beat-marks { grid-template-columns: calc(var(--u) * 58) minmax(0, 1fr); } .beat-secs { grid-template-columns: calc(var(--u) * 58) minmax(0, 1fr); --s6: 7; }
     .beat-hits b { font-size: 14px; } .beat-hits span { font-size: 11.5px; }
 }
+
+/* On paper the wood stays white, to save ink. The notes keep their colors. */
+@media print { .beat-wood { -webkit-print-color-adjust: economy; print-color-adjust: economy; } }

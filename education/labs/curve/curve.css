@@ -42,10 +42,10 @@
 .dense td:last-child:has(button) { width: 26px; }
 
 @media (max-width: 779px) {
-    .duo { flex: none; height: 78vw; max-height: 420px; padding: 0 2px 4px 6px; }
+    .duo { flex: none; height: calc(78 * var(--vw)); max-height: 420px; padding: 0 2px 4px 6px; }
     .stage .duo .plane { flex: 0 1 auto; }
     .hand .pad { width: 84%; }
-    .duo.alone { height: 88vw; }
+    .duo.alone { height: calc(88 * var(--vw)); }
     .duo.big { display: grid; grid-template-columns: 1fr 1fr; height: auto; max-height: none; }
     .duo.big .flight { grid-column: 1 / -1; height: auto; width: 100%; max-width: none; }
     .duo.big .side { display: contents; }

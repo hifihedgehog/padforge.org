@@ -587,7 +587,7 @@
 .xf-exams thead th { padding: 0 20px 10px 0; border: 0; font-size: 14px; color: var(--text-3); }
 .xf-exams tbody th a { font-family: var(--font-display); font-size: clamp(1.1875rem, 1.6vw, 1.5rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--text-1); text-decoration: none; }
 .xf-exams tbody th a:hover, .xf-quizzes li > a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; text-decoration-color: var(--ember); }
-.xf-get { white-space: nowrap; }
+.xf-get, .xf-exams td:nth-child(3) { white-space: nowrap; }
 .xf-get a { margin-right: 16px; font-size: 15px; font-weight: 600; color: var(--text-sub); text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--text-3); }
 .xf-get a:hover { color: var(--text-1); text-decoration-color: var(--ember); }
 .xf-h { margin-top: clamp(48px, 5vw, 84px); }
@@ -1255,7 +1255,7 @@
 .rd-cite-say .t-lede { margin-top: 18px; }
 .edu .rd-cite .picks { flex-wrap: wrap; width: 100%; max-width: 27rem; margin-top: 28px; border-radius: 28px; }
 .rd-cite legend { float: left; width: 100%; padding: 0 0 10px; color: var(--text-2); }
-.edu .rd-cite .picks { background: none; box-shadow: none; padding: 0; gap: 8px; }
+.edu .rd-cite .picks { justify-content: flex-start; margin-inline: 0; background: none; box-shadow: none; padding: 0; gap: 8px; }
 .edu .rd-cite .picks span { border-radius: 22px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
 .edu .rd-cite .picks input:checked + span { background: var(--text-1); color: #0a0e15; box-shadow: none; }
 .rd-guides { margin-top: 26px; max-width: 28em; font-size: 16px; color: var(--text-2); }
@@ -1304,7 +1304,7 @@
 }
 @media (max-width: 900px) { .rq-in { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .edu .rq-list { grid-template-columns: minmax(0, 1fr); } .rq-list a { min-height: 0; } }
-@media (forced-colors: active) { .rq-list a, .rd-sheet, .rd-papers a, .rd-forms dl, .rd-ask button { border: 1px solid; } .rd-ask .good { outline: 3px solid Highlight; } .rd-ask .off { outline: 3px dashed; } .rd-forms[data-show] [data-p] { background: none; box-shadow: none; }
+@media (forced-colors: active) { .edu .rd-cite .picks { border: 0; } .rq-list a, .rd-sheet, .rd-papers a, .rd-forms dl, .rd-ask button { border: 1px solid; } .rd-ask .good { outline: 3px solid Highlight; } .rd-ask .off { outline: 3px dashed; } .rd-forms[data-show] [data-p] { background: none; box-shadow: none; }
     .rd-forms[data-show="who"] [data-p="who"], .rd-forms[data-show="what"] [data-p="what"], .rd-forms[data-show="in"] [data-p="in"], .rd-forms[data-show="when"] [data-p="when"], .rd-forms[data-show="at"] [data-p="at"] { text-decoration: underline 2px; } }
 @media print {
     .rq { padding-block: 8mm 0; } .rq-in { display: block; } .rq-say { break-inside: avoid; break-after: avoid; } .edu .rq-list { gap: 3mm; margin-top: 4mm; }

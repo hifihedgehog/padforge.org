@@ -5,13 +5,13 @@ import { Controls } from "../lib/input.js";
 import { Chart, Strip } from "../lib/chart.js";
 import { Readings } from "../lib/readings.js";
 import { $, el, setup, keep, stat, choice, chips, slider, button, tasks, top, say, fmt, readNumber } from "../lib/ui.js";
-import { calm, colors, sharpCanvas } from "../lib/look.js";
+import { calm, colors, screenIs, sharpCanvas } from "../lib/look.js";
 import * as M from "./model.js";
 import { gauge, thumb, player } from "./art.js";
 
 const controls = new Controls(); top(controls);
 
-const stage = $("#stage"), hand = $("#hand"), notes = $("#notes"), small = matchMedia("(max-width: 779px)"), group = v => v.toLocaleString("en-US"), whole = (v, d) => /^-?\d{1,4}$/.test(v ?? "") && Math.abs(v) <= 1023 ? +v : d;
+const stage = $("#stage"), hand = $("#hand"), notes = $("#notes"), small = screenIs("(max-width: 779px)"), group = v => v.toLocaleString("en-US"), whole = (v, d) => /^-?\d{1,4}$/.test(v ?? "") && Math.abs(v) <= 1023 ? +v : d;
 let leave = [], stay = setup.stay === "1", word = (setup.word || M.WORD).slice(0, 20), s = M.stick(word), back = 0, rule = { away: whole(setup.away, 0), right: whole(setup.right, 0) || 1023, left: whole(setup.left, 0) || 1023 };
 const hear = (what, fn) => leave.push(controls.on(what, fn));
 

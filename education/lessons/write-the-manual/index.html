@@ -22,7 +22,7 @@
 <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
 <link rel="stylesheet" href="/assets/shell.css?v=7">
 <link rel="stylesheet" href="/assets/site.css?v=7">
-<link rel="stylesheet" href="/education/lesson.css?v=ebdc6024">
+<link rel="stylesheet" href="/education/lesson.css?v=ee7e0538">
 <script src="/education/lesson.js?v=160a26f5" defer></script>
 <script type="application/ld+json">
 {
@@ -204,7 +204,7 @@
     </section>
     <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
       <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
-      <p>A controller sends a report many times a second, and nothing in it says what the bytes mean. In <a href="https://padforge.org/education/lessons/reading-the-wire/">Reading the Wire</a> your students found out what some of them mean. Now each team takes a report that no other team has, finds out what all <span class="nb">20 bytes</span> mean, and writes the manual. Then strangers read five reports with the manual and nothing else.</p><p>The lab says whether a row is right. It can’t say whether a stranger can use it. This row is right:</p><div class="scroll wide" tabindex="0" role="region" aria-label="Table"><table style="--n:4"><thead><tr><th scope="col">Byte</th><th scope="col">Name</th><th scope="col">How it is read</th><th scope="col">Allowed values</th></tr></thead><tbody><tr><td>2 <span class="nb">and 3</span></td><td>acceleration y</td><td>low byte first, with a sign</td><td>−32,768 to 32,767</td></tr></tbody></table></div><p>A reader finds 00 10 there and works out 4,096. Of what? The row doesn’t say. Everybody on the team knew it, so nobody missed it. Manuals fail by what they leave out, and the people who wrote them are the last to see it. That is why this project needs readers.</p><p>One rule makes the test fair. An answer counts when it is right and the reader can point to the line of the manual that says it. Whoever knows it from their own report writes “not in the manual”.</p><p>Programmers depend on such texts. The Linux driver for Nintendo Switch controllers names its sources, and the first one is a set of notes by volunteers, with the bytes in tables. Where they couldn’t find out what something does, the notes say “Unknown”. A reader can work with that.</p><p>Teams document the lab’s practice reports, or a controller that belongs to them. Nobody takes apart what belongs to somebody else.</p>
+      <p>A controller sends a report many times a second, and nothing in it says what the bytes mean. In <a href="https://padforge.org/education/lessons/reading-the-wire/">Reading the Wire</a> your students found out what some of them mean. Now each team takes a report that no other team has, finds out what all <span class="nb">20 bytes</span> mean, and writes the manual. Then strangers read five reports with the manual and nothing else.</p><p>The lab says whether a row is right. It can’t say whether a stranger can use it. This row is right:</p><div class="scroll wide" tabindex="0" role="group" aria-label="Table"><table style="--n:4"><thead><tr><th scope="col">Byte</th><th scope="col">Name</th><th scope="col">How it is read</th><th scope="col">Allowed values</th></tr></thead><tbody><tr><td>2 <span class="nb">and 3</span></td><td>acceleration y</td><td>low byte first, with a sign</td><td>−32,768 to 32,767</td></tr></tbody></table></div><p>A reader finds 00 10 there and works out 4,096. Of what? The row doesn’t say. Everybody on the team knew it, so nobody missed it. Manuals fail by what they leave out, and the people who wrote them are the last to see it. That is why this project needs readers.</p><p>One rule makes the test fair. An answer counts when it is right and the reader can point to the line of the manual that says it. Whoever knows it from their own report writes “not in the manual”.</p><p>Programmers depend on such texts. The Linux driver for Nintendo Switch controllers names its sources, and the first one is a set of notes by volunteers, with the bytes in tables. Where they couldn’t find out what something does, the notes say “Unknown”. A reader can work with that.</p><p>Teams document the lab’s practice reports, or a controller that belongs to them. Nobody takes apart what belongs to somebody else.</p>
     </section>
     <section id="p-day-1-find-it-all" aria-labelledby="p-day-1-find-it-all-h">
       <h3 id="p-day-1-find-it-all-h">Day 1: Find it all <span class="min">45 minutes</span></h3>
@@ -293,6 +293,30 @@
       <h3 id="h-for-your-records-h">For your records</h3>
       <p>Documented a binary format of <span class="nb">20 bytes,</span> tested the manual on readers, kept a change list, and compared two versions in a fair test. Keep the packet, both links and a print of the table.</p>
     </section>
+  </div>
+</section>
+
+<section class="wrap ls-on" aria-labelledby="next-h" id="next">
+  <h2 class="ls-h2" id="next-h">Go on from here</h2>
+  <div class="ls-unit">
+    <div class="ls-unit-say">
+      <div><h3 id="next-1">Unit: Bits on the Wire</h3><p>High school computer science</p></div>
+      <p class="ls-gets"><a href="/education/exams/#exam=U7">Unit exam<span>50 points, 50 min</span></a></p>
+    </div>
+    <ol class="ls-path" style="--n: 4" aria-labelledby="next-1">
+      <li><a href="/education/lessons/eight-switches/"><picture><source type="image/avif" srcset="/education/img/tiles/eight-switches-480.avif 480w, /education/img/tiles/eight-switches-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/eight-switches.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Eight Switches, One Number</strong><span>Grades 6 to 8</span></a></li>
+      <li><a href="/education/lessons/caught-in-between/"><picture><source type="image/avif" srcset="/education/img/tiles/caught-in-between-480.avif 480w, /education/img/tiles/caught-in-between-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/caught-in-between.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Caught in Between</strong><span>Grades 9 to 12</span></a></li>
+      <li><a href="/education/lessons/reading-the-wire/"><picture><source type="image/avif" srcset="/education/img/tiles/reading-the-wire-480.avif 480w, /education/img/tiles/reading-the-wire-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/reading-the-wire.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Reading the Wire</strong><span>Grades 9 to 12 and college</span></a></li>
+      <li class="ls-here"><p aria-current="page"><picture><source type="image/avif" srcset="/education/img/tiles/write-the-manual-480.avif 480w, /education/img/tiles/write-the-manual-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 30vw, 320px"><img src="/education/img/tiles/write-the-manual.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><strong>Write the Manual</strong><span>This project</span></p></li>
+    </ol>
+  </div>
+  <div class="ls-unit">
+    <h3 id="next-more">The same idea elsewhere</h3>
+    <ul class="ls-also" aria-labelledby="next-more">
+      <li><a href="https://hidmaestro.org/education/lessons/your-own-label/"><picture><source type="image/avif" srcset="/education/img/tiles/your-own-label-480.avif 480w, /education/img/tiles/your-own-label-900.avif 900w" sizes="(max-width: 700px) 132px, 180px"><img src="/education/img/tiles/your-own-label.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><span class="ls-also-say"><strong>Write Your Own Label</strong><span>How a controller describes its own bytes to the computer.</span><small>Grades 10 to 12 and college</small></span></a></li>
+      <li><a href="/education/lessons/every-byte-yours/"><picture><source type="image/avif" srcset="/education/img/tiles/every-byte-yours-480.avif 480w, /education/img/tiles/every-byte-yours-900.avif 900w" sizes="(max-width: 700px) 132px, 180px"><img src="/education/img/tiles/every-byte-yours.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><span class="ls-also-say"><strong>Every Byte Yours</strong><span>Write such a description, and build the device that keeps to it.</span><small>College</small></span></a></li>
+      <li><a href="/education/lessons/a-standard-nobody-voted-for/"><picture><source type="image/avif" srcset="/education/img/tiles/a-standard-nobody-voted-for-480.avif 480w, /education/img/tiles/a-standard-nobody-voted-for-900.avif 900w" sizes="(max-width: 700px) 132px, 180px"><img src="/education/img/tiles/a-standard-nobody-voted-for.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></picture><span class="ls-also-say"><strong>A Standard Nobody Voted For</strong><span>Why many PC games ask for the buttons of one controller.</span><small>Reading, grades 6 to 12 and college</small></span></a></li>
+    </ul>
   </div>
 </section>
 

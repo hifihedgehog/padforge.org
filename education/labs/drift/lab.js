@@ -75,7 +75,9 @@ function swinger(root) { const b = button(root, "Push and let go", swing), show 
 /* ---- 200 readings, one every 10 milliseconds ---- */
 
 const clouds = []; let busy = null;
-const nameOf = s => s.model ? s.model.id : { real: "Real", code: "Code" }[s.kind] || "Screen";
+/* A cloud carries a short name and a number. Two controllers side by side, such as a real one and PadForge's virtual one, must not share a name. */
+const SHORT = [[/edge/i, "Edge"], [/dualsense/i, "DualSense"], [/dualshock|playstation|^wireless controller/i, "DualShock"], [/xbox|xinput/i, "Xbox"], [/switch|pro controller|joy-con/i, "Switch"], [/steam/i, "Steam"]];
+const nameOf = s => s.model ? s.model.id : s.kind === "real" ? SHORT.find(([q]) => q.test(s.name))?.[1] || "Real" : s.kind === "code" ? "Code" : "Screen";
 function gather(done, lost) {
     busy?.stop(); const s = controls.source, m = s.model, q = spot(s.id), plan = m && readings(m.id, q.place, q.turn + 1), got = [], from = performance.now(), first = [controls.state.lx, controls.state.ly];
     const stop = () => { off(); if (busy === mine) busy = null; }, off = controls.every(4, v => {
@@ -186,8 +188,8 @@ function collect() {
         if (busy || fly) return; if (mode !== "cloud") { kinds.set("cloud"); keep({ show: null }); show("cloud", () => { dirty = true; }); fly = null; }
         gather(c => {
             go1.disabled = false; if (none(c)) { dirty = true; tell(noneText(), "", offer); return; }
-            c.name += " " + (1 + Math.max(0, ...clouds.filter(q => q.source === c.source).map(q => +q.name.split(" ")[1]))); clouds.push(c); open = false; if (clouds.length > 4) clouds.shift(); fitted = null; dirty = true;
-            table.set(clouds); numbers(); ask(); say(`${COUNT} readings. Offset ${three(c.offset)}, spread ${three(c.spread)}, farthest ${three(c.far)}.`); check(); if (setup.show === "x" || setup.show === "y") { kinds.set(setup.show); turn(setup.show); }
+            c.kind = c.name; c.n = 1 + Math.max(0, ...clouds.filter(q => q.kind === c.kind).map(q => q.n)); c.name += " " + c.n; clouds.push(c); open = false; if (clouds.length > 4) clouds.shift(); fitted = null; dirty = true;
+            table.set(clouds); ui.table.classList.toggle("drift-long", clouds.some(c => c.name.length > 8)); numbers(); ask(); say(`${COUNT} readings. Offset ${three(c.offset)}, spread ${three(c.spread)}, farthest ${three(c.far)}.`); check(); if (setup.show === "x" || setup.show === "y") { kinds.set(setup.show); turn(setup.show); }
         }, other => { go1.disabled = false; dirty = true; if (other) ask(); else tell("The stick moved. Let go and collect again.", "bad"); });
         if (busy) { go1.disabled = true; tell("Reading the stick. Nobody touches it.", "", w => { busy.show = el("b", "", w, ""); }); }
     }
@@ -196,7 +198,9 @@ function collect() {
         const s = [], got = busy?.got, r = zoom.now < 0.3 ? 3.4 : 2.4; clouds.forEach((c, i) => { const last = i === clouds.length - 1 && !got && !open; s.push(dots(c.points, last ? "ember" : "line", r, last ? 0.75 : 0.5)); });
         if (open && !got) s.push(dots(trace, clouds.length ? "ember" : "text2", r, 0.45)); if (got) s.push(dots(got, "ember", r, 0.75)); const c = clouds.at(-1), many = clouds.length > 1;
         let named = false; if (c && !got && !open) { s.push(...sums(c, true, many ? c.name : "")); named = sums.named; } if (many || got || open) for (const q of got || open ? clouds : clouds.slice(0, -1)) s.push(...sums(q, false).slice(-2).map(e => ({ ...e, color: "text2" })));
-        if (many || got || open) for (const q of clouds) if (q !== c || !named) s.push({ kind: "label", at: [q.x, Math.max(...q.points.map(p => p[1]))], dy: -14, size: 16, color: "text", text: q.name });
+        if (many || got || open) for (const q of clouds) if (q !== c || !named) {       // above the cloud, or below it where the numbers of the axis stand
+            const ys = q.points.map(p => p[1]), k = Math.min(...inner(plane)) / 2 / zoom.now, up = 14 + Math.max(...ys) * k, low = up < 10 && up > -32; s.push({ kind: "label", at: [q.x, low ? Math.min(...ys) : Math.max(...ys)], dy: low ? 17 : -14, size: 16, color: "text", text: q.name });
+        }
         plane.shapes = s; plane.point = live;
     }
     tick = (s, dt, now) => {
@@ -211,7 +215,7 @@ function collect() {
     let_go = () => { steps.pushed = open = true; trace = []; fitted = null; dirty = true; if (!busy) { pad.point("a"); if (clouds.length) tell("Collect again. Is it the same place as before?"); else tell("Close to zero. Is it zero? Collect readings."); } check(); };
     table.onChange = rows => { if (!rows.length && clouds.length) { clouds.length = 0; open = true; trace = []; for (const k in spots) delete spots[k]; rest(); fitted = null; dirty = true; if (mode !== "cloud") { kinds.set("cloud"); show("cloud", () => {}); keep({ show: null }); } numbers(); ask(); } all.hidden = !clouds.length; };
     hear("press", k => { if (k === "a") start(); }); hear("source", () => { fitted = null; dirty = open = true; trace = []; });
-    table.set(clouds); numbers(); ask(); check(); pad.point("ls"); if (clouds.length) pad.point("a");
+    table.set(clouds); ui.table.classList.toggle("drift-long", clouds.some(c => c.name.length > 8)); numbers(); ask(); check(); pad.point("ls"); if (clouds.length) pad.point("a");
 }
 const soon = performance.now() + (calm() ? 0 : 700);              // the picture starts with the whole stick, where the dot seems to stand on zero
 
