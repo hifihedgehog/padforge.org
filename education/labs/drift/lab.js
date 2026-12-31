@@ -102,7 +102,7 @@ function sums(c, words = true, name = "") {
     if (c.spread * k > 5) s.push({ kind: "circle", r: c.spread, at, color: "cold", wide: 3 });
     s.push({ kind: "segment", from: [c.x - q, c.y], to: [c.x + q, c.y], color: "cold", wide: 3.5 }, { kind: "segment", from: [c.x, c.y - q], to: [c.x, c.y + q], color: "cold", wide: 3.5 });
     if (words && c.offset * k > 5) s.push({ kind: "label", at: [c.x / 2, c.y / 2], dx: lean * 13 + side * 4, dy: -13 * Math.abs(a) * Math.sign(c.y || 1), align: side < 0 ? "right" : "left", size: 16, color: "cold", text: `offset ${three(c.offset)}` });
-    if (words && c.spread * k > 5) { const ys = c.points.map(p => p[1]), low = Math.min(...ys), under = 17 - low * k, over = under > -10 && under < 42; s.push({ kind: "label", at: [c.x, over ? Math.max(...ys) : low], dy: over ? -14 : 17, size: 16, color: "cold", text: `${over && name ? name + ", " : ""}spread ${three(c.spread)}` }); sums.named = over && !!name; } else sums.named = false;
+    if (words && c.spread * k > 5) { const ys = c.points.map(p => p[1]), low = Math.min(...ys), under = 17 - low * k, over = under > -10 && under < 42, up = 14 + Math.max(...ys) * k, both = !!name && (over || (up < 10 && up > -32)); s.push({ kind: "label", at: [c.x, over ? Math.max(...ys) : low], dy: over ? -14 : 17, size: 16, color: "cold", text: `${both ? name + ", " : ""}spread ${three(c.spread)}` }); sums.named = both; } else sums.named = false;
     return s;
 }
 
