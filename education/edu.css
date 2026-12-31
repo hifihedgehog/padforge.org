@@ -1609,6 +1609,41 @@
 }
 @media (forced-colors: active) { .gv-free li, .gv-word { border: 1px solid; } }
 
+/* ── The papers for colleagues, /education/#papers ────────────────────────── */
+.ez { padding-top: var(--row); }
+.ez-top { position: relative; z-index: 1; text-align: center; }
+.ez-top .t-lede { margin: 18px auto 0; }
+.ez-art { display: block; }
+.ez-art img { width: min(90vw, 1500px); max-width: none; margin: clamp(-34px, -2.2vw, -12px) auto 0; }
+.edu .ez-list { list-style: none; padding: 0; margin: clamp(-40px, -2.2vw, -16px) auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(28px, 4.4vw, 80px); position: relative; }
+.ez-list li { display: grid; grid-template-rows: auto 1fr auto; gap: 12px; }
+.ez-list h3 { font: 600 clamp(1.625rem, 2.3vw, 2.375rem)/1.1 var(--font-display); letter-spacing: -0.028em; color: var(--text-1); }
+.ez-list p { max-width: 25em; color: var(--text-2); }
+.ez-get { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; margin-top: 4px; }
+.ez-get a { color: var(--text-1); font-weight: 600; text-decoration: underline; text-decoration-color: var(--ember); text-underline-offset: 0.24em; text-decoration-thickness: 2px; }
+.ez-get span { font-size: 0.875rem; color: var(--text-3); }
+.fr-pass { margin-top: 22px; color: var(--text-2); }
+.fr-others .fr-pass a { display: inline; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-1); text-decoration: underline; }
+@media (max-width: 900px) {
+    .ez-top { text-align: left; }
+    .ez-art { overflow: hidden; }
+    .ez-art img { width: 100%; aspect-ratio: 1.08; object-fit: cover; object-position: 46% 50%; margin-top: 4px; }
+    .edu .ez-list { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 12px; }
+    .ez-list li { gap: 8px; }
+}
+
+/* ── The four downloads, /education/lessons/#download ─────────────────────── */
+.ad { padding-top: var(--row); }
+.ad > .t-1 span { display: inline-block; }
+.ad > .t-lede { margin-top: 18px; max-width: 34em; }
+.edu .ad .hw-files { margin-top: clamp(32px, 3.4vw, 56px); }
+.ad .hw-files b { max-width: 8em; }
+.ad-has { display: grid; align-content: start; gap: 2px; }
+.ad-foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px clamp(28px, 4.4vw, 80px); margin-top: clamp(28px, 3vw, 48px); color: var(--text-2); }
+.ad-foot p { max-width: 30em; }
+@media (max-width: 900px) { .ad-foot { grid-template-columns: minmax(0, 1fr); } }
+@media print { .ad { display: none; } }
+
 /* ── The timeline of controllers, /education/history/ ─────────────── */
 
 .hi-stage { margin-top: clamp(40px, 5vw, 88px); }
@@ -1727,6 +1762,20 @@
 .hf-say { max-width: 46em; min-height: 3em; color: var(--text-sub); }
 
 /* ── Ten minutes with a class ── */
+/* The wall poster: words on the dark part of the picture, the four files below. */
+.hi-wall { display: grid; margin-top: var(--row); }
+.hw-art { grid-area: 1 / 1; }
+.hw-art img { width: 100%; }
+.hw-say { grid-area: 1 / 1; z-index: 1; align-self: center; box-sizing: border-box; width: min(100% - 2 * var(--gutter), 1440px); margin-inline: auto; padding-bottom: 5vw; }
+.hw-say > * { max-width: 38%; }
+.hw-say .t-1 span { display: block; }
+.hw-say .t-lede { margin-top: 20px; max-width: min(36%, 24em); }
+.edu .hw-files { list-style: none; padding: 0; margin-inline: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 2.8vw, 48px); margin-top: clamp(12px, 1.6vw, 28px); }
+.hw-files a { display: grid; grid-template-rows: auto 1fr auto; gap: 12px; height: 100%; padding: 20px 0 8px; border-top: 1px solid var(--line); color: var(--text-2); text-decoration: none; }
+.hw-files a:hover { border-top-color: var(--ember); }
+.hw-files b { font: 600 clamp(1.5rem, 2.2vw, 2.25rem)/1.1 var(--font-display); letter-spacing: -0.028em; color: var(--text-1); }
+.hw-get { color: var(--text-1); text-decoration: underline; text-decoration-color: var(--ember); text-underline-offset: 0.2em; }
+
 .hi-ten { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(32px, 5vw, 88px); align-items: start; margin-top: var(--row); }
 .hi-ten dl { margin: 0; }
 .hi-ten dl > div { display: grid; grid-template-columns: 12.5em minmax(0, 1fr); gap: 8px 28px; padding: 22px 0; border-top: 1px solid var(--line); }
@@ -1755,6 +1804,9 @@
 @media (max-width: 900px) {
     .hi-intro, .hi-ch-head, .hf-head, .hi-ten, .hi-lessons-head { grid-template-columns: minmax(0, 1fr); }
     .hi-hands ol, .edu .hi-hands ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hw-art img { aspect-ratio: 1.16; object-fit: cover; object-position: 86% 50%; }
+    .hw-say { grid-area: auto; padding: 8px 0 0; } .hw-say > *, .hw-say .t-lede { max-width: 34em; }
+    .edu .hw-files { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
 }
 @media (max-width: 700px) {
     .hi-view { grid-template-columns: minmax(0, 1fr); grid-template-areas: "pic" "rule" "hand" "prog"; }
@@ -1779,7 +1831,7 @@
 }
 
 @media print {
-    .hi-stage, .hi-first, .hi-tools, .hi-jump, .hi-lessons .more { display: none !important; }
+    .hi-stage, .hi-first, .hi-wall, .hi-tools, .hi-jump, .hi-lessons .more { display: none !important; }
     .hi-intro, .hi-ten { display: block; } .hi-intro > div, .hi-ten dl { margin-top: 3mm; }
     .hi-story { margin-top: 6mm; }
     .hi-ch { display: block; padding-top: 7mm; }

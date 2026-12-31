@@ -1,0 +1,82 @@
+/* The grip lab's own few things. */
+
+.grip-draw { position: relative; flex: 1; min-height: 0; min-width: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.grip-draw:focus-visible { outline-offset: -4px; border-radius: 20px; }
+.grip-draw.grab { cursor: ew-resize; }
+.grip-draw svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; font-family: var(--font); }
+.grip-draw text { font-size: 1em; font-weight: 600; fill: var(--text-2); font-variant-numeric: tabular-nums; }
+.grip-draw .num { font-size: .93em; font-weight: 500; }
+.grip-draw .cold { fill: var(--cold-text); }
+.grip-draw .live { fill: var(--ember-text); }
+.grip-draw .halo { paint-order: stroke; stroke: var(--field); stroke-width: 5px; stroke-linejoin: round; }
+
+.grip-draw .axis { stroke: var(--axis); stroke-width: 1.5; }
+.grip-draw .tick { stroke: var(--axis); stroke-width: 1; }
+.grip-draw .balance { fill: var(--cold); }
+.grip-draw .mean { stroke: var(--cold); stroke-width: 2; stroke-dasharray: 5 5; }
+.grip-draw .mean.full { stroke-dasharray: none; stroke-width: 2.5; }
+.grip-draw .in { fill: var(--ember); }
+.grip-draw .out { fill: none; stroke: var(--text-3); stroke-width: 2; }
+.grip-draw .ring { fill: none; stroke: var(--cold); stroke-width: 2.5; }
+.grip-draw .in.show { animation: grip-in .45s var(--ease) backwards; transform-box: fill-box; transform-origin: center; }
+@keyframes grip-in { from { opacity: 0; transform: scale(.2); } }
+
+.grip-draw .wash { fill: var(--ember); opacity: .13; }
+.grip-draw .edge { stroke: var(--ember); stroke-width: 1.5; opacity: .75; }
+.grip-draw .tag { fill: var(--ember); }
+.grip-draw .tag-text { fill: var(--ember-ink); font-size: 1.07em; font-weight: 700; }
+.grip-draw .zone { fill: var(--ember); opacity: .2; }
+.grip-draw .zone-edge { stroke: var(--ember); stroke-width: 1.5; }
+.grip-draw .from { stroke: var(--text-3); stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+
+.hand-shape { --of: var(--cold); --in: .13; --thick: 2.25px; }
+.hand-shape.plain { --of: var(--text-3); }
+.hand-shape.over { --in: .22; --thick: 3px; }
+.skin, .crease, .wrist, .shell, .parts { vector-effect: non-scaling-stroke; fill: none; stroke: var(--of); stroke-linecap: round; stroke-linejoin: round; }
+.skin { fill: var(--of); fill-opacity: var(--in); stroke-width: var(--thick); }
+.crease { stroke-width: 1.25; opacity: .38; }
+.wrist { stroke-width: 2; }
+.pad-shape { --of: var(--ember); --in: .13; }
+.pad-shape.ghost { --of: var(--text-3); --in: .07; --dash: 5 6; }
+.shell { fill: var(--of); fill-opacity: var(--in); stroke-width: 2.5; stroke-dasharray: var(--dash, none); }
+.parts { stroke-width: 1.75; stroke-dasharray: var(--dash, none); }
+
+.grip-draw .far { stroke: var(--text-3); stroke-width: 2; opacity: .6; }
+.grip-draw .far.on { stroke: var(--ember); opacity: 1; stroke-width: 2.5; }
+.grip-draw .far.held { stroke: var(--cold); opacity: 1; stroke-width: 3; }
+.grip-draw .mad { fill: var(--cold); }
+.grip-draw .size { stroke: var(--ember); stroke-width: 2; }
+
+.grip-real { position: absolute; }
+.grip-real img { display: block; width: 100%; height: 100%; }
+.grip-real .museum-none, .grip-true .museum-none { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 8px; border: 2px dashed var(--text-3); border-radius: 26px; background: var(--card); color: var(--text-2); font-size: 14px; font-weight: 600; line-height: 1.25; text-align: center; }
+
+.grip-rule p { margin: 5px 0 6px; font-size: 14.5px; line-height: 1.4; }
+.grip-rule b { color: var(--ember-text); white-space: nowrap; }
+.grip-sizes { display: grid; gap: 2px; --name: 4.6em; }
+.grip-rule .slider { --name: 3.9em; }
+.grip-typing > .panel:not(:last-child) { display: none; }
+.grip-wrap .choice-row { flex-wrap: wrap; }
+.grip-wrap .choice-row label { flex-basis: 45%; }
+.grip-say p { margin-top: 6px; font-size: 15px; line-height: 1.42; }
+.grip-say .grip-sum { font-size: 19px; font-weight: 600; color: var(--cold-text); font-variant-numeric: tabular-nums; }
+.grip-say .quiet { font-size: 14px; }
+.grip-sources { margin-top: 6px; font-size: 14.5px; }
+.grip-sources th:first-child { text-align: left; font-weight: 600; color: var(--text-1); }
+.grip-sources thead th { font-size: 13px; color: var(--text-2); }
+
+@media (max-width: 779px) { .stage .grip-draw { flex: none; height: 440px; } }
+
+.grip-paper { display: none; }
+@media print {
+    @page { margin: 12mm; }
+    body.grip-print > *:not(.grip-paper) { display: none !important; }
+    body.grip-print .grip-paper { display: block; color: #000; }
+    .grip-paper section { break-after: page; break-inside: avoid; }
+    .grip-paper section:last-child { break-after: auto; }
+    .grip-paper h1 { font-size: 20pt; }
+    .grip-paper p { margin: 2mm 0; font-size: 12pt; }
+    .grip-true { margin: 8mm auto 10mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .grip-true img { display: block; width: 100%; height: 100%; max-width: none; }
+    .grip-check { width: 100mm; height: 5mm; border: solid #000; border-width: 0 .4mm .4mm; }
+}

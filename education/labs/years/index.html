@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Years lab | PadForge Education</title>
+<meta name="description" content="Fifty years of controllers as dots on a graph. Lay a line through them, and see who turns it. A free lab in the browser. Works with a game controller or without one.">
+<link rel="canonical" href="https://padforge.org/education/labs/years/">
+<meta property="og:title" content="Years lab">
+<meta property="og:description" content="Fifty years of controllers as dots on a graph. Lay a line through them, and see who turns it.">
+<meta property="og:url" content="https://padforge.org/education/labs/years/">
+<meta property="og:image" content="https://padforge.org/education/img/social.jpg">
+<meta name="theme-color" content="#0a0e15">
+<link rel="icon" type="image/png" href="/assets/icon-64.png">
+<link rel="stylesheet" href="../lib/lab.css">
+<link rel="stylesheet" href="years.css">
+<script type="module" src="lab.js"></script>
+</head>
+<body>
+<a class="skip" href="#bench">Skip to the lab</a>
+<header class="bar"><a class="home" href="/education/" aria-label="PadForge Education"><img src="/assets/icon-64.png" alt="" width="28" height="28"><span>PadForge Education</span></a><h1>Years lab</h1><div id="source"></div><div id="tools"></div></header>
+<noscript><p style="padding:20px">This lab is a program that runs in your browser. Turn on JavaScript for padforge.org to use it.</p></noscript>
+<main class="bench" id="bench">
+<section class="stage" id="stage" aria-label="The graph"></section>
+<section class="hand" id="hand" aria-label="The line and the settings"></section>
+<section class="notes" id="notes" aria-label="Steps and the table of controllers"></section>
+</main>
+<div class="about" role="region" aria-label="About this lab"><section><h2>Lessons with this lab</h2><ul class="lessons"><li><a href="/education/lessons/more-to-press/">More to Press Every Year<span>H08, Grades 8 to 9, statistics and math</span></a></li></ul></section><section><h2>What you are looking at</h2>
+<p>Each dot is a controller. Left to right is the year it was first sold, and for the NES the year it came to New York. The height is the number of things a hand can press or move on it.</p>
+<p>We chose these controllers, because students know them or because they matter in the story. They are no random sample, so a line through them describes this table and not all controllers.</p></section><section><h2>How we count</h2>
+<p>Each separate part that a hand can work is 1. A button, a key, a trigger or a knob is 1. A cross is 1, however many ways it tips, and so is a stick. If a stick or a touch surface can also be pressed, the press is 1 more. The button in the middle counts.</p>
+<p>Motion sensors, cameras, microphones, and buttons for power or pairing are left out. Tap a dot, and the lab lists what was counted on that controller. You can change two parts of the rule.</p></section><section><h2>Where the years come from</h2>
+<p>Sony gives the years of the PlayStation, the DualShock, the DualShock 4, the DualSense and the Access controller. Nintendo gives those of the Nintendo 64 and the Wii Remote, and Microsoft that of the pad of October 2026.</p>
+<p>The year of the NES comes from the Video Game History Foundation, those of the Vectrex and the Genesis from the Digital Game Museum, and that of the Xbox 360 from the Computer History Museum. The magazine Game Developer gives the one of the Intellivision, and the writer David Craddock the one of the first Xbox. For the Super NES, the Dreamcast, the Steam Controller and the three of Atari we used Wikipedia.</p></section><section><h2>Two lines</h2>
+<p>By eye, you judge a line by its misses. A miss is how far a dot is above or below the line, and the lab shows the average of all of them.</p>
+<p>The best line is the one of least squares. It squares each miss first and makes the sum of the squares as small as it can. A dot twice as far off counts four times as much, so far dots pull this line harder. That is why your own line can be closer on average.</p>
+<p>The number r goes from −1 to 1. Near 1 the dots lie close to a line that rises. Near 0 no line helps much.</p></section><section><h2>Keys</h2>
+<p>Tab goes from part to part. On an end of the line, the up and down arrows move it by 0.5, and with <kbd>Shift</kbd> by 0.1. <kbd>Enter</kbd> on a controller shows its numbers. Under Best line, <kbd>Delete</kbd> takes it out, and <kbd>Enter</kbd> puts it back.</p>
+<p>A real controller works too. Under Count, a press marks the same part. Under By eye, the two sticks lift the two ends of the line. Under Best line, left and right on the cross change the year.</p></section></div>
+<footer class="foot"><p>No account, no name, no cookies, no ads and no analytics. What you measure stays in this page. Our web host, GitHub, logs IP addresses for security.</p><p>Free to use, copy and change in class under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Controller models by hado and 3doverstock, and by <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a> and <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve</a> under the same license, changed by us. Most of the older ones are our own. Names of controllers belong to their makers.</p></footer>
+</body>
+</html>

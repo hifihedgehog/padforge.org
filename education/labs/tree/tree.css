@@ -1,0 +1,117 @@
+/* What the tree lab has beyond lab.css: the tree with its controllers, the boxes of a row, the card of a controller, the
+   list of traits and the class's table. Ember is what came or is chosen, cold is what went. Each also has its sign. */
+
+.tree { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
+.tree svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tree .br { fill: none; stroke: var(--axis); stroke-width: 3; stroke-linecap: round; }
+.tree .br.dash { stroke-dasharray: 2 7; }
+.tree .br.lit { stroke: var(--ember); stroke-width: 6; }
+.tree .tip { fill: none; stroke: var(--line); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.1 7; }
+.tree .tip.lit { stroke: var(--ember); }
+.tree .nd { fill: var(--field); stroke: var(--axis); stroke-width: 3; }
+.tree .nd.lit { stroke: var(--ember); }
+.tree .end { fill: var(--axis); }
+.tree .end.lit { fill: var(--ember); stroke: var(--field); stroke-width: 2; r: 8px; }
+.tree .year { stroke: var(--line-soft); stroke-width: 1.5; }
+.tree .yearname { fill: var(--text-2); font: 600 13px var(--font); text-anchor: middle; }
+.tk circle { stroke-width: 2.5; }
+.tk text { font-family: var(--font); font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: var(--field); stroke-width: 4px; stroke-linejoin: round; }
+.tk.came circle { fill: var(--ember); stroke: var(--ember); } .tk.came text { fill: var(--ember-text); }
+.tk.went circle { fill: var(--field); stroke: var(--cold); } .tk.went text { fill: var(--cold-text); }
+.tk.off { opacity: .28; }
+
+.leaf, .place, .node, .box { position: absolute; min-height: 0; padding: 0; }
+.leaf { display: flex; align-items: center; gap: 10px; border-radius: 12px; background: none; text-align: left; font-weight: 400; transition: top .3s var(--ease), background-color .15s, opacity .15s; }
+.leaf:hover { background: var(--raised); }
+.leaf[aria-pressed="true"]:not(.tick) { background: var(--ember-wash); color: var(--text-1); box-shadow: inset 0 0 0 2px var(--ember); }
+.leaf-pic { flex: none; display: block; pointer-events: none; }
+.leaf-pic img, .leaf-pic .museum-none { width: 100%; height: 100%; object-fit: contain; display: block; }
+.museum-none { border: 1.5px dashed var(--text-3); border-radius: 12px; }
+.leaf-pic .museum-none { font-size: 0; border-radius: 9px; }
+.leaf-text { min-width: 0; line-height: 1.2; }
+.leaf-text b { display: block; font-size: 15px; font-weight: 600; color: var(--text-1); }
+.leaf-text small { display: block; font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.leaf.off { opacity: .42; }
+.leaf.unlit { opacity: .4; }
+.small .leaf { gap: 6px; } .small .leaf-text b { font-size: 13px; line-height: 1.1; } .small .leaf-text small { font-size: 12px; }
+.four .leaf-text b { font-size: 17px; } .four .leaf-text small { font-size: 14px; }
+.four .small .leaf { flex-direction: column; justify-content: center; gap: 1px; text-align: center; } .four .small .leaf-text b { font-size: 13px; } .four .small .leaf-text small { font-size: 12px; }
+
+.ghost { position: absolute; z-index: 9; width: 74px !important; height: 56px !important; transform: translate(-50%, -50%); pointer-events: none; }
+.place { display: grid; place-items: center; border-radius: 999px; background: none; font-size: 14px; font-variant-numeric: tabular-nums; }
+.place::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--field); box-shadow: 0 0 0 3px var(--ember); }
+.place:hover, .place:focus-visible { background: none; } .place:hover::before, .place:focus-visible::before { background: var(--ember); }
+.place.ask { background: var(--ember); color: var(--ember-ink); font-weight: 700; box-shadow: 0 0 0 3px var(--field); } .place.ask::before { display: none; } .place.ask:hover { background: var(--ember-lift); }
+.node { border-radius: 50%; background: none; } .node:hover { background: var(--ember-wash); box-shadow: 0 0 0 2px var(--ember); }
+
+.head { position: absolute; top: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; font-size: 12.5px; line-height: 1.16; color: var(--text-2); pointer-events: none; }
+.head b { font-size: 15px; color: var(--text-1); }
+.small .head span, .legend { display: none; }
+.box { border-radius: 12px; background: none; box-shadow: inset 0 0 0 2px var(--line-soft); }
+.box.later { opacity: .45; }
+.box.open { background: var(--raised); box-shadow: inset 0 0 0 2px var(--text-3); opacity: 1; } .box.open:hover { background: var(--lift); }
+.box:disabled { opacity: 1; } .box.later:disabled { opacity: .4; }
+.box::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2.5px; border-radius: 2px; background: var(--text-3); transform: translate(-50%, -50%); }
+.box.open::after, .box.later::after { opacity: 0; }
+.box.on, .box[aria-pressed="true"]:not(.tick) { background: var(--ember-wash); box-shadow: inset 0 0 0 2px var(--ember); }
+.box.open.on, .box.open[aria-pressed="true"]:not(.tick) { background: var(--ember); }
+.box.on::after { opacity: 1; width: 20px; height: 11px; border: solid var(--ember-text); border-width: 0 0 4px 4px; border-radius: 1px; background: none; transform: translate(-50%, -72%) rotate(-45deg); }
+.box.open.on::after { border-color: var(--ember-ink); }
+.box.look, .trait-box.look { box-shadow: inset 0 0 0 3px var(--cold), 0 0 0 3px var(--field), 0 0 0 5px var(--cold); }
+
+/* ---- the controller that is looked at ---- */
+
+.see { display: grid; gap: 6px; padding: 12px 14px; border-radius: 18px; background: var(--card); box-shadow: var(--shade); }
+.see-pics { display: grid; gap: 6px; }
+.see-pics > * { width: 100%; height: 148px; object-fit: contain; display: block; }
+.see-pics .museum-none { display: grid; place-items: center; padding: 0 16px; text-align: center; color: var(--text-2); font-size: 14px; }
+.see h2 { font-size: 17px; }
+.stage > .see { margin: 10px 10px 0; grid-template-columns: 1fr; }
+.stage > .see .see-pics { grid-template-columns: 1fr 1fr; } .stage > .see .see-pics > * { height: 104px; }
+
+/* ---- one row of the table ---- */
+
+.desk { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 10px; padding: 12px 16px 14px; }
+.desk .see-pics { grid-template-columns: 1fr 1fr; min-height: 0; gap: 18px; } .desk .see-pics > * { height: 100%; min-height: 0; }
+.desk p { font-size: 15.5px; line-height: 1.42; } .desk p b { color: var(--text-1); }
+.trait-boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.trait-box { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 4px 10px; border-radius: 12px; background: var(--raised); text-align: left; font-size: 14.5px; line-height: 1.2; }
+.trait-box i { flex: none; position: relative; width: 22px; height: 22px; border-radius: 7px; box-shadow: inset 0 0 0 2px var(--text-3); }
+.trait-box[aria-pressed="true"]:not(.tick) { background: var(--ember-wash); color: var(--text-1); box-shadow: inset 0 0 0 2px var(--ember); } .trait-box[aria-pressed="true"] i { background: var(--ember); box-shadow: none; }
+.trait-box[aria-pressed="true"] i::after { content: ""; position: absolute; left: 5px; top: 6px; width: 12px; height: 7px; border: solid var(--ember-ink); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+.trait-box[aria-pressed="true"].look:not(.tick) { box-shadow: inset 0 0 0 3px var(--cold), 0 0 0 3px var(--field), 0 0 0 5px var(--cold); }
+.trait-box b { flex: none; min-width: 1.2em; }
+
+.mine { display: grid; gap: 6px; margin-top: 10px; }
+.mine button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 4px 14px 4px 8px; border-radius: 14px; text-align: left; }
+.mine button[aria-pressed="true"]:not(.tick) { background: var(--ember-wash); color: var(--text-1); box-shadow: inset 0 0 0 2px var(--ember); }
+.mine .leaf-pic { width: 66px; height: 48px; } .mine small { display: block; font-weight: 400; font-size: 13px; color: var(--text-2); }
+.mine .ok { margin-left: auto; color: var(--good); font-size: 14px; }
+
+/* ---- the class's table: 1 is yes, 0 is no ---- */
+
+.class-table table { table-layout: fixed; } .class-table th:first-child { width: 29%; } .class-table th:not(:first-child) { font-size: 11.5px !important; }
+.class-table th, .class-table td { padding: 1px 0 !important; text-align: center !important; font-size: 13px; line-height: 1.25; }
+.class-table th:first-child, .class-table td:first-child { text-align: left !important; font-size: 13px; white-space: nowrap; color: var(--text-1); }
+.class-table td.no { color: var(--text-3); } .class-table td.yes { color: var(--ember-text); font-weight: 700; } .class-table td.wait { color: var(--line); }
+
+/* ---- the list of traits ---- */
+
+.trait-list { padding: 8px; }
+.trait-list button { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 4px; width: 100%; min-height: 24px; padding: 1px 9px 1px 6px; border-radius: 9px; background: none; text-align: left; font-size: 14px; font-weight: 500; line-height: 1.2; }
+.trait-list button:hover { background: var(--raised); }
+.trait-list button[aria-pressed="true"]:not(.tick) { background: var(--ember); color: var(--ember-ink); font-weight: 600; }
+.trait-list b { text-align: right; padding-right: 6px; font-variant-numeric: tabular-nums; } .trait-list span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-2); }
+.trait-list button[aria-pressed="true"] span:last-child { color: inherit; }
+.which .choice-row span { padding-inline: 5px; font-size: 13.5px; } .panel .row { margin-top: 8px; }
+.word button { flex: none; } .word > span { flex: 1 1 14em; }
+
+@media (max-width: 1179px) { .see-pics > * { height: 130px; } }
+@media (max-width: 779px) {
+    .stage .tree { flex: none; height: var(--tall, 420px); } .legend { display: block; padding: 10px 14px 0; font-size: 14px; line-height: 1.35; color: var(--text-2); }
+    .desk { grid-template-rows: 150px auto auto; } .trait-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .trait-box { min-height: 48px; font-size: 14px; }
+    .trait-list button { min-height: 34px; font-size: 15px; } .leaf { border-radius: 9px; }
+}
+@media (min-width: 1700px) { .see-pics > * { height: 230px; } .leaf-text b { font-size: 19px; } .leaf-text small { font-size: 15.5px; } .four .leaf-text b { font-size: 22px; } .four .leaf-text small { font-size: 17px; } .head { font-size: 15px; } .head b { font-size: 18px; } .trait-list button { min-height: 32px; font-size: 16.5px; } .class-table th, .class-table td { font-size: 15.5px; line-height: 1.5; } .trait-box { min-height: 58px; font-size: 18px; } .desk p { font-size: 18px; } .mine button { min-height: 84px; font-size: 18px; } .mine .leaf-pic { width: 96px; height: 70px; } }
+@media (min-width: 1180px) and (max-height: 700px) { .leaf-text { line-height: 1.1; } .leaf-text b { font-size: 14px; } .leaf-text small { font-size: 12px; } }
+@media (forced-colors: active) { .box.on, .trait-box[aria-pressed="true"], .leaf[aria-pressed="true"], .trait-list button[aria-pressed="true"] { outline: 3px solid Highlight; } .tree .br.lit { stroke: Highlight; } }

@@ -32,6 +32,7 @@
 <url><loc>https://padforge.org/education/labs/drift/</loc></url>
 <url><loc>https://padforge.org/education/labs/filter/</loc></url>
 <url><loc>https://padforge.org/education/labs/fly/</loc></url>
+<url><loc>https://padforge.org/education/labs/grip/</loc></url>
 <url><loc>https://padforge.org/education/labs/hello/</loc></url>
 <url><loc>https://padforge.org/education/labs/</loc></url>
 <url><loc>https://padforge.org/education/labs/late/</loc></url>
@@ -55,11 +56,13 @@
 <url><loc>https://padforge.org/education/labs/stick/</loc></url>
 <url><loc>https://padforge.org/education/labs/target/</loc></url>
 <url><loc>https://padforge.org/education/labs/tilt/</loc></url>
+<url><loc>https://padforge.org/education/labs/tree/</loc></url>
 <url><loc>https://padforge.org/education/labs/tune/</loc></url>
 <url><loc>https://padforge.org/education/labs/turn/</loc></url>
 <url><loc>https://padforge.org/education/labs/volts/</loc></url>
 <url><loc>https://padforge.org/education/labs/wire/</loc></url>
 <url><loc>https://padforge.org/education/labs/wobble/</loc></url>
+<url><loc>https://padforge.org/education/labs/years/</loc></url>
 <url><loc>https://padforge.org/education/lessons/a-museum-of-play/</loc></url>
 <url><loc>https://padforge.org/education/lessons/a-sound-you-can-see/</loc></url>
 <url><loc>https://padforge.org/education/lessons/a-standard-nobody-voted-for/</loc></url>
@@ -69,6 +72,7 @@
 <url><loc>https://padforge.org/education/lessons/adding-up-a-turn/</loc></url>
 <url><loc>https://padforge.org/education/lessons/arcade-night/</loc></url>
 <url><loc>https://padforge.org/education/lessons/bend-the-curve/</loc></url>
+<url><loc>https://padforge.org/education/lessons/big-hands-small-hands/</loc></url>
 <url><loc>https://padforge.org/education/lessons/built-for-whom/</loc></url>
 <url><loc>https://padforge.org/education/lessons/caught-in-between/</loc></url>
 <url><loc>https://padforge.org/education/lessons/controller-test-lab/</loc></url>
@@ -86,10 +90,12 @@
 <url><loc>https://padforge.org/education/lessons/from-volts-to-numbers/</loc></url>
 <url><loc>https://padforge.org/education/lessons/full-tilt/</loc></url>
 <url><loc>https://padforge.org/education/lessons/how-fast-are-you/</loc></url>
+<url><loc>https://padforge.org/education/lessons/how-your-controller-got-its-shape/</loc></url>
 <url><loc>https://padforge.org/education/lessons/</loc></url>
 <url><loc>https://padforge.org/education/lessons/invent-a-code/</loc></url>
 <url><loc>https://padforge.org/education/lessons/left-out-let-in/</loc></url>
 <url><loc>https://padforge.org/education/lessons/mixing-light/</loc></url>
+<url><loc>https://padforge.org/education/lessons/more-to-press/</loc></url>
 <url><loc>https://padforge.org/education/lessons/name-address-port/</loc></url>
 <url><loc>https://padforge.org/education/lessons/none-out-of-seventeen/</loc></url>
 <url><loc>https://padforge.org/education/lessons/not-as-root/</loc></url>
@@ -108,6 +114,7 @@
 <url><loc>https://padforge.org/education/lessons/the-card-decides/</loc></url>
 <url><loc>https://padforge.org/education/lessons/the-controller-they-asked-for/</loc></url>
 <url><loc>https://padforge.org/education/lessons/the-cross/</loc></url>
+<url><loc>https://padforge.org/education/lessons/the-family-tree/</loc></url>
 <url><loc>https://padforge.org/education/lessons/the-game-in-the-gym/</loc></url>
 <url><loc>https://padforge.org/education/lessons/the-next-one/</loc></url>
 <url><loc>https://padforge.org/education/lessons/the-shake-case/</loc></url>

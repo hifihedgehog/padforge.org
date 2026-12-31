@@ -1,0 +1,86 @@
+/* What the years lab has beyond lab.css. A dot is a token with a controller on it, on a middle gray that shows white and black plastic. */
+
+.years-word { min-height: 68px; flex-wrap: nowrap; }
+.years-word p { margin: 0; }
+.years-word .quiet { font-size: 14.5px; line-height: 1.35; }
+.years-word > div:last-child:empty { display: none; }
+.years-word button { white-space: nowrap; }
+.years-field { position: relative; flex: 1; min-width: 0; min-height: 0; }
+.stage .years-field .chart { position: absolute; inset: 8px 10px 6px; height: auto; }
+.years-over { position: absolute; inset: 8px 10px 6px; pointer-events: none; }
+.years-grab { cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+
+.years-dot { position: absolute; width: var(--dot); height: var(--dot); min-height: 0; padding: 0; transform: translate(-50%, -50%); border-radius: 50%; background: #6b7c96; box-shadow: 0 0 0 2px var(--field); pointer-events: auto; display: grid; grid-template: 100% / 100%; place-items: center; transition: transform .16s var(--ease), background-color .15s; }
+.years-dot:hover { background: #8595ad; z-index: 4; }
+.years-dot img { width: 88%; max-height: 80%; height: auto; object-fit: contain; pointer-events: none; }
+.years-dot.plain::before { content: ""; width: 34%; height: 34%; border-radius: 50%; background: #eef2f7; }
+.years-name { position: absolute; top: calc(100% + 1px); left: 50%; transform: translateX(-50%); padding: 0 5px; border-radius: 6px; background: var(--field); color: var(--text-1); font-size: 12.5px; font-weight: 600; line-height: 1.35; white-space: nowrap; pointer-events: none; }
+[data-side="up"] .years-name { top: auto; bottom: calc(100% + 1px); }
+[data-side="right"] .years-name { top: 50%; left: calc(100% + 1px); transform: translateY(-50%); }
+[data-side="left"] .years-name { top: 50%; left: auto; right: calc(100% + 1px); transform: translateY(-50%); }
+.years-dot:not(.plain) .years-name { visibility: hidden; }
+.years-dot:is(:hover, :focus-visible, .picked, .test) .years-name { visibility: visible; }
+.years-dot.picked { z-index: 5; transform: translate(-50%, -50%) scale(1.75); box-shadow: 0 0 0 1.5px var(--field), 0 0 0 3.5px var(--ember); }
+.years-dot.picked .years-name { font-size: 8.5px; }
+.years-dot.out { background: transparent; box-shadow: inset 0 0 0 2px var(--text-3); opacity: .5; }
+.years-dot.out::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(45deg, transparent calc(50% - 1px), var(--text-3) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)); }
+.years-dot.test { z-index: 3; border-radius: 30%; box-shadow: 0 0 0 2px var(--field), 0 0 0 4.5px var(--ember); }
+.years-dot:focus-visible { z-index: 6; outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.years-end { position: absolute; z-index: 7; width: 38px; height: 38px; min-height: 0; padding: 0; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, var(--ember) 0 6px, transparent 6.5px); box-shadow: inset 0 0 0 4px var(--ember), 0 0 0 2px var(--field); pointer-events: auto; cursor: ns-resize; touch-action: none; }
+.years-end:hover, .years-end:active { background: radial-gradient(circle, var(--ember) 0 9px, var(--ember-wash) 9.5px); }
+.years-end span { position: absolute; top: 50%; right: calc(100% + 4px); transform: translateY(-50%); padding: 1px 8px; border-radius: 8px; background: var(--ember); color: var(--ember-ink); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.years-end.right span { right: auto; left: calc(100% + 4px); }
+
+.years-panel { display: grid; gap: 4px; }
+.years-panel .choice { margin-bottom: 4px; }
+.years-panel .slider.slim { --name: 5.4em; }
+.years-panel > button { margin-top: 6px; }
+.years-two { margin-bottom: 8px; }
+.years-two :is(th, td) { padding: 4px 6px; }
+.years-two tbody th { padding-left: 0; text-align: left; font-weight: 500; color: var(--text-sub); }
+.years-two thead th { font-size: 13px; color: var(--text-2); }
+.years-two thead th:first-child { padding-left: 0; text-align: left; }
+.years-two td { font-weight: 600; color: var(--cold-text); }
+.years-two td:last-child { color: var(--ember-text); }
+.years-rows :is(th, td):first-child { text-align: left; padding-left: 0; }
+.years-rows td:first-child { font-weight: 600; }
+.years-rows .readings-bar button:nth-child(2) { white-space: nowrap; }
+.years-add { flex-wrap: nowrap; margin-top: 10px; gap: 6px; }
+.years-add input { width: 100%; }
+.years-add label { flex: 1 1 60px; min-width: 0; }
+.years-add label:first-of-type { flex: 2 1 90px; }
+.years-add input.years-text { text-align: left; }
+.years-add ::placeholder { color: var(--text-3); font-weight: 400; opacity: 1; }
+.years-fold { margin-top: 10px; font-size: 14px; }
+.years-fold summary { cursor: pointer; font-weight: 600; color: var(--text-sub); }
+.years-fold summary:hover { color: var(--text-1); }
+.years-fold summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.years-back { align-self: flex-start; margin-top: 8px; }
+
+/* Count: a picture with places to tap. */
+.years-big { flex: 1; min-height: 0; display: grid; place-items: center; padding: 18px 22px; container-type: size; }
+.years-pad { position: relative; aspect-ratio: var(--wide); width: min(100cqw, 100cqh * var(--wide)); }
+.years-pad img { display: block; width: 100%; height: auto; }
+.years-spot { position: absolute; aspect-ratio: 1; min-width: 26px; min-height: 26px; padding: 0; transform: translate(-50%, -50%); border-radius: 50%; background: transparent; }
+.years-spot.flat { aspect-ratio: auto; border-radius: 999px; }
+.years-spot:hover { background: rgba(124, 199, 234, .28); box-shadow: 0 0 0 3px #1e6e9f; }
+.years-pad .years-spot[aria-pressed="true"] { background: rgba(255, 107, 44, .3); box-shadow: 0 0 0 2px #160a03, 0 0 0 5px #ff6b2c, 0 0 0 6.5px #160a03; }
+.years-spot span { position: absolute; top: -11px; right: -11px; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 12px; background: #ff6b2c; color: #160a03; box-shadow: 0 0 0 1.5px #160a03; font-size: 14px; font-weight: 700; line-height: 24px; text-align: center; }
+.years-spot.missing, .years-chip.missing { outline: 3px dashed var(--ember); outline-offset: 2px; }
+.years-spot:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.years-hidden { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; padding: 0 16px 16px; }
+.years-hidden:empty { display: none; }
+.years-hidden p { flex: 1 0 100%; text-align: center; }
+.years-chip { min-height: 34px; padding: 0 13px; font-size: 14px; }
+
+@media (max-width: 779px) {
+    .stage .years-field { flex: none; height: 420px; }
+    .stage .years-field .chart, .years-over { inset: 6px 4px 4px 2px; }
+    .years-word { min-height: 84px; }
+    .years-name { font-size: 11px; }
+    .years-big { flex: none; height: 300px; padding: 14px; }
+    .years-end { width: 34px; height: 34px; }
+    .years-end span, .years-end.right span { top: auto; right: auto; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); }
+}
+@media (forced-colors: active) { .years-dot, .years-end, .years-spot { border: 1px solid ButtonText; } .years-dot.picked, .years-dot.test, .years-spot[aria-pressed="true"] { outline: 3px solid Highlight; } }
