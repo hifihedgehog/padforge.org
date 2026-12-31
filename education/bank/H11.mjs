@@ -42,7 +42,7 @@ const word = v => WHERE.find(w => dot(w[1], v) === 1)[0];
 // Turns around a thing's own lines end where the same turns end around the lines of the room in the other order.
 const RING = { pitch: ["away", "up", "toward you", "down"], yaw: ["away", "right", "toward you", "left"], roll: ["up", "right", "down", "left"] };
 const ring = (w, [way, d]) => { const o = RING[way], i = o.indexOf(w); return i < 0 ? w : o[(i + d + 4) % 4]; };
-const nose = list => list.toReversed().reduce(ring, "away");
+const nose = list => [...list].reverse().reduce(ring, "away");
 
 const ACCEPT = { right: ["to the right", "the right"], left: ["to the left", "the left"], up: ["upward", "straight up"], down: ["downward", "straight down"], "toward you": ["toward me", "to me", "you", "me", "toward"], away: ["away from you", "away from me", "forward"] };
 const HOLD = [

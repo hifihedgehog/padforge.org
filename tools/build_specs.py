@@ -271,8 +271,10 @@ LOST = """<!DOCTYPE html>
 <link rel="stylesheet" href="/assets/site.css?v=7">
 <style>
 /* The two halves of the home page, apart. */
-.lost { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: max(560px, calc(100svh - var(--sh-h))); padding-bottom: clamp(36px, 6svh, 64px); overflow: clip; }
-.lost-art { position: absolute; left: 50%%; top: 42%%; width: min(118vw, 128svh, 1500px); aspect-ratio: 16 / 9; transform: translate(-50%%, -56%%); }
+.lost { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: max(560px, calc(100 * var(--svh) - var(--sh-h))); padding-bottom: clamp(36px, calc(6 * var(--svh)), 64px); overflow: hidden; overflow: clip; }
+.lost { --svh: 1vh; }
+@supports (height: 1svh) { .lost { --svh: 1svh; } }
+.lost-art { position: absolute; left: 50%%; top: 42%%; width: min(118vw, calc(128 * var(--svh)), 1500px); aspect-ratio: 16 / 9; transform: translate(-50%%, -56%%); }
 .lost-art img { position: absolute; inset: 0; width: 100%%; height: 100%%; object-fit: cover; }
 .lost-art img:first-child { clip-path: inset(0 50%% 0 0); transform: translateX(-8%%) rotate(-5deg); }
 .lost-art img:last-child { clip-path: inset(0 0 0 50%%); transform: translateX(8%%) rotate(5deg); }

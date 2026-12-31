@@ -28,7 +28,7 @@ const wrong = (right, tries) => { const o = [], met = [right.join()]; for (const
 const moved = (l, d) => { const p = l.map(n => NAMES.indexOf(n) + d); return p.every(i => i >= 0 && i < 8) ? p.map(i => NAMES[i]) : null; };
 const turned = l => NAMES.filter((_, i) => l.includes(NAMES[7 - i]));
 /** The same buttons with one of them changed for a neighbor, in every way there is. */
-const swapped = l => l.toReversed().flatMap(k => [1, -1].map(d => NAMES[NAMES.indexOf(k) + d]).filter(n => n && !l.includes(n)).map(n => NAMES.filter(m => m === n || l.includes(m) && m !== k)));
+const swapped = l => [...l].reverse().flatMap(k => [1, -1].map(d => NAMES[NAMES.indexOf(k) + d]).filter(n => n && !l.includes(n)).map(n => NAMES.filter(m => m === n || l.includes(m) && m !== k)));
 
 export default {
   lesson: "H12",

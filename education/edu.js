@@ -1,5 +1,6 @@
 /* PadForge Education: the script of the hub, the lists and the pages for teachers and families. Every page reads
    without it. Nothing is stored and nothing is sent. */
+import "./labs/lib/older.js";     // first: what a browser of 2022 lacks
 
 const $ = id => document.getElementById(id), all = (q, p = document) => [...p.querySelectorAll(q)];
 const moves = !matchMedia("(prefers-reduced-motion: reduce)").matches;

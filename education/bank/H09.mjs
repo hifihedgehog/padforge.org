@@ -153,7 +153,7 @@ export default {
       make(r) {
         const far = r.pick([[1, 2, 3, 4], [2, 3, 4, 5], [1, 2, 4, 5], [1.5, 2, 3, 4], [1, 2, 3, 5]]), odd = r.int(0, 3), N = r.int(420, 900), zoom = r.int(121, 128) / 100;
         const p = far.map((d, i) => round(N / d * (1 + r.int(-7, 7) / 1000) * (i === odd ? zoom : 1))), all = far.map((d, i) => round(d * p[i])), rest = all.filter((_, i) => i !== odd);
-        const mid = all.toSorted((a, b) => a - b), off = all.map(a => abs(a - (mid[1] + mid[2]) / 2));
+        const mid = [...all].sort((a, b) => a - b), off = all.map(a => abs(a - (mid[1] + mid[2]) / 2));
         return {
           ask: "One phone took four photos of the same two dots. For one photo somebody used the zoom. From how far away was that photo taken?",
           given: [["Distance in meters", ...far.map(d => text(d, Number.isInteger(d) ? 0 : 1))], ["Points between the dots", ...p.map(v => r.n(v))]],

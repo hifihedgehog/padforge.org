@@ -1855,7 +1855,7 @@
 
 .fr-top { position: relative; display: grid; align-items: center; min-height: min(calc(100svh - var(--sh-h)), 52vw, 1080px); overflow: clip; }
 .fr-art { position: absolute; right: var(--right, 0); top: 50%; width: var(--art, 100vw); transform: translateY(-50%); }
-.fr-art img { display: block; width: 100%; height: auto; mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent) intersect, linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+.fr-art img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 91%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent) intersect, linear-gradient(transparent, #000 9%, #000 91%, transparent); }
 .fr-top > .wrap { position: relative; }
 .fr-say { max-width: min(47%, 42rem); padding-block: 52px; }
 .fr-top .t-hero { font-size: clamp(2.625rem, var(--t, 4.7vw), 6.5rem); line-height: 1; }
@@ -2509,7 +2509,7 @@
 
 .mu-light { margin-top: var(--row); overflow: clip; }
 .mu-light > .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 clamp(24px, 3vw, 56px); align-items: center; }
-.mu-stage { position: relative; margin-left: calc(-1 * clamp(110px, 13vw, 220px)); mix-blend-mode: screen; isolation: isolate; mask: linear-gradient(transparent, #000 8%, #000 92%, transparent) intersect, linear-gradient(90deg, transparent 5%, #000 15%, #000 85%, transparent 95%); }
+.mu-stage { position: relative; margin-left: calc(-1 * clamp(110px, 13vw, 220px)); mix-blend-mode: screen; isolation: isolate; -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 92%, transparent), linear-gradient(90deg, transparent 5%, #000 15%, #000 85%, transparent 95%); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 8%, #000 92%, transparent) intersect, linear-gradient(90deg, transparent 5%, #000 15%, #000 85%, transparent 95%); }
 .mu-stage img { display: block; width: 100%; height: auto; }
 .mu-stage::after { content: ""; position: absolute; inset: 0; background: rgb(var(--lamps, 255 255 255)); mix-blend-mode: multiply; }
 .mu-desk { min-width: 0; }
@@ -2731,7 +2731,7 @@
     .sp-plans .t-lede { break-inside: avoid; break-after: avoid; }
     .fr-top, .fr-note, .fr-note.right { display: block; min-height: 0; }
     .fr-art { position: static; display: block; width: 110mm; margin: 0 0 6mm; transform: none; }
-    .fr-art img { mask: none; }
+    .fr-art img { mask: none; -webkit-mask: none; }
     .fr-say { max-width: none; padding: 0; }
     .fr-others, .edu .fr-note .actions, .edu .fr-say .actions { display: none !important; }
     .edu .el-line { grid-template-columns: minmax(0, 1fr); gap: 4mm; }
@@ -2824,7 +2824,7 @@
     .mu-ls a, .mu-desk .mu-ls a, .mu-catch .mu-ls a { grid-template-columns: 24mm minmax(0, 1fr); gap: 4mm; }
     .mu-ls b { font-size: 12pt; } .mu-ls i { font-size: 9.5pt; margin-top: 0; } .mu-ls p { margin-top: 1mm; } .mu-ls li, .mu-share li { break-inside: avoid; }
     .mu-light > .wrap { grid-template-columns: 74mm minmax(0, 1fr); gap: 8mm; break-inside: avoid; }
-    .mu-stage { width: auto; margin: 0; mix-blend-mode: normal; isolation: auto; mask: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .mu-stage { width: auto; margin: 0; mix-blend-mode: normal; isolation: auto; mask: none; -webkit-mask: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .mu-stage::after { display: none; }
     .mu-said { min-height: 0; margin-top: 3mm; }
     .mu-body { grid-template-columns: minmax(0, 1fr) 46mm; gap: 8mm; break-inside: avoid; }
