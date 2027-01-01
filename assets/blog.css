@@ -1,0 +1,89 @@
+/* =====================================================================
+   The blog: a post, and the list of the posts. Loaded after shell.css
+   (colors, header, footer) and site.css (type, buttons, the enlarged
+   picture). Every class of its own starts with bl-.
+   ===================================================================== */
+
+.bl main { padding-bottom: clamp(72px, 8vw, 120px); }
+.bl-by { display: flex; flex-wrap: wrap; gap: 2px 20px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.bl-by time { font-weight: 600; color: var(--text-1); }
+
+/* ── A post: a column to read, and pictures wider than the column ──── */
+
+.bl-post {
+    display: grid;
+    grid-template-columns:
+        [page-start] minmax(var(--gutter), 1fr)
+        [wide-start] minmax(0, 13rem)
+        [text-start] min(100% - 2 * var(--gutter), 44rem)
+        [text-end] minmax(0, 13rem)
+        [wide-end] minmax(var(--gutter), 1fr) [page-end];
+    font-size: clamp(1.125rem, 0.45vw + 1rem, 1.3125rem);
+    line-height: 1.62;
+}
+.bl-post > * { grid-column: text; margin-top: 1.15em; }
+.bl-post > .bl-top { grid-column: text-start / wide-end; margin: 0; padding-top: clamp(36px, 5vw, 88px); }
+.bl-top h1 { margin-top: 18px; }
+.bl-top .t-lede { max-width: 44rem; margin-top: clamp(16px, 1.6vw, 24px); }
+.bl-post > p a:not(.btn), .bl-post li a, .bl-pic figcaption a {
+    color: var(--text-1);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--text-3);
+    text-decoration-thickness: 1px;
+}
+.bl-post > p a:not(.btn):hover, .bl-post li a:hover, .bl-pic figcaption a:hover { text-decoration-color: var(--ember); }
+.bl-post h2 { margin-top: 2.2em; font: 600 clamp(1.5rem, 2.2vw, 2.125rem)/1.16 var(--font-display); letter-spacing: -0.022em; color: var(--text-1); text-wrap: balance; }
+.bl-post > .actions { margin-top: 1.5em; }
+
+.bl-post > .bl-pic { grid-column: wide; margin: clamp(28px, 3.4vw, 52px) 0 clamp(14px, 1.6vw, 24px); }
+.bl-pic img { width: 100%; border-radius: 12px; }
+.bl-pic figcaption { max-width: 44rem; margin: 14px auto 0; font-size: 15px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+.bl-open { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; background: none; cursor: zoom-in; }
+
+.bl-near {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px 40px;
+    width: min(100% - 2 * var(--gutter), 44rem);
+    margin: clamp(48px, 5vw, 80px) auto 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--line-soft);
+}
+.bl-near > a { font-weight: 600; color: var(--text-1); text-decoration: none; }
+.bl-near > a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.bl-near > a span { display: block; font-size: 14px; font-weight: 400; color: var(--text-2); }
+.bl-near .more { margin-left: auto; align-self: end; }
+
+/* ── The list: the newest post in large, the others in rows ─────────── */
+
+.bl-list { width: min(100% - 2 * var(--gutter), 70rem); margin-inline: auto; }
+.bl-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; padding-top: clamp(28px, 3vw, 48px); }
+.bl-head h1 { font: 600 clamp(1.25rem, 1.6vw, 1.5rem)/1.25 var(--font-display); letter-spacing: -0.016em; color: var(--text-1); }
+.bl-head p { font-size: 15px; color: var(--text-2); }
+.bl-head a { text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--text-3); }
+.bl-head a:hover { color: var(--text-1); }
+.bl-look { display: block; }
+.bl-look img { width: 100%; border-radius: 12px; }
+.bl-list h2 { margin-top: 10px; }
+.bl-list h2 a { text-decoration: none; }
+.bl-list h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.bl-list .t-lede { max-width: 44rem; margin-top: 14px; }
+.bl-new .bl-look { margin: clamp(8px, 1vw, 16px) 0 clamp(4px, 1vw, 16px); }
+.bl-old { display: grid; grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); gap: 16px clamp(24px, 3vw, 48px); align-items: center; margin-top: clamp(36px, 4vw, 64px); padding-top: clamp(36px, 4vw, 64px); border-top: 1px solid var(--line-soft); }
+.bl-name { font: 600 clamp(1.5rem, 2.2vw, 2.125rem)/1.12 var(--font-display); letter-spacing: -0.022em; color: var(--text-1); text-wrap: balance; }
+
+@media (max-width: 760px) {
+    /* A picture takes the whole width of a phone, its caption the column's. */
+    .bl-post > .bl-pic { grid-column: page; }
+    .bl-pic img, .bl-open { border-radius: 0; }
+    .bl-pic figcaption { padding: 0 var(--gutter); }
+    .bl-old { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+    .bl, .bl-post, .bl-post h1, .bl-post .t-lede, .bl-by, .bl-by time, .bl-pic figcaption, .bl-post > p a:not(.btn) { background: #fff; color: #111; }
+    .bl-pic { break-inside: avoid; }
+    .bl-near { display: none; }
+}

@@ -283,7 +283,7 @@ html { font-size: 125%; }
 a.pf-switch__part:hover { color: var(--pf-text-1); }
 .pf-switch__part--on { background: var(--pf-segment); color: var(--pf-selected); }
 .pf-switch__part:focus-visible { border-radius: 999px; }
-@media screen and (max-width: 67.5em) { .md-header .pf-switch__more { display: none; } }
+@media screen and (max-width: 69.984375em) { .md-header .pf-switch__more { display: none; } }
 
 /* The site's links and the download. */
 .pf-site-link { flex: none; padding: 0.45rem 0; margin: 0 0.25rem; border-radius: 0.4rem; white-space: nowrap; transition: color 0.2s; }
@@ -309,7 +309,7 @@ a.pf-switch__part:hover { color: var(--pf-text-1); }
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    width: 12.4rem;
+    width: 12rem;
     height: 1.75rem;
     box-sizing: border-box;
     padding: 0 0.4rem 0 0.6rem;
@@ -335,6 +335,10 @@ a.pf-switch__part:hover { color: var(--pf-text-1); }
 @media screen and (min-width: 76.25em) { .md-header__button.pf-menu:not([hidden]) { display: none; } }
 .pf-menu svg { width: 1.1rem; height: 1.1rem; }
 
+/* The blog waits for a wide window. The footer and the drawer always have it. */
+@media screen and (max-width: 77.984375em) {
+  .pf-site-link--blog { display: none; }
+}
 @media screen and (max-width: 76.234375em) {
   .pf-site-link--docs { display: none; }
 }

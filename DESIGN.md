@@ -31,6 +31,7 @@ When a change is proposed, ask in order:
 | `embedded/index.html` | PadForge Embedded. The same rank, the same shell. | The same. |
 | `specs.html` | Everything both products do, with numbers and limits. | Plain, complete. |
 | `press/` | Texts, pictures and films to take away. | Neutral. |
+| `blog/` | What the developer has to tell, one post at a time. | The developer's own. |
 | `docs/` | How to do it. Two sites, one for each product. | Instructional. |
 | `404.html` | Every address without a page. | One line. |
 
@@ -282,6 +283,10 @@ it.
   `tools/data/compare.md` and the shell of `index.html`. It stops at an
   unknown figure and at two entries that say the same thing. Run it after
   any of these change. Hand edits are overwritten.
+- **`tools/build_blog.py` writes `blog/`** from the posts in
+  `tools/data/blog/`, and `tools/build_media.py --only blog` makes their
+  pictures. It stops while a place in a post waits for the writer's words.
+  A post keeps the figures of its day.
 - **Nothing true gets lost.** When a page tightens, the text moves to the
   specifications or the documentation, and the change says where.
 - **Limits are said once, plainly,** in the questions or the

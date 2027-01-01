@@ -308,12 +308,13 @@ LOST = """<!DOCTYPE html>
 """
 
 
-def shell(home, here=""):
+def shell(home, here="", pictures=False):
     """The home page's header and footer, with the entry of the page picked."""
     header = re.search(r'<header class="sh".*?</header>', home, re.S).group(0).replace(' data-clear', '').replace(' aria-current="page"', '')
     footer = re.search(r'<footer class="sf">.*?</footer>', home, re.S).group(0)
-    # No screenshot of the program is on these pages.
-    footer = re.sub(r"\n      <p>Screenshots show the Sonic.*?</p>", "", footer)
+    # No screenshot of the program is on a page without pictures.
+    if not pictures:
+        footer = re.sub(r"\n      <p>Screenshots show the Sonic.*?</p>", "", footer)
     if here:
         header, footer = (s.replace(here, here.replace('">', '" aria-current="page">')) for s in (header, footer))
     return header, footer

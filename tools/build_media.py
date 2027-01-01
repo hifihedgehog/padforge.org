@@ -66,6 +66,8 @@ PICTURES = {
     "play/pad-side":       ((2400, 1500, 900), 1500, 62),
 }
 WALL = ((640, 420), 640, 58)
+# The pictures of the blog's posts: <masters>/blog/<post>/*.
+BLOG = ((1920, 900), 1400, 58)
 
 # The screenshots the pages show, by the name of their JPEG in assets/.
 SHOT_WIDTHS = (1920, 1280, 800)
@@ -275,6 +277,11 @@ def main():
     for n in sorted(names):
         if want("wall/" + n):
             picture("wall/" + n, WALL[0], WALL[1], WALL[2], args, meta)
+    names = {os.path.splitext(os.path.relpath(p, base))[0].replace(os.sep, "/").lower()
+             for base in (args.src, args.fallback) if base for p in glob.glob(os.path.join(base, "blog", "*", "*.*"))}
+    for n in sorted(names):
+        if want(n):
+            picture(n, BLOG[0], BLOG[1], BLOG[2], args, meta)
 
 
 if __name__ == "__main__":

@@ -20,6 +20,7 @@
     {% include "partials/palette.html" %}
     <a class="pf-site-link" href="{{ '/embedded/education/' if config.extra.product == 'embedded' else '/education/' }}">Education</a>
     <a class="pf-site-link pf-site-link--docs" href="{{ home_link(page) }}" aria-current="{{ 'page' if page and page.is_homepage else 'true' }}">Documentation</a>
+    <a class="pf-site-link pf-site-link--blog" href="/blog/">Blog</a>
     <a class="pf-site-link" href="/press/">Press</a>
     <a class="pf-site-link" href="{{ config.extra.repository }}">GitHub</a>
     <a class="pf-get" href="{{ config.extra.repository }}/releases/latest">Download</a>
