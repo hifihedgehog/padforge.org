@@ -41,6 +41,6 @@ So thank you to everyone who has written in, to the more than 160 projects PadFo
 
 Now I'd love to see the cool things you are making happen with PadForge and HIDMaestro, whether that's a sim rig, an arcade cabinet, a couch full of friends, or something you built yourself. Tell me about it on r/controllers, and if you're comfortable with it, share a photo of your setup.
 
-[Share yours on r/controllers](https://www.reddit.com/r/controllers/)
+[Share yours on r/controllers](https://www.reddit.com/r/Controllers/comments/1yymbgr/i_started_padforge_my_free_controller_remapper/)
 
 PadForge turns one in February, on my birthday. Happy New Year!
