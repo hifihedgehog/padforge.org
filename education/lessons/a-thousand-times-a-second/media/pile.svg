@@ -56,6 +56,6 @@
 <text x="509.48" y="252.49" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">120.2 ms late</text>
 <text x="490.59" y="150.12" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the plan</text>
 <text x="490.59" y="150.12" text-anchor="end" font-size="20" font-weight="700" xml:space="preserve" fill="#7cc7ea">the plan</text>
-<text x="405.46" y="330.66" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the program, 4 ms away each time</text>
-<text x="405.46" y="330.66" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">the program, 4 ms away each time</text>
+<text x="414.47" y="324.45" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">the program, 4 ms away each time</text>
+<text x="414.47" y="324.45" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#ff6b2c">the program, 4 ms away each time</text>
 </svg>
