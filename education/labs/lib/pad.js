@@ -50,7 +50,7 @@ export class Pad {
             const c = at.caps[s.toUpperCase()], use = play && controls && sticks.includes(s), box = el(use ? "button" : "span", "pad-stick", root);
             if (use) { box.type = "button"; box.setAttribute("aria-label", `${s === "l" ? "Left" : "Right"} stick. Arrow keys move it, Home lets go.`); this.#stick(box, s); }
             Object.assign(box.style, { left: c.box[0] * 100 + "%", top: c.box[1] * 100 + "%", width: c.box[2] * 100 + "%", height: c.box[3] * 100 + "%" });
-            const well = el("canvas", "", box); well.width = Math.round(c.box[2] * W); well.height = Math.round(c.box[3] * H); well.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none";
+            const well = el("canvas", "", box); well.setAttribute("aria-hidden", "true"); well.width = Math.round(c.box[2] * W); well.height = Math.round(c.box[3] * H); well.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none";
             const i = el("img", "", box); i.src = `${here}${look}-cap${s.toUpperCase()}.webp`; i.alt = ""; i.draggable = false;
             const base = new Image(); this.caps[s] = { box, i, well, base, x: 0, y: 0 }; base.onload = () => this.#lean(s); base.src = `${here}${look}-base${s.toUpperCase()}.webp`;
         }
