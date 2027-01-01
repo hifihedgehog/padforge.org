@@ -1,39 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 372" width="860" height="372" role="img" font-family="Arial, Helvetica, sans-serif">
-<title>Four runs of 10,000 wake-ups, sorted into classes that double in width, in microseconds. Idle: 9,861 between 64 and 128, none over 1,024. Idle with real-time priority: 6,237 between 16 and 32 and 3,581 between 32 and 64. Busy: 6,340 between 32 and 64, but also 65, 133, 191, 171 and 6 in the five classes over 1,024. Busy with real-time priority: 7,100 between 8 and 16, and only two over 1,024.</title>
+<title>Four runs of 10,000 wake-ups, sorted into classes that double in width, in microseconds. Idle: 9,829 between 32 and 64, none over 512. Idle with real-time priority: 9,702 under 8, none over 64. Busy: 7,715 between 64 and 128, but also 124, 179, 250, 339 and 337 in the five classes over 1,024. Busy with real-time priority: 8,552 between 16 and 32, none over 64.</title>
 <rect x="573.2" y="0" width="284" height="318" rx="0" fill="#121925" stroke="#121925" stroke-width="0"/>
 <line x1="122" y1="74" x2="855.2" y2="74" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
-<rect x="351.6" y="23.07" width="48.4" height="50.93" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="408" y="43.67" width="48.4" height="30.33" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="464.4" y="59.31" width="48.4" height="14.69" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="520.8" y="63.69" width="48.4" height="10.31" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="238.8" y="63.69" width="48.4" height="10.31" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="295.2" y="23.08" width="48.4" height="50.92" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="351.6" y="42.78" width="48.4" height="31.22" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="408" y="57.7" width="48.4" height="16.3" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="464.4" y="61.75" width="48.4" height="12.25" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
 <line x1="122" y1="154" x2="855.2" y2="154" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
-<rect x="182.4" y="136.5" width="48.4" height="17.5" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="238.8" y="105.26" width="48.4" height="48.74" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="295.2" y="107.91" width="48.4" height="46.09" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="351.6" y="123.16" width="48.4" height="30.84" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="408" y="131.62" width="48.4" height="22.38" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="464.4" y="147" width="48.4" height="7" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="126" y="103.14" width="48.4" height="50.86" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="182.4" y="123.22" width="48.4" height="30.78" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="238.8" y="123" width="48.4" height="31" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="295.2" y="147" width="48.4" height="7" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
 <line x1="122" y1="234" x2="855.2" y2="234" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
-<rect x="295.2" y="185.18" width="48.4" height="48.82" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="351.6" y="188.79" width="48.4" height="45.21" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="408" y="209.14" width="48.4" height="24.86" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="464.4" y="207.69" width="48.4" height="26.31" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="520.8" y="212.23" width="48.4" height="21.77" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="577.2" y="207.06" width="48.4" height="26.94" rx="0" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
-<rect x="633.6" y="203.64" width="48.4" height="30.36" rx="0" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
-<rect x="690" y="201.91" width="48.4" height="32.09" rx="0" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
-<rect x="746.4" y="202.44" width="48.4" height="31.56" rx="0" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
-<rect x="802.8" y="218.44" width="48.4" height="15.56" rx="0" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
+<rect x="295.2" y="194.79" width="48.4" height="39.21" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="351.6" y="184.24" width="48.4" height="49.76" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="408" y="209.38" width="48.4" height="24.62" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="464.4" y="206.5" width="48.4" height="27.5" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="520.8" y="205.2" width="48.4" height="28.8" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="577.2" y="203.97" width="48.4" height="30.03" rx="0" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
+<rect x="633.6" y="202.22" width="48.4" height="31.78" rx="0" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
+<rect x="690" y="200.62" width="48.4" height="33.38" rx="0" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
+<rect x="746.4" y="199.17" width="48.4" height="34.83" rx="0" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
+<rect x="802.8" y="199.2" width="48.4" height="34.8" rx="0" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
 <line x1="122" y1="314" x2="855.2" y2="314" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
-<rect x="126" y="270.68" width="48.4" height="43.32" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="182.4" y="264.64" width="48.4" height="49.36" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="238.8" y="275.1" width="48.4" height="38.9" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="295.2" y="286.7" width="48.4" height="27.3" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="351.6" y="293.19" width="48.4" height="20.81" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="408" y="297.07" width="48.4" height="16.93" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="464.4" y="300.38" width="48.4" height="13.62" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
-<rect x="577.2" y="307" width="48.4" height="7" rx="0" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
-<rect x="633.6" y="307" width="48.4" height="7" rx="0" fill="#ff6b2c" stroke="#ff6b2c" stroke-width="2"/>
+<rect x="126" y="273.59" width="48.4" height="40.41" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="182.4" y="286.7" width="48.4" height="27.3" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="238.8" y="263.75" width="48.4" height="50.25" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
+<rect x="295.2" y="279.93" width="48.4" height="34.07" rx="0" fill="#263142" stroke="#eef2f7" stroke-width="2"/>
 <line x1="178.4" y1="314" x2="178.4" y2="324" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
 <line x1="234.8" y1="314" x2="234.8" y2="320" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
 <line x1="291.2" y1="314" x2="291.2" y2="324" stroke="#eef2f7" stroke-width="2" stroke-linecap="round"/>
@@ -52,47 +46,41 @@
 <text x="4" y="35.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Idle</text>
 <text x="4" y="63.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">ordinary</text>
 <text x="4" y="63.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">ordinary</text>
-<text x="375.8" y="16.17" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">9,861</text>
-<text x="432.2" y="36.77" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">132</text>
-<text x="488.6" y="52.41" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">5</text>
-<text x="545" y="56.79" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">2</text>
+<text x="263" y="56.79" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">2</text>
+<text x="319.4" y="16.18" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">9,829</text>
+<text x="375.8" y="35.88" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">159</text>
+<text x="432.2" y="50.8" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">7</text>
+<text x="488.6" y="54.85" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">3</text>
 <text x="4" y="115.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Idle</text>
 <text x="4" y="115.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Idle</text>
 <text x="4" y="143.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">real-time</text>
 <text x="4" y="143.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">real-time</text>
-<text x="206.6" y="129.6" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">9</text>
-<text x="263" y="98.36" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">6,237</text>
-<text x="319.4" y="101.01" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">3,581</text>
-<text x="375.8" y="116.26" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">147</text>
-<text x="432.2" y="124.72" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">25</text>
-<text x="488.6" y="140.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="150.2" y="96.24" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">9,702</text>
+<text x="206.6" y="116.32" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">145</text>
+<text x="263" y="116.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">152</text>
+<text x="319.4" y="140.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">1</text>
 <text x="4" y="195.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Busy</text>
 <text x="4" y="195.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Busy</text>
 <text x="4" y="223.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">ordinary</text>
 <text x="4" y="223.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">ordinary</text>
-<text x="319.4" y="178.28" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">6,340</text>
-<text x="375.8" y="181.89" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">2,973</text>
-<text x="432.2" y="202.24" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">42</text>
-<text x="488.6" y="200.79" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">57</text>
-<text x="545" y="205.33" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">22</text>
-<text x="601.4" y="200.16" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">65</text>
-<text x="657.8" y="196.74" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">133</text>
-<text x="714.2" y="195.01" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">191</text>
-<text x="770.6" y="195.54" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">171</text>
-<text x="827" y="211.54" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">6</text>
+<text x="319.4" y="187.89" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">847</text>
+<text x="375.8" y="177.34" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">7,715</text>
+<text x="432.2" y="202.48" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">40</text>
+<text x="488.6" y="199.6" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">73</text>
+<text x="545" y="198.3" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">96</text>
+<text x="601.4" y="197.07" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">124</text>
+<text x="657.8" y="195.32" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">179</text>
+<text x="714.2" y="193.72" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">250</text>
+<text x="770.6" y="192.27" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">339</text>
+<text x="827" y="192.3" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">337</text>
 <text x="4" y="275.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">Busy</text>
 <text x="4" y="275.1" text-anchor="start" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">Busy</text>
 <text x="4" y="303.1" text-anchor="start" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">real-time</text>
 <text x="4" y="303.1" text-anchor="start" font-size="20" xml:space="preserve" fill="#eef2f7">real-time</text>
-<text x="150.2" y="263.78" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">2,003</text>
-<text x="206.6" y="257.74" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">7,100</text>
-<text x="263" y="268.2" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">795</text>
-<text x="319.4" y="279.8" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">70</text>
-<text x="375.8" y="286.29" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">18</text>
-<text x="432.2" y="290.17" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">8</text>
-<text x="488.6" y="293.48" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">4</text>
-<text x="601.4" y="300.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
-<text x="657.8" y="300.1" text-anchor="middle" font-size="20" font-weight="700" xml:space="preserve" fill="#eef2f7">1</text>
+<text x="150.2" y="266.69" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">1,089</text>
+<text x="206.6" y="279.8" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">70</text>
+<text x="263" y="256.85" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">8,552</text>
+<text x="319.4" y="273.03" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">289</text>
 <text x="178.4" y="345.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">8</text>
 <text x="178.4" y="345.1" text-anchor="middle" font-size="20" xml:space="preserve" fill="#eef2f7">8</text>
 <text x="291.2" y="345.1" text-anchor="middle" font-size="20" xml:space="preserve" stroke="#0a0e15" stroke-width="5" stroke-linejoin="round" fill="#0a0e15" aria-hidden="true">32</text>

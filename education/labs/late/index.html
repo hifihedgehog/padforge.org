@@ -28,12 +28,12 @@
 <div class="about" role="region" aria-label="About this lab"><section><h2>Lessons with this lab</h2><ul class="lessons"><li><a href="/education/lessons/a-thousand-times-a-second/">A Thousand Times a Second<span>B10, College, computer science and computer engineering</span></a></li></ul></section><section><h2>What you are looking at</h2>
 <p>A program that reads controllers wants to run every millisecond. It works out when the next time is, asks Linux to wake it then, does its work and goes back to sleep. Linux never wakes it early. It wakes it a little late, a different little each time, and now and then a lot.</p>
 <p>Loop shows how that adds up when one line of a program is wrong. Runs shows 10,000 wake-ups, four times. Why shows what a wake-up waits for. Your runs takes the numbers of your own computer.</p></section><section><h2>Where the numbers come from</h2>
-<p>The four runs were recorded with the lesson’s program <code>late.c</code> on a laptop, on four processors of a virtual machine with Linux. For the busy runs, four other programs for each processor did nothing but keep it busy. A Raspberry Pi gives other numbers, and so does your own computer. Paste them under Your runs. They stay in this page and in its link.</p>
+<p>The four runs were recorded with the lesson’s program <code>late.c</code> on a Raspberry Pi 400 with PadForge Embedded 7.1.1 and Linux 6.18. For the busy runs, four other programs for each processor did nothing but keep it busy. Your computer gives other numbers. Paste them under Your runs. They stay in this page and in its link.</p>
 <p>The forty milliseconds under Why are made up. Their rules are those of Linux 6.18.</p></section><section><h2>The three parts of a delay</h2>
 <ul>
 <li>The timer may take its time. Linux may wake an ordinary program up to 50 microseconds late on purpose, because it saves power to wake several at once. A real-time program does not get this.</li>
 <li>Another program has its turn. The one that runs may keep the processor for some milliseconds. A real-time program never waits for an ordinary one.</li>
-<li>Waking up and starting takes some microseconds in any case, and longer when the processor was asleep.</li>
+<li>The change to your program takes some microseconds in any case. It takes longer when another program has to leave the processor first. Textbooks call it a context switch.</li>
 </ul></section><section><h2>Why the busy run falls so far behind</h2>
 <p>A single turn of another program is about four milliseconds long in our runs. The worst wake-up came much later than that, because the program lost the processor again before it had caught up. When it is late, it asks for a wake-up whose time has passed. That sleep is over at once, but asking for it can cost the program its place. We changed the program so that it doesn’t sleep while it is late. After that it caught up each time as soon as it was back.</p></section><section><h2>Keys</h2>
 <ul>

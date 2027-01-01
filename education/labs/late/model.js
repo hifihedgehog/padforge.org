@@ -16,10 +16,10 @@ export const RUNS = [
 ];
 export const runOf = (busy, rt) => RUNS.find(r => r.busy === busy && r.rt === rt);
 
-/* A value below 128 stands in one byte. A larger one takes two, and the first of them has its top bit set. */
+/* Seven bits of a value stand in each byte, the low ones first. The top bit says that more follow. */
 export function unpack(text) {
     const b = atob(text), out = [];
-    for (let i = 0; i < b.length; i++) { const v = b.charCodeAt(i); out.push(v < 128 ? v : (v & 127) << 8 | b.charCodeAt(++i)); }
+    for (let i = 0, v = 0, s = 0; i < b.length; i++) { const q = b.charCodeAt(i); v |= (q & 127) << s; if (q > 127) s += 7; else { out.push(v); v = s = 0; } }
     return out;
 }
 const read = {};
@@ -68,18 +68,18 @@ export function loop(id) {
     if (id === "nap") return { took: NAP.took, each: NAP.middle, behind: NAP.every100, first: NAP.first.map((v, i) => (i + 1) * STEP + v) };
     if (id === "plan") { const l = late("idle"); return { took: (N * STEP + l.at(-1)) / 1e6, each: share(l, 50), behind: Array.from({ length: N / 100 }, (_, k) => l[k * 100 + 99] / 1000), first: l.slice(0, 16).map((v, i) => (i + 1) * STEP + v) }; }
     // Only the first wake-up waits. The time that the others ask for is over, so they come at once.
-    const wait = STEP + late("idle")[0]; return { took: (wait + (N - 1) * ROUND) / 1e6, each: null, behind: Array.from({ length: N / 100 }, (_, k) => (wait + (k * 100 + 99) * ROUND - (k * 100 + 100) * STEP) / 1000), first: Array.from({ length: 1700 }, (_, i) => wait + i * ROUND) };
+    const wait = STEP + late("idle")[0]; return { took: (wait + (N - 1) * ROUND) / 1e6, each: null, behind: Array.from({ length: N / 100 }, (_, k) => (wait + (k * 100 + 99) * ROUND - (k * 100 + 100) * STEP) / 1000), first: Array.from({ length: 600 }, (_, i) => wait + i * ROUND) };
 }
-/* What one round of the loop takes when nothing is left to wait for: 10,000 of them took 0.072 seconds. */
-export const ROUND = 7.13;
+/* What one round of the loop takes when nothing is left to wait for: 10,000 of them took 0.212 seconds. */
+export const ROUND = 21.1;
 
 /* ---- one processor, 40 milliseconds of it, made up ---- */
 
-/* What a wake-up costs besides waiting. The slack is the kernel's own number for an ordinary program. The other two are the
-   middles of the recorded runs with real-time priority: beside other programs the processor is awake, alone it sleeps. */
+/* What a wake-up costs besides waiting. The slack is the kernel's own number for an ordinary program. What is left of the
+   middle of a recorded run is the change to the program. It takes longer when another one has to leave the processor first. */
 export const SLACK = 50;
-export const START = share(late("busy-rt"), 50);
-export const WAKE = Math.max(0, share(late("idle-rt"), 50) - START);
+const CHANGE = {};
+export const change = ({ busy, rt }) => CHANGE[runOf(!!busy, !!rt).id] ??= share(late(runOf(!!busy, !!rt).id), 50) - (rt ? 0 : SLACK);
 
 export const LONG = 40000, TURN = 4000;
 export const WHO = ["A", "B", "C", "D", "A", "B", "C", "D", "A", "B"];
@@ -88,7 +88,7 @@ export const HELD = [{ from: 8000, to: 9700, end: 12000 }, { from: 20000, to: 21
 
 /* One wake-up: what it waits for. */
 export function wake(due, { busy, rt }) {
-    const h = busy && !rt ? HELD.find(q => due >= q.from && due < q.to) : null, slack = rt ? 0 : SLACK, turn = h ? h.end - due : 0, start = START + (busy ? 0 : WAKE);
+    const h = busy && !rt ? HELD.find(q => due >= q.from && due < q.to) : null, slack = rt ? 0 : SLACK, turn = h ? h.end - due : 0, start = change({ busy, rt });
     // A program that waits for its turn has its slack behind it when the turn comes.
     const late = h ? turn + start : slack + start;
     return { due, slack: h ? 0 : slack, turn, start, late, ran: due + late };
@@ -96,7 +96,7 @@ export function wake(due, { busy, rt }) {
 /* A wake-up every millisecond. One that comes due while the program still waits runs when the program does. */
 export function every(state, offset = 500) {
     const out = []; let free = 0;
-    for (let due = offset; due < LONG; due += STEP) { const w = wake(due, state); if (due < free) { w.turn = free - due; w.slack = 0; w.start = START; w.late = w.turn + START; w.ran = due + w.late; } else if (w.turn) free = due + w.turn; out.push(w); }
+    for (let due = offset; due < LONG; due += STEP) { const w = wake(due, state); if (due < free) { w.turn = free - due; w.slack = 0; w.late = w.turn + w.start; w.ran = due + w.late; } else if (w.turn) free = due + w.turn; out.push(w); }
     return out;
 }
 

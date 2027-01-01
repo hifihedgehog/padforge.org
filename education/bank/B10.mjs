@@ -127,10 +127,10 @@ export default {
     {
       id: "which-run", goal: 2, std: ["S-ID.A.3", "SF-Evaluation"], level: 2, points: 2, minutes: 2,
       make(r) {
-        const base = r.int(8, 16), kinds = [
-          [base + 50 + r.int(8, 24), r.int(200, 400), r.int(500, 950)],
-          [base + 50 + r.int(-3, 3), r.int(80, 150) * 100 + r.int(0, 99), r.int(160, 240) * 100 + r.int(0, 99)],
-          [base, r.int(100, 190), r.int(300, 900)],
+        const base = r.int(14, 22), most = r.int(8000, 90000), kinds = [
+          [50 + r.int(3, 9), r.int(130, 400), r.int(420, 950)],
+          [50 + base + r.int(1, 9), most, most + r.int(2000, 9000)],
+          [base, r.int(36, 60), r.int(64, 190)],
         ];
         const order = r.shuffle([0, 1, 2]), rows = order.map(k => kinds[k]);
         // The longest tail is B, the smallest middle C.
@@ -176,15 +176,15 @@ export default {
     {
       id: "parts-of-the-middle", goal: 3, std: ["S-ID.A.3", "EAC Criterion 3 (6)"], level: 2, points: 2, minutes: 2,
       make(r) {
-        const start = r.int(6, 24), wake = r.int(7, 38), timer = r.int(46, 56);
+        const start = r.int(3, 9), swap = r.int(8, 38), timer = r.int(46, 56);
         return {
-          ask: `Three runs have these middles, in microseconds: ${start + wake} idle with real-time priority, ${start} busy with real-time priority, ${start + timer} busy without it. How long does each part take?`,
-          table: [["An idle processor wakes up", "An ordinary timer ends late"], [null, null]],
-          blanks: [{ answer: wake }, { answer: timer }],
+          ask: `Three runs have these middles, in microseconds: ${start} idle with real-time priority, ${start + swap} busy with real-time priority, ${start + timer} idle without it. How long does each part take?`,
+          table: [["Another program leaves the processor", "An ordinary timer ends late"], [null, null]],
+          blanks: [{ answer: swap }, { answer: timer }],
           why: "Two runs that differ in one thing show what this one thing costs.",
-          work: [`$${start + wake} - ${start} = ${wake}$`, `$${start + timer} - ${start} = ${timer}$`],
-          score: [[1, "The time for the processor is right"], [1, "The time for the timer is right"]],
-          again: [[start, start + wake], [start, start + timer]].map(([a, b]) => { let n = 0; while (a + n < b) n++; return n; }),
+          work: [`$${start + swap} - ${start} = ${swap}$`, `$${start + timer} - ${start} = ${timer}$`],
+          score: [[1, "The time for the other program is right"], [1, "The time for the timer is right"]],
+          again: [[start, start + swap], [start, start + timer]].map(([a, b]) => { let n = 0; while (a + n < b) n++; return n; }),
         };
       },
     },
